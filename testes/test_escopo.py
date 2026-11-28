@@ -298,3 +298,15 @@ def test_alertas_dos_tribunais_so_no_escopo_e_o_retrato_da_lista_continua_cruzad
     assert ("decisao_controle", "2025-05") in meses and ("contas_irregulares_tcm", "2025-03") in meses
     socio = [a for a in out.alertas if a.tipo == "socio_com_contas_irregulares"]
     assert socio and "1/18" in socio[0].descricao                # o retrato vigente continua no cruzamento
+
+
+def test_proposta_de_requisitos_do_recorte_tem_trava_que_existe():
+    itens = yaml.safe_load((RAIZ / "config" / "requisitos_propostas" / "r-recorte.yml").read_text(encoding="utf-8"))
+    assert {i["id"] for i in itens} >= {62, 119, 120, 121, 122}
+    for i in itens:
+        assert i["situacao"] in ("cumprido", "parcial", "ausente") and i["evidencia"].strip(), i["id"]
+        if i["situacao"] != "cumprido":
+            assert i["falta"].strip(), i["id"]
+        assert "2019" not in i.get("requisito_proposto", ""), i["id"]
+        arquivo, _, funcao = i["trava"].partition("::")
+        assert f"def {funcao}(" in (RAIZ / arquivo).read_text(encoding="utf-8"), i["id"]

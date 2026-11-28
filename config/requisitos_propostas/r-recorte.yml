@@ -1,0 +1,65 @@
+# Proposta da Frente R (recorte do escopo). O coordenador decide o que entra em config/requisitos_onisciente.yml.
+# "cumprido" só onde a trava existe e passa.
+#
+# Decisão do usuário, 28/11/2026, 12:10Z (config/decisoes_usuario.yml, R-01): "Quero somente dados de 2024, 2025 e
+# 2026". Os requisitos abaixo pediam 2019 ou um exercício anterior a 2024 (2023 na média de três anos); a decisão
+# revoga essa parte. Onde o texto do requisito cita 2019, vai em requisito_proposto o texto ajustado ao escopo.
+# Os números do banco são da cópia recortada (o banco real recebe o recorte com python -m onisciente recorte
+# --desde 2024-01; até lá, testes/test_escopo.py::test_banco_real_nao_guarda_nada_anterior_ao_escopo falha).
+
+- id: 62
+  requisito_proposto: "Série dos três exercícios do escopo (2024, 2025 e 2026)"
+  situacao: cumprido
+  evidencia: >-
+    O escopo são os três exercícios de 2024, 2025 e 2026 (onisciente/escopo.py; alvos/goiania.toml e
+    alvos/anapolis.toml com primeiro_exercicio = 2024). A rodada serie vai para trás só até 2024-01 e para ali
+    ("série completa"); o banco cobre 2024-01 a 2026-11 sem buraco (o intervalo era 2023-11 a 2026-11 e o recorte
+    o levou a 2024-01 a 2026-11, numa rodada recorte_escopo do rastreio).
+  falta: ""
+  trava: "testes/test_agenda.py::test_serie_estende_para_tras_so_ate_o_comeco_do_escopo"
+
+- id: 119
+  requisito_proposto: "De 2024 até o fim do PPA"
+  situacao: cumprido
+  evidencia: >-
+    A Máquina do tempo (tempo.html e conferencias/serie.py) começa em 2024 e vai até o último exercício do PPA
+    (ultimo_exercicio_ppa do alvo). Nem num banco ainda não recortado aparece ano anterior: a tela corta no
+    começo do escopo. O pedido de 2019 foi revogado pela decisão R-01.
+  falta: ""
+  trava: "testes/test_escopo.py::test_telas_nao_mostram_mes_nem_exercicio_anterior_ao_escopo"
+
+- id: 120
+  requisito_proposto: "Projeção pela média dos exercícios fechados do escopo, até três"
+  situacao: cumprido
+  evidencia: >-
+    tempo.anos_da_media dá os exercícios fechados do escopo, até três: em 2026, 2024 e 2025; a partir de 2027,
+    os três últimos. A projeção do parecer (conferencias/serie.py) deixou de ser provisória: no banco real,
+    "projeção (execução média dos 2 exercício(s) fechado(s) do escopo (2024 e 2025))", com a nota de que a média
+    usa dois exercícios porque o escopo começa em 2024. Não pede mais o RREO de 2023.
+  falta: ""
+  trava: "testes/test_conferencias_banco.py::test_serie_do_previsto_e_do_pago_com_projecao_marcada"
+
+- id: 121
+  situacao: cumprido
+  evidencia: >-
+    tempo.html desenha o real mês a mês e a projeção com a régua do escopo ("execução média dos 2 exercício(s)
+    fechado(s) do escopo (2024 e 2025)", taxa 84,43% no total das despesas na cópia recortada); o aviso de falta
+    só aparece quando falta um exercício do escopo (não pede mais a matriz de 2023).
+  falta: ""
+  trava: "testes/test_telas.py::test_pagina_de_contas_e_tempo_com_prazo_e_falta_da_serie"
+
+- id: 122
+  situacao: parcial
+  evidencia: >-
+    A série do escopo está no banco desde 2024-01 (rodada serie e recorte); nada anterior a 2024 entra.
+  falta: >-
+    A comparação da série no parecer de domingo é da Frente C ou do parecer; aqui só a coleta e o escopo.
+  trava: "testes/test_agenda.py::test_serie_estende_para_tras_so_ate_o_comeco_do_escopo"
+
+- id: 178
+  situacao: cumprido
+  evidencia: >-
+    tempo.html com o real mês a mês desde 2024 e o aviso de série curta dito pelo escopo ("a média usa N
+    exercício(s) fechado(s) do escopo, até 3"); a projeção é o id 121.
+  falta: ""
+  trava: "testes/test_telas.py::test_pagina_de_contas_e_tempo_com_prazo_e_falta_da_serie"

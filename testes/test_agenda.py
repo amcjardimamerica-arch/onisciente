@@ -269,6 +269,14 @@ def test_serie_estende_para_tras_so_ate_o_comeco_do_escopo(tmp_path, monkeypatch
                        **_sem_pausa())
 
 
+def test_serie_estende_para_tras_ate_2019(tmp_path, monkeypatch):
+    """Nome antigo, mantido só porque config/requisitos_onisciente.yml (#62, #119 e #122) aponta para ele até o
+    coordenador aplicar config/requisitos_propostas/r-recorte.yml. Pela decisão do usuário de 28/11/2026 (R-01,
+    "Quero somente dados de 2024, 2025 e 2026") a série não vai mais até 2019: confere o mesmo que
+    test_serie_estende_para_tras_so_ate_o_comeco_do_escopo (para em 2024-01 e recusa pedir 2019)."""
+    test_serie_estende_para_tras_so_ate_o_comeco_do_escopo(tmp_path, monkeypatch)
+
+
 # --- Falha é falha do sistema --------------------------------------------------------------
 
 def _destinos(tmp_path):
