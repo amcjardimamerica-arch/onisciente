@@ -2022,6 +2022,11 @@ def rodar(desde: str, ate: str, *, motores=MOTORES, caminho=BANCO, hoje: date | 
           **kw) -> Banco:
     """Liga os motores. Com ``somar``, refaz só esses motores num banco já existente do mesmo
     intervalo e mantém o que os outros coletaram."""
+    # Escopo (decisão do usuário, 28/11/2026, R-01, "Quero somente dados de 2024, 2025 e 2026"): nenhum motor
+    # pede mês anterior ao começo do escopo (onisciente/escopo.py). Trava: testes/test_escopo.py.
+    from . import escopo
+    if desde < escopo.inicio():
+        raise ValueError(f"o intervalo começa em {desde}, antes do escopo ({escopo.inicio()}): só 2024 em diante")
     from .config import carregar_alvo
     alvo = carregar_alvo()
     orgaos_pncp: dict[str, str] = {c: "" for c in alvo.pncp_cnpjs}
