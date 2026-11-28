@@ -1,8 +1,14 @@
-"""Máquina do tempo: de 2019 até o fim do PPA.
+"""Máquina do tempo: do começo do escopo (2024) até o fim do PPA.
 
 Para trás: previsto, pago e prestado. Para a frente: o que o PPA promete e a
-projeção do próprio Onisciente pela execução média dos últimos três anos. A
-projeção aparece sempre como projeção, com a régua usada.
+projeção do próprio Onisciente pela execução média dos exercícios fechados do
+escopo, até três (``anos_da_media``). A projeção aparece sempre como projeção,
+com a régua usada.
+
+Escopo (decisão do usuário, 28/11/2026, ``config/decisoes_usuario.yml`` R-01: "Quero somente dados de
+2024, 2025 e 2026"): a série começava em 2019 e a média pedia sempre os três últimos exercícios fechados,
+o que em 2026 pedia 2023. Agora a média usa só os exercícios fechados do escopo: em 2026, 2024 e 2025; a
+partir de 2027, os três últimos.
 """
 
 from __future__ import annotations
@@ -32,14 +38,32 @@ def taxa_media(historico: list[Exercicio], anos: int = 3) -> float | None:
     return sum(ultimas) / len(ultimas)
 
 
-def projetar(historico: list[Exercicio], promessa_ppa: Mapping[int, float], anos: int = 3) -> list[dict]:
+ANOS_DA_MEDIA = 3                 # teto da média; no escopo, os exercícios fechados desde 2024, até três
+
+
+def anos_da_media(ultimo_fechado_ate: int, teto: int = ANOS_DA_MEDIA) -> list[int]:
+    """Os exercícios fechados do escopo que entram na média, até ``teto``: os que terminam antes do ano
+    ``ultimo_fechado_ate`` (o ano corrente) e não começam antes do escopo (R-01, 28/11/2026)."""
+    from . import escopo
+    return list(range(escopo.primeiro_exercicio(), ultimo_fechado_ate))[-teto:] if teto else []
+
+
+def regua_do_escopo(anos: list[int]) -> str:
+    if not anos:
+        return "sem exercício fechado no escopo (2024 em diante)"
+    lista = ", ".join(map(str, anos[:-1])) + (" e " if len(anos) > 1 else "") + str(anos[-1])
+    return f"execução média dos {len(anos)} exercício(s) fechado(s) do escopo ({lista})"
+
+
+def projetar(historico: list[Exercicio], promessa_ppa: Mapping[int, float], anos: int = 3,
+             regua: str | None = None) -> list[dict]:
     """Projeta o pago de cada ano futuro pela execução média dos últimos ``anos``."""
-    taxa = taxa_media(historico, anos)
+    taxa = taxa_media(historico, anos) if anos > 0 else None
     saida = []
     for ano in sorted(promessa_ppa):
         prometido = promessa_ppa[ano]
         linha = {"ano": ano, "prometido": prometido, "tipo": "projeção",
-                 "regua": f"execução média dos últimos {anos} anos"}
+                 "regua": regua or f"execução média dos últimos {anos} anos"}
         if taxa is None:
             linha.update(projetado=None, diferenca=None,
                          nota="série insuficiente para projetar")

@@ -13,6 +13,7 @@ O mandato municipal termina em 31 de dezembro dos anos múltiplos de quatro; a m
 
 from __future__ import annotations
 
+from .. import escopo
 from ..nucleo.indicios import Familia, emitir
 from ..nucleo.provas import Nivel
 from ..nucleo.selos import Selo
@@ -36,6 +37,11 @@ def conferir(base: Base, exercicio: int | None = None) -> Parte:
     if not base.tem("siconfi_itens"):
         return parte
     ano = exercicio or ultimo_fim_de_mandato(base.ate.year, base.ate.month)
+    if ano < escopo.primeiro_exercicio():
+        # Escopo (decisão do usuário, 28/11/2026, R-01): o mandato encerrado antes de 2024 não é medido.
+        parte.notas.append("O último mandato encerrado é anterior ao escopo (só 2024 em diante, decisão do usuário de "
+                           "28/11/2026): não é medido.")
+        return parte
     rgf = next((p for p in base.lt.periodos("RGF") if p.exercicio == ano and p.periodo == 3
                 and p.termina <= base.ate), None)
     q = Quadro(3, f"Fim do mandato encerrado em 31/12/{ano}",

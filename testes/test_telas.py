@@ -436,8 +436,11 @@ def test_pagina_de_contas_e_tempo_com_prazo_e_falta_da_serie(site):
     tempo = _dados(site / "tempo.html")["d-tela"]
     anos = {a["ano"]: a for a in tempo["anos"]}
     assert anos[2025]["tipo"] == "fechado" and anos[2025]["pago"]["v"] == 4500.0
-    assert anos[2019]["tipo"] == "sem_dado"
-    assert tempo["falta"] and "três exercícios" in tempo["falta"]
+    # Trava revista em 28/11/2026 pela decisão do usuário R-01 ("Quero somente dados de 2024, 2025 e 2026",
+    # config/decisoes_usuario.yml): a Máquina do tempo mostrava 2019 como sem dado e pedia três exercícios
+    # fechados. Agora começa em 2024 e pede só o exercício do escopo que falta na média.
+    assert min(anos) == 2024 and anos[2024]["tipo"] == "sem_dado"
+    assert tempo["falta"] and "2024" in tempo["falta"] and "três exercícios" not in tempo["falta"]
 
 
 # ---------------------------------------------------------------------------------------------

@@ -36,7 +36,8 @@ decisoes:
       - onisciente/agenda.py (a série vai só até 2024-01 e toda janela é cortada no começo do escopo)
       - onisciente/historico.py (historico.rodar recusa intervalo que comece antes do escopo)
       - onisciente/__main__.py (historico --desde tem o começo do escopo por padrão e não aceita antes)
-      - onisciente/recorte.py (python -m onisciente recorte: tira do banco o que é anterior, numa rodada
+      - >-
+        onisciente/recorte.py (python -m onisciente recorte tira do banco o que é anterior, numa rodada
         recorte_escopo do rastreio)
       - onisciente/tempo.py, onisciente/conferencias/serie.py e onisciente/telas/dados.py (Máquina do tempo e
         projeção só com exercícios do escopo)

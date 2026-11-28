@@ -39,6 +39,7 @@ from pathlib import Path
 
 import yaml
 
+from .. import escopo as _escopo
 from .. import partes as _partes
 from .. import RAIZ
 from ..coletores import cnpj as rf
@@ -659,7 +660,10 @@ class _Conferidor:
             if (c.ramo and r == c.ramo) or (not c.ramo and len(p_obj & palavras(desc)) >= 2):
                 anteriores += 1
         if anteriores < minimo:
-            inicio = min((o.data for o in self.contratos if o.data), default="")
+            # Escopo (decisão do usuário, 28/11/2026, R-01): o banco guarda o PNCP publicado de 2024 em diante;
+            # um contrato assinado antes e publicado no escopo não faz a cobertura começar antes de 2024.
+            inicio = max(min((o.data for o in self.contratos if o.data), default=""),
+                         f"{_escopo.primeiro_exercicio():04d}-01-01")
             self.add("sem_experiencia", c, c.id,
                      f"a contratada {c.fornecedor} ({_doc(c.ni)}) não tem, no banco (contratos e itens do PNCP de todos "
                      f"os órgãos do Município desde {_data_br(inicio)}), nenhum contrato ou item ganho antes de "

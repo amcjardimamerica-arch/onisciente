@@ -66,6 +66,10 @@ _EMENDA_EM_ABERTO = "((planilha = 'emendas' AND COALESCE(valor, 0) > 0) OR plani
 REGRAS: tuple[Regra, ...] = (
     Regra("coletas", "mes GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]*' AND mes < {mes}",
           "a coleta de um mês anterior ao escopo (as coletas sem mês, como o detalhe do PNCP e a Receita, ficam)"),
+    Regra("coletas", "((mes GLOB '[0-9][0-9][0-9][0-9]-[0-9]' AND CAST(substr(mes, 1, 4) AS INTEGER) < {ano}) OR "
+                     "(COALESCE(mes, '') = '' AND motor = 'siops' AND alvo GLOB 'escolha [0-9][0-9][0-9][0-9]' "
+                     "AND CAST(substr(alvo, 9, 4) AS INTEGER) < {ano}))",
+          "a coleta de um semestre (preços do PNCP) ou de um exercício (a escolha do SIOPS) anterior ao escopo"),
     Regra("siconfi_periodos", "exercicio < {ano}", "período fiscal (RREO, RGF, DCA) de exercício anterior"),
     Regra("siconfi_anexos", "exercicio < {ano}", "anexo de período fiscal de exercício anterior"),
     Regra("siconfi_itens", "exercicio < {ano}", "item de período fiscal de exercício anterior"),

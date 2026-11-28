@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from . import partes as _partes
-from . import RAIZ
+from . import RAIZ, escopo
 from .legal.mapa import MapaLegal, carregar
 from .nucleo.indicios import Familia, Ficha, emitir
 from .nucleo.provas import Nivel
@@ -367,7 +367,12 @@ def _medir_camara(lt: Leitor, ate: date, mapa: MapaLegal, fiscal: Fiscal, faixa:
     despesa = (exceto + (intra or 0.0)) if exceto is not None else None
     m = medir("CAMARA", despesa, base, faixa=faixa, mapa=mapa)
     ref = f"Câmara em {fim.exercicio} sobre a base de {fim.exercicio - 1}"
-    if base is None:
+    if base is None and fim.exercicio - 1 < escopo.primeiro_exercicio():
+        # Escopo (decisão do usuário, 28/11/2026, R-01): a base de um exercício anterior a 2024 não é coletada.
+        fiscal.notas.append(f"Câmara (CF, art. 29-A): a base do limite de {fim.exercicio} é a receita do exercício "
+                            "anterior, fora do escopo (só 2024 em diante, decisão do usuário de 28/11/2026): o "
+                            "limite deste exercício não é medido.")
+    elif base is None:
         fiscal.notas.append(f"Câmara (CF, art. 29-A): o RREO do 6º bimestre de {fim.exercicio - 1}, "
                             "que dá a base do limite, não está no banco.")
     # Segunda via de cada parcela, na DCA do mesmo exercício.
@@ -400,7 +405,11 @@ def _medir_camara(lt: Leitor, ate: date, mapa: MapaLegal, fiscal: Fiscal, faixa:
     if m.situacao != "sem_dado" and len(vias_ok) == 2 and all(vias_ok):
         m = replace(m, selo=Selo.VERDE)
     fiscal.medidas.append(m)
-    fiscal.fontes["CAMARA"] = f"{fim.rotulo}, RREO do 6º bimestre de {fim.exercicio - 1} e DCA"
+    if fim.exercicio - 1 < escopo.primeiro_exercicio():
+        # Escopo (decisão do usuário, 28/11/2026, R-01): a fonte da base anterior a 2024 não é pedida.
+        fiscal.fontes["CAMARA"] = f"{fim.rotulo} e DCA (a base, do exercício anterior, fica fora do escopo)"
+    else:
+        fiscal.fontes["CAMARA"] = f"{fim.rotulo}, RREO do 6º bimestre de {fim.exercicio - 1} e DCA"
 
 
 # --- Saúde (CF, art. 198, § 2º; LC 141/2012, art. 7º) ------------------------------------
@@ -472,6 +481,11 @@ def _ritmo(m: Medida, lt: Leitor, fonte: str, d: Externo, padrao: str, coluna_me
     """
     if d.periodo == 6 or m.percentual is None or m.percentual >= m.limite:
         return m, ""
+    if d.exercicio - 1 < escopo.primeiro_exercicio():
+        # Escopo (decisão do usuário, 28/11/2026, R-01): o ano anterior a 2024 não é coletado nem comparado.
+        return replace(m, situacao="alerta"), (
+            " O ritmo do exercício anterior fica fora do escopo (só 2024 em diante, decisão do usuário de "
+            "28/11/2026): abaixo do mínimo e sem ano anterior no escopo para comparar, alerta.")
     antes, fim = externo(lt, fonte, d.exercicio - 1, d.periodo), externo(lt, fonte, d.exercicio - 1, 6)
     pct_antes = antes.valor(padrao, coluna_meio) if antes else None
     pct_fim = fim.valor(padrao, coluna_fim) if fim else None

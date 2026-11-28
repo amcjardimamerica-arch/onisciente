@@ -1062,9 +1062,11 @@
   // --- Contas -------------------------------------------------------------------------------
   T.contas = function () {
     var ano = +S.c.slice(0, 4);
-    var ent = D.entregas.filter(function (e) { return e.exercicio >= ano - 1 && e.exercicio <= ano && e.mes <= S.c; });
+    // Escopo (decisão do usuário, 28/11/2026): nunca um exercício anterior a D.primeiro (2024).
+    var desde = Math.max(ano - 1, D.primeiro || 0);
+    var ent = D.entregas.filter(function (e) { return e.exercicio >= desde && e.exercicio <= ano && e.mes <= S.c; });
     var atrasadas = ent.filter(function (e) { return !e.no_prazo; });
-    var h = painel('entregas', 'As entregas ao Tesouro', 'Cada demonstrativo de ' + (ano - 1) + ' e ' + ano + ' com o prazo e a data da entrega no SICONFI.',
+    var h = painel('entregas', 'As entregas ao Tesouro', 'Cada demonstrativo de ' + (desde < ano ? desde + ' e ' : '') + ano + ' com o prazo e a data da entrega no SICONFI.',
       '<div class="grade gk" style="margin-bottom:12px">' + kpi('Entregas no período', L.int(ent.length)) + kpi('Fora do prazo', L.int(atrasadas.length), 'pelo extrato do SICONFI', atrasadas.length ? 'ruim' : 'bom') + '</div>' +
       '<div class="rola"><table class="t cartoes"><thead><tr><th>Demonstrativo</th><th>Prazo</th><th>Entregue</th><th class="num">Atraso</th></tr></thead><tbody>' +
       ent.slice().reverse().map(function (e) {

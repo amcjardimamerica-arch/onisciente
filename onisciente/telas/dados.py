@@ -49,7 +49,7 @@ PAGINAS = (
     ("index", "Início", "Início", "O que está fora da regra no mês, etapa por etapa"),
     ("origem", "Origem do dinheiro", "Origem do dinheiro", "De onde veio o dinheiro, vinculado ou livre, e onde foi empenhado"),
     ("pisos", "Pisos e tetos", "Orçamento", "Os percentuais da Constituição e da LRF, pelo cálculo próprio"),
-    ("tempo", "Previsto e realizado", "Orçamento", "Previsto e realizado desde 2019 e a projeção até o fim do PPA"),
+    ("tempo", "Previsto e realizado", "Orçamento", "Previsto e realizado desde 2024 e a projeção até o fim do PPA"),
     ("empresas", "Contratos e empresas", "Contratação", "Quem recebeu, quem administra e se podia contratar"),
     ("precos", "Preço e entrega", "Contratação", "Preço pago, entrega comprovada e conta prestada"),
     ("trilha", "Execução", "Liquidação e pagamento", "Em quais das nove etapas da despesa o dinheiro tem documento"),
@@ -162,12 +162,16 @@ class Contexto:
     # --- o que várias telas usam -----------------------------------------------------------
     def meses_msc(self) -> list[str]:
         if "msc" not in self._cache:
+            # Escopo (decisão do usuário, 28/11/2026, R-01): mês anterior a 2024 não vira competência da tela,
+            # nem num banco ainda não recortado.
+            comeco = f"{_primeiro_exercicio(self.alvo_id):04d}-01"
             self._cache["msc"] = sorted(m for (m,) in consultar(
-                self.con, "SELECT mes FROM msc_meses WHERE situacao = 'entregue'"))
+                self.con, "SELECT mes FROM msc_meses WHERE situacao = 'entregue'") if m >= comeco)
         return self._cache["msc"]
 
     def competencias(self) -> list[str]:
-        return sorted(set(self.meses_msc()) | set(self.panoramas))
+        comeco = f"{_primeiro_exercicio(self.alvo_id):04d}-01"
+        return sorted(set(self.meses_msc()) | {c for c in self.panoramas if c >= comeco})
 
     def padrao(self) -> str:
         if self.panoramas:
@@ -1185,8 +1189,9 @@ def _prazo_entrega(sigla: str, ex: int, per: int) -> date:
 def contas(ctx: Contexto) -> dict:
     from ..contas import NORMA_CONTAS, prazo_balancete
     entregas: dict[tuple, str] = {}
+    primeiro = _primeiro_exercicio(ctx.alvo_id)
     for ex, ent, per, data in consultar(ctx.con, "SELECT exercicio, entregavel, periodo, data_status FROM siconfi_entregas"):
-        if ent not in _ENTREGAVEIS or not data:
+        if ent not in _ENTREGAVEIS or not data or int(ex) < primeiro:   # escopo (R-01): só 2024 em diante
             continue
         chave = (int(ex), ent, int(per or 1))
         entregas[chave] = min(entregas.get(chave, data), data)
@@ -1206,7 +1211,6 @@ def contas(ctx: Contexto) -> dict:
     anuais = []
     abertura = ctx.alvo.abertura_sessao
     ultimo = ctx.hoje.year - 1
-    primeiro = int(getattr(ctx.alvo, "primeiro_exercicio", 0) or _primeiro_exercicio())
     for ex in range(primeiro, ultimo + 1):
         prazo = date(ex + 1, *abertura) + timedelta(days=60)
         venceu = ctx.hoje > prazo
@@ -1220,15 +1224,14 @@ def contas(ctx: Contexto) -> dict:
                        "limite_final": date(ex + 2, 12, 31).isoformat(),
                        "conferencia": "possível" if dados_ano else "impossível", "fonte": k})
     balancetes = [{"mes": m, "prazo": prazo_balancete(m).isoformat()} for m in ctx.meses_msc()]
-    return {"entregas": lista, "anuais": anuais, "balancetes": balancetes, "norma": NORMA_CONTAS}
+    return {"entregas": lista, "anuais": anuais, "balancetes": balancetes, "norma": NORMA_CONTAS,
+            "primeiro": primeiro}
 
 
-def _primeiro_exercicio() -> int:
-    import tomllib
-    try:
-        return int(tomllib.loads((RAIZ / "alvos" / "goiania.toml").read_text(encoding="utf-8")).get("primeiro_exercicio", 2019))
-    except (OSError, ValueError):
-        return 2019
+def _primeiro_exercicio(alvo_id: str = "goiania") -> int:
+    """O começo do escopo (decisão do usuário, 28/11/2026, R-01: só 2024 em diante); antes, 2019."""
+    from .. import escopo
+    return escopo.primeiro_exercicio(RAIZ / "alvos" / f"{alvo_id}.toml")
 
 
 # =============================================================================================
@@ -1242,7 +1245,7 @@ def tempo(ctx: Contexto, primeiro: int | None = None, ultimo_ppa: int | None = N
         cfg = tomllib.loads((RAIZ / "alvos" / f"{ctx.alvo_id}.toml").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         cfg = {}
-    primeiro = primeiro or int(cfg.get("primeiro_exercicio", 2019))
+    primeiro = max(primeiro or 0, _primeiro_exercicio(ctx.alvo_id))   # nunca antes do escopo (R-01)
     ultimo_ppa = ultimo_ppa or int(cfg.get("ultimo_exercicio_ppa", ctx.hoje.year + 3))
     linhas = consultar(ctx.con, (
         "SELECT exercicio, periodo, cod_conta, coluna, valor FROM siconfi_itens WHERE demonstrativo = 'RREO' AND "
@@ -1293,21 +1296,31 @@ def tempo(ctx: Contexto, primeiro: int | None = None, ultimo_ppa: int | None = N
             promessa[ano] = d.get("dotacao", 0.0)
             for f, x in dot.get((ano, p), {}).items():
                 promessa_f[f][ano] = x.get("atualizada", 0.0)
-    projecao = maquina.projetar(historico, promessa)
-    proj_f = {f: maquina.projetar(historico_f.get(f, []), pr) for f, pr in promessa_f.items()}
+    # Escopo (R-01, 28/11/2026): a média usa só os exercícios fechados desde 2024, até três (em 2026, 2024 e 2025).
+    media = maquina.anos_da_media(ctx.hoje.year)
+    regua = maquina.regua_do_escopo(media)
+    projecao = maquina.projetar([e for e in historico if e.ano in media], promessa, anos=len(media), regua=regua)
+    proj_f = {f: maquina.projetar([e for e in historico_f.get(f, []) if e.ano in media], pr, anos=len(media),
+                                  regua=regua) for f, pr in promessa_f.items()}
     fp = ctx.originais.sem_original("projecao", "Projeção do Onisciente",
-                                    "Projeção pela execução média dos últimos três exercícios fechados; é projeção, não dado.")
+                                    f"Projeção pela {regua}; é projeção, não dado.")
 
     def conv(lista):
         return [{**{k: v for k, v in x.items() if k not in ("prometido", "projetado", "diferenca")},
                  "prometido": N(x.get("prometido"), fp), "projetado": N(x.get("projetado"), fp),
                  "diferenca": N(x.get("diferenca"), fp)} for x in lista]
     fechados = [e.ano for e in historico]
+    faltam = [a for a in media if a not in fechados]
+    falta = (f"A projeção pela média dos exercícios fechados do escopo pede o RREO do 6º bimestre de "
+             f"{', '.join(map(str, faltam))}; há {len(fechados)} no banco ({', '.join(map(str, fechados)) or 'nenhum'})."
+             if faltam else None)
+    if falta is None and not media:
+        falta = "Nenhum exercício fechado no escopo (2024 em diante) para projetar."
     return {"anos": anos, "projecao": conv(projecao), "projecao_funcao": {f: conv(v) for f, v in proj_f.items()},
-            "fechados": fechados, "regua": "execução média dos últimos 3 exercícios fechados",
-            "falta": None if len(fechados) >= 3 else
-            f"A média de três anos precisa de três exercícios fechados no banco; há {len(fechados)} "
-            f"({', '.join(map(str, fechados)) or 'nenhum'}).", "primeiro": primeiro, "ultimo_ppa": ultimo_ppa}
+            "fechados": fechados, "regua": regua, "media": media, "falta": falta,
+            "escopo": f"Só 2024 em diante, por decisão do usuário de 28/11/2026; a média usa {len(media)} "
+                      f"exercício(s) fechado(s) do escopo, até {maquina.ANOS_DA_MEDIA}.",
+            "primeiro": primeiro, "ultimo_ppa": ultimo_ppa}
 
 
 # =============================================================================================
@@ -1361,7 +1374,7 @@ def inicio(ctx: Contexto, rio_dados: dict, precos_dados: dict) -> dict:
         receita = sum(v for m in ms for _, _, v in meses[m]["a"])
         empenhado = sum(v for m in ms for _, _, v in meses[m]["b"])
         fora = sum(d["valor"]["v"] for d in rc.get("desvios", []))
-        janela = mes_menos(c, JANELA - 1)
+        janela = max(mes_menos(c, JANELA - 1), f"{_primeiro_exercicio(ctx.alvo_id):04d}-01")   # nunca antes do escopo
         contratos = [x for x in precos_dados.get("contratos", []) if janela <= x[1] <= c]
         por_c[c] = {"frase": p.get("em_uma_frase"), "contagem": p.get("contagem"),
                     "integridade": N(integ.get("nota"), k) if integ.get("nota") is not None else None,
