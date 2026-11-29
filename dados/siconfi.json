@@ -1,17 +1,127 @@
 {
- "coletado_em": "2026-11-22",
+ "coletado_em": "2026-11-29",
  "id_ente": "5208707",
  "fonte": "SICONFI/STN — RGF declarado pelo próprio ente",
- "tentativas": [
-  "https://apidatatransparencia.tesouro.gov.br/ords/siconfi/tt 2025/Q3: HTTPError 404 Client Error: Not Found for url: https://apidatatransparencia.tesouro.gov.br",
-  "https://apidatatransparencia.tesouro.gov.br/ords/siconfi/tt 2025/S2: HTTPError 404 Client Error: Not Found for url: https://apidatatransparencia.tesouro.gov.br",
-  "https://apidatatransparencia.tesouro.gov.br/ords/siconfi/tt 2025/Q2: HTTPError 404 Client Error: Not Found for url: https://apidatatransparencia.tesouro.gov.br",
-  "https://apidatatransparencia.tesouro.gov.br/ords/siconfi/tt 2025/S1: HTTPError 404 Client Error: Not Found for url: https://apidatatransparencia.tesouro.gov.br",
-  "https://apidados.tesouro.gov.br/ords/siconfi/tt 2025/Q3: HTTPError 404 Client Error: Not Found for url: https://apidados.tesouro.gov.br/ords/siconf",
-  "https://apidados.tesouro.gov.br/ords/siconfi/tt 2025/S2: HTTPError 404 Client Error: Not Found for url: https://apidados.tesouro.gov.br/ords/siconf",
-  "https://apidados.tesouro.gov.br/ords/siconfi/tt 2025/Q2: HTTPError 404 Client Error: Not Found for url: https://apidados.tesouro.gov.br/ords/siconf",
-  "https://apidados.tesouro.gov.br/ords/siconfi/tt 2025/S1: HTTPError 404 Client Error: Not Found for url: https://apidados.tesouro.gov.br/ords/siconf"
- ],
- "controle": null,
- "rgf": null
+ "tentativas": [],
+ "controle": {
+  "base": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt",
+  "periodicidade": "Q",
+  "periodo": 3,
+  "itens": 536
+ },
+ "rgf": {
+  "exercicio": 2026,
+  "periodicidade": "Q",
+  "periodo": 2,
+  "itens": 350,
+  "despesa_total_pessoal": 4215406322.33,
+  "receita_corrente_liquida": 9370571912.96,
+  "linhas_relevantes": [
+   {
+    "conta": "RECEITACORRENTELIQUIDALIMITELEGAL RECEITA CORRENTE LIQUIDA - RCL (IV)",
+    "coluna": "VALOR",
+    "valor": 9370571912.96
+   },
+   {
+    "conta": "RECEITACORRENTELIQUIDAAJUSTADA = RECEITA CORRENTE LÍQUIDA AJUSTADA PARA CÁLCULO DOS LIMITE",
+    "coluna": "VALOR",
+    "valor": 9248299789.96
+   },
+   {
+    "conta": "DESPESACOMPESSOALTOTAL DESPESA TOTAL COM PESSOAL - DTP (VI) = (IIIA + IIIB)",
+    "coluna": "VALOR",
+    "valor": 4215406322.33
+   },
+   {
+    "conta": "RGF2RECEITACORRENTELIQUIDA RECEITA CORRENTE LÍQUIDA - RCL (IV)",
+    "coluna": "SALDO DO EXERCÍCIO ANTERIOR",
+    "valor": 8902399474.27
+   },
+   {
+    "conta": "RGF2RECEITACORRENTELIQUIDA RECEITA CORRENTE LÍQUIDA - RCL (IV)",
+    "coluna": "ATÉ O 1º QUADRIMESTRE",
+    "valor": 9028505612.75
+   },
+   {
+    "conta": "RGF2RECEITACORRENTELIQUIDA RECEITA CORRENTE LÍQUIDA - RCL (IV)",
+    "coluna": "ATÉ O 2º QUADRIMESTRE",
+    "valor": 9370571912.96
+   },
+   {
+    "conta": "RECEITACORRENTELIQUIDAAJUSTADAPARACALCULODOSLIMITESDEENDIVIDAMENTO RECEITA CORRENTE LÍQUID",
+    "coluna": "SALDO DO EXERCÍCIO ANTERIOR",
+    "valor": 8868551697.27
+   },
+   {
+    "conta": "RECEITACORRENTELIQUIDAAJUSTADAPARACALCULODOSLIMITESDEENDIVIDAMENTO RECEITA CORRENTE LÍQUID",
+    "coluna": "ATÉ O 1º QUADRIMESTRE",
+    "valor": 8994257835.75
+   },
+   {
+    "conta": "RECEITACORRENTELIQUIDAAJUSTADAPARACALCULODOSLIMITESDEENDIVIDAMENTO RECEITA CORRENTE LÍQUID",
+    "coluna": "ATÉ O 2º QUADRIMESTRE",
+    "valor": 9342599132.96
+   },
+   {
+    "conta": "RGF3RECEITACORRENTELIQUIDA RECEITA CORRENTE LÍQUIDA - RCL (VI)",
+    "coluna": "SALDO DO EXERCÍCIO ANTERIOR",
+    "valor": 8902399474.27
+   },
+   {
+    "conta": "RGF3RECEITACORRENTELIQUIDA RECEITA CORRENTE LÍQUIDA - RCL (VI)",
+    "coluna": "ATÉ O 1º QUADRIMESTRE",
+    "valor": 9028505612.75
+   },
+   {
+    "conta": "RGF3RECEITACORRENTELIQUIDA RECEITA CORRENTE LÍQUIDA - RCL (VI)",
+    "coluna": "ATÉ O 2º QUADRIMESTRE",
+    "valor": 9370571912.96
+   },
+   {
+    "conta": "RECEITACORRENTELIQUIDAAJUSTADAPARACALCULODOSLIMITESDEENDIVIDAMENTO RECEITA CORRENTE LÍQUID",
+    "coluna": "SALDO DO EXERCÍCIO ANTERIOR",
+    "valor": 8868551697.27
+   },
+   {
+    "conta": "RECEITACORRENTELIQUIDAAJUSTADAPARACALCULODOSLIMITESDEENDIVIDAMENTO RECEITA CORRENTE LÍQUID",
+    "coluna": "ATÉ O 1º QUADRIMESTRE",
+    "valor": 8994257835.75
+   },
+   {
+    "conta": "RECEITACORRENTELIQUIDAAJUSTADAPARACALCULODOSLIMITESDEENDIVIDAMENTO RECEITA CORRENTE LÍQUID",
+    "coluna": "ATÉ O 2º QUADRIMESTRE",
+    "valor": 9342599132.96
+   },
+   {
+    "conta": "RGF4RECEITACORRENTELIQUIDA RECEITA CORRENTE LÍQUIDA - RCL (IV)",
+    "coluna": "VALOR",
+    "valor": 9370571912.96
+   },
+   {
+    "conta": "RECEITACORRENTELIQUIDAAJUSTADAPARACALCULODOSLIMITESDEENDIVIDAMENTO RECEITA CORRENTE LÍQUID",
+    "coluna": "VALOR",
+    "valor": 9342599132.96
+   },
+   {
+    "conta": "RECEITACORRENTELIQUIDA RECEITA CORRENTE LÍQUIDA",
+    "coluna": "VALOR ATÉ O QUADRIMESTRE DE REFERÊNCIA",
+    "valor": 9370571912.96
+   },
+   {
+    "conta": "RECEITACORRENTELIQUIDAAJUSTADAPARACALCULODOSLIMITESDEENDIVIDAMENTODEMONSTRATIVOSIMPLIFICAD",
+    "coluna": "VALOR ATÉ O QUADRIMESTRE DE REFERÊNCIA",
+    "valor": 9342599132.96
+   },
+   {
+    "conta": "RECEITACORRENTELIQUIDAAJUSTADA RECEITA CORRENTE LÍQUIDA AJUSTADA PARA CÁLCULO DOS LIMITES ",
+    "coluna": "VALOR ATÉ O QUADRIMESTRE DE REFERÊNCIA",
+    "valor": 9248299789.96
+   },
+   {
+    "conta": "DESPESATOTALCOMPESSOALDEMONSTRATIVOSIMPLIFICADO DESPESA TOTAL COM PESSOAL - DTP",
+    "coluna": "VALOR",
+    "valor": 4215406322.33
+   }
+  ]
+ }
 }

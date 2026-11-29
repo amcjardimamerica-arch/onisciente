@@ -6,11 +6,11 @@
   },
   {
    "arquivo": "pncp_contratos.json",
-   "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20260101&dataFinal=20261231&pagina=10"
+   "url": "https://pncp.gov.br/api/consulta/v1/contratos"
   },
   {
    "arquivo": "pncp_contratos.json",
-   "url": "https://pncp.gov.br/api/consulta/v1/contratos"
+   "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20260101&dataFinal=20261231&pagina=7&"
   },
   {
    "arquivo": "siconfi.json",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "siconfi.json",
-   "url": "https://apidatatransparencia.tesouro.gov.br"
+   "url": "https://apidatatransparencia.tesouro.gov.br/ords/siconfi/tt"
   },
   {
    "arquivo": "siconfi.json",
@@ -26,13 +26,13 @@
   },
   {
    "arquivo": "siconfi.json",
-   "url": "https://apidatatransparencia.tesouro.gov.br/ords/siconfi/tt"
+   "url": "https://apidatatransparencia.tesouro.gov.br"
   },
   {
    "arquivo": "trilha_dinheiro.json",
    "url": "https://w"
   }
  ],
- "precedentes_marcados": 0,
+ "precedentes_marcados": 79,
  "criterio": "Precedente jornalístico direciona pesquisa e exige confirmação na fonte oficial antes de qualquer uso; dado de parecer só nasce de domínio oficial."
 }
