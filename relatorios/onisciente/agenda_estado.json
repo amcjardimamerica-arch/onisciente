@@ -48,6 +48,61 @@
     ]
    },
    "ultimo_sucesso": "2026-11-28T11:31:05+00:00"
+  },
+  "diaria": {
+   "ultima_tentativa": "2026-11-29T12:55:17+00:00",
+   "inicio": "2026-11-29T10:08:48+00:00",
+   "ok": true,
+   "erro": null,
+   "resumo": {
+    "rodada": "diaria",
+    "quebrados": {},
+    "grupos": [
+     {
+      "motores": [
+       "sileg",
+       "querido_diario"
+      ],
+      "modo": "janela",
+      "janela": "2026-10 a 2026-11",
+      "rastreio": "67af5e4dc625576deac242b59d8ac041c9b1f13db94b481abf9b5687f4edc698",
+      "quebrados": {}
+     },
+     {
+      "motores": [
+       "pncp",
+       "pncp_detalhe"
+      ],
+      "modo": "continuar",
+      "janela": "2026-10 a 2026-11",
+      "reaberto": {
+       "janelas_reabertas": 64,
+       "detalhe_reaberto": 212
+      },
+      "intervalo_do_banco": "2023-11 a 2026-11",
+      "quebrados": {}
+     },
+     {
+      "motores": [
+       "sancoes"
+      ],
+      "modo": "janela",
+      "janela": "2026-11 a 2026-11",
+      "rastreio": "bb0ffdacfb87ecd3ce364b0c86a8bdd3b970f5044d1edede6ac5cdc89432746e",
+      "quebrados": {}
+     },
+     {
+      "motores": [
+       "execucao_goiania"
+      ],
+      "modo": "janela",
+      "janela": "2026-10 a 2026-11",
+      "rastreio": "606c27613972416ba49c5cc244561640961bd735b4263a6f8e2a206267e0714e",
+      "quebrados": {}
+     }
+    ]
+   },
+   "ultimo_sucesso": "2026-11-29T12:55:17+00:00"
   }
  }
 }

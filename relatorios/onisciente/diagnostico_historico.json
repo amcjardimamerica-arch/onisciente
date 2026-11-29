@@ -1,6 +1,6 @@
 {
  "intervalo": "2023-11 a 2026-11",
- "rodada": "2026-11-28T10:15:39+00:00",
+ "rodada": "2026-11-29T10:09:31+00:00",
  "meses": [
   "2023-11",
   "2023-12",
@@ -84,7 +84,7 @@
    "falhas": 0,
    "tentativas": 184,
    "http_429": 0,
-   "segundos": 200.9,
+   "segundos": 194.8,
    "erros": {}
   },
   {
@@ -168,38 +168,42 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 1063,
-   "ok": 1026,
-   "falhas": 37,
-   "tentativas": 1078,
+   "chamadas": 1221,
+   "ok": 1221,
+   "falhas": 0,
+   "tentativas": 1273,
    "http_429": 0,
-   "segundos": 21399.7,
-   "erros": {
-    "não tentado: tempo do motor nesta rodada esgotado": 37
-   }
+   "segundos": 23597.5,
+   "erros": {}
   },
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 13822,
-   "ok": 13822,
-   "falhas": 0,
-   "tentativas": 13893,
+   "chamadas": 16224,
+   "ok": 15775,
+   "falhas": 449,
+   "tentativas": 16310,
    "http_429": 0,
-   "segundos": 61283.7,
-   "erros": {}
+   "segundos": 86053.4,
+   "erros": {
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-29T07:50:11.365197057-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-29T07:50:11.362174472-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-29T07:50:11.360212529-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-29T07:50:13.348260727-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-29T07:50:11.401392373-03:00\",\"status\":\"40": 1
+   }
   },
   {
    "motor": "qd",
    "nome": "Diário Oficial pelo Querido Diário",
    "chamadas": 74,
-   "ok": 24,
-   "falhas": 50,
-   "tentativas": 44,
+   "ok": 28,
+   "falhas": 46,
+   "tentativas": 48,
    "http_429": 0,
-   "segundos": 319.6,
+   "segundos": 330.1,
    "erros": {
-    "não tentado: 6 falhas de rede seguidas nesta fonte": 44,
+    "não tentado: 6 falhas de rede seguidas nesta fonte": 40,
     "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 6
    }
   },
@@ -211,7 +215,7 @@
    "falhas": 0,
    "tentativas": 4,
    "http_429": 0,
-   "segundos": 1.4,
+   "segundos": 2.0,
    "erros": {}
   },
   {
@@ -246,7 +250,7 @@
    "falhas": 0,
    "tentativas": 74,
    "http_429": 0,
-   "segundos": 25.1,
+   "segundos": 26.4,
    "erros": {}
   },
   {
@@ -367,7 +371,7 @@
    "no prazo": 1
   },
   "edicoes_diario": {
-   "querido_diario": 273,
+   "querido_diario": 309,
    "sileg": 771
   },
   "repasses_fnas": [
@@ -375,7 +379,7 @@
    32634427.33
   ],
   "repasses_fnas_arquivo": 0,
-  "contratacoes_pncp": 2328,
+  "contratacoes_pncp": 2586,
   "contratos_pncp": [
    2263,
    61
@@ -711,15 +715,15 @@
    "pncp": "✓"
   },
   "2026-10": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✓",
    "rreo": "…",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-11": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✓",
    "fnas": "·",
    "pncp": "✓"
   }
@@ -730,13 +734,6 @@
    "motor": "fnas",
    "titulo": "Repasses federais (FNAS): 1 de 5 chamadas falharam",
    "detalhe": "Erro mais comum: planilha do ano não publicada na página do FNAS (1 vezes).",
-   "proposta": "Ver a tabela coletas do banco para os endereços exatos."
-  },
-  {
-   "tipo": "falha",
-   "motor": "pncp",
-   "titulo": "Contratações (PNCP): 37 de 1063 chamadas falharam",
-   "detalhe": "Erro mais comum: não tentado: tempo do motor nesta rodada esgotado (37 vezes).",
    "proposta": "Ver a tabela coletas do banco para os endereços exatos."
   },
   {
@@ -763,8 +760,8 @@
   {
    "tipo": "falha",
    "motor": "querido_diario",
-   "titulo": "O Querido Diário não respondeu em 25 de 37 meses",
-   "detalhe": "Meses: 2024-11 a 2026-11. Erro: URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011).",
+   "titulo": "O Querido Diário não respondeu em 23 de 37 meses",
+   "detalhe": "Meses: 2024-11 a 2026-09. Erro: URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011).",
    "proposta": "O servidor recusou o aperto de mão TLS (alerta 40), também para o curl e o openssl com TLS 1.2 e 1.3 na mesma máquina: o bloqueio está do lado da fonte, não nas cifras do robô. A outra via fica como principal, e a coleta mensal tenta de novo e avisa quando a fonte voltar."
   },
   {
