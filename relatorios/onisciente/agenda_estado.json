@@ -103,6 +103,16 @@
     ]
    },
    "ultimo_sucesso": "2026-11-29T12:55:17+00:00"
+  },
+  "parecer": {
+   "ultima_tentativa": "2026-11-29T21:58:34+00:00",
+   "inicio": "2026-11-29T21:58:18+00:00",
+   "ok": true,
+   "erro": null,
+   "resumo": {
+    "grupos": []
+   },
+   "ultimo_sucesso": "2026-11-29T21:58:34+00:00"
   }
  }
 }
