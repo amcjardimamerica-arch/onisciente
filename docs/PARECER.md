@@ -1,6 +1,6 @@
 # Parecer diário — vigilância do CMASGyn
 
-**23/11/2026**
+**30/11/2026**
 
 ## Sem novidade
 

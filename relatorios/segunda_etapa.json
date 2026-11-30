@@ -1,5 +1,5 @@
 {
- "sondado_em": "2026-11-29",
+ "sondado_em": "2026-11-30",
  "fontes": {
   "portal_transparencia": {
    "nome": "Portal da Transparência do Município de Goiânia",
@@ -61,7 +61,7 @@
    "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20260101&dataFinal=20260131&pagina=1",
    "http": 200,
    "erros": [
-    "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+    "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
    ]
   },
   "dados_gov": {
