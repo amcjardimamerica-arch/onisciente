@@ -1,10 +1,10 @@
 {
   "fontes": {
     "agenda-diaria": {
-      "ultima_tentativa": "2026-11-29T12:55:17+00:00",
+      "ultima_tentativa": "2026-11-30T12:02:07+00:00",
       "url": "agenda:diaria",
       "ciclo_dias": 1,
-      "ultimo_sucesso": "2026-11-29T12:55:17+00:00",
+      "ultimo_sucesso": "2026-11-30T12:02:07+00:00",
       "sha256": null
     },
     "agenda-parecer": {

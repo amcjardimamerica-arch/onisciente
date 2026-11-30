@@ -1,6 +1,6 @@
 # Diagnóstico da coleta histórica (2023-11 a 2026-11)
 
-Rodada de 2026-11-29T10:09:31+00:00. Banco: `dados/onisciente/historico.db`.
+Rodada de 2026-11-30T11:27:49+00:00. Banco: `dados/onisciente/historico.db`.
 
 Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (ela respondeu e o dado não estava lá). As duas nunca se misturam.
 
@@ -11,20 +11,20 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Cadastro das empresas na Receita Federal (CNPJ e QSA) | 1355 | 1353 | 2 | 0 | 547.0 |
 | Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 4.0 |
 | Cota-parte do Estado (Secretaria da Economia de Goiás) | 8 | 8 | 0 | 0 | 49.6 |
-| Execução item a item no portal de Goiânia (TransWeb) | 184 | 184 | 0 | 0 | 194.8 |
+| Execução item a item no portal de Goiânia (TransWeb) | 184 | 184 | 0 | 0 | 201.1 |
 | Repasses federais (FNAS) | 5 | 4 | 1 | 0 | 168.4 |
 | FNDE (liberações da educação) | 1642 | 1642 | 0 | 0 | 1289.0 |
 | Fundo Nacional de Saúde (repasses fundo a fundo) | 114 | 98 | 16 | 0 | 689.5 |
 | Portais e endereços configurados | 25 | 20 | 5 | 0 | 253.3 |
 | Impedimentos (CEPIM e inidôneos do TCU) | 3 | 1 | 2 | 0 | 1.7 |
 | Matriz de Saldos Contábeis (SICONFI) | 36 | 36 | 0 | 0 | 61.6 |
-| Contratações (PNCP) | 1221 | 1221 | 0 | 0 | 23597.5 |
-| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 16224 | 15775 | 449 | 0 | 86053.4 |
-| Diário Oficial pelo Querido Diário | 74 | 28 | 46 | 0 | 330.1 |
-| Empresas punidas (CEIS e CNEP) | 4 | 4 | 0 | 0 | 2.0 |
+| Contratações (PNCP) | 1315 | 1314 | 1 | 0 | 25154.0 |
+| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 15903 | 15839 | 64 | 0 | 84674.7 |
+| Diário Oficial pelo Querido Diário | 74 | 28 | 46 | 0 | 401.4 |
+| Empresas punidas (CEIS e CNEP) | 4 | 4 | 0 | 0 | 2.4 |
 | SICONFI (Tesouro Nacional) | 33 | 33 | 0 | 0 | 24.1 |
 | SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 1.2 |
-| Diário Oficial pelo índice do SILEG | 74 | 74 | 0 | 0 | 26.4 |
+| Diário Oficial pelo índice do SILEG | 74 | 74 | 0 | 0 | 27.5 |
 | Leis de Goiânia baixadas do SILEG | 47 | 47 | 0 | 0 | 25.2 |
 | Procura das leis não localizadas no SILEG | 15 | 15 | 0 | 0 | 6.8 |
 | Demonstrativo da educação (SIOPE) | 23 | 22 | 1 | 0 | 185.4 |
@@ -46,9 +46,11 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 ## Onde o sistema falha
 
 1. **Repasses federais (FNAS): 1 de 5 chamadas falharam.** Erro mais comum: planilha do ano não publicada na página do FNAS (1 vezes). *Proposta:* Ver a tabela coletas do banco para os endereços exatos.
-2. **O Querido Diário não respondeu em 23 de 37 meses.** Meses: 2024-11 a 2026-09. Erro: URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011). *Proposta:* O servidor recusou o aperto de mão TLS (alerta 40), também para o curl e o openssl com TLS 1.2 e 1.3 na mesma máquina: o bloqueio está do lado da fonte, não nas cifras do robô. A outra via fica como principal, e a coleta mensal tenta de novo e avisa quando a fonte voltar.
-3. **3 de 25 endereços configurados não abriram.** Painel de preenchimento de prestação de contas (HTTP 404); CNAS — Resoluções (Participa + Brasil) (TimeoutError: The read operation timed out); MDS — Índice de Gestão Descentralizada (HTTP 404) *Proposta:* Marcar cada um como morto em config/portais.yml com o substituto, ou corrigir o endereço.
-4. **O coletor antigo do PNCP consulta o Brasil inteiro.** cadeoqueijo/coleta_pncp.py tira os CNPJs do Município de dados/destinatarios_2026.json, que não tem nenhum; sem CNPJ, pede todos os contratos do país e filtra por “GOIANIA” só nas 20 primeiras páginas. Por isso recebeu 429 e achou zero contratos. *Proposta:* Usar os órgãos descobertos pela coleta histórica (código IBGE) e consultar por CNPJ, mês a mês.
+2. **Contratações (PNCP): 1 de 1315 chamadas falharam.** Erro mais comum: HTTP 503 (1 vezes). *Proposta:* Ver a tabela coletas do banco para os endereços exatos.
+3. **O Querido Diário não respondeu em 23 de 37 meses.** Meses: 2024-11 a 2026-09. Erro: URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011). *Proposta:* O servidor recusou o aperto de mão TLS (alerta 40), também para o curl e o openssl com TLS 1.2 e 1.3 na mesma máquina: o bloqueio está do lado da fonte, não nas cifras do robô. A outra via fica como principal, e a coleta mensal tenta de novo e avisa quando a fonte voltar.
+4. **Contratos do PNCP não lidos por inteiro em 1 meses.** Meses sem todos os órgãos lidos: 2026-10. Órgãos sem nenhum mês lido: 0 de 32. *Proposta:* A API do PNCP leva cerca de 20 segundos por chamada: rodar de novo só o motor pncp, que continua dos órgãos já conhecidos.
+5. **3 de 25 endereços configurados não abriram.** Painel de preenchimento de prestação de contas (HTTP 404); CNAS — Resoluções (Participa + Brasil) (TimeoutError: The read operation timed out); MDS — Índice de Gestão Descentralizada (HTTP 404) *Proposta:* Marcar cada um como morto em config/portais.yml com o substituto, ou corrigir o endereço.
+6. **O coletor antigo do PNCP consulta o Brasil inteiro.** cadeoqueijo/coleta_pncp.py tira os CNPJs do Município de dados/destinatarios_2026.json, que não tem nenhum; sem CNPJ, pede todos os contratos do país e filtra por “GOIANIA” só nas 20 primeiras páginas. Por isso recebeu 429 e achou zero contratos. *Proposta:* Usar os órgãos descobertos pela coleta histórica (código IBGE) e consultar por CNPJ, mês a mês.
 
 ## Onde a fonte respondeu sem o dado
 

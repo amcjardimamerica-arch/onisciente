@@ -1,6 +1,6 @@
 {
  "intervalo": "2023-11 a 2026-11",
- "rodada": "2026-11-29T10:09:31+00:00",
+ "rodada": "2026-11-30T11:27:49+00:00",
  "meses": [
   "2023-11",
   "2023-12",
@@ -84,7 +84,7 @@
    "falhas": 0,
    "tentativas": 184,
    "http_429": 0,
-   "segundos": 194.8,
+   "segundos": 201.1,
    "erros": {}
   },
   {
@@ -168,29 +168,31 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 1221,
-   "ok": 1221,
-   "falhas": 0,
-   "tentativas": 1273,
+   "chamadas": 1315,
+   "ok": 1314,
+   "falhas": 1,
+   "tentativas": 1369,
    "http_429": 0,
-   "segundos": 23597.5,
-   "erros": {}
+   "segundos": 25154.0,
+   "erros": {
+    "HTTP 503": 1
+   }
   },
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 16224,
-   "ok": 15775,
-   "falhas": 449,
-   "tentativas": 16310,
+   "chamadas": 15903,
+   "ok": 15839,
+   "falhas": 64,
+   "tentativas": 15987,
    "http_429": 0,
-   "segundos": 86053.4,
+   "segundos": 84674.7,
    "erros": {
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-29T07:50:11.365197057-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-29T07:50:11.362174472-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-29T07:50:11.360212529-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-29T07:50:13.348260727-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-29T07:50:11.401392373-03:00\",\"status\":\"40": 1
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-30T08:55:31.830426537-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-30T08:55:31.836965435-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-30T08:55:38.103021689-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-30T08:55:36.952320957-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-30T08:55:44.254652523-03:00\",\"status\":\"40": 1
    }
   },
   {
@@ -199,9 +201,9 @@
    "chamadas": 74,
    "ok": 28,
    "falhas": 46,
-   "tentativas": 48,
+   "tentativas": 49,
    "http_429": 0,
-   "segundos": 330.1,
+   "segundos": 401.4,
    "erros": {
     "não tentado: 6 falhas de rede seguidas nesta fonte": 40,
     "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 6
@@ -215,7 +217,7 @@
    "falhas": 0,
    "tentativas": 4,
    "http_429": 0,
-   "segundos": 2.0,
+   "segundos": 2.4,
    "erros": {}
   },
   {
@@ -250,7 +252,7 @@
    "falhas": 0,
    "tentativas": 74,
    "http_429": 0,
-   "segundos": 26.4,
+   "segundos": 27.5,
    "erros": {}
   },
   {
@@ -737,6 +739,13 @@
    "proposta": "Ver a tabela coletas do banco para os endereços exatos."
   },
   {
+   "tipo": "falha",
+   "motor": "pncp",
+   "titulo": "Contratações (PNCP): 1 de 1315 chamadas falharam",
+   "detalhe": "Erro mais comum: HTTP 503 (1 vezes).",
+   "proposta": "Ver a tabela coletas do banco para os endereços exatos."
+  },
+  {
    "tipo": "melhoria",
    "motor": "tcu",
    "titulo": "Decisões do TCU pediu para ir mais devagar",
@@ -791,6 +800,13 @@
    "titulo": "Educação: 5º bimestre de 2026 ainda não publicado no SIOPE",
    "detalhe": "O prazo de 30 dias depois do bimestre ainda corre.",
    "proposta": "A próxima coleta confere de novo; passado o prazo, vira lacuna."
+  },
+  {
+   "tipo": "falha",
+   "motor": "pncp",
+   "titulo": "Contratos do PNCP não lidos por inteiro em 1 meses",
+   "detalhe": "Meses sem todos os órgãos lidos: 2026-10. Órgãos sem nenhum mês lido: 0 de 32.",
+   "proposta": "A API do PNCP leva cerca de 20 segundos por chamada: rodar de novo só o motor pncp, que continua dos órgãos já conhecidos."
   },
   {
    "tipo": "lacuna",
