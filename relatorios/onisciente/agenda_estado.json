@@ -50,8 +50,8 @@
    "ultimo_sucesso": "2026-11-28T11:31:05+00:00"
   },
   "diaria": {
-   "ultima_tentativa": "2026-11-30T12:02:07+00:00",
-   "inicio": "2026-11-30T11:25:40+00:00",
+   "ultima_tentativa": "2026-12-01T20:23:49+00:00",
+   "inicio": "2026-12-01T19:02:55+00:00",
    "ok": true,
    "erro": null,
    "resumo": {
@@ -64,8 +64,8 @@
        "querido_diario"
       ],
       "modo": "janela",
-      "janela": "2026-10 a 2026-11",
-      "rastreio": "9010434a7e3bc2ce8032692eb2e8040c10894e8ce582aea7be7e03a6422d3208",
+      "janela": "2026-11 a 2026-12",
+      "rastreio": "45d040bb06f9c8176276d3e9aa1f16365d937bda5372124535de40341ac4467a",
       "quebrados": {}
      },
      {
@@ -74,12 +74,12 @@
        "pncp_detalhe"
       ],
       "modo": "continuar",
-      "janela": "2026-10 a 2026-11",
+      "janela": "2026-11 a 2026-12",
       "reaberto": {
-       "janelas_reabertas": 64,
-       "detalhe_reaberto": 224
+       "janelas_reabertas": 32,
+       "detalhe_reaberto": 128
       },
-      "intervalo_do_banco": "2023-11 a 2026-11",
+      "intervalo_do_banco": "2023-11 a 2026-12",
       "quebrados": {}
      },
      {
@@ -87,8 +87,8 @@
        "sancoes"
       ],
       "modo": "janela",
-      "janela": "2026-11 a 2026-11",
-      "rastreio": "5f641b36e28939af822c9c8a4dbe3b7a32b0520e4657bfcf09e1d488b056ba18",
+      "janela": "2026-12 a 2026-12",
+      "rastreio": "b8d27253595f3d2833aaa9396f38ff9e9e68de4edf56a77fc3dc2680ae005e3a",
       "quebrados": {}
      },
      {
@@ -96,13 +96,13 @@
        "execucao_goiania"
       ],
       "modo": "janela",
-      "janela": "2026-10 a 2026-11",
-      "rastreio": "2325f281bc186cd2cea36ebe9e7dd9606ad2a5912335d590e540c3f1801e25b0",
+      "janela": "2026-11 a 2026-12",
+      "rastreio": "395a3a94542bae134db53d632017198bce417576565c5214bbe2cbd554ca9390",
       "quebrados": {}
      }
     ]
    },
-   "ultimo_sucesso": "2026-11-30T12:02:07+00:00"
+   "ultimo_sucesso": "2026-12-01T20:23:49+00:00"
   },
   "parecer": {
    "ultima_tentativa": "2026-11-29T21:58:34+00:00",

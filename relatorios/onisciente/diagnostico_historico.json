@@ -1,6 +1,6 @@
 {
  "intervalo": "2023-11 a 2026-12",
- "rodada": "2026-11-30T11:27:49+00:00",
+ "rodada": "2026-12-01T19:07:38+00:00",
  "meses": [
   "2023-11",
   "2023-12",
@@ -80,12 +80,12 @@
   {
    "motor": "execucao_goiania",
    "nome": "Execução item a item no portal de Goiânia (TransWeb)",
-   "chamadas": 184,
-   "ok": 184,
+   "chamadas": 186,
+   "ok": 186,
    "falhas": 0,
-   "tentativas": 184,
+   "tentativas": 186,
    "http_429": 0,
-   "segundos": 201.1,
+   "segundos": 206.8,
    "erros": {}
   },
   {
@@ -169,42 +169,40 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 1315,
-   "ok": 1314,
-   "falhas": 1,
-   "tentativas": 1369,
+   "chamadas": 1397,
+   "ok": 1397,
+   "falhas": 0,
+   "tentativas": 1450,
    "http_429": 0,
-   "segundos": 25154.0,
-   "erros": {
-    "HTTP 503": 1
-   }
+   "segundos": 27877.9,
+   "erros": {}
   },
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 15903,
-   "ok": 15839,
-   "falhas": 64,
-   "tentativas": 15987,
+   "chamadas": 15989,
+   "ok": 15923,
+   "falhas": 66,
+   "tentativas": 16075,
    "http_429": 0,
-   "segundos": 84674.7,
+   "segundos": 88174.9,
    "erros": {
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-30T08:55:31.830426537-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-30T08:55:31.836965435-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-30T08:55:38.103021689-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-30T08:55:36.952320957-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-11-30T08:55:44.254652523-03:00\",\"status\":\"40": 1
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-01T16:55:45.316178629-03:00\",\"status\":\"40": 1,
+    "TimeoutError: The read operation timed out": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-01T16:59:16.345464347-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-01T16:59:06.613380615-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-01T16:59:40.847341285-03:00\",\"status\":\"40": 1
    }
   },
   {
    "motor": "qd",
    "nome": "Diário Oficial pelo Querido Diário",
-   "chamadas": 74,
-   "ok": 28,
+   "chamadas": 76,
+   "ok": 30,
    "falhas": 46,
-   "tentativas": 49,
+   "tentativas": 51,
    "http_429": 0,
-   "segundos": 401.4,
+   "segundos": 558.1,
    "erros": {
     "não tentado: 6 falhas de rede seguidas nesta fonte": 40,
     "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 6
@@ -213,12 +211,12 @@
   {
    "motor": "sancoes",
    "nome": "Empresas punidas (CEIS e CNEP)",
-   "chamadas": 4,
-   "ok": 4,
+   "chamadas": 6,
+   "ok": 6,
    "falhas": 0,
-   "tentativas": 4,
+   "tentativas": 6,
    "http_429": 0,
-   "segundos": 2.4,
+   "segundos": 2.3,
    "erros": {}
   },
   {
@@ -248,12 +246,12 @@
   {
    "motor": "sileg",
    "nome": "Diário Oficial pelo índice do SILEG",
-   "chamadas": 74,
-   "ok": 74,
+   "chamadas": 76,
+   "ok": 76,
    "falhas": 0,
-   "tentativas": 74,
+   "tentativas": 76,
    "http_429": 0,
-   "segundos": 27.5,
+   "segundos": 54.5,
    "erros": {}
   },
   {
@@ -380,9 +378,9 @@
    32634427.33
   ],
   "repasses_fnas_arquivo": 0,
-  "contratacoes_pncp": 2586,
+  "contratacoes_pncp": 2592,
   "contratos_pncp": [
-   2263,
+   2267,
    61
   ],
   "fontes": [
@@ -729,8 +727,10 @@
    "pncp": "✓"
   },
   "2026-12": {
+   "sileg": "·",
+   "querido_diario": "·",
    "fnas": "·",
-   "pncp": "✗"
+   "pncp": "·"
   }
  },
  "achados": [
@@ -739,13 +739,6 @@
    "motor": "fnas",
    "titulo": "Repasses federais (FNAS): 1 de 5 chamadas falharam",
    "detalhe": "Erro mais comum: planilha do ano não publicada na página do FNAS (1 vezes).",
-   "proposta": "Ver a tabela coletas do banco para os endereços exatos."
-  },
-  {
-   "tipo": "falha",
-   "motor": "pncp",
-   "titulo": "Contratações (PNCP): 1 de 1315 chamadas falharam",
-   "detalhe": "Erro mais comum: HTTP 503 (1 vezes).",
    "proposta": "Ver a tabela coletas do banco para os endereços exatos."
   },
   {
@@ -765,16 +758,23 @@
   {
    "tipo": "falha",
    "motor": "querido_diario",
-   "titulo": "O Querido Diário não respondeu em 24 de 38 meses",
-   "detalhe": "Meses: 2024-11 a 2026-09, 2026-12. Erro: URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011).",
+   "titulo": "O Querido Diário não respondeu em 23 de 38 meses",
+   "detalhe": "Meses: 2024-11 a 2026-09. Erro: URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011).",
    "proposta": "O servidor recusou o aperto de mão TLS (alerta 40), também para o curl e o openssl com TLS 1.2 e 1.3 na mesma máquina: o bloqueio está do lado da fonte, não nas cifras do robô. A outra via fica como principal, e a coleta mensal tenta de novo e avisa quando a fonte voltar."
   },
   {
-   "tipo": "falha",
+   "tipo": "melhoria",
+   "motor": "querido_diario",
+   "titulo": "O Querido Diário não tem edição em 1 meses",
+   "detalhe": "Meses sem nenhuma edição: 2026-12.",
+   "proposta": "Completar esses meses pela outra via do Diário Oficial."
+  },
+  {
+   "tipo": "melhoria",
    "motor": "sileg",
-   "titulo": "O índice do SILEG não respondeu em 1 de 38 meses",
-   "detalhe": "Meses: 2026-12. Erro: não coletado.",
-   "proposta": "Conferir o endereço da API e manter a outra via como reserva."
+   "titulo": "O índice do SILEG não tem edição em 1 meses",
+   "detalhe": "Meses sem nenhuma edição: 2026-12.",
+   "proposta": "Completar esses meses pela outra via do Diário Oficial."
   },
   {
    "tipo": "melhoria",
@@ -805,17 +805,10 @@
    "proposta": "A próxima coleta confere de novo; passado o prazo, vira lacuna."
   },
   {
-   "tipo": "falha",
-   "motor": "pncp",
-   "titulo": "Contratos do PNCP não lidos por inteiro em 2 meses",
-   "detalhe": "Meses sem todos os órgãos lidos: 2026-10, 2026-12. Órgãos sem nenhum mês lido: 0 de 32.",
-   "proposta": "A API do PNCP leva cerca de 20 segundos por chamada: rodar de novo só o motor pncp, que continua dos órgãos já conhecidos."
-  },
-  {
    "tipo": "lacuna",
    "motor": "pncp",
-   "titulo": "Nenhum contrato do Município no PNCP em 5 meses",
-   "detalhe": "Meses: 2023-11 a 2024-03. Órgãos procurados: 32.",
+   "titulo": "Nenhum contrato do Município no PNCP em 6 meses",
+   "detalhe": "Meses: 2023-11 a 2024-03, 2026-12. Órgãos procurados: 32.",
    "proposta": "A Lei 14.133/2021 (art. 94) manda divulgar o contrato no PNCP; confirmar no portal municipal antes de tratar como ausência."
   },
   {
