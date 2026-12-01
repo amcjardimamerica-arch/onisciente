@@ -1,5 +1,5 @@
 {
- "intervalo": "2023-11 a 2026-11",
+ "intervalo": "2023-11 a 2026-12",
  "rodada": "2026-11-30T11:27:49+00:00",
  "meses": [
   "2023-11",
@@ -38,7 +38,8 @@
   "2026-08",
   "2026-09",
   "2026-10",
-  "2026-11"
+  "2026-11",
+  "2026-12"
  ],
  "motores": [
   {
@@ -62,7 +63,7 @@
    "falhas": 0,
    "tentativas": 21,
    "http_429": 0,
-   "segundos": 4.0,
+   "segundos": 2.0,
    "erros": {}
   },
   {
@@ -143,14 +144,14 @@
   {
    "motor": "impedimentos",
    "nome": "Impedimentos (CEPIM e inidôneos do TCU)",
-   "chamadas": 3,
+   "chamadas": 5,
    "ok": 1,
-   "falhas": 2,
-   "tentativas": 3,
+   "falhas": 4,
+   "tentativas": 5,
    "http_429": 0,
-   "segundos": 1.7,
+   "segundos": 2.9,
    "erros": {
-    "HTTP 403: <?xml version=\"1.0\" encoding=\"UTF-8\"?> <Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>": 1,
+    "HTTP 403: <?xml version=\"1.0\" encoding=\"UTF-8\"?> <Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>": 3,
     "HTTP 405: {\"mensagem\":\"Método não suportado na requisição para o endpoint /api/publico/responsaveis-inidoneos-com-paginacao. org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'G": 1
    }
   },
@@ -263,7 +264,7 @@
    "falhas": 0,
    "tentativas": 47,
    "http_429": 0,
-   "segundos": 25.2,
+   "segundos": 23.3,
    "erros": {}
   },
   {
@@ -274,7 +275,7 @@
    "falhas": 0,
    "tentativas": 15,
    "http_429": 0,
-   "segundos": 6.8,
+   "segundos": 7.3,
    "erros": {}
   },
   {
@@ -309,7 +310,7 @@
    "falhas": 6,
    "tentativas": 12,
    "http_429": 0,
-   "segundos": 20.6,
+   "segundos": 20.7,
    "erros": {
     "HTTP 403: <html>\r <head><title>403 Forbidden</title></head>\r <body>\r <center><h1>403 Forbidden</h1></center>\r </body>\r </html>": 6
    }
@@ -317,15 +318,13 @@
   {
    "motor": "tcu",
    "nome": "Decisões do TCU",
-   "chamadas": 6,
-   "ok": 5,
-   "falhas": 1,
-   "tentativas": 9,
-   "http_429": 1,
-   "segundos": 131.5,
-   "erros": {
-    "HTTP 429: <html>\r <head><title>429 Too Many Requests</title></head>\r <body>\r <center><h1>429 Too Many Requests</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>": 1
-   }
+   "chamadas": 2,
+   "ok": 2,
+   "falhas": 0,
+   "tentativas": 2,
+   "http_429": 0,
+   "segundos": 8.5,
+   "erros": {}
   },
   {
    "motor": "tesouro",
@@ -728,6 +727,10 @@
    "querido_diario": "✓",
    "fnas": "·",
    "pncp": "✓"
+  },
+  "2026-12": {
+   "fnas": "·",
+   "pncp": "✗"
   }
  },
  "achados": [
@@ -747,13 +750,6 @@
   },
   {
    "tipo": "melhoria",
-   "motor": "tcu",
-   "titulo": "Decisões do TCU pediu para ir mais devagar",
-   "detalhe": "1 respostas 429 (muitas requisições).",
-   "proposta": "Aumentar a pausa entre chamadas e coletar em janelas menores, todo dia, em vez de tudo de uma vez."
-  },
-  {
-   "tipo": "melhoria",
    "motor": "siconfi",
    "titulo": "O domínio educacao procura o anexo “RREO-Anexo 8”, que não veio do SICONFI",
    "detalhe": "Nenhum período coletado traz um anexo com esse número; a consulta volta vazia e a segunda via do piso fica sem dado. Provavelmente porque esse anexo nasce no SIOPE (educação, FNDE) e não chega à base de dados abertos do SICONFI (a conferir).",
@@ -769,9 +765,16 @@
   {
    "tipo": "falha",
    "motor": "querido_diario",
-   "titulo": "O Querido Diário não respondeu em 23 de 37 meses",
-   "detalhe": "Meses: 2024-11 a 2026-09. Erro: URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011).",
+   "titulo": "O Querido Diário não respondeu em 24 de 38 meses",
+   "detalhe": "Meses: 2024-11 a 2026-09, 2026-12. Erro: URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011).",
    "proposta": "O servidor recusou o aperto de mão TLS (alerta 40), também para o curl e o openssl com TLS 1.2 e 1.3 na mesma máquina: o bloqueio está do lado da fonte, não nas cifras do robô. A outra via fica como principal, e a coleta mensal tenta de novo e avisa quando a fonte voltar."
+  },
+  {
+   "tipo": "falha",
+   "motor": "sileg",
+   "titulo": "O índice do SILEG não respondeu em 1 de 38 meses",
+   "detalhe": "Meses: 2026-12. Erro: não coletado.",
+   "proposta": "Conferir o endereço da API e manter a outra via como reserva."
   },
   {
    "tipo": "melhoria",
@@ -790,8 +793,8 @@
   {
    "tipo": "melhoria",
    "motor": "fnas",
-   "titulo": "Sem repasse federal registrado em 11 meses",
-   "detalhe": "Meses sem nenhuma linha de repasse para o município: 2026-01 a 2026-11.",
+   "titulo": "Sem repasse federal registrado em 12 meses",
+   "detalhe": "Meses sem nenhuma linha de repasse para o município: 2026-01 a 2026-12.",
    "proposta": "Para os meses do ano corrente, usar o Portal da Transparência da União (transferências) como segunda via enquanto a planilha anual não sai."
   },
   {
@@ -804,8 +807,8 @@
   {
    "tipo": "falha",
    "motor": "pncp",
-   "titulo": "Contratos do PNCP não lidos por inteiro em 1 meses",
-   "detalhe": "Meses sem todos os órgãos lidos: 2026-10. Órgãos sem nenhum mês lido: 0 de 32.",
+   "titulo": "Contratos do PNCP não lidos por inteiro em 2 meses",
+   "detalhe": "Meses sem todos os órgãos lidos: 2026-10, 2026-12. Órgãos sem nenhum mês lido: 0 de 32.",
    "proposta": "A API do PNCP leva cerca de 20 segundos por chamada: rodar de novo só o motor pncp, que continua dos órgãos já conhecidos."
   },
   {
@@ -832,8 +835,8 @@
   {
    "tipo": "melhoria",
    "motor": "pareceres",
-   "titulo": "Não há verificação mensal em 27 dos 37 meses",
-   "detalhe": "Meses sem verificação do Cadê o Queijo: 2023-11 a 2025-12, 2026-11.",
+   "titulo": "Não há verificação mensal em 28 dos 38 meses",
+   "detalhe": "Meses sem verificação do Cadê o Queijo: 2023-11 a 2025-12, 2026-11 a 2026-12.",
    "proposta": "Com o banco histórico, refazer as verificações retroativas desses meses (o motor antigo só roda o exercício corrente)."
   },
   {

@@ -113,6 +113,48 @@
     "grupos": []
    },
    "ultimo_sucesso": "2026-11-29T21:58:34+00:00"
+  },
+  "leis": {
+   "ultima_tentativa": "2026-12-01T01:47:19+00:00",
+   "inicio": "2026-12-01T01:43:45+00:00",
+   "ok": true,
+   "erro": null,
+   "resumo": {
+    "rodada": "leis",
+    "quebrados": {},
+    "oficio_normas_itens": 5,
+    "grupos": [
+     {
+      "motores": [
+       "normas"
+      ],
+      "modo": "janela",
+      "janela": "2026-12 a 2026-12",
+      "rastreio": "ac4b9262d41b8507e99b87ae1de5e8a3195f5630433d6e921f363063cc6d7c85",
+      "quebrados": {}
+     },
+     {
+      "motores": [
+       "tcu",
+       "tcm"
+      ],
+      "modo": "janela",
+      "janela": "2026-12 a 2026-12",
+      "rastreio": "993811e817009140df4583c3be7e250e1f1b7fe102452f538fe7001aa67e3ad5",
+      "quebrados": {}
+     },
+     {
+      "motores": [
+       "impedimentos"
+      ],
+      "modo": "janela",
+      "janela": "2026-12 a 2026-12",
+      "rastreio": "f2abcafef3b00396a95cb31af203c48e5d92bc5c1d98953138bf36cf93cb5d24",
+      "quebrados": {}
+     }
+    ]
+   },
+   "ultimo_sucesso": "2026-12-01T01:47:19+00:00"
   }
  }
 }
