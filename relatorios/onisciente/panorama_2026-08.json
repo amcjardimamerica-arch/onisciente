@@ -167,13 +167,13 @@
    {
     "regra": "PISO-SAUDE",
     "titulo": "Aplicação mínima em saúde",
-    "percentual": 18.4104,
+    "percentual": 18.5651,
     "limite": 15.0,
     "situacao": "cumpre",
     "declarado": 18.56,
     "divergencia": false,
     "selo": "verde",
-    "memoria": "Aplicado em ações e serviços públicos de saúde (liquidado até o bimestre): R$ 798.697.125,98, sobre a receita de impostos e transferências refeita pelo RREO: R$ 4.338.290.883,60 (IPTU R$ 934.668.498,42, ISS R$ 1.109.781.504,27, ITBI R$ 261.781.162,58, IRRF R$ 362.677.790,17, cota-parte do ICMS R$ 720.865.743,67, cota-parte do IPVA R$ 337.040.156,46, cota-parte do ITR R$ 147.188,20, IPI-exportação R$ 5.116.412,82, FPM R$ 606.212.427,01 (FPM inteiro do RREO Anexo 3 (as cotas extraordinárias só se separam na DCA))). O SIOPS declara a base de R$ 4.302.151.501,17 e 18.56%. Antes do 6º bimestre é acompanhamento: o mínimo de 15% vale para o ano."
+    "memoria": "Aplicado em ações e serviços públicos de saúde (liquidado até o bimestre): R$ 798.697.125,98, sobre a receita de impostos e transferências refeita pelo RREO: R$ 4.302.151.501,17 (IPTU R$ 934.668.498,42, ISS R$ 1.109.781.504,27, ITBI R$ 261.781.162,58, IRRF R$ 362.677.790,17, cota-parte do ICMS R$ 720.865.743,67, cota-parte do IPVA R$ 337.040.156,46, cota-parte do ITR R$ 147.188,20, IPI-exportação R$ 5.116.412,82, FPM R$ 570.073.044,58 (FPM do RREO Anexo 3 menos as cotas extraordinárias (R$ 36.139.382,43), separadas pela matriz de saldos contábeis)). O SIOPS declara a base de R$ 4.302.151.501,17 e 18.56%. Antes do 6º bimestre é acompanhamento: o mínimo de 15% vale para o ano."
    },
    {
     "regra": "PISO-EDUCACAO",
@@ -349,7 +349,7 @@
      },
      {
       "fonte": "RREO Anexo 3 e DCA, cálculo próprio",
-      "valor": 4338290883.6
+      "valor": 4302151501.17
      }
     ],
     "nota": "confirmado em duas vias independentes"
@@ -2252,7 +2252,9 @@
    "licitacao": {
     "contratacoes_no_escopo": 2592,
     "amparo_nao_lido": 0,
-    "contratos_sem_a_contratacao_no_banco": 65,
+    "contratos_sem_a_contratacao_no_banco": 25,
+    "contratos_de_contratacao_anterior_ao_escopo": 40,
+    "contratos_com_publicacao_exata": 0,
     "despesa_fora_por_natureza": 9939,
     "despesa_processo_anterior_a_2024": 4131,
     "despesa_dispensas_sem_ramo": 508,
@@ -2267,7 +2269,11 @@
      "Dispensa",
      "Inexigibilidade",
      "Pregão - Eletrônico"
-    ]
+    ],
+    "modalidades_pedidas_ao_pncp": 14,
+    "meses_com_todas_as_modalidades": 0,
+    "meses_sem_todas_as_modalidades": 36,
+    "modalidades_recusadas_pelo_pncp": []
    }
   },
   "da_pasta_na_competencia": [

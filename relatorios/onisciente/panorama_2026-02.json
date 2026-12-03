@@ -2087,7 +2087,9 @@
    "licitacao": {
     "contratacoes_no_escopo": 2592,
     "amparo_nao_lido": 0,
-    "contratos_sem_a_contratacao_no_banco": 65,
+    "contratos_sem_a_contratacao_no_banco": 25,
+    "contratos_de_contratacao_anterior_ao_escopo": 40,
+    "contratos_com_publicacao_exata": 0,
     "despesa_fora_por_natureza": 9939,
     "despesa_processo_anterior_a_2024": 4131,
     "despesa_dispensas_sem_ramo": 508,
@@ -2102,7 +2104,11 @@
      "Dispensa",
      "Inexigibilidade",
      "Pregão - Eletrônico"
-    ]
+    ],
+    "modalidades_pedidas_ao_pncp": 14,
+    "meses_com_todas_as_modalidades": 0,
+    "meses_sem_todas_as_modalidades": 36,
+    "modalidades_recusadas_pelo_pncp": []
    }
   },
   "da_pasta_na_competencia": [

@@ -2,27 +2,27 @@
  "competencia": "2026-10",
  "alvo": "Prefeitura de Goiânia",
  "dominio": "Assistência Social",
- "em_uma_frase": "949 indícios: 16 críticos, 509 de gravidade alta, 424 de gravidade média. Integridade da trilha: 27 de 85 pontos medidos (tempestividade sem medida nesta competência). 86 documentos que a lei manda publicar não estão publicados.",
+ "em_uma_frase": "947 indícios: 16 críticos, 507 de gravidade alta, 424 de gravidade média. Integridade da trilha: 27 de 85 pontos medidos (tempestividade sem medida nesta competência). 86 documentos que a lei manda publicar não estão publicados.",
  "contagem": {
   "critica": 16,
-  "alta": 509,
+  "alta": 507,
   "media": 424
  },
  "integridade": {
-  "nota": 26.8,
+  "nota": 27.4,
   "completo": false,
   "pontos_medidos": 85,
-  "nota_maxima": 41.8,
+  "nota_maxima": 42.4,
   "partes": {
    "cobertura": 0.0,
-   "coerencia": 22.56,
+   "coerencia": 23.17,
    "tempestividade": null,
    "vinculo": 4.27,
    "prestacao": 0.0
   },
   "fracoes": {
    "cobertura": 0.0,
-   "coerencia": 0.9024,
+   "coerencia": 0.9268,
    "tempestividade": null,
    "vinculo": 0.427,
    "prestacao": 0.0
@@ -32,7 +32,7 @@
   ],
   "motivos": {
    "cobertura": "R$ 25.792.286,08 liquidados na Assistência Social até o RREO do 5º bimestre de 2026; nenhum real com empenhos, liquidações, pagamentos publicados item a item (conferência do portal em 2026-08-26), então nenhum atravessa as nove estações",
-   "coerencia": "37 de 41 valores publicados em duas vias oficiais do mesmo período (no RGF e no RREO; no SIOPS, no SIOPE e no RREO; no RREO e na matriz de saldos contábeis; no SIAFI e na matriz) dizem o mesmo dentro de 1%",
+   "coerencia": "38 de 41 valores publicados em duas vias oficiais do mesmo período (no RGF e no RREO; no SIOPS, no SIOPE e no RREO; no RREO e na matriz de saldos contábeis; no SIAFI e na matriz) dizem o mesmo dentro de 1%",
    "tempestividade": "as duas leituras do Diário divergem (4 dias lidos pelo motor semanal, 8 edições no índice do SILEG): a leitura falhou em uma delas e a medida não pesa contra o Município",
    "prestacao": "0 de 2 parcerias de 2026 com prestação de contas individualizada publicada e sem saldo por devolver, medidas uma a uma (quadro da seção 6)",
    "vinculo": "38 de 89 entidades com lançamento em 2026 têm contrato, termo ou convênio localizado"
@@ -167,13 +167,13 @@
    {
     "regra": "PISO-SAUDE",
     "titulo": "Aplicação mínima em saúde",
-    "percentual": 17.9067,
+    "percentual": 18.1462,
     "limite": 15.0,
     "situacao": "cumpre",
     "declarado": 18.14,
-    "divergencia": true,
-    "selo": "azul",
-    "memoria": "Aplicado em ações e serviços públicos de saúde (liquidado até o bimestre): R$ 987.991.750,65, sobre a receita de impostos e transferências refeita pelo RREO: R$ 5.517.427.041,03 (IPTU R$ 1.055.017.248,10, ISS R$ 1.397.503.790,94, ITBI R$ 321.493.908,68, IRRF R$ 469.823.707,61, cota-parte do ICMS R$ 910.096.950,90, cota-parte do IPVA R$ 600.049.216,12, cota-parte do ITR R$ 702.687,12, IPI-exportação R$ 6.498.979,41, FPM R$ 756.240.552,15 (FPM inteiro do RREO Anexo 3 (as cotas extraordinárias só se separam na DCA))). O SIOPS declara a base de R$ 5.444.618.555,46 e 18.14%. Antes do 6º bimestre é acompanhamento: o mínimo de 15% vale para o ano."
+    "divergencia": false,
+    "selo": "verde",
+    "memoria": "Aplicado em ações e serviços públicos de saúde (liquidado até o bimestre): R$ 987.991.750,65, sobre a receita de impostos e transferências refeita pelo RREO: R$ 5.444.618.555,46 (IPTU R$ 1.055.017.248,10, ISS R$ 1.397.503.790,94, ITBI R$ 321.493.908,68, IRRF R$ 469.823.707,61, cota-parte do ICMS R$ 910.096.950,90, cota-parte do IPVA R$ 600.049.216,12, cota-parte do ITR R$ 702.687,12, IPI-exportação R$ 6.498.979,41, FPM R$ 683.432.066,58 (FPM do RREO Anexo 3 menos as cotas extraordinárias (R$ 72.808.485,57), separadas pela matriz de saldos contábeis)). O SIOPS declara a base de R$ 5.444.618.555,46 e 18.14%. Antes do 6º bimestre é acompanhamento: o mínimo de 15% vale para o ano."
    },
    {
     "regra": "PISO-EDUCACAO",
@@ -339,8 +339,8 @@
    {
     "titulo": "Receita da base da saúde (5º bimestre de 2026)",
     "referencia": "SIOPS, 5º bimestre de 2026, homologado em 26/11/26 09:59:34; RREO do 5º bimestre de 2026",
-    "selo": "azul",
-    "divergencia": true,
+    "selo": "verde",
+    "divergencia": false,
     "entre_demonstrativos": true,
     "vias": [
      {
@@ -349,10 +349,10 @@
      },
      {
       "fonte": "RREO Anexo 3 e DCA, cálculo próprio",
-      "valor": 5517427041.03
+      "valor": 5444618555.46
      }
     ],
-    "nota": "as vias divergem; o selo cai para azul e a divergência vira indício"
+    "nota": "confirmado em duas vias independentes"
    },
    {
     "titulo": "Despesa liquidada com saúde (5º bimestre de 2026)",
@@ -2263,7 +2263,9 @@
    "licitacao": {
     "contratacoes_no_escopo": 2592,
     "amparo_nao_lido": 0,
-    "contratos_sem_a_contratacao_no_banco": 65,
+    "contratos_sem_a_contratacao_no_banco": 25,
+    "contratos_de_contratacao_anterior_ao_escopo": 40,
+    "contratos_com_publicacao_exata": 0,
     "despesa_fora_por_natureza": 9939,
     "despesa_processo_anterior_a_2024": 4131,
     "despesa_dispensas_sem_ramo": 508,
@@ -2278,7 +2280,11 @@
      "Dispensa",
      "Inexigibilidade",
      "Pregão - Eletrônico"
-    ]
+    ],
+    "modalidades_pedidas_ao_pncp": 14,
+    "meses_com_todas_as_modalidades": 0,
+    "meses_sem_todas_as_modalidades": 36,
+    "modalidades_recusadas_pelo_pncp": []
    }
   },
   "da_pasta_na_competencia": [
@@ -62764,29 +62770,6 @@
    }
   },
   {
-   "codigo": "PISO-DIV-PISO-SAUDE-2026-10",
-   "familia": "PISO",
-   "titulo": "Aplicação mínima em saúde: o declarado diverge do cálculo próprio",
-   "gravidade": "alta",
-   "como_deveria": "O percentual declarado deve bater com o calculado a partir da execução publicada, dentro da tolerância do mapa legal.",
-   "norma": "LC 101/2000, arts. 48 e 52",
-   "como_esta": "Cálculo próprio a partir da trilha: 17.91%. Declarado por o Município: 18.14%.",
-   "verificacao": "CONFIRMADO",
-   "providencia": "Pedir a conciliação entre o demonstrativo declarado e a execução.",
-   "caso_semelhante": "",
-   "dados": [],
-   "custodia": [],
-   "competencia": "2026-10",
-   "origem": "onisciente",
-   "observacao": "Aplicado em ações e serviços públicos de saúde (liquidado até o bimestre): R$ 987.991.750,65, sobre a receita de impostos e transferências refeita pelo RREO: R$ 5.517.427.041,03 (IPTU R$ 1.055.017.248,10, ISS R$ 1.397.503.790,94, ITBI R$ 321.493.908,68, IRRF R$ 469.823.707,61, cota-parte do ICMS R$ 910.096.950,90, cota-parte do IPVA R$ 600.049.216,12, cota-parte do ITR R$ 702.687,12, IPI-exportação R$ 6.498.979,41, FPM R$ 756.240.552,15 (FPM inteiro do RREO Anexo 3 (as cotas extraordinárias só se separam na DCA))). O SIOPS declara a base de R$ 5.444.618.555,46 e 18.14%. Antes do 6º bimestre é acompanhamento: o mínimo de 15% vale para o ano. Fonte: SIOPS, 5º bimestre de 2026, homologado em 26/11/26 09:59:34; RREO Anexos 2 e 3.",
-   "apoio": [],
-   "rastreio": {
-    "hash_achado": "c23be4d56e4e4fc07ad3ff49f2132f4b80cc485cc10216b9d6486a6e9b1e20a5",
-    "hash_apoio": "",
-    "apoio": []
-   }
-  },
-  {
    "codigo": "VIAS-PERCENTUAL-DO-FUNDEB-NOS-PROFI-2026-10",
    "familia": "PISO",
    "titulo": "Percentual do FUNDEB nos profissionais (4º bimestre de 2026): os demonstrativos divergem",
@@ -62805,29 +62788,6 @@
    "apoio": [],
    "rastreio": {
     "hash_achado": "c918e5064882935047a7fe23e15867cb7f1fffe58cef0637f267a137e8e3fb59",
-    "hash_apoio": "",
-    "apoio": []
-   }
-  },
-  {
-   "codigo": "VIAS-RECEITA-DA-BASE-DA-SAUDE-5O-BI-2026-10",
-   "familia": "PISO",
-   "titulo": "Receita da base da saúde (5º bimestre de 2026): os demonstrativos divergem",
-   "gravidade": "alta",
-   "como_deveria": "O mesmo valor publicado em dois demonstrativos do mesmo período deve ser igual.",
-   "norma": "LC 141/2012, arts. 7º e 32",
-   "como_esta": "SIOPS, 5º bimestre de 2026, homologado em 26/11/26 09:59:34; RREO do 5º bimestre de 2026. SIOPS, linha III: R$ 5.444.618.555,46; RREO Anexo 3 e DCA, cálculo próprio: R$ 5.517.427.041,03.",
-   "verificacao": "INDICIARIO",
-   "providencia": "Pedir a conciliação entre os dois demonstrativos e a retificação no SICONFI.",
-   "caso_semelhante": "",
-   "dados": [],
-   "custodia": [],
-   "competencia": "2026-10",
-   "origem": "onisciente",
-   "observacao": "",
-   "apoio": [],
-   "rastreio": {
-    "hash_achado": "10db168ed2c2664bb38edcc358a6ad963cd63ec1e6b2be6299da5e8616c12f5b",
     "hash_apoio": "",
     "apoio": []
    }
