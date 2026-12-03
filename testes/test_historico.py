@@ -340,9 +340,14 @@ def test_pncp_somado_continua_de_onde_parou(tmp_path):
     banco = historico.Banco(tmp_path / "h.db")
     ctx = historico.Contexto(banco, ["2026-10", "2026-11"], date(2026, 11, 26),
                              ler_url=pncp, dormir=lambda s: None, pausa=0)
+    # 03/12/2026 (frente M): um banco em dia tem também as marcas da ampliação (todas as modalidades e a data exata
+    # dos contratos); a primeira rodada sobre um banco sem elas fica em testes/test_modalidades_pncp.py.
     anterior = {"janelas": [{"cnpj": "1", "meses": ["2026-10", "2026-11"], "lida": True},
                             {"cnpj": "2", "meses": ["2026-10"], "lida": False}],
-                "procura": ["2026-10", "2026-11"]}
+                "procura": ["2026-10", "2026-11"],
+                "procura_modalidades": [f"{m} m{c}" for m in ("2026-10", "2026-11")
+                                        for c in historico._modalidades.NOVAS],
+                "janelas_datas": ["1 2026-10", "1 2026-11"]}
     historico.motor_pncp(ctx, 5208707, "Goiânia", {"1": "", "2": ""}, anterior)
     assert ("1", "20261101") in pedidos and ("1", "20261001") not in pedidos  # só o mês corrente
     assert ("2", "20261001") in pedidos                                        # o que faltou

@@ -327,6 +327,12 @@ def reabrir_meses(banco: historico.Banco, meses_reabertos: list[str]) -> dict[st
     procura = _meta_json(banco, "pncp_procura", None)
     if procura is not None:
         _guardar_meta(banco, "pncp_procura", [m for m in procura if m not in meses_set])
+    # As marcas da ampliação de 03/12/2026: as modalidades novas ("AAAA-MM mN") e a data exata dos contratos
+    # ("CNPJ AAAA-MM") dos meses reabertos voltam a ser lidas com eles.
+    for chave, posicao in (("pncp_procura_modalidades", 0), ("pncp_janelas_datas", -1)):
+        marcas = _meta_json(banco, chave, None)
+        if marcas is not None:
+            _guardar_meta(banco, chave, [k for k in marcas if str(k).split(" ")[posicao] not in meses_set])
     lidos = _meta_json(banco, "pncp_detalhe_lidos", None)
     reabertos = 0
     if lidos is not None:

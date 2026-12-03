@@ -1080,7 +1080,8 @@ def licitacao(ctx: Contexto) -> dict:
                        sha256=x["custodia"][0].get("sha256", ""), quando=x["custodia"][0].get("coletado_em", ""))
              if x["custodia"] else og.pncp(o, x["orgao_cnpj"], x["mes"], x["orgao"]))
         atrasos.append([x["contrato"], x["orgao_cnpj"], limpa(x["fornecedor"], 90), documento_publico(x["fornecedor_ni"]),
-                        N(x["valor"], k), x["assinatura"], x["mes"], x["atraso"], x["prazo"], x["modalidade"]])
+                        N(x["valor"], k), x["assinatura"], x["mes"], x["atraso"], x["prazo"], x["modalidade"],
+                        x.get("publicacao") or ""])
     cob = {k: v for k, v in r.cobertura.items() if isinstance(v, (int, str, list))}
     return {"desde": r.desde, "anos": sorted({x[0] for x in pncp} | {x[0] for x in portal}),
             "ordem": list(lic.ORDEM), "na_lei": lic.NA_LEI, "licitacoes": list(lic.LICITACOES),

@@ -113,6 +113,11 @@ REGRAS: tuple[Regra, ...] = (
           "nota fiscal de contrato publicado no PNCP antes do escopo"),
     Regra("pncp_nf_itens", "contrato_id IN (SELECT pncp_id FROM contratos_pncp WHERE mes < {mes})",
           "item de nota fiscal de contrato publicado no PNCP antes do escopo"),
+    # 03/12/2026 (frente M, todas as modalidades e a data exata): as datas seguem a compra e o contrato.
+    Regra("pncp_contratacoes_datas", "compra_id IN (SELECT pncp_id FROM contratacoes_pncp WHERE mes < {mes})",
+          "datas (publicação, propostas, instrumento) de compra publicada no PNCP antes do escopo"),
+    Regra("pncp_contratos_datas", "contrato_id IN (SELECT pncp_id FROM contratos_pncp WHERE mes < {mes})",
+          "data exata da publicação de contrato publicado no PNCP antes do escopo"),
     Regra("contratacoes_pncp", "mes < {mes}", "compra publicada no PNCP antes do escopo"),
     Regra("contratos_pncp", "mes < {mes}", "contrato publicado no PNCP antes do escopo (a assinatura anterior de "
           "um contrato publicado no escopo é atributo e fica)"),
@@ -160,7 +165,7 @@ FRONTEIRA: tuple[Regra, ...] = (
 
 # Chaves de ``meta`` que guardam meses lidos (ou chaves com mês, ano ou semestre): perdem os anteriores.
 META_DE_PERIODOS = ("tesouro_meses", "transferencias_meses", "fnas_do_arquivo", "pncp_janelas", "pncp_procura",
-                    "pncp_detalhe_lidos")
+                    "pncp_detalhe_lidos", "pncp_procura_modalidades", "pncp_janelas_datas")
 _PERIODO = re.compile(r"^(\d{4})(-\d{2}|-[12])?$")
 
 

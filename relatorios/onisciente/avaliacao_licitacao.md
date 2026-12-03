@@ -89,11 +89,16 @@ a tela a dois cliques, o mapa legal, a proposta de requisitos e um teste no banc
 
 **O que os dados ainda não sustentam**
 
-* O PNCP é lido em quatro modalidades (`historico.py`, linhas 72 a 77); concurso, leilão, diálogo competitivo,
-  credenciamento e as presenciais não entram, e 65 contratos de 2024 em diante apontam para contratação fora do
-  banco (sem ela não se sabe o prazo do art. 94).
-* O banco guarda só o mês da publicação do contrato (`historico._pncp_contratos`): o atraso medido é o menor
-  possível. O edital e a data de abertura da contratação não são guardados: a "contratação sem edital" fica de fora.
+* Atualização da frente M (03/12/2026): o coletor do PNCP passou a pedir todas as modalidades da tabela de domínio
+  do PNCP (`onisciente/pncp_modalidades.py`, códigos 1 a 14), com marca própria no meta
+  (`pncp_procura_modalidades`), e a guardar a data exata da publicação do contrato (`pncp_contratos_datas`) e as
+  datas da contratação com o instrumento convocatório (`pncp_contratacoes_datas`). O banco ganha esses dados nas
+  rodadas com rede depois da implantação, continuando de onde parar: até lá, os 65 contratos de 2024 em diante que
+  apontam para contratação fora do banco continuam sem o prazo do art. 94, e o atraso dos contratos lidos antes
+  segue medido pelo mês (o menor possível). A cobertura da tela diz quantos meses já foram procurados em todas as
+  modalidades e quantos contratos já têm a data exata.
+* A "contratação sem edital" ainda não vira alerta: pede a procura completa de todas as modalidades (para que a
+  ausência da contratação no PNCP seja ausência e não falta de coleta), e os documentos do edital não são baixados.
 * O portal não diz o inciso da dispensa: a dispensa que sozinha passa do limite não entra no fracionamento.
 * 12 dos 29 órgãos do portal não casam com um CNPJ do PNCP (a Educação paga pelo fundo, a Assistência por outra
   pasta): para eles o cruzamento procura o fornecedor em qualquer órgão, e o recorte por secretaria não os mostra.

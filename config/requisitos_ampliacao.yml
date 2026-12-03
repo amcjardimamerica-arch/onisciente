@@ -393,12 +393,15 @@
   bloco: 'L: licitação e modalidade, 03/12/2026'
   requisito: Contratação sem edital ou aviso publicado, e a data exata da publicação do contrato.
   situacao: parcial
-  evidencia: a licitação declarada no empenho e ausente do PNCP já vira alerta (PRC-LIC02); o atraso do contrato é medido
-    pelo menor possível.
-  falta: O banco guarda só o mês da publicação do contrato (historico._pncp_contratos, mes = dataPublicacaoPncp[:7]) e não
-    guarda o edital nem a data de abertura da contratação; guardar a data inteira e os documentos da contratação pede mudar
-    o motor do PNCP.
-  trava: testes/test_licitacao.py::test_licitacao_e_contrato_sem_publicacao_no_pncp
+  evidencia: 'frente M, 03/12/2026: o motor do PNCP guarda a data exata da publicação de cada contrato e a contratação
+    de que nasceu (pncp_contratos_datas, da listagem de contratos) e as datas da contratação (publicação, abertura e
+    encerramento das propostas) com o instrumento convocatório, edital ou aviso (pncp_contratacoes_datas); o art. 94 é
+    medido pela data exata quando o banco a tem e pelo mês sem ela (licitacao._publicacao). A licitação declarada no
+    empenho e ausente do PNCP já vira alerta (PRC-LIC02).'
+  falta: 'O alerta de contratação sem edital ou aviso: o contrato cuja contratação não aparece no PNCP depois de
+    procurados todos os meses em todas as modalidades (a procura das modalidades novas e a releitura dos contratos com a
+    data exata correm nas rodadas com rede depois da implantação); os documentos do edital não são baixados.'
+  trava: testes/test_modalidades_pncp.py::test_art_94_usa_a_data_exata_quando_o_banco_a_tem
 - id: 259
   bloco: 'L: licitação e modalidade, 03/12/2026'
   requisito: Modalidade incompatível com o valor ou o objeto (convite, tomada de preços ou RDC depois de 2023; pregão para
@@ -420,10 +423,14 @@
   bloco: 'L: licitação e modalidade, 03/12/2026'
   requisito: Ler no PNCP todas as modalidades (concurso, leilão, diálogo competitivo, credenciamento, pregão e concorrência
     presenciais), não só as quatro de hoje.
-  situacao: parcial
-  evidencia: a tela mostra as modalidades lidas e a cobertura conta os contratos cuja contratação não está no banco.
-  falta: historico.py, MODALIDADES_DESCOBERTA = (6, 8, 9, 4); ampliar pede uma chave nova de meta para a procura, porque os
-    meses já feitos são pulados, e uma rodada de coleta com rede.
+  situacao: cumprido
+  evidencia: 'frente M, 03/12/2026: historico._pncp_descobrir pede ao PNCP todos os códigos da tabela de domínio dele
+    (onisciente/pncp_modalidades.py, 1 a 14), com a marca nova pncp_procura_modalidades no meta: a primeira rodada
+    depois da implantação pede só as modalidades novas nos meses já lidos, continua de onde parar nas seguintes e
+    relê o mês corrente e os reabertos em todas; um código que o PNCP recusa fica registrado e não prende a procura.
+    A cobertura da tela diz quantos meses do escopo já foram procurados em todas.'
+  falta: ''
+  trava: testes/test_modalidades_pncp.py::test_procura_pede_todos_os_codigos_da_tabela
 - id: 262
   bloco: 'L: licitação e modalidade, 03/12/2026'
   requisito: Cada alerta é indício, nunca acusação, com como deveria ser, a norma, a providência, a fonte e o hash, no padrão

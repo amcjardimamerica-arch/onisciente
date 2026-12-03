@@ -29,6 +29,7 @@ from typing import Callable
 from urllib.parse import urlencode
 
 from . import RAIZ, partes, rastreio
+from . import pncp_modalidades as _modalidades
 from .coletores import base, goiania_transweb, msc, siope, siops, transparencia
 from .nucleo.custodia import impressao
 
@@ -69,12 +70,14 @@ ANEXOS_GUARDADOS = {
     "RGF": re.compile(r"anexo 0?[1-6]$"),
     "DCA": re.compile(r"anexo i-(c|d|e)$"),
 }
-# Modalidades do PNCP usadas para descobrir os órgãos municipais
-# (6 pregão eletrônico, 8 dispensa, 9 inexigibilidade, 4 concorrência eletrônica).
-MODALIDADES_DESCOBERTA = (6, 8, 9, 4)
+# Modalidades do PNCP lidas na procura das contratações do Município. A tabela está num lugar só,
+# ``onisciente/pncp_modalidades.py``, com a fonte (a tabela de domínio do PNCP). Até 03/12/2026 eram só quatro
+# (6 pregão eletrônico, 8 dispensa, 9 inexigibilidade, 4 concorrência eletrônica); a ampliação para todas
+# (pedido da titular de 01/12/2026, a modalidade de cada contratação) lê as demais com marca própria no meta
+# (``pncp_procura_modalidades``), sem refazer as quatro já lidas (``pncp_procura``).
+MODALIDADES_DESCOBERTA = _modalidades.TODAS
 # Nome que a listagem do PNCP devolve → código que ela recebe.
-MODALIDADE_CODIGO = {"Pregão - Eletrônico": 6, "Dispensa": 8, "Inexigibilidade": 9,
-                     "Concorrência - Eletrônica": 4}
+MODALIDADE_CODIGO = _modalidades.CODIGO
 
 
 # --- Calendário ---------------------------------------------------------------------
@@ -188,6 +191,11 @@ CREATE TABLE IF NOT EXISTS externos_periodos (fonte TEXT, exercicio INTEGER, per
     homologado TEXT, situacao TEXT, linhas INTEGER, erro TEXT);
 CREATE TABLE IF NOT EXISTS externos_itens (fonte TEXT, exercicio INTEGER, periodo INTEGER, quadro INTEGER,
     titulo_quadro TEXT, ordem INTEGER, rotulo TEXT, coluna INTEGER, valor REAL);
+CREATE TABLE IF NOT EXISTS pncp_contratacoes_datas (compra_id TEXT PRIMARY KEY, modalidade_id INTEGER,
+    modalidade TEXT, instrumento TEXT, data_publicacao TEXT, data_abertura_proposta TEXT,
+    data_encerramento_proposta TEXT, data_inclusao TEXT, data_atualizacao TEXT);
+CREATE TABLE IF NOT EXISTS pncp_contratos_datas (contrato_id TEXT PRIMARY KEY, compra_id TEXT, data_publicacao TEXT,
+    data_assinatura TEXT, data_atualizacao TEXT);
 CREATE TABLE IF NOT EXISTS pncp_amparos (compra_id TEXT PRIMARY KEY, codigo INTEGER, nome TEXT, descricao TEXT,
     srp INTEGER, processo TEXT, modo_disputa TEXT, data_publicacao TEXT, valor_estimado REAL, valor_homologado REAL);
 CREATE TABLE IF NOT EXISTS pncp_itens (compra_id TEXT, numero_item INTEGER, orgao_cnpj TEXT, unidade TEXT,
@@ -223,7 +231,9 @@ TABELAS_DO_MOTOR = {
     "sileg": [("coletas", "motor = 'sileg'"), ("diario_oficial_mes", "fonte = 'sileg'")],
     "fnas": [("coletas", "motor = 'fnas'"), ("repasses_fnas", ""), ("meta", "chave = 'fnas_do_arquivo'")],
     "pncp": [("coletas", "motor = 'pncp'"), ("contratacoes_pncp", ""), ("contratos_pncp", ""),
-             ("meta", "chave IN ('pncp_orgaos', 'pncp_janelas', 'pncp_procura')")],
+             ("pncp_contratacoes_datas", ""), ("pncp_contratos_datas", ""),
+             ("meta", "chave IN ('pncp_orgaos', 'pncp_janelas', 'pncp_procura', 'pncp_procura_modalidades', "
+                      "'pncp_janelas_datas', 'pncp_modalidades_recusadas')")],
     "fontes": [("coletas", "motor = 'fontes'"), ("fontes", "")],
     "siope": [("coletas", "motor = 'siope'"), ("externos_periodos", "fonte = 'SIOPE'"),
               ("externos_itens", "fonte = 'SIOPE'")],
@@ -890,7 +900,11 @@ def _janelas_anuais(lista_meses: list[str]) -> list[list[str]]:
 
 
 def _pncp_contratos(ctx: Contexto, cnpj: str, nome: str, janela: list[str]) -> bool:
-    """Lê os contratos de um órgão numa janela de meses; devolve se a janela foi lida inteira."""
+    """Lê os contratos de um órgão numa janela de meses; devolve se a janela foi lida inteira.
+
+    Além da linha de ``contratos_pncp`` (como sempre, com o mês da publicação), cada contrato deixa em
+    ``pncp_contratos_datas`` a data da publicação como a listagem publica (dia e hora) e a contratação de que
+    nasceu (``numeroControlePncpCompra``): o art. 94 passa a ser medido pela data exata."""
     d1 = f"{janela[0].replace('-', '')}01"
     d2 = fim_do_mes(janela[-1]).strftime("%Y%m%d")
     rotulo = janela[0] if len(janela) == 1 else f"{janela[0]} a {janela[-1]}"
@@ -919,58 +933,132 @@ def _pncp_contratos(ctx: Contexto, cnpj: str, nome: str, janela: list[str]) -> b
                 "objeto": c.get("objetoContrato") or "",
                 "valor_global": c.get("valorGlobal"),
                 "da_pasta": int(any(t in tudo for t in TERMOS_PASTA))})
+            if c.get("numeroControlePNCP"):
+                ctx.banco.inserir("pncp_contratos_datas", {
+                    "contrato_id": c.get("numeroControlePNCP"),
+                    "compra_id": c.get("numeroControlePncpCompra") or c.get("numeroControlePNCPCompra"),
+                    "data_publicacao": c.get("dataPublicacaoPncp"), "data_assinatura": c.get("dataAssinatura"),
+                    "data_atualizacao": c.get("dataAtualizacao")})
         if pagina >= int(dados.get("totalPaginas") or 1):
             return True
     return False                              # mais de 50 páginas: a janela ficou incompleta
 
 
-def _pncp_descobrir(ctx: Contexto, ibge: int, municipio: str, orgaos: dict[str, str],
-                    feitos: list[str] | None = None) -> None:
-    """Contratações publicadas com o código IBGE: guardadas, e os órgãos novos anotados.
+def _recusa_do_codigo(leitura: base.Leitura) -> bool:
+    """A fonte respondeu e recusou o pedido (4xx que não é "devagar" nem "nenhum registro"): para um código de
+    modalidade fora das quatro de sempre, é a fonte dizendo que não conhece o código, não falha de rede."""
+    return (leitura.http is not None and 400 <= leitura.http < 500 and leitura.http != 429
+            and not _nenhum_registro(leitura))
 
-    ``feitos`` recebe os meses procurados por inteiro; os que já estão nela são pulados.
+
+def _pncp_contratacoes_do_mes(ctx: Contexto, ibge: int, municipio: str, orgaos: dict[str, str], mes: str,
+                              modalidade: int) -> tuple[str, str]:
+    """As contratações de uma modalidade publicadas no mês com o código IBGE. Devolve a situação (``lida``,
+    ``falha`` ou ``recusada``, quando a fonte recusa o código) e, na recusa, o erro."""
+    d1, d2 = f"{mes.replace('-', '')}01", fim_do_mes(mes).strftime("%Y%m%d")
+    for pagina in range(1, 21):
+        params = {"dataInicial": d1, "dataFinal": d2, "codigoModalidadeContratacao": modalidade,
+                  "codigoMunicipioIbge": ibge, "pagina": pagina, "tamanhoPagina": 50}
+        leitura = ctx.ler("pncp", f"contratacoes m{modalidade}",
+                          PNCP + "contratacoes/publicacao?" + urlencode(params), mes=mes)
+        if leitura.http == 204 or _nenhum_registro(leitura):
+            return "lida", ""
+        dados = _json(leitura) if leitura.ok else None
+        if not isinstance(dados, dict):
+            if pagina == 1 and modalidade not in _modalidades.ORIGINAIS and _recusa_do_codigo(leitura):
+                return "recusada", (leitura.erro or f"HTTP {leitura.http}")[:200]
+            return "falha", ""
+        for c in dados.get("data") or []:
+            org = c.get("orgaoEntidade") or {}
+            if not _e_municipal(org, municipio):
+                continue
+            cnpj = str(org.get("cnpj") or "")
+            if not orgaos.get(cnpj):
+                orgaos[cnpj] = org.get("razaoSocial") or ""
+            pid = c.get("numeroControlePNCP")
+            ctx.banco.inserir("contratacoes_pncp", {
+                "pncp_id": pid, "mes": mes,
+                "modalidade": c.get("modalidadeNome"), "orgao_cnpj": cnpj,
+                "orgao": org.get("razaoSocial"), "esfera": org.get("esferaId"),
+                "unidade": (c.get("unidadeOrgao") or {}).get("nomeUnidade"),
+                "objeto": c.get("objetoCompra") or "",
+                "valor_estimado": c.get("valorTotalEstimado"),
+                "valor_homologado": c.get("valorTotalHomologado"),
+                "situacao": c.get("situacaoCompraNome")})
+            if pid:
+                # As datas da contratação como a listagem publica (sem tocar nelas): a publicação, a abertura e o
+                # encerramento das propostas e o instrumento convocatório (edital, aviso ou ato da contratação
+                # direta). Uma modalidade fora da tabela fica como veio (o código publicado, ou nenhum).
+                ctx.banco.inserir("pncp_contratacoes_datas", {
+                    "compra_id": pid,
+                    "modalidade_id": _modalidades.codigo(c.get("modalidadeNome"), c.get("modalidadeId")),
+                    "modalidade": c.get("modalidadeNome"),
+                    "instrumento": c.get("tipoInstrumentoConvocatorioNome"),
+                    "data_publicacao": c.get("dataPublicacaoPncp"),
+                    "data_abertura_proposta": c.get("dataAberturaProposta"),
+                    "data_encerramento_proposta": c.get("dataEncerramentoProposta"),
+                    "data_inclusao": c.get("dataInclusao"), "data_atualizacao": c.get("dataAtualizacao")})
+            if c.get("amparoLegal") and pid:
+                _guardar_amparo(ctx, pid, c)   # já vem na listagem
+        if pagina >= int(dados.get("totalPaginas") or 1):
+            return "lida", ""
+    return "falha", ""                        # mais de 20 páginas: o mês ficou incompleto
+
+
+def _sem_vez(ctx: Contexto, motor: str = "pncp") -> bool:
+    """O motor já não tem tempo nem chamadas nesta rodada: o que é só ampliação (as modalidades novas, a data
+    exata dos contratos já lidos) para aqui, em vez de anotar centenas de leituras "não tentado"."""
+    limite = ctx.limites.get(motor)
+    return _tempo_acabou(ctx) or (limite is not None and ctx.gastos.get(motor, 0) >= limite)
+
+
+def _pncp_descobrir(ctx: Contexto, ibge: int, municipio: str, orgaos: dict[str, str],
+                    feitos: list[str] | None = None, feitas: list[str] | None = None,
+                    recusadas: dict | None = None) -> None:
+    """Contratações publicadas com o código IBGE, em todas as modalidades do PNCP: guardadas, e os órgãos
+    novos anotados.
+
+    ``feitos`` recebe os meses em que as quatro modalidades de sempre (``pncp_modalidades.ORIGINAIS``) foram
+    procuradas por inteiro (a marca ``pncp_procura``, como antes); ``feitas``, cada modalidade nova procurada por
+    inteiro num mês (``"AAAA-MM mN"``, a marca ``pncp_procura_modalidades``). O que já está numa delas é pulado:
+    a primeira rodada depois da ampliação pede só as modalidades novas nos meses já feitos.
+
+    Um código novo que a fonte recusa (``recusadas``) não prende a procura: o mês dá a modalidade por
+    procurada (a fonte respondeu) e o código não é pedido de novo na rodada; na próxima, o mês que ainda
+    precisar dele pergunta outra vez.
     """
     feitos = feitos if feitos is not None else []
+    feitas = feitas if feitas is not None else []
+    recusadas = recusadas if recusadas is not None else {}
+    ja = set(feitas)
+    recusadas_agora: set[int] = set()
     for mes in ctx.meses:
-        if mes in feitos:
+        originais_feitos = mes in feitos
+        pedir = [m for m in MODALIDADES_DESCOBERTA
+                 if (not originais_feitos if m in _modalidades.ORIGINAIS else f"{mes} m{m}" not in ja)]
+        if not pedir:
             continue
-        d1, d2 = f"{mes.replace('-', '')}01", fim_do_mes(mes).strftime("%Y%m%d")
         inteiro = True
-        for modalidade in MODALIDADES_DESCOBERTA:
-            for pagina in range(1, 21):
-                params = {"dataInicial": d1, "dataFinal": d2, "codigoModalidadeContratacao": modalidade,
-                          "codigoMunicipioIbge": ibge, "pagina": pagina, "tamanhoPagina": 50}
-                leitura = ctx.ler("pncp", f"contratacoes m{modalidade}",
-                                  PNCP + "contratacoes/publicacao?" + urlencode(params), mes=mes)
-                if leitura.http == 204:
-                    break
-                dados = _json(leitura) if leitura.ok else None
-                if not dados:
-                    inteiro = False
-                    break
-                for c in dados.get("data") or []:
-                    org = c.get("orgaoEntidade") or {}
-                    if not _e_municipal(org, municipio):
-                        continue
-                    cnpj = str(org.get("cnpj") or "")
-                    if not orgaos.get(cnpj):
-                        orgaos[cnpj] = org.get("razaoSocial") or ""
-                    ctx.banco.inserir("contratacoes_pncp", {
-                        "pncp_id": c.get("numeroControlePNCP"), "mes": mes,
-                        "modalidade": c.get("modalidadeNome"), "orgao_cnpj": cnpj,
-                        "orgao": org.get("razaoSocial"), "esfera": org.get("esferaId"),
-                        "unidade": (c.get("unidadeOrgao") or {}).get("nomeUnidade"),
-                        "objeto": c.get("objetoCompra") or "",
-                        "valor_estimado": c.get("valorTotalEstimado"),
-                        "valor_homologado": c.get("valorTotalHomologado"),
-                        "situacao": c.get("situacaoCompraNome")})
-                    if c.get("amparoLegal") and c.get("numeroControlePNCP"):
-                        _guardar_amparo(ctx, c.get("numeroControlePNCP"), c)   # já vem na listagem
-                if pagina >= int(dados.get("totalPaginas") or 1):
-                    break
+        for modalidade in pedir:
+            if modalidade not in _modalidades.ORIGINAIS and _sem_vez(ctx):
+                continue                      # sem tempo ou sem chamadas: fica para a próxima rodada, sem anotar
+            if modalidade in recusadas_agora:
+                situacao, erro = "recusada", ""
             else:
-                inteiro = False               # mais de 20 páginas: o mês ficou incompleto
-        if inteiro:
+                situacao, erro = _pncp_contratacoes_do_mes(ctx, ibge, municipio, orgaos, mes, modalidade)
+            if situacao == "recusada":
+                if modalidade not in recusadas_agora:
+                    recusadas[str(modalidade)] = {"nome": _modalidades.MODALIDADES.get(modalidade, ""),
+                                                  "mes": mes, "erro": erro, "dia": ctx.hoje.isoformat()}
+                recusadas_agora.add(modalidade)
+            elif situacao == "lida":
+                recusadas.pop(str(modalidade), None)
+            if modalidade in _modalidades.ORIGINAIS:
+                inteiro = inteiro and situacao == "lida"
+            elif situacao in ("lida", "recusada"):
+                feitas.append(f"{mes} m{modalidade}")
+                ja.add(f"{mes} m{modalidade}")
+        if not originais_feitos and inteiro:
             feitos.append(mes)
 
 
@@ -985,20 +1073,32 @@ def motor_pncp(ctx: Contexto, ibge: int, municipio: str, cnpjs_conhecidos=(),
 
     Com ``anterior`` (as janelas e a procura de uma rodada já guardada), continua de onde
     ela parou: o que já foi lido por inteiro não é pedido de novo, salvo o mês corrente,
-    que ainda recebe contratos.
+    que ainda recebe contratos. As marcas de ``anterior``:
+
+    * ``janelas`` e ``procura``: os contratos de cada órgão e as quatro modalidades de sempre, por mês;
+    * ``procura_modalidades``: as modalidades novas, por mês e modalidade (``"AAAA-MM mN"``);
+    * ``janelas_datas``: os meses de cada órgão (``"CNPJ AAAA-MM"``) cujos contratos já foram lidos com a data
+      exata da publicação. Uma janela lida antes da ampliação não tem a data: é lida de novo, por último, com o
+      tempo que sobrar (o contrato não muda, ganha a data);
+    * ``recusadas``: os códigos de modalidade que a fonte recusou.
     """
     if isinstance(cnpjs_conhecidos, dict):
         orgaos = {str(c): n or "" for c, n in cnpjs_conhecidos.items()}
     else:
         orgaos = {str(c): "" for c in cnpjs_conhecidos}
+    anterior = anterior or {}
     corrente = ctx.hoje.strftime("%Y-%m")
     janelas_lidas: list[dict] = []
-    for j in (anterior or {}).get("janelas") or []:
+    for j in anterior.get("janelas") or []:
         meses_ja = [m for m in j.get("meses") or [] if m != corrente and m in ctx.meses]
         if j.get("lida") and meses_ja:
             janelas_lidas.append({"cnpj": j["cnpj"], "meses": meses_ja, "lida": True})
     ja_lidos = {(j["cnpj"], m) for j in janelas_lidas for m in j["meses"]}
-    procura = [m for m in (anterior or {}).get("procura") or [] if m != corrente]
+    procura = [m for m in anterior.get("procura") or [] if m != corrente]
+    procura_mod = [k for k in anterior.get("procura_modalidades") or [] if str(k).split(" ")[0] != corrente]
+    com_datas = [k for k in anterior.get("janelas_datas") or [] if str(k).split(" ")[-1] != corrente]
+    com_datas_set = set(com_datas)
+    recusadas: dict = dict(anterior.get("recusadas") or {})
 
     def guardar():
         ctx.banco.inserir("meta", {"chave": "pncp_orgaos",
@@ -1006,6 +1106,20 @@ def motor_pncp(ctx: Contexto, ibge: int, municipio: str, cnpjs_conhecidos=(),
         ctx.banco.inserir("meta", {"chave": "pncp_janelas",
                                    "valor": json.dumps(janelas_lidas, ensure_ascii=False)})
         ctx.banco.inserir("meta", {"chave": "pncp_procura", "valor": json.dumps(procura)})
+        ctx.banco.inserir("meta", {"chave": "pncp_procura_modalidades", "valor": json.dumps(procura_mod)})
+        ctx.banco.inserir("meta", {"chave": "pncp_janelas_datas", "valor": json.dumps(com_datas)})
+        ctx.banco.inserir("meta", {"chave": "pncp_modalidades_recusadas",
+                                   "valor": json.dumps(recusadas, ensure_ascii=False)})
+
+    def ler(cnpj: str, nome: str, janela: list[str]) -> bool:
+        """Lê uma janela e marca os meses dela como lidos com a data exata."""
+        lida = _pncp_contratos(ctx, cnpj, nome, janela)
+        if lida:
+            for mes in meses(janela[0], janela[-1]):
+                if f"{cnpj} {mes}" not in com_datas_set:
+                    com_datas_set.add(f"{cnpj} {mes}")
+                    com_datas.append(f"{cnpj} {mes}")
+        return lida
 
     def contratos(lista: list[str]):
         for cnpj in sorted(lista, key=lambda c: (not _da_pasta(orgaos.get(c, "")), c)):
@@ -1016,9 +1130,9 @@ def motor_pncp(ctx: Contexto, ibge: int, municipio: str, cnpjs_conhecidos=(),
                 if faltam != janela:          # parte do ano já lida: só os meses que faltam
                     for mes in faltam:
                         janelas_lidas.append({"cnpj": cnpj, "meses": [mes],
-                                              "lida": _pncp_contratos(ctx, cnpj, "", [mes])})
+                                              "lida": ler(cnpj, "", [mes])})
                     continue
-                if _pncp_contratos(ctx, cnpj, orgaos.get(cnpj, ""), janela):
+                if ler(cnpj, orgaos.get(cnpj, ""), janela):
                     janelas_lidas.append({"cnpj": cnpj, "meses": janela, "lida": True})
                     continue
                 if len(janela) == 1:
@@ -1026,17 +1140,42 @@ def motor_pncp(ctx: Contexto, ibge: int, municipio: str, cnpjs_conhecidos=(),
                     continue
                 for mes in janela:            # a janela do ano falhou: tenta mês a mês
                     janelas_lidas.append({"cnpj": cnpj, "meses": [mes],
-                                          "lida": _pncp_contratos(ctx, cnpj, "", [mes])})
+                                          "lida": ler(cnpj, "", [mes])})
+            guardar()
+
+    def datas():
+        """As janelas lidas antes da ampliação, de novo, para a data exata da publicação: um ano por consulta,
+        só os meses que faltam (o que não fecha numa consulta fica para a próxima rodada)."""
+        faltam: dict[tuple[str, str], list[str]] = {}
+        for j in janelas_lidas:
+            if not j.get("lida"):
+                continue
+            for mes in j["meses"]:
+                if f"{j['cnpj']} {mes}" not in com_datas_set:
+                    faltam.setdefault((j["cnpj"], mes[:4]), []).append(mes)
+        for (cnpj, _ano), lista in sorted(faltam.items(), key=lambda x: (not _da_pasta(orgaos.get(x[0][0], "")),
+                                                                         x[0])):
+            if _sem_vez(ctx):
+                break
+            lista = sorted(set(lista))
+            if not ler(cnpj, orgaos.get(cnpj, ""), lista) and len(lista) > 1:
+                for mes in lista:
+                    if _sem_vez(ctx):
+                        break
+                    ler(cnpj, "", [mes])
             guardar()
 
     conhecidos = list(orgaos)
     if conhecidos:
         contratos(conhecidos)
-        _pncp_descobrir(ctx, ibge, municipio, orgaos, procura)
+        _pncp_descobrir(ctx, ibge, municipio, orgaos, procura, procura_mod, recusadas)
+        guardar()
         contratos([c for c in orgaos if c not in conhecidos])
     else:
-        _pncp_descobrir(ctx, ibge, municipio, orgaos, procura)
+        _pncp_descobrir(ctx, ibge, municipio, orgaos, procura, procura_mod, recusadas)
+        guardar()
         contratos(list(orgaos))
+    datas()
     guardar()
 
 
@@ -2050,7 +2189,13 @@ def rodar(desde: str, ate: str, *, motores=MOTORES, caminho=BANCO, hoje: date | 
             # O PNCP é lento (cerca de 20 s por chamada): continua de onde parou, guardando o
             # que já leu e tirando só as chamadas que falharam, que serão refeitas.
             pncp_anterior = {"janelas": json.loads(meta_anterior["pncp_janelas"]),
-                             "procura": json.loads(meta_anterior.get("pncp_procura") or "[]")}
+                             "procura": json.loads(meta_anterior.get("pncp_procura") or "[]"),
+                             # Marcas da ampliação de 03/12/2026 (todas as modalidades e a data exata): um banco
+                             # anterior a ela não as tem, e a primeira rodada lê só o que falta.
+                             "procura_modalidades": json.loads(meta_anterior.get("pncp_procura_modalidades")
+                                                               or "[]"),
+                             "janelas_datas": json.loads(meta_anterior.get("pncp_janelas_datas") or "[]"),
+                             "recusadas": json.loads(meta_anterior.get("pncp_modalidades_recusadas") or "{}")}
         rodada = _abrir_rodada(banco, motores, "somar", desde, ate)
         for nome in motores:
             if nome == "pncp_detalhe":           # continua de onde parou; só as falhas são refeitas

@@ -5,9 +5,10 @@ qual a modalidade da contratação pública". A avaliação está em ``relatorio
 
 Duas fontes dizem a modalidade, e as duas ficam como publicadas (decisão P-01: o sistema só cruza e valida):
 
-* o PNCP: a modalidade de cada contratação (``contratacoes_pncp.modalidade``) e o amparo legal
-  (``pncp_amparos.nome``); o contrato chega à modalidade pela contratação de que nasceu
-  (``pncp_contratos_detalhe.compra_id``);
+* o PNCP: a modalidade de cada contratação (``contratacoes_pncp.modalidade``), em todas as modalidades da tabela
+  do PNCP desde 03/12/2026 (``onisciente/pncp_modalidades.py``), e o amparo legal (``pncp_amparos.nome``); o
+  contrato chega à modalidade pela contratação de que nasceu (``pncp_contratos_detalhe.compra_id`` ou, sem o
+  detalhe, ``pncp_contratos_datas.compra_id``, da listagem de contratos);
 * o portal da transparência de Goiânia: cada empenho declara a modalidade e o número do processo
   (``despesa_eventos.modalidade`` e ``licitacao``, cujos quatro últimos dígitos são o ano do processo).
 
@@ -23,7 +24,8 @@ As conferências que não fecham viram achados (``compras.Achado``) e fichas de 
   e nem a licitação nem o contrato da empresa estão no PNCP;
 * ``contrato_sem_pncp``: o empenho cita um contrato de 2024 em diante, já pago, que o PNCP não tem;
 * ``publicacao_atrasada``: o contrato saiu no PNCP depois do prazo do art. 94 (20 dias úteis na licitação, 10 na
-  contratação direta), medido pelo menor atraso possível;
+  contratação direta), medido pela data exata da publicação quando o banco a tem (``pncp_contratos_datas``) e,
+  sem ela, pelo menor atraso possível (o primeiro dia do mês da publicação);
 * ``amparo_fora`` e ``amparo_ausente``: o amparo legal não cabe na modalidade (art. 28, 74 e 75) ou não veio;
 * ``calamidade``: a contratação usa a lei de calamidade pública (Lei 14.981/2024);
 * ``deserta_sem_licitacao``: dispensa pelo art. 75, III sem licitação deserta ou fracassada do órgão no ano anterior;
@@ -47,6 +49,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from functools import lru_cache
 
+from .. import pncp_modalidades
 from ..legal.mapa import MapaLegal, Regra
 from ..nucleo.custodia import Original
 from ..nucleo.indicios import Familia, Ficha, emitir
@@ -96,14 +99,19 @@ RAMOS_SEM_COMPETICAO = {"eventos", "capacitação", "passagens e viagens"}
 
 PREGAO, CONCORRENCIA, CONCURSO, LEILAO, DIALOGO = "Pregão", "Concorrência", "Concurso", "Leilão", "Diálogo competitivo"
 DISPENSA, INEXIGIBILIDADE, CREDENCIAMENTO = "Dispensa", "Inexigibilidade", "Credenciamento"
+# Lidas no PNCP desde a ampliação de 03/12/2026 (todas as modalidades da tabela do PNCP): os procedimentos
+# auxiliares que o PNCP publica como modalidade (manifestação de interesse e pré-qualificação, art. 78) e a
+# inaplicabilidade da licitação. Não são licitação nem contratação direta: o prazo do art. 94 medido para o
+# contrato delas é o maior (20 dias úteis), o que só pode subestimar o atraso.
+AUXILIAR, INAPLICAVEL = "Procedimento auxiliar", "Inaplicabilidade da licitação"
 TOMADA, CONVITE, RDC = "Tomada de preços", "Convite", "RDC"
 CONVENIOS, NAO_SE_APLICA, OUTRA = "Convênios e ajustes", "Não se aplica (pessoal, dívida, transferências)", "Outra"
 
 LICITACOES = (PREGAO, CONCORRENCIA, CONCURSO, LEILAO, DIALOGO, TOMADA, CONVITE, RDC)
 DIRETAS = (DISPENSA, INEXIGIBILIDADE, CREDENCIAMENTO)
 EXTINTAS = (TOMADA, CONVITE, RDC)
-ORDEM = (PREGAO, CONCORRENCIA, CONCURSO, LEILAO, DIALOGO, DISPENSA, INEXIGIBILIDADE, CREDENCIAMENTO, TOMADA,
-         CONVITE, RDC, CONVENIOS, NAO_SE_APLICA, OUTRA)
+ORDEM = (PREGAO, CONCORRENCIA, CONCURSO, LEILAO, DIALOGO, DISPENSA, INEXIGIBILIDADE, CREDENCIAMENTO, AUXILIAR,
+         INAPLICAVEL, TOMADA, CONVITE, RDC, CONVENIOS, NAO_SE_APLICA, OUTRA)
 
 # O que cada modalidade é na lei (a régua da tela).
 NA_LEI = {
@@ -115,6 +123,8 @@ NA_LEI = {
     DISPENSA: "Lei 14.133/2021, art. 75 (rol fechado de hipóteses)",
     INEXIGIBILIDADE: "Lei 14.133/2021, art. 74 (inviabilidade de competição)",
     CREDENCIAMENTO: "Lei 14.133/2021, art. 79 (procedimento auxiliar; contratação pelo art. 74, IV)",
+    AUXILIAR: "Lei 14.133/2021, arts. 78, 80 e 81 (pré-qualificação e manifestação de interesse; não contratam)",
+    INAPLICAVEL: "Contratação a que a licitação não se aplica, como o PNCP a publica (ex.: Lei 14.133/2021, art. 3º)",
     TOMADA: "Lei 8.666/1993, art. 22, II (revogada em 30/12/2023)",
     CONVITE: "Lei 8.666/1993, art. 22, III (revogada em 30/12/2023)",
     RDC: "Lei 12.462/2011 (revogada em 30/12/2023)",
@@ -160,6 +170,10 @@ def modalidade_canonica(nome: str, objeto: str = "") -> str:
         return DISPENSA
     if n.startswith("CREDENCIAMENTO"):
         return CREDENCIAMENTO
+    if n.startswith(("MANIFESTACAO DE INTERESSE", "PRE-QUALIFICACAO", "PRE QUALIFICACAO", "PREQUALIFICACAO")):
+        return AUXILIAR
+    if n.startswith("INAPLICABILIDADE"):
+        return INAPLICAVEL
     if n.startswith("INEXIGIBILIDADE"):
         return CREDENCIAMENTO if _CREDENCIAMENTO.search(_norm(objeto)) else INEXIGIBILIDADE
     if n.startswith("TOMADA"):
@@ -359,6 +373,12 @@ def ler_compras(con) -> list[Compra]:
     if _tabela(con, "pncp_amparos"):
         amparos = {cid: (nome, pub) for cid, nome, pub in con.execute(
             "select compra_id, nome, data_publicacao from pncp_amparos")}
+    # A data da publicação da contratação como a listagem do PNCP publica (ampliação de 03/12/2026): vale
+    # quando o amparo não a trouxe.
+    datas: dict[str, str] = {}
+    if _tabela(con, "pncp_contratacoes_datas"):
+        datas = {cid: str(pub or "")[:10] for cid, pub in con.execute(
+            "select compra_id, data_publicacao from pncp_contratacoes_datas")}
     out = []
     for pid, mes, mod, cnpj, orgao, objeto, est, hom, sit in con.execute(
             "select pncp_id, mes, modalidade, orgao_cnpj, orgao, objeto, valor_estimado, valor_homologado, "
@@ -366,6 +386,7 @@ def ler_compras(con) -> list[Compra]:
         nome, pub = amparos.get(pid, (None, ""))
         if pid in amparos and nome is None:
             nome = ""
+        pub = pub or datas.get(pid, "")
         valor = hom if hom and hom > 0 else (est or 0.0)
         out.append(Compra(pid, mes or "", mod or "", modalidade_canonica(mod, objeto), cnpj or "", orgao or "",
                           objeto or "", float(valor or 0.0), nome, pub or "", sit or ""))
@@ -499,9 +520,8 @@ def _coletas_pncp(con) -> dict:
     return out
 
 
-CODIGO_DA_MODALIDADE = {"Leilão - Eletrônico": 1, "Diálogo Competitivo": 2, "Concurso": 3, "Concorrência - Eletrônica": 4,
-                        "Concorrência - Presencial": 5, "Pregão - Eletrônico": 6, "Pregão - Presencial": 7,
-                        "Dispensa": 8, "Dispensa de Licitação": 8, "Inexigibilidade": 9, "Credenciamento": 12}
+# Nome que o PNCP publica → código da modalidade: a tabela de domínio do PNCP, num lugar só (pncp_modalidades).
+CODIGO_DA_MODALIDADE = dict(pncp_modalidades.CODIGO)
 
 
 def custodia_da_compra(c: Compra, coletas: dict) -> list[dict]:
@@ -893,11 +913,14 @@ def _pncp(compras: list[Compra], contratos: list[dict], itens: dict, coletas: di
 def _publicacao(compras: list[Compra], contratos: list[dict], coletas: dict, desde: int, out: Licitacao,
                 prazos: tuple[int, int] = (PRAZO_LICITACAO, PRAZO_DIRETA)) -> None:
     """Art. 94: o contrato no PNCP em até 20 dias úteis (licitação) ou 10 (contratação direta) da assinatura.
-    O banco guarda o mês da publicação, não o dia: o atraso medido é o menor possível (até o primeiro dia do
-    mês em que saiu), e só ele conta. Os contratos atrasados de um órgão publicados no mesmo mês formam um
-    achado (a publicação em lote é um ato só); cada contrato fica em ``out.atrasos`` para a tela."""
+
+    Com a data exata da publicação (``publicacao``, da listagem de contratos do PNCP, guardada desde a ampliação de
+    03/12/2026), o atraso é o dos dias úteis da assinatura até ela. Sem ela, vale o mês da publicação, e o atraso
+    medido é o menor possível (até o primeiro dia do mês em que saiu). Os contratos atrasados de um órgão
+    publicados no mesmo mês formam um achado (a publicação em lote é um ato só); cada contrato fica em
+    ``out.atrasos`` para a tela, com a marca de qual medida valeu (``exata``)."""
     por_compra = {c.id: c for c in compras}
-    sem_contratacao = 0
+    sem_contratacao = anterior = exatas = 0
     grupos: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for k in contratos:
         assin = _data(k.get("assinatura"))
@@ -906,11 +929,21 @@ def _publicacao(compras: list[Compra], contratos: list[dict], coletas: dict, des
             continue
         c = por_compra.get(k.get("compra_id") or "")
         if c is None:
-            sem_contratacao += 1   # sem a contratação, não se sabe o prazo (nem se o regime é o da Lei 14.133)
+            # sem a contratação, não se sabe o prazo (nem se o regime é o da Lei 14.133); a de ano anterior ao
+            # escopo fica fora do banco por decisão (R-01) e é contada à parte
+            if _anterior_ao_escopo(k.get("compra_id") or "", desde):
+                anterior += 1
+            else:
+                sem_contratacao += 1
             continue
         direta = c.modalidade in DIRETAS
         prazo = prazos[1] if direta else prazos[0]
-        inicio = date(int(mes[:4]), int(mes[5:7]), 1)
+        publicado = _data(k.get("publicacao"))
+        if publicado is not None:
+            exatas += 1
+            inicio = publicado
+        else:
+            inicio = date(int(mes[:4]), int(mes[5:7]), 1)
         if inicio <= assin:
             continue
         atraso = dias_uteis(assin, inicio)
@@ -919,23 +952,52 @@ def _publicacao(compras: list[Compra], contratos: list[dict], coletas: dict, des
         linha = {"contrato": k["id"], "orgao_cnpj": k["cnpj"], "orgao": k["orgao"], "fornecedor": k["fornecedor"],
                  "fornecedor_ni": k["fornecedor_ni"], "valor": round(k["valor"], 2), "assinatura": assin.isoformat(),
                  "mes": mes, "atraso": atraso, "prazo": prazo, "direta": direta, "modalidade": c.modalidade_fonte,
+                 "publicacao": publicado.isoformat() if publicado else "", "exata": publicado is not None,
                  "custodia": custodia_do_contrato(k["id"], coletas)}
         out.atrasos.append(linha)
         grupos[(k["cnpj"], mes)].append(linha)
     out.cobertura["contratos_sem_a_contratacao_no_banco"] = sem_contratacao
+    out.cobertura["contratos_de_contratacao_anterior_ao_escopo"] = anterior
+    out.cobertura["contratos_com_publicacao_exata"] = exatas
     for (cnpj, mes), lista in grupos.items():
         lista.sort(key=lambda x: (-x["atraso"], -x["valor"]))
         pior = lista[0]
         total = sum(x["valor"] for x in lista)
         diretas = sum(1 for x in lista if x["direta"])
+        quando = (f" e publicado em {date.fromisoformat(pior['publicacao']).strftime('%d/%m/%Y')}: {pior['atraso']} "
+                  f"dias úteis" if pior["exata"] else f": ao menos {pior['atraso']} dias úteis")
         out.achados.append(_achado(
             "publicacao_atrasada", cnpj, pior["orgao"], f"{cnpj}-{mes}", mes,
             f"{len(lista)} contrato(s) de {_moeda(total)} publicados no PNCP em {mes[5:7]}/{mes[:4]} depois do prazo "
             f"de {prazos[0]} dias úteis (licitação) ou {prazos[1]} (contratação direta, {diretas} deles); o maior atraso é o do "
             f"contrato {pior['contrato']} com {pior['fornecedor']}, assinado em "
-            f"{date.fromisoformat(pior['assinatura']).strftime('%d/%m/%Y')}: ao menos {pior['atraso']} dias úteis",
+            f"{date.fromisoformat(pior['assinatura']).strftime('%d/%m/%Y')}{quando}",
             total, 0.0, contratos=[x["contrato"] for x in lista][:60], maior_atraso=pior["atraso"],
-            diretas=diretas, custodia=[o for x in lista[:5] for o in x["custodia"]]))
+            diretas=diretas, exatos=sum(1 for x in lista if x["exata"]),
+            custodia=[o for x in lista[:5] for o in x["custodia"]]))
+
+
+def _datas_dos_contratos(con, contratos: list[dict]) -> None:
+    """A data exata da publicação de cada contrato e a contratação de que nasceu, como a listagem de contratos do
+    PNCP publica (``pncp_contratos_datas``, desde a ampliação de 03/12/2026). A contratação do detalhe do contrato
+    (``pncp_contratos_detalhe``) vem primeiro; a da listagem só preenche a que falta."""
+    if not _tabela(con, "pncp_contratos_datas"):
+        return
+    datas = {cid: (compra, pub) for cid, compra, pub in con.execute(
+        "select contrato_id, compra_id, data_publicacao from pncp_contratos_datas")}
+    for k in contratos:
+        compra, pub = datas.get(k.get("id"), (None, None))
+        if compra and not k.get("compra_id"):
+            k["compra_id"] = compra
+        if pub:
+            k["publicacao"] = str(pub)
+
+
+def _anterior_ao_escopo(compra_id: str, desde: int) -> bool:
+    """A contratação de origem é de ano anterior ao escopo (o ano está no número de controle do PNCP,
+    ``CNPJ-1-SEQUENCIAL/ANO``): o banco não a tem por decisão (R-01), não por falha da coleta."""
+    m = re.search(r"/(\d{4})$", str(compra_id or ""))
+    return bool(m) and int(m.group(1)) < desde
 
 
 def prazos_do_mapa(mapa: MapaLegal) -> tuple[int, int]:
@@ -955,6 +1017,7 @@ def conferir(con, *, mapa: MapaLegal, desde: int | None = None) -> Licitacao:
     out = Licitacao(desde=desde)
     compras = ler_compras(con)
     contratos = list(contratos_do_banco(con).values()) if _tabela(con, "contratos_pncp") else []
+    _datas_dos_contratos(con, contratos)
     itens: dict[str, list[tuple]] = defaultdict(list)
     if _tabela(con, "pncp_itens"):
         for cid, ni, sit in con.execute("select compra_id, fornecedor_ni, situacao from pncp_itens"):
@@ -977,7 +1040,41 @@ def conferir(con, *, mapa: MapaLegal, desde: int | None = None) -> Licitacao:
     out.cobertura["empenhos_com_modalidade"] = sum(1 for e in empenhos if e.modalidade_fonte)
     out.cobertura["desde"] = desde
     out.cobertura["modalidades_lidas_no_pncp"] = sorted({c.modalidade_fonte for c in compras if c.modalidade_fonte})
+    out.cobertura.update(procura_das_modalidades(con, desde))
     return out
+
+
+def procura_das_modalidades(con, desde: int) -> dict:
+    """Até onde o coletor já procurou as modalidades do PNCP (as marcas ``pncp_procura`` e
+    ``pncp_procura_modalidades`` do meta): quantas modalidades a tabela do PNCP tem, quantos meses do escopo já
+    foram procurados em todas, quantos faltam e os códigos que o PNCP recusou."""
+    import json
+    if not _tabela(con, "meta"):
+        return {}
+    meta = dict(con.execute("select chave, valor from meta where chave in ('intervalo', 'pncp_procura', "
+                            "'pncp_procura_modalidades', 'pncp_modalidades_recusadas')"))
+    try:
+        procura = set(json.loads(meta.get("pncp_procura") or "[]"))
+        novas = set(json.loads(meta.get("pncp_procura_modalidades") or "[]"))
+        recusadas = json.loads(meta.get("pncp_modalidades_recusadas") or "{}")
+    except ValueError:
+        return {}
+    meses: list[str] = []
+    intervalo = str(meta.get("intervalo") or "")
+    if " a " in intervalo:
+        a, b = (x.strip() for x in intervalo.split(" a ", 1))
+        if re.fullmatch(r"\d{4}-\d{2}", a) and re.fullmatch(r"\d{4}-\d{2}", b) and a <= b:
+            ano, mes = int(a[:4]), int(a[5:7])
+            while f"{ano:04d}-{mes:02d}" <= b:
+                if ano >= desde:
+                    meses.append(f"{ano:04d}-{mes:02d}")
+                ano, mes = (ano + 1, 1) if mes == 12 else (ano, mes + 1)
+    completos = [m for m in meses if m in procura and all(f"{m} m{c}" in novas for c in pncp_modalidades.NOVAS)]
+    return {"modalidades_pedidas_ao_pncp": len(pncp_modalidades.TODAS),
+            "meses_com_todas_as_modalidades": len(completos),
+            "meses_sem_todas_as_modalidades": len(meses) - len(completos),
+            "modalidades_recusadas_pelo_pncp": sorted(
+                f"{k} {v.get('nome', '')}".strip() if isinstance(v, dict) else str(k) for k, v in recusadas.items())}
 
 
 # --- Fichas ------------------------------------------------------------------------------------------
