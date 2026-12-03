@@ -1,40 +1,36 @@
-# Coleta em andamento: boletim de 2026-12-03T15:18+00:00
+# Coleta em andamento: boletim de 2026-12-03T16:07+00:00
 
-Desde 2026-12-03T14:02:19+00:00: 171 chamadas registradas.
-Última chamada: 2026-12-03T15:17:44+00:00 (contratacoes m4).
+Desde 2026-12-03T15:57:03+00:00: 0 chamadas registradas.
 
 ## Por fonte
 
 | fonte | situação | chamadas |
 |---|---|---|
-| pncp.gov.br/api/consulta | ok | 163 |
-| pncp.gov.br/api/consulta | tempo do motor nesta rodada esgotado | 8 |
 
 ## Tempo das respostas boas (segundos)
 
 | fonte | n | mediana | p90 | máximo |
 |---|---|---|---|---|
-| pncp.gov.br/api/consulta | 163 | 25.0 | 37.7 | 64.1 |
 
 ## O que o banco tem agora
 
 | tabela | linhas |
 |---|---|
 | pncp_amparos | 2596 |
-| pncp_contratos_detalhe | 2267 |
+| pncp_contratos_detalhe | 2270 |
 | pncp_termos | 74 |
-| pncp_itens | 10721 |
+| pncp_itens | 10722 |
 | pncp_cobrancas | 0 |
 | pncp_nf_itens | 0 |
-| precos_referencia | 229068 |
+| precos_referencia | 229713 |
 
 ## Lido por inteiro (acumulado)
 
 - amparos: 48
-- cobrancas: 1088
+- cobrancas: 1152
 - compra: 846
-- contrato: 2267
+- contrato: 2270
 - itens: 2251
-- itens da compra: 2592
-- preco: 3304
-- termos: 2267
+- itens da compra: 2596
+- preco: 3263
+- termos: 2270
