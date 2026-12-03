@@ -33,7 +33,7 @@ PASTA = RAIZ / "relatorios" / "onisciente" / "sondagem"
 LIMITE = 600_000
 LIMITE_GRANDE = 6_000_000   # a MSC vem em páginas de milhares de linhas: guarda a página inteira
 GRANDES = {"msc", "pncp_detalhe", "pncp_dados", "d2_transweb",   # d2_transweb: a exportação CSV do mês (1,5 MB)
-           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6", "g_loa", "p_compras_docs", "g_sumario"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
+           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6", "g_loa", "p_compras_docs", "g_sumario", "f_tcu2"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
 DADOS = "https://dadosabertos.compras.gov.br/"
 # Cabeçalhos que a própria página manda a um serviço (pelo começo do endereço).
 CABECALHOS = {"https://virtual.tcmgo.tc.br/jurisprudencia/api/": {"X-Cliente": "portal"}}
@@ -622,6 +622,13 @@ CANDIDATOS: dict[str, list[str]] = {
     "f_cepim": [
         "https://portaldatransparencia.gov.br/download-de-dados/cepim/20261126",
         "https://portaldatransparencia.gov.br/download-de-dados/cepim/20261125",
+    ],
+    # Bloco 5 (L14, 03/12/2026): a lista de inidôneos do TCU é uma página React; a API com paginação respondeu 405 ao
+    # GET. O pacote de scripts da página diz o método e o corpo que ela usa.
+    "f_tcu2": [
+        "https://certidoes.apps.tcu.gov.br/assets/index-BYlpM_Uj.js",
+        "https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos",
+        "https://sites.tcu.gov.br/dados-abertos/inidoneos-irregulares/",
     ],
     "f_tcu": [
         "https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos-com-paginacao",
