@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-03T13:29:17+00:00",
+ "rodada": "2026-12-03T14:02:38+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -165,17 +165,14 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 1423,
-   "ok": 1391,
-   "falhas": 32,
-   "tentativas": 1501,
+   "chamadas": 1562,
+   "ok": 1554,
+   "falhas": 8,
+   "tentativas": 1629,
    "http_429": 0,
-   "segundos": 31898.3,
+   "segundos": 34098.7,
    "erros": {
-    "não tentado: tempo do motor nesta rodada esgotado": 20,
-    "TimeoutError: The read operation timed out": 9,
-    "HTTP 503": 2,
-    "HTTP 502": 1
+    "não tentado: tempo do motor nesta rodada esgotado": 8
    }
   },
   {
@@ -373,9 +370,9 @@
    26680069.8
   ],
   "repasses_fnas_arquivo": 0,
-  "contratacoes_pncp": 2592,
+  "contratacoes_pncp": 2596,
   "contratos_pncp": [
-   2267,
+   2270,
    61
   ],
   "fontes": [
@@ -707,7 +704,7 @@
    "sileg": "·",
    "querido_diario": "✓",
    "fnas": "·",
-   "pncp": "✗"
+   "pncp": "✓"
   }
  },
  "achados": [
@@ -721,8 +718,8 @@
   {
    "tipo": "falha",
    "motor": "pncp",
-   "titulo": "Contratações (PNCP): 32 de 1423 chamadas falharam",
-   "detalhe": "Erro mais comum: não tentado: tempo do motor nesta rodada esgotado (20 vezes).",
+   "titulo": "Contratações (PNCP): 8 de 1562 chamadas falharam",
+   "detalhe": "Erro mais comum: não tentado: tempo do motor nesta rodada esgotado (8 vezes).",
    "proposta": "Ver a tabela coletas do banco para os endereços exatos."
   },
   {
@@ -794,13 +791,6 @@
    "titulo": "O Tesouro ainda não publicou 2026-11 a 2026-12",
    "detalhe": "A planilha mensal das transferências constitucionais sai depois do mês.",
    "proposta": "A coleta mensal confere de novo."
-  },
-  {
-   "tipo": "falha",
-   "motor": "pncp",
-   "titulo": "Contratos do PNCP não lidos por inteiro em 2 meses",
-   "detalhe": "Meses sem todos os órgãos lidos: 2026-11 a 2026-12. Órgãos sem nenhum mês lido: 0 de 32.",
-   "proposta": "A API do PNCP leva cerca de 20 segundos por chamada: rodar de novo só o motor pncp, que continua dos órgãos já conhecidos."
   },
   {
    "tipo": "lacuna",
