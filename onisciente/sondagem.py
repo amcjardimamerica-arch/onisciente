@@ -32,7 +32,7 @@ PASTA = RAIZ / "relatorios" / "onisciente" / "sondagem"
 LIMITE = 600_000
 LIMITE_GRANDE = 6_000_000   # a MSC vem em páginas de milhares de linhas: guarda a página inteira
 GRANDES = {"msc", "pncp_detalhe", "pncp_dados", "d2_transweb",   # d2_transweb: a exportação CSV do mês (1,5 MB)
-           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
+           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6", "g_loa"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
 DADOS = "https://dadosabertos.compras.gov.br/"
 # Cabeçalhos que a própria página manda a um serviço (pelo começo do endereço).
 CABECALHOS = {"https://virtual.tcmgo.tc.br/jurisprudencia/api/": {"X-Cliente": "portal"}}
@@ -516,6 +516,11 @@ CANDIDATOS: dict[str, list[str]] = {
             ("1", "12/2025", "", ""),
             ("7", "10/2026", "1", "13"),
         )
+    ],
+    # Lacuna L4 (equivalência de fontes): a LOA de 2026 de Goiânia, para ver se o quadro de detalhamento traz a
+    # fonte antiga de três dígitos ao lado da destinação nova da STN.
+    "g_loa": [
+        "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260109_000011590.html",
     ],
     "g_folha2": [
         "https://www.goiania.go.gov.br/sing_transparencia/relacao-de-servidores/",
