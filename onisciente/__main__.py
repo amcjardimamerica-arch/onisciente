@@ -6,7 +6,8 @@
     python -m onisciente parecer --todas      # refaz todos os pareceres do exercício
     python -m onisciente coletar leis         # confere as normas no ctresb/leis (rede)
     python -m onisciente coletar siconfi --exercicio 2025 --periodo 6   (rede)
-    python -m onisciente historico --desde 2024-11 --ate 2026-11   (rede; banco + diagnóstico)
+    python -m onisciente historico --desde 2024-01 --ate 2026-11   (rede; banco + diagnóstico)
+    python -m onisciente recorte --desde 2024-01   # tira do banco o que é anterior ao escopo (sem rede)
     python -m onisciente diagnostico          # refaz o diagnóstico a partir do banco, sem rede
     python -m onisciente painel-banco         # refaz só a página do banco no site, sem rede
     python -m onisciente selo                 # auditoria independente do selo de transparência (PNTP)
@@ -167,6 +168,13 @@ def cmd_historico(args) -> int:
     if desconhecidos:
         print(f"motor desconhecido: {', '.join(sorted(desconhecidos))}", file=sys.stderr)
         return 2
+    from . import escopo, recorte
+    desde = args.desde or escopo.inicio()
+    if desde < escopo.inicio():
+        print(f"--desde {desde} é anterior ao escopo ({escopo.inicio()}): decisão do usuário de 28/11/2026, "
+              f"\"{escopo.TEXTO_DA_DECISAO}\"", file=sys.stderr)
+        return 2
+    ate = args.ate or f"{date.today():%Y-%m}"
     if getattr(args, "releitura_completa", False):
         # Decisão do usuário de 28/11/2026 (P-01): a despesa coletada com o CPF mascarado pelo sistema volta a ser
         # lida da fonte, todos os meses, a partir de agora (rodada após rodada, até cada mês ter leitura nova).
@@ -175,9 +183,18 @@ def cmd_historico(args) -> int:
         con = partes.conectar(historico.BANCO)
         print("releitura completa da despesa desde", goiania_transweb.marcar_releitura_completa(con))
         con.close()
-    banco = historico.rodar(args.desde, args.ate, motores=motores,
+    banco = historico.rodar(desde, ate, motores=motores,
                             brutos=Path(args.brutos) if args.brutos else None, pausa=args.pausa,
                             somar=args.somar)
+    caminho = banco.caminho
+    if isinstance(caminho, Path) and caminho.exists():
+        # O que um motor trouxe de antes do escopo (a última página do TCU, um arquivo com todos os anos) sai do
+        # banco numa rodada recorte_escopo, antes do diagnóstico e da página.
+        banco.fechar()
+        r = recorte.recortar(caminho, escopo.inicio())
+        if r["total"]:
+            print(f"recorte do escopo: {r['total']} linha(s) anteriores a {escopo.inicio()} saíram", flush=True)
+        banco = historico.Banco.abrir(caminho)
     d = diagnostico.diagnosticar(banco)
     pagina = _publicar_banco(banco, d)
     banco.fechar()
@@ -358,9 +375,17 @@ def _imprimir_verificacao(v: dict) -> None:
         print(f"  raiz de Merkle da rodada:        {u.get('raiz')}")
     print("  cadeia: " + ("confere" if c["ok"] else "NÃO CONFERE"))
     ret = c.get("retiradas") or {}
-    if ret.get("total"):
+    devolvidas = (c.get("devolvidas") or {}).get("total") or 0
+    if ret.get("total") and devolvidas >= ret["total"] and not ret.get("por_rodada_do_selo"):
+        # Decisão do usuário P-01 (28/11/2026): a máscara foi revogada e a restauração da fonte devolveu cada hash
+        # retirado. As marcas ficam na cadeia como histórico; nenhuma folha falta, então o motivo antigo ("retirado
+        # por privacidade ... máscara") não é repetido como se valesse hoje.
+        rodadas = ", ".join(str(r) for r in (ret.get("por_rodada_que_retirou") or {}))
+        print(f"  máscara revogada (P-01): as {ret['total']} folhas que as rodadas {rodadas} retiraram foram todas "
+              f"devolvidas pela restauração da fonte ({devolvidas}); nenhuma folha falta")
+    elif ret.get("total"):
         print(f"  folhas retiradas por privacidade: {ret['total']} (o hash saiu, ficou a marca; a raiz da tabela "
-              "que perdeu folhas vale pelo hash da rodada)")
+              f"que perdeu folhas vale pelo hash da rodada); devolvidas pela restauração da fonte: {devolvidas}")
         for rid, d in (ret.get("por_rodada_que_retirou") or {}).items():
             tabelas = ", ".join(f"{t} {n}" for t, n in (d.get("por_tabela") or {}).items())
             print(f"    retiradas pela rodada {rid}: {d.get('total')} ({tabelas})")
@@ -428,8 +453,8 @@ def main(argv: list[str] | None = None) -> int:
     pc.add_argument("--periodo", type=int)
     pc.set_defaults(f=cmd_coletar)
     ph = sub.add_parser("historico", help="liga os motores de busca num intervalo de meses (rede)")
-    ph.add_argument("--desde", required=True, help="AAAA-MM")
-    ph.add_argument("--ate", required=True, help="AAAA-MM")
+    ph.add_argument("--desde", help="AAAA-MM (padrão e mínimo: o começo do escopo, 2024-01)")
+    ph.add_argument("--ate", help="AAAA-MM (padrão: o mês corrente)")
     ph.add_argument("--motores", help="lista separada por vírgula (padrão: todos)")
     ph.add_argument("--brutos", help="pasta para guardar as respostas cruas")
     ph.add_argument("--pausa", type=float, default=1.0, help="segundos entre chamadas")
@@ -469,6 +494,12 @@ def main(argv: list[str] | None = None) -> int:
     pe.add_argument("--banco", help="caminho do banco (padrão: dados/onisciente/historico.db)")
     pe.add_argument("--saida", help="página a escrever (padrão: docs/onisciente/empresas.html)")
     pe.set_defaults(f=lambda a: __import__("onisciente.conferencias.empresas", fromlist=["cmd"]).cmd(a))
+    pk = sub.add_parser("recorte", help="tira do banco o que é anterior ao escopo (2024 em diante), sem rede")
+    pk.add_argument("--desde", help="AAAA-MM (padrão e mínimo: o começo do escopo, 2024-01)")
+    pk.add_argument("--banco", help="caminho do banco (padrão: dados/onisciente/historico.db)")
+    pk.add_argument("--simular", action="store_true", help="só conta, sem tirar nada")
+    pk.add_argument("--json", action="store_true", help="saída em JSON")
+    pk.set_defaults(f=lambda a: __import__("onisciente.recorte", fromlist=["cmd"]).cmd(a))
     pr = sub.add_parser("rastreio", help="verifica o rastreio por hash (cadeia de rodadas e cada registro)")
     pr.add_argument("--banco", help="caminho do banco (padrão: dados/onisciente/historico.db)")
     pr.add_argument("--hash", help="mostra o registro cujo hash começa assim, com a origem")

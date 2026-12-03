@@ -1,5 +1,5 @@
 """Agenda própria: os fluxos do GitHub com relógio, a coleta incremental, a falha do parecer
-como falha do sistema, a série desde 2019, o Diário Oficial, a tempestividade e o SQLite."""
+como falha do sistema, a série desde o começo do escopo (2024-01), o Diário Oficial, a tempestividade e o SQLite."""
 
 import json
 import re
@@ -243,23 +243,38 @@ def test_reabrir_meses_e_precos_so_tira_a_janela(tmp_path):
     banco.con.close()
 
 
-def test_serie_estende_para_tras_ate_2019(tmp_path, monkeypatch):
-    assert agenda.inicio_da_serie() == "2019-01"                # primeiro_exercicio do alvo
+# Trava revista em 28/11/2026 pela decisão do usuário R-01 ("Quero somente dados de 2024, 2025 e 2026",
+# config/decisoes_usuario.yml), que revogou a série desde 2019: a série vai para trás só até 2024-01. Antes esta
+# trava era test_serie_estende_para_tras_ate_2019 (do banco em 2020-06 até 2019-01).
+def test_serie_estende_para_tras_so_ate_o_comeco_do_escopo(tmp_path, monkeypatch):
+    assert agenda.inicio_da_serie() == "2024-01"                # primeiro_exercicio do alvo (R-01)
     caminho = tmp_path / "historico.db"
-    historico.rodar("2020-06", "2020-08", motores=("querido_diario",), caminho=caminho, hoje=date(2026, 1, 1),
+    historico.rodar("2025-06", "2025-08", motores=("querido_diario",), caminho=caminho, hoje=date(2026, 1, 1),
                     ler_url=QDFalso(), **_sem_pausa()).fechar()
-    assert agenda.proxima_janela_da_serie(caminho, "2019-01") == ("2019-06", "2020-05")
+    assert agenda.proxima_janela_da_serie(caminho, "2024-01") == ("2024-06", "2025-05")
     monkeypatch.setitem(agenda.RODADAS, "serie", agenda.Rodada(
         "serie", "Série", "teste", 31, (agenda.Grupo(("querido_diario",), janela=12),)))
-    for _ in range(3):
+    for _ in range(2):
         agenda.coletar("serie", caminho=caminho, hoje=date(2026, 1, 1), ler_url=QDFalso(), **_sem_pausa())
     banco = historico.Banco.abrir(caminho)
-    assert agenda.intervalo_do_banco(banco) == ("2019-01", "2020-08")
+    assert agenda.intervalo_do_banco(banco) == ("2024-01", "2025-08")
     [(n,)] = banco.consultar("SELECT COUNT(DISTINCT mes) FROM diario_oficial_mes")
+    [(primeiro,)] = banco.consultar("SELECT MIN(mes) FROM diario_oficial_mes")
     banco.con.close()
-    assert n == 20                                              # 2019-01 a 2020-08, sem buraco
+    assert n == 20 and primeiro == "2024-01"                    # 2024-01 a 2025-08, sem buraco e nada antes
     assert agenda.coletar("serie", caminho=caminho, hoje=date(2026, 1, 1), ler_url=QDFalso(),
                           **_sem_pausa())["nota"].startswith("série completa")
+    with pytest.raises(ValueError):                             # pedir antes do escopo é recusado
+        agenda.coletar("serie", caminho=caminho, hoje=date(2026, 1, 1), inicio="2019-01", ler_url=QDFalso(),
+                       **_sem_pausa())
+
+
+def test_serie_estende_para_tras_ate_2019(tmp_path, monkeypatch):
+    """Nome antigo, mantido só porque config/requisitos_onisciente.yml (#62, #119 e #122) aponta para ele até o
+    coordenador aplicar config/requisitos_propostas/r-recorte.yml. Pela decisão do usuário de 28/11/2026 (R-01,
+    "Quero somente dados de 2024, 2025 e 2026") a série não vai mais até 2019: confere o mesmo que
+    test_serie_estende_para_tras_so_ate_o_comeco_do_escopo (para em 2024-01 e recusa pedir 2019)."""
+    test_serie_estende_para_tras_so_ate_o_comeco_do_escopo(tmp_path, monkeypatch)
 
 
 # --- Falha é falha do sistema --------------------------------------------------------------

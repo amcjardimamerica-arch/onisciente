@@ -156,7 +156,11 @@ def test_camara_sem_base_do_ano_anterior_fica_sem_dado():
     f = fiscal.medir_municipio(date(2025, 6, 30))
     camara = next(m for m in f.medidas if m.regra.id == "CAMARA")
     assert camara.situacao == "sem_dado" and camara.selo is Selo.ROXO
-    assert any("6º bimestre de 2023" in n for n in f.notas)
+    # Trava revista em 28/11/2026 pela decisão do usuário R-01 ("Quero somente dados de 2024, 2025 e 2026",
+    # config/decisoes_usuario.yml): a nota pedia o RREO do 6º bimestre de 2023; agora diz que a base fica fora
+    # do escopo e não pede exercício anterior a 2024.
+    assert any(n.startswith("Câmara") and "fora do escopo" in n for n in f.notas)
+    assert not any("6º bimestre de 2023" in n for n in f.notas)
 
 
 def test_liquidado_na_funcao_so_fora_das_intraorcamentarias():

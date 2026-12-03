@@ -14,7 +14,9 @@ abertura_sessao_legislativa = [2, 1]                          # conferir no Regi
 # Sem coletor do portal da execução para este ente ainda: as conferências item a item ficam sem
 # medida e o parecer diz o motivo. Basta escrever alvos/portais/anapolis.toml para ligar.
 portal_despesa = ""
-primeiro_exercicio = 2019
+# Escopo: só 2024, 2025 e 2026 (decisão do usuário, 28/11/2026, config/decisoes_usuario.yml R-01:
+# "Quero somente dados de 2024, 2025 e 2026"). Antes era 2019; onisciente/escopo.py não aceita menos que 2024.
+primeiro_exercicio = 2024
 ultimo_exercicio_ppa = 2029
 
 [dominios]

@@ -35,6 +35,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 
+from .. import escopo as _escopo
 from .. import partes as _partes
 from ..coletores import economia_go
 from ..coletores import sancoes as sc
@@ -566,6 +567,9 @@ def _cota_estadual(con: sqlite3.Connection, ate: date, out: ConferenciasFederais
 def _decisoes(con: sqlite3.Connection, ate: date, desde: str | None, out: ConferenciasFederais) -> None:
     if _vazia(con, "decisoes_controle"):
         return
+    # Escopo (decisão do usuário, 28/11/2026, R-01): decisão de mês anterior a 2024 não vira alerta. Os acórdãos
+    # anteriores sobre Goiânia ficam no banco como caso de fronteira (onisciente/recorte.py) até o usuário decidir.
+    desde = max(desde or "", _escopo.inicio())
     for trib, chave, numero, ano, data_dec, tipo, titulo, sumario, url, processo in con.execute(
             "select tribunal, chave, numero, ano, data, tipo, titulo, sumario, url, processo from decisoes_controle "
             "where sobre_goiania = 1 order by tribunal, ano, numero"):
@@ -607,6 +611,12 @@ def _contas_irregulares(con: sqlite3.Connection, ate: date, out: ConferenciasFed
         if not re.fullmatch(r"\d{4}-\d{2}", mes) or mes > ate.strftime("%Y-%m"):
             continue
         nome = (r.get("responsavel") or "").strip()
+        if len(norm(nome).split()) >= 2:
+            por_nome.setdefault(norm(nome), []).append({**r, "mes": mes})
+        if mes < _escopo.inicio():
+            # Escopo (decisão do usuário, 28/11/2026, R-01): o julgamento anterior a 2024 não vira alerta do mês
+            # dele; a linha continua no retrato vigente da lista e entra no cruzamento com os sócios (abaixo).
+            continue
         debito = "DEBITO" in norm(r.get("tipo_lista") or r.get("lista") or "")
         quando = _br(r.get("data_julgamento"), "data não informada")
         out.alertas.append(Alerta(
@@ -620,8 +630,6 @@ def _contas_irregulares(con: sqlite3.Connection, ate: date, out: ConferenciasFed
             gravidade="alta" if debito else "media", orgao="TCM-GO",
             dados={"url": r.get("url_processo") or r.get("url"), "entidade": r.get("entidade"),
                    "cpf_parcial": r.get("cpf_parcial")}))
-        if len(norm(nome).split()) >= 2:
-            por_nome.setdefault(norm(nome), []).append({**r, "mes": mes})
     if not por_nome or _vazia(con, "cnpj_socios"):
         return
     razoes = (dict(con.execute("select cnpj, razao from cnpj_empresas")) if _tabela(con, "cnpj_empresas") else {})
@@ -634,7 +642,10 @@ def _contas_irregulares(con: sqlite3.Connection, ate: date, out: ConferenciasFed
         contas = por_nome[chave_nome]
         processos = ", ".join(sorted({c.get("processo") or "?" for c in contas}))
         out.alertas.append(Alerta(
-            "socio_com_contas_irregulares", f"{digitos(cnpj)}-{chave_nome[:40]}", max(c["mes"] for c in contas),
+            # Escopo (R-01): o cruzamento é feito no retrato vigente lido no escopo; um julgamento anterior a 2024
+            # não leva o alerta para o mês dele.
+            "socio_com_contas_irregulares", f"{digitos(cnpj)}-{chave_nome[:40]}",
+            max(max(c["mes"] for c in contas), _escopo.inicio()),
             f"{socio} ({qualificacao or 'qualificação não informada'}) é sócio de {razoes.get(cnpj) or 'contratada'} "
             f"(CNPJ {cnpj}) e tem o mesmo nome de um responsável com contas julgadas irregulares no TCM-GO "
             f"(processo {processos}). Pode ser homônimo: o TCM-GO mostra só os dois primeiros dígitos do CPF e a "
