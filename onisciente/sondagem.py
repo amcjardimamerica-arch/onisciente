@@ -32,7 +32,7 @@ PASTA = RAIZ / "relatorios" / "onisciente" / "sondagem"
 LIMITE = 600_000
 LIMITE_GRANDE = 6_000_000   # a MSC vem em páginas de milhares de linhas: guarda a página inteira
 GRANDES = {"msc", "pncp_detalhe", "pncp_dados", "d2_transweb",   # d2_transweb: a exportação CSV do mês (1,5 MB)
-           "d1_fns", "d1_tcm"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
+           "d1_fns", "d1_tcm", "g_folha2"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
 DADOS = "https://dadosabertos.compras.gov.br/"
 # Cabeçalhos que a própria página manda a um serviço (pelo começo do endereço).
 CABECALHOS = {"https://virtual.tcmgo.tc.br/jurisprudencia/api/": {"X-Cliente": "portal"}}
@@ -455,6 +455,25 @@ CANDIDATOS: dict[str, list[str]] = {
         "https://www.goiania.go.gov.br/wp-json/wp/v2/search?search=remunera%C3%A7%C3%A3o&per_page=50",
         "https://www.goiania.go.gov.br/wp-json/wp/v2/search?search=jeton&per_page=50",
     ],
+    # A lista de páginas da Prefeitura tem "Folha de Pagamento Detalhada" (relacao-de-servidores) e "Padrão
+    # Remuneratório"; a página não simplificada da BSIT tem um formulário de baixar o arquivo analítico depois
+    # da consulta. A sessão nova começa no ViewState j_id1.
+    "g_folha2": [
+        "https://www.goiania.go.gov.br/sing_transparencia/relacao-de-servidores/",
+        "https://www.goiania.go.gov.br/sing_transparencia/padrao-remuneratorio/",
+        "http://goiania.bsit-br.com.br/portal/employee-general-data.jsf",
+        ("http://goiania.bsit-br.com.br/portal/employee-general-data.jsf",
+         {"employeeGeneralDataForm": "employeeGeneralDataForm", "employeeGeneralDataForm:institutions": "28",
+          "employeeGeneralDataForm:reference": "10/2026", "javax.faces.ViewState": "j_id1",
+          "employeeGeneralDataForm:employeeTransparencyFind": "employeeGeneralDataForm:employeeTransparencyFind",
+          "AJAXREQUEST": "_viewRoot"}),
+        ("http://goiania.bsit-br.com.br/portal/employee-general-data.jsf",
+         {"downloadTMForm": "downloadTMForm", "downloadTMForm:generateFile": "true", "javax.faces.ViewState": "j_id1",
+          "downloadTMForm:downloadAnalyticFile": "downloadTMForm:downloadAnalyticFile"}),
+        ("http://goiania.bsit-br.com.br/portal/employee-general-data.jsf",
+         {"downloadTMForm": "downloadTMForm", "downloadTMForm:generateFile": "true", "javax.faces.ViewState": "j_id1",
+          "downloadTMForm:downloadAnalyticWindow": "downloadTMForm:downloadAnalyticWindow"}),
+    ],
     "e_legislacao": [
         "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/lo_20251022_000011510.html",
         "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260109_000011589.html",
@@ -612,7 +631,7 @@ def _seguir(fonte: str, url: str, leitura) -> list:
         return []
     texto = leitura.texto
     novos: list = []
-    if fonte in ("goiania", "fns2", "fnde2") or fonte == "g_folha" or \
+    if fonte in ("goiania", "fns2", "fnde2") or fonte in ("g_folha", "g_folha2") or \
             (fonte.startswith("d2_") and fonte != "d2_transweb_popup"):
         # As páginas dos portais: os links internos (.aspx, scripts com os endereços da API).
         base = re.match(r"https?://[^/]+", url).group(0)
