@@ -39,7 +39,9 @@ abertura_sessao_legislativa = [2, 1]
 portal_despesa = "alvos/portais/goiania.toml"
 
 # Período global do sistema: um exercício, um intervalo ou todos.
-primeiro_exercicio = 2019
+# Escopo: só 2024, 2025 e 2026 (decisão do usuário, 28/11/2026, config/decisoes_usuario.yml R-01:
+# "Quero somente dados de 2024, 2025 e 2026"). Antes era 2019; onisciente/escopo.py não aceita menos que 2024.
+primeiro_exercicio = 2024
 ultimo_exercicio_ppa = 2029
 
 # As seis secretarias da trilha (requisito 108), na ordem em que aparecem no parecer.

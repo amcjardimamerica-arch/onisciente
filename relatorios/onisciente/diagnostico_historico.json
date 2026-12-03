@@ -1,9 +1,7 @@
 {
- "intervalo": "2023-11 a 2026-12",
+ "intervalo": "2024-01 a 2026-12",
  "rodada": "2026-12-03T00:16:19+00:00",
  "meses": [
-  "2023-11",
-  "2023-12",
   "2024-01",
   "2024-02",
   "2024-03",
@@ -69,12 +67,12 @@
   {
    "motor": "economia_go",
    "nome": "Cota-parte do Estado (Secretaria da Economia de Goiás)",
-   "chamadas": 8,
-   "ok": 8,
+   "chamadas": 6,
+   "ok": 6,
    "falhas": 0,
-   "tentativas": 8,
+   "tentativas": 6,
    "http_429": 0,
-   "segundos": 47.7,
+   "segundos": 41.6,
    "erros": {}
   },
   {
@@ -91,12 +89,12 @@
   {
    "motor": "fnas",
    "nome": "Repasses federais (FNAS)",
-   "chamadas": 5,
-   "ok": 4,
+   "chamadas": 4,
+   "ok": 3,
    "falhas": 1,
-   "tentativas": 4,
+   "tentativas": 3,
    "http_429": 0,
-   "segundos": 167.2,
+   "segundos": 130.7,
    "erros": {
     "planilha do ano não publicada na página do FNAS": 1
    }
@@ -104,23 +102,23 @@
   {
    "motor": "fnde",
    "nome": "FNDE (liberações da educação)",
-   "chamadas": 1642,
-   "ok": 1642,
+   "chamadas": 1231,
+   "ok": 1231,
    "falhas": 0,
-   "tentativas": 1642,
+   "tentativas": 1231,
    "http_429": 0,
-   "segundos": 1289.0,
+   "segundos": 966.1,
    "erros": {}
   },
   {
    "motor": "fns",
    "nome": "Fundo Nacional de Saúde (repasses fundo a fundo)",
-   "chamadas": 114,
-   "ok": 98,
+   "chamadas": 109,
+   "ok": 93,
    "falhas": 16,
-   "tentativas": 130,
+   "tentativas": 125,
    "http_429": 0,
-   "segundos": 689.5,
+   "segundos": 677.1,
    "erros": {
     "URLError: [Errno -2] Name or service not known": 8,
     "HTTP 400: <html><head><title>JBWEB000065: HTTP Status 400 - </title><style><!--H1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} H2 {font-family:Tahoma,Arial,sans-ser": 6,
@@ -160,23 +158,23 @@
   {
    "motor": "msc",
    "nome": "Matriz de Saldos Contábeis (SICONFI)",
-   "chamadas": 37,
-   "ok": 37,
+   "chamadas": 35,
+   "ok": 35,
    "falhas": 0,
-   "tentativas": 37,
+   "tentativas": 35,
    "http_429": 0,
-   "segundos": 62.2,
+   "segundos": 58.5,
    "erros": {}
   },
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 1469,
-   "ok": 1437,
+   "chamadas": 1423,
+   "ok": 1391,
    "falhas": 32,
-   "tentativas": 1549,
+   "tentativas": 1501,
    "http_429": 0,
-   "segundos": 32333.9,
+   "segundos": 31898.3,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 20,
     "TimeoutError: The read operation timed out": 9,
@@ -187,12 +185,12 @@
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 16115,
-   "ok": 15987,
+   "chamadas": 16051,
+   "ok": 15923,
    "falhas": 128,
-   "tentativas": 16077,
+   "tentativas": 16013,
    "http_429": 0,
-   "segundos": 86508.4,
+   "segundos": 84074.2,
    "erros": {
     "não tentado: 6 falhas de rede seguidas nesta fonte": 126,
     "HTTP 503": 2
@@ -201,12 +199,12 @@
   {
    "motor": "qd",
    "nome": "Diário Oficial pelo Querido Diário",
-   "chamadas": 76,
-   "ok": 30,
+   "chamadas": 72,
+   "ok": 26,
    "falhas": 46,
-   "tentativas": 50,
+   "tentativas": 44,
    "http_429": 0,
-   "segundos": 349.8,
+   "segundos": 265.0,
    "erros": {
     "não tentado: 6 falhas de rede seguidas nesta fonte": 40,
     "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 6
@@ -226,12 +224,12 @@
   {
    "motor": "siconfi",
    "nome": "SICONFI (Tesouro Nacional)",
-   "chamadas": 33,
-   "ok": 33,
+   "chamadas": 29,
+   "ok": 29,
    "falhas": 0,
-   "tentativas": 33,
+   "tentativas": 29,
    "http_429": 0,
-   "segundos": 31.7,
+   "segundos": 25.7,
    "erros": {}
   },
   {
@@ -250,12 +248,12 @@
   {
    "motor": "sileg",
    "nome": "Diário Oficial pelo índice do SILEG",
-   "chamadas": 76,
-   "ok": 76,
+   "chamadas": 72,
+   "ok": 72,
    "falhas": 0,
-   "tentativas": 76,
+   "tentativas": 72,
    "http_429": 0,
-   "segundos": 28.4,
+   "segundos": 25.6,
    "erros": {}
   },
   {
@@ -283,12 +281,12 @@
   {
    "motor": "siope",
    "nome": "Demonstrativo da educação (SIOPE)",
-   "chamadas": 23,
-   "ok": 22,
+   "chamadas": 17,
+   "ok": 16,
    "falhas": 1,
-   "tentativas": 25,
+   "tentativas": 19,
    "http_429": 0,
-   "segundos": 87.7,
+   "segundos": 74.1,
    "erros": {
     "URLError: <urlopen error ftp error: error_perm('550 Failed to change directory.')>": 1
    }
@@ -296,12 +294,12 @@
   {
    "motor": "siops",
    "nome": "Demonstrativo da saúde (SIOPS)",
-   "chamadas": 24,
-   "ok": 24,
+   "chamadas": 18,
+   "ok": 18,
    "falhas": 0,
-   "tentativas": 24,
+   "tentativas": 18,
    "http_429": 0,
-   "segundos": 35.7,
+   "segundos": 25.8,
    "erros": {}
   },
   {
@@ -356,27 +354,27 @@
   {
    "motor": "transferencias",
    "nome": "Transferências federais (Portal da Transparência)",
-   "chamadas": 37,
-   "ok": 37,
+   "chamadas": 35,
+   "ok": 35,
    "falhas": 0,
-   "tentativas": 37,
+   "tentativas": 35,
    "http_429": 0,
-   "segundos": 41.8,
+   "segundos": 36.9,
    "erros": {}
   }
  ],
  "contagens": {
-  "siconfi_itens": 45076,
+  "siconfi_itens": 41628,
   "siconfi_periodos": {
-   "entregue": 30
+   "entregue": 27
   },
   "edicoes_diario": {
-   "querido_diario": 313,
-   "sileg": 771
+   "querido_diario": 271,
+   "sileg": 730
   },
   "repasses_fnas": [
-   506,
-   32634427.33
+   464,
+   26680069.8
   ],
   "repasses_fnas_arquivo": 0,
   "contratacoes_pncp": 2592,
@@ -389,19 +387,19 @@
    20
   ],
   "siops_bimestres": {
-   "homologado": 23
+   "homologado": 17
   },
   "siope_bimestres": {
-   "homologado": 22,
+   "homologado": 16,
    "nao_entregue": 1
   },
   "transferencias_federais": [
-   37,
-   6153999798.3
+   35,
+   5795101345.91
   ],
   "msc_meses": [
-   36,
-   91647
+   34,
+   85861
   ],
   "transferencias_tesouro": [
    22,
@@ -409,24 +407,6 @@
   ]
  },
  "cobertura": {
-  "2023-11": {
-   "sileg": "✓",
-   "querido_diario": "✓",
-   "rreo": "✓",
-   "rgf": "✓",
-   "dca": "✓",
-   "fnas": "✓",
-   "pncp": "·"
-  },
-  "2023-12": {
-   "sileg": "✓",
-   "querido_diario": "✓",
-   "rreo": "✓",
-   "rgf": "✓",
-   "dca": "✓",
-   "fnas": "✓",
-   "pncp": "·"
-  },
   "2024-01": {
    "sileg": "✓",
    "querido_diario": "✓",
@@ -738,14 +718,14 @@
   {
    "tipo": "falha",
    "motor": "fnas",
-   "titulo": "Repasses federais (FNAS): 1 de 5 chamadas falharam",
+   "titulo": "Repasses federais (FNAS): 1 de 4 chamadas falharam",
    "detalhe": "Erro mais comum: planilha do ano não publicada na página do FNAS (1 vezes).",
    "proposta": "Ver a tabela coletas do banco para os endereços exatos."
   },
   {
    "tipo": "falha",
    "motor": "pncp",
-   "titulo": "Contratações (PNCP): 32 de 1469 chamadas falharam",
+   "titulo": "Contratações (PNCP): 32 de 1423 chamadas falharam",
    "detalhe": "Erro mais comum: não tentado: tempo do motor nesta rodada esgotado (20 vezes).",
    "proposta": "Ver a tabela coletas do banco para os endereços exatos."
   },
@@ -766,7 +746,7 @@
   {
    "tipo": "falha",
    "motor": "querido_diario",
-   "titulo": "O Querido Diário não respondeu em 23 de 38 meses",
+   "titulo": "O Querido Diário não respondeu em 23 de 36 meses",
    "detalhe": "Meses: 2024-11 a 2026-09. Erro: URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011).",
    "proposta": "O servidor recusou o aperto de mão TLS (alerta 40), também para o curl e o openssl com TLS 1.2 e 1.3 na mesma máquina: o bloqueio está do lado da fonte, não nas cifras do robô. A outra via fica como principal, e a coleta mensal tenta de novo e avisa quando a fonte voltar."
   },
@@ -780,8 +760,8 @@
   {
    "tipo": "melhoria",
    "motor": "qd",
-   "titulo": "As duas vias do Diário Oficial contam edições diferentes em 32 meses",
-   "detalhe": "Querido Diário × SILEG: 2023-12 (23 × 22); 2024-03 (22 × 21); 2024-05 (22 × 21); 2024-06 (23 × 21); 2024-07 (25 × 27); 2024-10 (25 × 22); 2024-11 (0 × 20); 2024-12 (0 × 20); 2025-01 (0 × 24); 2025-02 (0 × 21); 2025-03 (0 × 20); 2025-04 (0 × 19)…",
+   "titulo": "As duas vias do Diário Oficial contam edições diferentes em 31 meses",
+   "detalhe": "Querido Diário × SILEG: 2024-03 (22 × 21); 2024-05 (22 × 21); 2024-06 (23 × 21); 2024-07 (25 × 27); 2024-10 (25 × 22); 2024-11 (0 × 20); 2024-12 (0 × 20); 2025-01 (0 × 24); 2025-02 (0 × 21); 2025-03 (0 × 20); 2025-04 (0 × 19); 2025-05 (0 × 20)…",
    "proposta": "Conferir edição a edição: a que falta numa via é lida pela outra, e a diferença persistente vira alerta de publicação incompleta."
   },
   {
@@ -829,8 +809,8 @@
   {
    "tipo": "lacuna",
    "motor": "pncp",
-   "titulo": "Nenhum contrato do Município no PNCP em 5 meses",
-   "detalhe": "Meses: 2023-11 a 2024-03. Órgãos procurados: 32.",
+   "titulo": "Nenhum contrato do Município no PNCP em 3 meses",
+   "detalhe": "Meses: 2024-01 a 2024-03. Órgãos procurados: 32.",
    "proposta": "A Lei 14.133/2021 (art. 94) manda divulgar o contrato no PNCP; confirmar no portal municipal antes de tratar como ausência."
   },
   {
@@ -850,8 +830,8 @@
   {
    "tipo": "melhoria",
    "motor": "pareceres",
-   "titulo": "Não há verificação mensal em 28 dos 38 meses",
-   "detalhe": "Meses sem verificação do Cadê o Queijo: 2023-11 a 2025-12, 2026-11 a 2026-12.",
+   "titulo": "Não há verificação mensal em 26 dos 36 meses",
+   "detalhe": "Meses sem verificação do Cadê o Queijo: 2024-01 a 2025-12, 2026-11 a 2026-12.",
    "proposta": "Com o banco histórico, refazer as verificações retroativas desses meses (o motor antigo só roda o exercício corrente)."
   },
   {

@@ -183,12 +183,18 @@ TITULOS = {
     "nota_preco": "Preço da nota fiscal acima do homologado",
     "nf_ausente": "Notas fiscais dos contratos não publicadas no PNCP",
 }
+# As conferências da licitação e da modalidade (pedido da titular de 01/12/2026) moram em ``licitacao.py``;
+# os tipos entram aqui para que a contagem e as fichas sigam pelo mesmo caminho.
+from .licitacao import TITULOS as _TITULOS_DA_LICITACAO  # noqa: E402
+
+TITULOS.update(_TITULOS_DA_LICITACAO)
 
 
 @dataclass
 class Conferencias:
     achados: list[Achado] = field(default_factory=list)
     cobertura: dict = field(default_factory=dict)
+    licitacao: object = None     # licitacao.Licitacao: os quadros da modalidade
 
     def por_tipo(self, so_da_pasta: bool = False) -> dict[str, int]:
         cont = Counter(a.tipo for a in self.achados if a.da_pasta or not so_da_pasta)
@@ -625,11 +631,21 @@ def conferir(banco: Path | sqlite3.Connection, *, mapa: MapaLegal | None = None)
         _precos(con, mapa, out.achados, out.cobertura, orgaos)
         _notas(con, contratos, out.achados, out.cobertura)
         _cobertura(con, compras, contratos, out.cobertura)
+        _licitacao(con, mapa, out)
         out.achados.sort(key=lambda a: (a.mes, a.tipo, a.chave))
         return out
     finally:
         if not isinstance(banco, sqlite3.Connection):
             con.close()
+
+
+def _licitacao(con: sqlite3.Connection, mapa: MapaLegal, out: Conferencias) -> None:
+    """A modalidade de cada contratação e as conferências da licitação (``licitacao.py``)."""
+    from . import licitacao
+    lic = licitacao.conferir(con, mapa=mapa)
+    out.achados.extend(lic.achados)
+    out.cobertura["licitacao"] = lic.cobertura
+    out.licitacao = lic
 
 
 def _cobertura(con: sqlite3.Connection, compras: list[_Compra], contratos: dict[str, dict], cob: dict) -> None:
@@ -660,6 +676,9 @@ def _cobertura(con: sqlite3.Connection, compras: list[_Compra], contratos: dict[
 # --- Fichas -----------------------------------------------------------------------------------
 
 def ficha(a: Achado, competencia: str | None = None) -> Ficha | None:
+    from . import licitacao
+    if a.tipo in licitacao.CODIGOS:
+        return licitacao.ficha(a, competencia)
     if a.tipo == "preco":
         return ficha_de_sobrepreco(a.dados["comparacao"], contrato=a.chave, competencia=competencia)
     base = {

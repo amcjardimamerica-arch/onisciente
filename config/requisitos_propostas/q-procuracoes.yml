@@ -1,0 +1,80 @@
+# Propostas da Frente Q (procurações) para config/requisitos_ampliacao.yml. Pedido da titular de 01/12/2026:
+# "Veja se tem como validar se existem procurações de administrador de alguma destas empresas". O estudo de
+# viabilidade está em relatorios/onisciente/procuracoes_viabilidade.md. A numeração (270 a 277) é provisória:
+# o coordenador pode renumerar ao aplicar. "cumprido" só com trava; o que depende de serviço pago ou de pessoa
+# identificada (JUCEG, CENSEC) fica como "ausente" com o motivo, fora do alcance automático.
+- id: 270
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: "Os documentos dos contratos de 2024 a 2026 no PNCP são listados e o termo de cada contrato é baixado, com o
+    SHA-256 do arquivo, o endereço montado pelo sistema (nunca o que a resposta indica) e o registro de cada chamada."
+  situacao: cumprido
+  evidencia: "Motor pncp_arquivos (onisciente/coletores/pncp_arquivos.py), tabelas pncp_arquivos e pncp_arquivos_listas no
+    historico.db; o PDF fica em dados/onisciente/pncp_arquivos/<sha256>.pdf, fora do git. Roda na rodada diária da agenda
+    (grupo do PNCP, modo continuar), continua de onde parou e refaz só o download que falhou."
+  falta: ""
+  trava: "testes/test_procuracoes.py::test_coletor_lista_baixa_so_o_termo_e_guarda_texto_assinantes_e_hash"
+- id: 271
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: "O texto do termo é extraído em Python puro e os assinantes são lidos dos certificados ICP-Brasil das assinaturas
+    digitais do PDF (CN NOME:CPF, e-CNPJ com o responsável); o PDF sem texto é falha de leitura do sistema, em cinza, nunca
+    palpite."
+  situacao: cumprido
+  evidencia: "pncp_arquivos.extrair (pypdf), signatario_do_pkcs7 (leitor DER próprio, sem dependência), situação
+    texto_nao_extraido com o motivo; a conferência emite a ficha SIS-PROCURACOES-LEITURA e a tela mostra o selo cinza."
+  falta: "OCR para o termo digitalizado como imagem (o robô não tem tesseract)."
+  trava: "testes/test_procuracoes.py::test_pdf_sem_texto_e_falha_de_leitura_em_cinza_nunca_palpite"
+- id: 272
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: "Quem representa a contratada no termo e não está no quadro de sócios e administradores da Receita vira indício de
+    procurador, com a fonte, o hash do arquivo, o hash do registro e a providência."
+  situacao: cumprido
+  evidencia: "onisciente/conferencias/procuracoes.py, achado assinante_fora_do_qsa (PRC-PROC01): o representante pelo texto
+    (representada por ..., com CPF) e pelo certificado, casado com o quadro pelo nome e pelo CPF (inteiro, ou os seis dígitos do
+    meio quando a Receita mascara)."
+  falta: ""
+  trava: "testes/test_procuracoes.py::test_assinante_fora_do_quadro_e_apontado_com_fonte_e_hash"
+- id: 273
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: "O contrato cujo texto fala em procuração, procurador ou outorgado da contratada é apontado (o procurador do
+    Município fica de fora)."
+  situacao: cumprido
+  evidencia: "Achado cita_procuracao (PRC-PROC02), com o trecho do termo."
+  falta: ""
+  trava: "testes/test_procuracoes.py::test_contrato_que_cita_procuracao_e_apontado"
+- id: 274
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: "A mesma pessoa representando contratadas diferentes é apontada pela chave nome inteiro mais os seis dígitos do meio
+    do CPF, nunca pelo nome sozinho; o homônimo com outro CPF não casa."
+  situacao: cumprido
+  evidencia: "Achado mesmo_representante (PRC-PROC03), chave PF:NOME|NNNNNN (a mesma da conferência dos grupos); no_quadro
+    recusa o homônimo; sem CPF de um dos lados, a ficha sai por coincidência de nome (no máximo indiciária)."
+  falta: ""
+  trava: "testes/test_procuracoes.py::test_homonimo_com_outro_miolo_do_cpf_nao_casa"
+- id: 275
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: "O contrato sem o nome do representante da contratada (Lei 14.133/2021, art. 89, § 1º) e o contrato sem documento
+    publicado no PNCP (art. 94) são apontados."
+  situacao: cumprido
+  evidencia: "Achados sem_representante (PRC-PROC04) e sem_documento (PRC-PROC05, documento faltante: inconclusivo)."
+  falta: ""
+  trava: "testes/test_procuracoes.py::test_contrato_sem_representante_da_contratada"
+- id: 276
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: "A providência de cada indício é o pedido pela Lei de Acesso da cópia da procuração apresentada na habilitação e na
+    assinatura, com o ofício pronto por órgão, e o painel das empresas mostra os indícios com a fonte e o hash."
+  situacao: cumprido
+  evidencia: "ConferenciasProcuracoes.oficios (lai.oficios_por_orgao), python -m onisciente procuracoes grava
+    relatorios/onisciente/procuracoes.json e oficios_procuracoes.txt; entrada procuracoes.json e o painel Quem assina pela
+    empresa na tela das empresas."
+  falta: ""
+  trava: "testes/test_procuracoes.py::test_painel_das_empresas_mostra_os_indicios_com_fonte_e_hash"
+- id: 277
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: "Confirmar a procuração na fonte que a guarda: a certidão de atos arquivados da JUCEG (procuração arquivada pela
+    sociedade) e a busca na Central de Escrituras e Procurações (CENSEC, procuração pública em cartório)."
+  situacao: ausente
+  evidencia: "relatorios/onisciente/procuracoes_viabilidade.md: não há índice público e gratuito de procurações; a JUCEG e
+    a CENSEC respondem só por pedido pago de pessoa identificada."
+  falta: "Fora do alcance automático: a certidão da JUCEG e a busca da CENSEC são pagas e pedidas por pessoa identificada (conta
+    gov.br ou certificado digital), sem interface aberta; o robô não paga nem se identifica. O caminho gratuito é o ofício da
+    Lei de Acesso ao órgão contratante (requisito 276); a titular pode pedir a certidão de uma empresa apontada, se quiser."

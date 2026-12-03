@@ -1,0 +1,120 @@
+# Propostas da Frente L (licitação e modalidade) para config/requisitos_ampliacao.yml. Pedido da titular de
+# 01/12/2026: "faça a avaliação se o Onisciente tem validação de cumprimento de licitação e qual a modalidade da
+# contratação pública" e, faltando, criar a funcionalidade. A avaliação está em
+# relatorios/onisciente/avaliacao_licitacao.md. O coordenador aplica os itens ao fim de config/requisitos_ampliacao.yml
+# (os números seguem os da Frente P; renumerar se outra frente já usou algum).
+# Um item só é "cumprido" quando a trava prova; os demais ficam "parcial" com o que falta.
+- id: 250
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Avaliar se o Onisciente valida o cumprimento da licitação e a modalidade de cada contratação pública, com o
+    arquivo e a linha do que existe e do que falta (pedido da titular de 01/12/2026).
+  situacao: cumprido
+  evidencia: relatorios/onisciente/avaliacao_licitacao.md lista as conferências que já existiam (compras.py, execucao.py,
+    empresas.py, mapa legal) com as linhas e as sete lacunas, e a seção final diz o que esta frente construiu.
+  trava: testes/test_licitacao.py::test_cada_alerta_e_indicio_com_norma_providencia_e_prova
+- id: 251
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Classificar cada contratação e cada contrato pela modalidade (pregão, concorrência, concurso, leilão, diálogo
+    competitivo, dispensa do art. 75, inexigibilidade do art. 74, credenciamento) e pelo regime legal (Lei 14.133/2021 ou
+    Lei 8.666/1993, Lei 10.520/2002 e RDC, revogadas em 30/12/2023, cujos contratos continuam), pelo PNCP e pelo portal de
+    Goiânia.
+  situacao: cumprido
+  evidencia: onisciente/conferencias/licitacao.py (modalidade_canonica, regime, ano_do_processo, quadro_pncp,
+    quadro_portal); o contrato herda a modalidade da contratação de que nasceu (pncp_contratos_detalhe.compra_id); o empenho
+    do portal traz a modalidade e o número do processo, e o ano do processo dá o regime.
+  trava: testes/test_licitacao.py::test_modalidade_e_regime_de_cada_contratacao
+- id: 252
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Mostrar o quadro por modalidade, órgão e ano, com o valor, a no máximo dois cliques do início, cada número com
+    a fonte e o hash.
+  situacao: cumprido
+  evidencia: tela licitacao.html (grupo Contratação do menu e tema da etapa Contratação no início) com o quadro por
+    modalidade e regime, por órgão, os regimes, os amparos, os alertas e os contratos publicados fora do prazo; cada valor
+    abre a leitura do PNCP (coletas) ou a linha do portal com o hash.
+  trava: testes/test_licitacao.py::test_tela_da_licitacao_a_dois_cliques_do_inicio
+- id: 253
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: 'Alerta de despesa sem licitação: credor com CNPJ empenhado por dispensa, inexigibilidade ou "outros" acima do
+    limite de dispensa do ano, sem contratação nem contrato no PNCP com o órgão.'
+  situacao: cumprido
+  evidencia: licitacao._despesa (sem_licitacao, PRC-LIC01), com o limite de compras.limite_de_dispensa; ficam de fora o
+    processo anterior a 2024, energia, água e esgoto (concessionária única), repasse de convênio e o que não nasce de
+    contratação, todos contados na cobertura.
+  trava: testes/test_licitacao.py::test_despesa_sem_licitacao_acima_do_limite
+- id: 254
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Alerta de dispensa ou inexigibilidade com amparo fora dos arts. 74 e 75, sem amparo, pela lei de calamidade ou
+    das estatais, por licitação deserta sem a licitação anterior, e inexigibilidade de objeto que tem competição.
+  situacao: cumprido
+  evidencia: licitacao._pncp (amparo_fora PRC-LIC05, amparo_ausente PRC-LIC06, calamidade PRC-LIC07, deserta_sem_licitacao
+    PRC-LIC08, inexigivel_com_concorrencia PRC-LIC09).
+  trava: testes/test_licitacao.py::test_amparo_fora_ausente_calamidade_e_estatal
+- id: 255
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Inexigibilidade de objeto que o Município compra por licitação (o objeto tem competição).
+  situacao: parcial
+  evidencia: licitacao._pncp confere o ramo do objeto (compras.ramo) contra as licitações do Município no PNCP e diz se o
+    próprio fornecedor venceu licitação do ramo; licença, subscrição e assinatura do fabricante, credenciamento e a rede
+    complementar do SUS ficam fora.
+  falta: O ramo vem de palavras do objeto; a carta de exclusividade e o estudo técnico não estão no banco, e o PNCP não
+    publica os concorrentes de quem não participou.
+  trava: testes/test_licitacao.py::test_inexigibilidade_de_objeto_que_o_municipio_licita
+- id: 256
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Fracionamento nas dispensas e na despesa sem contrato, não só nas dispensas publicadas no PNCP.
+  situacao: cumprido
+  evidencia: o fracionamento do PNCP (compras.py, PRC-FRAC01) continua; licitacao._despesa soma as dispensas do portal de
+    mesmo ramo, órgão e exercício que, cada uma, cabem no limite e somadas passam dele (fracionamento_despesa, PRC-FRAC02).
+  trava: testes/test_licitacao.py::test_fracionamento_nas_dispensas_do_portal
+- id: 257
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: 'Alerta de falta de publicação: contrato pago e não publicado no PNCP; licitação declarada no empenho e não
+    publicada; contrato publicado depois do prazo do art. 94 (20 dias úteis na licitação, 10 na contratação direta).'
+  situacao: cumprido
+  evidencia: licitacao._despesa (licitacao_sem_pncp PRC-LIC02, contrato_sem_pncp PRC-LIC03) e licitacao._publicacao
+    (publicacao_atrasada PRC-LIC04), com o prazo da regra PUBLICACAO-PNCP do mapa legal e o calendário de dias úteis
+    (feriados nacionais, carnaval, Corpus Christi e os de Goiânia).
+  trava: testes/test_licitacao.py::test_publicacao_no_pncp_fora_do_prazo
+- id: 258
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Contratação sem edital ou aviso publicado, e a data exata da publicação do contrato.
+  situacao: parcial
+  evidencia: a licitação declarada no empenho e ausente do PNCP já vira alerta (PRC-LIC02); o atraso do contrato é medido
+    pelo menor possível.
+  falta: O banco guarda só o mês da publicação do contrato (historico._pncp_contratos, mes = dataPublicacaoPncp[:7]) e não
+    guarda o edital nem a data de abertura da contratação; guardar a data inteira e os documentos da contratação pede
+    mudar o motor do PNCP.
+  trava: testes/test_licitacao.py::test_licitacao_e_contrato_sem_publicacao_no_pncp
+- id: 259
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Modalidade incompatível com o valor ou o objeto (convite, tomada de preços ou RDC depois de 2023; pregão para
+    obra) e indenização a fornecedor sem contrato.
+  situacao: cumprido
+  evidencia: licitacao._despesa (modalidade_extinta PRC-LIC10, indenizacao PRC-LIC12) e licitacao._pncp (pregao_obra
+    PRC-LIC11, que não pega a compra de material para obra); regra MODALIDADE-REGIME no mapa legal.
+  trava: testes/test_licitacao.py::test_modalidade_extinta_e_pregao_para_obra
+- id: 260
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Concorrência obrigatória pelo valor ou pelo objeto (obra e serviço especial de engenharia fora do pregão,
+    acima dos limites).
+  situacao: parcial
+  evidencia: o pregão para obra é conferido pelo objeto (PRC-LIC11).
+  falta: A Lei 14.133/2021 não fixa valor para a concorrência; separar serviço comum de engenharia de serviço especial pede o
+    termo de referência, que o banco não tem.
+  trava: testes/test_licitacao.py::test_modalidade_extinta_e_pregao_para_obra
+- id: 261
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Ler no PNCP todas as modalidades (concurso, leilão, diálogo competitivo, credenciamento, pregão e concorrência
+    presenciais), não só as quatro de hoje.
+  situacao: parcial
+  evidencia: a tela mostra as modalidades lidas e a cobertura conta os contratos cuja contratação não está no banco.
+  falta: historico.py, MODALIDADES_DESCOBERTA = (6, 8, 9, 4); ampliar pede uma chave nova de meta para a procura, porque os
+    meses já feitos são pulados, e uma rodada de coleta com rede.
+- id: 262
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Cada alerta é indício, nunca acusação, com como deveria ser, a norma, a providência, a fonte e o hash, no
+    padrão Achado e Ficha, e só no escopo de 2024 a 2026 (decisão R-01).
+  situacao: cumprido
+  evidencia: licitacao.ficha emite pela régua de compras (nunca CONFIRMADO com uma fonte só), com a custódia (endereço,
+    data e sha256 da leitura); os achados e o quadro começam no ano do escopo.
+  trava: testes/test_licitacao.py::test_banco_real_classifica_e_alerta_com_prova

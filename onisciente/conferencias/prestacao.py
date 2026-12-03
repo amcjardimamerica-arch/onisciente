@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import re
 
+from .. import escopo
 from ..nucleo.ausencias import Ausencia
 from ..nucleo.selos import Selo
 from .banco import Base, Linha, Parte, Quadro, moeda
@@ -25,7 +26,8 @@ ORGAO = "Secretaria Municipal de Desenvolvimento Humano e Social de Goiânia (ge
 
 
 def _destinatarios(base: Base) -> tuple[int | None, list[dict]]:
-    for ano in (base.ate.year, base.ate.year - 1):
+    # Escopo (decisão do usuário, 28/11/2026, R-01): nunca um ano anterior a 2024.
+    for ano in (a for a in (base.ate.year, base.ate.year - 1) if a >= escopo.primeiro_exercicio()):
         caminho = base.raiz / "dados" / f"destinatarios_{ano}.json"
         if caminho.exists():
             try:

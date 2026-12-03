@@ -318,3 +318,338 @@
     d2_transweb da sondagem (a próxima sondagem). Quando o banco real estiver limpo, a trava xfail estrita test_banco_real_sem_nada_mascarado_pelo_sistema
     passa e a marca xfail sai.'
   trava: testes/test_dado_da_fonte.py::test_nenhum_modulo_chama_a_mascara_nem_abre_rodada_de_mascara_ou_retirada
+- id: 250
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Avaliar se o Onisciente valida o cumprimento da licitação e a modalidade de cada contratação pública, com o arquivo
+    e a linha do que existe e do que falta (pedido da titular de 01/12/2026).
+  situacao: cumprido
+  evidencia: relatorios/onisciente/avaliacao_licitacao.md lista as conferências que já existiam (compras.py, execucao.py,
+    empresas.py, mapa legal) com as linhas e as sete lacunas, e a seção final diz o que esta frente construiu.
+  trava: testes/test_licitacao.py::test_cada_alerta_e_indicio_com_norma_providencia_e_prova
+- id: 251
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Classificar cada contratação e cada contrato pela modalidade (pregão, concorrência, concurso, leilão, diálogo
+    competitivo, dispensa do art. 75, inexigibilidade do art. 74, credenciamento) e pelo regime legal (Lei 14.133/2021 ou
+    Lei 8.666/1993, Lei 10.520/2002 e RDC, revogadas em 30/12/2023, cujos contratos continuam), pelo PNCP e pelo portal de
+    Goiânia.
+  situacao: cumprido
+  evidencia: onisciente/conferencias/licitacao.py (modalidade_canonica, regime, ano_do_processo, quadro_pncp, quadro_portal);
+    o contrato herda a modalidade da contratação de que nasceu (pncp_contratos_detalhe.compra_id); o empenho do portal traz
+    a modalidade e o número do processo, e o ano do processo dá o regime.
+  trava: testes/test_licitacao.py::test_modalidade_e_regime_de_cada_contratacao
+- id: 252
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Mostrar o quadro por modalidade, órgão e ano, com o valor, a no máximo dois cliques do início, cada número com
+    a fonte e o hash.
+  situacao: cumprido
+  evidencia: tela licitacao.html (grupo Contratação do menu e tema da etapa Contratação no início) com o quadro por modalidade
+    e regime, por órgão, os regimes, os amparos, os alertas e os contratos publicados fora do prazo; cada valor abre a leitura
+    do PNCP (coletas) ou a linha do portal com o hash.
+  trava: testes/test_licitacao.py::test_tela_da_licitacao_a_dois_cliques_do_inicio
+- id: 253
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: 'Alerta de despesa sem licitação: credor com CNPJ empenhado por dispensa, inexigibilidade ou "outros" acima do
+    limite de dispensa do ano, sem contratação nem contrato no PNCP com o órgão.'
+  situacao: cumprido
+  evidencia: licitacao._despesa (sem_licitacao, PRC-LIC01), com o limite de compras.limite_de_dispensa; ficam de fora o processo
+    anterior a 2024, energia, água e esgoto (concessionária única), repasse de convênio e o que não nasce de contratação,
+    todos contados na cobertura.
+  trava: testes/test_licitacao.py::test_despesa_sem_licitacao_acima_do_limite
+- id: 254
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Alerta de dispensa ou inexigibilidade com amparo fora dos arts. 74 e 75, sem amparo, pela lei de calamidade ou
+    das estatais, por licitação deserta sem a licitação anterior, e inexigibilidade de objeto que tem competição.
+  situacao: cumprido
+  evidencia: licitacao._pncp (amparo_fora PRC-LIC05, amparo_ausente PRC-LIC06, calamidade PRC-LIC07, deserta_sem_licitacao
+    PRC-LIC08, inexigivel_com_concorrencia PRC-LIC09).
+  trava: testes/test_licitacao.py::test_amparo_fora_ausente_calamidade_e_estatal
+- id: 255
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Inexigibilidade de objeto que o Município compra por licitação (o objeto tem competição).
+  situacao: parcial
+  evidencia: licitacao._pncp confere o ramo do objeto (compras.ramo) contra as licitações do Município no PNCP e diz se o
+    próprio fornecedor venceu licitação do ramo; licença, subscrição e assinatura do fabricante, credenciamento e a rede complementar
+    do SUS ficam fora.
+  falta: O ramo vem de palavras do objeto; a carta de exclusividade e o estudo técnico não estão no banco, e o PNCP não publica
+    os concorrentes de quem não participou.
+  trava: testes/test_licitacao.py::test_inexigibilidade_de_objeto_que_o_municipio_licita
+- id: 256
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Fracionamento nas dispensas e na despesa sem contrato, não só nas dispensas publicadas no PNCP.
+  situacao: cumprido
+  evidencia: o fracionamento do PNCP (compras.py, PRC-FRAC01) continua; licitacao._despesa soma as dispensas do portal de
+    mesmo ramo, órgão e exercício que, cada uma, cabem no limite e somadas passam dele (fracionamento_despesa, PRC-FRAC02).
+  trava: testes/test_licitacao.py::test_fracionamento_nas_dispensas_do_portal
+- id: 257
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: 'Alerta de falta de publicação: contrato pago e não publicado no PNCP; licitação declarada no empenho e não publicada;
+    contrato publicado depois do prazo do art. 94 (20 dias úteis na licitação, 10 na contratação direta).'
+  situacao: cumprido
+  evidencia: licitacao._despesa (licitacao_sem_pncp PRC-LIC02, contrato_sem_pncp PRC-LIC03) e licitacao._publicacao (publicacao_atrasada
+    PRC-LIC04), com o prazo da regra PUBLICACAO-PNCP do mapa legal e o calendário de dias úteis (feriados nacionais, carnaval,
+    Corpus Christi e os de Goiânia).
+  trava: testes/test_licitacao.py::test_publicacao_no_pncp_fora_do_prazo
+- id: 258
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Contratação sem edital ou aviso publicado, e a data exata da publicação do contrato.
+  situacao: parcial
+  evidencia: 'frente M, 03/12/2026: o motor do PNCP guarda a data exata da publicação de cada contrato e a contratação
+    de que nasceu (pncp_contratos_datas, da listagem de contratos) e as datas da contratação (publicação, abertura e
+    encerramento das propostas) com o instrumento convocatório, edital ou aviso (pncp_contratacoes_datas); o art. 94 é
+    medido pela data exata quando o banco a tem e pelo mês sem ela (licitacao._publicacao). A licitação declarada no
+    empenho e ausente do PNCP já vira alerta (PRC-LIC02).'
+  falta: 'O alerta de contratação sem edital ou aviso: o contrato cuja contratação não aparece no PNCP depois de
+    procurados todos os meses em todas as modalidades (a procura das modalidades novas e a releitura dos contratos com a
+    data exata correm nas rodadas com rede depois da implantação); os documentos do edital não são baixados.'
+  trava: testes/test_modalidades_pncp.py::test_art_94_usa_a_data_exata_quando_o_banco_a_tem
+- id: 259
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Modalidade incompatível com o valor ou o objeto (convite, tomada de preços ou RDC depois de 2023; pregão para
+    obra) e indenização a fornecedor sem contrato.
+  situacao: cumprido
+  evidencia: licitacao._despesa (modalidade_extinta PRC-LIC10, indenizacao PRC-LIC12) e licitacao._pncp (pregao_obra PRC-LIC11,
+    que não pega a compra de material para obra); regra MODALIDADE-REGIME no mapa legal.
+  trava: testes/test_licitacao.py::test_modalidade_extinta_e_pregao_para_obra
+- id: 260
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Concorrência obrigatória pelo valor ou pelo objeto (obra e serviço especial de engenharia fora do pregão, acima
+    dos limites).
+  situacao: parcial
+  evidencia: o pregão para obra é conferido pelo objeto (PRC-LIC11).
+  falta: A Lei 14.133/2021 não fixa valor para a concorrência; separar serviço comum de engenharia de serviço especial pede
+    o termo de referência, que o banco não tem.
+  trava: testes/test_licitacao.py::test_modalidade_extinta_e_pregao_para_obra
+- id: 261
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Ler no PNCP todas as modalidades (concurso, leilão, diálogo competitivo, credenciamento, pregão e concorrência
+    presenciais), não só as quatro de hoje.
+  situacao: cumprido
+  evidencia: 'frente M, 03/12/2026: historico._pncp_descobrir pede ao PNCP todos os códigos da tabela de domínio dele
+    (onisciente/pncp_modalidades.py, 1 a 14), com a marca nova pncp_procura_modalidades no meta: a primeira rodada
+    depois da implantação pede só as modalidades novas nos meses já lidos, continua de onde parar nas seguintes e
+    relê o mês corrente e os reabertos em todas; um código que o PNCP recusa fica registrado e não prende a procura.
+    A cobertura da tela diz quantos meses do escopo já foram procurados em todas.'
+  falta: ''
+  trava: testes/test_modalidades_pncp.py::test_procura_pede_todos_os_codigos_da_tabela
+- id: 262
+  bloco: 'L: licitação e modalidade, 03/12/2026'
+  requisito: Cada alerta é indício, nunca acusação, com como deveria ser, a norma, a providência, a fonte e o hash, no padrão
+    Achado e Ficha, e só no escopo de 2024 a 2026 (decisão R-01).
+  situacao: cumprido
+  evidencia: licitacao.ficha emite pela régua de compras (nunca CONFIRMADO com uma fonte só), com a custódia (endereço, data
+    e sha256 da leitura); os achados e o quadro começam no ano do escopo.
+  trava: testes/test_licitacao.py::test_banco_real_classifica_e_alerta_com_prova
+- id: 270
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: Os documentos dos contratos de 2024 a 2026 no PNCP são listados e o termo de cada contrato é baixado, com o SHA-256
+    do arquivo, o endereço montado pelo sistema (nunca o que a resposta indica) e o registro de cada chamada.
+  situacao: cumprido
+  evidencia: Motor pncp_arquivos (onisciente/coletores/pncp_arquivos.py), tabelas pncp_arquivos e pncp_arquivos_listas no
+    historico.db; o PDF fica em dados/onisciente/pncp_arquivos/<sha256>.pdf, fora do git. Roda na rodada diária da agenda
+    (grupo do PNCP, modo continuar), continua de onde parou e refaz só o download que falhou.
+  falta: ''
+  trava: testes/test_procuracoes.py::test_coletor_lista_baixa_so_o_termo_e_guarda_texto_assinantes_e_hash
+- id: 271
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: O texto do termo é extraído em Python puro e os assinantes são lidos dos certificados ICP-Brasil das assinaturas
+    digitais do PDF (CN NOME:CPF, e-CNPJ com o responsável); o PDF sem texto é falha de leitura do sistema, em cinza, nunca
+    palpite.
+  situacao: cumprido
+  evidencia: pncp_arquivos.extrair (pypdf), signatario_do_pkcs7 (leitor DER próprio, sem dependência), situação texto_nao_extraido
+    com o motivo; a conferência emite a ficha SIS-PROCURACOES-LEITURA e a tela mostra o selo cinza.
+  falta: OCR para o termo digitalizado como imagem (o robô não tem tesseract).
+  trava: testes/test_procuracoes.py::test_pdf_sem_texto_e_falha_de_leitura_em_cinza_nunca_palpite
+- id: 272
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: Quem representa a contratada no termo e não está no quadro de sócios e administradores da Receita vira indício
+    de procurador, com a fonte, o hash do arquivo, o hash do registro e a providência.
+  situacao: cumprido
+  evidencia: 'onisciente/conferencias/procuracoes.py, achado assinante_fora_do_qsa (PRC-PROC01): o representante pelo texto
+    (representada por ..., com CPF) e pelo certificado, casado com o quadro pelo nome e pelo CPF (inteiro, ou os seis dígitos
+    do meio quando a Receita mascara).'
+  falta: ''
+  trava: testes/test_procuracoes.py::test_assinante_fora_do_quadro_e_apontado_com_fonte_e_hash
+- id: 273
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: O contrato cujo texto fala em procuração, procurador ou outorgado da contratada é apontado (o procurador do Município
+    fica de fora).
+  situacao: cumprido
+  evidencia: Achado cita_procuracao (PRC-PROC02), com o trecho do termo.
+  falta: ''
+  trava: testes/test_procuracoes.py::test_contrato_que_cita_procuracao_e_apontado
+- id: 274
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: A mesma pessoa representando contratadas diferentes é apontada pela chave nome inteiro mais os seis dígitos do
+    meio do CPF, nunca pelo nome sozinho; o homônimo com outro CPF não casa.
+  situacao: cumprido
+  evidencia: Achado mesmo_representante (PRC-PROC03), chave PF:NOME|NNNNNN (a mesma da conferência dos grupos); no_quadro
+    recusa o homônimo; sem CPF de um dos lados, a ficha sai por coincidência de nome (no máximo indiciária).
+  falta: ''
+  trava: testes/test_procuracoes.py::test_homonimo_com_outro_miolo_do_cpf_nao_casa
+- id: 275
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: O contrato sem o nome do representante da contratada (Lei 14.133/2021, art. 89, § 1º) e o contrato sem documento
+    publicado no PNCP (art. 94) são apontados.
+  situacao: cumprido
+  evidencia: 'Achados sem_representante (PRC-PROC04) e sem_documento (PRC-PROC05, documento faltante: inconclusivo).'
+  falta: ''
+  trava: testes/test_procuracoes.py::test_contrato_sem_representante_da_contratada
+- id: 276
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: A providência de cada indício é o pedido pela Lei de Acesso da cópia da procuração apresentada na habilitação
+    e na assinatura, com o ofício pronto por órgão, e o painel das empresas mostra os indícios com a fonte e o hash.
+  situacao: cumprido
+  evidencia: ConferenciasProcuracoes.oficios (lai.oficios_por_orgao), python -m onisciente procuracoes grava relatorios/onisciente/procuracoes.json
+    e oficios_procuracoes.txt; entrada procuracoes.json e o painel Quem assina pela empresa na tela das empresas.
+  falta: ''
+  trava: testes/test_procuracoes.py::test_painel_das_empresas_mostra_os_indicios_com_fonte_e_hash
+- id: 277
+  bloco: 'Q: procurações, 03/12/2026'
+  requisito: 'Confirmar a procuração na fonte que a guarda: a certidão de atos arquivados da JUCEG (procuração arquivada pela
+    sociedade) e a busca na Central de Escrituras e Procurações (CENSEC, procuração pública em cartório).'
+  situacao: ausente
+  evidencia: 'relatorios/onisciente/procuracoes_viabilidade.md: não há índice público e gratuito de procurações; a JUCEG e
+    a CENSEC respondem só por pedido pago de pessoa identificada.'
+  falta: 'Fora do alcance automático: a certidão da JUCEG e a busca da CENSEC são pagas e pedidas por pessoa identificada
+    (conta gov.br ou certificado digital), sem interface aberta; o robô não paga nem se identifica. O caminho gratuito é o
+    ofício da Lei de Acesso ao órgão contratante (requisito 276); a titular pode pedir a certidão de uma empresa apontada,
+    se quiser.'
+- id: 300
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: A pessoa do quadro societário é o nome inteiro com os seis dígitos do meio do CPF que a Receita publica, nunca
+    o nome sozinho; dois homônimos com dígitos diferentes nunca viram a mesma pessoa.
+  situacao: cumprido
+  evidencia: onisciente/conferencias/grupos.py, chave_pessoa (PF:NOME|miolo, PJ:CNPJ básico; sem os seis dígitos a pessoa
+    não liga empresa nenhuma). No banco real, nenhuma chave junta dois CPFs diferentes.
+  falta: ''
+  trava: testes/test_grupos.py::test_homonimos_com_digitos_do_meio_diferentes_nao_viram_a_mesma_pessoa
+- id: 301
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Grupos empresariais pelas empresas ligadas por sócio ou administrador em comum, sócio pessoa jurídica, mesmo
+    endereço, telefone ou correio eletrônico, cada ligação com a evidência e as linhas de origem.
+  situacao: cumprido
+  evidencia: grupos.py, _Cruzamento.ligacoes e grupos (componentes conexos); no banco real de 03/12/2026, 51 grupos com 123
+    das 1.342 empresas com cadastro da Receita. Cada ligação traz as linhas de cnpj_socios ou cnpj_empresas com o hash.
+  falta: ''
+  trava: testes/test_grupos.py::test_mesma_pessoa_no_quadro_une_as_empresas_num_grupo
+- id: 302
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: O contato do escritório de contabilidade (o mesmo telefone, correio ou endereço em mais de seis empresas) não
+    une empresas sozinho.
+  situacao: cumprido
+  evidencia: config/limiares_grupos.yml (max_empresas_por_contato, com justificativa e base); grupos.py, ligacoes, conta o
+    contato excluído na cobertura.
+  falta: ''
+  trava: testes/test_grupos.py::test_contato_de_escritorio_nao_une_empresas
+- id: 303
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Sócio pessoa jurídica liga a empresa sócia à empresa em que ela é sócia, e o nome da empresa nunca entra no cruzamento
+    de sobrenomes.
+  situacao: cumprido
+  evidencia: grupos.py, eh_pj e chave_pessoa (PJ pelo CNPJ básico) e ligacoes (socio_pj).
+  falta: ''
+  trava: testes/test_grupos.py::test_socio_pessoa_juridica_liga_as_empresas
+- id: 304
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Totais de cada grupo por ano (2024, 2025 e 2026) e por fonte (PNCP contratado; pagamentos de Goiânia, FNDE, FNS,
+    transferências federais e emendas pagos), sem somar pago e contratado como se fossem o mesmo dinheiro.
+  situacao: cumprido
+  evidencia: 'grupos.py, ler_recebimentos (filtra os anos de config/limiares_grupos.yml, conta o que ficou de fora) e Grupo.por_ano,
+    total e volume (o maior entre pago e contratado). No banco real: PNCP R$ 10,77 bi, Goiânia R$ 3,48 bi, transferências
+    R$ 206 mi, FNDE R$ 117 mil.'
+  falta: ''
+  trava: testes/test_grupos.py::test_totais_do_grupo_por_ano_so_de_2024_a_2026
+- id: 305
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Para onde vai o dinheiro do grupo, apurado de onde estão gastando.
+  situacao: parcial
+  evidencia: 'grupos.py, Grupo.pagadores e objetos: os órgãos que pagam ou contratam o grupo e o objeto (histórico do empenho,
+    objeto do contrato), cada total com a fonte.'
+  falta: 'O que o grupo paga adiante (fornecedores, sócios, folha) não está em fonte aberta nenhuma do banco: precisaria da
+    escrituração da empresa ou de quebra de sigilo bancário. A tela diz isso com selo cinza.'
+  trava: testes/test_grupos.py::test_totais_do_grupo_por_ano_so_de_2024_a_2026
+- id: 306
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: 'Sinais de empresa de fachada por grupo: capital baixo diante do recebido, empresa aberta pouco antes de receber,
+    inapta ou baixada recebendo, empresas do grupo na mesma compra, CNAE incompatível, endereço residencial, sanção, sócio
+    que é agente público.'
+  situacao: cumprido
+  evidencia: grupos.py, _Cruzamento.sinais, capital_baixo, recente, inapta_recebendo, agentes_das_pessoas e _achados_empresas
+    (reaproveita a conferência das empresas). Limiares em config/limiares_grupos.yml com a base legal.
+  falta: ''
+  trava: testes/test_grupos.py::test_sinais_de_fachada_capital_baixo_e_empresa_recente
+- id: 307
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Indício de parentesco por sobrenome entre sócios e administradores do mesmo grupo, de empresas na mesma compra
+    e entre eles e agentes públicos, com o peso pela raridade do sobrenome no banco.
+  situacao: cumprido
+  evidencia: 'grupos.py, Sobrenomes (peso pelo logaritmo da raridade entre todos os nomes de pessoa do banco, prenome descontado),
+    nota_par e _Cruzamento.parentesco. No banco real: 7 fortes, 33 médios, 70 fracos.'
+  falta: ''
+  trava: testes/test_grupos.py::test_sobrenome_raro_no_mesmo_grupo_e_indicio_de_parentesco
+- id: 308
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Sobrenome comum sozinho (Silva, Santos, Oliveira...) nunca dá nota alta, e prenome não conta como sobrenome.
+  situacao: cumprido
+  evidencia: config/limiares_grupos.yml (sobrenomes_comuns, frequencia_comum, faixas); grupos.py, Sobrenomes.peso (no máximo
+    0,05) e nota_par (soma abaixo de 0,2 fica em 15 ou menos).
+  falta: ''
+  trava: testes/test_grupos.py::test_sobrenome_comum_sozinho_nao_da_nota_alta
+- id: 309
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Nota de possível laranja de cada sócio ou administrador, com os motivos e as linhas de origem de cada motivo.
+  situacao: cumprido
+  evidencia: 'grupos.py, _Cruzamento.laranjas: o parentesco mais forte, faixa etária atípica, várias empresas, entrada no
+    quadro pouco antes de receber, capital baixo, empresa recente, inapta, representação e agente público. No banco real:
+    4 fortes, 17 médios, 131 fracos.'
+  falta: O parentesco de fato só se confirma no registro civil e na Junta Comercial, fora do banco; a nota é ponto de partida.
+  trava: testes/test_grupos.py::test_possivel_laranja_tem_nota_motivos_e_linhas
+- id: 310
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Sócio menor de idade (assistido ou representado) em empresa que recebe recurso público, com o representante.
+  situacao: cumprido
+  evidencia: grupos.py, _Cruzamento.representacoes (socio_menor). No banco real, 5 sócios menores.
+  falta: ''
+  trava: testes/test_grupos.py::test_socio_menor_representado_em_empresa_que_recebe
+- id: 311
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Sócio no exterior representado por procurador residente no Brasil (qualificação 17, ADE CORAT 54/2006).
+  situacao: cumprido
+  evidencia: grupos.py, _Cruzamento.representacoes (exterior_procurador). No banco real, 11.
+  falta: ''
+  trava: testes/test_grupos.py::test_socio_no_exterior_representado_por_procurador_no_brasil
+- id: 312
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: O mesmo representante legal em vários CNPJs liga as empresas (pela mesma chave de pessoa), e o representante
+    que é sócio ou administrador de outra empresa ou agente público é indício.
+  situacao: cumprido
+  evidencia: 'grupos.py, ler_pessoas (o representante entra como pessoa com papel representante), ligacoes e representacoes
+    (representante_varias, representante_socio, representante_agente). No banco real: 15, 9 e 1.'
+  falta: ''
+  trava: testes/test_grupos.py::test_o_mesmo_representante_em_varias_empresas_e_socio_de_outra
+- id: 313
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Consulta de uma pessoa (nome e seis dígitos do meio do CPF) às empresas e papéis dela, para outras frentes reaproveitarem
+    (os signatários e procuradores dos documentos do PNCP).
+  situacao: cumprido
+  evidencia: grupos.py, papeis_da_pessoa(nome, doc, banco, indice=) e indice_de_pessoas; python -m onisciente grupos --pessoa
+    NOME CPF.
+  falta: ''
+  trava: testes/test_grupos.py::test_consulta_da_pessoa_pelo_nome_e_seis_digitos
+- id: 314
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Tela Grupos e parentesco a dois cliques da capa, com a lista por total, o detalhe de cada grupo, o parentesco,
+    a nota de possível laranja, a representação e os limites; todo número com a fonte e o hash do registro.
+  situacao: cumprido
+  evidencia: onisciente/telas/grupos.py, telas/dados.py (página grupos na régua de todas as páginas), app.js (T.grupos); cada
+    total leva a raiz de Merkle das linhas somadas e o original da linha de maior valor.
+  falta: ''
+  trava: testes/test_grupos.py::test_tela_grupos_com_numeros_com_fonte_e_a_dois_cliques
+- id: 315
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Procurador nomeado por instrumento particular ou público e o parentesco declarado.
+  situacao: ausente
+  evidencia: 'grupos.py, limites: a única representação aberta e automática é a do QSA; a tela lista o limite.'
+  falta: Procuração fora do QSA só aparece na Junta Comercial, no cartório ou nos documentos do contrato (os signatários dos
+    PDFs do PNCP são de outra frente, que pode usar papeis_da_pessoa). Parentesco declarado precisa do registro civil.
+  trava: testes/test_grupos.py::test_real_grupos_sem_homonimos_e_com_hash

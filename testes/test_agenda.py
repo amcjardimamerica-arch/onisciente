@@ -1,5 +1,5 @@
 """Agenda própria: os fluxos do GitHub com relógio, a coleta incremental, a falha do parecer
-como falha do sistema, a série desde 2019, o Diário Oficial, a tempestividade e o SQLite."""
+como falha do sistema, a série desde o começo do escopo (2024-01), o Diário Oficial, a tempestividade e o SQLite."""
 
 import json
 import re
@@ -243,23 +243,38 @@ def test_reabrir_meses_e_precos_so_tira_a_janela(tmp_path):
     banco.con.close()
 
 
-def test_serie_estende_para_tras_ate_2019(tmp_path, monkeypatch):
-    assert agenda.inicio_da_serie() == "2019-01"                # primeiro_exercicio do alvo
+# Trava revista em 28/11/2026 pela decisão do usuário R-01 ("Quero somente dados de 2024, 2025 e 2026",
+# config/decisoes_usuario.yml), que revogou a série desde 2019: a série vai para trás só até 2024-01. Antes esta
+# trava era test_serie_estende_para_tras_ate_2019 (do banco em 2020-06 até 2019-01).
+def test_serie_estende_para_tras_so_ate_o_comeco_do_escopo(tmp_path, monkeypatch):
+    assert agenda.inicio_da_serie() == "2024-01"                # primeiro_exercicio do alvo (R-01)
     caminho = tmp_path / "historico.db"
-    historico.rodar("2020-06", "2020-08", motores=("querido_diario",), caminho=caminho, hoje=date(2026, 1, 1),
+    historico.rodar("2025-06", "2025-08", motores=("querido_diario",), caminho=caminho, hoje=date(2026, 1, 1),
                     ler_url=QDFalso(), **_sem_pausa()).fechar()
-    assert agenda.proxima_janela_da_serie(caminho, "2019-01") == ("2019-06", "2020-05")
+    assert agenda.proxima_janela_da_serie(caminho, "2024-01") == ("2024-06", "2025-05")
     monkeypatch.setitem(agenda.RODADAS, "serie", agenda.Rodada(
         "serie", "Série", "teste", 31, (agenda.Grupo(("querido_diario",), janela=12),)))
-    for _ in range(3):
+    for _ in range(2):
         agenda.coletar("serie", caminho=caminho, hoje=date(2026, 1, 1), ler_url=QDFalso(), **_sem_pausa())
     banco = historico.Banco.abrir(caminho)
-    assert agenda.intervalo_do_banco(banco) == ("2019-01", "2020-08")
+    assert agenda.intervalo_do_banco(banco) == ("2024-01", "2025-08")
     [(n,)] = banco.consultar("SELECT COUNT(DISTINCT mes) FROM diario_oficial_mes")
+    [(primeiro,)] = banco.consultar("SELECT MIN(mes) FROM diario_oficial_mes")
     banco.con.close()
-    assert n == 20                                              # 2019-01 a 2020-08, sem buraco
+    assert n == 20 and primeiro == "2024-01"                    # 2024-01 a 2025-08, sem buraco e nada antes
     assert agenda.coletar("serie", caminho=caminho, hoje=date(2026, 1, 1), ler_url=QDFalso(),
                           **_sem_pausa())["nota"].startswith("série completa")
+    with pytest.raises(ValueError):                             # pedir antes do escopo é recusado
+        agenda.coletar("serie", caminho=caminho, hoje=date(2026, 1, 1), inicio="2019-01", ler_url=QDFalso(),
+                       **_sem_pausa())
+
+
+def test_serie_estende_para_tras_ate_2019(tmp_path, monkeypatch):
+    """Nome antigo, mantido só porque config/requisitos_onisciente.yml (#62, #119 e #122) aponta para ele até o
+    coordenador aplicar config/requisitos_propostas/r-recorte.yml. Pela decisão do usuário de 28/11/2026 (R-01,
+    "Quero somente dados de 2024, 2025 e 2026") a série não vai mais até 2019: confere o mesmo que
+    test_serie_estende_para_tras_so_ate_o_comeco_do_escopo (para em 2024-01 e recusa pedir 2019)."""
+    test_serie_estende_para_tras_so_ate_o_comeco_do_escopo(tmp_path, monkeypatch)
 
 
 # --- Falha é falha do sistema --------------------------------------------------------------
@@ -359,7 +374,32 @@ def test_tempestividade_medida_no_banco_real(tmp_path):
     # 28/11/2026, divisão do banco em partes: a cópia leva as partes (sem elas a abertura criaria partes vazias).
     partes.copiar_banco(BANCO_REAL, copia)
     banco = historico.Banco.abrir(copia)
-    itens = {i["rotulo"]: i for i in tempo.tempestividade_dos_documentos(banco, date(2026, 11, 27))}
+    dia = date(2026, 11, 27)
+    itens = {i["rotulo"]: i for i in tempo.tempestividade_dos_documentos(banco, dia)}
+    # Trava revista em 03/12/2026: o banco andou. A agenda mensal de 03/12/2026 (commit 67bc0a5) coletou o
+    # extrato do SICONFI com a entrega do RREO 2026, 5º bimestre, em 2026-11-30T18:35:18Z (o último dia do
+    # prazo), e o próprio RREO (2358 itens, coleta de 2026-12-03T11:15:28 com sha256 055afc41...). Antes dela o
+    # banco não tinha essa entrega, e o item saía "ainda no prazo"; agora a entrega está no extrato e sai
+    # "no prazo". A trava continua a medir as duas regras: (1) com o banco como está, a situação de cada
+    # entrega é a que a lei dá à data do extrato, lida aqui direto da tabela; (2) com o banco como estava no
+    # dia da medida (as entregas posteriores ao dia escondidas só na leitura, sem mexer no banco), o período
+    # vencido sem entrega e com o prazo ainda aberto sai "ainda no prazo".
+    entregas_rreo = banco.consultar(
+        "SELECT status, substr(data_status, 1, 10) FROM siconfi_entregas WHERE exercicio = 2026 AND periodo = 5 "
+        "AND entregavel = 'Relatório Resumido de Execução Orçamentária'")
+
+    class _BancoNoDia:
+        """O banco como estava no dia: as entregas com data posterior ficam fora da leitura."""
+
+        def consultar(self, sql, *args):
+            linhas = banco.consultar(sql, *args)
+            if "FROM siconfi_entregas" in sql:
+                return [l for l in linhas if not tempo._data(l[4]) or tempo._data(l[4]) <= dia]
+            if "FROM externos_periodos" in sql:
+                return [l for l in linhas if not tempo._data(l[2]) or tempo._data(l[2]) <= dia]
+            return linhas
+
+    no_dia = {i["rotulo"]: i for i in tempo.tempestividade_dos_documentos(_BancoNoDia(), dia)}
     banco.con.close()
     assert itens["RREO 2025, 1º bimestre"]["situacao"] == "no prazo"
     rgf = itens["RGF 2025, 3º quadrimestre"]
@@ -367,8 +407,22 @@ def test_tempestividade_medida_no_banco_real(tmp_path):
     assert itens["RREO 2024, 1º bimestre"]["situacao"] == "não medida"     # só a data da retificação
     assert itens["MSC 2024-01"]["situacao"] == "não medida"                # reenvio em lote
     assert itens["DCA 2024"]["situacao"] == "no prazo"
-    assert itens["RREO 2026, 5º bimestre"]["situacao"] == "ainda no prazo"
+    # (1) RREO 2026, 5º bimestre: prazo de 30 dias após o bimestre (LRF, art. 52), contra a data do extrato.
+    quinto = itens["RREO 2026, 5º bimestre"]
+    assert quinto["prazo"] == "2026-11-30"
+    assert entregas_rreo, "o extrato coletado em 03/12/2026 traz a entrega do 5º bimestre de 2026"
+    entregue = max(d for _, d in entregas_rreo)
+    if any(str(s or "").upper() == "RE" for s, _ in entregas_rreo):
+        esperado = "não medida"
+    else:
+        esperado = "no prazo" if entregue <= quinto["prazo"] else "atrasado"
+    assert (quinto["situacao"], quinto["entregue_em"]) == (esperado, entregue)
+    # (2) No dia da medida a entrega ainda não existia: vencido o bimestre, sem entrega e no prazo.
+    antes = no_dia["RREO 2026, 5º bimestre"]
+    assert (antes["situacao"], antes["entregue_em"], antes["prazo"]) == ("ainda no prazo", None, "2026-11-30")
+    assert no_dia["RREO 2025, 1º bimestre"]["situacao"] == "no prazo"   # o passado não muda com a leitura
     assert 0 < tempo.indice_de_tempestividade(list(itens.values())) < 1
+    assert 0 < tempo.indice_de_tempestividade(list(no_dia.values())) < 1
 
 
 # --- Arquitetura: o SQLite atende (requisito 156) -------------------------------------------

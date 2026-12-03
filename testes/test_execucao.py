@@ -374,7 +374,14 @@ def test_contas_item_a_item_nove_maiores_quatro_estacoes(conf, tmp_path):
 def test_fim_de_ano_medido_na_matriz_real():
     c = X.conferir_execucao(BANCO)
     assert c.cobertura["funcoes_ano_medidas_no_fim_de_ano"] >= 10
-    assert not [a for a in c.achados if a.tipo == "fim_de_ano_funcao"]   # 2025: nenhum dezembro acima de 12,5%
+    # Trava revista em 03/12/2026 pela decisão do usuário R-01 ("Quero somente dados de 2024, 2025 e 2026",
+    # config/decisoes_usuario.yml): quando a trava foi escrita, o banco começava em 2024-11 e só 2025 tinha os doze
+    # meses da matriz; a asserção "nenhum achado" era sobre 2025. A série do escopo completou 2024 (2024-01 a
+    # 2024-12 no banco recortado), e 2024 passou a ser medido: dezembro acima de 12,5% do ano nas funções 01
+    # (17,0%), 19 (14,4%) e 28 (38,7%), indícios do escopo que ficam. 2025 continua sem nenhum.
+    fim_de_ano = [a for a in c.achados if a.tipo == "fim_de_ano_funcao"]
+    assert not [a for a in fim_de_ano if a.mes.startswith("2025")]       # 2025: nenhum dezembro acima de 12,5%
+    assert all(a.mes >= "2024-12" for a in fim_de_ano)                    # nada anterior ao escopo é medido
     # 28/11/2026, a despesa do portal chegou na coleta 07e130c: a asserção antiga (sem_item_a_item e
     # integridade None) descrevia o banco sem a execução do portal. Agora a cobertura é conferida contra
     # despesa_eventos lida direto, e cada empenho (órgão e número) vira um percurso. Nada depende de quantos meses

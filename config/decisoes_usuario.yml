@@ -1,8 +1,8 @@
 # Decisões do usuário que o Onisciente cumpre e que as travas leem.
 #
 # Cada decisão tem a data, o texto do usuário como ele escreveu, a regra que sai dela, o que ela revoga, onde é
-# cumprida e as travas (testes) que a defendem. testes/test_dado_da_fonte.py falha se a decisão perder a regra,
-# o texto ou uma trava listada.
+# cumprida e as travas (testes) que a defendem. testes/test_dado_da_fonte.py falha se a decisão P-01 perder a
+# regra, o texto ou uma trava listada; testes/test_escopo.py, o mesmo para a decisão R-01.
 
 decisoes:
   - id: P-01
@@ -59,3 +59,53 @@ decisoes:
       precisa ser lido de novo da fonte: a despesa de Goiânia pela releitura completa (python -m onisciente
       historico --desde 2024-11 --ate 2026-11 --motores execucao_goiania --somar --releitura-completa), e as
       entidades do FNS pelo motor fns.
+
+  - id: R-01
+    data: "2026-11-28T12:10Z"
+    texto_do_usuario: "Quero somente dados de 2024, 2025 e 2026"
+    regra: >-
+      O Onisciente coleta, guarda, mostra e confere só os exercícios de 2024 em diante (meses de 2024-01 em
+      diante). Nenhum motor pede mês ou exercício anterior a 2024; o banco não guarda linha que se refira a mês,
+      competência ou exercício anterior a 2024; nenhuma tela nem parecer mostra série, mês ou exercício anterior
+      a 2024. Fica o que é atributo de algo vigente no escopo (a data de abertura de uma empresa, a entrada de um
+      sócio, a assinatura de um contrato publicado no escopo, a competência antiga de um repasse pago no escopo,
+      o ano de inscrição de um resto a pagar, a lei em vigor) e o retrato de uma lista de controle publicada no
+      escopo (sanções, impedimentos, contas irregulares). Os casos de fronteira ficam no banco, contados e
+      listados (onisciente/recorte.py, FRONTEIRA), até o usuário decidir.
+    revoga:
+      - o_que: >-
+          A série histórica desde 2019 (alvos/goiania.toml e alvos/anapolis.toml com primeiro_exercicio = 2019;
+          onisciente/agenda.py com INICIO_PADRAO = "2019-01"; requisitos 62, 119, 120, 121 e 122 pediam os
+          exercícios de 2019 a 2023).
+      - o_que: >-
+          A projeção da Máquina do tempo pela média dos três últimos exercícios fechados quando ela pedia
+          exercício anterior a 2024: passa a ser a média dos exercícios fechados do escopo, até três.
+      - commit: 917d49c
+        o_que: A rodada serie que acrescentou 2023-11 e 2023-12 ao banco (o intervalo passou a 2023-11 a 2026-11).
+    cumprida_em:
+      - onisciente/escopo.py (o começo do escopo, de onde todo o resto lê)
+      - alvos/goiania.toml e alvos/anapolis.toml (primeiro_exercicio = 2024)
+      - onisciente/agenda.py (a série vai só até 2024-01 e toda janela é cortada no começo do escopo)
+      - onisciente/historico.py (historico.rodar recusa intervalo que comece antes do escopo)
+      - onisciente/__main__.py (historico --desde tem o começo do escopo por padrão e não aceita antes)
+      - >-
+        onisciente/recorte.py (python -m onisciente recorte tira do banco o que é anterior, numa rodada
+        recorte_escopo do rastreio)
+      - onisciente/tempo.py, onisciente/conferencias/serie.py e onisciente/telas/dados.py (Máquina do tempo e
+        projeção só com exercícios do escopo)
+    travas:
+      - testes/test_escopo.py
+    travas_detalhe:
+      - testes/test_escopo.py::test_nenhum_motor_pede_mes_anterior_ao_escopo
+      - testes/test_escopo.py::test_banco_real_nao_guarda_nada_anterior_ao_escopo
+      - testes/test_escopo.py::test_telas_nao_mostram_mes_nem_exercicio_anterior_ao_escopo
+      - testes/test_escopo.py::test_recorte_registra_rodada_propria_e_a_cadeia_continua_integra
+    pendente_do_usuario:
+      - >-
+        Em janeiro de 2027 a coleta segue (2027 entra) ou para em 2026? Hoje o escopo tem começo (2024-01) e
+        não tem fim; se for para parar em 2026, basta um ultimo_exercicio no alvo e uma linha em escopo.py.
+      - >-
+        Os casos de fronteira (onisciente/recorte.py, FRONTEIRA) ficam no banco até a decisão: emendas de
+        exercícios anteriores com restos a pagar pagos, convênios de emendas anteriores a 2024, acórdãos do TCU
+        de 2022 e 2023 sobre Goiânia, contas irregulares julgadas antes de 2024 e sanções encerradas antes
+        de 2024.

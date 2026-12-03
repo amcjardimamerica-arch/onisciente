@@ -1,0 +1,148 @@
+# Propostas da Frente S (pessoas, grupos e parentesco) para config/requisitos_ampliacao.yml, ids 300 a 315.
+# Pedidos da titular: 28/11/2026, "Considere o cruzamento de sócios e administradores de empresas com contratação
+# pública pra fazer um cruzamento de empresas fantasmas ou grupo empresarial para totalização de valores recebidos
+# e apuração de onde estão gastando"; 01/12/2026, "faça o cruzamento e dados de sobrenomes de pessoas que indicam
+# ser parentes, permitindo avaliar a condição de laranja de administradores ou sócios de empresas". Acréscimo do
+# coordenador de 03/12/2026: a representação legal que o QSA publica (sócio menor, sócio no exterior com
+# procurador, o mesmo representante em vários CNPJs, representante que é sócio ou agente).
+# Tudo é indício a conferir, com a linha de origem e o hash do registro. Limiares em config/limiares_grupos.yml.
+# O coordenador aplica: itens novos ao fim de config/requisitos_ampliacao.yml.
+- id: 300
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: A pessoa do quadro societário é o nome inteiro com os seis dígitos do meio do CPF que a Receita publica, nunca
+    o nome sozinho; dois homônimos com dígitos diferentes nunca viram a mesma pessoa.
+  situacao: cumprido
+  evidencia: 'onisciente/conferencias/grupos.py, chave_pessoa (PF:NOME|miolo, PJ:CNPJ básico; sem os seis dígitos a pessoa
+    não liga empresa nenhuma). No banco real, nenhuma chave junta dois CPFs diferentes.'
+  falta: ''
+  trava: testes/test_grupos.py::test_homonimos_com_digitos_do_meio_diferentes_nao_viram_a_mesma_pessoa
+- id: 301
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Grupos empresariais pelas empresas ligadas por sócio ou administrador em comum, sócio pessoa jurídica, mesmo
+    endereço, telefone ou correio eletrônico, cada ligação com a evidência e as linhas de origem.
+  situacao: cumprido
+  evidencia: 'grupos.py, _Cruzamento.ligacoes e grupos (componentes conexos); no banco real de 03/12/2026, 51 grupos com
+    123 das 1.342 empresas com cadastro da Receita. Cada ligação traz as linhas de cnpj_socios ou cnpj_empresas com o hash.'
+  falta: ''
+  trava: testes/test_grupos.py::test_mesma_pessoa_no_quadro_une_as_empresas_num_grupo
+- id: 302
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: O contato do escritório de contabilidade (o mesmo telefone, correio ou endereço em mais de seis empresas) não une
+    empresas sozinho.
+  situacao: cumprido
+  evidencia: 'config/limiares_grupos.yml (max_empresas_por_contato, com justificativa e base); grupos.py, ligacoes, conta o
+    contato excluído na cobertura.'
+  falta: ''
+  trava: testes/test_grupos.py::test_contato_de_escritorio_nao_une_empresas
+- id: 303
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Sócio pessoa jurídica liga a empresa sócia à empresa em que ela é sócia, e o nome da empresa nunca entra no
+    cruzamento de sobrenomes.
+  situacao: cumprido
+  evidencia: grupos.py, eh_pj e chave_pessoa (PJ pelo CNPJ básico) e ligacoes (socio_pj).
+  falta: ''
+  trava: testes/test_grupos.py::test_socio_pessoa_juridica_liga_as_empresas
+- id: 304
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Totais de cada grupo por ano (2024, 2025 e 2026) e por fonte (PNCP contratado; pagamentos de Goiânia, FNDE, FNS,
+    transferências federais e emendas pagos), sem somar pago e contratado como se fossem o mesmo dinheiro.
+  situacao: cumprido
+  evidencia: 'grupos.py, ler_recebimentos (filtra os anos de config/limiares_grupos.yml, conta o que ficou de fora) e Grupo.por_ano,
+    total e volume (o maior entre pago e contratado). No banco real: PNCP R$ 10,77 bi, Goiânia R$ 3,48 bi, transferências R$ 206 mi,
+    FNDE R$ 117 mil.'
+  falta: ''
+  trava: testes/test_grupos.py::test_totais_do_grupo_por_ano_so_de_2024_a_2026
+- id: 305
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Para onde vai o dinheiro do grupo, apurado de onde estão gastando.
+  situacao: parcial
+  evidencia: 'grupos.py, Grupo.pagadores e objetos: os órgãos que pagam ou contratam o grupo e o objeto (histórico do empenho,
+    objeto do contrato), cada total com a fonte.'
+  falta: 'O que o grupo paga adiante (fornecedores, sócios, folha) não está em fonte aberta nenhuma do banco: precisaria da
+    escrituração da empresa ou de quebra de sigilo bancário. A tela diz isso com selo cinza.'
+  trava: testes/test_grupos.py::test_totais_do_grupo_por_ano_so_de_2024_a_2026
+- id: 306
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: 'Sinais de empresa de fachada por grupo: capital baixo diante do recebido, empresa aberta pouco antes de receber,
+    inapta ou baixada recebendo, empresas do grupo na mesma compra, CNAE incompatível, endereço residencial, sanção, sócio
+    que é agente público.'
+  situacao: cumprido
+  evidencia: 'grupos.py, _Cruzamento.sinais, capital_baixo, recente, inapta_recebendo, agentes_das_pessoas e _achados_empresas
+    (reaproveita a conferência das empresas). Limiares em config/limiares_grupos.yml com a base legal.'
+  falta: ''
+  trava: testes/test_grupos.py::test_sinais_de_fachada_capital_baixo_e_empresa_recente
+- id: 307
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Indício de parentesco por sobrenome entre sócios e administradores do mesmo grupo, de empresas na mesma compra e
+    entre eles e agentes públicos, com o peso pela raridade do sobrenome no banco.
+  situacao: cumprido
+  evidencia: 'grupos.py, Sobrenomes (peso pelo logaritmo da raridade entre todos os nomes de pessoa do banco, prenome descontado),
+    nota_par e _Cruzamento.parentesco. No banco real: 7 fortes, 33 médios, 70 fracos.'
+  falta: ''
+  trava: testes/test_grupos.py::test_sobrenome_raro_no_mesmo_grupo_e_indicio_de_parentesco
+- id: 308
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Sobrenome comum sozinho (Silva, Santos, Oliveira...) nunca dá nota alta, e prenome não conta como sobrenome.
+  situacao: cumprido
+  evidencia: 'config/limiares_grupos.yml (sobrenomes_comuns, frequencia_comum, faixas); grupos.py, Sobrenomes.peso (no máximo
+    0,05) e nota_par (soma abaixo de 0,2 fica em 15 ou menos).'
+  falta: ''
+  trava: testes/test_grupos.py::test_sobrenome_comum_sozinho_nao_da_nota_alta
+- id: 309
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Nota de possível laranja de cada sócio ou administrador, com os motivos e as linhas de origem de cada motivo.
+  situacao: cumprido
+  evidencia: 'grupos.py, _Cruzamento.laranjas: o parentesco mais forte, faixa etária atípica, várias empresas, entrada no
+    quadro pouco antes de receber, capital baixo, empresa recente, inapta, representação e agente público. No banco real:
+    4 fortes, 17 médios, 131 fracos.'
+  falta: 'O parentesco de fato só se confirma no registro civil e na Junta Comercial, fora do banco; a nota é ponto de partida.'
+  trava: testes/test_grupos.py::test_possivel_laranja_tem_nota_motivos_e_linhas
+- id: 310
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Sócio menor de idade (assistido ou representado) em empresa que recebe recurso público, com o representante.
+  situacao: cumprido
+  evidencia: grupos.py, _Cruzamento.representacoes (socio_menor). No banco real, 5 sócios menores.
+  falta: ''
+  trava: testes/test_grupos.py::test_socio_menor_representado_em_empresa_que_recebe
+- id: 311
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Sócio no exterior representado por procurador residente no Brasil (qualificação 17, ADE CORAT 54/2006).
+  situacao: cumprido
+  evidencia: grupos.py, _Cruzamento.representacoes (exterior_procurador). No banco real, 11.
+  falta: ''
+  trava: testes/test_grupos.py::test_socio_no_exterior_representado_por_procurador_no_brasil
+- id: 312
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: O mesmo representante legal em vários CNPJs liga as empresas (pela mesma chave de pessoa), e o representante que
+    é sócio ou administrador de outra empresa ou agente público é indício.
+  situacao: cumprido
+  evidencia: 'grupos.py, ler_pessoas (o representante entra como pessoa com papel representante), ligacoes e
+    representacoes (representante_varias, representante_socio, representante_agente). No banco real: 15, 9 e 1.'
+  falta: ''
+  trava: testes/test_grupos.py::test_o_mesmo_representante_em_varias_empresas_e_socio_de_outra
+- id: 313
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Consulta de uma pessoa (nome e seis dígitos do meio do CPF) às empresas e papéis dela, para outras frentes
+    reaproveitarem (os signatários e procuradores dos documentos do PNCP).
+  situacao: cumprido
+  evidencia: 'grupos.py, papeis_da_pessoa(nome, doc, banco, indice=) e indice_de_pessoas; python -m onisciente grupos --pessoa
+    NOME CPF.'
+  falta: ''
+  trava: testes/test_grupos.py::test_consulta_da_pessoa_pelo_nome_e_seis_digitos
+- id: 314
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Tela Grupos e parentesco a dois cliques da capa, com a lista por total, o detalhe de cada grupo, o parentesco, a
+    nota de possível laranja, a representação e os limites; todo número com a fonte e o hash do registro.
+  situacao: cumprido
+  evidencia: 'onisciente/telas/grupos.py, telas/dados.py (página grupos na régua de todas as páginas), app.js (T.grupos); cada
+    total leva a raiz de Merkle das linhas somadas e o original da linha de maior valor.'
+  falta: ''
+  trava: testes/test_grupos.py::test_tela_grupos_com_numeros_com_fonte_e_a_dois_cliques
+- id: 315
+  bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
+  requisito: Procurador nomeado por instrumento particular ou público e o parentesco declarado.
+  situacao: ausente
+  evidencia: 'grupos.py, limites: a única representação aberta e automática é a do QSA; a tela lista o limite.'
+  falta: 'Procuração fora do QSA só aparece na Junta Comercial, no cartório ou nos documentos do contrato (os signatários dos
+    PDFs do PNCP são de outra frente, que pode usar papeis_da_pessoa). Parentesco declarado precisa do registro civil.'
+  trava: testes/test_grupos.py::test_real_grupos_sem_homonimos_e_com_hash

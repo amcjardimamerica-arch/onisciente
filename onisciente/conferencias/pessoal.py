@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from statistics import median
 
+from .. import escopo
 from ..nucleo.ausencias import Ausencia
 from ..nucleo.indicios import Familia, emitir
 from ..nucleo.provas import Nivel
@@ -220,7 +221,8 @@ def _revisao(base: Base, parte: Parte) -> None:
                ["Ano", "Lei", "Índice", "Carreiras de fora"],
                regra=f"REVISAO-GERAL-ANUAL: {regra.get('justificativa', '')}")
     for ano in sorted(revisoes):
-        if int(ano) > base.ate.year:
+        # Escopo (decisão do usuário, 28/11/2026, R-01): revisão anterior a 2024 não entra.
+        if int(ano) > base.ate.year or int(ano) < escopo.primeiro_exercicio():
             continue
         r = revisoes[ano]
         excl = tuple(r.get("excluidas") or ())
@@ -243,7 +245,7 @@ def _revisao(base: Base, parte: Parte) -> None:
             conferencia_impedida="saber se a revisão chegou a todas as carreiras e qual a perda de quem ficou de fora",
             onde_deveria_estar="Portal da Transparência de Goiânia, pessoal (estrutura remuneratória)",
             fundamento="CF, art. 37, X; Lei 9.262/2013, art. 7º, § 3º; Lei 12.527/2011, art. 8º",
-            periodo=f"{min(revisoes)} a {base.ate.year}", orgao=SEMAD, bloco="Pessoal e diárias"))
+            periodo=f"{max(int(min(revisoes)), escopo.primeiro_exercicio())} a {base.ate.year}", orgao=SEMAD, bloco="Pessoal e diárias"))
 
 
 # Documento que só a folha responde: (o que falta, conferência impedida, órgão, regra)

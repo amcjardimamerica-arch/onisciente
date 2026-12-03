@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from . import partes as _partes
-from . import RAIZ
+from . import RAIZ, escopo
 from .legal.mapa import MapaLegal, carregar
 from .nucleo.indicios import Familia, Ficha, emitir
 from .nucleo.provas import Nivel
@@ -367,7 +367,12 @@ def _medir_camara(lt: Leitor, ate: date, mapa: MapaLegal, fiscal: Fiscal, faixa:
     despesa = (exceto + (intra or 0.0)) if exceto is not None else None
     m = medir("CAMARA", despesa, base, faixa=faixa, mapa=mapa)
     ref = f"Câmara em {fim.exercicio} sobre a base de {fim.exercicio - 1}"
-    if base is None:
+    if base is None and fim.exercicio - 1 < escopo.primeiro_exercicio():
+        # Escopo (decisão do usuário, 28/11/2026, R-01): a base de um exercício anterior a 2024 não é coletada.
+        fiscal.notas.append(f"Câmara (CF, art. 29-A): a base do limite de {fim.exercicio} é a receita do exercício "
+                            "anterior, fora do escopo (só 2024 em diante, decisão do usuário de 28/11/2026): o "
+                            "limite deste exercício não é medido.")
+    elif base is None:
         fiscal.notas.append(f"Câmara (CF, art. 29-A): o RREO do 6º bimestre de {fim.exercicio - 1}, "
                             "que dá a base do limite, não está no banco.")
     # Segunda via de cada parcela, na DCA do mesmo exercício.
@@ -400,7 +405,11 @@ def _medir_camara(lt: Leitor, ate: date, mapa: MapaLegal, fiscal: Fiscal, faixa:
     if m.situacao != "sem_dado" and len(vias_ok) == 2 and all(vias_ok):
         m = replace(m, selo=Selo.VERDE)
     fiscal.medidas.append(m)
-    fiscal.fontes["CAMARA"] = f"{fim.rotulo}, RREO do 6º bimestre de {fim.exercicio - 1} e DCA"
+    if fim.exercicio - 1 < escopo.primeiro_exercicio():
+        # Escopo (decisão do usuário, 28/11/2026, R-01): a fonte da base anterior a 2024 não é pedida.
+        fiscal.fontes["CAMARA"] = f"{fim.rotulo} e DCA (a base, do exercício anterior, fica fora do escopo)"
+    else:
+        fiscal.fontes["CAMARA"] = f"{fim.rotulo}, RREO do 6º bimestre de {fim.exercicio - 1} e DCA"
 
 
 # --- Saúde (CF, art. 198, § 2º; LC 141/2012, art. 7º) ------------------------------------
@@ -472,6 +481,11 @@ def _ritmo(m: Medida, lt: Leitor, fonte: str, d: Externo, padrao: str, coluna_me
     """
     if d.periodo == 6 or m.percentual is None or m.percentual >= m.limite:
         return m, ""
+    if d.exercicio - 1 < escopo.primeiro_exercicio():
+        # Escopo (decisão do usuário, 28/11/2026, R-01): o ano anterior a 2024 não é coletado nem comparado.
+        return replace(m, situacao="alerta"), (
+            " O ritmo do exercício anterior fica fora do escopo (só 2024 em diante, decisão do usuário de "
+            "28/11/2026): abaixo do mínimo e sem ano anterior no escopo para comparar, alerta.")
     antes, fim = externo(lt, fonte, d.exercicio - 1, d.periodo), externo(lt, fonte, d.exercicio - 1, 6)
     pct_antes = antes.valor(padrao, coluna_meio) if antes else None
     pct_fim = fim.valor(padrao, coluna_fim) if fim else None
@@ -507,7 +521,8 @@ def base_de_impostos(lt: Leitor, exercicio: int, bimestre: int, *,
 
     No 6º bimestre o FPM vem da DCA (a cota mensal; as cotas extraordinárias de 1% do art.
     159, I, d e e, só com ``extraordinarias`` — a educação as conta, a saúde não) com as
-    compensações da LC 176/2020; nos outros, o FPM inteiro do RREO.
+    compensações da LC 176/2020; nos outros, o FPM do RREO, de que a saúde (sem ``extraordinarias``)
+    desconta as cotas extraordinárias pela matriz de saldos contábeis quando ela cobre os meses.
     """
     per = next((p for p in lt.periodos("RREO") if p.exercicio == exercicio and p.periodo == bimestre), None)
     if per is None:
@@ -519,6 +534,23 @@ def base_de_impostos(lt: Leitor, exercicio: int, bimestre: int, *,
             return None, f"o RREO Anexo 3 não traz os meses de {nome}"
         partes[nome] = sum(serie[: 2 * bimestre])
     nota = "FPM inteiro do RREO Anexo 3 (as cotas extraordinárias só se separam na DCA)"
+    if bimestre < 6 and not extraordinarias:
+        # 03/12/2026: o RREO Anexo 3 traz o FPM inteiro, com as cotas extraordinárias de 1% de julho e de
+        # setembro (CF, art. 159, I, e e f), que a base da saúde não conta. Antes do 6º bimestre (sem a DCA)
+        # elas se separam pela matriz de saldos contábeis (natureza 1.7.1.1.51.2), mês a mês, quando a
+        # matriz cobre todos os meses do período. Prova: com o RREO do 5º bimestre de 2026 a base própria
+        # passou a linha III do SIOPS em R$ 72.808.485,57, exatamente as cotas de julho e setembro na
+        # matriz; descontadas, o 4º e o 5º bimestres de 2026 e o 5º de 2024 fecham ao centavo.
+        from .rio import matriz as _mz
+        meses = [f"{exercicio}-{m:02d}" for m in range(1, 2 * bimestre + 1)]
+        if all(m in _mz.meses_entregues(lt.con) for m in meses):
+            extra = sum(_mz.receita(lt.con, _mz.Natureza(("1711512",)), meses).values())
+            if extra:
+                partes["FPM"] -= extra
+                nota = (f"FPM do RREO Anexo 3 menos as cotas extraordinárias ({_moeda(extra)}), "
+                        "separadas pela matriz de saldos contábeis")
+        else:
+            nota += "; a matriz de saldos contábeis não cobre os meses do período para separá-las"
     if bimestre == 6:
         mensal = _dca(lt, exercicio, "Anexo I-C", "RO1.7.1.1.51.1.0", "Receitas Brutas Realizadas")
         lc176 = _dca(lt, exercicio, "Anexo I-C", "RO1.7.1.9.58.0.0", "Receitas Brutas Realizadas")

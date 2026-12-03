@@ -1,0 +1,20 @@
+{
+ "gerado_em": "2026-12-03",
+ "por_tipo": {
+  "assinante_fora_do_qsa": 0,
+  "cita_procuracao": 0,
+  "mesmo_representante": 0,
+  "sem_representante": 0,
+  "sem_documento": 0
+ },
+ "cobertura": {
+  "contratos": 2252,
+  "listados": 0,
+  "sem_documento_lido": 1330,
+  "falhas_de_leitura": 0,
+  "sem_quadro": [],
+  "coleta_nao_feita": true
+ },
+ "falhas": [],
+ "indicios": []
+}

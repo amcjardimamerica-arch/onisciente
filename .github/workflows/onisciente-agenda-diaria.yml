@@ -1,6 +1,7 @@
 name: Onisciente — agenda diária (Diário Oficial e PNCP)
 # Todo dia às 2h UTC (23h em Goiânia): o Diário Oficial dos últimos dois meses pelo índice do
-# SILEG e pelo Querido Diário, e o PNCP com o detalhe das compras, continuando de onde parou.
+# SILEG e pelo Querido Diário, e o PNCP com o detalhe das compras e os documentos dos contratos (quem assina
+# pela contratada, motor pncp_arquivos), continuando de onde parou.
 # A coleta é incremental: soma ao banco dados/onisciente/historico.db e nunca refaz a série inteira
 # (onisciente/agenda.py). Falha de motor deixa o fluxo vermelho e fica registrada em
 # relatorios/onisciente/agenda_estado.json e na página docs/onisciente/agenda.html.
@@ -13,7 +14,7 @@ concurrency: {group: onisciente-banco, cancel-in-progress: false}
 jobs:
   agenda:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 360
     steps:
       # O banco é estado: um pedido que esperou na fila deve partir da ponta do branch,
       # não do commit da hora do pedido (senão a gravação final conflita com a rodada anterior).

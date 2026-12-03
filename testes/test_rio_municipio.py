@@ -1,7 +1,9 @@
 """O rio do Município inteiro (bloco 3): espécies, fontes, as três conferências, o ritmo e o leito.
 
-Os números de 2026 são os do banco histórico (RREO do 4º bimestre e matriz de saldos contábeis de
+Os números de 2026 são os do banco histórico (o último RREO até 31/10/2026 e a matriz de saldos contábeis de
 janeiro a outubro, Portal da Transparência no mesmo período). As adulterações rodam numa cópia do banco.
+03/12/2026: o último RREO até 31/10/2026 passou do 4º ao 5º bimestre com a agenda mensal de 03/12/2026; as
+travas que fixavam o 4º derivam o bimestre do banco e conferem o 4º pelo seu número publicado.
 """
 
 from __future__ import annotations
@@ -42,15 +44,58 @@ def _conf(rm, titulo, tipo):
     return next(c for c in rm.conferencias if c.titulo == titulo and c.tipo == tipo)
 
 
+def _ultimo_rreo_no_banco(ate=OUT) -> tuple[int, int]:
+    """O último RREO entregue no banco até ``ate``, lido direto das tabelas.
+
+    03/12/2026: as travas fixavam o RREO do 4º bimestre de 2026, o último do banco até 31/10/2026 quando foram
+    escritas. A agenda mensal de 03/12/2026 (commit 67bc0a5) coletou o do 5º bimestre (entregue no SICONFI em
+    30/11/2026; 2358 itens, coleta de 2026-12-03T11:15:28 com sha256 055afc41...), que termina em 31/10/2026.
+    Com o mesmo código, o banco de antes da coleta ainda dá o 4º bimestre e os números antigos; o de depois, o 5º.
+    """
+    con = partes.conectar_leitura(BANCO)
+    try:
+        linha = con.execute(
+            "select exercicio, periodo from siconfi_periodos where demonstrativo = 'RREO' and situacao = "
+            "'entregue' and itens > 0 and termina <= ? order by exercicio desc, periodo desc",
+            (ate.isoformat(),)).fetchone()
+    finally:
+        con.close()
+    assert linha
+    return int(linha[0]), int(linha[1])
+
+
+def _anexo1(exercicio: int, bimestre: int, cod_conta: str, coluna: str) -> float:
+    """Uma linha do RREO Anexo 1, direto da tabela do banco (sem o Leitor)."""
+    con = partes.conectar_leitura(BANCO)
+    try:
+        linhas = con.execute(
+            "select valor from siconfi_itens where demonstrativo = 'RREO' and exercicio = ? and periodo = ? and "
+            "anexo = 'RREO-Anexo 01' and cod_conta = ? and coluna = ?",
+            (exercicio, bimestre, cod_conta, coluna)).fetchall()
+    finally:
+        con.close()
+    assert len(linhas) == 1, (cod_conta, coluna)
+    return linhas[0][0]
+
+
 # --- O rio e as suas contas -----------------------------------------------------------------------
 
 def test_rio_fecha_ao_centavo_com_a_receita_realizada_do_rreo(rm):
-    assert rm.rotulo == "RREO do 4º bimestre de 2026"
+    # 03/12/2026: era o 4º bimestre e R$ 7.069.819.837,61 fixos; o último RREO até 31/10/2026 passou a ser o
+    # do 5º bimestre (ver _ultimo_rreo_no_banco). O realizado esperado vem da linha do Anexo 1 no banco, e o
+    # 4º bimestre continua conferido com o seu número publicado logo abaixo.
+    ex, bim = _ultimo_rreo_no_banco()
+    assert rm.rotulo == f"RREO do {bim}º bimestre de {ex}"
+    assert rm.realizado_declarado == pytest.approx(
+        _anexo1(ex, bim, "ReceitasExcetoIntraOrcamentarias", "Até o Bimestre (c)"), abs=0.01)
     assert rm.liquido == pytest.approx(rm.realizado_declarado, abs=0.01)
-    assert rm.realizado_declarado == pytest.approx(7_069_819_837.61, abs=0.01)
     for c in rm.conferencias:
         if c.tipo == municipio.Tipo.MESMO_RELATORIO:
             assert c.selo is Selo.VERDE and not c.certificacao.divergencia, c.titulo
+    quarto = _montar(ate=date(2026, 8, 31))
+    assert quarto.rotulo == "RREO do 4º bimestre de 2026"
+    assert quarto.liquido == pytest.approx(quarto.realizado_declarado, abs=0.01)
+    assert quarto.realizado_declarado == pytest.approx(7_069_819_837.61, abs=0.01)
 
 
 def test_cada_especie_confere_com_a_matriz_de_saldos_contabeis(rm):
@@ -63,7 +108,15 @@ def test_cada_especie_confere_com_a_matriz_de_saldos_contabeis(rm):
         assert c.selo is Selo.VERDE, c.titulo
         rreo, msc = (v.valor for v in c.certificacao.vias)
         assert rreo == pytest.approx(msc, abs=0.05), c.titulo
-    assert _conf(rm, "Despesa empenhada", municipio.Tipo.ENTRE_DEMONSTRATIVOS).certificacao.vias[0].valor == \
+    # 03/12/2026: era R$ 8.609.003.089,53 fixos (o 4º bimestre); a despesa empenhada do RREO vem agora da linha
+    # do Anexo 1 do último RREO no banco (ver _ultimo_rreo_no_banco), e a matriz tem de dizer o mesmo.
+    ex, bim = _ultimo_rreo_no_banco()
+    rreo, msc = (v.valor for v in _conf(rm, "Despesa empenhada", municipio.Tipo.ENTRE_DEMONSTRATIVOS).certificacao.vias)
+    assert rreo == pytest.approx(_anexo1(ex, bim, "DespesasExcetoIntraOrcamentarias",
+                                         "DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)"), abs=0.01)
+    assert msc == pytest.approx(rreo, abs=0.05)
+    quarto = _montar(ate=date(2026, 8, 31))
+    assert _conf(quarto, "Despesa empenhada", municipio.Tipo.ENTRE_DEMONSTRATIVOS).certificacao.vias[0].valor == \
         pytest.approx(8_609_003_089.53, abs=0.01)
 
 
@@ -223,7 +276,13 @@ def test_sem_matriz_o_rio_fica_nas_fontes_padrao_e_diz_por_que(copia):
     con.commit()
     con.close()
     rm = _montar(copia)
-    assert any("A matriz de saldos contábeis cobre 7 dos 8 meses" in n for n in rm.notas)
+    # 03/12/2026: era "7 dos 8 meses" (o 4º bimestre); com o RREO do 5º bimestre no banco o exercício até o
+    # bimestre tem 10 meses e a matriz, sem fevereiro, cobre 9. O texto da nota não mudou: o código que a
+    # escreve (rio/municipio.py) conta os meses da janela do último RREO, agora derivados do banco.
+    _, bim = _ultimo_rreo_no_banco()
+    assert rm.rotulo.startswith(f"RREO do {bim}º bimestre")
+    assert any(f"A matriz de saldos contábeis cobre {2 * bim - 1} dos {2 * bim} meses do exercício: a receita fica "
+               "com a fonte padrão de cada espécie" in n for n in rm.notas)
     assert all(":" not in a.nome for a in rm.rio.afluentes)
     assert rm.liquido == pytest.approx(rm.realizado_declarado, abs=0.01)
 
@@ -234,7 +293,9 @@ def test_parecer_mostra_o_rio_do_municipio_e_as_tres_conferencias():
     p = cadeoqueijo.montar("2026-10")
     assert p.fiscal is not None and p.fiscal.rio is not None
     pagina = html.gerar(p, hoje=date(2026, 11, 26))
-    assert "A receita do Município inteiro: RREO do 4º bimestre de 2026" in pagina  # decisão do usuário de 28/11/2026: sem a metáfora do rio
+    # 03/12/2026: era o 4º bimestre; o último RREO até a competência vem do banco (ver _ultimo_rreo_no_banco).
+    ex, bim = _ultimo_rreo_no_banco()
+    assert f"A receita do Município inteiro: RREO do {bim}º bimestre de {ex}" in pagina  # decisão do usuário de 28/11/2026: sem a metáfora do rio
     for titulo in ("A origem: o que a União transferiu contra o que o Município registrou",
                    "O RREO contra a matriz de saldos contábeis", "A soma por espécie contra o próprio RREO",  # decisão do usuário de 28/11/2026: sem a metáfora do rio
                    "Realizado contra o previsto", "Recurso vinculado empenhado fora da sua finalidade"):  # decisão do usuário de 28/11/2026: sem a metáfora do rio

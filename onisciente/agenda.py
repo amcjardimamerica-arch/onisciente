@@ -4,7 +4,7 @@
     python -m onisciente.agenda precos     # painel de preços: o preço nacional do semestre de novo
     python -m onisciente.agenda mensal     # SICONFI, MSC, SIOPS, SIOPE, Tesouro, transferências, FNAS
     python -m onisciente.agenda leis       # normas federais e de Goiânia, procura e ofício do que falta
-    python -m onisciente.agenda serie      # estende a série para trás, até o primeiro exercício do alvo
+    python -m onisciente.agenda serie      # estende a série para trás, até o começo do escopo (2024-01)
     python -m onisciente.agenda parecer    # parecer da última competência; falha é falha do sistema
     python -m onisciente.agenda pagina     # refaz só a página da agenda (docs/onisciente/agenda.html)
 
@@ -22,6 +22,12 @@ Cada rodada deixa o resultado em ``relatorios/onisciente/agenda_estado.json``, n
 ``docs/onisciente/agenda.html`` e no estado de coleta do sistema (``estado/onisciente_coleta.json``),
 de onde o parecer tira a ficha vermelha de "coleta parada". Rodada que quebra sai com código 1:
 o fluxo do GitHub fica vermelho e o registro fica visível.
+
+Escopo (decisão do usuário, 28/11/2026, ``config/decisoes_usuario.yml`` R-01: "Quero somente dados de 2024,
+2025 e 2026"): nenhuma janela pede mês anterior ao começo do escopo (``onisciente.escopo``), a série para
+em 2024-01 e, depois de cada rodada de coleta, o recorte (``onisciente.recorte``) tira do banco o que um
+motor tenha trazido de antes do escopo (a última página do TCU, uma planilha que vem com todos os anos),
+numa rodada ``recorte_escopo`` do rastreio, só quando há o que tirar.
 """
 
 from __future__ import annotations
@@ -33,13 +39,12 @@ import re
 import sqlite3
 import sys
 import tempfile
-import tomllib
 import traceback
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import RAIZ, historico, partes, rastreio
+from . import RAIZ, escopo, historico, partes, rastreio
 from .coletores import base as coleta
 
 BANCO = historico.BANCO
@@ -47,7 +52,8 @@ ESTADO = RAIZ / "relatorios" / "onisciente" / "agenda_estado.json"
 PAGINA = RAIZ / "docs" / "onisciente" / "agenda.html"
 TEMPESTIVIDADE = RAIZ / "relatorios" / "onisciente" / "tempestividade.json"
 OFICIO_NORMAS = RAIZ / "relatorios" / "onisciente" / "oficio_normas.txt"
-INICIO_PADRAO = "2019-01"
+# Antes "2019-01"; a decisão do usuário de 28/11/2026 (R-01, só 2024 a 2026) revogou a série desde 2019.
+INICIO_PADRAO = f"{escopo.PISO:04d}-01"
 
 
 # --- As rodadas ---------------------------------------------------------------------------
@@ -73,7 +79,8 @@ class Rodada:
 RODADAS: dict[str, Rodada] = {r.nome: r for r in (
     Rodada("diaria", "Diário Oficial e compras públicas", "todo dia, 23h em Goiânia", 1, (
         Grupo(("sileg", "querido_diario"), janela=2),
-        Grupo(("pncp", "pncp_detalhe"), janela=2, modo="continuar", reabrir=("meses",)),
+        # pncp_arquivos: os documentos dos contratos (procurações, frente Q); continua de onde parou.
+        Grupo(("pncp", "pncp_detalhe", "pncp_arquivos"), janela=2, modo="continuar", reabrir=("meses",)),
         Grupo(("sancoes",), janela=1),        # CEIS e CNEP: o arquivo do dia substitui o anterior
         Grupo(("execucao_goiania",), janela=2),  # empenhos e pagamentos; o próprio motor continua de onde parou
     ), fluxo="onisciente-agenda-diaria.yml"),
@@ -92,7 +99,7 @@ RODADAS: dict[str, Rodada] = {r.nome: r for r in (
         Grupo(("tcu", "tcm"), janela=1),
         Grupo(("impedimentos",), janela=1),   # CEPIM e inidôneos do TCU
     ), fluxo="onisciente-agenda-leis.yml"),
-    Rodada("serie", "Série histórica desde o primeiro exercício", "todo dia 10, 13h em Goiânia", 31, (
+    Rodada("serie", "Série desde o começo do escopo (2024-01)", "todo dia 10, 13h em Goiânia", 31, (
         Grupo(("siconfi", "siops", "siope", "fnas", "msc", "tesouro", "transferencias", "sileg",
                "querido_diario", "fns", "fnde", "transferegov", "economia_go"), janela=12),
         # O detalhe das compras do trecho novo fica com a rodada diária, que lê o banco inteiro.
@@ -123,13 +130,9 @@ def janela(hoje: date, meses: int) -> tuple[str, str]:
 
 
 def inicio_da_serie(alvo: Path | None = None) -> str:
-    """Primeiro mês da série: janeiro do ``primeiro_exercicio`` do alvo (2019 em Goiânia)."""
-    caminho = alvo or (RAIZ / "alvos" / "goiania.toml")
-    try:
-        ano = int(tomllib.loads(caminho.read_text(encoding="utf-8")).get("primeiro_exercicio"))
-        return f"{ano:04d}-01"
-    except (OSError, TypeError, ValueError):
-        return INICIO_PADRAO
+    """Primeiro mês da série: o começo do escopo, janeiro do ``primeiro_exercicio`` do alvo, nunca antes de
+    2024 (decisão do usuário de 28/11/2026, R-01; ``onisciente.escopo``)."""
+    return escopo.inicio(alvo)
 
 
 def intervalo_do_banco(banco: historico.Banco) -> tuple[str, str] | None:
@@ -324,6 +327,12 @@ def reabrir_meses(banco: historico.Banco, meses_reabertos: list[str]) -> dict[st
     procura = _meta_json(banco, "pncp_procura", None)
     if procura is not None:
         _guardar_meta(banco, "pncp_procura", [m for m in procura if m not in meses_set])
+    # As marcas da ampliação de 03/12/2026: as modalidades novas ("AAAA-MM mN") e a data exata dos contratos
+    # ("CNPJ AAAA-MM") dos meses reabertos voltam a ser lidas com eles.
+    for chave, posicao in (("pncp_procura_modalidades", 0), ("pncp_janelas_datas", -1)):
+        marcas = _meta_json(banco, chave, None)
+        if marcas is not None:
+            _guardar_meta(banco, chave, [k for k in marcas if str(k).split(" ")[posicao] not in meses_set])
     lidos = _meta_json(banco, "pncp_detalhe_lidos", None)
     reabertos = 0
     if lidos is not None:
@@ -471,6 +480,10 @@ def coletar(nome: str, *, caminho: Path = BANCO, hoje: date | None = None, inici
     rodada = RODADAS[nome]
     hoje = hoje or date.today()
     resumo = {"rodada": nome, "grupos": [], "quebrados": {}}
+    comeco = escopo.inicio()
+    if inicio is not None and inicio < comeco:
+        raise ValueError(f"--inicio {inicio} é anterior ao escopo ({comeco}): decisão do usuário de 28/11/2026, "
+                         "\"Quero somente dados de 2024, 2025 e 2026\"")
     if nome == "serie":
         trecho = proxima_janela_da_serie(caminho, inicio or inicio_da_serie())
         if trecho is None:
@@ -478,10 +491,17 @@ def coletar(nome: str, *, caminho: Path = BANCO, hoje: date | None = None, inici
             return resumo
         resumo["trecho"] = f"{trecho[0]} a {trecho[1]}"
     for grupo in rodada.grupos:
-        intervalo = trecho if nome == "serie" else janela(hoje, grupo.janela)
+        # Nenhuma janela pede mês anterior ao escopo (R-01): a de 12 meses em janeiro de 2025 começaria em 2024-02,
+        # mas a de 12 meses em junho de 2024 começaria em 2023-07 e fica em 2024-01.
+        intervalo = escopo.limitar(*(trecho if nome == "serie" else janela(hoje, grupo.janela)))
+        if intervalo is None:
+            continue
         r = coletar_grupo(grupo, intervalo, caminho=caminho, hoje=hoje, **kw)
         resumo["grupos"].append(r)
         resumo["quebrados"].update(r["quebrados"])
+    if resumo["grupos"] and Path(caminho).exists():
+        from . import recorte
+        resumo["recorte"] = recorte.recortar(caminho, comeco)["total"]
     return resumo
 
 

@@ -49,6 +49,7 @@ NOME_DOS_MOTORES = {
     "execucao_goiania": "Execução item a item no portal de Goiânia (TransWeb)",
     "cnpj": "Cadastro das empresas na Receita Federal (CNPJ e QSA)",
     "impedimentos": "Impedimentos (CEPIM e inidôneos do TCU)",
+    "pncp_arquivos": "Documentos dos contratos no PNCP (quem assina pela contratada)",
 }
 
 

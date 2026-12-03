@@ -249,8 +249,12 @@ def test_serie_do_previsto_e_do_pago_com_projecao_marcada(auditoria, mapa):
     q = _quadro(auditoria, "Máquina do tempo")
     anos = [x.rotulo for x in q.linhas]
     assert anos[:2] == ["2024", "2025"] and anos[-1] == "2026"
-    assert q.linhas[-1].valores[-1].startswith("projeção (provisória")
-    assert any("2023" in n for n in q.notas)                     # pede o exercício que falta
+    # Trava revista em 28/11/2026 pela decisão do usuário R-01 ("Quero somente dados de 2024, 2025 e 2026",
+    # config/decisoes_usuario.yml): a média dos três últimos exercícios pedia 2023, fora do escopo, e a projeção
+    # saía provisória pedindo 2023. Agora a régua é a média dos exercícios fechados do escopo (2024 e 2025).
+    assert q.linhas[-1].valores[-1] == "projeção (execução média dos 2 exercício(s) fechado(s) do escopo (2024 e 2025))"
+    assert not any("2023" in n for n in q.notas)                 # não pede exercício fora do escopo
+    assert any("o escopo começa em 2024" in n for n in q.notas)  # e diz por que a média tem dois anos
     lt = Leitor(BANCO)
     try:
         hist = serie.historico(banco.Base(lt, OUT, mapa))
