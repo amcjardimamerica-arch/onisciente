@@ -32,7 +32,7 @@ PASTA = RAIZ / "relatorios" / "onisciente" / "sondagem"
 LIMITE = 600_000
 LIMITE_GRANDE = 6_000_000   # a MSC vem em páginas de milhares de linhas: guarda a página inteira
 GRANDES = {"msc", "pncp_detalhe", "pncp_dados", "d2_transweb",   # d2_transweb: a exportação CSV do mês (1,5 MB)
-           "d1_fns", "d1_tcm", "g_folha2", "g_folha4"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
+           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
 DADOS = "https://dadosabertos.compras.gov.br/"
 # Cabeçalhos que a própria página manda a um serviço (pelo começo do endereço).
 CABECALHOS = {"https://virtual.tcmgo.tc.br/jurisprudencia/api/": {"X-Cliente": "portal"}}
@@ -478,6 +478,25 @@ CANDIDATOS: dict[str, list[str]] = {
             ("5", "346", "employeeSearchForm:employeeTransparencyFind", "false"),
             ("1", "", "employeeSearchForm:generateCSV", "false"),
             ("1", "", "", "true"),
+        )
+    ],
+    # O botão Gerar XLS (generateSummaryXLS) é envio comum do formulário: a planilha da consulta inteira, sem
+    # as páginas de dez. O jeton no Fundo Municipal de Assistência Social, na Educação e na Cultura.
+    "g_folha5": ["http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf"] + [
+        ("http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+         {"employeeSearchForm": "employeeSearchForm", "employeeSearchForm:institutions": orgao,
+          "employeeSearchForm:reference": "10/2026", "employeeSearchForm:registration": "",
+          "employeeSearchForm:payrollTypeId": "1", "employeeSearchForm:name": "",
+          "employeeSearchForm:position": "", "employeeSearchForm:admissionType": tipo,
+          "employeeSearchForm:generateFile": "false", "javax.faces.ViewState": "j_id1",
+          **({"AJAXREQUEST": "_viewRoot", botao: botao} if "Find" in botao else {botao: botao})})
+        for orgao, tipo, botao in (
+            ("1", "", "employeeSearchForm:employeeTransparencyFind"),
+            ("1", "", "employeeSearchForm:generateSummaryXLS"),
+            ("43", "13", "employeeSearchForm:employeeTransparencyFind"),
+            ("6", "13", "employeeSearchForm:employeeTransparencyFind"),
+            ("7", "13", "employeeSearchForm:employeeTransparencyFind"),
+            ("5", "13", "employeeSearchForm:employeeTransparencyFind"),
         )
     ],
     "g_folha2": [
