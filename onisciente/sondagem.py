@@ -528,6 +528,9 @@ CANDIDATOS: dict[str, list[str]] = {
         "https://www.goiania.go.gov.br/sing_transparencia/",
         "https://www.goiania.go.gov.br/sing_transparencia/prestacao-de-contas/",
         "https://www.goiania.go.gov.br/sing_transparencia/controle-interno/",
+        "https://www10.goiania.go.gov.br/transweb/Portal_Contabilidade.aspx",
+        "https://www.goiania.go.gov.br/controladoria/",
+        "https://www.goiania.go.gov.br/secretaria/controladoria-geral-do-municipio/diretoria-de-administracao-e-financas-2/",
     ],
     "p_compras_docs": [
         "https://pncp.gov.br/api/pncp/v1/orgaos/02371916000183/compras/2026/49/arquivos",
