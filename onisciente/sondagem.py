@@ -36,7 +36,11 @@ GRANDES = {"msc", "pncp_detalhe", "pncp_dados", "d2_transweb",   # d2_transweb: 
            "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6", "g_loa", "p_compras_docs", "g_sumario", "f_tcu2"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
 DADOS = "https://dadosabertos.compras.gov.br/"
 # Cabeçalhos que a própria página manda a um serviço (pelo começo do endereço).
-CABECALHOS = {"https://virtual.tcmgo.tc.br/jurisprudencia/api/": {"X-Cliente": "portal"}}
+CABECALHOS = {"https://virtual.tcmgo.tc.br/jurisprudencia/api/": {"X-Cliente": "portal"},
+              # A lista de inidôneos do TCU: a página manda POST com corpo JSON (pacote index-BYlpM_Uj.js).
+              "https://certidoes.apps.tcu.gov.br/api/": {"Content-Type": "application/json",
+                                                        "Accept": "application/json, text/plain, */*",
+                                                        "Referer": "https://certidoes.apps.tcu.gov.br/lista-inidoneos"}}
 
 OLINDA = "https://www.fnde.gov.br/olinda-ide/servico/"
 CANDIDATOS: dict[str, list[str]] = {
@@ -629,6 +633,12 @@ CANDIDATOS: dict[str, list[str]] = {
         "https://certidoes.apps.tcu.gov.br/assets/index-BYlpM_Uj.js",
         "https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos",
         "https://sites.tcu.gov.br/dados-abertos/inidoneos-irregulares/",
+    ],
+    # O pacote da página mostrou o pedido: POST com corpo JSON (o filtro; vazio = todos), a paginação na query
+    # (paginaAtual a partir de 1) e a exportação CSV com tamanhoPagina 50000.
+    "f_tcu3": [
+        ("https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos-com-paginacao?paginaAtual=1&tamanhoPagina=5", "{}"),
+        ("https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos/exportar-para-csv?paginaAtual=1&tamanhoPagina=50000", "{}"),
     ],
     "f_tcu": [
         "https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos-com-paginacao",
