@@ -1,0 +1,131 @@
+{
+ "quando": "2026-12-03T16:12:49+00:00",
+ "leituras": [
+  {
+   "fonte": "g_folha6",
+   "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 119405,
+   "arquivo": "g_folha6__goiania-bsit-br-com-br-portal-employee-transparency-simplified-jsf-043f638c.txt",
+   "segundos": 3.4
+  },
+  {
+   "fonte": "g_folha6",
+   "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+   "post": {
+    "employeeSearchForm": "employeeSearchForm",
+    "employeeSearchForm:institutions": "6",
+    "employeeSearchForm:reference": "10/2026",
+    "employeeSearchForm:registration": "",
+    "employeeSearchForm:payrollTypeId": "1",
+    "employeeSearchForm:name": "",
+    "employeeSearchForm:position": "",
+    "employeeSearchForm:admissionType": "",
+    "employeeSearchForm:generateFile": "false",
+    "javax.faces.ViewState": "j_id1",
+    "employeeSearchForm:generateSummaryXLS": "employeeSearchForm:generateSummaryXLS"
+   },
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 4608,
+   "arquivo": "g_folha6__goiania-bsit-br-com-br-portal-employee-transparency-simplified-jsf-e18f3c89.txt",
+   "segundos": 3.7
+  },
+  {
+   "fonte": "g_folha6",
+   "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+   "post": {
+    "employeeSearchForm": "employeeSearchForm",
+    "employeeSearchForm:institutions": "8",
+    "employeeSearchForm:reference": "10/2026",
+    "employeeSearchForm:registration": "",
+    "employeeSearchForm:payrollTypeId": "1",
+    "employeeSearchForm:name": "",
+    "employeeSearchForm:position": "",
+    "employeeSearchForm:admissionType": "",
+    "employeeSearchForm:generateFile": "false",
+    "javax.faces.ViewState": "j_id1",
+    "employeeSearchForm:generateSummaryXLS": "employeeSearchForm:generateSummaryXLS"
+   },
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 2111488,
+   "arquivo": "g_folha6__goiania-bsit-br-com-br-portal-employee-transparency-simplified-jsf-a8b59385.txt",
+   "segundos": 7.6
+  },
+  {
+   "fonte": "g_folha6",
+   "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+   "post": {
+    "employeeSearchForm": "employeeSearchForm",
+    "employeeSearchForm:institutions": "1",
+    "employeeSearchForm:reference": "01/2024",
+    "employeeSearchForm:registration": "",
+    "employeeSearchForm:payrollTypeId": "1",
+    "employeeSearchForm:name": "",
+    "employeeSearchForm:position": "",
+    "employeeSearchForm:admissionType": "",
+    "employeeSearchForm:generateFile": "false",
+    "javax.faces.ViewState": "j_id1",
+    "employeeSearchForm:generateSummaryXLS": "employeeSearchForm:generateSummaryXLS"
+   },
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 93184,
+   "arquivo": "g_folha6__goiania-bsit-br-com-br-portal-employee-transparency-simplified-jsf-96562ad3.txt",
+   "segundos": 4.0
+  },
+  {
+   "fonte": "g_folha6",
+   "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+   "post": {
+    "employeeSearchForm": "employeeSearchForm",
+    "employeeSearchForm:institutions": "1",
+    "employeeSearchForm:reference": "12/2025",
+    "employeeSearchForm:registration": "",
+    "employeeSearchForm:payrollTypeId": "",
+    "employeeSearchForm:name": "",
+    "employeeSearchForm:position": "",
+    "employeeSearchForm:admissionType": "",
+    "employeeSearchForm:generateFile": "false",
+    "javax.faces.ViewState": "j_id1",
+    "employeeSearchForm:generateSummaryXLS": "employeeSearchForm:generateSummaryXLS"
+   },
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 104960,
+   "arquivo": "g_folha6__goiania-bsit-br-com-br-portal-employee-transparency-simplified-jsf-9c4188a4.txt",
+   "segundos": 5.0
+  },
+  {
+   "fonte": "g_folha6",
+   "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+   "post": {
+    "employeeSearchForm": "employeeSearchForm",
+    "employeeSearchForm:institutions": "7",
+    "employeeSearchForm:reference": "10/2026",
+    "employeeSearchForm:registration": "",
+    "employeeSearchForm:payrollTypeId": "1",
+    "employeeSearchForm:name": "",
+    "employeeSearchForm:position": "",
+    "employeeSearchForm:admissionType": "13",
+    "employeeSearchForm:generateFile": "false",
+    "javax.faces.ViewState": "j_id1",
+    "employeeSearchForm:generateSummaryXLS": "employeeSearchForm:generateSummaryXLS"
+   },
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 11264,
+   "arquivo": "g_folha6__goiania-bsit-br-com-br-portal-employee-transparency-simplified-jsf-b24abec0.txt",
+   "segundos": 3.1
+  }
+ ]
+}
