@@ -1,0 +1,49 @@
+{
+ "quando": "2026-12-03T17:15:15+00:00",
+ "leituras": [
+  {
+   "fonte": "g_sumario",
+   "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8319856.pdf",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 1314647,
+   "arquivo": "g_sumario__www10-goiania-go-gov-br-dadosinter-transparencia-contabilidade-balan-c-d2e335ec.txt",
+   "segundos": 3.3
+  },
+  {
+   "fonte": "g_sumario",
+   "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8319889.pdf",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 5561923,
+   "arquivo": "g_sumario__www10-goiania-go-gov-br-dadosinter-transparencia-contabilidade-balan-c-daed610d.txt",
+   "segundos": 12.3
+  },
+  {
+   "fonte": "g_sumario",
+   "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877777.pdf",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 1341797,
+   "arquivo": "g_sumario__www10-goiania-go-gov-br-dadosinter-transparencia-contabilidade-balan-c-33e3b52e.txt",
+   "segundos": 1.5
+  },
+  {
+   "fonte": "g_sumario",
+   "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877800.pdf",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 4949093,
+   "arquivo": "g_sumario__www10-goiania-go-gov-br-dadosinter-transparencia-contabilidade-balan-c-e4a7d890.txt",
+   "segundos": 2.2
+  }
+ ]
+}
