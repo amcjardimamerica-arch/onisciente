@@ -1062,6 +1062,16 @@ def _pncp_descobrir(ctx: Contexto, ibge: int, municipio: str, orgaos: dict[str, 
             feitos.append(mes)
 
 
+def _anos_pncp_mascarados(banco) -> set[tuple[str, str]]:
+    """(CNPJ do órgão, ano da publicação) dos contratos guardados com o CPF do fornecedor mascarado."""
+    from .restauracao_fonte import tem_mascara
+    try:
+        linhas = banco.consultar("SELECT orgao_cnpj, mes, fornecedor_ni, fornecedor FROM contratos_pncp")
+    except Exception:  # noqa: BLE001 - banco novo, sem a tabela
+        return set()
+    return {(str(c), str(m)[:4]) for c, m, ni, nome in linhas if c and m and (tem_mascara(ni) or tem_mascara(nome))}
+
+
 def motor_pncp(ctx: Contexto, ibge: int, municipio: str, cnpjs_conhecidos=(),
                anterior: dict | None = None) -> None:
     """Contratos dos órgãos do Município e as contratações publicadas com o código IBGE.
@@ -1153,7 +1163,11 @@ def motor_pncp(ctx: Contexto, ibge: int, municipio: str, cnpjs_conhecidos=(),
             for mes in j["meses"]:
                 if f"{j['cnpj']} {mes}" not in com_datas_set:
                     faltam.setdefault((j["cnpj"], mes[:4]), []).append(mes)
-        for (cnpj, _ano), lista in sorted(faltam.items(), key=lambda x: (not _da_pasta(orgaos.get(x[0][0], "")),
+        # 03/12/2026 (decisão P da titular, o dado como a fonte publica): o ano com contrato guardado com o CPF
+        # mascarado pelo sistema vem primeiro, porque a leitura de novo grava o documento inteiro da fonte.
+        mascarados = _anos_pncp_mascarados(ctx.banco)
+        for (cnpj, _ano), lista in sorted(faltam.items(), key=lambda x: (x[0] not in mascarados,
+                                                                         not _da_pasta(orgaos.get(x[0][0], "")),
                                                                          x[0])):
             if _sem_vez(ctx):
                 break
