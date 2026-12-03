@@ -154,6 +154,13 @@ def test_recorte_registra_rodada_propria_e_a_cadeia_continua_integra(tmp_path):
         assert json.loads(detalhe)["decisao"].startswith("R-01") and json.loads(detalhe)["desde"] == COMECO
         v = rastreio.verificar(con)
         assert v["integro"], v
+        # P-01 (28/11/2026): o recorte não retira hash do rastreio; os selos das linhas que saíram ficam, marcados
+        # como descartados pela rodada recorte_escopo, e a cadeia continua conferindo.
+        [(descartados,)] = con.execute("SELECT coalesce(sum(n), 0) FROM rastreio_selos WHERE descartada = ?",
+                                       (r["rodada"],)).fetchall()
+        assert descartados == r["total"]
+        assert con.execute("SELECT count(*) FROM rastreio_retiradas WHERE retirada_por = ?",
+                           (r["rodada"],)).fetchone()[0] == 0
         assert con.execute("SELECT min(exercicio) FROM siconfi_itens").fetchone()[0] == 2025
         assert con.execute("SELECT min(mes) FROM msc_meses").fetchone()[0] == COMECO
         assert {a for (a,) in con.execute("SELECT alvo FROM coletas WHERE motor = 'siops'")} == {"escolha 2024"}
