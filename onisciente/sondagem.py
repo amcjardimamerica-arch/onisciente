@@ -425,6 +425,15 @@ CANDIDATOS: dict[str, list[str]] = {
         "https://www10.goiania.go.gov.br/transweb/PerguntasFrequentes.aspx",
     ],
     "e_folha": ["https://www.goiania.go.gov.br/sing_transparencia/folha-de-pagamento-dados-gerais/"],
+    # Bloco 1 da lista do que falta (03/12): a folha por servidor. A página da Prefeitura só redireciona para o
+    # portal da BSIT (JSF); o navegador da sessão não alcançou o portal em 03/12 (erro de conexão no upstream).
+    "g_folha": [
+        "https://goiania.bsit-br.com.br/portal/",
+        "https://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
+        "http://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
+        "https://goiania.bsit-br.com.br/portal/employee-general-data.jsf",
+        "https://goiania.bsit-br.com.br/portal/index.jsf",
+    ],
     "e_legislacao": [
         "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/lo_20251022_000011510.html",
         "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260109_000011589.html",
@@ -582,10 +591,11 @@ def _seguir(fonte: str, url: str, leitura) -> list:
         return []
     texto = leitura.texto
     novos: list = []
-    if fonte in ("goiania", "fns2", "fnde2") or (fonte.startswith("d2_") and fonte != "d2_transweb_popup"):
+    if fonte in ("goiania", "fns2", "fnde2") or fonte.startswith("g_") or \
+            (fonte.startswith("d2_") and fonte != "d2_transweb_popup"):
         # As páginas dos portais: os links internos (.aspx, scripts com os endereços da API).
         base = re.match(r"https?://[^/]+", url).group(0)
-        for href in re.findall(r"""(?:href|src)=["']([^"'#]+\.(?:aspx|js|php)[^"']*)["']""", texto, re.I):
+        for href in re.findall(r"""(?:href|src)=["']([^"'#]+\.(?:aspx|js|php|jsf|xhtml)[^"']*)["']""", texto, re.I):
             if fonte == "d2_transweb":
                 href = unescape(href)   # o link do EmpenhoPopUp traz "&amp;" no HTML; o pedido leva "&"
             if href.startswith("//"):
