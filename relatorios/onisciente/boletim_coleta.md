@@ -1,16 +1,19 @@
-# Coleta em andamento: boletim de 2026-12-03T13:26+00:00
+# Coleta em andamento: boletim de 2026-12-03T13:39+00:00
 
-Desde 2026-12-03T13:26:43+00:00: 0 chamadas registradas.
+Desde 2026-12-03T13:29:06+00:00: 163 chamadas registradas.
+Última chamada: 2026-12-03T13:38:26+00:00 (despesas_favorecido).
 
 ## Por fonte
 
 | fonte | situação | chamadas |
 |---|---|---|
+| www10.goiania.go.gov.br | ok | 163 |
 
 ## Tempo das respostas boas (segundos)
 
 | fonte | n | mediana | p90 | máximo |
 |---|---|---|---|---|
+| www10.goiania.go.gov.br | 163 | 0.6 | 2.1 | 11.6 |
 
 ## O que o banco tem agora
 
