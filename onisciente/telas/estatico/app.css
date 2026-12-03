@@ -424,7 +424,17 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 .caminho a small{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:700}
 .caminho a b{font-family:var(--f-display);font-size:18px}
 .caminho a.prox{text-align:right}
-footer.rodape{border-top:1px solid var(--line);background:var(--surface);padding-block:20px;font-size:13px;color:var(--ink-2)}
+footer.rodape{border-top:1px solid var(--line);background:var(--surface);padding-block:20px 76px;font-size:13px;color:var(--ink-2)}
+/* 03/12/2026: a seta de voltar ao topo, no canto direito inferior, só nas páginas com rolagem grande (app.js).
+   O rodapé ganha folga embaixo para a seta nunca cobrir o último texto. */
+.ao-topo{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;width:48px;height:48px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--line);background:var(--ink);color:var(--gold);box-shadow:var(--sombra);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.ao-topo[data-visivel="true"]{opacity:.92;visibility:visible;transform:none}
+.ao-topo:hover,.ao-topo:focus-visible{opacity:1}
+.ao-topo:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ao-topo svg{width:24px;height:24px}
+@media (max-width:760px){.ao-topo{width:44px;height:44px;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.ao-topo{transition:none}}
+body.apresentando .ao-topo{display:none}
 footer.rodape .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
 footer.rodape ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 16px}
 .carregando{color:var(--ink-3);font-size:14px}
@@ -455,5 +465,5 @@ body.apresentando .palco{display:flex;position:fixed;left:0;right:0;bottom:0;z-i
   .recorte label{flex:1 1 140px}
   .botoes .bt span.longo{display:none}
 }
-@media print{.topo,.regua,.trilho,.caminho,footer,#dica{display:none}.painel{box-shadow:none;break-inside:avoid}}
+@media print{.topo,.regua,.trilho,.caminho,footer,#dica,.ao-topo{display:none}.painel{box-shadow:none;break-inside:avoid}}
 ul.lista{margin:8px 0 4px;padding-left:18px}ul.lista li{margin:4px 0}

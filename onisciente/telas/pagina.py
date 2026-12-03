@@ -252,6 +252,7 @@ def html(pagina: dict, comum: dict, dados: dict, fontes: dict, indice: list, *, 
     </ul>
   </div>
 </footer>
+<button type="button" class="ao-topo" id="ao-topo" data-visivel="false" aria-label="Voltar ao topo da página" title="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="dica" role="tooltip" hidden></div>
 <div class="palco" id="palco" aria-live="polite"><span class="fonte-tela" id="palco-tela"></span>
 <span><span class="contador" id="palco-cont"></span> <button type="button" id="palco-sair">Sair (Esc)</button></span></div>

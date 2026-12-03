@@ -1054,3 +1054,40 @@ def test_a_juceg_leva_so_a_empresa_e_o_motivo_nunca_o_nome_da_pessoa():
     assert d["empresas"][1]["pago"]["v"] == 10.0 and d["empresas"][1]["certidao"] == "Específica"
     assert "33333333" not in texto                                                     # o indício fraco não entra
     assert J.contagem(d) == {"n": 2, "semdado": 1, "rotulo": "empresa(s) a confirmar na Junta Comercial"}
+
+
+# ---------------------------------------------------------------------------------------------
+# A seta de voltar ao topo (pedido da titular de 03/12/2026): "Em páginas com a barra de rolagem grande coloque uma
+# seta no canto direito inferior para ir direto ao topo da página".
+# ---------------------------------------------------------------------------------------------
+
+def test_a_seta_de_voltar_ao_topo_esta_em_todas_as_telas(site):
+    for p in PAGINAS:
+        html = (site / f"{p}.html").read_text(encoding="utf-8")
+        assert html.count('id="ao-topo"') == 1, p
+        bt = html.split('id="ao-topo"', 1)[0].rsplit("<button", 1)[1] + html.split('id="ao-topo"', 1)[1].split(">", 1)[0]
+        assert 'type="button"' in bt and 'aria-label="Voltar ao topo da página"' in bt, p
+        assert 'data-visivel="false"' in bt, p                      # escondida no alto da página
+    css = (APP_JS.parent / "app.css").read_text(encoding="utf-8")
+    regra = css.split(".ao-topo{", 1)[1].split("}", 1)[0]
+    assert "position:fixed" in regra and "right:" in regra and "bottom:" in regra   # canto direito inferior
+    assert "visibility:hidden" in regra
+    assert "body.apresentando .ao-topo{display:none}" in css
+    impressao = css.split("@media print{", 1)[1].split("}", 1)[0]
+    assert ".ao-topo" in impressao
+    rodape = css.split("footer.rodape{", 1)[1].split("}", 1)[0]
+    assert "76px" in rodape                                              # a seta não cobre o fim do rodapé
+
+
+@precisa_node
+def test_a_seta_so_aparece_em_pagina_de_rolagem_grande_depois_de_rolar():
+    r = _js("""
+      return {
+        curta: L.mostrarTopo(5000, 1500, 900),       // página de menos de duas telas: nunca
+        alto: L.mostrarTopo(0, 9000, 900),           // no alto da página: some
+        pouco: L.mostrarTopo(600, 9000, 900),        // rolou menos de uma tela: ainda não
+        longe: L.mostrarTopo(2000, 9000, 900),       // rolou mais de uma tela numa página grande: aparece
+        sem_janela: L.mostrarTopo(2000, 9000, 0),
+      };
+    """, {})
+    assert r == {"curta": False, "alto": False, "pouco": False, "longe": True, "sem_janela": False}
