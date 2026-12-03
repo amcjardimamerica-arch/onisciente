@@ -1,0 +1,28 @@
+{
+ "gerado_em": "2026-12-03",
+ "situacao": "coleta_nao_feita",
+ "motivo": "os documentos dos contratos no PNCP ainda não foram baixados (motor pncp_arquivos)",
+ "cobertura": {
+  "contratos": 2252,
+  "listados": 0,
+  "sem_documento_lido": 1330,
+  "falhas_de_leitura": 0,
+  "coleta_nao_feita": true
+ },
+ "falhas": 0,
+ "titulos": {
+  "assinante_fora_do_qsa": "Representante da contratada fora do quadro de sócios e administradores",
+  "cita_procuracao": "Contrato cita procuração ou procurador da contratada",
+  "mesmo_representante": "A mesma pessoa representa contratadas diferentes",
+  "sem_representante": "Contrato sem o nome do representante da contratada",
+  "sem_documento": "Contrato sem documento publicado no PNCP"
+ },
+ "por_tipo": {
+  "assinante_fora_do_qsa": 0,
+  "cita_procuracao": 0,
+  "mesmo_representante": 0,
+  "sem_representante": 0,
+  "sem_documento": 0
+ },
+ "indicios": []
+}

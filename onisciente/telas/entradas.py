@@ -2,7 +2,7 @@
 
     python -m onisciente telas            # escreve as entradas e depois gera as páginas
 
-Quatro arquivos em ``relatorios/onisciente/entradas/``, no formato da seção 11 do estudo de UX
+Os arquivos em ``relatorios/onisciente/entradas/``, no formato da seção 11 do estudo de UX
 (``docs/onisciente/ux/estudo_ux.md``), sem rede:
 
 * ``selo_transparencia.json``: a auditoria do selo (``relatorios/onisciente/selo/auditoria.json``, gerada por
@@ -11,7 +11,9 @@ Quatro arquivos em ``relatorios/onisciente/entradas/``, no formato da seção 11
 * ``empresas.json``: ``onisciente.conferencias.empresas.conferir``, com a cobertura (inclusive os cadastros de
   sanção não conferidos) e os alertas por CNPJ (a tela das empresas é das pessoas jurídicas);
 * ``execucao.json``: os eventos da execução (``despesa_eventos``, motor ``execucao_goiania``), empenho a empenho;
-* ``federais.json``: ``onisciente.conferencias.federais.conferir`` e os repasses (FNS, FNDE, FNAS, Transferegov).
+* ``federais.json``: ``onisciente.conferencias.federais.conferir`` e os repasses (FNS, FNDE, FNAS, Transferegov);
+* ``procuracoes.json``: ``onisciente.conferencias.procuracoes.conferir``, quem representa a contratada no termo do
+  contrato no PNCP contra o quadro de sócios (indícios de procurador), com a fonte e o hash de cada indício.
 
 Todo arquivo traz ``situacao``: ``dado`` quando há o que mostrar e ``coleta_nao_feita`` quando a coleta do
 próprio sistema ainda não trouxe nada. A tela mostra a segunda em cinza (falha do sistema), nunca em roxo,
@@ -231,6 +233,36 @@ def empresas(banco: Path | sqlite3.Connection, *, hoje: date | None = None) -> d
     }
 
 
+def procuracoes(banco: Path | sqlite3.Connection) -> dict:
+    """Quem representa a contratada no contrato do PNCP contra o quadro de sócios (frente Q, procurações):
+    ``onisciente.conferencias.procuracoes.conferir``, cada indício com a fonte (o documento no PNCP), o SHA-256
+    do arquivo e o hash do achado. ``coleta_nao_feita`` enquanto o motor ``pncp_arquivos`` não leu nada."""
+    from ..conferencias import procuracoes as P
+    r = P.conferir(banco)
+    cob = r.cobertura
+    feita = not cob.get("coleta_nao_feita") and not cob.get("sem_dados")
+    fichas = {f.codigo: f for f in (P.ficha(a) for a in r.achados)}
+    indicios = []
+    for a in r.achados:
+        f = fichas[P._codigo(a)]
+        indicios.append({
+            "tipo": a.tipo, "titulo": P.TITULOS[a.tipo], "gravidade": P.GRAVIDADE[a.tipo],
+            "cnpj": _cnpj(a.dados.get("cnpj")), "razao": texto(a.dados.get("razao"), 160),
+            "texto": texto(a.descricao, 600), "mes": a.mes, "orgao": a.orgao_cnpj,
+            "contratos": [str(x) for x in a.dados.get("contratos", [])][:6],
+            "por_nome": bool(a.dados.get("por_nome")),
+            "documentos": [{"url": d.get("url") or "", "sha256": d.get("sha256") or "",
+                            "registro": d.get("registro") or "", "quando": (d.get("quando") or "")[:10],
+                            "rotulo": texto(d.get("documento"), 80)} for d in a.dados.get("documentos") or []][:3],
+            "hash": f.hash_achado, "providencia": texto(f.providencia, 600)})
+    return {
+        "situacao": DADO if feita else COLETA_NAO_FEITA,
+        "motivo": "" if feita else "os documentos dos contratos no PNCP ainda não foram baixados (motor pncp_arquivos)",
+        "cobertura": {k: v for k, v in cob.items() if isinstance(v, (int, float, bool))},
+        "falhas": len(r.falhas), "titulos": P.TITULOS, "por_tipo": r.por_tipo(), "indicios": indicios,
+    }
+
+
 # =============================================================================================
 # Execução, empenho a empenho
 # =============================================================================================
@@ -394,7 +426,7 @@ def federais(con: sqlite3.Connection, *, hoje: date | None = None) -> dict:
 
 def escrever(banco: Path, destino: Path = ENTRADAS, *, hoje: date | None = None,
              auditoria: Path = AUDITORIA_DO_SELO) -> dict[str, Path]:
-    """Escreve as quatro entradas e devolve {nome: arquivo}."""
+    """Escreve as entradas e devolve {nome: arquivo}."""
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
     hoje = hoje or date.today()
@@ -405,6 +437,7 @@ def escrever(banco: Path, destino: Path = ENTRADAS, *, hoje: date | None = None,
             "empresas": empresas(con, hoje=hoje),
             "execucao": execucao(con),
             "federais": federais(con, hoje=hoje),
+            "procuracoes": procuracoes(con),
         }
     finally:
         con.close()

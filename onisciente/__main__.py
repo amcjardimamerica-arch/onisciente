@@ -12,6 +12,7 @@
     python -m onisciente selo                 # auditoria independente do selo de transparência (PNTP)
     python -m onisciente selo --sondar        # lê antes o portal, o Radar e o sítio do Conselho (rede)
     python -m onisciente empresas             # confere as contratadas e escreve docs/onisciente/empresas.html
+    python -m onisciente procuracoes          # quem representa a contratada no contrato contra o quadro de sócios
     python -m onisciente telas                # gera as telas (docs/onisciente/app), sem rede
     python -m onisciente rastreio             # verifica a cadeia de rodadas e o hash de cada registro
     python -m onisciente rastreio --hash 3fa2c1   # um registro pelo começo do hash, com a origem
@@ -469,6 +470,11 @@ def main(argv: list[str] | None = None) -> int:
     pe.add_argument("--banco", help="caminho do banco (padrão: dados/onisciente/historico.db)")
     pe.add_argument("--saida", help="página a escrever (padrão: docs/onisciente/empresas.html)")
     pe.set_defaults(f=lambda a: __import__("onisciente.conferencias.empresas", fromlist=["cmd"]).cmd(a))
+    pq = sub.add_parser("procuracoes", help="confere quem representa a contratada no contrato do PNCP contra o "
+                                            "quadro de sócios (indícios de procurador) e escreve o ofício da LAI")
+    pq.add_argument("--banco", help="caminho do banco (padrão: dados/onisciente/historico.db)")
+    pq.add_argument("--saida", help="pasta dos arquivos (padrão: relatorios/onisciente)")
+    pq.set_defaults(f=lambda a: __import__("onisciente.conferencias.procuracoes", fromlist=["cmd"]).cmd(a))
     pr = sub.add_parser("rastreio", help="verifica o rastreio por hash (cadeia de rodadas e cada registro)")
     pr.add_argument("--banco", help="caminho do banco (padrão: dados/onisciente/historico.db)")
     pr.add_argument("--hash", help="mostra o registro cujo hash começa assim, com a origem")
