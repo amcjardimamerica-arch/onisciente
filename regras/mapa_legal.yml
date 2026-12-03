@@ -236,6 +236,44 @@ regras:
   - Diário Oficial
   familia: PRC
   gravidade: alta
+- id: PUBLICACAO-PNCP
+  area: Licitações, contratos e parcerias
+  titulo: Contrato publicado no PNCP no prazo (condição de eficácia)
+  tipo: prazo
+  valor: 20
+  licitacao: 20
+  direta: 10
+  unidade: dias úteis da assinatura
+  base: data de assinatura do contrato e mês da publicação no PNCP (o atraso medido é o menor possível)
+  norma: Lei 14.133/2021, art. 94, I e II
+  fonte_dado:
+  - PNCP
+  familia: PRC
+  gravidade: media
+- id: MODALIDADE-REGIME
+  area: Licitações, contratos e parcerias
+  titulo: Modalidades da Lei 14.133/2021 em processo de 2024 em diante (convite, tomada de preços e RDC extintos)
+  tipo: ordem
+  revogacao: '2023-12-30'
+  unidade: ano do processo
+  base: modalidade e número do processo declarados no empenho do portal e na contratação do PNCP
+  norma: Lei 14.133/2021, arts. 28 e 193, II; Lei 8.666/1993; Lei 10.520/2002; Lei 12.462/2011
+  fonte_dado:
+  - Portal da Transparência de Goiânia
+  - PNCP
+  familia: PRC
+  gravidade: alta
+- id: AMPARO-DIRETA
+  area: Licitações, contratos e parcerias
+  titulo: Contratação direta só nas hipóteses dos arts. 74 e 75, com o fundamento publicado
+  tipo: ordem
+  unidade: amparo legal
+  base: amparo legal publicado no PNCP e modalidade de cada contratação
+  norma: Lei 14.133/2021, arts. 28, 72, 74 e 75; Lei 14.981/2024
+  fonte_dado:
+  - PNCP
+  familia: PRC
+  gravidade: alta
 - id: ORDEM-DESPESA
   area: Orçamento e responsabilidade fiscal
   titulo: Empenho, liquidação e pagamento nesta ordem
@@ -1110,6 +1148,9 @@ normas:
   - DISPENSA-LIMITE
   - EMERGENCIAL
   - ADITIVO-LIMITE
+  - PUBLICACAO-PNCP
+  - MODALIDADE-REGIME
+  - AMPARO-DIRETA
   localizada: true
   revogada: false
   ctresb:

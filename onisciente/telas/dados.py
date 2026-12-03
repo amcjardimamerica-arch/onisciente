@@ -38,7 +38,7 @@ ETAPAS = (
     # id, nome, o que se confere, estações da trilha, temas
     ("origem", "Origem do dinheiro", "Receita e repasses, recurso vinculado ou livre", (1, 2), ("vinculo", "cosip", "fnas")),
     ("orcamento", "Orçamento", "Previsão, dotação, pisos e tetos", (3, 4), ("pisos", "orcamento")),
-    ("contratacao", "Contratação", "Licitação, contrato, empresa e preço", (5, 6), ("empresas", "precos")),
+    ("contratacao", "Contratação", "Licitação, contrato, empresa e preço", (5, 6), ("licitacao", "empresas", "precos")),
     ("liquidacao", "Liquidação", "A entrega comprovada por nota fiscal", (7,), ("notas",)),
     ("pagamento", "Pagamento", "O dinheiro que saiu e o que deixou de sair", (8,), ("execucao", "pessoal")),
     ("prestacao", "Prestação de contas", "Contas entregues, julgadas e publicadas", (9,), ("contas", "selo", "oficios")),
@@ -50,6 +50,8 @@ PAGINAS = (
     ("origem", "Origem do dinheiro", "Origem do dinheiro", "De onde veio o dinheiro, vinculado ou livre, e onde foi empenhado"),
     ("pisos", "Pisos e tetos", "Orçamento", "Os percentuais da Constituição e da LRF, pelo cálculo próprio"),
     ("tempo", "Previsto e realizado", "Orçamento", "Previsto e realizado desde 2024 e a projeção até o fim do PPA"),
+    # Pedido da titular de 01/12/2026: a modalidade de cada contratação e se houve licitação.
+    ("licitacao", "Licitação e modalidade", "Contratação", "Se houve licitação, por qual modalidade e com que amparo"),
     ("empresas", "Contratos e empresas", "Contratação", "Quem recebeu, quem administra e se podia contratar"),
     ("grupos", "Grupos e parentesco", "Contratação",
      "Empresas ligadas entre si, quanto cada grupo recebeu, de quem, e os sobrenomes em comum a conferir"),
@@ -72,6 +74,8 @@ TEMAS = {
     "fnas": ("FNAS e o Fundo", "origem", "fnas", "O que a União mandou contra o que entrou na fonte da assistência"),
     "pisos": ("Pisos e tetos", "pisos", "medidas", "Os percentuais da Constituição e da LRF pelo cálculo próprio"),
     "precos": ("Preços", "precos", "preco", "Preço unitário acima da mediana das compras do país"),
+    "licitacao": ("Licitação e modalidade", "licitacao", "alertas",
+                  "Despesa sem licitação, amparo fora da lei, publicação fora do prazo e modalidade extinta"),
     "empresas": ("Contratos e empresas", "empresas", "fornecedores",
                  "Dispensas no teto, fracionamento, aditivos, concentração e a Receita Federal"),
     "notas": ("Notas fiscais", "precos", "notas", "Notas fiscais dos contratos nunca publicadas no PNCP"),
@@ -115,6 +119,8 @@ def tema_da_ficha(codigo: str, familia: str) -> str:
         return "notas"
     if c.startswith("PRC-SOB") and not c.startswith("PRC-SOB04"):
         return "precos"
+    if c.startswith(("PRC-LIC", "PRC-FRAC02")):
+        return "licitacao"
     regras = (("PRC-", "empresas"), ("PES", "pessoal"), ("CTA", "contas"), ("ATA", "contas"), ("PUB", "selo"),
               ("LEG", "oficios"), ("SYS", "sistema"), ("SIS", "sistema"), ("EXE", "execucao"), ("DES", "execucao"),
               ("ENT", "execucao"), ("VIAS", "pisos"), ("PISO", "pisos"), ("RIO-RECEITA", "orcamento"),
@@ -885,9 +891,21 @@ def vertice_da_prestacao(execucao: dict):
     return vertice
 
 
+def fonte_do_achado(ctx: Contexto, a) -> str:
+    """A fonte de um achado: a leitura que o próprio achado guarda (endereço e hash da linha do portal ou da
+    leitura do PNCP) e, sem ela, a leitura dos contratos do órgão no PNCP que cobre o mês."""
+    prova = [o for o in a.dados.get("custodia") or [] if o.get("url")]
+    if prova:
+        o = prova[0]
+        return ctx.originais.externo(f"achado:{o.get('sha256') or o['url']}", limpa(o.get("fonte") or "Leitura guardada", 120),
+                                     o["url"], sha256=o.get("sha256", ""), quando=o.get("coletado_em", ""))
+    return og.pncp(ctx.originais, a.orgao_cnpj, a.mes, a.orgao)
+
+
 def precos(ctx: Contexto) -> dict:
     from ..conferencias.compras import TITULOS
-    achados = _achados(ctx)
+    from ..conferencias.licitacao import CODIGOS as DA_LICITACAO
+    achados = [a for a in _achados(ctx) if a.tipo not in DA_LICITACAO]   # estes vão para a tela da licitação
     preco_por_compra: dict[str, int] = defaultdict(int)
     for a in achados:
         if a.tipo in ("preco", "nota_preco"):
@@ -965,6 +983,85 @@ def empresas(ctx: Contexto) -> dict:
             "receita": bool(receita), "cobertura": cobertura}
 
 
+def licitacao(ctx: Contexto) -> dict:
+    """A tela da licitação e da modalidade: o quadro por ano, órgão e modalidade (PNCP e portal), os amparos
+    legais e os alertas, cada número com a sua fonte."""
+    from ..conferencias import licitacao as lic
+    r = getattr(ctx.compras(), "licitacao", None)
+    if r is None:
+        r = lic.conferir(ctx.con, mapa=ctx.mapa)
+    o = ctx.originais
+    rot_mod = {v: k for k, v in lic.CODIGO_DA_MODALIDADE.items()}
+
+    def fonte_pncp(fontes: list[str], mes: str) -> str:
+        for f in fontes:
+            cod = lic.CODIGO_DA_MODALIDADE.get(f)
+            if cod is None or not mes:
+                continue
+            k = f"pncpc:m{cod}:{mes}"
+            o.de_coleta(k, f"PNCP: contratações de {rot_mod.get(cod, f).lower()} publicadas em {rotulo_mes(mes)} "
+                           f"(Goiânia)", "pncp", mes, alvo=f"contratacoes m{cod}",
+                        nota="O número soma o ano; o original aberto é a leitura do último mês que entrou na soma.")
+            if o.tabela[k].url:
+                return k
+            k2 = f"pncpa:m{cod}:{mes}"
+            o.de_coleta(k2, f"PNCP: contratações de {rot_mod.get(cod, f).lower()} publicadas em {rotulo_mes(mes)} "
+                            f"(Goiânia, leitura do amparo)", "pncp_detalhe", mes, alvo=f"amparos m{cod}",
+                        nota="O número soma o ano; o original aberto é a leitura do último mês que entrou na soma.")
+            return k2 if o.tabela[k2].url else k
+        return o.sem_original("pncpc:sem", "PNCP: contratações de Goiânia",
+                              "A contratação de origem do contrato não está no banco.")
+
+    def fonte_portal(x: dict) -> str:
+        if not x.get("url"):
+            return o.sem_original("portal:sem", "Portal da Transparência de Goiânia: empenhos")
+        return o.externo(f"portal:{x['sha256'] or x['url']}",
+                         f"Portal da Transparência de Goiânia: empenho de {limpa(x['orgao'], 60).title()} de "
+                         f"{x['data'][8:10]}/{x['data'][5:7]}/{x['data'][:4]}", x["url"], sha256=x.get("sha256", ""),
+                         quando=x.get("coletado_em", ""),
+                         nota="O número soma os empenhos do ano, já sem as anulações; o original aberto é o do último "
+                              "empenho que entrou na soma, com o hash da linha publicada.")
+
+    pncp = []
+    for x in r.quadro_pncp:
+        k = fonte_pncp(x["fontes"], x["mes"]) if x["contratacoes"] else None
+        kc = og.pncp(o, x["orgao_cnpj"], x["mes_contratos"], x["orgao"]) if x["contratos"] else None
+        pncp.append([x["ano"], x["orgao_cnpj"], limpa(x["orgao"], 90), x["modalidade"], x["regime"],
+                     x["contratacoes"], N(x["valor"], k) if k else None, x["contratos"],
+                     N(x["valor_contratos"], kc) if kc else None])
+    portal = []
+    for x in r.quadro_portal:
+        k = fonte_portal(x)
+        portal.append([x["ano"], x["orgao_cnpj"], limpa(x["orgao"], 90), x["modalidade"], x["regime"], x["empenhos"],
+                       N(x["valor"], k), N(x["pago"], k)])
+    amparos = []
+    for x in r.quadro_amparos:
+        k = fonte_pncp([f for f, c in lic.CODIGO_DA_MODALIDADE.items() if lic.modalidade_canonica(f) == x["modalidade"]
+                        or (x["modalidade"] == lic.CREDENCIAMENTO and c == 9)], x["mes"])
+        amparos.append([x["ano"], x["modalidade"], limpa(x["amparo"], 140), x["contratacoes"], N(x["valor"], k),
+                        bool(x["cabe"])])
+    achados = []
+    for a in r.achados:
+        k = fonte_do_achado(ctx, a)
+        achados.append([a.tipo, a.orgao_cnpj, limpa(a.orgao, 90), a.chave, a.mes, limpa(a.descricao, 420),
+                        N(a.valor, k), N(a.limite, k) if a.limite else None])
+    achados.sort(key=lambda x: (x[4], x[6]["v"] if x[6] else 0), reverse=True)
+    atrasos = []
+    for x in sorted(r.atrasos, key=lambda x: (-x["atraso"], -x["valor"]))[:400]:
+        k = (o.externo(f"achado:{x['custodia'][0]['sha256'] or x['custodia'][0]['url']}",
+                       limpa(x["custodia"][0].get("fonte") or "PNCP", 120), x["custodia"][0]["url"],
+                       sha256=x["custodia"][0].get("sha256", ""), quando=x["custodia"][0].get("coletado_em", ""))
+             if x["custodia"] else og.pncp(o, x["orgao_cnpj"], x["mes"], x["orgao"]))
+        atrasos.append([x["contrato"], x["orgao_cnpj"], limpa(x["fornecedor"], 90), documento_publico(x["fornecedor_ni"]),
+                        N(x["valor"], k), x["assinatura"], x["mes"], x["atraso"], x["prazo"], x["modalidade"]])
+    cob = {k: v for k, v in r.cobertura.items() if isinstance(v, (int, str, list))}
+    return {"desde": r.desde, "anos": sorted({x[0] for x in pncp} | {x[0] for x in portal}),
+            "ordem": list(lic.ORDEM), "na_lei": lic.NA_LEI, "licitacoes": list(lic.LICITACOES),
+            "diretas": list(lic.DIRETAS), "extintas": list(lic.EXTINTAS),
+            "titulos": lic.TITULOS, "pncp": pncp, "portal": portal, "amparos": amparos, "achados": achados,
+            "atrasos": atrasos, "total_atrasos": len(r.atrasos), "cobertura": cob}
+
+
 def secretarias_dados(ctx: Contexto) -> dict:
     contratos: dict[str, dict[str, list]] = defaultdict(lambda: defaultdict(lambda: [0, 0.0]))
     chaves: dict[tuple[str, str], str] = {}
@@ -1035,10 +1132,10 @@ def indicios(ctx: Contexto) -> dict:
             continue
         d = fc.como_dict()
         d["custodia"] = d.get("custodia") or []
-        x = _ficha(d, [a.orgao_cnpj], [])
+        x = _ficha(d, [a.orgao_cnpj] if a.orgao_cnpj else [], [])
         x["de"] = a.dados.get("desde", a.mes) if a.tipo == "nf_ausente" else a.mes
         x["ate"] = a.mes if a.tipo == "nf_ausente" else _mes_mais(a.mes, JANELA - 1)
-        x["fonte"] = og.pncp(ctx.originais, a.orgao_cnpj, a.mes, a.orgao)
+        x["fonte"] = fonte_do_achado(ctx, a)
         fichas[fc.codigo] = x
     familias = {f.value: f.descricao for f in Familia}
     return {"fichas": list(fichas.values()), "familias": familias, "rotulos": {f.value: f.rotulo for f in Familia},
