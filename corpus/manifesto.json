@@ -1,19 +1,10 @@
 {
-  "gerado_em": "2026-11-01T14:18:07.311434+00:00",
-  "sha256": "bdca402e9d75d733faec2f3398a5f1b850ba6d409b202812a201ec2158c5d744",
-  "caracteres": 2181218,
-  "tokens_estimados": 727072,
-  "normas": 18,
+  "gerado_em": "2026-12-02T04:18:56.880428+00:00",
+  "sha256": "86242c010874c90ca62c39838180ffc2ce72ad9f5b71a59d08733e917ac59a0a",
+  "caracteres": 2182062,
+  "tokens_estimados": 727354,
+  "normas": 17,
   "indice": [
-    {
-      "id": "r202_2025",
-      "nome": "Resolução CNAS/MDS 202/2025 — piso de 10% ao controle social",
-      "bloco": "cnas",
-      "url": "https://www.gov.br/participamaisbrasil/blob/baixar/73611",
-      "sha256": "219f50b410d767c9f8ea5b024cc71bc0f7e2463fe59a9de9a9bbe2f4673d3ed7",
-      "caracteres": 380,
-      "critico": false
-    },
     {
       "id": "l7531_1995",
       "nome": "Lei municipal 7.531/1995 — cria o Fundo Municipal de Assistência Social",
@@ -74,7 +65,7 @@
       "bloco": "municipal_goiania",
       "url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260109_000011590_ane_000000001.pdf",
       "sha256": "d1fc32c8deef66cd6e8085143b0de7071b08e9c2eaa50e2f4d54e5935ab9c7bc",
-      "caracteres": 922511,
+      "caracteres": 918909,
       "critico": false
     },
     {
@@ -83,7 +74,7 @@
       "bloco": "municipal_goiania",
       "url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260109_000011589_ane_000000001.pdf",
       "sha256": "d6304ffaad082ad1fa5945a4fbfdecb82ea225eb0d44a2ffbd20b9bc150359c6",
-      "caracteres": 161956,
+      "caracteres": 161030,
       "critico": false
     },
     {
@@ -92,7 +83,7 @@
       "bloco": "municipal_goiania",
       "url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/lo_20250107_000011315_ane_000000001.pdf",
       "sha256": "7eb9c0fde5596d92987ba685753cf97ee37bae047fb5c23380f5ae62a5e960fa",
-      "caracteres": 873747,
+      "caracteres": 870808,
       "critico": false
     },
     {
@@ -100,7 +91,7 @@
       "nome": "Atos do TCM-GO sobre repasses a entidades do terceiro setor — controle e prestação de contas",
       "bloco": "entidades_terceiro_setor",
       "url": "https://www.tcmgo.tc.br/site/legislacao/atos-normativos-do-tcm/in/",
-      "sha256": "d2bf68c991720437d71bffc8cacdf1501d3f3f95916de871609527475a5fcd13",
+      "sha256": "2fd97807b4fe398ace7793d29242cd22fd32159b14e52a5de76882d05406d929",
       "caracteres": 851,
       "critico": false
     },
@@ -118,7 +109,7 @@
       "nome": "Instruções Normativas do TCM-GO — prestação de contas",
       "bloco": "controle_externo",
       "url": "https://www.tcmgo.tc.br/site/legislacao/atos-normativos-do-tcm/in/",
-      "sha256": "a32b3b1b8c07b2ad0bf182a920e9869a3db5686dab517a885cbeaf1a14bed8c1",
+      "sha256": "64ebe4d14097c92bd066985dcf74d16fcce55cbd4b39b6f0915855b6b0913a43",
       "caracteres": 851,
       "critico": false
     },
@@ -127,7 +118,7 @@
       "nome": "Decisões Normativas do TCM-GO",
       "bloco": "controle_externo",
       "url": "https://www.tcmgo.tc.br/site/legislacao/atos-normativos-do-tcm/dn/",
-      "sha256": "4369b0d2692f786675349b930670319014a4b6f02ec534fbc99aedc8fac2d02e",
+      "sha256": "bec915db924d5f26779fa958995e99179bc666de1007bff22945eea50dd8d875",
       "caracteres": 846,
       "critico": false
     },
@@ -136,7 +127,7 @@
       "nome": "Diário Oficial de Contas do TCM-GO",
       "bloco": "controle_externo",
       "url": "https://www.tcm.go.gov.br/doc/",
-      "sha256": "43aadd33bc815f4f489df434b5f00269138573fee93898417d7b518df6f13a0e",
+      "sha256": "59a484903a979090fe843eeab8b6a7631a02f8e99e82521de61e5e6dd8b4b0d8",
       "caracteres": 956,
       "critico": false
     },
@@ -145,8 +136,8 @@
       "nome": "Tribunal de Contas do Estado de Goiás",
       "bloco": "controle_externo",
       "url": "https://www.tce.go.gov.br",
-      "sha256": "7a620cfced738d3a0dba2b6c1923d22ce1a33fde8043199f781ca657c484fc6f",
-      "caracteres": 2804,
+      "sha256": "0178befe28109611ecfd7c27344918b94b553b9b7137884ceb87120da8bd4f6d",
+      "caracteres": 12078,
       "critico": false
     },
     {
@@ -154,8 +145,8 @@
       "nome": "Atos e normas do Conselho Nacional do Ministério Público",
       "bloco": "controle_externo",
       "url": "https://www.cnmp.mp.br/portal/atos-e-normas",
-      "sha256": "ee979ff5e7e276bc79dd92e3ad73fdb393c3a786ac39153ba91f6ed495c83bd1",
-      "caracteres": 9843,
+      "sha256": "07b4fb40ce7bff92b7be899e13164c2daebaa9719904d77f47837622af472597",
+      "caracteres": 9823,
       "critico": false
     },
     {
@@ -163,10 +154,10 @@
       "nome": "Ministério Público Federal",
       "bloco": "controle_externo",
       "url": "https://www.mpf.mp.br",
-      "sha256": "1740df142d70b6c7078281f6014c3ec95195db1e3d72b79a90add3b711705af9",
-      "caracteres": 4162,
+      "sha256": "520608582bf77425448af1b3ef82c5105ccf6b29f7c08531a559ba01ade2d35b",
+      "caracteres": 3743,
       "critico": false
     }
   ],
-  "pendencias": 41
+  "pendencias": 42
 }

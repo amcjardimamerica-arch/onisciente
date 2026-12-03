@@ -48,6 +48,113 @@
     ]
    },
    "ultimo_sucesso": "2026-11-28T11:31:05+00:00"
+  },
+  "diaria": {
+   "ultima_tentativa": "2026-12-03T01:34:12+00:00",
+   "inicio": "2026-12-03T00:15:31+00:00",
+   "ok": true,
+   "erro": null,
+   "resumo": {
+    "rodada": "diaria",
+    "quebrados": {},
+    "grupos": [
+     {
+      "motores": [
+       "sileg",
+       "querido_diario"
+      ],
+      "modo": "janela",
+      "janela": "2026-11 a 2026-12",
+      "rastreio": "d122b8fd37fab7c3ae231fcaae44e97490038a8c1e7ad9afac0a05b9f34ce50f",
+      "quebrados": {}
+     },
+     {
+      "motores": [
+       "pncp",
+       "pncp_detalhe"
+      ],
+      "modo": "continuar",
+      "janela": "2026-11 a 2026-12",
+      "reaberto": {
+       "janelas_reabertas": 64,
+       "detalhe_reaberto": 224
+      },
+      "intervalo_do_banco": "2023-11 a 2026-12",
+      "quebrados": {}
+     },
+     {
+      "motores": [
+       "sancoes"
+      ],
+      "modo": "janela",
+      "janela": "2026-12 a 2026-12",
+      "rastreio": "fe456b0a5facdc168c8989c936cd9a36f71c720619c261bde914975a5efe3e7b",
+      "quebrados": {}
+     },
+     {
+      "motores": [
+       "execucao_goiania"
+      ],
+      "modo": "janela",
+      "janela": "2026-11 a 2026-12",
+      "rastreio": "737caebd922000c78e322a0bd20d8755cda20b6920b646c9b1dedf575349965c",
+      "quebrados": {}
+     }
+    ]
+   },
+   "ultimo_sucesso": "2026-12-03T01:34:12+00:00"
+  },
+  "parecer": {
+   "ultima_tentativa": "2026-11-29T21:58:34+00:00",
+   "inicio": "2026-11-29T21:58:18+00:00",
+   "ok": true,
+   "erro": null,
+   "resumo": {
+    "grupos": []
+   },
+   "ultimo_sucesso": "2026-11-29T21:58:34+00:00"
+  },
+  "leis": {
+   "ultima_tentativa": "2026-12-01T01:47:19+00:00",
+   "inicio": "2026-12-01T01:43:45+00:00",
+   "ok": true,
+   "erro": null,
+   "resumo": {
+    "rodada": "leis",
+    "quebrados": {},
+    "oficio_normas_itens": 5,
+    "grupos": [
+     {
+      "motores": [
+       "normas"
+      ],
+      "modo": "janela",
+      "janela": "2026-12 a 2026-12",
+      "rastreio": "ac4b9262d41b8507e99b87ae1de5e8a3195f5630433d6e921f363063cc6d7c85",
+      "quebrados": {}
+     },
+     {
+      "motores": [
+       "tcu",
+       "tcm"
+      ],
+      "modo": "janela",
+      "janela": "2026-12 a 2026-12",
+      "rastreio": "993811e817009140df4583c3be7e250e1f1b7fe102452f538fe7001aa67e3ad5",
+      "quebrados": {}
+     },
+     {
+      "motores": [
+       "impedimentos"
+      ],
+      "modo": "janela",
+      "janela": "2026-12 a 2026-12",
+      "rastreio": "f2abcafef3b00396a95cb31af203c48e5d92bc5c1d98953138bf36cf93cb5d24",
+      "quebrados": {}
+     }
+    ]
+   },
+   "ultimo_sucesso": "2026-12-01T01:47:19+00:00"
   }
  }
 }
