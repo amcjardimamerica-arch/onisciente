@@ -1,0 +1,159 @@
+{
+ "quando": "2026-12-03T15:54:32+00:00",
+ "leituras": [
+  {
+   "fonte": "g_folha",
+   "url": "https://goiania.bsit-br.com.br/portal/",
+   "post": null,
+   "ok": false,
+   "http": null,
+   "erro": "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)",
+   "bytes": 0,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-portal-8d414a34.txt",
+   "segundos": 0.4
+  },
+  {
+   "fonte": "g_folha",
+   "url": "https://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
+   "post": null,
+   "ok": false,
+   "http": null,
+   "erro": "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)",
+   "bytes": 0,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-portal-employee-general-data-simplified-jsf-191a7051.txt",
+   "segundos": 0.3
+  },
+  {
+   "fonte": "g_folha",
+   "url": "http://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 17972,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-portal-employee-general-data-simplified-jsf-1366b43c.txt",
+   "segundos": 1.1
+  },
+  {
+   "fonte": "g_folha",
+   "url": "https://goiania.bsit-br.com.br/portal/employee-general-data.jsf",
+   "post": null,
+   "ok": false,
+   "http": null,
+   "erro": "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)",
+   "bytes": 0,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-portal-employee-general-data-jsf-9b2d4640.txt",
+   "segundos": 0.4
+  },
+  {
+   "fonte": "g_folha",
+   "url": "https://goiania.bsit-br.com.br/portal/index.jsf",
+   "post": null,
+   "ok": false,
+   "http": null,
+   "erro": "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)",
+   "bytes": 0,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-portal-index-jsf-96ff0d1e.txt",
+   "segundos": 0.4
+  },
+  {
+   "fonte": "g_folha",
+   "url": "http://goiania.bsit-br.com.br/faces/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/datascroller.js",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 880,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-faces-a4j-g-3-3-3-finalorg-richfaces-renderkit-e2bef2ec.txt",
+   "segundos": 0.4
+  },
+  {
+   "fonte": "g_folha",
+   "url": "http://goiania.bsit-br.com.br/faces/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/skinning.js",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 1224,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-faces-a4j-g-3-3-3-finalorg-richfaces-renderkit-870c3f72.txt",
+   "segundos": 0.3
+  },
+  {
+   "fonte": "g_folha",
+   "url": "http://goiania.bsit-br.com.br/js/html5.js",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 2437,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-js-html5-js-a8f85af1.txt",
+   "segundos": 0.4
+  },
+  {
+   "fonte": "g_folha",
+   "url": "http://goiania.bsit-br.com.br/js/respond.min.js",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 4372,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-js-respond-min-js-7b0dbc79.txt",
+   "segundos": 0.4
+  },
+  {
+   "fonte": "g_folha",
+   "url": "http://goiania.bsit-br.com.br/js/analytics.js",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 409,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-js-analytics-js-28b2e436.txt",
+   "segundos": 0.4
+  },
+  {
+   "fonte": "g_folha",
+   "url": "http://goiania.bsit-br.com.br/js/public-management.js",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 4489,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-js-public-management-js-d91d50eb.txt",
+   "segundos": 0.3
+  },
+  {
+   "fonte": "g_folha",
+   "url": "http://goiania.bsit-br.com.br/js/bootstrap.min.js",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 29104,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-js-bootstrap-min-js-3a53a1a9.txt",
+   "segundos": 0.4
+  },
+  {
+   "fonte": "g_folha",
+   "url": "http://goiania.bsit-br.com.br/js/bootstrap-pcuoldiveo.js",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 8838,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-js-bootstrap-pcuoldiveo-js-1fbf85a3.txt",
+   "segundos": 0.4
+  },
+  {
+   "fonte": "g_folha",
+   "url": "http://goiania.bsit-br.com.br/js/require.2.1.9.min.js",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 15142,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-js-require-2-1-9-min-js-3f5acc28.txt",
+   "segundos": 0.3
+  }
+ ]
+}
