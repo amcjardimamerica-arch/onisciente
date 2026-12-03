@@ -458,6 +458,9 @@ CANDIDATOS: dict[str, list[str]] = {
     # A lista de páginas da Prefeitura tem "Folha de Pagamento Detalhada" (relacao-de-servidores) e "Padrão
     # Remuneratório"; a página não simplificada da BSIT tem um formulário de baixar o arquivo analítico depois
     # da consulta. A sessão nova começa no ViewState j_id1.
+    # A "Folha de Pagamento Detalhada" da Prefeitura redireciona para esta página da BSIT (sondagem de 03/12).
+    "g_folha3": ["http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+                 "http://goiania.bsit-br.com.br/portal/employee-transparency.jsf"],
     "g_folha2": [
         "https://www.goiania.go.gov.br/sing_transparencia/relacao-de-servidores/",
         "https://www.goiania.go.gov.br/sing_transparencia/padrao-remuneratorio/",
