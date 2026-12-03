@@ -384,3 +384,16 @@ def test_proposta_l_licitacao_tem_travas_que_existem():
             arq, func = it["trava"].split("::")
             texto = (RAIZ / arq).read_text(encoding="utf-8")
             assert re.search(rf"^def {func}\(", texto, re.M), it["trava"]
+
+
+def test_contrato_sem_detalhe_lido_tem_a_prova_da_pagina_do_mes():
+    """03/12/2026: o contrato publicado no mês corrente ainda não tem o detalhe lido; a prova é a página do mês
+    do órgão que o trouxe."""
+    pagina = {"url": "https://pncp.gov.br/api/consulta/v1/contratos?cnpjOrgao=1", "sha256": "ab", "coletado_em": "x",
+              "fonte": "PNCP"}
+    coletas = {("contratos 25141524000123 2026-12", "2026-12"): pagina}
+    assert L.custodia_do_contrato("25141524000123-2-001081/2026", coletas, "2026-12") == [pagina]
+    assert L.custodia_do_contrato("25141524000123-2-001081/2026", coletas) == []
+    detalhe = dict(pagina, url="https://pncp.gov.br/api/pncp/v1/orgaos/x/contratos/2026/1081")
+    coletas["contrato 25141524000123-2-001081/2026"] = detalhe
+    assert L.custodia_do_contrato("25141524000123-2-001081/2026", coletas, "2026-12") == [detalhe]

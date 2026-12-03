@@ -93,6 +93,7 @@ RODADAS: dict[str, Rodada] = {r.nome: r for r in (
         Grupo(("msc", "tesouro", "transferencias", "fontes"), janela=3),
         Grupo(("economia_go",), janela=3),    # cota-parte do Estado (ICMS e IPVA)
         Grupo(("cnpj",), janela=1),           # base mensal da Receita; nos outros meses, só os CNPJs novos
+        Grupo(("folha_goiania",), janela=3),  # folha por servidor de Goiânia (lacunas L1 e L2): os 3 últimos meses
     ), fluxo="onisciente-agenda-mensal.yml"),
     Rodada("leis", "Leis federais e de Goiânia e decisões dos tribunais de contas", "toda segunda-feira, 9h em Goiânia", 7, (
         Grupo(("normas",), janela=1),

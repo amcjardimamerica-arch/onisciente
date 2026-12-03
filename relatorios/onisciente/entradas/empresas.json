@@ -3,19 +3,19 @@
  "situacao": "dado",
  "motivo": "",
  "cobertura": {
-  "contratos": 2267,
-  "contratos_pessoa_juridica": 1342,
+  "contratos": 2270,
+  "contratos_pessoa_juridica": 1345,
   "contratos_pessoa_fisica": 925,
-  "cnpjs": 927,
-  "cnpjs_com_cadastro": 847,
-  "cnpjs_com_qsa": 789,
+  "cnpjs": 929,
+  "cnpjs_com_cadastro": 848,
+  "cnpjs_com_qsa": 790,
   "cnpjs_nao_encontrados": 0,
   "folha": 0,
   "sancoes_nao_conferidas": {
    "TCU-INIDONEOS": "a última coleta falhou em 2026-12-01: HTTP 405: {\"mensagem\":\"Método não suportado na requisição para o endpoint /api/publico/responsaveis-inidoneos-com-paginacao. org.springframework.web.HttpRequestM…"
   },
   "lacunas": [
-   "80 de 927 CNPJs contratados sem o cadastro da Receita no banco",
+   "81 de 929 CNPJs contratados sem o cadastro da Receita no banco",
    "cadastros de sanções e impedimentos sem nenhuma linha no banco, portanto não conferidos (ausência de dado, nunca atestado de empresa sem sanção): TCU-INIDONEOS (a última coleta falhou em 2026-12-01: HTTP 405: {\"mensagem\":\"Método não suportado na requisição para o endpoint /api/publico/responsaveis-inidoneos-com-paginacao. org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'G)"
   ],
   "cadastro_coletado": true
@@ -24,10 +24,10 @@
   "situacao_irregular": 7,
   "pouco_tempo": 59,
   "perto_da_licitacao": 84,
-  "sem_experiencia": 1071,
-  "cnae_incompativel": 161,
+  "sem_experiencia": 1073,
+  "cnae_incompativel": 162,
   "cnae_recente": 0,
-  "capital_baixo": 228,
+  "capital_baixo": 229,
   "porte_acima": 57,
   "sancionada": 229,
   "socio_sancionado": 0,
@@ -2892,7 +2892,7 @@
      "tipo": "socio_laranja",
      "titulo": "Sócio em muitas contratadas ou com idade atípica",
      "gravidade": "media",
-     "texto": "FRANCISCO VASCONCELOS DO CARMO (Administrador, ***517931**) tem idade atípica para sócio de contratada (mais de 80 anos): HOSPITAL SANTA CATARINA LTDA (01567668000188)",
+     "texto": "FRANCISCO VASCONCELOS DO CARMO (Administrador, 026.517.931-91, CPF inteiro em PNCP, despesa de Goiânia, a Receita publica ***517931**) tem idade atípica para sócio de contratada (mais de 80 anos): HOSPITAL SANTA CATARINA LTDA (01567668000188)",
      "mes": "2026-08",
      "contratos": [
       "02371916000183-2-000034/2025",
@@ -10850,7 +10850,7 @@
     }
    ],
    "sancoes": [],
-   "contratos": 0,
+   "contratos": 1,
    "cadastro": true,
    "alertas": [],
    "url": "",
@@ -21910,7 +21910,7 @@
     }
    ],
    "sancoes": [],
-   "contratos": 1,
+   "contratos": 2,
    "cadastro": true,
    "alertas": [
     {
@@ -21936,6 +21936,42 @@
      ],
      "orgao": "02371916000183",
      "valor": 1911489.06
+    },
+    {
+     "tipo": "capital_baixo",
+     "titulo": "Capital social incompatível com o valor do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada CIAMI - CENTRO INTEGRADO DE ATENDIMENTO A MELHOR IDADE LTDA (CNPJ 16705125000157) tem capital social de R$ 6.000,00, 0.3% do contrato 25141524000123-2-001080/2026 (R$ 1.867.475,40), abaixo de 10%",
+     "mes": "2026-12",
+     "contratos": [
+      "25141524000123-2-001080/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 1867475.4
+    },
+    {
+     "tipo": "cnae_incompativel",
+     "titulo": "Atividade (CNAE) da contratada incompatível com o objeto",
+     "gravidade": "alta",
+     "texto": "o objeto do contrato 25141524000123-2-001080/2026 ( Prestação de serviços médicos de assistência à saúde ambulatorial e/ou apoio diagnóstico terapêutico aos usuários do Sistema Único de Saúde, SUS, conforme reg) é do ramo tecnologia e sistemas, e nenhuma das 3 atividades da contratada CIAMI - CENTRO INTEGRADO DE ATENDIMENTO A MELHOR IDADE LTDA (CNPJ 16705125000157) corresponde a ele: 8630503, 8630502, 8630506",
+     "mes": "2026-12",
+     "contratos": [
+      "25141524000123-2-001080/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 1867475.4
+    },
+    {
+     "tipo": "sem_experiencia",
+     "titulo": "Contratada sem experiência registrada no objeto",
+     "gravidade": "media",
+     "texto": "a contratada CIAMI - CENTRO INTEGRADO DE ATENDIMENTO A MELHOR IDADE LTDA (16705125000157) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 25/11/2026 no ramo tecnologia e sistemas; contrato 25141524000123-2-001080/2026, de R$ 1.867.475,40",
+     "mes": "2026-12",
+     "contratos": [
+      "25141524000123-2-001080/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 1867475.4
     }
    ],
    "url": "",
@@ -55485,6 +55521,35 @@
    "fonte_cadastro": "BrasilAPI (espelho dos dados abertos do CNPJ da Receita Federal)"
   },
   {
+   "cnpj": "57228594000100",
+   "razao": "DM SOLUCOES INTEGRADAS LTDA",
+   "abertura": "",
+   "situacao": "",
+   "capital": null,
+   "cnae": "",
+   "socios": [],
+   "sancoes": [],
+   "contratos": 1,
+   "cadastro": false,
+   "alertas": [
+    {
+     "tipo": "sem_experiencia",
+     "titulo": "Contratada sem experiência registrada no objeto",
+     "gravidade": "media",
+     "texto": "a contratada DM SOLUCOES INTEGRADAS LTDA (57228594000100) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 18/08/2026 no ramo do objeto; contrato 25141524000123-2-001081/2026, de R$ 247.102,60",
+     "mes": "2026-12",
+     "contratos": [
+      "25141524000123-2-001081/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 247102.6
+    }
+   ],
+   "url": "",
+   "lido_em": "",
+   "fonte_cadastro": ""
+  },
+  {
    "cnpj": "57328584000146",
    "razao": "DMG-CERTIFICADOS DIGITAIS LTDA",
    "abertura": "2024-09-17",
@@ -63424,8 +63489,8 @@
    "tipo": "folha_ausente",
    "titulo": "Folha nominal dos servidores não disponível para o cruzamento",
    "gravidade": "media",
-   "texto": "a folha nominal dos servidores e agentes públicos do Município (nome, CPF, cargo e lotação) não está no banco; o cruzamento de 1184 contratos com o quadro societário das contratadas não pôde ser feito, e por isso nenhum sócio ou administrador servidor seria apontado mesmo que existisse",
-   "mes": "2026-11",
+   "texto": "a folha nominal dos servidores e agentes públicos do Município (nome, CPF, cargo e lotação) não está no banco; o cruzamento de 1186 contratos com o quadro societário das contratadas não pôde ser feito, e por isso nenhum sócio ou administrador servidor seria apontado mesmo que existisse",
+   "mes": "2026-12",
    "contratos": [],
    "orgao": "",
    "valor": 0.0

@@ -241,6 +241,7 @@ class Pessoa:
     qualificacao: str
     faixa: str
     gestao: bool
+    mostrar: str = ""       # o documento para o texto: o CPF inteiro de outra fonte, quando há (P-02)
 
 
 def _contratos(con: sqlite3.Connection, cfg: dict) -> list[Contrato]:
@@ -289,8 +290,16 @@ def _empresas(con: sqlite3.Connection) -> tuple[dict[str, dict], dict[str, list[
     if _tabela(con, "cnpj_socios"):
         cur = con.execute("SELECT * FROM cnpj_socios")
         nomes = [c[0] for c in cur.description]
+        # O CPF inteiro que outra fonte publica para o mesmo sócio (nome e seis do meio) vai ao lado, em
+        # "_mostrar"; a coluna da Receita fica como veio (decisão do usuário de 03/12/2026, P-02).
+        from .. import cpf_sem_mascara
+        inteiros = cpf_sem_mascara.inteiros_do_banco(con)
         for linha in cur:
             r = dict(zip(nomes, linha))
+            for col, col_nome in (("cpf_cnpj", "nome"), ("representante_cpf", "representante")):
+                mostrado = cpf_sem_mascara.mostrar(r.get(col_nome), r.get(col), inteiros)
+                if r.get(col) and mostrado != r.get(col):
+                    r[f"{col}_mostrar"] = mostrado
             socios[r["cnpj"]].append(r)
     if _tabela(con, "cnpj_codigos"):
         cnaes = {c: d for c, d in con.execute("SELECT codigo, descricao FROM cnpj_codigos WHERE tabela = 'Cnaes'")}
@@ -330,12 +339,14 @@ def pessoas_da_empresa(socios: list[dict]) -> list[Pessoa]:
         else:
             continue
         out.append(Pessoa(chave, nome, s.get("cpf_cnpj") or "", s.get("qualificacao") or "",
-                          str(s.get("faixa_etaria") or ""), _gestao(s.get("qualificacao"))))
+                          str(s.get("faixa_etaria") or ""), _gestao(s.get("qualificacao")),
+                          s.get("cpf_cnpj_mostrar") or s.get("cpf_cnpj") or ""))
         rep = _norm(s.get("representante"))
         if rep:
             out.append(Pessoa(f"PF:{rep}|{miolo_cpf(s.get('representante_cpf'))}", rep,
                               s.get("representante_cpf") or "", s.get("qualificacao_representante") or
-                              "representante legal", "", True))
+                              "representante legal", "", True,
+                              s.get("representante_cpf_mostrar") or s.get("representante_cpf") or ""))
     return out
 
 
@@ -756,7 +767,7 @@ class _Conferidor:
                              por_nome=parcial)
                 else:
                     self.add("socio_sancionado", c, f"{c.id}-{s.cadastro}-{doc}",
-                             f"{pessoa.nome} ({pessoa.qualificacao or 'sócio'}, {pessoa.doc or 'documento não '
+                             f"{pessoa.nome} ({pessoa.qualificacao or 'sócio'}, {pessoa.mostrar or pessoa.doc or 'documento não '
                              'publicado'}) da contratada {c.fornecedor} (CNPJ {c.ni}) consta no {s.cadastro} "
                              f"({s.tipo or 'sanção'}; {periodo}) {momento} do contrato {c.id}",
                              gravidade="alta", cadastro=s.cadastro, por_nome=parcial)
@@ -963,7 +974,7 @@ class _Conferidor:
                 ref = max(ref_pasta, key=lambda x: x.data)
             empresas = sorted({f"{self._nome(c.ni)} ({c.ni})" for c in ligados})
             self.add("socio_laranja", ref, f"laranja-{chave}",
-                     f"{p.nome} ({p.qualificacao or 'sócio'}, {p.doc or 'documento não publicado'}) "
+                     f"{p.nome} ({p.qualificacao or 'sócio'}, {p.mostrar or p.doc or 'documento não publicado'}) "
                      + " e ".join(motivos) + ": " + ", ".join(empresas[:12]),
                      valor=sum(c.valor for c in ligados), contratos=[c.id for c in ligados],
                      gravidade="alta" if len(raizes) >= minimo else "media", empresas=len(raizes))
@@ -1242,7 +1253,7 @@ def pagina(conf: ConferenciasEmpresas, *, hoje: date | None = None) -> str:
             if qsa:
                 corpo.append('<div class="tabela"><table><tr><th>Sócio ou administrador</th><th>Documento</th>'
                              "<th>Qualificação</th><th>Entrada</th><th>Faixa etária</th></tr>" + "".join(
-                                 f"<tr><td>{escape(q.get('nome') or '')}</td><td>{escape(q.get('cpf_cnpj') or '')}</td>"
+                                 f"<tr><td>{escape(q.get('nome') or '')}</td><td>{escape(q.get('cpf_cnpj_mostrar') or q.get('cpf_cnpj') or '')}</td>"
                                  f"<td>{escape(q.get('qualificacao') or '')}</td><td>{_data_br(q.get('data_entrada'))}</td>"
                                  f"<td>{escape(rf.FAIXAS_ETARIAS.get(str(q.get('faixa_etaria') or ''), ''))}</td></tr>"
                                  for q in qsa) + "</table></div>")

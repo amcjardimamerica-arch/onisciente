@@ -17,10 +17,14 @@ que tem o documento, com o ofício pronto.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+from datetime import date
 from statistics import median
 
 from .. import escopo
+from .. import partes as _partes
 from ..nucleo.ausencias import Ausencia
+from ..nucleo.custodia import Original
 from ..nucleo.indicios import Familia, emitir
 from ..nucleo.provas import Nivel
 from ..nucleo.selos import Selo, Verificacao, Via, selar
@@ -106,6 +110,7 @@ def conferir(base: Base) -> Parte:
         _atrasos(base, meses, parte)
         _aposentadorias(base, meses, parte)
     _revisao(base, parte)
+    _dia_do_pagamento(base, parte)
     _ausencias(base, parte)
     return parte
 
@@ -154,6 +159,119 @@ def _atrasos(base: Base, meses: list[str], parte: Parte) -> None:
                    "depende da folha publicada.")
     if q.linhas:
         parte.quadros.append(q)
+
+
+@dataclass(frozen=True)
+class PagamentoTardio:
+    """Um pagamento da folha (ordem na despesa de Goiânia) depois do dia do mês seguinte à liquidação."""
+    empenho: str
+    liquidado_em: date
+    pago_em: date
+    limite: date
+    orgao: str
+    credor: str
+    pessoa_fisica: bool
+    valor: float
+    elemento: str
+    url: str
+    sha256: str
+
+    @property
+    def dias(self) -> int:
+        return (self.pago_em - self.limite).days
+
+
+def _limite(liquidado: date, dia: int) -> date:
+    ano, mes = (liquidado.year + 1, 1) if liquidado.month == 12 else (liquidado.year, liquidado.month + 1)
+    return date(ano, mes, dia)
+
+
+def pagamentos_tardios(eventos: list[tuple], naturezas: tuple[str, ...], dia: int) -> tuple[int, list[PagamentoTardio]]:
+    """Cada pagamento da folha confrontado com a liquidação que ele paga (a última do mesmo empenho até a data do
+    pagamento): o que se liquida num mês é pago até o ``dia`` do seguinte. ``eventos`` são linhas (tipo, empenho,
+    data, órgão, credor, documento, valor, elemento, url, sha256) da despesa de Goiânia. Devolve o número de
+    pagamentos conferidos e os que passaram do dia."""
+    liquidacoes: dict[str, list[date]] = {}
+    pagamentos = []
+    for tipo, emp, dia_txt, orgao, credor, doc, valor, elem, url, sha in eventos:
+        if not str(elem or "").startswith(naturezas):
+            continue
+        try:
+            d = date.fromisoformat(dia_txt)
+        except (TypeError, ValueError):
+            continue
+        if tipo == "liquidacao":
+            liquidacoes.setdefault(emp, []).append(d)
+        elif tipo == "pagamento":
+            pagamentos.append((emp, d, orgao or "", credor or "", doc or "", float(valor or 0.0), elem, url or "",
+                               sha or ""))
+    conferidos, tardios = 0, []
+    for emp, d, orgao, credor, doc, valor, elem, url, sha in pagamentos:
+        antes = [x for x in liquidacoes.get(emp, []) if x <= d]
+        if not antes:
+            continue
+        conferidos += 1
+        liquidado = max(antes)
+        limite = _limite(liquidado, dia)
+        if d > limite:
+            tardios.append(PagamentoTardio(emp, liquidado, d, limite, orgao, credor, len(doc) == 11, valor, elem,
+                                           url, sha))
+    return conferidos, sorted(tardios, key=lambda t: (t.pago_em, t.empenho))
+
+
+def _dia_do_pagamento(base: Base, parte: Parte) -> None:
+    """FOLHA-DIA-5 pela data de cada pagamento da folha publicada na despesa de Goiânia (ordem de pagamento ao
+    banco da folha ou ao servidor), contra a liquidação do mesmo empenho. A data da ordem é o primeiro dia em que
+    o crédito pode cair: a ordem depois do dia 5 é crédito depois do dia 5."""
+    if not _partes.tem_tabela(base.con, "despesa_eventos"):
+        return
+    eventos = base.con.execute(
+        "select tipo, empenho, data, orgao, credor, documento, valor, elemento, url, sha256 from despesa_eventos "
+        "where tipo in ('liquidacao', 'pagamento') and data <= ?", (base.ate.isoformat(),)).fetchall()
+    regra = base.mapa.regra("FOLHA-DIA-5")
+    dia = int(regra.valor or 5)
+    naturezas = GRUPOS["ativos"][0] + GRUPOS["inativos"][0]
+    conferidos, tardios = pagamentos_tardios(eventos, naturezas, dia)
+    if not conferidos:
+        return
+    q = Quadro(4, f"Folha paga depois do dia {dia} do mês seguinte à liquidação",
+               "Despesa de Goiânia (Portal da Transparência), evento a evento: cada pagamento de vencimentos, "
+               "aposentadorias e pensões contra a liquidação do mesmo empenho que ele paga.",
+               ["Pago em", "Órgão", "Liquidado em", "Prazo", "Dias de atraso", "Valor", "Credor"],
+               regra=f"FOLHA-DIA-5: o liquidado num mês é pago até o dia {dia} do seguinte ({regra.norma}).")
+    for t in tardios:
+        credor = "pagamento direto a servidor ou beneficiário" if t.pessoa_fisica else t.credor
+        q.linhas.append(Linha(t.empenho, [t.pago_em.isoformat(), t.orgao, t.liquidado_em.isoformat(),
+                                          t.limite.isoformat(), str(t.dias), moeda(t.valor), credor], Selo.AZUL,
+                              Original(url=t.url, coletado_em="", sha256=t.sha256,
+                                       fonte=f"despesa de Goiânia: empenho {t.empenho}")))
+    q.notas.append(f"{conferidos} pagamentos da folha conferidos; {len(tardios)} depois do prazo, somando "
+                   f"{moeda(sum(t.valor for t in tardios))}. A competência é a do mês da liquidação; a data do "
+                   "crédito em conta não é publicada, e a da ordem é o dia mais cedo em que ele pode cair.")
+    parte.quadros.append(q)
+    if not tardios:
+        return
+    por_orgao: dict[str, float] = {}
+    for t in tardios:
+        por_orgao[t.orgao] = por_orgao.get(t.orgao, 0.0) + t.valor
+    lista = "; ".join(f"{o}: {moeda(v)}" for o, v in sorted(por_orgao.items(), key=lambda x: -x[1]))
+    maior = max(tardios, key=lambda t: t.valor)
+    parte.fichas.append(emitir(
+        codigo=f"PES-FOLHA-DIA-{dia}-PAGO-{tardios[-1].pago_em.year}",
+        familia=Familia.PES,
+        titulo=f"Folha paga depois do dia {dia} do mês seguinte",
+        gravidade=regra.gravidade,
+        como_deveria=f"{regra.titulo}: o que se liquida num mês é pago até o dia {dia} do seguinte.",
+        norma=regra.norma,
+        como_esta=(f"{len(tardios)} de {conferidos} pagamentos da folha saíram depois do prazo, somando "
+                   f"{moeda(sum(t.valor for t in tardios))} ({lista}). O maior: empenho {maior.empenho}, liquidado em "
+                   f"{maior.liquidado_em:%d/%m/%Y} e pago em {maior.pago_em:%d/%m/%Y} ({maior.dias} dias depois do "
+                   f"prazo, {moeda(maior.valor)})."),
+        niveis=[Nivel.B],
+        providencia=("Pedir a data de crédito em conta de cada uma dessas folhas e o demonstrativo dos encargos de "
+                     "atraso pagos aos servidores e beneficiários."),
+        observacao="indício, não acusação: a data publicada é a da ordem de pagamento",
+    ))
 
 
 def _aposentadorias(base: Base, meses: list[str], parte: Parte) -> None:
@@ -264,7 +382,7 @@ FOLHA = (
      "conferir o dia exato do repasse contra o dia 20 (PREVIDENCIA-DIA-20)", PREVIDENCIA, "LC 312/2018 e LC 336/2021"),
     ("Guias de recolhimento do FGTS dos empregados celetistas com a data de pagamento",
      "conferir o dia exato do depósito contra o dia 20 (FGTS-DIA-20)", SEMAD, "Lei 8.036/1990, art. 15"),
-    ("Folha de pagamento por competência, com cargo e valor (sem CPF nem matrícula)",
+    ("Folha de pagamento por competência, com matrícula, cargo e valor de cada servidor",
      "estimar o valor devido a cada carreira pela folha (VALOR-DEVIDO)", SEMAD, "Lei Orgânica, art. 30"),
 )
 

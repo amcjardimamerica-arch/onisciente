@@ -2166,6 +2166,14 @@ MOTORES += (_parq.MOTOR,)
 TEMPO_DO_MOTOR[_parq.MOTOR] = _parq.TEMPO
 TABELAS_DO_MOTOR[_parq.MOTOR] = _parq.TABELAS_DO_MOTOR
 
+# Bloco 9: a folha de pagamento por servidor de Goiânia e o jeton (portal de pessoal, planilha "Gerar XLS"),
+# lacunas L1 e L2 do relatório de 03/12/2026. A folha vai para a parte comprimida "folha", um .gz por mês.
+from .coletores import folha_goiania as _folha  # noqa: E402
+ESQUEMA += _folha.ESQUEMA
+MOTORES += (_folha.MOTOR,)
+TEMPO_DO_MOTOR[_folha.MOTOR] = _folha.TEMPO
+TABELAS_DO_MOTOR[_folha.MOTOR] = _folha.TABELAS_DO_MOTOR
+
 
 def _motor_execucao(ctx, alvo) -> None:
     if not alvo.portal_despesa:
@@ -2249,6 +2257,7 @@ def rodar(desde: str, ate: str, *, motores=MOTORES, caminho=BANCO, hoje: date | 
     chamadas["cnpj"] = lambda: _mcnpj.motor_cnpj(ctx)
     chamadas["impedimentos"] = lambda: _mcnpj.motor_impedimentos(ctx)
     chamadas[_parq.MOTOR] = lambda: _parq.motor(ctx)
+    chamadas[_folha.MOTOR] = lambda: _folha.motor(ctx)
     for nome in motores:
         inicio = time.monotonic()
         if tempo_limitado:

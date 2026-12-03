@@ -34,3 +34,9 @@ dados/onisciente/despesa/*.tmp
 # Documentos dos contratos baixados do PNCP pelo motor pncp_arquivos (frente Q): cópia de trabalho; a prova é o
 # par (endereço do PNCP, SHA-256) gravado na tabela pncp_arquivos.
 dados/onisciente/pncp_arquivos/
+
+# A folha por servidor (motor folha_goiania): o SQLite de trabalho é refeito dos .jsonl.gz, um por mês.
+dados/onisciente/folha/*.sqlite
+dados/onisciente/folha/*.sqlite-journal
+dados/onisciente/folha/*.sqlite.tmp
+dados/onisciente/folha/*.tmp

@@ -537,8 +537,14 @@ def custodia_da_compra(c: Compra, coletas: dict) -> list[dict]:
     return []
 
 
-def custodia_do_contrato(contrato_id: str, coletas: dict) -> list[dict]:
+def custodia_do_contrato(contrato_id: str, coletas: dict, mes: str = "") -> list[dict]:
+    """A leitura do próprio contrato no PNCP; sem ela (contrato recém-publicado, cujo detalhe ainda não foi
+    lido), a página do mês do órgão que trouxe o contrato (03/12/2026: os contratos de dezembro ficavam sem prova)."""
     o = coletas.get(f"contrato {contrato_id}")
+    if o and o["url"]:
+        return [o]
+    orgao = contrato_id.split("-", 1)[0]
+    o = coletas.get((f"contratos {orgao} {mes}", mes)) if mes else None
     return [o] if o and o["url"] else []
 
 
@@ -953,7 +959,7 @@ def _publicacao(compras: list[Compra], contratos: list[dict], coletas: dict, des
                  "fornecedor_ni": k["fornecedor_ni"], "valor": round(k["valor"], 2), "assinatura": assin.isoformat(),
                  "mes": mes, "atraso": atraso, "prazo": prazo, "direta": direta, "modalidade": c.modalidade_fonte,
                  "publicacao": publicado.isoformat() if publicado else "", "exata": publicado is not None,
-                 "custodia": custodia_do_contrato(k["id"], coletas)}
+                 "custodia": custodia_do_contrato(k["id"], coletas, mes)}
         out.atrasos.append(linha)
         grupos[(k["cnpj"], mes)].append(linha)
     out.cobertura["contratos_sem_a_contratacao_no_banco"] = sem_contratacao

@@ -60,6 +60,44 @@ decisoes:
       historico --desde 2024-11 --ate 2026-11 --motores execucao_goiania --somar --releitura-completa), e as
       entidades do FNS pelo motor fns.
 
+  - id: P-02
+    data: "2026-12-03T15:32Z"
+    texto_do_usuario: >-
+      O CPF não deve ser mascarado em nenhum item do sistema / os dados são públicos e referentes a contratos
+      públicos / Crie uma nova regra que não deve mascarar nenhum dado pessoal encontrato com CPF, pois o CPF
+      constitui dado essencial de fiscalização e funcionamento do sistema
+    regra: >-
+      Nenhum item do sistema mascara, suprime, corta ou troca o CPF nem o dado pessoal que vem com ele (o nome):
+      coletores, bancos, conferências, telas, pareceres, relatórios, exportações e a leitura antiga do Diário
+      Oficial (Cadê o Queijo). Toda máscara de CPF guardada nos bancos tem de ser a da própria fonte e estar
+      registrada em config/cpf_incompleto_da_fonte.yml como dado incompleto da fonte, com a fonte que publica o
+      CPF inteiro. Quando outra fonte do banco publica o CPF inteiro da mesma pessoa (o mesmo nome e os mesmos
+      seis dígitos do meio, um só CPF), a tela e o parecer mostram o CPF inteiro, dizendo de onde ele veio e como
+      a primeira fonte o publicou; a coluna da fonte fica como veio (P-01). O que o sistema mascarou volta da
+      fonte (releitura).
+    amplia: P-01
+    revoga:
+      - o_que: >-
+          A supressão de CPF da leitura antiga do Diário Oficial (config/termos.yml, redacao_pessoal "cpf", que
+          trocava o CPF por [CPF-SUPRIMIDO] em cadeoqueijo/filtro.py) e a verificação que a exigia
+          (testes/autonomia_cadeoqueijo.py, "CPF suprimido").
+      - o_que: >-
+          O sócio mostrado na tela de grupos e no relatório de empresas só com o CPF mascarado da Receita quando
+          o banco já tem o CPF inteiro da mesma pessoa publicado por outra fonte.
+    cumprida_em:
+      - onisciente/cpf_sem_mascara.py (inventário, o que é da fonte, o completável, o relatório)
+      - config/cpf_incompleto_da_fonte.yml (o que a fonte publica mascarado e onde buscar inteiro)
+      - onisciente/conferencias/grupos.py e onisciente/conferencias/empresas.py (o CPF inteiro de outra fonte)
+      - onisciente/historico.py (o PNCP relê primeiro o ano com CPF mascarado pelo sistema)
+      - config/termos.yml (sem supressão de CPF)
+    travas:
+      - testes/test_cpf_sem_mascara.py
+    travas_detalhe:
+      - testes/test_cpf_sem_mascara.py::test_toda_mascara_do_banco_e_da_fonte_e_esta_registrada
+      - testes/test_cpf_sem_mascara.py::test_nenhuma_supressao_de_cpf_na_leitura_do_diario
+      - testes/test_cpf_sem_mascara.py::test_tela_mostra_o_cpf_inteiro_que_outra_fonte_publica
+      - testes/test_cpf_sem_mascara.py::test_nenhum_publicado_com_mascara_do_sistema
+
   - id: R-01
     data: "2026-11-28T12:10Z"
     texto_do_usuario: "Quero somente dados de 2024, 2025 e 2026"

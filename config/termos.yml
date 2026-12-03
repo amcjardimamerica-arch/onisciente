@@ -95,9 +95,7 @@ exclusoes:
 # LGPD: descarte na ingestão. Nunca persistir nem enviar ao modelo.
 # (Art. 5º, I e II, da Lei 13.709/2018 — foco exclusivo em pessoas jurídicas e atos.)
 redacao_pessoal:
-  - nome: cpf
-    padrao: "\\b\\d{3}\\.?\\d{3}\\.?\\d{3}-?\\d{2}\\b"
-    substituto: "[CPF-SUPRIMIDO]"
+  # O CPF não é suprimido (decisão do usuário de 03/12/2026, config/decisoes_usuario.yml, P-02).
   - nome: nis
     padrao: "\\bNIS ?n?[.º°]? ?\\d[\\d.\\- ]{8,}\\b"
     substituto: "[NIS-SUPRIMIDO]"

@@ -109,6 +109,9 @@ REGRAS: tuple[Regra, ...] = (
           "documento de contrato publicado no PNCP antes do escopo"),
     Regra("pncp_arquivos_listas", "contrato_id IN (SELECT pncp_id FROM contratos_pncp WHERE mes < {mes})",
           "lista de documentos de contrato publicado no PNCP antes do escopo"),
+    # 03/12/2026: a folha por servidor de Goiânia (motor folha_goiania, lacunas L1 e L2) segue o mês da folha.
+    Regra("folha_servidores", "competencia < {mes}", "folha por servidor de Goiânia anterior ao escopo"),
+    Regra("folha_planilhas", "competencia < {mes}", "planilha da folha de Goiânia anterior ao escopo"),
     Regra("pncp_cobrancas", "contrato_id IN (SELECT pncp_id FROM contratos_pncp WHERE mes < {mes})",
           "nota fiscal de contrato publicado no PNCP antes do escopo"),
     Regra("pncp_nf_itens", "contrato_id IN (SELECT pncp_id FROM contratos_pncp WHERE mes < {mes})",

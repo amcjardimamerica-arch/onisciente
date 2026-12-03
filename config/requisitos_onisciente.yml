@@ -227,10 +227,12 @@
     19.351.827.348,10 pagos; pela fração do pago, previsão 99,92%, empenho, liquidação e pagamento 100%, vínculo 12,62% (6.369
     percursos, com o contrato do mesmo órgão no PNCP quando o nome do órgão casa com o CNPJ: 17 dos 29 órgãos do portal),
     prestação 67,52%; origem, fonte e dotação 0%.'
-  falta: 'Origem, fonte e dotação não acendem em nenhum percurso porque a fonte do portal é o código antigo de três dígitos
-    (100, 102, 107) e a matriz de saldos usa a destinação nova (500, 1500); só 543 dos 24.101 empenhos trazem a fonte nova
-    no histórico (STN: dddd), pouco para uma tabela de equivalência. Fecha quando houver a equivalência fonte antiga para
-    destinação nova (tabela da STN ou do Município) ou a exportação trouxer a fonte nova.'
+  falta: 'Desde 03/12/2026 a ponte entre a fonte antiga do portal e a fonte nova da STN vem do histórico dos próprios
+    empenhos do Município (onisciente/equivalencia_fontes.py, consenso de 90% das menções): dez códigos com ponte (107
+    para 1600 com 1.092 menções, 102 para 1500, 125, 131, 137, 106, 181, 207, 281, 282). No banco de 03/12/2026 (35.948
+    percursos, R$ 27,6 bi pagos) origem acende em 22,90% do pago, fonte em 22,75% e dotação em 22,89%. Falta a ponte para
+    os códigos sem menção no histórico (100, 101, 118, 103, 190 e outros: 74% do empenhado), que só a tabela oficial
+    do TCM-GO ou do Município dá; ela entra por config/equivalencia_fontes.yml.'
   trava: testes/test_execucao.py::test_fonte_antiga_do_portal_nao_acende_origem_fonte_nem_dotacao
 - id: 31
   bloco: As 9 estações
@@ -241,9 +243,8 @@
     24.101 empenhos, 62.207 liquidações, 62.129 pagamentos, 7.442 anulações; 2.118 contratos do PNCP): integridade 0,0 sobre
     R$ 19,35 bi pagos; sem as três estações da fonte, 9,37% do pago (3.460 percursos) estaria completo. A conferência inteira
     roda em cerca de 2,7 s.'
-  falta: 'A integridade fica 0 enquanto origem, fonte e dotação não acendem: a fonte do portal é o código antigo de três dígitos
-    (100, 102, 107) e a matriz de saldos usa a destinação nova (500, 1500); só 543 dos 24.101 empenhos trazem a fonte nova
-    no histórico (STN: dddd), pouco para uma tabela de equivalência.'
+  falta: 'Com a ponte do histórico (03/12/2026), a integridade sobe de 0 para 2,57% do pago no banco de 03/12/2026;
+    o resto espera a tabela oficial de equivalência para os códigos 100, 101, 118 e 103, que o histórico não cobre.'
   trava: testes/test_execucao.py::test_recorte_real_reproduz_as_conferencias_do_banco_inteiro
 - id: 32
   bloco: As 9 estações
@@ -680,9 +681,8 @@
     24.101 empenhos, 62.207 liquidações, 62.129 pagamentos, 7.442 anulações; 2.118 contratos do PNCP): vínculo medido nas
     seis pastas em 2026 (Saúde 13,3%, Educação 5,2%, Infraestrutura 9,9%, Comurg 60,8%, Assistência 29,9%, Administração 23,0%
     do pago); cobertura 0,0 em todas.'
-  falta: 'A cobertura fica 0 porque nenhum percurso acende origem, fonte e dotação: a fonte do portal é o código antigo de
-    três dígitos (100, 102, 107) e a matriz de saldos usa a destinação nova (500, 1500); só 543 dos 24.101 empenhos trazem
-    a fonte nova no histórico (STN: dddd), pouco para uma tabela de equivalência. A prestação do índice vem das parcerias
+  falta: 'A cobertura passa a acender só onde a fonte do empenho tem ponte para a fonte nova (desde 03/12/2026, pelo
+    histórico do Município: 22,9% do pago); os códigos 100, 101, 118 e 103 esperam a tabela oficial do TCM-GO. A prestação do índice vem das parcerias
     do Município (com_prestacao_por_parceria), não das de cada pasta. A tempestividade usa a data da versão em vigor, então
     uma retificação conta como entrega tardia.'
   trava: testes/test_execucao.py::test_trilha_da_secretaria_conta_so_o_pago_do_exercicio

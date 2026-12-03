@@ -1,0 +1,10 @@
+# Equivalência oficial entre a fonte antiga de três dígitos do portal de Goiânia e a fonte nova da STN
+# (Portaria STN 710/2021), lacuna L4 do relatório de 03/12/2026.
+#
+# A tabela de compatibilização fica nas "Tabelas de codificação" do TCM-GO, que recusa a leitura automática.
+# Quando o usuário trouxer o arquivo (ou o Município publicar a sua), cada linha entra aqui como
+# "codigo_antigo: codigo_novo" e vale sobre a ponte que o histórico dos empenhos sustenta
+# (onisciente/equivalencia_fontes.py). Enquanto vazia, só a ponte do histórico é usada.
+fonte: ""          # endereço ou arquivo de onde a tabela veio
+lida_em: ""        # data da leitura
+codigos: {}

@@ -3,9 +3,9 @@
  "situacao": "coleta_nao_feita",
  "motivo": "os documentos dos contratos no PNCP ainda não foram baixados (motor pncp_arquivos)",
  "cobertura": {
-  "contratos": 2252,
+  "contratos": 2255,
   "listados": 0,
-  "sem_documento_lido": 1330,
+  "sem_documento_lido": 1333,
   "falhas_de_leitura": 0,
   "coleta_nao_feita": true
  },

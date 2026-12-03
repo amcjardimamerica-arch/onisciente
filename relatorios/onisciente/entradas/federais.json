@@ -5,7 +5,7 @@
  "origens": {
   "FNS": {
    "situacao": "dado",
-   "linhas": 1478,
+   "linhas": 1484,
    "motivo": ""
   },
   "FNDE": {
@@ -903,15 +903,6 @@
    "origem": "FNS",
    "mes": "2024-02",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - NEFROLOGIA",
-   "valor": 0.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2024-02",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - NEFROLOGIA",
    "valor": 4196104.07,
    "fonte_destino": "1600",
    "url": "",
@@ -920,7 +911,7 @@
   {
    "origem": "FNS",
    "mes": "2024-02",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - QUALISUS CARDIO",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - NEFROLOGIA",
    "valor": 0.0,
    "fonte_destino": "1600",
    "url": "",
@@ -949,6 +940,15 @@
    "mes": "2024-02",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - QUALISUS CARDIO",
    "valor": 36802.44,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2024-02",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - QUALISUS CARDIO",
+   "valor": 0.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -1557,7 +1557,7 @@
    "origem": "FNS",
    "mes": "2024-03",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - TRANSPLANTES DE ORGÃOS, TECIDOS E CELULAS",
-   "valor": 0.0,
+   "valor": 188939.89,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -1566,7 +1566,7 @@
    "origem": "FNS",
    "mes": "2024-03",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - TRANSPLANTES DE ORGÃOS, TECIDOS E CELULAS",
-   "valor": 188939.89,
+   "valor": 0.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -1719,7 +1719,7 @@
    "origem": "FNS",
    "mes": "2024-03",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde TRANSFERÊNCIA AOS ENTES FEDERATIVOS PARA O PAGAMENTO DOS VENCIMENTOS DOS AGENTES DE COMBATE ÀS ENDEMIAS",
-   "valor": 2087218.4,
+   "valor": 109853.6,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -1728,7 +1728,7 @@
    "origem": "FNS",
    "mes": "2024-03",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde TRANSFERÊNCIA AOS ENTES FEDERATIVOS PARA O PAGAMENTO DOS VENCIMENTOS DOS AGENTES DE COMBATE ÀS ENDEMIAS",
-   "valor": 109853.6,
+   "valor": 2087218.4,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -7602,7 +7602,7 @@
    "origem": "FNS",
    "mes": "2024-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - NEFROLOGIA",
-   "valor": 3957806.67,
+   "valor": 92317.5,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -7611,7 +7611,7 @@
    "origem": "FNS",
    "mes": "2024-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - NEFROLOGIA",
-   "valor": 92317.5,
+   "valor": 3957806.67,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -8670,7 +8670,7 @@
    "origem": "FNS",
    "mes": "2024-06",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO DA APS - EQUIPES MULTIPROFISSIONAIS - EMULTI",
-   "valor": 166750.0,
+   "valor": 132000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -8679,7 +8679,7 @@
    "origem": "FNS",
    "mes": "2024-06",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO DA APS - EQUIPES MULTIPROFISSIONAIS - EMULTI",
-   "valor": 132000.0,
+   "valor": 166750.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -12066,7 +12066,7 @@
    "origem": "FNS",
    "mes": "2024-08",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - ALTA COMPLEXIDADE EM CARDIOLOGIA",
-   "valor": 0.0,
+   "valor": 651853.19,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -12075,7 +12075,7 @@
    "origem": "FNS",
    "mes": "2024-08",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - ALTA COMPLEXIDADE EM CARDIOLOGIA",
-   "valor": 651853.19,
+   "valor": 0.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -13242,7 +13242,7 @@
    "origem": "FNS",
    "mes": "2024-09",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - REDUÇÃO DAS FILAS DE CIRURGIAS (ELETIVAS)",
-   "valor": 0.0,
+   "valor": 212585.94,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -13251,7 +13251,7 @@
    "origem": "FNS",
    "mes": "2024-09",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - REDUÇÃO DAS FILAS DE CIRURGIAS (ELETIVAS)",
-   "valor": 212585.94,
+   "valor": 0.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -17316,7 +17316,7 @@
    "origem": "FNS",
    "mes": "2024-10",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO PARA ATENÇÃO À SAÚDE BUCAL",
-   "valor": 141881.05,
+   "valor": 504055.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -17325,7 +17325,7 @@
    "origem": "FNS",
    "mes": "2024-10",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO PARA ATENÇÃO À SAÚDE BUCAL",
-   "valor": 504055.0,
+   "valor": 141881.05,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -18366,7 +18366,7 @@
    "origem": "FNS",
    "mes": "2024-11",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO PARA ATENÇÃO À SAÚDE BUCAL",
-   "valor": 502048.0,
+   "valor": 141881.05,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -18375,7 +18375,7 @@
    "origem": "FNS",
    "mes": "2024-11",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO PARA ATENÇÃO À SAÚDE BUCAL",
-   "valor": 141881.05,
+   "valor": 502048.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -19066,7 +19066,7 @@
    "origem": "FNS",
    "mes": "2024-12",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO DA APS - DEMAIS PROGRAMAS, SERVIÇOS E EQUIPES DA ATENÇÃO PRIMÁRIA À SAÚDE",
-   "valor": 19900.0,
+   "valor": 123876.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -19075,7 +19075,7 @@
    "origem": "FNS",
    "mes": "2024-12",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO DA APS - DEMAIS PROGRAMAS, SERVIÇOS E EQUIPES DA ATENÇÃO PRIMÁRIA À SAÚDE",
-   "valor": 123876.0,
+   "valor": 19900.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -20818,7 +20818,7 @@
    "origem": "FNS",
    "mes": "2025-02",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - NEFROLOGIA",
-   "valor": 3786417.42,
+   "valor": 92317.5,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -20827,7 +20827,7 @@
    "origem": "FNS",
    "mes": "2025-02",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - NEFROLOGIA",
-   "valor": 92317.5,
+   "valor": 3786417.42,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -28072,7 +28072,7 @@
    "origem": "FNS",
    "mes": "2025-07",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
-   "valor": 0.0,
+   "valor": 5328.43,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -28081,7 +28081,7 @@
    "origem": "FNS",
    "mes": "2025-07",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
-   "valor": 5328.43,
+   "valor": 0.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -29181,7 +29181,7 @@
    "origem": "FNS",
    "mes": "2025-08",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - NEFROLOGIA",
-   "valor": 92317.5,
+   "valor": 4939633.33,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -29190,7 +29190,7 @@
    "origem": "FNS",
    "mes": "2025-08",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - NEFROLOGIA",
-   "valor": 4939633.33,
+   "valor": 92317.5,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -29343,7 +29343,7 @@
    "origem": "FNS",
    "mes": "2025-08",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
-   "valor": 81030.97,
+   "valor": 15786.25,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -29352,7 +29352,7 @@
    "origem": "FNS",
    "mes": "2025-08",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
-   "valor": 15786.25,
+   "valor": 81030.97,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -33650,15 +33650,6 @@
    "origem": "FNS",
    "mes": "2025-09",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde IMPLEMENTACÃO DE POLÍTICAS PARA A REDE ALYNE",
-   "valor": 45380.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2025-09",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde IMPLEMENTACÃO DE POLÍTICAS PARA A REDE ALYNE",
    "valor": 180000.0,
    "fonte_destino": "1600",
    "url": "",
@@ -33669,6 +33660,15 @@
    "mes": "2025-09",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde IMPLEMENTACÃO DE POLÍTICAS PARA A REDE ALYNE",
    "valor": 258097.8,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2025-09",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde IMPLEMENTACÃO DE POLÍTICAS PARA A REDE ALYNE",
+   "valor": 45380.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -41043,7 +41043,7 @@
    "origem": "FNS",
    "mes": "2025-12",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
-   "valor": 164250.0,
+   "valor": 9000000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -41052,7 +41052,7 @@
    "origem": "FNS",
    "mes": "2025-12",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
-   "valor": 9000000.0,
+   "valor": 164250.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -44976,7 +44976,7 @@
    "origem": "FNS",
    "mes": "2026-04",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde TRANSFERÊNCIA AOS ENTES FEDERATIVOS PARA O PAGAMENTO DOS VENCIMENTOS DOS AGENTES DE COMBATE ÀS ENDEMIAS",
-   "valor": 126113.8,
+   "valor": 2396162.2,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -44985,7 +44985,7 @@
    "origem": "FNS",
    "mes": "2026-04",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde TRANSFERÊNCIA AOS ENTES FEDERATIVOS PARA O PAGAMENTO DOS VENCIMENTOS DOS AGENTES DE COMBATE ÀS ENDEMIAS",
-   "valor": 2396162.2,
+   "valor": 126113.8,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47181,15 +47181,6 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 90000.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2026-05",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
    "valor": 250000.0,
    "fonte_destino": "1600",
    "url": "",
@@ -47200,6 +47191,15 @@
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
    "valor": 400000.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-05",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
+   "valor": 90000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47505,7 +47505,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde TRANSFERÊNCIA AOS ENTES FEDERATIVOS PARA O PAGAMENTO DOS VENCIMENTOS DOS AGENTES DE COMBATE ÀS ENDEMIAS",
-   "valor": 126113.8,
+   "valor": 2396162.2,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47514,7 +47514,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde TRANSFERÊNCIA AOS ENTES FEDERATIVOS PARA O PAGAMENTO DOS VENCIMENTOS DOS AGENTES DE COMBATE ÀS ENDEMIAS",
-   "valor": 2396162.2,
+   "valor": 126113.8,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47757,7 +47757,7 @@
    "origem": "FNS",
    "mes": "2026-06",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
-   "valor": 42619720.8,
+   "valor": 0.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47766,7 +47766,7 @@
    "origem": "FNS",
    "mes": "2026-06",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
-   "valor": 0.0,
+   "valor": 42619720.8,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47856,15 +47856,6 @@
    "origem": "FNS",
    "mes": "2026-06",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - DIAGNÓSTICO/TRATAMENTO EM ONCOLOGIA",
-   "valor": 590385.45,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2026-06",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - DIAGNÓSTICO/TRATAMENTO EM ONCOLOGIA",
    "valor": 334847.7,
    "fonte_destino": "1600",
    "url": "",
@@ -47883,7 +47874,7 @@
    "origem": "FNS",
    "mes": "2026-06",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - DIAGNÓSTICO/TRATAMENTO EM ONCOLOGIA",
-   "valor": 560963.6,
+   "valor": 590385.45,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47893,6 +47884,15 @@
    "mes": "2026-06",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - DIAGNÓSTICO/TRATAMENTO EM ONCOLOGIA",
    "valor": 828132.09,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-06",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - DIAGNÓSTICO/TRATAMENTO EM ONCOLOGIA",
+   "valor": 560963.6,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -48072,7 +48072,7 @@
    "origem": "FNS",
    "mes": "2026-06",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - TRANSPLANTES DE ORGÃOS, TECIDOS E CELULAS",
-   "valor": 379633.01,
+   "valor": 199623.78,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -48081,7 +48081,7 @@
    "origem": "FNS",
    "mes": "2026-06",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - TRANSPLANTES DE ORGÃOS, TECIDOS E CELULAS",
-   "valor": 199623.78,
+   "valor": 379633.01,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -48666,7 +48666,7 @@
    "origem": "FNS",
    "mes": "2026-07",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
-   "valor": 81030.97,
+   "valor": 15786.25,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -48675,7 +48675,7 @@
    "origem": "FNS",
    "mes": "2026-07",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
-   "valor": 15786.25,
+   "valor": 81030.97,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -49206,34 +49206,34 @@
    "origem": "FNS",
    "mes": "2026-08",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
+   "valor": 540000.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-08",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
+   "valor": 540000.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-08",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
+   "valor": 540000.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-08",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
    "valor": 1080000.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2026-08",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
-   "valor": 540000.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2026-08",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
-   "valor": 540000.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2026-08",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
-   "valor": 540000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -58583,6 +58583,24 @@
   {
    "origem": "FNS",
    "mes": "2026-11",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
+   "valor": 81030.97,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-11",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
+   "valor": 15786.25,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-11",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde SAMU 192",
    "valor": 430430.0,
    "fonte_destino": "1600",
@@ -58603,6 +58621,42 @@
    "mes": "2026-11",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde TRANSFERÊNCIA AOS ENTES FEDERATIVOS PARA O PAGAMENTO DOS VENCIMENTOS DOS AGENTES DE COMBATE ÀS ENDEMIAS",
    "valor": 126113.8,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Estruturação da Rede de Serviços Públicos de Saúde EMENDA - ESTRUTURAÇÃO DE UNIDADES DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
+   "valor": 1386997.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde CUSTEIO DO PROGRAMA AGORA TEM ESPECIALISTAS MAC - COMPONENTE AMBULATORIAL",
+   "valor": 491722.73,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
+   "valor": 150000.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - NEFROLOGIA",
+   "valor": 4244256.6,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -78860,7 +78914,6 @@
   }
  ],
  "problemas": {
-  "fns": "2024: falha (HTTP 400); 2025: falha (HTTP 400); 2026: falha (HTTP 400)",
   "transferegov": "transferenciasespeciais: falha (API fora do ar: a raiz e a primeira consulta falharam (não tentado: 6 falhas de rede seguidas nesta fonte; não tentado: 6 falhas de rede seguidas nesta fonte); ); fundoafundo: falha (API fora do ar: a raiz e a primeira consulta falharam (não tentado: 6 falhas de rede…"
  }
 }

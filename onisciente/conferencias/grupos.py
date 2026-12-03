@@ -326,6 +326,13 @@ class Pessoa:
     ligavel: bool               # tem os seis dígitos (ou é pessoa jurídica) e pode ligar empresas
     papel: str = "socio"        # socio ou representante (o representante legal do sócio, no QSA)
     representa: str = ""        # do representante: o sócio que ele representa e a qualificação desse sócio
+    # O CPF inteiro que outra fonte publica para a mesma pessoa (o nome e os seis do meio), com a fonte; o doc
+    # fica como a Receita publicou (decisão do usuário de 03/12/2026, P-02: nenhum CPF mascarado na tela).
+    doc_inteiro: str = ""
+
+    @property
+    def mostrar(self) -> str:
+        return self.doc_inteiro or self.doc
 
 
 @dataclass
@@ -541,6 +548,13 @@ def ler_pessoas(con) -> list[Pessoa]:
                               r.get("qualificacao_representante") or "representante legal", True, "",
                               r.get("data_entrada") or "", cnpj[:8], cnpj, lin, chr_ is not None, "representante",
                               f"{r.get('nome')} ({r.get('qualificacao')})"))
+    from .. import cpf_sem_mascara
+    inteiros = cpf_sem_mascara.inteiros_do_banco(con)
+    for p in out:
+        if not p.pj:
+            mostrado = cpf_sem_mascara.mostrar(p.nome, p.doc, inteiros)
+            if mostrado != p.doc:
+                p.doc_inteiro = mostrado
     return out
 
 
@@ -804,7 +818,7 @@ class _Cruzamento:
                 pb = next(p for p in ps if p.raiz == b)
                 tipo = "socio_pj" if ch.startswith("PJ:") else "pessoa"
                 lig.append(Ligacao(a, b, tipo,
-                                   f"{pa.nome} ({pa.doc}) está no quadro de {self._razao(a)} ({self._papel(pa)}) e "
+                                   f"{pa.nome} ({pa.mostrar}) está no quadro de {self._razao(a)} ({self._papel(pa)}) e "
                                    f"de {self._razao(b)} ({self._papel(pb)})", [pa.linha, pb.linha]))
         maximo = int(_v(self.cfg, "max_empresas_por_contato"))
         rotulo = {"endereco": "mesmo endereço", "telefone": "mesmo telefone", "email": "mesmo correio eletrônico"}
@@ -940,7 +954,7 @@ class _Cruzamento:
             for p in por_nome.get(nome_de_pessoa(a.nome), []):
                 if a.cpf:
                     if miolo_cpf(p.doc) and miolo_cpf(p.doc) == a.cpf[3:9]:
-                        out[p.chave].append((f"{p.nome} ({p.doc}), {p.qualificacao}, é a mesma pessoa (nome e os seis "
+                        out[p.chave].append((f"{p.nome} ({p.mostrar}), {p.qualificacao}, é a mesma pessoa (nome e os seis "
                                              f"dígitos do CPF {a.cpf}) que o {a.papel}", [a.linha]))
                 else:
                     out[p.chave].append((f"{p.nome} ({p.qualificacao}) tem o nome idêntico ao de {a.nome}, {a.papel}; a "
@@ -949,7 +963,7 @@ class _Cruzamento:
             for p in por_nome.get(nome_de_pessoa(c.get("credor")), []):
                 cpf = str(c.get("documento") or "")
                 if miolo_cpf(p.doc) and miolo_cpf(p.doc) == cpf[3:9] and not any(cpf in t for t, _ in out[p.chave]):
-                    out[p.chave].append((f"{p.nome} ({p.doc}), {p.qualificacao}, recebe da Prefeitura como pessoa física "
+                    out[p.chave].append((f"{p.nome} ({p.mostrar}), {p.qualificacao}, recebe da Prefeitura como pessoa física "
                                          f"(CPF {cpf}, natureza {c.get('elemento')}, {c.get('orgao')})",
                                          [_linha("despesa_eventos", c, f"pagamento a {c.get('credor')} em {c.get('data')}",
                                                  c.get("url") or "")]))
@@ -1145,14 +1159,14 @@ class _Cruzamento:
             r = next((x for x in reps if x.linha.hash == p.linha.hash), None)
             if "MENOR" in q:
                 out.append({"tipo": "socio_menor", "raiz": p.raiz, "pessoa": p.chave,
-                            "texto": f"{p.nome} ({p.doc}) é sócio menor de idade (assistido ou representado) de "
+                            "texto": f"{p.nome} ({p.mostrar}) é sócio menor de idade (assistido ou representado) de "
                                      f"{self._razao(p.raiz)}, que recebe recurso público"
-                                     + (f"; representante: {r.nome} ({r.doc}), {r.qualificacao}" if r else ""),
+                                     + (f"; representante: {r.nome} ({r.mostrar}), {r.qualificacao}" if r else ""),
                             "linhas": [p.linha, self.membros[p.raiz].linha]})
             elif "EXTERIOR" in q and r is not None:
                 out.append({"tipo": "exterior_procurador", "raiz": p.raiz, "pessoa": r.chave,
-                            "texto": f"{p.nome} ({p.doc}), sócio no exterior de {self._razao(p.raiz)}, é representado "
-                                     f"no Brasil por {r.nome} ({r.doc}), {r.qualificacao}: quem age pela empresa aqui "
+                            "texto": f"{p.nome} ({p.mostrar}), sócio no exterior de {self._razao(p.raiz)}, é representado "
+                                     f"no Brasil por {r.nome} ({r.mostrar}), {r.qualificacao}: quem age pela empresa aqui "
                                      f"é o representante", "linhas": [p.linha, self.membros[p.raiz].linha]})
         vistos = set()
         for r in reps:
@@ -1164,14 +1178,14 @@ class _Cruzamento:
             como_socio = sorted({x.raiz for x in todos if x.papel == "socio"})
             if len(como_rep) >= 2:
                 out.append({"tipo": "representante_varias", "raiz": como_rep[0], "pessoa": r.chave,
-                            "texto": f"{r.nome} ({r.doc}) é representante legal de sócio em {len(como_rep)} empresas: "
+                            "texto": f"{r.nome} ({r.mostrar}) é representante legal de sócio em {len(como_rep)} empresas: "
                                      + ", ".join(self._razao(x) for x in como_rep),
                             "linhas": [x.linha for x in todos if x.papel == "representante"][:6]})
             fora = [x for x in como_socio if x not in como_rep]
             if fora:
                 out.append({"tipo": "representante_socio", "raiz": como_rep[0] if como_rep else fora[0],
                             "pessoa": r.chave,
-                            "texto": f"{r.nome} ({r.doc}), representante legal de sócio em "
+                            "texto": f"{r.nome} ({r.mostrar}), representante legal de sócio em "
                                      + ", ".join(self._razao(x) for x in como_rep)
                                      + ", também é sócio ou administrador de outra empresa: "
                                      + ", ".join(self._razao(x) for x in fora),
@@ -1278,7 +1292,7 @@ class _Cruzamento:
 
 def _pessoa_dict(p) -> dict:
     if isinstance(p, Pessoa):
-        return {"nome": p.nome, "doc": p.doc, "papel": p.qualificacao, "empresa": p.cnpj, "linha": p.linha.como_dict(),
+        return {"nome": p.nome, "doc": p.mostrar, "doc_da_fonte": p.doc, "papel": p.qualificacao, "empresa": p.cnpj, "linha": p.linha.como_dict(),
                 "tipo": "socio"}
     return {"nome": p.nome, "doc": p.cpf, "papel": p.papel, "empresa": "", "linha": p.linha.como_dict(),
             "tipo": "agente", "fonte": p.fonte}
@@ -1310,7 +1324,7 @@ def indice_de_pessoas(pessoas: list[Pessoa], membros: dict[str, Membro] | None =
         out[p.chave].append({"cnpj": p.cnpj, "raiz": p.raiz,
                              "razao": (membros or {}).get(p.raiz).razao if (membros or {}).get(p.raiz) else "",
                              "papel": p.papel, "qualificacao": p.qualificacao, "representa": p.representa,
-                             "nome": p.nome, "doc": p.doc, "hash": p.linha.hash})
+                             "nome": p.nome, "doc": p.mostrar, "doc_da_fonte": p.doc, "hash": p.linha.hash})
     return dict(out)
 
 

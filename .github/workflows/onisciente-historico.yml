@@ -100,7 +100,7 @@ jobs:
           LIMITE=95000000
           AVISO=70000000
           GRANDES=""
-          for f in dados/onisciente/*.db dados/onisciente/despesa/*.jsonl.gz; do
+          for f in dados/onisciente/*.db dados/onisciente/despesa/*.jsonl.gz dados/onisciente/folha/*.jsonl.gz; do
             [ -f "$f" ] || continue
             T=$(stat -c %s "$f"); echo "$f: $T bytes"
             if [ "$T" -gt "$LIMITE" ]; then GRANDES="$GRANDES $f ($T bytes)"
@@ -126,6 +126,7 @@ jobs:
           path: |
             dados/onisciente/*.db
             dados/onisciente/despesa/
+            dados/onisciente/folha/
           retention-days: 30
       - name: Publicar banco, diagnóstico e a página do banco
         if: ${{ success() && steps.tamanho.outputs.grande != '1' }}
@@ -139,6 +140,8 @@ jobs:
           done
           # A despesa vai comprimida, um .jsonl.gz por ano (o SQLite de trabalho dela fica fora do git).
           [ ! -d dados/onisciente/despesa ] || git add -A dados/onisciente/despesa
+          # A folha por servidor de Goiânia, um .jsonl.gz por mês (bloco 9, lacunas L1 e L2).
+          [ ! -d dados/onisciente/folha ] || git add -A dados/onisciente/folha
           for f in relatorios/onisciente/agenda_estado.json docs/onisciente/agenda.html; do
             [ -z "$RODADA" ] || [ ! -f "$f" ] || git add "$f"   # o estado da rodada da agenda, quando foi uma
           done

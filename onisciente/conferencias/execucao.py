@@ -260,6 +260,14 @@ def ler_eventos(con: _sqlite3.Connection) -> list[EventoDespesa]:
     return out
 
 
+def fonte_nova(fonte: str, equivalencia: dict | None = None) -> str:
+    """A fonte nova da STN (quatro dígitos): a publicada, ou a da ponte para o código antigo; vazio sem ponte."""
+    f = re.sub(r"\D", "", fonte or "")
+    if len(f) == 4:
+        return f
+    return (equivalencia or {}).get(f, "")
+
+
 def _destinacao(fonte: str) -> str:
     """Os três dígitos da destinação (``1500`` e ``500`` são a mesma água)."""
     f = re.sub(r"\D", "", fonte or "")
@@ -294,6 +302,10 @@ class ContextoTrilha:
     rreo: set = field(default_factory=set)            # (ano, bimestre) entregues
     # Nome do órgão normalizado -> CNPJs dele no PNCP: o portal publica o órgão só pelo nome.
     orgaos_pncp: dict = field(default_factory=dict)
+    # Fonte antiga de três dígitos do portal -> fonte nova da STN (lacuna L4): a tabela oficial quando o usuário
+    # a trouxer (config/equivalencia_fontes.yml) ou a ponte que o histórico dos próprios empenhos do Município
+    # sustenta (onisciente/equivalencia_fontes.py). Código sem ponte continua sem origem, fonte e dotação.
+    equivalencia: dict = field(default_factory=dict)
     _cnpj_de: dict = field(default_factory=dict, repr=False)   # nome do órgão do portal -> CNPJ (memória)
 
     def cnpj(self, orgao: str) -> str:
@@ -431,6 +443,8 @@ def contexto_do_banco(con: _sqlite3.Connection) -> ContextoTrilha:
                     destino = ctx.contratos_pf if "*" in str(forn or "") else ctx.contratos_pf_inteiro
                     destino.setdefault(pf, []).append(contrato)
     ctx.orgaos_pncp = orgaos_do_pncp(con)
+    from .. import equivalencia_fontes as _eq
+    ctx.equivalencia = {k: v.nova for k, v in _eq.tabela(con).items()}
     if _tem_tabela(con, "siconfi_periodos"):
         for ex, per in con.execute("select exercicio, periodo from siconfi_periodos where demonstrativo = 'RREO' "
                                    "and situacao = 'entregue'"):
@@ -461,10 +475,11 @@ def percursos(eventos: Iterable[EventoDespesa], ctx: ContextoTrilha) -> list[Per
         ano = (base.data or (min(datas) if datas else date.today())).year
         fonte = next((e.fonte for e in evs if e.fonte), "")
         funcao = next((e.funcao for e in evs if e.funcao), "")
-        dest = _destinacao(fonte)
+        nova = fonte_nova(fonte, ctx.equivalencia)
+        dest = _destinacao(nova or fonte)
         if fonte and (ano, dest) in ctx.receitas:
             p.eventos.append(Evento(Estacao.ORIGEM, Nivel.B, fonte_recurso=fonte))
-        if fonte and _classificar(fonte if len(fonte) == 4 else "1" + dest).conhecida:
+        if fonte and _classificar(nova or ("1" + dest)).conhecida:
             p.eventos.append(Evento(Estacao.FONTE, Nivel.B, fonte_recurso=fonte))
         if funcao and (ano, funcao) in ctx.dotacoes:
             p.eventos.append(Evento(Estacao.PREVISAO, Nivel.D, funcao=funcao))
