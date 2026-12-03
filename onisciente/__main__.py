@@ -500,6 +500,12 @@ def main(argv: list[str] | None = None) -> int:
     pk.add_argument("--simular", action="store_true", help="só conta, sem tirar nada")
     pk.add_argument("--json", action="store_true", help="saída em JSON")
     pk.set_defaults(f=lambda a: __import__("onisciente.recorte", fromlist=["cmd"]).cmd(a))
+    pg = sub.add_parser("grupos", help="grupos empresariais, parentesco por sobrenome e possível laranja (indícios)")
+    pg.add_argument("--banco", help="caminho do banco (padrão: dados/onisciente/historico.db)")
+    pg.add_argument("--json", help="escreve o resultado inteiro neste arquivo JSON")
+    pg.add_argument("--pessoa", nargs=2, metavar=("NOME", "CPF"),
+                    help="as empresas e os papéis de uma pessoa (nome inteiro e CPF como a Receita publica)")
+    pg.set_defaults(f=lambda a: __import__("onisciente.conferencias.grupos", fromlist=["cmd"]).cmd(a))
     pr = sub.add_parser("rastreio", help="verifica o rastreio por hash (cadeia de rodadas e cada registro)")
     pr.add_argument("--banco", help="caminho do banco (padrão: dados/onisciente/historico.db)")
     pr.add_argument("--hash", help="mostra o registro cujo hash começa assim, com a origem")

@@ -1059,6 +1059,109 @@
     return h;
   };
 
+  // --- Grupos e parentesco ------------------------------------------------------------------
+  // Empresas ligadas por sócio, administrador, endereço, telefone ou correio em comum; quanto cada grupo
+  // recebeu de 2024 a 2026, de quem e por quê; os sobrenomes em comum a conferir e a nota de possível laranja.
+  // Cada ligação, sinal, indício e motivo traz as linhas de origem com o hash do registro.
+  var FAIXA_NOME = { forte: 'forte', medio: 'médio', fraco: 'fraco' };
+  var FAIXA_SELO = { forte: 'critica', medio: 'indicio', fraco: 'alerta' };
+  function linhasOrigem(ls) {
+    if (!ls || !ls.length) return '';
+    return '<ul class="lista origem-linhas">' + ls.map(function (x) {
+      return '<li><span class="nota">' + esc(x.r) + '</span> ' + icHash() + hashCurto(x.h, 'hash do registro (' + x.t + ')') +
+        (x.u ? ' <a href="' + esc(x.u) + '" target="_blank" rel="noopener">abrir o original</a>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+  function pessoaG(p) {
+    return '<b>' + esc(p.nome) + '</b>' + (p.doc ? ' <span class="mono nota">' + esc(p.doc) + '</span>' : '') +
+      '<br><span class="nota">' + esc(p.papel) + (p.empresa ? ', CNPJ ' + esc(p.empresa) : '') + '</span>';
+  }
+  function indicioG(i) {
+    return '<tr><td data-r="Nota">' + selo(FAIXA_SELO[i.faixa], FAIXA_NOME[i.faixa] + ', ' + i.nota) + '</td><td data-r="Pessoa">' + pessoaG(i.a) +
+      '</td><td data-r="Outra pessoa">' + pessoaG(i.b) + '</td><td data-r="Sobrenomes">' + i.sob.map(function (s) {
+        return '<b>' + esc(s[0]) + '</b> <span class="nota">peso ' + NF2.format(s[1]) + ', ' + L.int(s[2]) + ' pessoa(s) no banco</span>';
+      }).join('<br>') + '</td><td data-r="Onde">' + i.ctx.map(esc).join('<br>') +
+      (i.cor.length ? '<br><span class="nota">Corrobora: ' + i.cor.map(function (c) { return esc(c[1]); }).join('; ') + '.</span>' : '') +
+      '<details><summary class="nota">linhas de origem</summary>' + linhasOrigem((i.a.l || []).concat(i.b.l || [])) + '</details></td></tr>';
+  }
+  function tabelaIndicios(lista) {
+    return '<div class="rola"><table class="t cartoes"><thead><tr><th>Nota</th><th>Pessoa</th><th>Outra pessoa</th><th>Sobrenomes em comum</th><th>Onde e o que corrobora</th></tr></thead><tbody>' +
+      lista.map(indicioG).join('') + '</tbody></table></div>';
+  }
+  L.ordenarGrupos = function (gs) { return gs.slice().sort(function (a, b) { return (b.volume - a.volume) || (a.id < b.id ? -1 : 1); }); };
+  T.grupos = function () {
+    var gs = L.ordenarGrupos(D.grupos || []), cob = D.cobertura || {}, pf = D.por_faixa || {}, lf = D.laranjas_por_faixa || {};
+    var aberto = U.get('g') || '';
+    var h = painel('resumo-grupos', 'Empresas ligadas entre si', esc(D.aviso),
+      '<div class="grade g3">' + kpi('Grupos', L.int(gs.length), L.int(cob.empresas_em_grupos || 0) + ' empresas de ' + L.int(cob.empresas || 0) + ' com cadastro na Receita') +
+      kpi('Indícios de parentesco', L.int((pf.forte || 0) + (pf.medio || 0) + (pf.fraco || 0)), 'forte ' + L.int(pf.forte || 0) + ', médio ' + L.int(pf.medio || 0) + ', fraco ' + L.int(pf.fraco || 0), pf.forte ? 'ruim' : '') +
+      kpi('Possível laranja', L.int(D.total_laranjas || 0), 'forte ' + L.int(lf.forte || 0) + ', médio ' + L.int(lf.medio || 0) + ', fraco ' + L.int(lf.fraco || 0), lf.forte ? 'ruim' : '') + '</div>' +
+      '<p class="nota">A pessoa é o nome inteiro com os seis dígitos do meio do CPF que a Receita publica: dois homônimos com dígitos diferentes nunca viram a mesma pessoa. ' +
+      'Os valores são de 2024 a 2026. O recorte de secretaria não se aplica a esta tela: cada grupo mostra todos os órgãos que o pagam.</p>', { eyebrow: 'Contratação' });
+    h += painel('lista-grupos', 'Os grupos, do maior volume para o menor', 'Volume é o maior entre o que foi pago e o que foi contratado, para não somar duas vezes o mesmo dinheiro. Abra um grupo para ver as empresas, as ligações com as linhas de origem, os totais por ano e por fonte, quem paga e os sinais.',
+      gs.length ? '<div class="rola"><table class="t cartoes"><thead><tr><th>Grupo</th><th class="num">Empresas</th><th class="num">Pago</th><th class="num">Contratado</th><th>Sinais</th><th class="num">Parentesco</th></tr></thead><tbody>' +
+        gs.map(function (g) {
+          return '<tr><td data-r="Grupo"><a href="#g-' + esc(g.id) + '"><b>' + esc(g.nome) + '</b></a><br><span class="nota mono">' + esc(g.id) + '</span></td><td class="num" data-r="Empresas">' + g.n +
+            '</td><td class="num" data-r="Pago">' + num(g.pago) + '</td><td class="num" data-r="Contratado">' + num(g.contratado) + '</td><td data-r="Sinais">' +
+            (g.sinais.length ? selo('indicio', g.sinais.length + ' sinal(is)') : selo('ok', 'nenhum')) + '</td><td class="num" data-r="Parentesco">' + g.parentes.length + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : vazio('Nenhum grupo no banco', 'Nenhuma empresa com cadastro da Receita está ligada a outra por sócio, endereço, telefone ou correio em comum.'));
+    var anosT = ['2024', '2025', '2026'];
+    h += painel('detalhe-grupos', 'Cada grupo por dentro', '', gs.map(function (g) {
+      var fontes = {};
+      anosT.forEach(function (a) { Object.keys((g.anos || {})[a] || {}).forEach(function (f) { fontes[f] = 1; }); });
+      var nomes = {}; g.membros.forEach(function (m) { nomes[m.raiz] = m.razao; });
+      var corpo = '<div class="rola"><table class="t cartoes"><thead><tr><th>Empresa</th><th>Cadastro</th><th class="num">Capital</th><th class="num">Pago</th><th class="num">Contratado</th></tr></thead><tbody>' +
+        g.membros.map(function (m) {
+          return '<tr><td data-r="Empresa"><b>' + esc(m.razao) + '</b><br><span class="nota mono">' + esc(m.cnpjs.join(', ')) + '</span>' + linhasOrigem(m.l) + '</td><td data-r="Cadastro">' +
+            esc(m.situacao || '') + (m.desde ? ' desde ' + esc(L.data(m.desde)) : '') + (m.abertura ? '<br>Aberta em ' + esc(L.data(m.abertura)) : '') + '<br><span class="nota">' + esc(m.natureza || '') +
+            (m.endereco ? '; ' + esc(m.endereco) : '') + (m.telefone ? '; telefone ' + esc(m.telefone) : '') + (m.email ? '; ' + esc(m.email) : '') + '</span></td><td class="num" data-r="Capital">' +
+            (m.capital ? num(m.capital, 'brl') : '<span class="nd">sem dado</span>') + '</td><td class="num" data-r="Pago">' + num(m.pago) + '</td><td class="num" data-r="Contratado">' + num(m.contratado) + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+      corpo += '<h4>O que liga as empresas</h4><ul class="lista">' + g.ligacoes.map(function (x) {
+        return '<li>' + selo('azul', (D.titulos_ligacao || {})[x.tipo] || x.tipo) + ' ' + esc(x.texto) + '<details><summary class="nota">linhas de origem</summary>' + linhasOrigem(x.l) + '</details></li>';
+      }).join('') + '</ul>';
+      corpo += '<h4>Totais por ano e por fonte</h4><div class="rola"><table class="t"><thead><tr><th>Fonte</th>' + anosT.map(function (a) { return '<th class="num">' + a + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        Object.keys(fontes).map(function (f) {
+          return '<tr><td>' + esc((D.fontes_nome || {})[f] || f) + '</td>' + anosT.map(function (a) { var v = ((g.anos || {})[a] || {})[f]; return '<td class="num">' + (v ? num(v) : '') + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>';
+      corpo += '<h4>Para onde vai: quem paga o grupo e por quê</h4><div class="grade g2"><div><table class="t"><tbody>' + g.pagadores.map(function (p) {
+        return '<tr><td>' + esc(p[1]) + '<br><span class="nota">' + esc((D.fontes_nome || {})[p[0]] || p[0]) + '</span></td><td class="num">' + num(p[2]) + '</td></tr>';
+      }).join('') + '</tbody></table></div><div><table class="t"><tbody>' + g.objetos.map(function (o) {
+        return '<tr><td>' + esc(o[0]) + '</td><td class="num">' + num(o[1]) + '</td></tr>';
+      }).join('') + '</tbody></table></div></div><p class="nota">' + selo('cinza', 'sem fonte') + ' O que o grupo paga adiante (fornecedores, sócios, folha) não está em fonte nenhuma do banco.</p>';
+      if (g.sinais.length) {
+        corpo += '<h4>Sinais de fachada a conferir</h4><ul class="lista">' + g.sinais.map(function (s) {
+          return '<li>' + selo('indicio', s.titulo) + ' ' + esc(s.texto) + '<details><summary class="nota">linhas de origem</summary>' + linhasOrigem(s.l) + '</details></li>';
+        }).join('') + '</ul>';
+      }
+      if (g.parentes.length) corpo += '<h4>Sobrenomes em comum nas empresas do grupo</h4>' + tabelaIndicios(g.parentes.map(function (n) { return D.indicios[n]; }));
+      return '<details class="ficha media alerta" id="g-' + esc(g.id) + '"' + (aberto === g.id ? ' open' : '') + '><summary><h3>' + esc(g.nome) + '</h3><p class="meta"><span class="cod">' + esc(g.id) + '</span><span>' +
+        g.n + ' empresas</span><span>pago ' + num(g.pago) + '</span><span>contratado ' + num(g.contratado) + '</span></p></summary><div class="corpo"><div class="larga">' + corpo + '</div></div></details>';
+    }).join(''), { lamina: false });
+    var ind = D.indicios || [];
+    h += painel('parentesco', 'Sobrenomes em comum: indícios de parentesco a conferir', 'Entre sócios e administradores do mesmo grupo, de empresas que disputaram a mesma compra e entre eles e agentes públicos. O peso de cada sobrenome cai com a frequência dele entre ' +
+      L.int(cob.nomes || 0) + ' nomes de pessoa do banco; sobrenome comum sozinho nunca passa de 15 pontos. Sobrenome igual não prova parentesco.',
+      ind.length ? tabelaIndicios(ind) : '<p>' + selo('ok', 'nenhum') + ' Nenhum par com sobrenome de peso.</p>');
+    var lr = D.laranjas || [];
+    h += painel('laranjas', 'Possível laranja: a nota de cada sócio ou administrador', 'Soma o indício de parentesco mais forte da pessoa e os sinais da pessoa e das empresas dela. É um ponto de partida para conferir no contrato social, na Junta Comercial e no processo da compra, não uma conclusão.' +
+      (D.total_laranjas > lr.length ? ' Mostrando as ' + lr.length + ' maiores notas de ' + D.total_laranjas + '.' : ''),
+      lr.length ? '<div class="rola"><table class="t cartoes"><thead><tr><th>Nota</th><th>Pessoa</th><th>Empresas</th><th>Motivos e linhas de origem</th></tr></thead><tbody>' + lr.map(function (x) {
+        return '<tr><td data-r="Nota">' + selo(FAIXA_SELO[x.faixa], FAIXA_NOME[x.faixa] + ', ' + x.nota) + '</td><td data-r="Pessoa"><b>' + esc(x.nome) + '</b> <span class="mono nota">' + esc(x.doc) + '</span><br><span class="nota">' + esc(x.papel) +
+          '</span></td><td data-r="Empresas">' + x.empresas.map(esc).join('<br>') + '</td><td data-r="Motivos"><ul class="lista">' + x.motivos.map(function (m) {
+            return '<li>' + esc(m.t) + '<details><summary class="nota">linhas de origem</summary>' + linhasOrigem(m.l) + '</details></li>';
+          }).join('') + '</ul></td></tr>';
+      }).join('') + '</tbody></table></div>' : '<p>' + selo('ok', 'nenhuma') + ' Nenhuma pessoa com nota de possível laranja.</p>');
+    var rp = D.representacoes || [];
+    h += painel('representacoes', 'Quem representa os sócios', 'O representante legal que o quadro de sócios da Receita publica: o de sócio menor de idade, o procurador de sócio no exterior e o de sócio pessoa jurídica. É a única procuração aberta; a nomeada em cartório ou nos documentos da compra não está aqui.',
+      rp.length ? '<ul class="lista">' + rp.map(function (x) {
+        return '<li>' + selo('indicio', x.titulo) + ' ' + esc(x.texto) + '<details><summary class="nota">linhas de origem</summary>' + linhasOrigem(x.l) + '</details></li>';
+      }).join('') + '</ul>' : '<p>' + selo('ok', 'nenhum') + ' Nenhum indício de representação.</p>');
+    var ag = cob.agentes || {};
+    h += painel('limites', 'O que os dados não sustentam', 'Agentes públicos no cruzamento: ' + (Object.keys(ag).length ? Object.keys(ag).map(function (k) { return esc(k) + ' ' + L.int(ag[k]); }).join('; ') : 'nenhum') + '.',
+      '<ul class="lista">' + (D.limites || []).map(function (t) { return '<li>' + selo('cinza', 'limite') + ' ' + esc(t) + '</li>'; }).join('') + '</ul>');
+    return h;
+  };
+
   // --- Contas -------------------------------------------------------------------------------
   T.contas = function () {
     var ano = +S.c.slice(0, 4);

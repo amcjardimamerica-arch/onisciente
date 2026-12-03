@@ -1,0 +1,76 @@
+# Limiares dos grupos empresariais e dos indícios de parentesco (onisciente/conferencias/grupos.py).
+#
+# Pedidos da titular: 28/11/2026, "cruzamento de sócios e administradores de empresas com contratação pública
+# pra fazer um cruzamento de empresas fantasmas ou grupo empresarial para totalização de valores recebidos e
+# apuração de onde estão gastando"; 01/12/2026, "cruzamento de dados de sobrenomes de pessoas que indicam ser
+# parentes, permitindo avaliar a condição de laranja de administradores ou sócios de empresas".
+#
+# Tudo o que nasce daqui é indício a conferir, nunca conclusão: sobrenome igual não prova parentesco e grupo
+# ligado por endereço não prova sociedade de fato. Cada limiar tem o valor, a justificativa e a base. Mudar um
+# valor é mudar este arquivo (versionado), nunca o código.
+versao: "2026-12-03"
+
+limiares:
+  anos:
+    valor: [2024, 2025, 2026]
+    justificativa: >-
+      Só entram nos totais os valores de 2024, 2025 e 2026 (decisão da titular R-01); o que é mais antigo no
+      banco não é somado.
+    base: "Decisão da titular: só 2024, 2025 e 2026 (R-01, registrada pela frente do recorte)."
+  max_empresas_por_contato:
+    valor: 6
+    justificativa: >-
+      Telefone, correio eletrônico ou endereço (com o complemento) repetido em mais de seis empresas
+      diferentes é, em regra, o contato do escritório de contabilidade que registrou as empresas, não um
+      vínculo entre elas. Esse contato aparece no grupo como evidência, mas não une empresas sozinho.
+    base: "Técnica: os cadastros da Receita trazem o contato informado na abertura, muitas vezes o do contador."
+  fracao_capital_recebido:
+    valor: 0.10
+    justificativa: >-
+      Capital social abaixo de 10% do maior valor recebido num ano (pago ou contratado) é sinal de empresa sem
+      lastro para o volume que recebe, o mesmo corte que a lei admite para a qualificação econômica.
+    base: "Lei 14.133/2021, art. 69, § 4º (capital mínimo de até 10% do valor estimado)."
+  meses_empresa_recente:
+    valor: 12
+    justificativa: >-
+      Empresa aberta até doze meses antes do primeiro valor recebido no banco é sinal de empresa criada para
+      receber; o primeiro valor é o mais antigo de 2024 em diante, porque o banco só tem esses anos.
+    base: "Lei 14.133/2021, arts. 67, II e 69, I; tipologias de fraude (empresa recém-criada)."
+  meses_entrada_no_quadro:
+    valor: 6
+    justificativa: >-
+      Sócio ou administrador que entrou no quadro até seis meses antes do primeiro valor recebido pela empresa
+      pode ter sido posto para o contrato.
+    base: "Lei 12.846/2013, art. 5º, III (interposta pessoa)."
+  frequencia_comum:
+    valor: 0.004
+    justificativa: >-
+      O peso de um sobrenome cai com a frequência dele entre todos os nomes de pessoa do banco (sócios,
+      administradores, representantes, credores pessoa física, nomeados, vereadores e responsáveis julgados
+      pelo TCM). Sobrenome usado por 0,4% das pessoas ou mais (e no mínimo 10 pessoas) pesa zero; sobrenome
+      que só as duas pessoas comparadas têm pesa um.
+    base: "Técnica: peso pela raridade, logaritmo da razão entre a frequência comum e a frequência do sobrenome."
+  sobrenomes_comuns:
+    valor: [SILVA, SANTOS, OLIVEIRA, SOUZA, SOUSA, PEREIRA, LIMA, FERREIRA, COSTA, RODRIGUES, ALVES, GOMES, RIBEIRO,
+            MARTINS, CARVALHO, ARAUJO, ROCHA, ALMEIDA, NASCIMENTO, BARBOSA, MOREIRA, MELO, CARDOSO, TEIXEIRA, DIAS,
+            CASTRO, CAMPOS, FERNANDES, LOPES, MENDES, VIEIRA, SOARES, BATISTA, FREITAS, MACHADO, MARQUES, REIS,
+            JESUS, CRUZ, PINTO, MOURA, CAVALCANTE, NUNES, MONTEIRO, GONCALVES, RAMOS, CORREIA, CORREA, BORGES,
+            ANDRADE, PIRES, RESENDE, REZENDE, MACEDO, FARIA, MIRANDA, XAVIER, SANTANA, NOGUEIRA, AZEVEDO, CUNHA,
+            SANTO, SANTA, ESPIRITO, CRUZ, BRASIL, GOIAS]
+    justificativa: >-
+      Os sobrenomes mais frequentes do Brasil pesam no máximo 0,05, mesmo que no banco pareçam raros: dividir
+      Silva, Santos ou Oliveira não diz nada sobre parentesco. Santo, Santa e Espírito (de Espírito Santo, Santa
+      Cruz) e nomes de lugar (Brasil, Goiás) entram pelo mesmo motivo.
+    base: "Técnica: frequência nacional dos sobrenomes (IBGE, Censo 2022, nomes mais comuns)."
+  peso_minimo_agente:
+    valor: 0.35
+    justificativa: >-
+      Entre sócios e agentes públicos só se registra o cruzamento por sobrenome quando a soma dos pesos dos
+      sobrenomes em comum chega a 0,35: o universo é grande e sobrenome de peso baixo só traria ruído.
+    base: "Técnica."
+  faixas:
+    valor: {forte: 60, medio: 40, fraco: 20}
+    justificativa: >-
+      Faixas da nota (0 a 100) do indício de parentesco e da nota de possível laranja. Abaixo de 20 nada se
+      registra. Sobrenome comum sozinho nunca passa de 15.
+    base: "Técnica."

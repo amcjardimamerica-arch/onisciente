@@ -51,6 +51,8 @@ PAGINAS = (
     ("pisos", "Pisos e tetos", "Orçamento", "Os percentuais da Constituição e da LRF, pelo cálculo próprio"),
     ("tempo", "Previsto e realizado", "Orçamento", "Previsto e realizado desde 2024 e a projeção até o fim do PPA"),
     ("empresas", "Contratos e empresas", "Contratação", "Quem recebeu, quem administra e se podia contratar"),
+    ("grupos", "Grupos e parentesco", "Contratação",
+     "Empresas ligadas entre si, quanto cada grupo recebeu, de quem, e os sobrenomes em comum a conferir"),
     ("precos", "Preço e entrega", "Contratação", "Preço pago, entrega comprovada e conta prestada"),
     ("trilha", "Execução", "Liquidação e pagamento", "Em quais das nove etapas da despesa o dinheiro tem documento"),
     ("pessoal", "Pessoal", "Liquidação e pagamento", "A despesa com pessoal perto do limite e o que deixou de ser pago"),
