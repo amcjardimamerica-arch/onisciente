@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-03T14:02:38+00:00",
+ "rodada": "2026-12-03T15:19:47+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -107,7 +107,7 @@
    "falhas": 0,
    "tentativas": 1231,
    "http_429": 0,
-   "segundos": 966.1,
+   "segundos": 1027.2,
    "erros": {}
   },
   {
@@ -118,7 +118,7 @@
    "falhas": 0,
    "tentativas": 53,
    "http_429": 0,
-   "segundos": 96.2,
+   "segundos": 106.8,
    "erros": {}
   },
   {
@@ -178,15 +178,18 @@
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 16051,
-   "ok": 15923,
-   "falhas": 128,
-   "tentativas": 16013,
+   "chamadas": 16508,
+   "ok": 16444,
+   "falhas": 64,
+   "tentativas": 16599,
    "http_429": 0,
-   "segundos": 84074.2,
+   "segundos": 86979.9,
    "erros": {
-    "não tentado: 6 falhas de rede seguidas nesta fonte": 126,
-    "HTTP 503": 2
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-03T12:20:11.521105423-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-03T12:20:11.398984165-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-03T12:20:46.324802717-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-03T12:20:49.575875598-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-03T12:21:21.692846645-03:00\",\"status\":\"40": 1
    }
   },
   {
@@ -333,16 +336,13 @@
   {
    "motor": "transferegov",
    "nome": "Transferegov (transferências especiais e convênios)",
-   "chamadas": 13,
+   "chamadas": 1,
    "ok": 1,
-   "falhas": 12,
-   "tentativas": 19,
+   "falhas": 0,
+   "tentativas": 1,
    "http_429": 0,
-   "segundos": 223.8,
-   "erros": {
-    "HTTP 503": 6,
-    "não tentado: 6 falhas de rede seguidas nesta fonte": 6
-   }
+   "segundos": 3.8,
+   "erros": {}
   },
   {
    "motor": "transferencias",

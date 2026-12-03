@@ -48,6 +48,13 @@
       "ciclo_dias": 31,
       "ultimo_sucesso": "2026-12-03T11:22:59+00:00",
       "sha256": "e246c514b6a2bf4108a292edcaaaae8ef50f24df2ef588534e3046832eecf42f"
+    },
+    "agenda-precos": {
+      "ultima_tentativa": "2026-12-03T15:55:37+00:00",
+      "url": "agenda:precos",
+      "ciclo_dias": 7,
+      "ultimo_sucesso": "2026-12-03T15:55:37+00:00",
+      "sha256": null
     }
   }
 }
