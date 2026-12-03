@@ -2192,6 +2192,14 @@ MOTORES += (_pcomp.MOTOR,)
 TEMPO_DO_MOTOR[_pcomp.MOTOR] = _pcomp.TEMPO
 TABELAS_DO_MOTOR[_pcomp.MOTOR] = _pcomp.TABELAS_DO_MOTOR
 
+# Bloco 11: o IPCA mês a mês (IBGE e Banco Central), para a revisão geral anual, lacuna L20 do relatório de
+# 03/12/2026. Índice de referência: começa em janeiro do ano anterior ao primeiro exercício do escopo.
+from .coletores import ipca as _ipca  # noqa: E402
+ESQUEMA += _ipca.ESQUEMA
+MOTORES += (_ipca.MOTOR,)
+TEMPO_DO_MOTOR[_ipca.MOTOR] = _ipca.TEMPO
+TABELAS_DO_MOTOR[_ipca.MOTOR] = _ipca.TABELAS_DO_MOTOR
+
 
 def _motor_execucao(ctx, alvo) -> None:
     if not alvo.portal_despesa:
@@ -2277,6 +2285,7 @@ def rodar(desde: str, ate: str, *, motores=MOTORES, caminho=BANCO, hoje: date | 
     chamadas[_parq.MOTOR] = lambda: _parq.motor(ctx)
     chamadas[_folha.MOTOR] = lambda: _folha.motor(ctx)
     chamadas[_pcomp.MOTOR] = lambda: _pcomp.motor(ctx)
+    chamadas[_ipca.MOTOR] = lambda: _ipca.motor(ctx)
     for nome in motores:
         inicio = time.monotonic()
         if tempo_limitado:

@@ -590,17 +590,21 @@ regras:
   valor: 100.0
   unidade: '% da inflação do período, para todas as carreiras'
   base: índice concedido pela lei de revisão contra o IPCA do período
+  # Data-base do Executivo: 1º de maio (LC 335/2021, art. 78, citado pelas quatro leis de revisão; lido no Sileg
+  # pela sondagem h_bloco6b em 03/12/2026). A inflação do período é o IPCA dos doze meses até abril.
+  data_base_mes: 5
+  data_base_norma: LC 335/2021, art. 78
   revisoes:
-    2023: {indice: 4.18, lei: Lei 11.108/2023, excluidas: []}
-    2024: {indice: 3.69, lei: Lei 11.248/2024, excluidas: [Comurg, agentes de saúde, magistério]}
-    2025: {indice: 4.83, lei: Lei 11.479/2025, excluidas: [Comurg, agentes de saúde, magistério]}
-    2026: {indice: 4.26, lei: Lei 11.668/2026, excluidas: []}
+    2023: {indice: 4.18, lei: Lei 11.108/2023, excluidas: [], pago_desde: '2023-12-01'}
+    2024: {indice: 3.69, lei: Lei 11.248/2024, excluidas: [Comurg, agentes de saúde, magistério], pago_desde: '2024-09-01'}
+    2025: {indice: 4.83, lei: Lei 11.479/2025, excluidas: [Comurg, agentes de saúde, magistério], pago_desde: '2025-09-01'}
+    2026: {indice: 4.26, lei: Lei 11.668/2026, excluidas: [], pago_desde: '2026-07-01'}
   justificativa: >-
     A Constituição manda revisar na mesma data e sem distinção de índices: qualquer carreira de fora
     é distinção, e qualquer índice abaixo da inflação do período é perda. O limiar é a inflação
     inteira, para todos.
   base_do_limiar: CF, art. 37, X; Leis 11.108/2023, 11.248/2024, 11.479/2025 e 11.668/2026.
-  norma: CF, art. 37, X; Leis 11.108/2023, 11.248/2024, 11.479/2025 e 11.668/2026
+  norma: CF, art. 37, X; LC 335/2021, art. 78; Leis 11.108/2023, 11.248/2024, 11.479/2025 e 11.668/2026
   fonte_dado:
   - leis de revisão
   - IPCA

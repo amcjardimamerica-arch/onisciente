@@ -154,6 +154,8 @@ FICA: dict[str, str] = {
     "normas_procura": "procura da lei em vigor no Diário Oficial",
     "fontes": "situação das fontes, lida no escopo",
     "fontes_federais": "situação das fontes federais, lida no escopo",
+    "ipca_mensal": "índice de referência (IPCA): começa em janeiro do ano anterior ao escopo para medir a revisão "
+                   "geral de 2024 contra os doze meses que a antecedem; não é dado de execução",
 }
 
 # Os casos de fronteira: ficam no banco, contados e listados, até o usuário decidir.

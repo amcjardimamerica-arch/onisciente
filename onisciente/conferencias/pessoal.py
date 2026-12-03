@@ -23,6 +23,7 @@ from statistics import median
 
 from .. import escopo
 from .. import partes as _partes
+from ..coletores import ipca as _ipca
 from ..nucleo.ausencias import Ausencia
 from ..nucleo.custodia import Original
 from ..nucleo.indicios import Familia, emitir
@@ -331,12 +332,34 @@ def _aposentadorias(base: Base, meses: list[str], parte: Parte) -> None:
         parte.quadros.append(q)
 
 
+_MESES = ("dezembro", "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro",
+          "outubro", "novembro", "dezembro")
+
+
+def _mes_ano(dia: str) -> str:
+    return f"{_MESES[int(dia[5:7])]} de {dia[:4]}"
+
+
+def _meses_entre(inicio: str, fim: str) -> int:
+    a1, m1 = (int(x) for x in inicio.split("-"))
+    a2, m2 = (int(x) for x in fim.split("-"))
+    return (a2 - a1) * 12 + (m2 - m1)
+
+
 def _revisao(base: Base, parte: Parte) -> None:
     regra = base.mapa.regra("REVISAO-GERAL-ANUAL")
     revisoes = regra.get("revisoes") or {}
-    q = Quadro(4, "Revisão geral anual: índice e carreiras alcançadas",
-               "As leis de revisão do Executivo. A inflação do período entra quando o IPCA estiver no banco.",
-               ["Ano", "Lei", "Índice", "Carreiras de fora"],
+    mes_base = int(regra.get("data_base_mes") or 5)
+    norma_base = regra.get("data_base_norma") or "data-base"
+    # Lacuna L20 (03/12/2026): com o IPCA no banco, o índice de cada lei vai contra a inflação dos doze meses
+    # que antecedem a data-base (IBGE; o Banco Central é a segunda via).
+    serie = _ipca.serie(base.con) if base.tem("ipca_mensal") else {}
+    rotulo_ipca = f"IPCA 12 meses até {_MESES[mes_base - 1 or 12]}"
+    q = Quadro(4, "Revisão geral anual: índice, inflação e carreiras alcançadas",
+               (f"As leis de revisão do Executivo, contra o IPCA dos doze meses antes da data-base de 1º de "
+                f"{_MESES[mes_base]} ({norma_base}), pelo IBGE." if serie else
+                "As leis de revisão do Executivo. A inflação do período entra quando o IPCA estiver no banco."),
+               ["Ano", "Lei", "Índice", rotulo_ipca, "Pago desde", "Carreiras de fora"],
                regra=f"REVISAO-GERAL-ANUAL: {regra.get('justificativa', '')}")
     for ano in sorted(revisoes):
         # Escopo (decisão do usuário, 28/11/2026, R-01): revisão anterior a 2024 não entra.
@@ -344,18 +367,36 @@ def _revisao(base: Base, parte: Parte) -> None:
             continue
         r = revisoes[ano]
         excl = tuple(r.get("excluidas") or ())
-        q.linhas.append(Linha(str(ano), [r.get("lei", ""), pct(float(r["indice"]), 2), ", ".join(excl) or "nenhuma"],
-                              Selo.AZUL))
-        # Sem o IPCA no banco, a inflação não entra: só a distinção entre carreiras é conferida.
-        ficha = conferir_revisao_geral(RevisaoGeral(int(ano), float(r["indice"]), float(r["indice"]),
+        indice = float(r["indice"])
+        inflacao = _ipca.acumulado(serie, _ipca.mes_anterior(int(ano), mes_base)) if serie else None
+        pago = str(r.get("pago_desde") or "")
+        atraso = _meses_entre(f"{int(ano):04d}-{mes_base:02d}", pago[:7]) if pago else 0
+        perda = inflacao is not None and indice + 1e-9 < inflacao
+        selo = Selo.VERMELHO if (perda or excl) else (Selo.VERDE if inflacao is not None else Selo.AZUL)
+        q.linhas.append(Linha(str(ano), [r.get("lei", ""), pct(indice, 2),
+                                         pct(inflacao, 2) if inflacao is not None else "não está no banco",
+                                         _mes_ano(pago) if pago else "não informado", ", ".join(excl) or "nenhuma"],
+                              selo))
+        ficha = conferir_revisao_geral(RevisaoGeral(int(ano), indice, inflacao if inflacao is not None else indice,
                                                     r.get("lei", ""), excl))
         if ficha is not None:
-            # Uma via só (o texto da lei): a exclusão pode ter motivo próprio (piso da carreira, lei
-            # específica), então a ficha fica indiciária até a justificativa ser lida.
+            if atraso > 0:
+                ficha.como_esta = (ficha.como_esta.rstrip(".") + f"; paga a partir de {_mes_ano(pago)}, {atraso} "
+                                   f"{'mês' if atraso == 1 else 'meses'} depois da data-base de 1º de "
+                                   f"{_MESES[mes_base]} ({norma_base}).")
+            # Uma via para a distinção (o texto da lei: a exclusão pode ter motivo próprio, como o piso da
+            # carreira) e o STF não obriga a repor a inflação inteira (Tema 19): a ficha fica indiciária.
             ficha.verificacao = Verificacao.INDICIARIO
-            ficha.observacao = ("indício, não acusação; a comparação com o IPCA depende da série de inflação, "
+            ficha.observacao = ("indício, não acusação; a inflação é o IPCA do IBGE dos doze meses antes da "
+                                "data-base" if inflacao is not None else
+                                "indício, não acusação; a comparação com o IPCA depende da série de inflação, "
                                 "que não está no banco")
             parte.fichas.append(ficha)
+    if serie:
+        divergentes = _ipca.divergencias(base.con)
+        if divergentes:
+            q.notas.append("IBGE e Banco Central divergem em " + ", ".join(m for m, _, _ in divergentes[:6])
+                           + "; vale o IBGE, fonte oficial do índice.")
     if q.linhas:
         parte.quadros.append(q)
         parte.ausencias.append(Ausencia(

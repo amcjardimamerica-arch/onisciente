@@ -889,8 +889,8 @@
   bloco: Pessoal (família PES)
   requisito: Revisão geral anual
   situacao: parcial
-  evidencia: Regra REVISAO-GERAL-ANUAL; ficha PES-REVISAO indiciária e pedido das tabelas de vencimento
-  falta: O IPCA e as tabelas de vencimento não estão no banco; falta coletá-los para confirmar
+  evidencia: Regra REVISAO-GERAL-ANUAL com a data-base de 1º de maio (LC 335/2021, art. 78); motor ipca (IBGE e Banco Central) e o índice de cada lei contra o IPCA dos doze meses até abril; ficha PES-REVISAO indiciária e pedido das tabelas de vencimento
+  falta: As tabelas de vencimento de cada carreira não são publicadas; o IPCA entra no banco na próxima rodada mensal (motor ipca)
   trava: testes/test_conferencias_banco.py::test_revisao_geral_fica_indiciaria_e_pede_as_tabelas
 - id: 111
   bloco: Pessoal (família PES)
