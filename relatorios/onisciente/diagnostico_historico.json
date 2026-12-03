@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-03T00:16:19+00:00",
+ "rodada": "2026-12-03T13:29:17+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -78,12 +78,12 @@
   {
    "motor": "execucao_goiania",
    "nome": "Execução item a item no portal de Goiânia (TransWeb)",
-   "chamadas": 186,
-   "ok": 186,
+   "chamadas": 355,
+   "ok": 355,
    "falhas": 0,
-   "tentativas": 186,
+   "tentativas": 355,
    "http_429": 0,
-   "segundos": 200.9,
+   "segundos": 405.6,
    "erros": {}
   },
   {
@@ -113,17 +113,13 @@
   {
    "motor": "fns",
    "nome": "Fundo Nacional de Saúde (repasses fundo a fundo)",
-   "chamadas": 109,
-   "ok": 93,
-   "falhas": 16,
-   "tentativas": 125,
+   "chamadas": 53,
+   "ok": 53,
+   "falhas": 0,
+   "tentativas": 53,
    "http_429": 0,
-   "segundos": 677.1,
-   "erros": {
-    "URLError: [Errno -2] Name or service not known": 8,
-    "HTTP 400: <html><head><title>JBWEB000065: HTTP Status 400 - </title><style><!--H1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} H2 {font-family:Tahoma,Arial,sans-ser": 6,
-    "HTTP 404: <html><head><title>JBWEB000065: HTTP Status 404 - /recursos/repasse-dia/consolidado</title><style><!--H1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} H2 {": 2
-   }
+   "segundos": 96.2,
+   "erros": {}
   },
   {
    "motor": "fontes",

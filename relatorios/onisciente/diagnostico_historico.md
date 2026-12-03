@@ -1,6 +1,6 @@
 # Diagnóstico da coleta histórica (2024-01 a 2026-12)
 
-Rodada de 2026-12-03T00:16:19+00:00. Banco: `dados/onisciente/historico.db`.
+Rodada de 2026-12-03T13:29:17+00:00. Banco: `dados/onisciente/historico.db`.
 
 Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (ela respondeu e o dado não estava lá). As duas nunca se misturam.
 
@@ -11,10 +11,10 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Cadastro das empresas na Receita Federal (CNPJ e QSA) | 1355 | 1353 | 2 | 0 | 547.0 |
 | Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 2.0 |
 | Cota-parte do Estado (Secretaria da Economia de Goiás) | 6 | 6 | 0 | 0 | 41.6 |
-| Execução item a item no portal de Goiânia (TransWeb) | 186 | 186 | 0 | 0 | 200.9 |
+| Execução item a item no portal de Goiânia (TransWeb) | 355 | 355 | 0 | 0 | 405.6 |
 | Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 130.7 |
 | FNDE (liberações da educação) | 1231 | 1231 | 0 | 0 | 966.1 |
-| Fundo Nacional de Saúde (repasses fundo a fundo) | 109 | 93 | 16 | 0 | 677.1 |
+| Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 96.2 |
 | Portais e endereços configurados | 25 | 20 | 5 | 0 | 243.8 |
 | Impedimentos (CEPIM e inidôneos do TCU) | 5 | 1 | 4 | 0 | 2.9 |
 | Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.5 |
