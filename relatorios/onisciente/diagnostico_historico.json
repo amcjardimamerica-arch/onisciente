@@ -74,7 +74,7 @@
    "falhas": 0,
    "tentativas": 8,
    "http_429": 0,
-   "segundos": 49.6,
+   "segundos": 47.7,
    "erros": {}
   },
   {
@@ -96,7 +96,7 @@
    "falhas": 1,
    "tentativas": 4,
    "http_429": 0,
-   "segundos": 168.4,
+   "segundos": 167.2,
    "erros": {
     "planilha do ano não publicada na página do FNAS": 1
    }
@@ -133,12 +133,14 @@
    "chamadas": 25,
    "ok": 20,
    "falhas": 5,
-   "tentativas": 27,
+   "tentativas": 28,
    "http_429": 0,
-   "segundos": 253.3,
+   "segundos": 243.8,
    "erros": {
-    "HTTP 404": 3,
-    "TimeoutError: The read operation timed out": 2
+    "TimeoutError: The read operation timed out": 2,
+    "HTTP 404: The requested resource cannot be found.": 1,
+    "HTTP 404: <html><head><title>JBoss Web/7.2.0.Final-redhat-1 - JBWEB000064: Error report</title><style><!--H1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} H2 {font-f": 1,
+    "HTTP 404: {\"error_type\": \"NotFound\"}": 1
    }
   },
   {
@@ -158,12 +160,12 @@
   {
    "motor": "msc",
    "nome": "Matriz de Saldos Contábeis (SICONFI)",
-   "chamadas": 36,
-   "ok": 36,
+   "chamadas": 37,
+   "ok": 37,
    "falhas": 0,
-   "tentativas": 36,
+   "tentativas": 37,
    "http_429": 0,
-   "segundos": 61.6,
+   "segundos": 62.2,
    "erros": {}
   },
   {
@@ -229,7 +231,7 @@
    "falhas": 0,
    "tentativas": 33,
    "http_429": 0,
-   "segundos": 24.1,
+   "segundos": 31.7,
    "erros": {}
   },
   {
@@ -240,7 +242,7 @@
    "falhas": 2,
    "tentativas": 2,
    "http_429": 0,
-   "segundos": 1.2,
+   "segundos": 1.1,
    "erros": {
     "HTTP 404: <!DOCTYPE html> <html> <head>     <title>Azure Container App - Unavailable</title>     <style type=\"text/css\">         html {             height: 100%;             width: 100%;         }          #fea": 2
    }
@@ -284,9 +286,9 @@
    "chamadas": 23,
    "ok": 22,
    "falhas": 1,
-   "tentativas": 26,
+   "tentativas": 25,
    "http_429": 0,
-   "segundos": 185.4,
+   "segundos": 87.7,
    "erros": {
     "URLError: <urlopen error ftp error: error_perm('550 Failed to change directory.')>": 1
    }
@@ -294,12 +296,12 @@
   {
    "motor": "siops",
    "nome": "Demonstrativo da saúde (SIOPS)",
-   "chamadas": 25,
-   "ok": 25,
+   "chamadas": 24,
+   "ok": 24,
    "falhas": 0,
-   "tentativas": 25,
+   "tentativas": 24,
    "http_429": 0,
-   "segundos": 38.9,
+   "segundos": 35.7,
    "erros": {}
   },
   {
@@ -330,14 +332,12 @@
    "motor": "tesouro",
    "nome": "Transferências constitucionais (Tesouro)",
    "chamadas": 2,
-   "ok": 0,
-   "falhas": 2,
-   "tentativas": 8,
+   "ok": 2,
+   "falhas": 0,
+   "tentativas": 2,
    "http_429": 0,
-   "segundos": 248.0,
-   "erros": {
-    "URLError: [Errno 104] Connection reset by peer": 2
-   }
+   "segundos": 13.9,
+   "erros": {}
   },
   {
    "motor": "transferegov",
@@ -356,20 +356,19 @@
   {
    "motor": "transferencias",
    "nome": "Transferências federais (Portal da Transparência)",
-   "chamadas": 36,
-   "ok": 36,
+   "chamadas": 37,
+   "ok": 37,
    "falhas": 0,
-   "tentativas": 36,
+   "tentativas": 37,
    "http_429": 0,
-   "segundos": 39.8,
+   "segundos": 41.8,
    "erros": {}
   }
  ],
  "contagens": {
-  "siconfi_itens": 42807,
+  "siconfi_itens": 45076,
   "siconfi_periodos": {
-   "entregue": 29,
-   "no prazo": 1
+   "entregue": 30
   },
   "edicoes_diario": {
    "querido_diario": 313,
@@ -394,19 +393,19 @@
   },
   "siope_bimestres": {
    "homologado": 22,
-   "no_prazo": 1
+   "nao_entregue": 1
   },
   "transferencias_federais": [
-   36,
-   5963516140.09
+   37,
+   6153999798.3
   ],
   "msc_meses": [
    36,
    91647
   ],
   "transferencias_tesouro": [
-   0,
-   0.0
+   22,
+   173948584.36
   ]
  },
  "cobertura": {
@@ -711,14 +710,14 @@
   "2026-09": {
    "querido_diario": "✗",
    "sileg": "✓",
-   "rreo": "…",
+   "rreo": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-10": {
    "sileg": "✓",
    "querido_diario": "✓",
-   "rreo": "…",
+   "rreo": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
@@ -800,11 +799,25 @@
    "proposta": "Para os meses do ano corrente, usar o Portal da Transparência da União (transferências) como segunda via enquanto a planilha anual não sai."
   },
   {
-   "tipo": "melhoria",
+   "tipo": "lacuna",
    "motor": "siope",
-   "titulo": "Educação: 5º bimestre de 2026 ainda não publicado no SIOPE",
-   "detalhe": "O prazo de 30 dias depois do bimestre ainda corre.",
-   "proposta": "A próxima coleta confere de novo; passado o prazo, vira lacuna."
+   "titulo": "Educação: 5º bimestre de 2026 sem demonstrativo no SIOPE",
+   "detalhe": "O FNDE não tem o PDF do bimestre: o Município não transmitiu ou o FNDE ainda não publicou.",
+   "proposta": "Os pisos da educação e do FUNDEB do bimestre ficam com uma via só."
+  },
+  {
+   "tipo": "melhoria",
+   "motor": "msc",
+   "titulo": "Matriz de saldos contábeis ainda não enviada: 2026-11",
+   "detalhe": "O prazo (último dia do mês seguinte) ainda corre.",
+   "proposta": "A coleta mensal confere de novo; passado o prazo, vira lacuna."
+  },
+  {
+   "tipo": "melhoria",
+   "motor": "tesouro",
+   "titulo": "O Tesouro ainda não publicou 2026-11 a 2026-12",
+   "detalhe": "A planilha mensal das transferências constitucionais sai depois do mês.",
+   "proposta": "A coleta mensal confere de novo."
   },
   {
    "tipo": "falha",

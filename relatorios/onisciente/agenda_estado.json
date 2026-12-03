@@ -155,6 +155,62 @@
     ]
    },
    "ultimo_sucesso": "2026-12-01T01:47:19+00:00"
+  },
+  "mensal": {
+   "ultima_tentativa": "2026-12-03T11:22:58+00:00",
+   "inicio": "2026-12-03T11:15:16+00:00",
+   "ok": true,
+   "erro": null,
+   "resumo": {
+    "rodada": "mensal",
+    "quebrados": {},
+    "tempestividade": 0.625,
+    "grupos": [
+     {
+      "motores": [
+       "siconfi",
+       "siops",
+       "siope",
+       "fnas"
+      ],
+      "modo": "janela",
+      "janela": "2026-01 a 2026-12",
+      "rastreio": "4a21b1dc6cad9b51c55ff8e70d2ba14be5cce4991bb4849b727f75867a6240af",
+      "quebrados": {}
+     },
+     {
+      "motores": [
+       "msc",
+       "tesouro",
+       "transferencias",
+       "fontes"
+      ],
+      "modo": "janela",
+      "janela": "2026-10 a 2026-12",
+      "rastreio": "a1f8d7ef8f15dcb9b8433dd14d98539dda56e9bb41428240e5159819a73f963f",
+      "quebrados": {}
+     },
+     {
+      "motores": [
+       "economia_go"
+      ],
+      "modo": "janela",
+      "janela": "2026-10 a 2026-12",
+      "rastreio": "6acd1702a68b1769dc8f854cb4ac44f34b90811d0562ff53cce6e5cfda8ede4c",
+      "quebrados": {}
+     },
+     {
+      "motores": [
+       "cnpj"
+      ],
+      "modo": "janela",
+      "janela": "2026-12 a 2026-12",
+      "rastreio": "512b7c13da411f3f01650fef456802d584845529d6a8f9536992a49baad9e1a3",
+      "quebrados": {}
+     }
+    ]
+   },
+   "ultimo_sucesso": "2026-12-03T11:22:58+00:00"
   }
  }
 }
