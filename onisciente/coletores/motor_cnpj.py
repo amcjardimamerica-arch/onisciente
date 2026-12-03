@@ -178,7 +178,8 @@ def motor_impedimentos(ctx) -> dict:
     vistas: set = set()
     for pagina in range(PAGINAS_TCU):
         url = imp.url_tcu(pagina)
-        leitura = ctx.ler("impedimentos", f"tcu {pagina}", url, tempo=60)
+        leitura = ctx.ler("impedimentos", f"tcu {pagina}", url, tempo=60,
+                          formulario=imp.TCU_CORPO, cabecalhos=imp.TCU_CABECALHOS)
         if not leitura.ok:
             break
         try:

@@ -128,7 +128,7 @@ def pagina_tcu(conteudo: bytes | str) -> tuple[list[dict], bool]:
     except (TypeError, ValueError) as e:
         raise ValueError(f"não é JSON: {e}") from e
     itens = d if isinstance(d, list) else next(
-        (d[k] for k in ("items", "content", "data", "registros", "dados", "resultado", "responsaveis")
+        (d[k] for k in ("elementos", "items", "content", "data", "registros", "dados", "resultado", "responsaveis")
          if isinstance(d, dict) and isinstance(d.get(k), list)), None)
     if itens is None:
         raise ValueError("a resposta não traz a lista de inidôneos")
@@ -136,7 +136,7 @@ def pagina_tcu(conteudo: bytes | str) -> tuple[list[dict], bool]:
     for it in itens:
         if not isinstance(it, dict):
             continue
-        doc = so_cnpj(_chave(it, "cpfcnpj", "cnpjcpf", "cnpj", "cpf", "documento", "nudoc"))
+        doc = so_cnpj(_chave(it, "cpfcnpj", "cnpjcpf", "cnpj", "cpf", "documento", "nudoc", "numeroregistro"))
         nome = _norm(_chave(it, "nome", "razao", "responsavel"))
         if not doc and not nome:
             continue
@@ -154,6 +154,8 @@ def pagina_tcu(conteudo: bytes | str) -> tuple[list[dict], bool]:
             mais = True
         elif d.get("last") is False:
             mais = True
+        elif isinstance(d.get("paginaAtual"), int) and isinstance(d.get("totalPaginas"), int):
+            mais = d["paginaAtual"] < d["totalPaginas"]          # a lista do TCU conta a partir de 1
         else:
             pag, tot = d.get("number", d.get("pagina")), d.get("totalPages", d.get("totalPaginas"))
             if isinstance(pag, int) and isinstance(tot, int):
@@ -161,8 +163,17 @@ def pagina_tcu(conteudo: bytes | str) -> tuple[list[dict], bool]:
     return saida, mais
 
 
+# 03/12/2026 (bloco 5, lacuna L14): o pacote da página da lista (assets/index-BYlpM_Uj.js) mostrou o pedido que ela
+# faz: POST com corpo JSON (o filtro; vazio = todos) e a paginação na query, ``paginaAtual`` a partir de 1. O GET de
+# antes respondia 405. A resposta traz ``totalPaginas``, ``paginaAtual`` e ``elementos`` (sondagem f_tcu3).
+TCU_CORPO = "{}"
+TCU_CABECALHOS = {"Content-Type": "application/json", "Accept": "application/json, text/plain, */*",
+                  "Referer": TCU_LISTA}
+
+
 def url_tcu(pagina: int, tamanho: int = 500) -> str:
-    return f"{TCU_INIDONEOS}?pagina={pagina}&tamanhoPagina={tamanho}&page={pagina}&size={tamanho}"
+    """A página ``pagina`` (a partir de 0, como o laço do motor) no endereço que a fonte usa (a partir de 1)."""
+    return f"{TCU_INIDONEOS}?paginaAtual={pagina + 1}&tamanhoPagina={tamanho}"
 
 
 def preparar(con) -> None:

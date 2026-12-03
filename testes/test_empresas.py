@@ -551,3 +551,31 @@ def test_sancoes_sem_linhas_sao_nao_conferidas_e_nunca_empresa_limpa(banco, tmp_
     assert len(f) == 1 and f[0].verificacao is Verificacao.INCONCLUSIVO
     assert "ausência de dado" in f[0].como_esta and "HTTP 403" in f[0].como_esta
     assert "não conferidos" in empresas.pagina(c) and "não conferidos" in empresas.secao_parecer(c, "2025-06")
+
+
+def test_lista_de_inidoneos_do_tcu_pela_resposta_real_por_post(tmp_path):
+    """Bloco 5 (lacuna L14, 03/12/2026): a lista pública do TCU só responde a POST com corpo JSON e conta as
+    páginas a partir de 1 (o GET dava 405). A página é a resposta real da sondagem f_tcu3 (5 de 123 registros,
+    25 páginas de 5); o documento vem em ``numeroRegistro`` e as datas no formato dd/mm/aaaa."""
+    real = (DADOS / "tcu_inidoneos_real_pagina1.json").read_bytes()
+    linhas, mais = imp.pagina_tcu(real)
+    assert len(linhas) == 5 and mais is True
+    primeira = linhas[0]
+    assert primeira["cnpj_cpf"] == "30139983000102" and primeira["processo"] == "011.773/2022-7"
+    assert (primeira["inicio"], primeira["fim"]) == ("2025-02-01", "2028-02-01")
+    assert imp.url_tcu(0) == imp.TCU_INIDONEOS + "?paginaAtual=1&tamanhoPagina=500"
+    pedidos = []
+
+    def ler(url, formulario=None, cabecalhos=None, **_):
+        pedidos.append((url, formulario, (cabecalhos or {}).get("Content-Type")))
+        if "responsaveis-inidoneos" in url:
+            return base.Leitura(True, url, real, http=200)
+        return base.Leitura(False, url, b"", http=404, erro="HTTP 404")
+
+    b = historico.Banco(tmp_path / "h.db")
+    ctx = historico.Contexto(b, ["2026-12"], date(2026, 12, 3), ler_url=ler, dormir=lambda s: None, pausa=0)
+    r = motor_cnpj.motor_impedimentos(ctx)
+    tcu = [p for p in pedidos if "responsaveis-inidoneos" in p[0]]
+    assert tcu[0] == (imp.TCU_INIDONEOS + "?paginaAtual=1&tamanhoPagina=500", "{}", "application/json")
+    assert r["tcu"] == {"linhas": 5}
+    assert b.consultar("SELECT metodo FROM coletas WHERE motor = 'impedimentos' AND alvo = 'tcu 0'") == [("POST",)]
