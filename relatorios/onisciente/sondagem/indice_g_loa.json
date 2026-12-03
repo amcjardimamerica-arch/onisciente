@@ -1,0 +1,16 @@
+{
+ "quando": "2026-12-03T16:40:50+00:00",
+ "leituras": [
+  {
+   "fonte": "g_loa",
+   "url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260109_000011590.html",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 776733,
+   "arquivo": "g_loa__www-goiania-go-gov-br-html-gabinete-civil-sileg-dados-legis-2026-lo-20-5eca9f80.txt",
+   "segundos": 1.3
+  }
+ ]
+}
