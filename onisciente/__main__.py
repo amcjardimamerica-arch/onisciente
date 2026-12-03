@@ -375,9 +375,17 @@ def _imprimir_verificacao(v: dict) -> None:
         print(f"  raiz de Merkle da rodada:        {u.get('raiz')}")
     print("  cadeia: " + ("confere" if c["ok"] else "NÃO CONFERE"))
     ret = c.get("retiradas") or {}
-    if ret.get("total"):
+    devolvidas = (c.get("devolvidas") or {}).get("total") or 0
+    if ret.get("total") and devolvidas >= ret["total"] and not ret.get("por_rodada_do_selo"):
+        # Decisão do usuário P-01 (28/11/2026): a máscara foi revogada e a restauração da fonte devolveu cada hash
+        # retirado. As marcas ficam na cadeia como histórico; nenhuma folha falta, então o motivo antigo ("retirado
+        # por privacidade ... máscara") não é repetido como se valesse hoje.
+        rodadas = ", ".join(str(r) for r in (ret.get("por_rodada_que_retirou") or {}))
+        print(f"  máscara revogada (P-01): as {ret['total']} folhas que as rodadas {rodadas} retiraram foram todas "
+              f"devolvidas pela restauração da fonte ({devolvidas}); nenhuma folha falta")
+    elif ret.get("total"):
         print(f"  folhas retiradas por privacidade: {ret['total']} (o hash saiu, ficou a marca; a raiz da tabela "
-              "que perdeu folhas vale pelo hash da rodada)")
+              f"que perdeu folhas vale pelo hash da rodada); devolvidas pela restauração da fonte: {devolvidas}")
         for rid, d in (ret.get("por_rodada_que_retirou") or {}).items():
             tabelas = ", ".join(f"{t} {n}" for t, n in (d.get("por_tabela") or {}).items())
             print(f"    retiradas pela rodada {rid}: {d.get('total')} ({tabelas})")
