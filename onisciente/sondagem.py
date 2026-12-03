@@ -521,6 +521,14 @@ CANDIDATOS: dict[str, list[str]] = {
     # fonte antiga de três dígitos ao lado da destinação nova da STN.
     # Lacuna L7 (bloco 3): a lista de documentos de cada contratação no PNCP (edital, termo de referência,
     # estudo técnico, aviso de contratação direta) e um documento baixado, para o motor dos documentos da compra.
+    # Lacuna L19 (bloco 4): o relatório do controle interno (Controladoria Geral do Município) e o que a página dela
+    # publica, para o motor do controle interno.
+    "g_cgm": [
+        "https://www.goiania.go.gov.br/secretaria/controladoria-geral-do-municipio/",
+        "https://www.goiania.go.gov.br/sing_transparencia/",
+        "https://www.goiania.go.gov.br/sing_transparencia/prestacao-de-contas/",
+        "https://www.goiania.go.gov.br/sing_transparencia/controle-interno/",
+    ],
     "p_compras_docs": [
         "https://pncp.gov.br/api/pncp/v1/orgaos/02371916000183/compras/2026/49/arquivos",
         "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2026/10/arquivos",
