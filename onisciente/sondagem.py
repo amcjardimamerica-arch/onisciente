@@ -538,6 +538,9 @@ CANDIDATOS: dict[str, list[str]] = {
     # não aparece entre os 21 documentos de cada ano; o sumário diz se ele integra a prestação de contas).
     "g_sumario": ["https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8319856.pdf", "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8319889.pdf",
                   "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877777.pdf", "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877800.pdf"],
+    # Os três contratos do PNCP que ainda têm ***.NNN.NNN-** depois da releitura de 03/12/2026: a máscara é
+    # da fonte (o PNCP publica assim) ou do sistema? A resposta da própria API decide (P-01).
+    "p_mascara": ["https://pncp.gov.br/api/pncp/v1/orgaos/04973965000111/contratos/2024/1", "https://pncp.gov.br/api/pncp/v1/orgaos/04973965000111/contratos/2023/1", "https://pncp.gov.br/api/pncp/v1/orgaos/04973965000111/contratos/2023/16"],
     "p_compras_docs": [
         "https://pncp.gov.br/api/pncp/v1/orgaos/02371916000183/compras/2026/49/arquivos",
         "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2026/10/arquivos",
