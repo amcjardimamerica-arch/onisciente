@@ -48,4 +48,57 @@ o ramo `onis-l-licitacao` (cabeça de integração `b478867`) e o banco real `da
 
 ## 3. O que esta frente construiu
 
-Ver a seção final, preenchida ao fim do trabalho.
+**Módulo** `onisciente/conferencias/licitacao.py`, ligado a `compras.conferir` (os achados entram na mesma lista,
+nas mesmas fichas e no selo, dimensões 8 e 9). Classifica cada contratação do PNCP e cada empenho do portal pela
+modalidade que a própria fonte declara (pregão, concorrência, concurso, leilão, diálogo competitivo, dispensa,
+inexigibilidade, credenciamento, e as extintas convite, tomada de preços e RDC) e pelo regime legal: no PNCP pelo
+amparo; no portal pelo ano do processo (até 2020, Lei 8.666/1993 ou Lei 10.520/2002; de 2021 a 2023, transição; de
+2024 em diante, Lei 14.133/2021). O contrato herda a modalidade da contratação de que nasceu. Escopo: de 2024 em
+diante (decisão R-01; o módulo `escopo` é lido quando existir).
+
+**Tela** `licitacao.html` ("Licitação e modalidade", grupo Contratação do menu, um clique do início; tema da etapa
+Contratação na página inicial): quadro por modalidade e regime (PNCP e portal), por órgão, por regime legal, amparos,
+alertas por tipo e contratos publicados fora do prazo, com seletor de ano. Cada valor abre a leitura de origem
+(coleta do PNCP ou linha do portal) com o hash.
+
+**Mapa legal**: regras `PUBLICACAO-PNCP` (prazo de 20 e 10 dias úteis, lido pela conferência), `MODALIDADE-REGIME`
+e `AMPARO-DIRETA`.
+
+**Alertas** (indício, nunca acusação; ficha com como deveria ser, norma, providência e prova), no banco real de
+03/12/2026, 2024 a 2026:
+
+| Código | Alerta | 2024 | 2025 | 2026 | Total | Valor |
+|---|---|---:|---:|---:|---:|---:|
+| PRC-LIC01 | Despesa sem licitação nem contratação direta publicada | 4 | 34 | 36 | 74 | R$ 60.949.953,58 |
+| PRC-LIC02 | Licitação declarada no portal e não publicada no PNCP | 8 | 9 | 38 | 55 | R$ 148.598.840,34 |
+| PRC-LIC03 | Contrato pago e não publicado no PNCP | 0 | 4 | 33 | 37 | R$ 42.640.589,26 pagos |
+| PRC-LIC04 | Contratos publicados no PNCP depois do prazo (por órgão e mês; 1.156 contratos) | 14 | 17 | 52 | 83 | R$ 1.504.554.406,21 |
+| PRC-LIC05 | Amparo fora das hipóteses (Lei 13.303/2016 no IMAS) | 0 | 0 | 1 | 1 | R$ 2.049.543,36 |
+| PRC-LIC06 | Amparo da contratação direta não publicado | 0 | 0 | 0 | 0 | |
+| PRC-LIC07 | Contratação pela lei de calamidade (Lei 14.981/2024) | 0 | 0 | 3 | 3 | R$ 113.286,92 |
+| PRC-LIC08 | Dispensa por licitação deserta sem a licitação anterior | 0 | 1 | 29 | 30 | R$ 112.180.345,05 |
+| PRC-LIC09 | Inexigibilidade de objeto que o Município licita | 3 | 0 | 6 | 9 | R$ 17.811.486,80 |
+| PRC-FRAC02 | Fracionamento nas dispensas do portal | 0 | 5 | 12 | 17 | R$ 1.873.103,26 |
+| PRC-LIC10 | Modalidade extinta em processo de 2024 em diante | 0 | 0 | 1 | 1 | R$ 5.000,00 |
+| PRC-LIC11 | Pregão para obra | 0 | 0 | 0 | 0 | |
+| PRC-LIC12 | Indenização a fornecedor sem contrato vigente | 0 | 2 | 11 | 13 | R$ 40.081.029,98 |
+
+**Travas**: `testes/test_licitacao.py` (19 testes: fixtures para cada alerta, a classificação, o calendário, o quadro,
+a tela a dois cliques, o mapa legal, a proposta de requisitos e um teste no banco real, pulado sem ele).
+**Requisitos**: `config/requisitos_propostas/l-licitacao.yml` (itens 250 a 262).
+
+**O que os dados ainda não sustentam**
+
+* O PNCP é lido em quatro modalidades (`historico.py`, linhas 72 a 77); concurso, leilão, diálogo competitivo,
+  credenciamento e as presenciais não entram, e 65 contratos de 2024 em diante apontam para contratação fora do
+  banco (sem ela não se sabe o prazo do art. 94).
+* O banco guarda só o mês da publicação do contrato (`historico._pncp_contratos`): o atraso medido é o menor
+  possível. O edital e a data de abertura da contratação não são guardados: a "contratação sem edital" fica de fora.
+* O portal não diz o inciso da dispensa: a dispensa que sozinha passa do limite não entra no fracionamento.
+* 12 dos 29 órgãos do portal não casam com um CNPJ do PNCP (a Educação paga pelo fundo, a Assistência por outra
+  pasta): para eles o cruzamento procura o fornecedor em qualquer órgão, e o recorte por secretaria não os mostra.
+* Ficam fora da conferência e contados na cobertura: processo anterior a 2024 (4.131 empenhos), energia, água e
+  esgoto (400), convênios e repasses (1.200), dispensas sem o ramo do objeto (508).
+* Valores como a fonte publica (decisão P-01): uma inexigibilidade de postagem da Secretaria de Finanças aparece no
+  PNCP homologada em R$ 6.286.800.000,00, e uma dispensa de limpeza urbana da Infraestrutura em R$ 7,26 bilhões; o
+  quadro mostra os valores sem corrigi-los.

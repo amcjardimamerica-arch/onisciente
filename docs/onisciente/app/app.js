@@ -1015,6 +1015,112 @@
     return out + '</svg>';
   }
 
+  // --- Licitação e modalidade (pedido da titular de 01/12/2026) -------------------------------
+  var anoLic = '', tipoLic = '';
+  T.licitacao = function () {
+    var anos = D.anos || [];
+    var ano = anoLic || (anos.indexOf(+S.c.slice(0, 4)) >= 0 ? String(+S.c.slice(0, 4)) : (anos.length ? String(anos[anos.length - 1]) : ''));
+    if (anoLic === '' && !ano) ano = 'todos';
+    function noRecorte(ano_, orgao) { return (ano === 'todos' || String(ano_) === ano) && (!S.s || orgao === S.s); }
+    function soma(lista, i) {
+      var t = 0, f = null; lista.forEach(function (x) { if (x[i]) { t += x[i].v; f = f || x[i].f; } });
+      return f ? { v: t, f: f } : null;
+    }
+    var pncp = D.pncp.filter(function (x) { return noRecorte(x[0], x[1]); });
+    var portal = D.portal.filter(function (x) { return noRecorte(x[0], x[1]); });
+    var ordem = D.ordem || [];
+    var porMod = {};
+    ordem.forEach(function (m) { porMod[m] = { p: [], e: [], regimes: {} }; });
+    pncp.forEach(function (x) { (porMod[x[3]] = porMod[x[3]] || { p: [], e: [], regimes: {} }).p.push(x); porMod[x[3]].regimes[x[4]] = 1; });
+    portal.forEach(function (x) { (porMod[x[3]] = porMod[x[3]] || { p: [], e: [], regimes: {} }).e.push(x); porMod[x[3]].regimes[x[4]] = 1; });
+    var mods = Object.keys(porMod).filter(function (m) { return porMod[m].p.length || porMod[m].e.length; });
+    var contr = pncp.reduce(function (t, x) { return t + x[5]; }, 0), contrDiretas = pncp.filter(function (x) { return D.diretas.indexOf(x[3]) >= 0; }).reduce(function (t, x) { return t + x[5]; }, 0);
+    var vLic = soma(portal.filter(function (x) { return D.licitacoes.indexOf(x[3]) >= 0; }), 6);
+    var vDir = soma(portal.filter(function (x) { return D.diretas.indexOf(x[3]) >= 0; }), 6);
+    var achados = D.achados.filter(function (a) { return (ano === 'todos' || a[4].slice(0, 4) === ano) && (!S.s || a[1] === S.s); });
+    var seletor = '<label class="filtros"><span class="sr">Ano</span><select id="ano-lic">' + anos.map(function (a) { return '<option value="' + a + '"' + (String(a) === ano ? ' selected' : '') + '>' + a + '</option>'; }).join('') +
+      '<option value="todos"' + (ano === 'todos' ? ' selected' : '') + '>' + (anos.length ? anos[0] + ' a ' + anos[anos.length - 1] : 'todos os anos') + '</option></select></label>';
+    var rotAno = ano === 'todos' ? (anos.length ? 'de ' + anos[0] + ' a ' + anos[anos.length - 1] : '') : 'em ' + ano;
+    var h = painel('modalidades', 'Por qual modalidade o Município contratou', 'Cada contratação publicada no PNCP e cada empenho do portal da transparência ' + esc(rotAno) + (S.s ? ' em ' + esc(nomeSec(S.s)) : ' no Município') +
+      ', pela modalidade que a própria fonte declara e pelo regime legal: a Lei 14.133/2021 ou as leis revogadas em 30/12/2023, cujos contratos continuam. O escopo começa em ' + esc(D.desde) + '.',
+      '<div class="grade gk">' +
+      kpi('Contratações no PNCP', L.int(contr), contr ? L.int(contrDiretas) + ' sem licitação (dispensa, inexigibilidade e credenciamento)' : 'nenhuma no recorte') +
+      kpi('Empenhado com licitação', vLic ? num(vLic) : '<span class="nd">sem dado</span>', 'pregão, concorrência e as demais licitações, no portal') +
+      kpi('Empenhado sem licitação', vDir ? num(vDir) : '<span class="nd">sem dado</span>', 'dispensa e inexigibilidade declaradas no portal', vDir && vLic && vDir.v > vLic.v ? 'ruim' : '') +
+      kpi('Alertas de licitação', L.int(achados.length), 'indícios, nunca acusação; cada um com a prova', achados.length ? 'ruim' : 'bom') + '</div>' +
+      '<div class="rola"><table class="t cartoes"><thead><tr><th>Modalidade e regime</th><th class="num">Contratações no PNCP</th><th class="num">Valor</th><th class="num">Contratos assinados</th><th class="num">Valor dos contratos</th><th class="num">Empenhos no portal</th><th class="num">Empenhado</th></tr></thead><tbody>' +
+      mods.map(function (m) {
+        var x = porMod[m], np = x.p.reduce(function (t, y) { return t + y[5]; }, 0), nc = x.p.reduce(function (t, y) { return t + y[7]; }, 0), ne = x.e.reduce(function (t, y) { return t + y[5]; }, 0);
+        var extinta = D.extintas.indexOf(m) >= 0;
+        return '<tr><td data-r="Modalidade"><b>' + esc(m) + '</b>' + (extinta ? ' ' + selo('indicio', 'modalidade extinta') : '') + '<br><span class="nota">' + esc((D.na_lei || {})[m] || '') + '</span><br><span class="nota">' + Object.keys(x.regimes).map(esc).join('; ') + '</span></td>' +
+          '<td class="num" data-r="Contratações">' + L.int(np) + '</td><td class="num" data-r="Valor">' + num(soma(x.p, 6)) + '</td><td class="num" data-r="Contratos">' + L.int(nc) + '</td><td class="num" data-r="Valor dos contratos">' + num(soma(x.p, 8)) +
+          '</td><td class="num" data-r="Empenhos">' + L.int(ne) + '</td><td class="num" data-r="Empenhado">' + num(soma(x.e, 6)) + '</td></tr>';
+      }).join('') + '</tbody></table></div><p class="nota">O PNCP mostra o que foi publicado como contratação (o valor homologado; sem ele, o estimado). O portal mostra o que foi empenhado, já sem as anulações, com a modalidade e o processo que o empenho declara. As duas fontes não somam: são duas vistas da mesma despesa.</p>',
+      { eyebrow: 'Contratação', direita: seletor });
+    // por órgão
+    var orgaos = {};
+    portal.forEach(function (x) {
+      var k = x[2]; var o = orgaos[k] = orgaos[k] || { nome: x[2], cnpj: x[1], lic: [], dir: [], out: [] };
+      (D.licitacoes.indexOf(x[3]) >= 0 ? o.lic : D.diretas.indexOf(x[3]) >= 0 ? o.dir : o.out).push(x);
+    });
+    var lo = Object.keys(orgaos).map(function (k) { var o = orgaos[k]; o.vl = soma(o.lic, 6); o.vd = soma(o.dir, 6); o.vo = soma(o.out, 6); return o; })
+      .sort(function (a, b) { return ((b.vd ? b.vd.v : 0) - (a.vd ? a.vd.v : 0)); });
+    h += painel('orgaos', 'Licitação e contratação direta por órgão', 'O empenhado de cada órgão pela modalidade declarada no portal ' + esc(rotAno) + '. "Outros" são convênios, ajustes e a despesa que não nasce de contratação (pessoal, dívida, transferências).',
+      lo.length ? '<div class="rola"><table class="t cartoes"><thead><tr><th>Órgão</th><th class="num">Com licitação</th><th class="num">Sem licitação</th><th class="num">Parte sem licitação</th><th class="num">Outros</th></tr></thead><tbody>' +
+        lo.slice(0, 60).map(function (o) {
+          var vl = o.vl ? o.vl.v : 0, vd = o.vd ? o.vd.v : 0;
+          return '<tr><td data-r="Órgão">' + esc(o.nome) + '</td><td class="num" data-r="Com licitação">' + num(o.vl) + '</td><td class="num" data-r="Sem licitação">' + num(o.vd) + '</td><td class="num" data-r="Parte sem licitação">' + (vl + vd > 0 ? L.pct(100 * vd / (vl + vd)) : '<span class="nd">sem dado</span>') + '</td><td class="num" data-r="Outros">' + num(o.vo) + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : vazio('Sem empenhos do portal no recorte', 'O portal da transparência ainda não trouxe empenhos com a modalidade para este recorte.'));
+    // regimes
+    var reg = {};
+    portal.forEach(function (x) { (reg[x[4]] = reg[x[4]] || []).push(x); });
+    h += painel('regimes', 'Em qual lei: Lei 14.133/2021 ou as leis revogadas', 'O regime de cada empenho pelo ano do processo que ele declara: processo até 2020, Lei 8.666/1993 (e Lei 10.520/2002 no pregão); de 2021 a 2023, a transição; de 2024 em diante, só a Lei 14.133/2021.',
+      '<div class="rola"><table class="t"><thead><tr><th>Regime</th><th class="num">Empenhos</th><th class="num">Empenhado</th></tr></thead><tbody>' +
+      Object.keys(reg).sort().map(function (r) {
+        return '<tr><td>' + esc(r) + (/extinta/.test(r) ? ' ' + selo('indicio', 'indício') : '') + '</td><td class="num">' + L.int(reg[r].reduce(function (t, y) { return t + y[5]; }, 0)) + '</td><td class="num">' + num(soma(reg[r], 6)) + '</td></tr>';
+      }).join('') + '</tbody></table></div>', { lamina: false });
+    // amparos
+    var amp = D.amparos.filter(function (x) { return ano === 'todos' || String(x[0]) === ano; });
+    h += painel('amparos', 'O amparo legal de cada contratação', 'O fundamento que o PNCP publica para cada contratação ' + esc(rotAno) + ' (o recorte de secretaria não se aplica a este quadro). Fora das hipóteses da modalidade vira alerta.',
+      amp.length ? '<div class="rola"><table class="t cartoes"><thead><tr><th>Amparo</th><th>Modalidade</th><th class="num">Contratações</th><th class="num">Valor</th></tr></thead><tbody>' +
+        amp.slice(0, 80).map(function (x) {
+          return '<tr><td data-r="Amparo">' + esc(x[2]) + (x[5] ? '' : ' ' + selo('indicio', 'fora da modalidade')) + (x[0] && ano === 'todos' ? ' <span class="nota">' + esc(x[0]) + '</span>' : '') + '</td><td data-r="Modalidade">' + esc(x[1]) + '</td><td class="num" data-r="Contratações">' + L.int(x[3]) + '</td><td class="num" data-r="Valor">' + num(x[4]) + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : '<p class="sub">' + selo('cinza', 'sem leitura') + ' Nenhum amparo lido para o recorte.</p>', { lamina: false });
+    // alertas
+    var tipos = {}; achados.forEach(function (a) { tipos[a[0]] = (tipos[a[0]] || 0) + 1; });
+    var lista = achados.filter(function (a) { return !tipoLic || a[0] === tipoLic; });
+    h += painel('alertas', 'Onde a licitação não fecha', achados.length + ' alerta(s) ' + esc(rotAno) + '. Cada um é um indício para pedir o documento, nunca uma acusação: o valor abre a leitura em que ele se apoia, com o hash.',
+      '<div class="grade g3">' + Object.keys(D.titulos).map(function (t) {
+        return '<button type="button" class="kpi' + (tipos[t] ? ' ruim' : ' bom') + (tipoLic === t ? ' marcada' : '') + '" data-tipo-lic="' + esc(t) + '"><span class="rot">' + esc(D.titulos[t]) + '</span><span class="val">' + L.int(tipos[t] || 0) + '</span></button>';
+      }).join('') + '</div>' +
+      (lista.length ? '<div class="rola"><table class="t cartoes"><thead><tr><th>Alerta</th><th class="num">Valor</th><th>Mês</th></tr></thead><tbody>' +
+        lista.slice(0, 60).map(function (a) {
+          return '<tr><td data-r="Alerta"><b>' + esc(D.titulos[a[0]] || a[0]) + '</b>: ' + esc(a[5]) + '<br><span class="nota">' + esc(a[2] || nomeSec(a[1])) + '</span></td><td class="num" data-r="Valor">' + num(a[6], 'brl') + (a[7] ? '<br><span class="nota">limite ' + num(a[7], 'brl') + '</span>' : '') + '</td><td data-r="Mês">' + esc(L.mesCurto(a[4])) + '</td></tr>';
+        }).join('') + '</tbody></table></div>' + (lista.length > 60 ? '<p class="nota">Mostrando 60 de ' + lista.length + '; todos estão em <a href="' + link('indicios', { tema: 'licitacao' }) + '">Indícios</a>.</p>' : '')
+        : '<p>' + selo('ok', 'sem alerta') + ' Nenhum alerta deste tipo no recorte.</p>'));
+    // atrasos
+    var atr = D.atrasos.filter(function (x) { return (ano === 'todos' || x[6].slice(0, 4) === ano) && (!S.s || x[1] === S.s); });
+    h += painel('publicacao', 'Contratos publicados no PNCP depois do prazo', 'A Lei 14.133/2021, art. 94, dá 20 dias úteis da assinatura para publicar o contrato da licitação e 10 o da contratação direta; antes disso ele não tem eficácia. O banco guarda o mês da publicação: o atraso mostrado é o menor possível. ' + L.int(D.total_atrasos) + ' contrato(s) no período lido.',
+      atr.length ? '<div class="rola"><table class="t cartoes"><thead><tr><th>Contrato</th><th class="num">Valor</th><th>Assinado</th><th>Publicado</th><th class="num">Dias úteis</th></tr></thead><tbody>' +
+        atr.slice(0, 40).map(function (x) {
+          return '<tr><td data-r="Contrato"><b>' + esc(x[2]) + '</b> <span class="nota mono">' + esc(x[3]) + '</span><br><span class="nota">' + esc(nomeSec(x[1])) + ', ' + esc(x[9]) + ', <span class="mono">' + esc(x[0]) + '</span></span></td><td class="num" data-r="Valor">' + num(x[4]) + '</td><td data-r="Assinado">' + esc(L.data(x[5])) + '</td><td data-r="Publicado">' + esc(L.mesCurto(x[6])) + '</td><td class="num" data-r="Dias úteis">' + L.int(x[7]) + ' <span class="nota">prazo ' + x[8] + '</span></td></tr>';
+        }).join('') + '</tbody></table></div>' : '<p>' + selo('ok', 'no prazo') + ' Nenhum contrato publicado fora do prazo no recorte.</p>', { lamina: false });
+    var cob = D.cobertura || {};
+    h += painel('cobertura-lic', 'O que esta conferência ainda não alcança', 'Falta de dado nunca vira atestado de regularidade.',
+      '<ul class="lista">' +
+      '<li>' + selo('cinza', 'coleta') + ' O PNCP é lido nas modalidades ' + esc((cob.modalidades_lidas_no_pncp || []).join(', ')) + '; concurso, leilão, diálogo competitivo, credenciamento e as presenciais ainda não entram no banco.</li>' +
+      '<li>' + selo('cinza', 'coleta') + ' ' + L.int(cob.contratos_sem_a_contratacao_no_banco || 0) + ' contrato(s) do PNCP apontam para uma contratação que o banco não tem; para eles não se mede o prazo do art. 94.</li>' +
+      '<li>' + selo('cinza', 'fora da conferência') + ' ' + L.int(cob.despesa_processo_anterior_a_2024 || 0) + ' empenho(s) de processo anterior a 2024 (regime antigo, sem PNCP obrigatório), ' + L.int(cob.despesa_servico_publico_concedido || 0) + ' de energia, água e esgoto (concessionária única) e ' + L.int(cob.despesa_convenios_sem_compra_de_empresa || 0) + ' de convênios e repasses.</li>' +
+      '<li>' + selo('cinza', 'sem o ramo') + ' ' + L.int(cob.despesa_dispensas_sem_ramo || 0) + ' dispensa(s) do portal sem o ramo do objeto no histórico ficam fora da soma do fracionamento.</li></ul>', { lamina: false });
+    h += blocoFichas(D.fichas, 'As fichas da licitação', 'Como deveria ser, como está, a norma, a providência e a prova de cada alerta.');
+    depois.push(function () {
+      var s = document.getElementById('ano-lic');
+      if (s) s.onchange = function () { anoLic = s.value; desenhar(); };
+      document.querySelectorAll('[data-tipo-lic]').forEach(function (b) { b.onclick = function () { tipoLic = tipoLic === b.dataset.tipoLic ? '' : b.dataset.tipoLic; desenhar(); }; });
+    });
+    return h;
+  };
+
   // --- Contratos e empresas -----------------------------------------------------------------
   T.empresas = function () {
     var jan = L.janela(S.c, 12);

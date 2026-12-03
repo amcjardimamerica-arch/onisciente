@@ -120,7 +120,7 @@ NA_LEI = {
     RDC: "Lei 12.462/2011 (revogada em 30/12/2023)",
     CONVENIOS: "Lei 13.019/2014 e Lei 14.133/2021, art. 184 (convênios, termos e ajustes)",
     NAO_SE_APLICA: "Despesa que não nasce de contratação (pessoal, dívida, transferências)",
-    OUTRA: "Modalidade não reconhecida",
+    OUTRA: "Modalidade não reconhecida, ou contrato cuja contratação de origem o banco ainda não tem",
 }
 
 R14133 = "Lei 14.133/2021"
