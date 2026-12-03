@@ -286,12 +286,12 @@ def dias_uteis(de: date, ate: date) -> int:
 # --- Leitura ----------------------------------------------------------------------------------------
 
 def ano_inicial() -> int:
-    """O primeiro ano do escopo: o do módulo ``escopo`` (Frente R) quando ele existe, 2024 sem ele."""
+    """O primeiro ano do escopo: ``escopo.PISO`` (decisão R-01), 2024 sem o módulo."""
     try:
         from .. import escopo  # type: ignore[attr-defined]
     except ImportError:
         return ANO_INICIAL_PADRAO
-    for nome in ("ANO_INICIAL", "PRIMEIRO_ANO", "ANO_MINIMO", "DESDE", "INICIO"):
+    for nome in ("PISO", "ANO_INICIAL", "PRIMEIRO_ANO", "ANO_MINIMO", "DESDE", "INICIO"):
         v = getattr(escopo, nome, None)
         if isinstance(v, int):
             return v
