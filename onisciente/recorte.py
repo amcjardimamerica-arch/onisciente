@@ -104,6 +104,11 @@ REGRAS: tuple[Regra, ...] = (
           "detalhe de contrato publicado no PNCP antes do escopo"),
     Regra("pncp_termos", "contrato_id IN (SELECT pncp_id FROM contratos_pncp WHERE mes < {mes})",
           "termo aditivo de contrato publicado no PNCP antes do escopo"),
+    # 03/12/2026: as tabelas do motor pncp_arquivos (procurações, pedido da titular de 01/12/2026) seguem o contrato.
+    Regra("pncp_arquivos", "contrato_id IN (SELECT pncp_id FROM contratos_pncp WHERE mes < {mes})",
+          "documento de contrato publicado no PNCP antes do escopo"),
+    Regra("pncp_arquivos_listas", "contrato_id IN (SELECT pncp_id FROM contratos_pncp WHERE mes < {mes})",
+          "lista de documentos de contrato publicado no PNCP antes do escopo"),
     Regra("pncp_cobrancas", "contrato_id IN (SELECT pncp_id FROM contratos_pncp WHERE mes < {mes})",
           "nota fiscal de contrato publicado no PNCP antes do escopo"),
     Regra("pncp_nf_itens", "contrato_id IN (SELECT pncp_id FROM contratos_pncp WHERE mes < {mes})",
