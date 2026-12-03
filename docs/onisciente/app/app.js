@@ -101,7 +101,7 @@
   L.contarPagina = function (contagem, temas, pagina) {
     var r = { n: 0, critica: 0 };
     Object.keys(contagem).forEach(function (t) {
-      if (pagina === 'index' || (temas[t] && temas[t].pagina === pagina)) {
+      if (pagina === 'index' || pagina === 'indicios' || (temas[t] && temas[t].pagina === pagina)) {
         r.n += contagem[t].n; r.critica += contagem[t].critica || 0;
       }
     });
@@ -1622,7 +1622,9 @@
     desenhar();
   }
   // As normas não têm contagem; os grupos e a JUCEG têm a fixa de 2024 a 2026 (C.fixas).
-  var SEM_CONTA = ['leis'];
+  // 03/12/2026: as Desconformidades contam todas as fichas do recorte; Secretarias e Normas não têm contagem
+  // própria (o zero com a bolinha verde dava a entender "tudo conforme").
+  var SEM_CONTA = ['leis', 'secretarias'];
   // O fluxo no celular: os ladrilhos das etapas e, logo abaixo, a gaveta com as telas da etapa aberta.
   var gavetaEtapa = null;
   function abrirGaveta(etapa) {
