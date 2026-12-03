@@ -1,13 +1,13 @@
-# Coleta em andamento: boletim de 2026-12-03T20:50+00:00
+# Coleta em andamento: boletim de 2026-12-03T21:00+00:00
 
-Desde 2026-12-03T17:29:19+00:00: 1506 chamadas registradas.
-Última chamada: 2026-12-03T20:50:01+00:00 (24:2024-08).
+Desde 2026-12-03T17:29:19+00:00: 1625 chamadas registradas.
+Última chamada: 2026-12-03T21:00:06+00:00 (120:2024-06).
 
 ## Por fonte
 
 | fonte | situação | chamadas |
 |---|---|---|
-| goiania.bsit-br.com.br | ok | 1370 |
+| goiania.bsit-br.com.br | ok | 1489 |
 | pncp.gov.br/api/consulta | ok | 135 |
 | pncp.gov.br/api/consulta | RemoteDisconnected | 1 |
 
@@ -15,7 +15,7 @@ Desde 2026-12-03T17:29:19+00:00: 1506 chamadas registradas.
 
 | fonte | n | mediana | p90 | máximo |
 |---|---|---|---|---|
-| goiania.bsit-br.com.br | 1370 | 3.3 | 5.9 | 116.6 |
+| goiania.bsit-br.com.br | 1489 | 3.2 | 5.9 | 116.6 |
 | pncp.gov.br/api/consulta | 135 | 20.6 | 61.0 | 160.2 |
 
 ## O que o banco tem agora
