@@ -678,6 +678,27 @@ CANDIDATOS: dict[str, list[str]] = {
         "https://certidoes.apps.tcu.gov.br/lista-inidoneos",
         "https://contas.tcu.gov.br/ords/condenacao/consulta/inidoneos",
     ],
+    # Bloco 6 das lacunas (pedido do titular "Seguir a ordem toda", 03/12/2026): o IPCA mês a mês por
+    # duas vias (IBGE e Banco Central), o texto inteiro das quatro leis de revisão geral e o índice do
+    # Sileg à procura da Lei Orgânica (L20); as páginas do IDEB, do IGD e do Radar (L16, L21, L23).
+    "h_bloco6": [
+        "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/202201-202611",
+        "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/-60/variaveis/63?localidades=N1[all]",
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2022"
+        "&dataFinal=30/11/2026",
+        "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2023/lo_20231220_000011108.html",
+        "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2024/lo_20240917_000011248.html",
+        "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/lo_20250919_000011479.html",
+        "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260713_000011668.html",
+        "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*_1990*&rows=50&fl=id&wt=json&sort=id%20asc",
+        "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=attr_content:%22Lei%20Org%C3%A2nica%20do%20"
+        "Munic%C3%ADpio%20de%20Goi%C3%A2nia%22%20AND%20attr_content:%22promulga%22&rows=50&fl=id&wt=json",
+        "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*lom*%20OR%20id:*lorg*%20OR%20id:*le_*"
+        "&rows=50&fl=id&wt=json",
+        "https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados",
+        "https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/gestao-do-programa/igd",
+        "https://radardatransparencia.atricon.org.br/wp-json/wp/v2/pages?per_page=50&_fields=id,slug,link,content",
+    ],
 }
 
 
