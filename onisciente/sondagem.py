@@ -32,7 +32,7 @@ PASTA = RAIZ / "relatorios" / "onisciente" / "sondagem"
 LIMITE = 600_000
 LIMITE_GRANDE = 6_000_000   # a MSC vem em páginas de milhares de linhas: guarda a página inteira
 GRANDES = {"msc", "pncp_detalhe", "pncp_dados", "d2_transweb",   # d2_transweb: a exportação CSV do mês (1,5 MB)
-           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6", "g_loa"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
+           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6", "g_loa", "p_compras_docs"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
 DADOS = "https://dadosabertos.compras.gov.br/"
 # Cabeçalhos que a própria página manda a um serviço (pelo começo do endereço).
 CABECALHOS = {"https://virtual.tcmgo.tc.br/jurisprudencia/api/": {"X-Cliente": "portal"}}
@@ -519,6 +519,16 @@ CANDIDATOS: dict[str, list[str]] = {
     ],
     # Lacuna L4 (equivalência de fontes): a LOA de 2026 de Goiânia, para ver se o quadro de detalhamento traz a
     # fonte antiga de três dígitos ao lado da destinação nova da STN.
+    # Lacuna L7 (bloco 3): a lista de documentos de cada contratação no PNCP (edital, termo de referência,
+    # estudo técnico, aviso de contratação direta) e um documento baixado, para o motor dos documentos da compra.
+    "p_compras_docs": [
+        "https://pncp.gov.br/api/pncp/v1/orgaos/02371916000183/compras/2026/49/arquivos",
+        "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2026/10/arquivos",
+        "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2025/13/arquivos",
+        "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2024/10/arquivos",
+        "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2025/13/arquivos/1",
+        "https://pncp.gov.br/api/pncp/v1/orgaos/02371916000183/compras/2026/49/arquivos/1",
+    ],
     "g_loa": [
         "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260109_000011590.html",
     ],
