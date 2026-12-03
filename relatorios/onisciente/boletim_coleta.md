@@ -1,20 +1,16 @@
-# Coleta em andamento: boletim de 2026-12-03T17:12+00:00
+# Coleta em andamento: boletim de 2026-12-03T17:39+00:00
 
-Desde 2026-12-03T15:57:03+00:00: 218 chamadas registradas.
-Última chamada: 2026-12-03T17:12:20+00:00 (contratacoes m4).
+Desde 2026-12-03T17:29:19+00:00: 0 chamadas registradas.
 
 ## Por fonte
 
 | fonte | situação | chamadas |
 |---|---|---|
-| pncp.gov.br/api/consulta | ok | 210 |
-| pncp.gov.br/api/consulta | tempo do motor nesta rodada esgotado | 8 |
 
 ## Tempo das respostas boas (segundos)
 
 | fonte | n | mediana | p90 | máximo |
 |---|---|---|---|---|
-| pncp.gov.br/api/consulta | 210 | 19.2 | 30.1 | 54.0 |
 
 ## O que o banco tem agora
 
