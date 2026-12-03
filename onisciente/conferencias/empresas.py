@@ -27,6 +27,8 @@ indício para apuração, nunca acusação, e a ficha diz isso.
 
 from __future__ import annotations
 
+import hashlib
+
 import re
 import sqlite3
 from collections import Counter, defaultdict
@@ -315,7 +317,7 @@ def _servidores(con: sqlite3.Connection) -> list[dict] | None:
     """A folha nominal, se alguma frente a coletou: ``servidores(nome, cpf, cargo, orgao, inicio, fim)``
     (as colunas além do nome são opcionais). ``None`` quando não há folha no banco."""
     if not _tabela(con, "servidores"):
-        return None
+        return _servidores_da_folha(con)
     cols = [c[1] for c in con.execute("PRAGMA table_info(servidores)")]
     if "nome" not in cols:
         return None
@@ -323,6 +325,27 @@ def _servidores(con: sqlite3.Connection) -> list[dict] | None:
     linhas = [dict(zip(("nome", "cpf", "cargo", "orgao", "inicio", "fim"), r))
               for r in con.execute(f"SELECT {sel} FROM servidores")]
     return linhas or None
+
+
+def _servidores_da_folha(con: sqlite3.Connection) -> list[dict] | None:
+    """A folha por servidor de Goiânia (motor ``folha_goiania``, lacuna L1): uma pessoa por matrícula e órgão,
+    com o cargo e a lotação mais recentes, a admissão e a exoneração. Os conselheiros pagos por jeton ficam de
+    fora: não são servidores (Lei Orgânica, art. 29). A folha não publica CPF; o cruzamento é só pelo nome, e o
+    achado sai sem o nome da pessoa (``anonimo``), porque nome tirado da folha só vai ao site com o sim do
+    titular."""
+    if not _tabela(con, "folha_servidores"):
+        return None
+    linhas = con.execute(
+        "SELECT nome, cargo, lotacao, orgao_id, min(admissao), max(coalesce(exoneracao, '')), max(competencia) "
+        "FROM folha_servidores WHERE coalesce(tipo_admissao, '') <> 'JETON' AND coalesce(nome, '') <> '' "
+        "GROUP BY matricula, orgao_id, nome").fetchall()
+    ultimo_mes = max((u for *_, u in linhas), default="")
+    # Sem a data de exoneração, quem sumiu da folha antes do último mês publicado deixou o órgão naquele mês.
+    return [{"nome": nome, "cpf": None, "cargo": cargo, "orgao": lotacao or f"órgão {orgao}",
+             "inicio": admissao or None,
+             "fim": exoneracao or (f"{ultima}-31" if ultima and ultima < ultimo_mes else None),
+             "anonimo": True}
+            for nome, cargo, lotacao, orgao, admissao, exoneracao, ultima in linhas] or None
 
 
 def pessoas_da_empresa(socios: list[dict]) -> list[Pessoa]:
@@ -793,8 +816,11 @@ class _Conferidor:
                     continue
                 if s.get("fim") and str(s["fim"])[:10] < c.data:
                     continue
-                self.add("socio_servidor", c, f"{c.id}-{nome}",
-                         f"{nome} ({papel}) {'da contratada ' + c.fornecedor + ' (CNPJ ' + c.ni + ')' if c.pj else ''}"
+                anonimo = bool(s.get("anonimo"))
+                quem = f"um(a) {papel}" if anonimo else f"{nome} ({papel})"
+                chave = f"{c.id}-{hashlib.sha256(nome.encode()).hexdigest()[:12]}" if anonimo else f"{c.id}-{nome}"
+                self.add("socio_servidor", c, chave,
+                         f"{quem} {'da contratada ' + c.fornecedor + ' (CNPJ ' + c.ni + ')' if c.pj else ''}"
                          f" tem o mesmo nome{' e os mesmos dígitos de CPF' if sm and miolo else ''} de servidor do "
                          f"Município ({s.get('cargo') or 'cargo não informado'}, {s.get('orgao') or 'lotação não '
                          'informada'}) na data do contrato {c.id}", gravidade="alta",

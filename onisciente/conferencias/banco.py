@@ -245,11 +245,11 @@ CONFERENCIAS: list[Callable[[Base], Parte]] = []
 
 def conferir(lt: "Leitor", ate: date, mapa: MapaLegal, *, raiz: Path = RAIZ) -> Auditoria:
     """Roda todas as conferências sobre o banco até ``ate``."""
-    from . import (contas_unidades, custo_fixo, genericas, gestores, heranca, lei_organica, mandato,
+    from . import (contas_unidades, custo_fixo, folha, genericas, gestores, heranca, lei_organica, mandato,
                    pessoal, prestacao, restos, serie)
     base = Base(lt, ate, mapa, raiz)
     auditoria = Auditoria(ate=ate)
-    for conferencia in (restos.conferir, genericas.conferir, custo_fixo.conferir, pessoal.conferir,
+    for conferencia in (restos.conferir, genericas.conferir, custo_fixo.conferir, pessoal.conferir, folha.conferir,
                         mandato.conferir, gestores.conferir, contas_unidades.conferir, prestacao.conferir,
                         lei_organica.conferir, serie.conferir, heranca.conferir, *CONFERENCIAS):
         auditoria.juntar(conferencia(base))

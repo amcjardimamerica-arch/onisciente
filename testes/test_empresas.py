@@ -436,6 +436,32 @@ def test_sem_folha_a_conferencia_roda_e_vira_alerta_de_transparencia(banco):
     assert any(x.codigo.startswith("EMP-SERV00") for x in c.fichas("2025-06"))
 
 
+def test_socio_servidor_pela_folha_por_servidor_sem_o_nome(banco):
+    """Sem a tabela ``servidores``, a folha por servidor de Goiânia (motor folha_goiania) alimenta o cruzamento;
+    o achado não leva o nome (nome da folha só vai ao site com o sim do titular), e jeton não conta como
+    servidor. Quem saiu da folha antes do último mês publicado deixou o órgão naquele mês."""
+    from onisciente.coletores import folha_goiania as fg
+    banco.con.execute("DROP TABLE servidores")
+    banco.con.executescript(fg.ESQUEMA)
+    linhas = [("2024-01", "4", 1, "77", "MARIA SERVIDORA", "2020-01-01", "", "ASSESSOR ESPECIAL", "SEMAD",
+               "Folha Mensal", "NOMEADO EFETIVO E ESTAVEL (CONCURSADO)"),
+              ("2026-10", "4", 1, "77", "MARIA SERVIDORA", "2020-01-01", "", "ASSESSOR ESPECIAL", "SEMAD",
+               "Folha Mensal", "NOMEADO EFETIVO E ESTAVEL (CONCURSADO)"),
+              ("2026-10", "111", 1, "88", "JOAO DA SILVA", "2025-05-01", "", "JETON", "GERENCIA JARI / CADEP",
+               "Folha Mensal", "JETON")]
+    banco.con.executemany("INSERT INTO folha_servidores (competencia, orgao_id, linha, matricula, nome, admissao, "
+                          "exoneracao, cargo, lotacao, folha, tipo_admissao) VALUES (?,?,?,?,?,?,?,?,?,?,?)", linhas)
+    c = empresas.conferir(banco.con, hoje=date(2026, 11, 27))
+    serv = _de(c, "socio_servidor")
+    assert len(serv) == 1 and serv[0].dados["cnpj"] == E and not _de(c, "folha_ausente")
+    assert "MARIA" not in serv[0].descricao and "MARIA" not in serv[0].chave and "ASSESSOR ESPECIAL" in serv[0].descricao
+    assert not any("JOAO" in a.descricao for a in serv)
+    banco.con.execute("DELETE FROM folha_servidores WHERE competencia = '2026-10' AND matricula = '77'")
+    banco.con.execute("INSERT INTO folha_servidores (competencia, orgao_id, linha, matricula, nome) "
+                      "VALUES ('2026-10', '4', 2, '99', 'OUTRA PESSOA')")
+    assert not _de(empresas.conferir(banco.con, hoje=date(2026, 11, 27)), "socio_servidor")
+
+
 def test_sancionada_na_data_e_socio_inidoneo(conf):
     sanc = _de(conf, "sancionada")
     assert [(a.dados["cnpj"], a.dados["cadastro"], a.dados["gravidade"]) for a in sanc] == [(D, "CEIS", "critica")]
