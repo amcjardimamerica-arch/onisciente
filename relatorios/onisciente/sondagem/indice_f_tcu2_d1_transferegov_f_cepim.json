@@ -1,0 +1,93 @@
+{
+ "quando": "2026-12-03T17:31:07+00:00",
+ "leituras": [
+  {
+   "fonte": "d1_transferegov",
+   "url": "https://api.transferegov.gestao.gov.br/transferenciasespeciais/",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 174487,
+   "arquivo": "d1_transferegov__api-transferegov-gestao-gov-br-transferenciasespeciais-8cd59b90.txt",
+   "segundos": 0.5
+  },
+  {
+   "fonte": "d1_transferegov",
+   "url": "https://api.transferegov.gestao.gov.br/transferenciasespeciais/plano_acao_especial?cnpj_beneficiario_plano_acao=eq.01612092000123&limit=5&offset=0",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 20309,
+   "arquivo": "d1_transferegov__api-transferegov-gestao-gov-br-transferenciasespeciais-plano-acao-espe-b628d692.txt",
+   "segundos": 0.5
+  },
+  {
+   "fonte": "d1_transferegov",
+   "url": "https://api.transferegov.gestao.gov.br/fundoafundo/",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 261471,
+   "arquivo": "d1_transferegov__api-transferegov-gestao-gov-br-fundoafundo-f69a11d7.txt",
+   "segundos": 0.6
+  },
+  {
+   "fonte": "f_cepim",
+   "url": "https://portaldatransparencia.gov.br/download-de-dados/cepim/20261126",
+   "post": null,
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 111,
+   "arquivo": "f_cepim__portaldatransparencia-gov-br-download-de-dados-cepim-20261126-5b5bd4e4.txt",
+   "segundos": 1.1
+  },
+  {
+   "fonte": "f_cepim",
+   "url": "https://portaldatransparencia.gov.br/download-de-dados/cepim/20261125",
+   "post": null,
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 111,
+   "arquivo": "f_cepim__portaldatransparencia-gov-br-download-de-dados-cepim-20261125-791b50b1.txt",
+   "segundos": 0.8
+  },
+  {
+   "fonte": "f_tcu2",
+   "url": "https://certidoes.apps.tcu.gov.br/assets/index-BYlpM_Uj.js",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 1100854,
+   "arquivo": "f_tcu2__certidoes-apps-tcu-gov-br-assets-index-bylpm-uj-js-5c7fb266.txt",
+   "segundos": 2.9
+  },
+  {
+   "fonte": "f_tcu2",
+   "url": "https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos",
+   "post": null,
+   "ok": false,
+   "http": 405,
+   "erro": "HTTP 405",
+   "bytes": 221,
+   "arquivo": "f_tcu2__certidoes-apps-tcu-gov-br-api-publico-responsaveis-inidoneos-d7f8a5d9.txt",
+   "segundos": 0.8
+  },
+  {
+   "fonte": "f_tcu2",
+   "url": "https://sites.tcu.gov.br/dados-abertos/inidoneos-irregulares/",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 10094,
+   "arquivo": "f_tcu2__sites-tcu-gov-br-dados-abertos-inidoneos-irregulares-a70e2918.txt",
+   "segundos": 1.0
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+URL: https://sites.tcu.gov.br/dados-abertos/inidoneos-irregulares/
+POST: {}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 10094
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="Listas de responsáveis, inidôneos e inabilitados para a função pública - Download em CSV" />
+	<title>Tribunal de Contas da União | Listas de responsáveis, inidôneos e inabilitados para a função pública</title>
+	<link rel="stylesheet" type="text/css" href="./css/style.css" onerror="this.onerror=null;this.href='https://sites.tcu.gov.br/dados-abertos/inidoneos-irregulares/css/style.css';" />
+	<link rel="shortcut icon" href="./imagens/favicon.ico" onerror="this.onerror=null;this.href='https://sites.tcu.gov.br/dados-abertos/inidoneos-irregulares/imagens/favicon.ico';" />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+		rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0"
+		rel="stylesheet" />
+	<link
+		rel="stylesheet"
+		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+		integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+		crossorigin="anonymous"
+		referrerpolicy="no-referrer" />
+</head>
+
+<body>
+	<header class="cabecalho">
+		<nav
+			class="cabecalho__acesso"
+			aria-label="Menu de acesso rápido"
+		>
+			<ul id="top_menu" class="cabecalho__lista">
+				<li>
+					<a
+					href="https://portal.tcu.gov.br/acessibilidade/acessibilidade-no-portal-tcu/"
+					class="cabecalho__lista--link"
+					>Acessibilidade</a
+					>
+				</li>
+				<li>
+					<a
+					href="https://representacaov2.apps.tcu.gov.br/denuncie"
+					class="cabecalho__lista--link"
+					>Denuncie</a
+					>
+				</li>
+				<li>
+					<a
+					href="https://portal.tcu.gov.br/transparencia-e-prestacao-de-contas/"
+					class="cabecalho__lista--link"
+					>Transparência e Prestação de contas</a
+					>
+				</li>
+			</ul>
+		</nav>
+		<div class="grid">
+			<h1 class="cabecalho__titulo">
+				<a class="cabecalho__link" href="https://portal.tcu.gov.br/">
+					Tribunal de Contas da União
+				</a>
+			</h1>
+		</div>
+	</header>
+	<main>
+		<div class="secao-superior">
+			<div class="grid">
+				<div class="secao-superior__conteudo">
+					<div class="secao-superior__breadcrumb">
+						<ol class="secao-superior__breadcrumb-itens">
+							<li>
+								<a href="https://portal.tcu.gov.br/inicio" class="secao-superior__breadcrumb-link-icon">
+									<span class="secao-superior__icone-1 material-symbols-outlined">home</span>
+								</a>
+							</li>
+							<li>
+								<span class="secao-superior__icone-2 material-symbols-outlined ">chevron_right</span>
+							</li>
+							<li>
+								<a href="https://sites.tcu.gov.br/dados-abertos/" class="secao-superior__breadcrumb-link">
+									<span class="secao-superior__pagina">Dados abertos</span>
+								</a>
+							</li>
+							<li>
+								<span class="secao-superior__icone-2 material-symbols-outlined ">chevron_right</span>
+							</li>
+							<li>
+								<span class="secao-superior__pagina">Listas de responsáveis inabilitados, inidôneos e com contas irregulares</span>
+							</li>
+						</ol>
+					</div>
+					<h2 class="secao-superior__titulo">Listas de responsáveis inabilitados, inidôneos e com contas irregulares</h2>
+				</div>
+			</div>
+		</div>
+
+		<div class="secao-conteudo">
+			<div class="grid">
+				<div class="secao-conteudo__descricao">
+					<h3 class="secao-superior__subtitulo">O que é?</h3>
+					<p>
+						Listas de responsáveis inabilitados para funções públicas, licitantes inidôneos, responsáveis com contas julgadas irregulares com possível implicação eleitoral e aqueles com contas julgadas irregulares, de acordo com as normativas do Tribunal de Contas da União (TCU).
+					</p>
+					<p>
+						Estas listas visam promover a transparência e o controle social, permitindo que cidadãos e entidades consultem dados relevantes sobre a administração pública federal.
+					</p>
+					<p>
+						<a href="https://sites.tcu.gov.br/dados-abertos/inidoneos-irregulares/dicionario-dados.html" class="link">Acessar o
+							dicionário de dados referente às bases disponíveis para download</a>
+					</p>
+				</div>
+				<ul class="lista-download">
+					<li class="lista-download__item">
+						<a href="https://certidoes.apps.tcu.gov.br/lista-inabilitados" class="lista-download__link" target="_blank" rel="noopener noreferrer">
+							<span class="lista-download__agrupador">
+								Lista de responsáveis inabilitados para função pública
+							</span>
+						</a>
+					</li>
+					<li class="lista-download__item">
+						<a href="https://certidoes.apps.tcu.gov.br/lista-inidoneos" class="lista-download__link" target="_blank" rel="noopener noreferrer">
+							<span class="lista-download__agrupador">
+								Lista de licitantes inidôneos
+							</span>
+						</a>
+					</li>
+					<li class="lista-download__item">
+						<a href="https://certidoes.apps.tcu.gov.br/lista-implicacao-eleitoral" class="lista-download__link" target="_blank" rel="noopener noreferrer">
+							<span class="lista-download__agrupador">
+								Lista de responsáveis com contas julgadas irregulares com possível implicação eleitoral
+							</span>
+						</a>
+					</li>
+					<li class="lista-download__item">
+						<a href="https://certidoes.apps.tcu.gov.br/lista-responsaveis" class="lista-download__link" target="_blank" rel="noopener noreferrer">
+							<span class="lista-download__agrupador">
+								Lista de responsáveis com contas julgadas irregulares
+							</span>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</main>
+	<footer class="rodape">
+		<div class="grid">
+			<img src="./imagens/logo-white.svg" alt="Logo TCU" class="rodape__logo" onerror="this.onerror=null;this.src='https://sites.tcu.gov.br/dados-abertos/inidoneos-irregulares/imagens/logo-white.svg';" />
+			<ul id="widgets" class="rodape__conteudo">
+			<li>
+				<span class="rodape__item">Endereço</span>
+				<p class="">
+				Setor de Administração Federal Sul<br>
+				SAFS - Quadra 4, Lote 1 -Brasília - DF
+				</p>
+				<ul>
+				<li class="rodape__item-link">
+					<a href="https://contas.tcu.gov.br/ords/f?p=INDICADOR:DIRIGENTES" class="rodape__link">TCU em Brasília e nos estados</a>
+				</li>
+				<li class="">
+					<a href="https://portal.tcu.gov.br/institucional/conheca-o-tcu/horario-de-funcionamento/" class="rodape__link">Horário de atendimento</a>
+				</li>
+				</ul>
+			</li>
+			<li>
+				<span class="rodape__item">Telefone</span>
+				<p class=""></p>
+				<ul>
+				<li class="rodape__item-link">
+					<a href="tel:08006442300" class="rodape__link">0800-644-2300 - Ouvidoria</a>
+				</li>
+				<li class="">
+					<a href="tel:+556135277222" class="rodape__link">(61) 3527-7222 - TCU Sede</a>
+				</li>
+				</ul>
+			</li>
+			<li>
+				<span class="rodape__item">Sobre o Portal</span>
+				<p class=""></p>
+				<ul>
+				<li class="rodape__item-link">
+					<a href="https://portal.tcu.gov.br/lgpd/" class="rodape__link">Lei Geral de Proteção de dados - LGPD</a>
+				</li>
+				<li class="rodape__item-link">
+					<a href="https://portal.tcu.gov.br/acessibilidade/acessibilidade-no-portal-tcu" class="rodape__link">Acessibilidade</a>
+				</li>
+				<li class="rodape__item-link">
+					<a href="https://portal.tcu.gov.br/termos-de-uso.htm" class="rodape__link">Termos de uso</a>
+				</li>
+				<li class="">
+					<a href="http://portal.tcu.gov.br/mapa-do-site" class="rodape__link">Mapa do site</a>
+				</li>
+				</ul>
+			</li>
+			<li>
+				<span class="rodape__item">Assinatura de Conteúdo</span>
+				<p class="">
+				Receba conteúdo sobre pautas, notícias, jurisprudência, processos e outros.
+				</p>
+				<div class="rodape__link-externo-posicao">
+				<a href="https://assinatura-conteudo.apps.tcu.gov.br/" class="rodape__link-externo">
+					<span class="material-symbols-outlined">mail</span>Receba atualizações por e-mail
+				</a>
+				</div>
+			</li>
+			</ul>
+			<div class="rodape__divider"></div>
+			<div class="rodape__redes">
+			<text class="rodape__redes-missao">
+				<b>Missão: </b>
+				"Aprimorar a Administração Pública em benefício da sociedade por meio
+				do controle externo."
+			</text>
+			<ul id="social_links" class="rodape__redes-midias">
+				<li>
+				<a href="https://www.youtube.com/user/TCUoficial" title="Youtube" class="rodape__redes-icon"><i class="fa-brands fa-youtube"></i></a>
+				</li>
+				<li>
+				<a href="https://twitter.com/TCUoficial" title="Twitter" class="rodape__redes-icon"><i class="fa-brands fa-twitter"></i></a>
+				</li>
+				<li>
+				<a href="http://www.facebook.com/TCUoficial" title="Facebook" class="rodape__redes-icon"><i class="fa-brands fa-facebook"></i></a>
+				</li>
+				<li>
+				<a href="https://www.linkedin.com/company/tribunal-de-contas-da-uniao/" title="Linkedin" class="rodape__redes-icon"><i class="fa-brands fa-linkedin"></i></a>
+				</li>
+				<li>
+				<a href="https://www.instagram.com/tcuoficial/" title="Instagram" class="rodape__redes-icon"><i class="fa-brands fa-instagram"></i></a>
+				</li>
+				<li>
+				<a href="https://www.flickr.com/photos/150778624@N04/albums" title="Flickr" class="rodape__redes-icon"><i class="fa-brands fa-flickr"></i></a>
+				</li>
+			</ul>
+			</div>
+		</div> 
+	</footer>
+</body>
+<script src="./js/script.js" onerror="this.onerror=null;this.src='https://sites.tcu.gov.br/dados-abertos/inidoneos-irregulares/js/script.js';"></script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "hu72oci1f8");
+</script>
+<script>
+        // Verifica a URL e redireciona se necessário
+        if (window.location.pathname === "/dados-abertos/inidoneos-irregulares/") {
+            window.location.href = "/dados-abertos/inidoneos-irregulares/";
+        }
+</script>
+
+</html>
+
+
+
