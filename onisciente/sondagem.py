@@ -33,7 +33,7 @@ PASTA = RAIZ / "relatorios" / "onisciente" / "sondagem"
 LIMITE = 600_000
 LIMITE_GRANDE = 6_000_000   # a MSC vem em páginas de milhares de linhas: guarda a página inteira
 GRANDES = {"msc", "pncp_detalhe", "pncp_dados", "d2_transweb",   # d2_transweb: a exportação CSV do mês (1,5 MB)
-           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6", "g_folha7", "g_folha8", "g_loa", "p_compras_docs", "g_sumario", "f_tcu2"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
+           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6", "g_folha7", "g_folha8", "g_loa", "p_compras_docs", "g_sumario", "f_tcu2", "h_ideb"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
 DADOS = "https://dadosabertos.compras.gov.br/"
 # Cabeçalhos que a própria página manda a um serviço (pelo começo do endereço).
 CABECALHOS = {"https://virtual.tcmgo.tc.br/jurisprudencia/api/": {"X-Cliente": "portal"},
@@ -707,6 +707,11 @@ CANDIDATOS: dict[str, list[str]] = {
         "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*_1990*&rows=100&start=50&fl=id&wt=json"
         "&sort=id%20asc",
         "https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados/2005-2025",
+    ],
+    # O IDEB por município (anos iniciais e finais), os arquivos que a página de resultados do INEP lista (L21).
+    "h_ideb": [
+        "https://download.inep.gov.br/ideb/resultados/divulgacao_anos_iniciais_municipios_2025.zip",
+        "https://download.inep.gov.br/ideb/resultados/divulgacao_anos_finais_municipios_2025.zip",
     ],
 }
 
