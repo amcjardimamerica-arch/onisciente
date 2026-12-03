@@ -33,7 +33,7 @@ PASTA = RAIZ / "relatorios" / "onisciente" / "sondagem"
 LIMITE = 600_000
 LIMITE_GRANDE = 6_000_000   # a MSC vem em páginas de milhares de linhas: guarda a página inteira
 GRANDES = {"msc", "pncp_detalhe", "pncp_dados", "d2_transweb",   # d2_transweb: a exportação CSV do mês (1,5 MB)
-           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6", "g_folha7", "g_loa", "p_compras_docs", "g_sumario", "f_tcu2"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
+           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6", "g_folha7", "g_folha8", "g_loa", "p_compras_docs", "g_sumario", "f_tcu2"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
 DADOS = "https://dadosabertos.compras.gov.br/"
 # Cabeçalhos que a própria página manda a um serviço (pelo começo do endereço).
 CABECALHOS = {"https://virtual.tcmgo.tc.br/jurisprudencia/api/": {"X-Cliente": "portal"},
@@ -541,6 +541,17 @@ CANDIDATOS: dict[str, list[str]] = {
             ("110", "10/2026", "1", "13"),
             ("66", "10/2026", "1", "13"),
         )
+    ],
+    # A Educação (1002) veio vazia em 10/2026: os professores podem estar no FUNDEB (53) ou no FMDE (55).
+    "g_folha8": ["http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf"] + [
+        ("http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+         {"employeeSearchForm": "employeeSearchForm", "employeeSearchForm:institutions": orgao,
+          "employeeSearchForm:reference": ref, "employeeSearchForm:registration": "",
+          "employeeSearchForm:payrollTypeId": "1", "employeeSearchForm:name": "",
+          "employeeSearchForm:position": "", "employeeSearchForm:admissionType": "",
+          "employeeSearchForm:generateFile": "false", "javax.faces.ViewState": "j_id1",
+          "employeeSearchForm:generateSummaryXLS": "employeeSearchForm:generateSummaryXLS"})
+        for orgao, ref in (("25", "10/2026"), ("27", "10/2026"), ("120", "03/2025"))
     ],
     # Lacuna L4 (equivalência de fontes): a LOA de 2026 de Goiânia, para ver se o quadro de detalhamento traz a
     # fonte antiga de três dígitos ao lado da destinação nova da STN.
