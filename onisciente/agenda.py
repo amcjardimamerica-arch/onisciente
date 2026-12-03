@@ -80,7 +80,9 @@ RODADAS: dict[str, Rodada] = {r.nome: r for r in (
     Rodada("diaria", "Diário Oficial e compras públicas", "todo dia, 23h em Goiânia", 1, (
         Grupo(("sileg", "querido_diario"), janela=2),
         # pncp_arquivos: os documentos dos contratos (procurações, frente Q); continua de onde parou.
-        Grupo(("pncp", "pncp_detalhe", "pncp_arquivos"), janela=2, modo="continuar", reabrir=("meses",)),
+        # pncp_compras_arquivos: os documentos das contratações (edital, termo de referência, lacuna L7).
+        Grupo(("pncp", "pncp_detalhe", "pncp_arquivos", "pncp_compras_arquivos"), janela=2, modo="continuar",
+              reabrir=("meses",)),
         Grupo(("sancoes",), janela=1),        # CEIS e CNEP: o arquivo do dia substitui o anterior
         Grupo(("execucao_goiania",), janela=2),  # empenhos e pagamentos; o próprio motor continua de onde parou
     ), fluxo="onisciente-agenda-diaria.yml"),

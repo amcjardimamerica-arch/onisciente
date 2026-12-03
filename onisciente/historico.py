@@ -2174,6 +2174,14 @@ MOTORES += (_folha.MOTOR,)
 TEMPO_DO_MOTOR[_folha.MOTOR] = _folha.TEMPO
 TABELAS_DO_MOTOR[_folha.MOTOR] = _folha.TABELAS_DO_MOTOR
 
+# Bloco 10: os documentos das contratações no PNCP (edital, aviso, termo de referência, estudo técnico, ato que
+# autoriza a contratação direta), lacuna L7 do relatório de 03/12/2026. Continua de onde parou.
+from .coletores import pncp_compras_arquivos as _pcomp  # noqa: E402
+ESQUEMA += _pcomp.ESQUEMA
+MOTORES += (_pcomp.MOTOR,)
+TEMPO_DO_MOTOR[_pcomp.MOTOR] = _pcomp.TEMPO
+TABELAS_DO_MOTOR[_pcomp.MOTOR] = _pcomp.TABELAS_DO_MOTOR
+
 
 def _motor_execucao(ctx, alvo) -> None:
     if not alvo.portal_despesa:
@@ -2258,6 +2266,7 @@ def rodar(desde: str, ate: str, *, motores=MOTORES, caminho=BANCO, hoje: date | 
     chamadas["impedimentos"] = lambda: _mcnpj.motor_impedimentos(ctx)
     chamadas[_parq.MOTOR] = lambda: _parq.motor(ctx)
     chamadas[_folha.MOTOR] = lambda: _folha.motor(ctx)
+    chamadas[_pcomp.MOTOR] = lambda: _pcomp.motor(ctx)
     for nome in motores:
         inicio = time.monotonic()
         if tempo_limitado:

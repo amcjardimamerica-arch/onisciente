@@ -97,6 +97,13 @@ def banco(tmp_path: Path):
             "Lei 14.133/2021, Art. 75, III, a")
     _compra(b, "01234567000100-1-000008/2025", "2025-08", "Pregão - Eletrônico", SMS,
             "Execução de obras de engenharia para a construção da UBS Leste", 2000000.0, "Lei 14.133/2021, Art. 28, I")
+    # Lacuna L7 (03/12/2026): a lista de documentos do pregão para obra no PNCP tem só o termo de referência.
+    b.inserir("pncp_compras_arquivos_listas", {"compra_id": "01234567000100-1-000008/2025", "documentos": 1,
+                                               "edital_ou_aviso": 0, "url": "https://pncp.gov.br/api/pncp/v1/orgaos/"
+                                               "01234567000100/compras/2025/8/arquivos", "sha256": "c" * 64,
+                                               "quando": "2026-12-03T17:00:00+00:00"})
+    b.inserir("pncp_compras_arquivos", {"compra_id": "01234567000100-1-000008/2025", "sequencial_documento": 1,
+                                        "tipo": "Termo de Referência", "situacao": "lido"})
     _compra(b, "01234567000100-1-000009/2025", "2025-09", "Inexigibilidade", SMS,
             "Credenciamento de clínicas para exames de imagem", 800000.0, "Lei 14.133/2021, Art. 74, IV")
     _compra(b, "01393989000103-1-000010/2023", "2023-10", "Dispensa", FMAS, "Material de limpeza", 10000.0, "")

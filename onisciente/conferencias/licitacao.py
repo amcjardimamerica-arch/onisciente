@@ -983,6 +983,53 @@ def _publicacao(compras: list[Compra], contratos: list[dict], coletas: dict, des
             custodia=[o for x in lista[:5] for o in x["custodia"]]))
 
 
+def _documentos_da_compra(con, compras: list[Compra], contratos: list[dict], desde: int, out: Licitacao) -> None:
+    """Edital ou aviso publicado (lacuna L7, requisito 258): pela lista de documentos de cada contratação no PNCP
+    (motor ``pncp_compras_arquivos``). Só conta a compra cuja lista a fonte respondeu; a que não foi lida fica fora,
+    nunca vira ausência.
+
+    * licitação (pregão, concorrência...) sem nenhum edital entre os documentos: Lei 14.133/2021, art. 54;
+    * contratação direta sem o ato que a autoriza, sem aviso e sem nenhum contrato dela no PNCP (o art. 72,
+      parágrafo único, aceita o extrato do contrato no lugar do ato): fica sem nenhuma das duas publicações."""
+    if not _tabela(con, "pncp_compras_arquivos_listas"):
+        out.cobertura["compras_com_documentos_lidos"] = 0
+        return
+    listas = {cid: (docs, edital, primeira, url, sha, quando) for cid, docs, edital, primeira, url, sha, quando
+              in con.execute("select compra_id, documentos, edital_ou_aviso, primeira_publicacao, url, sha256, quando "
+                             "from pncp_compras_arquivos_listas")}
+    tipos: dict[str, set[str]] = defaultdict(set)
+    if _tabela(con, "pncp_compras_arquivos"):
+        for cid, tipo in con.execute("select compra_id, tipo from pncp_compras_arquivos where situacao != 'inativo'"):
+            tipos[cid].add(_norm(tipo))
+    com_contrato = {k.get("compra_id") for k in contratos if k.get("compra_id")}
+    out.cobertura["compras_com_documentos_lidos"] = len(listas)
+    for c in compras:
+        if c.id not in listas or c.ano < desde:
+            continue
+        docs, _edital, primeira, url, sha, quando = listas[c.id]
+        t = tipos.get(c.id, set())
+        # A prova é a própria lista de documentos que o PNCP respondeu (endereço e SHA-256 da resposta).
+        prova = [{"url": url, "sha256": sha, "coletado_em": quando or "", "fonte": "PNCP"}] if url and sha else []
+        if c.modalidade in LICITACOES:
+            if any("EDITAL" in x for x in t):
+                continue
+            out.achados.append(_achado(
+                "sem_edital", c.orgao_cnpj, c.orgao, c.id, c.mes,
+                f"{c.modalidade_fonte.lower()} {c.id} ({_trecho(c.objeto, 140)}), de {_moeda(c.valor)}: entre os "
+                f"{docs} documento(s) da contratação no PNCP não há edital", c.valor, documentos=docs,
+                tipos=sorted(t), primeira_publicacao=primeira or "",
+                custodia=prova))
+        elif c.modalidade in DIRETAS:
+            if any(("AUTORIZA" in x or "AVISO" in x) for x in t) or c.id in com_contrato:
+                continue
+            out.achados.append(_achado(
+                "sem_edital", c.orgao_cnpj, c.orgao, c.id, c.mes,
+                f"{c.modalidade_fonte.lower()} {c.id} ({_trecho(c.objeto, 140)}), de {_moeda(c.valor)}: entre os "
+                f"{docs} documento(s) da contratação no PNCP não há o ato que a autoriza nem aviso, e nenhum contrato "
+                f"dela está no PNCP", c.valor, documentos=docs, tipos=sorted(t), primeira_publicacao=primeira or "",
+                custodia=prova))
+
+
 def _datas_dos_contratos(con, contratos: list[dict]) -> None:
     """A data exata da publicação de cada contrato e a contratação de que nasceu, como a listagem de contratos do
     PNCP publica (``pncp_contratos_datas``, desde a ampliação de 03/12/2026). A contratação do detalhe do contrato
@@ -1041,6 +1088,7 @@ def conferir(con, *, mapa: MapaLegal, desde: int | None = None) -> Licitacao:
     out.quadro_amparos = quadro_amparos(compras, desde)
     _pncp(compras, contratos, itens, coletas, desde, out, prazos_do_mapa(mapa))
     _despesa(empenhos, publicados, regra, fora, _naturezas(con), out)
+    _documentos_da_compra(con, compras, contratos, desde, out)
     out.achados = [a for a in out.achados if a.mes[:4].isdigit() and int(a.mes[:4]) >= desde]
     out.cobertura["empenhos_no_escopo"] = len(empenhos)
     out.cobertura["empenhos_com_modalidade"] = sum(1 for e in empenhos if e.modalidade_fonte)
@@ -1099,13 +1147,14 @@ TITULOS = {
     "modalidade_extinta": "Modalidade extinta em processo de 2024 em diante",
     "pregao_obra": "Pregão para obra",
     "indenizacao": "Indenização a fornecedor sem contrato vigente",
+    "sem_edital": "Contratação sem edital, aviso ou ato de autorização publicado no PNCP",
 }
 
 CODIGOS = {"sem_licitacao": "PRC-LIC01", "licitacao_sem_pncp": "PRC-LIC02", "contrato_sem_pncp": "PRC-LIC03",
            "publicacao_atrasada": "PRC-LIC04", "amparo_fora": "PRC-LIC05", "amparo_ausente": "PRC-LIC06",
            "calamidade": "PRC-LIC07", "deserta_sem_licitacao": "PRC-LIC08", "inexigivel_com_concorrencia": "PRC-LIC09",
            "fracionamento_despesa": "PRC-FRAC02", "modalidade_extinta": "PRC-LIC10", "pregao_obra": "PRC-LIC11",
-           "indenizacao": "PRC-LIC12"}
+           "indenizacao": "PRC-LIC12", "sem_edital": "PRC-LIC13"}
 
 _BASE = {
     "sem_licitacao": dict(
@@ -1176,6 +1225,12 @@ _BASE = {
         gravidade="media", norma="Lei 14.133/2021, art. 29, parágrafo único",
         como_deveria="O pregão não se aplica a obra nem a serviço especial de engenharia; para elas, a concorrência.",
         niveis=[Nivel.C], providencia="Pedir o termo de referência e o projeto que classificaram o objeto."),
+    "sem_edital": dict(
+        gravidade="alta", norma="Lei 14.133/2021, arts. 54 e 72, parágrafo único",
+        como_deveria="A licitação publica o edital no PNCP; a contratação direta publica o ato que a autoriza ou o "
+                     "extrato do contrato.",
+        niveis=[Nivel.B, Nivel.F], documento_faltante=True,
+        providencia="Pedir o edital ou o ato que autorizou a contratação direta e cobrar a publicação no PNCP."),
     "indenizacao": dict(
         gravidade="alta", norma="Lei 14.133/2021, arts. 95 e 149; Lei 4.320/1964, art. 60",
         como_deveria="Serviço e fornecimento têm contrato vigente antes da execução; a indenização por serviço sem "

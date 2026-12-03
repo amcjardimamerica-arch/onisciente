@@ -370,8 +370,7 @@
   evidencia: licitacao._pncp confere o ramo do objeto (compras.ramo) contra as licitações do Município no PNCP e diz se o
     próprio fornecedor venceu licitação do ramo; licença, subscrição e assinatura do fabricante, credenciamento e a rede complementar
     do SUS ficam fora.
-  falta: O ramo vem de palavras do objeto; a carta de exclusividade e o estudo técnico não estão no banco, e o PNCP não publica
-    os concorrentes de quem não participou.
+  falta: 'O ramo vem de palavras do objeto. Desde 03/12/2026 o motor pncp_compras_arquivos baixa o termo de inexigibilidade, o termo de referência e o estudo técnico de cada contratação e guarda os trechos de exclusividade, inviabilidade de competição e notória especialização; falta a primeira rodada com rede e a conferência ler esses trechos. O PNCP não publica os concorrentes de quem não participou.'
   trava: testes/test_licitacao.py::test_inexigibilidade_de_objeto_que_o_municipio_licita
 - id: 256
   bloco: 'L: licitação e modalidade, 03/12/2026'
@@ -398,9 +397,7 @@
     encerramento das propostas) com o instrumento convocatório, edital ou aviso (pncp_contratacoes_datas); o art. 94 é
     medido pela data exata quando o banco a tem e pelo mês sem ela (licitacao._publicacao). A licitação declarada no
     empenho e ausente do PNCP já vira alerta (PRC-LIC02).'
-  falta: 'O alerta de contratação sem edital ou aviso: o contrato cuja contratação não aparece no PNCP depois de
-    procurados todos os meses em todas as modalidades (a procura das modalidades novas e a releitura dos contratos com a
-    data exata correm nas rodadas com rede depois da implantação); os documentos do edital não são baixados.'
+  falta: 'Desde 03/12/2026 o motor pncp_compras_arquivos lista os documentos de cada contratação e a conferência sem_edital (PRC-LIC13) acusa a licitação sem edital e a contratação direta sem o ato que a autoriza, sem aviso e sem contrato no PNCP, só para a lista que a fonte respondeu; falta a primeira rodada com rede. A releitura dos contratos com a data exata corre na rodada de 03/12/2026.'
   trava: testes/test_modalidades_pncp.py::test_art_94_usa_a_data_exata_quando_o_banco_a_tem
 - id: 259
   bloco: 'L: licitação e modalidade, 03/12/2026'
@@ -416,8 +413,7 @@
     dos limites).
   situacao: parcial
   evidencia: o pregão para obra é conferido pelo objeto (PRC-LIC11).
-  falta: A Lei 14.133/2021 não fixa valor para a concorrência; separar serviço comum de engenharia de serviço especial pede
-    o termo de referência, que o banco não tem.
+  falta: 'A Lei 14.133/2021 não fixa valor para a concorrência; separar serviço comum de engenharia de serviço especial pede o termo de referência, que o motor pncp_compras_arquivos passa a baixar desde 03/12/2026 (trechos de engenharia comum, especial e obra); falta a primeira rodada com rede e a conferência ler esses trechos.'
   trava: testes/test_licitacao.py::test_modalidade_extinta_e_pregao_para_obra
 - id: 261
   bloco: 'L: licitação e modalidade, 03/12/2026'
