@@ -33,7 +33,7 @@ PASTA = RAIZ / "relatorios" / "onisciente" / "sondagem"
 LIMITE = 600_000
 LIMITE_GRANDE = 6_000_000   # a MSC vem em páginas de milhares de linhas: guarda a página inteira
 GRANDES = {"msc", "pncp_detalhe", "pncp_dados", "d2_transweb",   # d2_transweb: a exportação CSV do mês (1,5 MB)
-           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6", "g_loa", "p_compras_docs"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
+           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6", "g_loa", "p_compras_docs", "g_sumario"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
 DADOS = "https://dadosabertos.compras.gov.br/"
 # Cabeçalhos que a própria página manda a um serviço (pelo começo do endereço).
 CABECALHOS = {"https://virtual.tcmgo.tc.br/jurisprudencia/api/": {"X-Cliente": "portal"}}
@@ -534,6 +534,10 @@ CANDIDATOS: dict[str, list[str]] = {
         "https://www.goiania.go.gov.br/secretaria/controladoria-geral-do-municipio/diretoria-de-administracao-e-financas-2/",
     ],
     "g_balanco": ["https://www10.goiania.go.gov.br/transweb/Portal_Contabilidade.aspx"],
+    # L19: o sumário e a nota explicativa do Balanço Geral de 2024 e 2025 (o relatório do controle interno
+    # não aparece entre os 21 documentos de cada ano; o sumário diz se ele integra a prestação de contas).
+    "g_sumario": ["https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8319856.pdf", "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8319889.pdf",
+                  "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877777.pdf", "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877800.pdf"],
     "p_compras_docs": [
         "https://pncp.gov.br/api/pncp/v1/orgaos/02371916000183/compras/2026/49/arquivos",
         "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2026/10/arquivos",
