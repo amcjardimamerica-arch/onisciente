@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import inspect
+import dataclasses
 import json
 import time
 import re
@@ -532,6 +533,7 @@ CANDIDATOS: dict[str, list[str]] = {
         "https://www.goiania.go.gov.br/controladoria/",
         "https://www.goiania.go.gov.br/secretaria/controladoria-geral-do-municipio/diretoria-de-administracao-e-financas-2/",
     ],
+    "g_balanco": ["https://www10.goiania.go.gov.br/transweb/Portal_Contabilidade.aspx"],
     "p_compras_docs": [
         "https://pncp.gov.br/api/pncp/v1/orgaos/02371916000183/compras/2026/49/arquivos",
         "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2026/10/arquivos",
@@ -816,6 +818,56 @@ def _conversa_despesas(fonte: str, url: str, leitura, *, ler_=None, guardar=None
     return out
 
 
+def _conversa_contabilidade(fonte: str, url: str, leitura, *, ler_=None, guardar=None,
+                            anos: tuple[str, ...] = ("2026", "2025", "2024")) -> list[dict]:
+    """g_cgm, segunda rodada (lacuna L19, o relatório do controle interno): a Portal_Contabilidade.aspx
+    (a "Prestação de Contas (Balanço Geral)" do site da Prefeitura) só lista os documentos depois de
+    escolher o Grupo (o select dispara um OsAjax ``Change`` que enche o Ano) e o Ano, e de apertar
+    Pesquisar (outro OsAjax). Repete a conversa na mesma sessão para cada ano do escopo e guarda cada
+    resposta, para ver se o relatório do controle interno está entre os documentos do Balanço Geral."""
+    from .coletores import goiania_transweb as G
+    ler_ = ler_ or ler
+    guardar = guardar or _guardar
+    forms = [f for f in G.formularios(leitura.conteudo) if f.achar(["wtCboGrupo"])]
+    if not forms:
+        return []
+    form = forms[0]
+    grupo = form.achar(["wtCboGrupo"])
+    ano_campo = next((n for n in form.opcoes if n != grupo), None)
+    pesquisar = next((n for n, rot in form.botoes if "Pesquisar" in rot), None)
+    acao = urljoin(url, form.acao or url)
+    cab = G.cabecalhos_osajax(url)
+    out: list[dict] = []
+
+    def enviar(passo: str, corpo: dict):
+        destino = f"{acao}?_ts={int(time.time() * 1000)}"
+        extra = {"cabecalhos": cab} if _aceita(ler_, "cabecalhos") else {}
+        lida = ler_(destino, tempo=90, fonte=fonte, formulario=corpo, **extra)
+        reg = guardar(fonte, destino + "#" + passo, lida, corpo, **({"cabecalhos": cab} if _aceita(guardar, "cabecalhos") else {}))
+        reg["passo"] = passo
+        out.append(reg)
+        return lida
+
+    grupo_valor = next((v for v, t in form.opcoes.get(grupo, []) if "Balan" in t), "5")
+    corpo = form.envio_ajax({grupo: grupo_valor}, grupo, evento="Change")
+    lida = enviar("a_grupo_balanco", corpo)
+    if lida is None or not lida.ok:
+        return out
+    estado, ajax, html, lido = G.depois_da_resposta(G.estado_do_envio(corpo, form), list(form.ajax), lida.conteudo)
+    opcoes = re.findall(r'<option[^>]*value="([^"]*)"[^>]*>\s*([^<]*)<', html if isinstance(html, str) else
+                        html.decode("utf-8", "replace"))
+    escolhas = [(v, t.strip()) for v, t in opcoes if t.strip() in anos]
+    if not escolhas:
+        out.append({"fonte": fonte, "url": acao, "post": None, "ok": False, "http": None, "bytes": 0,
+                    "arquivo": "", "passo": "b_anos", "erro": f"nenhum ano do escopo nas opções: {opcoes[:20]}"})
+        return out
+    for valor, texto in escolhas:
+        base = dataclasses.replace(form, campos=dict(estado), ajax=ajax)
+        corpo = base.envio_ajax({grupo: grupo_valor, ano_campo: valor}, pesquisar)
+        enviar(f"c_pesquisar_{texto}", corpo)
+    return out
+
+
 MESES_DO_MOTOR = ("2024-11", "2025-06", "2026-10")
 
 
@@ -1001,6 +1053,9 @@ def sondar(fontes: list[str] | None = None) -> list[dict]:
             if fonte == "d2_transweb" and formulario is None and leitura.ok and \
                     url.split("?", 1)[0].endswith("/Portal_Despesas.aspx"):
                 resultado.extend(_conversa_despesas(fonte, url, leitura))
+            if fonte in ("g_cgm", "g_balanco") and formulario is None and leitura.ok and \
+                    url.split("?", 1)[0].endswith("/Portal_Contabilidade.aspx"):
+                resultado.extend(_conversa_contabilidade(fonte, url, leitura))
     nome = "indice.json" if not fontes else f"indice_{'_'.join(fontes)}.json"
     (PASTA / nome).write_text(json.dumps(
         {"quando": datetime.now(timezone.utc).isoformat(timespec="seconds"), "leituras": resultado,
