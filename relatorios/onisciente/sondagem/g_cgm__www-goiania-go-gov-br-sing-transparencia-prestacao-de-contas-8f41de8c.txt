@@ -1009,7 +1009,7 @@ iframe[src="https://goiania.nucleogov.com.br/ouvidoria/ouvidoria_acompanhar"] {
             
             <div class="card_content">
                                         <p class="load_option_01 telefone_1"><a href="tel:(62) 3416-6565">(62) 3416-6565</a></p>
-                                            <p class="load_option_04 email_2"><a href="/cdn-cgi/l/email-protection#f1969093989f948594df818394979498859eb1969e98909f9890df969edf969e87df9383"><span class="__cf_email__" data-cfemail="bddadcdfd4d3d8c9d893cdcfd8dbd8d4c9d2fddad2d4dcd3d4dc93dad293dad2cb93dfcf">[email&#160;protected]</span></a></p>
+                                            <p class="load_option_04 email_2"><a href="/cdn-cgi/l/email-protection#d8bfb9bab1b6bdacbdf6a8aabdbebdb1acb798bfb7b1b9b6b1b9f6bfb7f6bfb7aef6baaa"><span class="__cf_email__" data-cfemail="563137343f383322337826243330333f22391631393f37383f3778313978313920783424">[email&#160;protected]</span></a></p>
                                 </div>
         </div>
         </div>
