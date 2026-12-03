@@ -1,0 +1,77 @@
+{
+ "quando": "2026-12-03T17:02:31+00:00",
+ "leituras": [
+  {
+   "fonte": "g_balanco",
+   "url": "https://www10.goiania.go.gov.br/transweb/Portal_Contabilidade.aspx",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 16327,
+   "arquivo": "g_balanco__www10-goiania-go-gov-br-transweb-portal-contabilidade-aspx-5e85a66a.txt",
+   "segundos": 1.6
+  },
+  {
+   "fonte": "g_balanco",
+   "url": "https://www10.goiania.go.gov.br/transweb/Portal_Contabilidade.aspx?_ts=1796317348423#a_grupo_balanco",
+   "post": {
+    "__OSVSTATE": "cMA+yaM26FOmQOWN9MZH6fxevk3Y+f1UGqab0br5OXRcPkvOk3W3ERAmtTBaLDBfJEH1iYFSW3s0whVfdNQbWoVRNB3JJ5mq8WNWNro/NNgdwWAhT6glvKPZBM1VBvAlx5Hr846bwwNaQRK9vLv0O66nYDVJnraMs8pSZmIIgeVcpRZQIc/TyD3lLIg3v7bGJRqiItW+nR7oJzoP0EdX81aXAvK+QbN6XQSrRIpxmcUzHU2SnCp/XZyuvn0TNgMU+uc1WZxQVRerZNFAaeHIQGYnWL7jRiyeSpM1hJVZWH6Mv+A3yrh3ytHFvXhcYlDb1wg0TIq1O37XhEO9k/lplPc5ZW8MTv0ttyu2ls4VbozXRWqC/iIQD4ik2LccsnpM2neRIxdM4Up92fDI22D79mJPJrGwrDfYfVph78ovo5i29dC8C702Pk+++p1V6bUbN1+lPLmtHJ8/HBmRtTfg9FYD/VNFpFWQxMrTqFTgScsSHB64zL+NT3lTGdMgTCXkLpN1fgtyLQdtnOSb7SriPGPxidu3kyxlZE82IVcLjm8sqRyowNbpeifEyyEWQVES",
+    "__VIEWSTATE": "",
+    "__VIEWSTATEGENERATOR": "D6043EBB",
+    "WebPatterns_wt2$block$wtMainContent$TransWebBlocks_wt3$block$wtCboGrupo": "5",
+    "WebPatterns_wt2$block$wtMainContent$TransWebBlocks_wt3$block$wt12": "__ossli_0",
+    "WebPatterns_wt2$block$wt5$wt4$wt43$wtCheckbox$wt37": "on",
+    "__EVENTTARGET": "WebPatterns_wt2$block$wtMainContent$TransWebBlocks_wt3$block$wtCboGrupo",
+    "__AJAX": "1280,900,WebPatterns_wt2_block_wtMainContent_TransWebBlocks_wt3_block_wtCboGrupo,0,0,0,0,0,0,",
+    "__AJAXEVENT": "Change"
+   },
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 6316,
+   "arquivo": "g_balanco__www10-goiania-go-gov-br-transweb-portal-contabilidade-aspx-ts-17963173-7bd61c6b.txt",
+   "passo": "a_grupo_balanco"
+  },
+  {
+   "fonte": "g_balanco",
+   "url": "https://www10.goiania.go.gov.br/transweb/Portal_Contabilidade.aspx?_ts=1796317349301#c_pesquisar_2025",
+   "post": {
+    "__OSVSTATE": "AgG76GHds7NOIWfuao0z9uiRBAkytdumqy7thm0IWdplaehZOoqXdplwl9wDHIk50xxVXwUjREKn0aig++k087Ahy0G0cPGRSwoh9MHrLqvm47ot7Eyz0ZoHm8BBKmztWAmFhNOZgBKJaK/gJssB4TieX668dzGlS2F4jNkn9nK9K8kKVl/2b3DbRMSnWVHM3Y07ckHZwyRQYhMGUU/WU8T/uqjFSM1VZRyBb2DHZjK8yRX2G5qyyytB4HjIeTxwJllEh6r8B3UMwj38NatrKTOdfb4rmM0rXNRY8SUsY8RXtfsuWoEFbCVrHmBX/N8xYljk107hbpBPIZf24pRQMhAktyHYIShWVVeKHGONhbqbtYuNNbkDsbWWJSUL+HtvAGR7+T58rxLWDF72T7EeeqsKA+2d447A67xPvbPubLxeoZsXjW+qvO0QsmVQXogajhivZiXkCNSYxHqzTAI2i0pU4M8IkHTzv3HPHufQ8o7AubaeFJTWH/Cle9vNGsEu1C9uxBqjyFPAGaH2lzTpKVZYpW0jGDCKbAk70B5aBb/qbzLUkSKiu1jpgIQ083LBsRGHpBQ/bNBFljTr/Xq08coWgKSn8kEJmFrr1KTt6C3G3lVcwiBjKTybHqyq3p5oDF6N1lYDLxDfeVyxj3G7BAoZZCgt2w/5MSl4CcoJVhM=",
+    "__VIEWSTATE": "",
+    "__VIEWSTATEGENERATOR": "D6043EBB",
+    "WebPatterns_wt2$block$wtMainContent$TransWebBlocks_wt3$block$wtCboGrupo": "5",
+    "WebPatterns_wt2$block$wtMainContent$TransWebBlocks_wt3$block$wt12": "2025",
+    "WebPatterns_wt2$block$wt5$wt4$wt43$wtCheckbox$wt37": "on",
+    "__EVENTTARGET": "WebPatterns_wt2$block$wtMainContent$TransWebBlocks_wt3$block$wt3",
+    "__AJAX": "1280,900,WebPatterns_wt2_block_wtMainContent_TransWebBlocks_wt3_block_wt3,0,0,0,0,0,0,"
+   },
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 15966,
+   "arquivo": "g_balanco__www10-goiania-go-gov-br-transweb-portal-contabilidade-aspx-ts-17963173-a4766872.txt",
+   "passo": "c_pesquisar_2025"
+  },
+  {
+   "fonte": "g_balanco",
+   "url": "https://www10.goiania.go.gov.br/transweb/Portal_Contabilidade.aspx?_ts=1796317350115#c_pesquisar_2024",
+   "post": {
+    "__OSVSTATE": "AgG76GHds7NOIWfuao0z9uiRBAkytdumqy7thm0IWdplaehZOoqXdplwl9wDHIk50xxVXwUjREKn0aig++k087Ahy0G0cPGRSwoh9MHrLqvm47ot7Eyz0ZoHm8BBKmztWAmFhNOZgBKJaK/gJssB4TieX668dzGlS2F4jNkn9nK9K8kKVl/2b3DbRMSnWVHM3Y07ckHZwyRQYhMGUU/WU8T/uqjFSM1VZRyBb2DHZjK8yRX2G5qyyytB4HjIeTxwJllEh6r8B3UMwj38NatrKTOdfb4rmM0rXNRY8SUsY8RXtfsuWoEFbCVrHmBX/N8xYljk107hbpBPIZf24pRQMhAktyHYIShWVVeKHGONhbqbtYuNNbkDsbWWJSUL+HtvAGR7+T58rxLWDF72T7EeeqsKA+2d447A67xPvbPubLxeoZsXjW+qvO0QsmVQXogajhivZiXkCNSYxHqzTAI2i0pU4M8IkHTzv3HPHufQ8o7AubaeFJTWH/Cle9vNGsEu1C9uxBqjyFPAGaH2lzTpKVZYpW0jGDCKbAk70B5aBb/qbzLUkSKiu1jpgIQ083LBsRGHpBQ/bNBFljTr/Xq08coWgKSn8kEJmFrr1KTt6C3G3lVcwiBjKTybHqyq3p5oDF6N1lYDLxDfeVyxj3G7BAoZZCgt2w/5MSl4CcoJVhM=",
+    "__VIEWSTATE": "",
+    "__VIEWSTATEGENERATOR": "D6043EBB",
+    "WebPatterns_wt2$block$wtMainContent$TransWebBlocks_wt3$block$wtCboGrupo": "5",
+    "WebPatterns_wt2$block$wtMainContent$TransWebBlocks_wt3$block$wt12": "2024",
+    "WebPatterns_wt2$block$wt5$wt4$wt43$wtCheckbox$wt37": "on",
+    "__EVENTTARGET": "WebPatterns_wt2$block$wtMainContent$TransWebBlocks_wt3$block$wt3",
+    "__AJAX": "1280,900,WebPatterns_wt2_block_wtMainContent_TransWebBlocks_wt3_block_wt3,0,0,0,0,0,0,"
+   },
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 15945,
+   "arquivo": "g_balanco__www10-goiania-go-gov-br-transweb-portal-contabilidade-aspx-ts-17963173-bd17959a.txt",
+   "passo": "c_pesquisar_2024"
+  }
+ ]
+}
