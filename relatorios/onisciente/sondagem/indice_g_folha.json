@@ -1,28 +1,6 @@
 {
- "quando": "2026-12-03T15:54:32+00:00",
+ "quando": "2026-12-03T15:56:30+00:00",
  "leituras": [
-  {
-   "fonte": "g_folha",
-   "url": "https://goiania.bsit-br.com.br/portal/",
-   "post": null,
-   "ok": false,
-   "http": null,
-   "erro": "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)",
-   "bytes": 0,
-   "arquivo": "g_folha__goiania-bsit-br-com-br-portal-8d414a34.txt",
-   "segundos": 0.4
-  },
-  {
-   "fonte": "g_folha",
-   "url": "https://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
-   "post": null,
-   "ok": false,
-   "http": null,
-   "erro": "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)",
-   "bytes": 0,
-   "arquivo": "g_folha__goiania-bsit-br-com-br-portal-employee-general-data-simplified-jsf-191a7051.txt",
-   "segundos": 0.3
-  },
   {
    "fonte": "g_folha",
    "url": "http://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
@@ -32,29 +10,77 @@
    "erro": "",
    "bytes": 17972,
    "arquivo": "g_folha__goiania-bsit-br-com-br-portal-employee-general-data-simplified-jsf-1366b43c.txt",
-   "segundos": 1.1
+   "segundos": 0.8
   },
   {
    "fonte": "g_folha",
-   "url": "https://goiania.bsit-br.com.br/portal/employee-general-data.jsf",
-   "post": null,
-   "ok": false,
-   "http": null,
-   "erro": "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)",
-   "bytes": 0,
-   "arquivo": "g_folha__goiania-bsit-br-com-br-portal-employee-general-data-jsf-9b2d4640.txt",
-   "segundos": 0.4
+   "url": "http://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
+   "post": {
+    "employeeGeneralDataForm": "employeeGeneralDataForm",
+    "employeeGeneralDataForm:institutions": "28",
+    "employeeGeneralDataForm:reference": "10/2026",
+    "javax.faces.ViewState": "j_id1",
+    "employeeGeneralDataForm:employeeTransparencyFind": "employeeGeneralDataForm:employeeTransparencyFind",
+    "AJAXREQUEST": "_viewRoot"
+   },
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 13095,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-portal-employee-general-data-simplified-jsf-982ea531.txt",
+   "segundos": 0.8
   },
   {
    "fonte": "g_folha",
-   "url": "https://goiania.bsit-br.com.br/portal/index.jsf",
-   "post": null,
-   "ok": false,
-   "http": null,
-   "erro": "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)",
-   "bytes": 0,
-   "arquivo": "g_folha__goiania-bsit-br-com-br-portal-index-jsf-96ff0d1e.txt",
-   "segundos": 0.4
+   "url": "http://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
+   "post": {
+    "employeeGeneralDataForm": "employeeGeneralDataForm",
+    "employeeGeneralDataForm:institutions": "28",
+    "employeeGeneralDataForm:reference": "10/2026",
+    "javax.faces.ViewState": "j_id1",
+    "employeeGeneralDataForm:employeeTransparencyFind": "employeeGeneralDataForm:employeeTransparencyFind"
+   },
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 17512,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-portal-employee-general-data-simplified-jsf-1143d66e.txt",
+   "segundos": 0.5
+  },
+  {
+   "fonte": "g_folha",
+   "url": "http://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
+   "post": {
+    "employeeGeneralDataForm": "employeeGeneralDataForm",
+    "employeeGeneralDataForm:institutions": "1",
+    "employeeGeneralDataForm:reference": "10/2026",
+    "javax.faces.ViewState": "j_id1",
+    "employeeGeneralDataForm:employeeTransparencyFind": "employeeGeneralDataForm:employeeTransparencyFind",
+    "AJAXREQUEST": "_viewRoot"
+   },
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 23938,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-portal-employee-general-data-simplified-jsf-0c08dc27.txt",
+   "segundos": 0.8
+  },
+  {
+   "fonte": "g_folha",
+   "url": "http://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
+   "post": {
+    "employeeGeneralDataForm": "employeeGeneralDataForm",
+    "employeeGeneralDataForm:institutions": "1",
+    "employeeGeneralDataForm:reference": "10/2026",
+    "javax.faces.ViewState": "j_id1",
+    "employeeGeneralDataForm:employeeTransparencyFind": "employeeGeneralDataForm:employeeTransparencyFind"
+   },
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 28509,
+   "arquivo": "g_folha__goiania-bsit-br-com-br-portal-employee-general-data-simplified-jsf-666fb150.txt",
+   "segundos": 0.5
   },
   {
    "fonte": "g_folha",
@@ -65,7 +91,7 @@
    "erro": "",
    "bytes": 880,
    "arquivo": "g_folha__goiania-bsit-br-com-br-faces-a4j-g-3-3-3-finalorg-richfaces-renderkit-e2bef2ec.txt",
-   "segundos": 0.4
+   "segundos": 0.3
   },
   {
    "fonte": "g_folha",
@@ -87,7 +113,7 @@
    "erro": "",
    "bytes": 2437,
    "arquivo": "g_folha__goiania-bsit-br-com-br-js-html5-js-a8f85af1.txt",
-   "segundos": 0.4
+   "segundos": 0.3
   },
   {
    "fonte": "g_folha",
@@ -98,7 +124,7 @@
    "erro": "",
    "bytes": 4372,
    "arquivo": "g_folha__goiania-bsit-br-com-br-js-respond-min-js-7b0dbc79.txt",
-   "segundos": 0.4
+   "segundos": 0.2
   },
   {
    "fonte": "g_folha",
@@ -120,7 +146,7 @@
    "erro": "",
    "bytes": 4489,
    "arquivo": "g_folha__goiania-bsit-br-com-br-js-public-management-js-d91d50eb.txt",
-   "segundos": 0.3
+   "segundos": 0.2
   },
   {
    "fonte": "g_folha",
@@ -153,7 +179,7 @@
    "erro": "",
    "bytes": 15142,
    "arquivo": "g_folha__goiania-bsit-br-com-br-js-require-2-1-9-min-js-3f5acc28.txt",
-   "segundos": 0.3
+   "segundos": 0.2
   }
  ]
 }
