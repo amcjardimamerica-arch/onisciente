@@ -32,7 +32,7 @@ PASTA = RAIZ / "relatorios" / "onisciente" / "sondagem"
 LIMITE = 600_000
 LIMITE_GRANDE = 6_000_000   # a MSC vem em páginas de milhares de linhas: guarda a página inteira
 GRANDES = {"msc", "pncp_detalhe", "pncp_dados", "d2_transweb",   # d2_transweb: a exportação CSV do mês (1,5 MB)
-           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
+           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
 DADOS = "https://dadosabertos.compras.gov.br/"
 # Cabeçalhos que a própria página manda a um serviço (pelo começo do endereço).
 CABECALHOS = {"https://virtual.tcmgo.tc.br/jurisprudencia/api/": {"X-Cliente": "portal"}}
@@ -499,6 +499,24 @@ CANDIDATOS: dict[str, list[str]] = {
             ("5", "13", "employeeSearchForm:employeeTransparencyFind"),
         )
     ],
+    # A planilha (Gerar XLS) da folha inteira de um órgão num mês: o tamanho na Educação e na Saúde, se o portal
+    # guarda janeiro de 2024, todas as folhas de uma vez (tipo vazio) e o jeton da Cultura.
+    "g_folha6": ["http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf"] + [
+        ("http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+         {"employeeSearchForm": "employeeSearchForm", "employeeSearchForm:institutions": orgao,
+          "employeeSearchForm:reference": ref, "employeeSearchForm:registration": "",
+          "employeeSearchForm:payrollTypeId": folha, "employeeSearchForm:name": "",
+          "employeeSearchForm:position": "", "employeeSearchForm:admissionType": tipo,
+          "employeeSearchForm:generateFile": "false", "javax.faces.ViewState": "j_id1",
+          "employeeSearchForm:generateSummaryXLS": "employeeSearchForm:generateSummaryXLS"})
+        for orgao, ref, folha, tipo in (
+            ("6", "10/2026", "1", ""),
+            ("8", "10/2026", "1", ""),
+            ("1", "01/2024", "1", ""),
+            ("1", "12/2025", "", ""),
+            ("7", "10/2026", "1", "13"),
+        )
+    ],
     "g_folha2": [
         "https://www.goiania.go.gov.br/sing_transparencia/relacao-de-servidores/",
         "https://www.goiania.go.gov.br/sing_transparencia/padrao-remuneratorio/",
@@ -591,8 +609,8 @@ def _guardar(fonte: str, url: str, leitura, formulario: dict | None = None,
     PASTA.mkdir(parents=True, exist_ok=True)
     arq = PASTA / f"{fonte}__{_slug(url, formulario)}.txt"
     bruto = leitura.conteudo[:LIMITE_GRANDE if fonte in GRANDES else LIMITE]
-    if leitura.ok and bruto.startswith((b"%PDF", b"PK\x03\x04")):   # binário: os bytes como vieram, em base64
-        sufixo = ".pdf.b64" if bruto.startswith(b"%PDF") else ".zip.b64"
+    if leitura.ok and bruto.startswith((b"%PDF", b"PK\x03\x04", b"\xd0\xcf\x11\xe0")):   # binário: em base64
+        sufixo = {b"%P": ".pdf.b64", b"PK": ".zip.b64"}.get(bruto[:2], ".xls.b64")
         arq.with_suffix(sufixo).write_text(base64.b64encode(leitura.conteudo).decode())
     try:
         # Frente D1: o corpo da recusa também (a mensagem do 400/500 diz o parâmetro que falta).
