@@ -1,0 +1,7 @@
+URL: https://download.inep.gov.br/ideb/resultados/divulgacao_anos_iniciais_municipios_2025.zip
+POST: {}
+OK: False
+HTTP: None
+ERRO: URLError: [Errno 104] Connection reset by peer
+BYTES: 0
+

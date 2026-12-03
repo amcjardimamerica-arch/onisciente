@@ -1,0 +1,27 @@
+{
+ "quando": "2026-12-03T20:48:04+00:00",
+ "leituras": [
+  {
+   "fonte": "h_ideb",
+   "url": "https://download.inep.gov.br/ideb/resultados/divulgacao_anos_iniciais_municipios_2025.zip",
+   "post": null,
+   "ok": false,
+   "http": null,
+   "erro": "URLError: [Errno 104] Connection reset by peer",
+   "bytes": 0,
+   "arquivo": "h_ideb__download-inep-gov-br-ideb-resultados-divulgacao-anos-iniciais-municipi-af6f788f.txt",
+   "segundos": 0.9
+  },
+  {
+   "fonte": "h_ideb",
+   "url": "https://download.inep.gov.br/ideb/resultados/divulgacao_anos_finais_municipios_2025.zip",
+   "post": null,
+   "ok": false,
+   "http": null,
+   "erro": "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)",
+   "bytes": 0,
+   "arquivo": "h_ideb__download-inep-gov-br-ideb-resultados-divulgacao-anos-finais-municipios-0341a2be.txt",
+   "segundos": 0.5
+  }
+ ]
+}
