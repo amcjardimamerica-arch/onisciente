@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import ssl
+import http.client
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -66,7 +67,9 @@ def ler(url: str, *, tempo: int = 60, fonte: str = "",
                 corpo = b""
             return Leitura(False, url, corpo, erro=f"HTTP {e.code}", http=e.code,
                            espera=_segundos_pedidos(e.headers.get("Retry-After") if e.headers else None))
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as e:
+            # HTTPException: a resposta cortada no meio do corpo (IncompleteRead, rodada de sondagem de
+            # 03/12/2026 no PDF do Balanço Geral) derrubava a rodada inteira; agora é falha descrita.
             motivo = getattr(e, "reason", e)
             if tentativa == 1 and _aperto_de_mao_recusado(motivo):
                 contexto = contexto_tls_compativel()   # servidor antigo: cifras mais velhas
