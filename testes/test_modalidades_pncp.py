@@ -322,3 +322,26 @@ def test_cobertura_diz_quantos_meses_ja_tem_todas_as_modalidades(tmp_path):
     c = L.procura_das_modalidades(ctx.banco.con, 2024)
     assert c == {"modalidades_pedidas_ao_pncp": 14, "meses_com_todas_as_modalidades": 2,
                  "meses_sem_todas_as_modalidades": 1, "modalidades_recusadas_pelo_pncp": []}
+
+
+def test_ano_com_cpf_mascarado_e_lido_de_novo_primeiro(tmp_path):
+    """Decisão P da titular (28/11/2026): o dado como a fonte publica. Um contrato guardado com o CPF mascarado pelo
+    sistema põe o seu ano na frente da leitura com a data exata, e a leitura grava o documento inteiro da fonte."""
+    outro = "01414465000151"
+    meses = ["2024-04", "2025-04"]
+    ctx, anterior = _banco_de_antes(tmp_path, meses)
+    anterior["janelas"].append({"cnpj": outro, "meses": meses, "lida": True})
+    anterior["procura_modalidades"] = [f"{m} m{c}" for m in meses for c in pncp_modalidades.NOVAS]
+    ctx.banco.inserir("contratos_pncp", {"pncp_id": f"{outro}-2-000001/2024", "mes": "2024-04", "orgao_cnpj": outro,
+                                         "fornecedor_ni": "***.450.701-**", "fornecedor": "FULANA"})
+    contrato = {"numeroControlePNCP": f"{outro}-2-000001/2024", "dataPublicacaoPncp": "2024-04-25T12:58:10",
+                "dataAssinatura": "2024-03-05", "niFornecedor": "12345070159", "nomeRazaoSocialFornecedor": "FULANA",
+                "orgaoEntidade": {"cnpj": outro, "razaoSocial": "SECRETARIA MUNICIPAL DE FINANCAS"}}
+    pncp = Pncp(contratos=[contrato])
+    ctx.ler_url = pncp
+    historico.motor_pncp(ctx, IBGE, "Goiânia", {ORGAO: "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL", outro: ""}, anterior)
+    pedidos = pncp.contratos_pedidos()
+    assert pedidos[0] == (outro, "202404", "202404")          # o ano mascarado antes do órgão da pasta
+    assert ctx.banco.consultar("SELECT fornecedor_ni FROM contratos_pncp WHERE pncp_id = ?",
+                               f"{outro}-2-000001/2024") == [("12345070159",)]
+    assert historico._anos_pncp_mascarados(ctx.banco) == set()
