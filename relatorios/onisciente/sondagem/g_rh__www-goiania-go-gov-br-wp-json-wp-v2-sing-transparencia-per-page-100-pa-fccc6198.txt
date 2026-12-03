@@ -1,0 +1,8 @@
+URL: https://www.goiania.go.gov.br/wp-json/wp/v2/sing_transparencia?per_page=100&page=2&_fields=link,title
+POST: {}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 250
+
+[{"link":"https:\/\/www.goiania.go.gov.br\/sing_transparencia\/despesas-gerais\/","title":{"rendered":"Despesas Gerais"}},{"link":"https:\/\/www.goiania.go.gov.br\/sing_transparencia\/receitas-orcamentarias\/","title":{"rendered":"Receitas Gerais"}}]

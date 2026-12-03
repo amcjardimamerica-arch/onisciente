@@ -1,0 +1,8 @@
+URL: https://www.goiania.go.gov.br/wp-json/wp/v2/search?search=jeton&per_page=50
+POST: {}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 1396
+
+[{"id":51681,"title":"Amma apreende dois jet skis no Parque Ecol\u00f3gico Buena Vista, local proibido para atividade","url":"https:\/\/www.goiania.go.gov.br\/agora\/amma-apreende-dois-jet-skis-no-parque-ecologico-buena-vista-local-proibido-para-atividade","type":"post","subtype":"post","_links":{"self":[{"embeddable":true,"href":"https:\/\/www.goiania.go.gov.br\/wp-json\/wp\/v2\/posts\/51681","targetHints":{"allow":["GET"]}}],"about":[{"href":"https:\/\/www.goiania.go.gov.br\/wp-json\/wp\/v2\/types\/post"}],"collection":[{"href":"https:\/\/www.goiania.go.gov.br\/wp-json\/wp\/v2\/search"}]}},{"id":22850,"title":"Ger\u00eancia de Recursos &#8211; Junta Administrativa de Recursos de Infra\u00e7\u00e3o\/Comiss\u00e3o Administrativa de Defesa Pr\u00e9via","url":"https:\/\/www.goiania.go.gov.br\/secretaria\/secretaria-municipal-de-engenharia-de-transito\/secretaria-municipal-de-transitotransportes-e-mobilidade-2\/gerencia-da-junta-administrativa-de-recursos-de-infracoes-jari-comissao-administrativa-de-defesa-previa-cadep\/","type":"post","subtype":"secretarias","_links":{"self":[{"embeddable":true,"href":"https:\/\/www.goiania.go.gov.br\/wp-json\/wp\/v2\/secretaria\/22850","targetHints":{"allow":["GET"]}}],"about":[{"href":"https:\/\/www.goiania.go.gov.br\/wp-json\/wp\/v2\/types\/secretarias"}],"collection":[{"href":"https:\/\/www.goiania.go.gov.br\/wp-json\/wp\/v2\/search"}]}}]
