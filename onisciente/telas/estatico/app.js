@@ -1575,11 +1575,13 @@
     document.getElementById('sel-periodo').value = S.c; document.getElementById('sel-secretaria').value = S.s;
     desenhar();
   }
+  // 03/12/2026: as normas e os grupos não têm contagem por mês; os indícios dos grupos (2024 a 2026) ficam na própria tela.
+  var SEM_CONTA = ['leis', 'grupos'];
   function atualizarMoldura() {
     var cont = L.contar(IND, S.c, S.s);
     document.querySelectorAll('[data-cont]').forEach(function (el) {
       var r = L.contarPagina(cont, TEMAS, el.dataset.cont);
-      el.innerHTML = r.n ? '<i' + (r.critica ? ' class="c"' : '') + ' aria-hidden="true"></i>' + r.n + '<span class="sr"> indício(s)</span>' : (el.dataset.cont === 'leis' ? '' : '<i class="z" aria-hidden="true"></i>0');
+      el.innerHTML = r.n ? '<i' + (r.critica ? ' class="c"' : '') + ' aria-hidden="true"></i>' + r.n + '<span class="sr"> indício(s)</span>' : (SEM_CONTA.indexOf(el.dataset.cont) >= 0 ? '' : '<i class="z" aria-hidden="true"></i>0');
     });
     document.querySelectorAll('a[data-pagina]').forEach(function (a) { a.href = link(a.dataset.pagina); });
     var resumo = L.mes(S.c) + ' · ' + (S.s ? nomeSec(S.s) : 'Município inteiro');
