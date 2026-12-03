@@ -26,6 +26,28 @@ HOJE = date(2026, 11, 27)
 SEIS = ["assistencia", "saude", "educacao", "infraestrutura", "comurg", "administracao"]
 
 
+def _ultimo_bimestre_no_banco(ate: date) -> tuple[int, int]:
+    """O último bimestre do RREO entregue no banco que terminou até ``ate``, lido direto das tabelas.
+
+    03/12/2026: as travas da execução e do parecer por secretaria fixavam o 4º bimestre de 2026, que era o
+    último do banco quando foram escritas. A agenda mensal de 03/12/2026 (commit 67bc0a5) coletou o RREO do 5º
+    bimestre (entregue no SICONFI em 30/11/2026; 2358 itens, sha256 055afc41...), que termina em 31/10/2026,
+    antes de HOJE. O último bimestre passa a vir do banco, pela situação do período e pelos itens presentes.
+    """
+    from onisciente import partes
+    con = partes.conectar_leitura(BANCO)
+    try:
+        linha = con.execute(
+            "select p.exercicio, p.periodo from siconfi_periodos p where p.demonstrativo = 'RREO' and "
+            "p.situacao = 'entregue' and p.termina <= ? and exists (select 1 from siconfi_itens i where "
+            "i.demonstrativo = 'RREO' and i.exercicio = p.exercicio and i.periodo = p.periodo) "
+            "order by p.exercicio desc, p.periodo desc limit 1", (ate.isoformat(),)).fetchone()
+    finally:
+        con.close()
+    assert linha, "nenhum RREO entregue no banco até a data"
+    return int(linha[0]), int(linha[1])
+
+
 # --- Domínios ativos e recortes (108, 164) -----------------------------------------------------------
 
 def test_seis_secretarias_ativas_com_recorte_valido():
@@ -109,7 +131,8 @@ def test_execucao_por_secretaria_no_ultimo_bimestre():
     try:
         lista = S.execucao_por_secretaria(con, carregar_alvo().ativos(), HOJE)
         assert [e.dominio.id for e in lista] == SEIS
-        assert {(e.exercicio, e.bimestre) for e in lista} == {(2026, 4)}
+        # 03/12/2026: era {(2026, 4)}; o último bimestre agora vem do banco (ver _ultimo_bimestre_no_banco).
+        assert {(e.exercicio, e.bimestre) for e in lista} == {_ultimo_bimestre_no_banco(HOJE)}
     finally:
         con.close()
 
@@ -263,14 +286,18 @@ def test_rio_da_secretaria_e_o_realizado_por_fonte():
 def test_parecer_por_secretaria_no_banco(tmp_path):
     resumo = P.gerar_todos(ate=HOJE, saida=tmp_path, hoje=HOJE)
     assert [r["dominio"] for r in resumo] == SEIS
+    # 03/12/2026: era "2026-08" (o 4º bimestre); a competência é o fim do último bimestre do RREO no banco,
+    # que agora é o 5º (2026-10), coletado pela agenda mensal de 03/12/2026 (ver _ultimo_bimestre_no_banco).
+    exercicio, bimestre = _ultimo_bimestre_no_banco(HOJE)
+    competencia = f"{exercicio}-{2 * bimestre:02d}"
     for r in resumo:
-        assert r["situacao"] == "gerado" and r["competencia"] == "2026-08"
+        assert r["situacao"] == "gerado" and r["competencia"] == competencia
         html = Path(r["html"]).read_text(encoding="utf-8")
         assert "A execução da pasta" in html and "As nove maiores saídas" in html
         assert "Pago no exercício" in html and "Previsto no mês" not in html
         assert P.AVISO_DA_SECAO_4 not in html
         assert "Receita realizada pela soma das espécies" in html   # o Município inteiro vem junto (130)  # decisão do usuário de 28/11/2026: sem a metáfora do rio
-        assert (tmp_path / f"panorama_{r['dominio']}_2026-08.json").exists()
+        assert (tmp_path / f"panorama_{r['dominio']}_{competencia}.json").exists()
     saude = Path(resumo[1]["html"]).read_text(encoding="utf-8")
     assert "Aplicação mínima em saúde" in saude and "Plano Municipal de Saúde" in saude
 
