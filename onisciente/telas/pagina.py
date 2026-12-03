@@ -17,8 +17,21 @@ FONTES_GOOGLE = ("https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;7
 # Os grupos da barra, na ordem do gasto público, e o ícone de cada um.
 GRUPOS = (
     ("Início", "inicio"), ("Origem do dinheiro", "origem"), ("Orçamento", "orcamento"),
-    ("Contratação", "contratacao"), ("Liquidação e pagamento", "pagamento"),
+    ("Contratação", "contratacao"), ("Cruzamento de dados", "cruzamento"), ("Liquidação e pagamento", "pagamento"),
     ("Prestação de contas", "prestacao"), ("Consulta", "consulta"),
+)
+
+# O fluxo da navegação (pedido da titular de 03/12/2026: a primeira linha como um fluxograma do sistema, sem
+# barra de rolagem lateral, cada etapa identificada com os seus alertas, em todas as telas). Cada etapa: o grupo
+# das telas, o que ela confere em poucas palavras. A Consulta fica fora do fluxo, ao pé dele.
+FLUXO = (
+    ("Início", "O mês em um olhar"),
+    ("Origem do dinheiro", "Receita e repasses"),
+    ("Orçamento", "Pisos, tetos e previsto"),
+    ("Contratação", "Licitação, contrato e preço"),
+    ("Cruzamento de dados", "CPF dos sócios e JUCEG"),
+    ("Liquidação e pagamento", "Execução e pessoal"),
+    ("Prestação de contas", "Contas e transparência"),
 )
 
 # Ícones próprios (24 x 24, traço da cor do texto). Etapas: origem, orçamento, contratação, liquidação,
@@ -39,6 +52,12 @@ ICONES = {
                   '<path d="M6 9.5v5M18 9.5v5"/>'),
     "prestacao": ('<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/>'
                   '<path d="m8.8 13 2.3 2.3 4.2-4.6"/>'),
+    # 03/12/2026: o cruzamento (dois conjuntos que se cortam, com a marca do que confere) e a Junta (o prédio
+    # do registro público com o selo).
+    "cruzamento": ('<circle cx="9" cy="12" r="5.6"/><circle cx="15" cy="12" r="5.6"/>'
+                   '<path d="m10.6 12.1 1.2 1.2 2-2.3"/>'),
+    "juceg": ('<path d="M3.5 9 12 4.5 20.5 9"/><path d="M5.5 10v7.5M9.5 10v7.5M14.5 10v7.5M18.5 10v7.5"/>'
+              '<path d="M3 20h18"/>'),
     "consulta": '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/><path d="M8 10.5h5"/>',
     "secretarias": ('<path d="M4 21V5.5L12 3v18M12 8.5l8 2V21M3 21h18"/>'
                     '<path d="M7 8.5h2M7 12h2M7 15.5h2M15 13.5h2M15 17h2"/>'),
@@ -101,21 +120,61 @@ def icone(nome: str, classe: str = "") -> str:
 
 
 def regua(paginas: list[dict], atual: str) -> str:
-    """A barra das etapas: cada grupo com o seu ícone e as suas telas, com a contagem do recorte."""
-    partes = []
-    for grupo, nome_icone in GRUPOS:
-        links = []
-        for p in paginas:
-            if p["grupo"] != grupo:
-                continue
-            atual_attr = ' aria-current="page"' if p["id"] == atual else ""
-            links.append(f'<a href="{p["id"]}.html" data-pagina="{p["id"]}"{atual_attr}>{escape(p["titulo"])}'
-                         f'<span class="cont" data-cont="{p["id"]}"></span></a>')
-        if links:
-            partes.append(f'<div class="grupo"><span class="grupo-nome">{icone(nome_icone)}'
-                          f'<span>{escape(grupo)}</span></span><div class="links">{"".join(links)}</div></div>')
-    return (f'<nav class="regua" aria-label="Telas, pelas etapas do gasto público"><div class="wrap">'
-            f'{"".join(partes)}</div></nav>')
+    """O fluxo das etapas, em todas as telas: um fluxograma do gasto público, do dinheiro que entra às contas
+    prestadas, com o cruzamento de dados entre a contratação e o pagamento. Cada etapa é um cartão com o seu
+    ícone, o número do passo, o total de indícios do recorte (a cor diz a pior condição) e as telas dela; a
+    Consulta fica ao pé. Sem rolagem lateral: em tela larga as sete etapas cabem numa linha, em tela média
+    quebram em duas, no celular viram ladrilhos de ícone com as telas da etapa aberta logo abaixo. Ao rolar a
+    página, um trilho fino com os ícones e os totais fica preso no alto (app.js)."""
+    por_grupo: dict[str, list[dict]] = {}
+    for p in paginas:
+        por_grupo.setdefault(p["grupo"], []).append(p)
+    grupo_atual = next((p["grupo"] for p in paginas if p["id"] == atual), "")
+    nos, mini = [], []
+    for passo, (grupo, diz) in enumerate(FLUXO):
+        telas = por_grupo.get(grupo) or []
+        if not telas:
+            continue
+        etapa = _ICONE_DO_GRUPO[grupo]
+        e_atual = grupo == grupo_atual
+        primeira = telas[0]["id"]
+        itens = "".join(
+            f'<li><a href="{p["id"]}.html" data-pagina="{p["id"]}"'
+            f'{" aria-current=\"page\"" if p["id"] == atual else ""}>'
+            f'<span class="tela-nome">{escape(p["titulo"])}</span>'
+            f'<span class="cont" data-cont="{p["id"]}"></span></a></li>' for p in telas)
+        nos.append(
+            f'<li class="no{" atual" if e_atual else ""}" data-etapa="{etapa}"{" aria-current=\"step\"" if e_atual else ""}>'
+            f'<a class="no-cab" href="{primeira}.html" data-pagina="{primeira}" data-abre="{etapa}">'
+            f'<span class="no-topo">{icone(etapa, "no-ic")}'
+            + (f'<span class="no-passo" aria-hidden="true">{passo}</span>' if passo else "") +
+            f'<span class="no-total" data-total="{etapa}"></span></span>'
+            f'<span class="no-nome">{escape(grupo)}</span><span class="no-diz">{escape(diz)}</span></a>'
+            f'<ul class="no-telas">{itens}</ul></li>')
+        mini.append(
+            f'<li><a href="{primeira}.html" data-pagina="{primeira}" data-etapa="{etapa}"'
+            f'{" aria-current=\"step\"" if e_atual else ""} title="{escape(grupo)}">{icone(etapa)}'
+            f'<span class="sr">{escape(grupo)}</span><span class="no-total" data-total="{etapa}"></span></a></li>')
+    consulta = por_grupo.get("Consulta") or []
+    pe = "".join(
+        f'<a href="{p["id"]}.html" data-pagina="{p["id"]}"{" aria-current=\"page\"" if p["id"] == atual else ""}>'
+        f'{icone(_ICONE_DA_CONSULTA.get(p["id"], "consulta"))}<span class="tela-nome">{escape(p["titulo"])}</span>'
+        f'<span class="cont" data-cont="{p["id"]}"></span></a>' for p in consulta)
+    legenda = ('<span class="legenda" aria-label="Legenda das cores">'
+               '<span><i class="l critica"></i>crítico</span><span><i class="l alerta"></i>alerta</span>'
+               '<span><i class="l ok"></i>conforme</span><span><i class="l semdado"></i>a confirmar</span></span>')
+    return (f'<nav class="regua" id="fluxo" aria-label="Fluxo da fiscalização: as etapas do gasto público e os '
+            f'cruzamentos de dados"><div class="wrap">'
+            f'<ol class="fluxo-nos">{"".join(nos)}</ol>'
+            f'<div class="fluxo-gaveta" id="fluxo-gaveta" aria-live="polite"></div>'
+            f'<div class="fluxo-pe"><span class="pe-rot">{icone("consulta")}Consulta</span>'
+            f'<span class="pe-links">{pe}</span>{legenda}</div></div></nav>'
+            f'<nav class="trilho" id="trilho" aria-label="Atalho das etapas" data-visivel="false">'
+            f'<div class="wrap"><ol>{"".join(mini)}</ol>'
+            f'<a class="trilho-mapa" href="#fluxo">{icone("consulta")}<span>Ver o fluxo</span></a></div></nav>')
+
+
+_ICONE_DA_CONSULTA = {"indicios": "alerta", "secretarias": "secretarias", "leis": "normas"}
 
 
 def html(pagina: dict, comum: dict, dados: dict, fontes: dict, indice: list, *, versao_estatico: str) -> str:

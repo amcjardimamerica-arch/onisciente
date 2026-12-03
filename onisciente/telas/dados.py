@@ -53,9 +53,12 @@ PAGINAS = (
     # Pedido da titular de 01/12/2026: a modalidade de cada contratação e se houve licitação.
     ("licitacao", "Licitação e modalidade", "Contratação", "Se houve licitação, por qual modalidade e com que amparo"),
     ("empresas", "Contratos e empresas", "Contratação", "Quem recebeu, quem administra e se podia contratar"),
-    ("grupos", "Grupos e parentesco", "Contratação",
-     "Empresas ligadas entre si, quanto cada grupo recebeu, de quem, e os sobrenomes em comum a conferir"),
     ("precos", "Preço e entrega", "Contratação", "Preço pago, entrega comprovada e conta prestada"),
+    # Pedido da titular de 03/12/2026: as etapas de cruzamento com o CPF das empresas e com a JUCEG, no fluxo.
+    ("grupos", "Grupos e parentesco", "Cruzamento de dados",
+     "Empresas ligadas entre si, quanto cada grupo recebeu, de quem, e os sobrenomes em comum a conferir"),
+    ("juceg", "JUCEG e procurações", "Cruzamento de dados",
+     "O que o CPF dos sócios já valida e o que só a Junta Comercial confirma, empresa por empresa"),
     ("trilha", "Execução", "Liquidação e pagamento", "Em quais das nove etapas da despesa o dinheiro tem documento"),
     ("pessoal", "Pessoal", "Liquidação e pagamento", "A despesa com pessoal perto do limite e o que deixou de ser pago"),
     ("contas", "Contas", "Prestação de contas", "As contas entregues e julgadas no prazo"),

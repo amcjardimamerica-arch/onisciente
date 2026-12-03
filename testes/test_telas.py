@@ -39,6 +39,7 @@ SHA_MSC = hashlib.sha256(b"matriz de janeiro").hexdigest()
 PAGINAS = ("index", "origem", "leis", "trilha", "secretarias", "pisos", "pessoal", "precos", "empresas", "contas",  # decisão do usuário de 28/11/2026: sem a metáfora do rio
            "licitacao",  # 03/12/2026: a tela da licitação e da modalidade, pedida pela titular em 01/12/2026
            "grupos",  # 03/12/2026: a tela dos grupos empresariais e do parentesco, pedida pela titular em 28/11 e 01/12/2026
+           "juceg",  # 03/12/2026: a etapa do cruzamento com a JUCEG e o CPF das empresas, pedida pela titular em 03/12/2026
            "indicios", "transparencia", "tempo")
 
 
@@ -1003,3 +1004,53 @@ def test_icone_de_verificado_por_hash_e_proprio_e_igual_em_todas_as_paginas(site
     assert len(desenhos) == 1
     js = APP_JS.read_text(encoding="utf-8")
     assert "ic('hash'" in js
+
+
+# ---------------------------------------------------------------------------------------------
+# O fluxo das etapas (pedido da titular de 03/12/2026): fluxograma sem rolagem lateral, em todas as telas,
+# cada etapa com o total de alertas, e as etapas de cruzamento com o CPF das empresas e com a JUCEG.
+# ---------------------------------------------------------------------------------------------
+
+def test_o_fluxo_das_etapas_esta_em_todas_as_telas_com_o_cruzamento(site):
+    import re as _re
+    etapas = ["inicio", "origem", "orcamento", "contratacao", "cruzamento", "pagamento", "prestacao"]
+    for p in PAGINAS:
+        html = (site / f"{p}.html").read_text(encoding="utf-8")
+        nos = _re.findall(r'<li class="no[^"]*" data-etapa="([a-z]+)"', html)
+        assert nos == etapas, (p, nos)
+        for e in etapas:
+            assert f'data-total="{e}"' in html, (p, e)
+        cruz = html.split('data-etapa="cruzamento"', 1)[1].split("</ul>", 1)[0]
+        assert 'href="grupos.html"' in cruz and 'href="juceg.html"' in cruz, p
+        assert 'id="trilho"' in html and 'class="fluxo-pe"' in html, p
+        assert html.count('aria-current="step"') == 2 or p in ("indicios", "secretarias", "leis"), p
+
+
+def test_o_fluxo_nao_tem_rolagem_lateral():
+    css = (APP_JS.parent / "app.css").read_text(encoding="utf-8")
+    regras = [r for r in css.split("}") if any(k in r for k in (".regua", ".fluxo", ".no", ".trilho"))]
+    assert regras
+    for r in regras:
+        assert "overflow-x" not in r and "nowrap;overflow" not in r, r
+
+
+def test_a_juceg_leva_so_a_empresa_e_o_motivo_nunca_o_nome_da_pessoa():
+    from onisciente.telas import juceg as J
+    grupos = {
+        "grupos": [{"id": "G1", "nome": "EMPRESA UM LTDA", "membros": [
+            {"raiz": "11111111", "cnpjs": ["11111111000111"], "razao": "EMPRESA UM LTDA", "situacao": "ATIVA",
+             "pago": {"v": 10.0, "f": "emp:11111111:pago"}, "contratado": {"v": 50.0, "f": "emp:11111111:contratado"}}]}],
+        "representacoes": [{"tipo": "exterior_procurador", "raiz": "22222222",
+                            "texto": "FULANO DE TAL (***123456**) representa o sócio no exterior"}],
+        "laranjas": [{"nome": "BELTRANO DA SILVA", "faixa": "forte", "empresas": ["EMPRESA UM LTDA (11111111)"]},
+                     {"nome": "CICRANO FRACO", "faixa": "fraco", "empresas": ["EMPRESA TRES LTDA (33333333)"]}],
+        "cobertura": {"empresas": 3, "pessoas": 4, "grupos": 1},
+    }
+    d = J.dados(grupos, None, [{"ni": "22222222000122", "nome": "EMPRESA DOIS SA"}])
+    texto = json.dumps(d, ensure_ascii=False)
+    for nome in ("FULANO", "BELTRANO", "CICRANO", "123456"):
+        assert nome not in texto, nome
+    assert [e["razao"] for e in d["empresas"]] == ["EMPRESA DOIS SA", "EMPRESA UM LTDA"]   # procurador antes de laranja
+    assert d["empresas"][1]["pago"]["v"] == 10.0 and d["empresas"][1]["certidao"] == "Específica"
+    assert "33333333" not in texto                                                     # o indício fraco não entra
+    assert J.contagem(d) == {"n": 2, "semdado": 1, "rotulo": "empresa(s) a confirmar na Junta Comercial"}
