@@ -521,7 +521,8 @@ def base_de_impostos(lt: Leitor, exercicio: int, bimestre: int, *,
 
     No 6º bimestre o FPM vem da DCA (a cota mensal; as cotas extraordinárias de 1% do art.
     159, I, d e e, só com ``extraordinarias`` — a educação as conta, a saúde não) com as
-    compensações da LC 176/2020; nos outros, o FPM inteiro do RREO.
+    compensações da LC 176/2020; nos outros, o FPM do RREO, de que a saúde (sem ``extraordinarias``)
+    desconta as cotas extraordinárias pela matriz de saldos contábeis quando ela cobre os meses.
     """
     per = next((p for p in lt.periodos("RREO") if p.exercicio == exercicio and p.periodo == bimestre), None)
     if per is None:
@@ -533,6 +534,23 @@ def base_de_impostos(lt: Leitor, exercicio: int, bimestre: int, *,
             return None, f"o RREO Anexo 3 não traz os meses de {nome}"
         partes[nome] = sum(serie[: 2 * bimestre])
     nota = "FPM inteiro do RREO Anexo 3 (as cotas extraordinárias só se separam na DCA)"
+    if bimestre < 6 and not extraordinarias:
+        # 03/12/2026: o RREO Anexo 3 traz o FPM inteiro, com as cotas extraordinárias de 1% de julho e de
+        # setembro (CF, art. 159, I, e e f), que a base da saúde não conta. Antes do 6º bimestre (sem a DCA)
+        # elas se separam pela matriz de saldos contábeis (natureza 1.7.1.1.51.2), mês a mês, quando a
+        # matriz cobre todos os meses do período. Prova: com o RREO do 5º bimestre de 2026 a base própria
+        # passou a linha III do SIOPS em R$ 72.808.485,57, exatamente as cotas de julho e setembro na
+        # matriz; descontadas, o 4º e o 5º bimestres de 2026 e o 5º de 2024 fecham ao centavo.
+        from .rio import matriz as _mz
+        meses = [f"{exercicio}-{m:02d}" for m in range(1, 2 * bimestre + 1)]
+        if all(m in _mz.meses_entregues(lt.con) for m in meses):
+            extra = sum(_mz.receita(lt.con, _mz.Natureza(("1711512",)), meses).values())
+            if extra:
+                partes["FPM"] -= extra
+                nota = (f"FPM do RREO Anexo 3 menos as cotas extraordinárias ({_moeda(extra)}), "
+                        "separadas pela matriz de saldos contábeis")
+        else:
+            nota += "; a matriz de saldos contábeis não cobre os meses do período para separá-las"
     if bimestre == 6:
         mensal = _dca(lt, exercicio, "Anexo I-C", "RO1.7.1.1.51.1.0", "Receitas Brutas Realizadas")
         lc176 = _dca(lt, exercicio, "Anexo I-C", "RO1.7.1.9.58.0.0", "Receitas Brutas Realizadas")

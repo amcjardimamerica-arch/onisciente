@@ -164,9 +164,33 @@ def test_camara_sem_base_do_ano_anterior_fica_sem_dado():
 
 
 def test_liquidado_na_funcao_so_fora_das_intraorcamentarias():
-    valor, per = fiscal.liquidado_na_funcao("Assistência Social", date(2026, 10, 31))
+    # O 4º bimestre de 2026, pela data em que ele é o último: o número publicado não muda.
+    valor, per = fiscal.liquidado_na_funcao("Assistência Social", date(2026, 8, 31))
     assert per.rotulo == "RREO do 4º bimestre de 2026"
     assert valor == pytest.approx(16041780.89)
+    # Trava revista em 03/12/2026: em 31/10/2026 o último RREO era o do 4º bimestre quando a trava foi escrita;
+    # a agenda mensal de 03/12/2026 (commit 67bc0a5) coletou o do 5º bimestre (entregue no SICONFI em
+    # 30/11/2026; 2358 itens, sha256 055afc41...), que termina em 31/10/2026. O último RREO e o valor esperado
+    # vêm agora das linhas do banco: só a linha "Total das Despesas Exceto Intra", nunca somada à intra.
+    valor, per = fiscal.liquidado_na_funcao("Assistência Social", date(2026, 10, 31))
+    con = partes.conectar_leitura(BANCO)
+    try:
+        ex, bim = con.execute(
+            "select exercicio, periodo from siconfi_periodos where demonstrativo = 'RREO' and situacao = "
+            "'entregue' and itens > 0 and termina <= '2026-10-31' order by exercicio desc, periodo desc"
+        ).fetchone()
+        linhas = dict(con.execute(
+            "select rotulo, valor from siconfi_itens where demonstrativo = 'RREO' and exercicio = ? and "
+            "periodo = ? and anexo = 'RREO-Anexo 02' and conta = 'Assistência Social' and coluna like "
+            "'DESPESAS LIQUIDADAS ATÉ O BIMESTRE%'", (ex, bim)).fetchall())
+    finally:
+        con.close()
+    assert per.rotulo == f"RREO do {bim}º bimestre de {ex}"
+    exceto = [v for r, v in linhas.items() if r.startswith("Total das Despesas Exceto Intra")]
+    assert len(exceto) == 1 and valor == pytest.approx(exceto[0])
+    intra = next((v for r, v in linhas.items() if r.startswith("Total das Despesas Intra")), None)
+    if intra:
+        assert valor != pytest.approx(exceto[0] + intra)
 
 
 # --- O parecer com os números do banco ---------------------------------------------------
@@ -195,11 +219,65 @@ def test_nenhuma_parte_da_nota_e_zero_fixo(panorama):
     # FUNDEB nos profissionais no 4º bimestre e o RREO Anexo 14 declara 88,98%: a única divergência.
     # Desde o bloco 3 entram também o RREO contra a matriz de saldos contábeis (21 valores, todos iguais ao
     # centavo) e a origem na União contra o registro do Município (7 transferências; FNDE e FNAS divergem).
-    assert ind.coerencia == pytest.approx(36 / 39) and "RGF e no RREO" in ind.motivos["coerencia"]
-    assert "na matriz de saldos" in ind.motivos["coerencia"]
-    divergentes = [c.titulo for c in panorama.fiscal.conferencias if c.certificacao.divergencia]
+    #
+    # Trava revista em 03/12/2026: era 36/39. A agenda mensal de 03/12/2026 (commit 67bc0a5) coletou o RREO do
+    # 5º bimestre de 2026 (entregue no SICONFI em 30/11/2026; 2358 itens, sha256 055afc41...). O SIOPS do 5º
+    # bimestre (homologado em 26/11/2026) já estava no banco, mas as duas conferências da saúde (base e despesa
+    # liquidada) tinham uma via só e ficavam fora da conta; com o RREO do mesmo bimestre elas ganham a segunda
+    # via: 39 + 2 = 41 valores (13 do Município, 21 do RREO contra a matriz e 7 da origem). As duas dizem o
+    # mesmo, depois da correção do cálculo próprio da base (fiscal.base_de_impostos, 03/12/2026: as cotas
+    # extraordinárias do FPM saem da base da saúde também antes do 6º bimestre), e as divergências continuam
+    # três: 38/41. A trava agora monta a conta a partir das conferências, sem fixar o número do momento.
+    from onisciente.rio import municipio
+    fiscal_ = panorama.fiscal
+    proprias = [c for c in fiscal_.conferencias if c.entre_demonstrativos and len(c.certificacao.vias) >= 2
+                and c.certificacao.selo in (Selo.VERDE, Selo.AZUL)]
+    do_rio = [c for c in fiscal_.rio.conferencias if c.tipo != municipio.Tipo.MESMO_RELATORIO]
+    assert len([c for c in do_rio if c.tipo == municipio.Tipo.ENTRE_DEMONSTRATIVOS]) == len(municipio.CORRENTES) + 5
+    assert len([c for c in do_rio if c.tipo == municipio.Tipo.ENTRE_FONTES]) == 7
+    import re
+    assert sorted(re.sub(r" \(\d+º bimestre de \d{4}\)$", "", c.titulo) for c in proprias) == [
+        "Base do limite da Câmara (2024)", "Despesa liquidada com educação", "Despesa liquidada com saúde",
+        "Despesa liquidada da Câmara em 2025", "Dívida consolidada líquida", "Percentual aplicado em MDE",
+        "Percentual do FUNDEB nos profissionais", "Receita corrente líquida",
+        "Receita corrente líquida ajustada para a despesa com pessoal", "Receita da base da educação",
+        "Receita da base da saúde", "Receita destinada ao FUNDEB", "Transferências recebidas do FUNDEB"]
+    # um valor com uma via só (a outra ainda não coletada) fica fora da conta, nunca conta como incoerente
+    assert all(all(v.valor is not None for v in c.certificacao.vias) for c in proprias)
+    saude = [c for c in fiscal_.conferencias if "saúde" in c.titulo]
+    assert len(saude) == 2 and all(c in proprias for c in saude)      # SIOPS e RREO do mesmo bimestre
+    divergentes = [c.titulo for c in fiscal_.conferencias if c.certificacao.divergencia]
     assert divergentes == ["Percentual do FUNDEB nos profissionais (4º bimestre de 2026)"]
+    assert [c.titulo for c in do_rio if c.certificacao.divergencia] == [
+        "FNDE (salário-educação, alimentação e transporte escolar)", "FNAS (assistência social)"]
+    total = len(proprias) + len(do_rio)
+    assert ind.coerencia == pytest.approx((total - 3) / total) and "RGF e no RREO" in ind.motivos["coerencia"]
+    assert ind.motivos["coerencia"].startswith(f"{total - 3} de {total} valores")
+    assert "na matriz de saldos" in ind.motivos["coerencia"]
     assert "liquidados na Assistência Social" in ind.motivos["cobertura"]
+
+
+def test_base_da_saude_sem_as_cotas_extraordinarias_do_fpm_antes_do_sexto_bimestre():
+    """03/12/2026: o RREO Anexo 3 traz o FPM inteiro, com as cotas extraordinárias de 1% de julho e setembro
+    (natureza 1.7.1.1.51.2), que a base da saúde não conta. Com o RREO do 5º bimestre de 2026 a base própria
+    passou a linha III do SIOPS em R$ 72.808.485,57, exatamente essas cotas na matriz: falso desacordo.
+    Separadas pela matriz, a base própria fecha ao centavo com o SIOPS; a educação continua a contá-las."""
+    from onisciente.rio import matriz as mz
+    lt = fiscal.Leitor(BANCO)
+    try:
+        for bimestre in (4, 5):
+            meses = [f"2026-{m:02d}" for m in range(1, 2 * bimestre + 1)]
+            cotas = sum(mz.receita(lt.con, mz.Natureza(("1711512",)), meses).values())
+            assert cotas > 0, bimestre                                  # julho (e setembro no 5º)
+            siops = fiscal.externo(lt, "SIOPS", 2026, bimestre).valor(
+                r"^TOTAL DAS RECEITAS RESULTANTES DE IMPOSTOS", 2)
+            saude, memoria = fiscal.base_de_impostos(lt, 2026, bimestre)
+            educacao, _ = fiscal.base_de_impostos(lt, 2026, bimestre, extraordinarias=True)
+            assert saude == pytest.approx(siops, abs=0.01), bimestre
+            assert educacao - saude == pytest.approx(cotas, abs=0.01), bimestre
+            assert "menos as cotas extraordinárias" in memoria
+    finally:
+        lt.fechar()
 
 
 def test_leituras_do_diario_que_divergem_nao_pesam_contra_o_municipio(panorama):
