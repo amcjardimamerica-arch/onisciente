@@ -428,11 +428,17 @@ CANDIDATOS: dict[str, list[str]] = {
     # Bloco 1 da lista do que falta (03/12): a folha por servidor. A página da Prefeitura só redireciona para o
     # portal da BSIT (JSF); o navegador da sessão não alcançou o portal em 03/12 (erro de conexão no upstream).
     "g_folha": [
-        "https://goiania.bsit-br.com.br/portal/",
-        "https://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
+        # O https do portal tem o certificado vencido (sondagem de 03/12); o http responde. Uma leitura só da
+        # página (a sessão e o ViewState j_id1) e então a consulta, como o botão Consultar: o Fundo Municipal de
+        # Assistência Social (folha, código 56) e o Gabinete, no mês 10/2026, pela via AJAX e pela comum.
         "http://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
-        "https://goiania.bsit-br.com.br/portal/employee-general-data.jsf",
-        "https://goiania.bsit-br.com.br/portal/index.jsf",
+    ] + [
+        ("http://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
+         {"employeeGeneralDataForm": "employeeGeneralDataForm", "employeeGeneralDataForm:institutions": orgao,
+          "employeeGeneralDataForm:reference": "10/2026", "javax.faces.ViewState": "j_id1",
+          "employeeGeneralDataForm:employeeTransparencyFind": "employeeGeneralDataForm:employeeTransparencyFind",
+          **({"AJAXREQUEST": "_viewRoot"} if ajax else {})})
+        for orgao in ("28", "1") for ajax in (True, False)
     ],
     "e_legislacao": [
         "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/lo_20251022_000011510.html",
