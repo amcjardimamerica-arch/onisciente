@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-03T15:19:47+00:00",
+ "rodada": "2026-12-03T15:57:19+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -165,12 +165,12 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 1562,
-   "ok": 1554,
+   "chamadas": 1772,
+   "ok": 1764,
    "falhas": 8,
-   "tentativas": 1629,
+   "tentativas": 1839,
    "http_429": 0,
-   "segundos": 34098.7,
+   "segundos": 38389.7,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 8
    }
@@ -370,7 +370,7 @@
    26680069.8
   ],
   "repasses_fnas_arquivo": 0,
-  "contratacoes_pncp": 2596,
+  "contratacoes_pncp": 2602,
   "contratos_pncp": [
    2270,
    61
@@ -718,7 +718,7 @@
   {
    "tipo": "falha",
    "motor": "pncp",
-   "titulo": "Contratações (PNCP): 8 de 1562 chamadas falharam",
+   "titulo": "Contratações (PNCP): 8 de 1772 chamadas falharam",
    "detalhe": "Erro mais comum: não tentado: tempo do motor nesta rodada esgotado (8 vezes).",
    "proposta": "Ver a tabela coletas do banco para os endereços exatos."
   },
