@@ -1064,12 +1064,17 @@ def _pncp_descobrir(ctx: Contexto, ibge: int, municipio: str, orgaos: dict[str, 
 
 def _anos_pncp_mascarados(banco) -> set[tuple[str, str]]:
     """(CNPJ do órgão, ano da publicação) dos contratos guardados com o CPF do fornecedor mascarado."""
+    return {(str(c), str(m)[:4]) for c, m in _meses_pncp_mascarados(banco)}
+
+
+def _meses_pncp_mascarados(banco) -> set[tuple[str, str]]:
+    """(CNPJ do órgão, mês da publicação) dos contratos guardados com o CPF do fornecedor mascarado."""
     from .restauracao_fonte import tem_mascara
     try:
         linhas = banco.consultar("SELECT orgao_cnpj, mes, fornecedor_ni, fornecedor FROM contratos_pncp")
     except Exception:  # noqa: BLE001 - banco novo, sem a tabela
         return set()
-    return {(str(c), str(m)[:4]) for c, m, ni, nome in linhas if c and m and (tem_mascara(ni) or tem_mascara(nome))}
+    return {(str(c), str(m)[:7]) for c, m, ni, nome in linhas if c and m and (tem_mascara(ni) or tem_mascara(nome))}
 
 
 def motor_pncp(ctx: Contexto, ibge: int, municipio: str, cnpjs_conhecidos=(),
@@ -1106,7 +1111,12 @@ def motor_pncp(ctx: Contexto, ibge: int, municipio: str, cnpjs_conhecidos=(),
     ja_lidos = {(j["cnpj"], m) for j in janelas_lidas for m in j["meses"]}
     procura = [m for m in anterior.get("procura") or [] if m != corrente]
     procura_mod = [k for k in anterior.get("procura_modalidades") or [] if str(k).split(" ")[0] != corrente]
-    com_datas = [k for k in anterior.get("janelas_datas") or [] if str(k).split(" ")[-1] != corrente]
+    # 03/12/2026 (decisão P da titular): o mês com contrato guardado com o CPF mascarado pelo sistema perde a marca
+    # de "lido com a data" e é lido de novo; a leitura grava o documento inteiro como a fonte publica. Sem isso, os
+    # meses já lidos antes da decisão (2024-04 e 2024-09 do FUNDEB) ficavam mascarados para sempre.
+    mascarados_mes = {f"{c} {m}" for c, m in _meses_pncp_mascarados(ctx.banco)}
+    com_datas = [k for k in anterior.get("janelas_datas") or []
+                 if str(k).split(" ")[-1] != corrente and str(k) not in mascarados_mes]
     com_datas_set = set(com_datas)
     recusadas: dict = dict(anterior.get("recusadas") or {})
 
