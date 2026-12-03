@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-03T15:57:19+00:00",
+ "rodada": "2026-12-03T22:22:37+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -140,16 +140,13 @@
   {
    "motor": "impedimentos",
    "nome": "Impedimentos (CEPIM e inidôneos do TCU)",
-   "chamadas": 5,
-   "ok": 1,
-   "falhas": 4,
-   "tentativas": 5,
+   "chamadas": 2,
+   "ok": 2,
+   "falhas": 0,
+   "tentativas": 2,
    "http_429": 0,
-   "segundos": 2.9,
-   "erros": {
-    "HTTP 403: <?xml version=\"1.0\" encoding=\"UTF-8\"?> <Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>": 3,
-    "HTTP 405: {\"mensagem\":\"Método não suportado na requisição para o endpoint /api/publico/responsaveis-inidoneos-com-paginacao. org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'G": 1
-   }
+   "segundos": 1.8,
+   "erros": {}
   },
   {
    "motor": "msc",
@@ -336,13 +333,16 @@
   {
    "motor": "transferegov",
    "nome": "Transferegov (transferências especiais e convênios)",
-   "chamadas": 1,
-   "ok": 1,
-   "falhas": 0,
-   "tentativas": 1,
+   "chamadas": 82,
+   "ok": 68,
+   "falhas": 14,
+   "tentativas": 82,
    "http_429": 0,
-   "segundos": 3.8,
-   "erros": {}
+   "segundos": 35.9,
+   "erros": {
+    "HTTP 400: {\"code\":\"42703\",\"details\":null,\"hint\":null,\"message\":\"column plano_acao.cnpj_beneficiario does not exist\"}": 7,
+    "HTTP 400: {\"code\":\"42703\",\"details\":null,\"hint\":null,\"message\":\"column termo_execucao.cnpj_beneficiario does not exist\"}": 7
+   }
   },
   {
    "motor": "transferencias",

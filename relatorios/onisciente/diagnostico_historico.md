@@ -1,6 +1,6 @@
 # Diagnóstico da coleta histórica (2024-01 a 2026-12)
 
-Rodada de 2026-12-03T15:57:19+00:00. Banco: `dados/onisciente/historico.db`.
+Rodada de 2026-12-03T22:22:37+00:00. Banco: `dados/onisciente/historico.db`.
 
 Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (ela respondeu e o dado não estava lá). As duas nunca se misturam.
 
@@ -16,7 +16,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | FNDE (liberações da educação) | 1231 | 1231 | 0 | 0 | 1027.2 |
 | Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 106.8 |
 | Portais e endereços configurados | 25 | 20 | 5 | 0 | 243.8 |
-| Impedimentos (CEPIM e inidôneos do TCU) | 5 | 1 | 4 | 0 | 2.9 |
+| Impedimentos (CEPIM e inidôneos do TCU) | 2 | 2 | 0 | 0 | 1.8 |
 | Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.5 |
 | Contratações (PNCP) | 1772 | 1764 | 8 | 0 | 38389.7 |
 | Detalhe das compras e contratos (PNCP e Compras.gov.br) | 16508 | 16444 | 64 | 0 | 86979.9 |
@@ -32,7 +32,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Decisões do TCM-GO | 12 | 6 | 6 | 0 | 20.7 |
 | Decisões do TCU | 2 | 2 | 0 | 0 | 8.5 |
 | Transferências constitucionais (Tesouro) | 2 | 2 | 0 | 0 | 13.9 |
-| Transferegov (transferências especiais e convênios) | 1 | 1 | 0 | 0 | 3.8 |
+| Transferegov (transferências especiais e convênios) | 82 | 68 | 14 | 0 | 35.9 |
 | Transferências federais (Portal da Transparência) | 35 | 35 | 0 | 0 | 36.9 |
 
 ## O que entrou no banco
