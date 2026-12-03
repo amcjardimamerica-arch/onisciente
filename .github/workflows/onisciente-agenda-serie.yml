@@ -1,6 +1,6 @@
-name: Onisciente — agenda da série histórica (desde 2019)
+name: Onisciente — agenda da série histórica (desde 2024-01, decisão R-01)
 # Todo dia 10 às 16h UTC (13h em Goiânia): acrescenta 12 meses antes do começo atual do banco,
-# até janeiro do primeiro exercício do alvo (2019). Completa a série, a rodada não faz nada.
+# até janeiro do primeiro exercício do alvo (2024-01, decisão R-01 de 28/11/2026). Completa a série, a rodada não faz nada.
 # A coleta é incremental: soma ao banco dados/onisciente/historico.db e nunca refaz a série inteira
 # (onisciente/agenda.py). Falha de motor deixa o fluxo vermelho e fica registrada em
 # relatorios/onisciente/agenda_estado.json e na página docs/onisciente/agenda.html.

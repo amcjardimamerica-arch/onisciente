@@ -8,7 +8,7 @@ name: Onisciente — coleta histórica
 on:
   workflow_dispatch:
     inputs:
-      desde: {description: "Primeiro mês (AAAA-MM)", default: "2024-11"}
+      desde: {description: "Primeiro mês (AAAA-MM)", default: "2024-01"}
       ate: {description: "Último mês (AAAA-MM)", default: "2026-11"}
       motores: {description: "Motores, separados por vírgula (vazio = todos)", default: ""}
       # Uma rodada da agenda (onisciente/agenda.py), como a serie, que estende o banco para trás.
@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
-      DESDE: ${{ inputs.desde || '2024-11' }}
+      DESDE: ${{ inputs.desde || '2024-01' }}
       ATE: ${{ inputs.ate || '2026-11' }}
       MOTORES: ${{ inputs.motores || '' }}
       RODADA: ${{ inputs.rodada || '' }}
