@@ -504,12 +504,14 @@
   trava: testes/test_execucao.py::test_entrada_da_execucao_liga_o_orgao_e_o_contrato_e_o_triangulo_fecha_a_prestacao
 - id: 62
   bloco: Padrões de gasto
-  requisito: Série de 3 anos
-  situacao: parcial
-  evidencia: A coleta aceita início em 2019 (alvos/goiania.toml, primeiro_exercicio) e a rodada serie (onisciente-agenda-serie.yml,
-    dia 10) estende o banco 12 meses para trás a cada execução, somando sem refazer.
-  falta: 'Os dados de 2019 a 2024 ainda não foram coletados: depende das execuções da rodada serie no GitHub (sem rede aqui).'
-  trava: testes/test_agenda.py::test_serie_estende_para_tras_ate_2019
+  requisito: Série dos três exercícios do escopo (2024, 2025 e 2026)
+  situacao: cumprido
+  evidencia: O escopo são os três exercícios de 2024, 2025 e 2026 (onisciente/escopo.py; alvos/goiania.toml e alvos/anapolis.toml
+    com primeiro_exercicio = 2024). A rodada serie vai para trás só até 2024-01 e para ali ("série completa"); o banco cobre
+    2024-01 a 2026-11 sem buraco (o intervalo era 2023-11 a 2026-11 e o recorte o levou a 2024-01 a 2026-11, numa rodada recorte_escopo
+    do rastreio).
+  falta: ''
+  trava: testes/test_agenda.py::test_serie_estende_para_tras_so_ate_o_comeco_do_escopo
 - id: 63
   bloco: Padrões de gasto
   requisito: Concentração de 80%
@@ -947,34 +949,39 @@
   trava: testes/test_conferencias_banco.py::test_pessoal_atrasos_e_valor_devido
 - id: 119
   bloco: Máquina do tempo
-  requisito: De 2019 até o fim do PPA
-  situacao: parcial
-  evidencia: 'Série de três anos ou mais: a rodada serie estende o banco até 2019, uma janela de 12 meses por mês.'
-  falta: Depende das execuções da rodada serie no GitHub (ou de disparos manuais) até chegar em 2019.
-  trava: testes/test_agenda.py::test_serie_estende_para_tras_ate_2019
+  requisito: De 2024 até o fim do PPA
+  situacao: cumprido
+  evidencia: 'A Máquina do tempo (tempo.html e conferencias/serie.py) começa em 2024 e vai até o último exercício do PPA (ultimo_exercicio_ppa
+    do alvo). Nem num banco ainda não recortado aparece ano anterior: a tela corta no começo do escopo. O pedido de 2019 foi
+    revogado pela decisão R-01.'
+  falta: ''
+  trava: testes/test_escopo.py::test_telas_nao_mostram_mes_nem_exercicio_anterior_ao_escopo
 - id: 120
   bloco: Máquina do tempo
-  requisito: Projeção pela média de 3 anos
-  situacao: parcial
-  evidencia: 'conferencias/serie.py: série do previsto e do pago (RREO) de 2024 e 2025, projeção marcada como provisória'
-  falta: A média de três anos pede o RREO de 2023, que não está no banco; falta coletá-lo
+  requisito: Projeção pela média dos exercícios fechados do escopo, até três
+  situacao: cumprido
+  evidencia: 'tempo.anos_da_media dá os exercícios fechados do escopo, até três: em 2026, 2024 e 2025; a partir de 2027, os
+    três últimos. A projeção do parecer (conferencias/serie.py) deixou de ser provisória: no banco real, "projeção (execução
+    média dos 2 exercício(s) fechado(s) do escopo (2024 e 2025))", com a nota de que a média usa dois exercícios porque o
+    escopo começa em 2024. Não pede mais o RREO de 2023.'
+  falta: ''
   trava: testes/test_conferencias_banco.py::test_serie_do_previsto_e_do_pago_com_projecao_marcada
 - id: 121
   bloco: Máquina do tempo
   requisito: Gráfico real × projetado
-  situacao: parcial
-  evidencia: Tela Previsto e realizado (tempo.html) desenha o real mês a mês e diz quantos exercícios fechados há no banco
-  falta: A projeção pede ao menos 3 exercícios fechados e o banco tem 2 (2024 e 2025); falta coletar a matriz de 2023 (historico
-    --desde 2023-01 --ate 2024-10 --motores siconfi --somar)
+  situacao: cumprido
+  evidencia: tempo.html desenha o real mês a mês e a projeção com a régua do escopo ("execução média dos 2 exercício(s) fechado(s)
+    do escopo (2024 e 2025)", taxa 84,43% no total das despesas na cópia recortada); o aviso de falta só aparece quando falta
+    um exercício do escopo (não pede mais a matriz de 2023).
+  falta: ''
   trava: testes/test_telas.py::test_pagina_de_contas_e_tempo_com_prazo_e_falta_da_serie
 - id: 122
   bloco: Máquina do tempo
   requisito: Fogo de domingo compara com a série
   situacao: parcial
-  evidencia: A agenda garante a série no banco (rodada serie).
-  falta: A comparação da série no parecer é da Frente C ou do parecer; aqui só a coleta. Os dados anteriores a 2024-11 ainda
-    não estão no banco.
-  trava: testes/test_agenda.py::test_serie_estende_para_tras_ate_2019
+  evidencia: A série do escopo está no banco desde 2024-01 (rodada serie e recorte); nada anterior a 2024 entra.
+  falta: A comparação da série no parecer de domingo é da Frente C ou do parecer; aqui só a coleta e o escopo.
+  trava: testes/test_agenda.py::test_serie_estende_para_tras_so_ate_o_comeco_do_escopo
 - id: 123
   bloco: Ofícios e escada
   requisito: Ofício LAI com 2 pedidos e aviso do art. 32
@@ -1571,7 +1578,8 @@
   bloco: Telas do protótipo
   requisito: Máquina do tempo
   situacao: cumprido
-  evidencia: tempo.html com o real mês a mês e o aviso de série curta; a projeção é o id 121
+  evidencia: tempo.html com o real mês a mês desde 2024 e o aviso de série curta dito pelo escopo ("a média usa N exercício(s)
+    fechado(s) do escopo, até 3"); a projeção é o id 121.
   falta: ''
   trava: testes/test_telas.py::test_pagina_de_contas_e_tempo_com_prazo_e_falta_da_serie
 - id: 179

@@ -494,7 +494,7 @@ def test_propostas_de_requisitos_da_frente_q_tem_trava_que_existe():
     import yaml
     from onisciente import RAIZ, requisitos
     itens = yaml.safe_load((RAIZ / "config" / "requisitos_propostas" / "q-procuracoes.yml").read_text(encoding="utf-8"))
-    assert itens and not requisitos.problemas(itens, desde=260, contigua=False)
+    assert itens and not requisitos.problemas(itens, desde=270, contigua=False)
     for i in itens:
         assert i["situacao"] != "cumprido" or i.get("trava"), i["id"]          # cumprido só com trava
     fora = [i for i in itens if i["situacao"] == "ausente"]
