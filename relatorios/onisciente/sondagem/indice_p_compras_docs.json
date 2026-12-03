@@ -1,0 +1,71 @@
+{
+ "quando": "2026-12-03T16:51:00+00:00",
+ "leituras": [
+  {
+   "fonte": "p_compras_docs",
+   "url": "https://pncp.gov.br/api/pncp/v1/orgaos/02371916000183/compras/2026/49/arquivos",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 1966,
+   "arquivo": "p_compras_docs__pncp-gov-br-api-pncp-v1-orgaos-02371916000183-compras-2026-49-arquivos-66359e2c.txt",
+   "segundos": 0.8
+  },
+  {
+   "fonte": "p_compras_docs",
+   "url": "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2026/10/arquivos",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 2094,
+   "arquivo": "p_compras_docs__pncp-gov-br-api-pncp-v1-orgaos-17577524000142-compras-2026-10-arquivos-38536235.txt",
+   "segundos": 0.6
+  },
+  {
+   "fonte": "p_compras_docs",
+   "url": "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2025/13/arquivos",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 445,
+   "arquivo": "p_compras_docs__pncp-gov-br-api-pncp-v1-orgaos-17577524000142-compras-2025-13-arquivos-99eece87.txt",
+   "segundos": 0.7
+  },
+  {
+   "fonte": "p_compras_docs",
+   "url": "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2024/10/arquivos",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 445,
+   "arquivo": "p_compras_docs__pncp-gov-br-api-pncp-v1-orgaos-17577524000142-compras-2024-10-arquivos-cb824d14.txt",
+   "segundos": 0.8
+  },
+  {
+   "fonte": "p_compras_docs",
+   "url": "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2025/13/arquivos/1",
+   "post": null,
+   "ok": false,
+   "http": 422,
+   "erro": "HTTP 422",
+   "bytes": 202,
+   "arquivo": "p_compras_docs__pncp-gov-br-api-pncp-v1-orgaos-17577524000142-compras-2025-13-arquivos-ac8f41b8.txt",
+   "segundos": 0.6
+  },
+  {
+   "fonte": "p_compras_docs",
+   "url": "https://pncp.gov.br/api/pncp/v1/orgaos/02371916000183/compras/2026/49/arquivos/1",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 665047,
+   "arquivo": "p_compras_docs__pncp-gov-br-api-pncp-v1-orgaos-02371916000183-compras-2026-49-arquivos-200a6f2e.txt",
+   "segundos": 2.0
+  }
+ ]
+}
