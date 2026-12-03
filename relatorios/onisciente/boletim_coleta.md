@@ -1,21 +1,16 @@
-# Coleta em andamento: boletim de 2026-12-03T13:59+00:00
+# Coleta em andamento: boletim de 2026-12-03T14:12+00:00
 
-Desde 2026-12-03T13:29:06+00:00: 408 chamadas registradas.
-Última chamada: 2026-12-03T13:58:45+00:00 (repasse dia 2026-10-08).
+Desde 2026-12-03T14:02:19+00:00: 0 chamadas registradas.
 
 ## Por fonte
 
 | fonte | situação | chamadas |
 |---|---|---|
-| consultafns.saude.gov.br | ok | 53 |
-| www10.goiania.go.gov.br | ok | 355 |
 
 ## Tempo das respostas boas (segundos)
 
 | fonte | n | mediana | p90 | máximo |
 |---|---|---|---|---|
-| consultafns.saude.gov.br | 53 | 1.6 | 3.1 | 3.2 |
-| www10.goiania.go.gov.br | 355 | 0.6 | 2.2 | 26.8 |
 
 ## O que o banco tem agora
 
