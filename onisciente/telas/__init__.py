@@ -2,7 +2,7 @@
 
     python -m onisciente telas            # gera docs/onisciente/app/
 
-Quinze páginas (a da licitação e da modalidade e a dos grupos empresariais desde 03/12/2026), agrupadas pelas
+Dezesseis páginas (a da licitação e da modalidade, a dos grupos empresariais e a da JUCEG desde 03/12/2026), agrupadas pelas
 etapas do gasto público: origem do dinheiro, orçamento, contratação, liquidação,
 pagamento e prestação de contas (o estudo de UX em docs/onisciente/ux/estudo_ux.md explica o porquê). Cada
 página leva embutidos os dados da sua tela, a tabela das fontes dos números que ela mostra e o índice das
@@ -24,6 +24,7 @@ from ..legal.mapa import carregar as carregar_mapa
 from . import dados as D
 from . import originais as og
 from .grupos import dados as grupos_da_tela
+from . import juceg as J
 from .base import abrir, chaves_de_fonte, pronto_para_tela
 from .pagina import html
 
@@ -85,6 +86,20 @@ def montar(ctx: D.Contexto) -> tuple[dict, dict[str, dict], list[dict]]:
                      "estacoes_da_familia": ind["estacoes_da_familia"], "estacoes": D.ESTACOES_TEXTO},
         "transparencia": D.transparencia(ctx),
         "tempo": D.tempo(ctx),
+    }
+    # 03/12/2026: a etapa do cruzamento com a JUCEG e o CPF das empresas (pedido da titular), e as contagens das
+    # telas que não seguem o mês (grupos e JUCEG valem de 2024 a 2026) para o fluxo da navegação.
+    paginas["juceg"] = J.dados(paginas["grupos"], ctx.entradas.get("procuracoes"),
+                               (paginas["empresas"] or {}).get("fornecedores"),
+                               oficio=(RAIZ / "relatorios" / "onisciente" / "oficios_procuracoes.txt").exists(),
+                               banco_razoes=J.razoes_do_banco(ctx.con, [str(r.get("raiz") or "") for r in
+                                                                        paginas["grupos"].get("representacoes") or []]))
+    pf, lf = paginas["grupos"].get("por_faixa") or {}, paginas["grupos"].get("laranjas_por_faixa") or {}
+    comum["fixas"] = {
+        "grupos": {"n": int((pf.get("forte") or 0) + (pf.get("medio") or 0) + (lf.get("forte") or 0) + (lf.get("medio") or 0)),
+                   "critica": int((pf.get("forte") or 0) + (lf.get("forte") or 0)),
+                   "rotulo": "indício(s) forte(s) e médio(s) de parentesco e de laranja, 2024 a 2026"},
+        "juceg": J.contagem(paginas["juceg"]),
     }
     for pid, temas in TEMAS_DA_PAGINA.items():
         if pid in paginas and pid != "indicios":

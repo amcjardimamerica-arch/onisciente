@@ -108,6 +108,21 @@
     return r;
   };
 
+  // 03/12/2026: o fluxo das etapas. A contagem de uma tela: a do recorte pelas fichas, ou a fixa das telas que
+  // não seguem o mês (grupos e JUCEG, de 2024 a 2026). A etapa soma as suas telas e leva a pior condição.
+  L.contarTela = function (contagem, temas, pagina, fixas) {
+    var f = fixas && fixas[pagina];
+    if (f) return { n: f.n || 0, critica: f.critica || 0, semdado: f.semdado ? (f.n || 0) : 0, rotulo: f.rotulo || '' };
+    var r = L.contarPagina(contagem, temas, pagina);
+    return { n: r.n, critica: r.critica, semdado: 0, rotulo: '' };
+  };
+  L.estadoEtapa = function (rs) {
+    var t = { n: 0, critica: 0, semdado: 0 };
+    rs.forEach(function (r) { t.n += r.n; t.critica += r.critica; t.semdado += r.semdado; });
+    t.estado = t.critica ? 'critica' : (t.n > t.semdado ? 'alerta' : (t.semdado ? 'semdado' : 'ok'));
+    return t;
+  };
+
   // --- origem do dinheiro: receita por espécie, fonte e empenho por função ---------------------
   L.mesesDoAno = function (meses, c) {
     return Object.keys(meses).filter(function (m) { return m.slice(0, 4) === c.slice(0, 4) && m <= c; }).sort();
@@ -1222,7 +1237,7 @@
       kpi('Indícios de parentesco', L.int((pf.forte || 0) + (pf.medio || 0) + (pf.fraco || 0)), 'forte ' + L.int(pf.forte || 0) + ', médio ' + L.int(pf.medio || 0) + ', fraco ' + L.int(pf.fraco || 0), pf.forte ? 'ruim' : '') +
       kpi('Possível laranja', L.int(D.total_laranjas || 0), 'forte ' + L.int(lf.forte || 0) + ', médio ' + L.int(lf.medio || 0) + ', fraco ' + L.int(lf.fraco || 0), lf.forte ? 'ruim' : '') + '</div>' +
       '<p class="nota">A pessoa é o nome inteiro com os seis dígitos do meio do CPF que a Receita publica: dois homônimos com dígitos diferentes nunca viram a mesma pessoa. ' +
-      'Os valores são de 2024 a 2026. O recorte de secretaria não se aplica a esta tela: cada grupo mostra todos os órgãos que o pagam.</p>', { eyebrow: 'Contratação' });
+      'Os valores são de 2024 a 2026. O recorte de secretaria não se aplica a esta tela: cada grupo mostra todos os órgãos que o pagam.</p>', { eyebrow: 'Cruzamento de dados' });
     h += painel('lista-grupos', 'Os grupos, do maior volume para o menor', 'Volume é o maior entre o que foi pago e o que foi contratado, para não somar duas vezes o mesmo dinheiro. Abra um grupo para ver as empresas, as ligações com as linhas de origem, os totais por ano e por fonte, quem paga e os sinais.',
       gs.length ? '<div class="rola"><table class="t cartoes"><thead><tr><th>Grupo</th><th class="num">Empresas</th><th class="num">Pago</th><th class="num">Contratado</th><th>Sinais</th><th class="num">Parentesco</th></tr></thead><tbody>' +
         gs.map(function (g) {
@@ -1288,6 +1303,37 @@
   };
 
   // --- Contas -------------------------------------------------------------------------------
+  // --- JUCEG e procurações (03/12/2026, pedido da titular) -----------------------------------
+  // O que o CPF dos sócios (Receita) e o contrato no PNCP já validam de graça, e o que só a certidão da Junta
+  // Comercial confirma, empresa por empresa. Só a empresa e o motivo: os nomes das pessoas ficam na tela dos grupos.
+  T.juceg = function () {
+    var v = D.validado || {}, es = D.empresas || [], pm = D.por_motivo || [];
+    var h = painel('resumo-juceg', 'O que já se valida e o que só a Junta confirma', esc(D.aviso || ''),
+      '<div class="grade g3">' +
+      kpi('CPF dos sócios na Receita', L.int(v.empresas_receita || 0), L.int(v.pessoas_receita || 0) + ' pessoas no quadro de sócios; ' + L.int(v.grupos || 0) + ' grupos formados') +
+      kpi('Quem assina no PNCP', v.procuracoes === 'lida' ? 'lido' : 'aguardando', v.procuracoes === 'lida' ? L.int(v.contratos_pncp || 0) + ' contratos conferidos' : 'a coleta dos documentos dos contratos ainda não rodou') +
+      kpi('A confirmar na JUCEG', L.int(D.total || 0), 'empresa(s) em que só a certidão da Junta responde', D.total ? 'alerta' : '') + '</div>' +
+      (pm.length ? '<ul class="lista">' + pm.map(function (m) {
+        return '<li><b>' + L.int(m.n) + '</b> ' + esc(m.motivo) + ' <span class="nota">(certidão ' + esc(m.certidao.toLowerCase()) + ')</span></li>';
+      }).join('') + '</ul>' : ''), { eyebrow: 'Cruzamento de dados' });
+    h += painel('lista-juceg', 'Empresas a confirmar na Junta Comercial', 'Primeiro as que têm procurador ou representante em jogo, depois as de indício de laranja; dentro de cada motivo, do maior volume para o menor. A certidão indicada é a que responde o motivo principal.',
+      es.length ? '<div class="rola"><table class="t cartoes"><thead><tr><th>Empresa</th><th>Motivo</th><th>Certidão</th><th class="num">Pago</th><th class="num">Contratado</th></tr></thead><tbody>' +
+        es.map(function (e) {
+          return '<tr><td data-r="Empresa"><b>' + esc(e.razao) + '</b><br><span class="nota mono">' + esc((e.cnpjs && e.cnpjs[0]) || ('raiz ' + e.raiz)) + '</span>' +
+            (e.grupo ? '<br><a class="nota" href="' + esc(link('grupos', { g: e.grupo }, 'g-' + e.grupo)) + '">grupo ' + esc(e.grupo_nome || e.grupo) + '</a>' : '') + '</td>' +
+            '<td data-r="Motivo">' + e.motivos.map(esc).join('<br>') + '</td><td data-r="Certidão">' + esc(e.certidao) + '</td>' +
+            '<td class="num" data-r="Pago">' + (e.pago ? num(e.pago) : '<span class="nota">fora dos grupos</span>') + '</td>' +
+            '<td class="num" data-r="Contratado">' + (e.contratado ? num(e.contratado) : '<span class="nota">fora dos grupos</span>') + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : vazio('Nenhuma empresa a confirmar', 'O cruzamento com o CPF dos sócios não deixou empresa que só a Junta responda.', false),
+      { eyebrow: 'Cruzamento de dados' });
+    h += painel('certidoes-juceg', 'As certidões da JUCEG', 'Pela tabela de preços DARE 2026. A certidão é paga, pedida com conta gov.br e paga por DARE: o Onisciente não pede nem paga nada sozinho.' +
+      (D.oficio ? ' O caminho gratuito é o pedido pela Lei de Acesso à Informação à Prefeitura, com a cópia da procuração apresentada na contratação; o texto do ofício está pronto nos relatórios.' : ''),
+      '<div class="rola"><table class="t cartoes"><thead><tr><th>Certidão</th><th>O que traz</th><th>Preço</th><th>Prazo</th></tr></thead><tbody>' +
+        (D.certidoes || []).map(function (c) {
+          return '<tr><td data-r="Certidão"><b>' + esc(c.nome) + '</b></td><td data-r="O que traz">' + esc(c.traz) + '</td><td data-r="Preço">' + esc(c.preco) + '</td><td data-r="Prazo">' + esc(c.prazo) + '</td></tr>';
+        }).join('') + '</tbody></table></div>', { eyebrow: 'Cruzamento de dados' });
+    return h;
+  };
   T.contas = function () {
     var ano = +S.c.slice(0, 4);
     // Escopo (decisão do usuário, 28/11/2026): nunca um exercício anterior a D.primeiro (2024).
@@ -1575,12 +1621,60 @@
     document.getElementById('sel-periodo').value = S.c; document.getElementById('sel-secretaria').value = S.s;
     desenhar();
   }
-  function atualizarMoldura() {
-    var cont = L.contar(IND, S.c, S.s);
-    document.querySelectorAll('[data-cont]').forEach(function (el) {
-      var r = L.contarPagina(cont, TEMAS, el.dataset.cont);
-      el.innerHTML = r.n ? '<i' + (r.critica ? ' class="c"' : '') + ' aria-hidden="true"></i>' + r.n + '<span class="sr"> indício(s)</span>' : (el.dataset.cont === 'leis' ? '' : '<i class="z" aria-hidden="true"></i>0');
+  // As normas não têm contagem; os grupos e a JUCEG têm a fixa de 2024 a 2026 (C.fixas).
+  var SEM_CONTA = ['leis'];
+  // O fluxo no celular: os ladrilhos das etapas e, logo abaixo, a gaveta com as telas da etapa aberta.
+  var gavetaEtapa = null;
+  function abrirGaveta(etapa) {
+    var gav = document.getElementById('fluxo-gaveta'); if (!gav) return;
+    var nos = document.querySelectorAll('.fluxo-nos .no'), no = null;
+    etapa = etapa || gavetaEtapa || ((document.querySelector('.fluxo-nos .no.atual') || nos[0] || {}).dataset || {}).etapa;
+    Array.prototype.forEach.call(nos, function (n) { var a = n.dataset.etapa === etapa; n.classList.toggle('aberto', a); if (a) no = n; });
+    if (!no) { gav.innerHTML = ''; return; }
+    gavetaEtapa = etapa;
+    gav.innerHTML = '<p class="gaveta-tit">' + esc(no.querySelector('.no-nome').textContent) + '</p><ul>' + no.querySelector('.no-telas').innerHTML + '</ul>';
+  }
+  function montarFluxo() {
+    var celular = window.matchMedia('(max-width: 760px)');
+    document.querySelectorAll('.fluxo-nos .no-cab').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (!celular.matches) return;
+        var no = a.closest('.no'); if (no.querySelectorAll('.no-telas li').length < 2) return;
+        e.preventDefault(); abrirGaveta(no.dataset.etapa);
+      });
     });
+    var fluxo = document.getElementById('fluxo'), trilho = document.getElementById('trilho'), pedido = false;
+    if (!fluxo || !trilho) return;
+    function ver() {
+      pedido = false;
+      var fora = fluxo.getBoundingClientRect().bottom < (topo ? topo.offsetHeight : 0);
+      if (trilho.dataset.visivel !== String(fora)) trilho.dataset.visivel = fora;
+    }
+    window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(ver); } }, { passive: true });
+    ver();
+  }
+  function atualizarMoldura() {
+    var cont = L.contar(IND, S.c, S.s), porTela = {};
+    C.paginas.forEach(function (p) { porTela[p.id] = L.contarTela(cont, TEMAS, p.id, C.fixas); });
+    document.querySelectorAll('[data-cont]').forEach(function (el) {
+      var r = porTela[el.dataset.cont] || { n: 0, critica: 0, semdado: 0 };
+      if (r.rotulo) el.title = r.n + ' ' + r.rotulo;
+      el.innerHTML = r.n ? '<i' + (r.critica ? ' class="c"' : (r.semdado >= r.n ? ' class="s"' : '')) + ' aria-hidden="true"></i>' + r.n +
+        '<span class="sr"> ' + (r.semdado >= r.n ? 'a confirmar' : 'indício(s)') + '</span>' : (SEM_CONTA.indexOf(el.dataset.cont) >= 0 ? '' : '<i class="z" aria-hidden="true"></i>0');
+    });
+    var etapas = {};
+    document.querySelectorAll('.fluxo-nos .no').forEach(function (no) {
+      etapas[no.dataset.etapa] = L.estadoEtapa(Array.prototype.map.call(no.querySelectorAll('[data-cont]'), function (el) { return porTela[el.dataset.cont] || { n: 0, critica: 0, semdado: 0 }; }));
+      no.dataset.estado = etapas[no.dataset.etapa].estado;
+    });
+    var NOME_ESTADO = { critica: 'com indício crítico', alerta: 'com alerta', ok: 'conforme', semdado: 'a confirmar' };
+    document.querySelectorAll('[data-total]').forEach(function (el) {
+      var t = etapas[el.dataset.total]; if (!t) return;
+      el.className = 'no-total ' + t.estado;
+      el.innerHTML = '<i aria-hidden="true"></i>' + L.int(t.n) + '<span class="sr"> ' + NOME_ESTADO[t.estado] + '</span>';
+      el.title = t.n + ' no recorte; ' + NOME_ESTADO[t.estado] + (t.critica ? ' (' + t.critica + ' crítico(s))' : '');
+    });
+    abrirGaveta();
     document.querySelectorAll('a[data-pagina]').forEach(function (a) { a.href = link(a.dataset.pagina); });
     var resumo = L.mes(S.c) + ' · ' + (S.s ? nomeSec(S.s) : 'Município inteiro');
     document.getElementById('onde').textContent = 'Recorte: ' + resumo + '. ' + C.alvo.nome + '.';
@@ -1648,6 +1742,7 @@
   var topo = document.querySelector('.topo');
   function altura() { document.documentElement.style.setProperty('--alto-topo', topo.offsetHeight + 'px'); }
   altura(); window.addEventListener('resize', altura);
+  montarFluxo();
   desenhar();
   if (U.get('apresentar') === '1') apresentar(true, +(U.get('l') || 0));
   if (location.hash) { var alvo = document.getElementById(location.hash.slice(1)); if (alvo) setTimeout(function () { alvo.scrollIntoView(); if (alvo.tagName === 'DETAILS') alvo.open = true; }, 30); }
