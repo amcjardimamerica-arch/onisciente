@@ -1,0 +1,122 @@
+URL: http://goiania.bsit-br.com.br/js/public-management.js
+POST: {}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 4489
+
+function formatCPF(component) {
+    $j = jQuery.noConflict();
+    $j(document).ready(function () {
+        try {
+            selector = eval(component);
+        } catch (e) {
+        }
+        $j(selector).mask('999.999.999-99');
+    });
+}
+
+// CNPJ alfanumerico (IN RFB 2.229/2024): 12 posicoes [0-9A-Z] + 2 digitos verificadores.
+// Definicao CENTRAL da mascara de CNPJ. Alterar aqui reflete em todas as telas.
+// jquery.maskedinput (DigitalBush): '*' = alfanumerico [A-Za-z0-9]; '9' = digito.
+var CNPJ_MASK_PATTERN = '**.***.***/****-99';
+var CNPJ_MASK_OPTS = {completed: function () { this.val(this.val().toUpperCase()); }};
+
+function formatCNPJ(component) {
+    $j = jQuery.noConflict();
+    $j(document).ready(function () {
+        try {
+            selector = eval(component);
+        } catch (e) {
+        }
+        $j(selector).mask(CNPJ_MASK_PATTERN, CNPJ_MASK_OPTS).on('keyup blur', function () {
+            this.value = this.value.toUpperCase();
+        });
+    });
+}
+
+// Rede de seguranca do .mask('99/99/9999') nos campos de data dd/MM/yyyy.
+// Em teclados virtuais (tablet/mobile) o DigitalBush nao dispara keypress e a
+// data crua (ex.: 03072026) chegava ao <f:convertDateTime> -> "informe uma
+// data/hora valida". No blur/change reconstroi dd/MM/yyyy a partir dos 8 digitos.
+function normalizeDateBR() {
+    var digits = (this.value || '').replace(/\D/g, '');
+    if (digits.length === 8) {
+        this.value = digits.substring(0, 2) + '/' + digits.substring(2, 4) + '/' + digits.substring(4, 8);
+    }
+}
+
+// Deteccao de teclado virtual (tablet/celular). Nesses aparelhos o DigitalBush
+// .mask() quebra a digitacao: quando o teclado dispara keypress de composicao
+// (keyCode 229), o plugin trata 229 (> 186) como caractere "typeable", falha
+// no teste [0-9] e o return false suprime o caractere (campo nao digita);
+// quando keypress nem dispara, a data fica crua (sem barras).
+function hasVirtualKeyboard() {
+    return ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+}
+
+// Formatacao progressiva dd/MM/yyyy via evento input (dispara com IME/teclado
+// virtual, teclado fisico e paste). Reescreve a partir dos digitos; nao
+// reinsere barra apagada no backspace (so reformata quando o valor muda).
+function formatDateBRInput() {
+    var digits = (this.value || '').replace(/\D/g, '').substring(0, 8);
+    var out = digits;
+    if (digits.length > 4) {
+        out = digits.substring(0, 2) + '/' + digits.substring(2, 4) + '/' + digits.substring(4);
+    } else if (digits.length > 2) {
+        out = digits.substring(0, 2) + '/' + digits.substring(2);
+    }
+    if (this.value !== out) {
+        this.value = out;
+    }
+}
+
+// Ponto unico de mascara de data dd/MM/yyyy: desktop usa o .mask() padrao do
+// projeto; touch usa formatacao via input + inputmode numerico. Em ambos o
+// normalizeDateBR no blur/change garante a data formatada antes do submit.
+function applyDateMaskBR(selector) {
+    var el = $r(selector);
+    var node = el && el[0];
+    if (!node) {
+        return;
+    }
+    // Bind de eventos via addEventListener nativo. Nesta tela o $r e uma versao
+    // antiga de jQuery (capturada no template antes do footer trocar p/ jquery-1.11)
+    // que NAO tem .on(): .on('input'/'blur') lancava erro e o listener nunca era
+    // anexado (no tablet o inputmode ficava setado mas a data nao formatava).
+    // addEventListener independe da versao do jQuery e sempre anexa.
+    node.addEventListener('blur', normalizeDateBR, false);
+    node.addEventListener('change', normalizeDateBR, false);
+    if (hasVirtualKeyboard()) {
+        node.setAttribute('inputmode', 'numeric');
+        node.addEventListener('input', formatDateBRInput, false);
+    } else {
+        el.mask('99/99/9999');
+    }
+}
+
+function textCounter(field, countfield, maxlimit, numRows) {
+    if (field && field.value && field.value.length > maxlimit) {
+        field.value = field.value.substring(0, maxlimit);
+    } else if (field && field.value && countfield) {
+        countfield.innerHTML = maxlimit - field.value.length;
+    }
+}
+
+function somente_numero_virgula(campo) {
+    var digits = ",0123456789";
+    var campo_temp;
+
+    for (var i = 0; i < campo.value.length; i++) {
+        campo_temp = campo.value.substring(i, i + 1);
+
+        if (digits.indexOf(campo_temp) == -1) {
+            campo.value = campo.value.substring(0, i);
+        }
+    }
+}
+
+function isPositiveInteger(v) {
+    var i;
+    return v && (i = parseInt(v)) && i > 0 && (i === v || '' + i === v);
+}
