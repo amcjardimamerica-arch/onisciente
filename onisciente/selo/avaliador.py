@@ -189,8 +189,13 @@ def _alertas_cruzados(conf: compras.Conferencias | None) -> dict:
         return {"dimensao": dim, "achados": sum(tipos.get(t, 0) for t in ts),
                 "valor": round(sum(valor.get(t, 0.0) for t in ts), 2), "tipos": {t: tipos.get(t, 0) for t in ts}}
     return {
-        "licitacoes": linha(("dispensa_acima", "dispensa_no_teto", "fracionamento", "emergencial"), "8 Licitações"),
-        "contratos": linha(("aditivo", "concentracao", "nf_ausente", "nota_acima", "nota_preco"), "9 Contratos"),
+        "licitacoes": linha(("dispensa_acima", "dispensa_no_teto", "fracionamento", "emergencial",
+                             # licitação e modalidade (conferencias/licitacao.py, 03/12/2026)
+                             "sem_licitacao", "licitacao_sem_pncp", "amparo_fora", "amparo_ausente", "calamidade",
+                             "deserta_sem_licitacao", "inexigivel_com_concorrencia", "fracionamento_despesa",
+                             "modalidade_extinta", "pregao_obra", "indenizacao"), "8 Licitações"),
+        "contratos": linha(("aditivo", "concentracao", "nf_ausente", "nota_acima", "nota_preco", "contrato_sem_pncp",
+                            "publicacao_atrasada"), "9 Contratos"),
         "precos": linha(("preco",), "4 Despesa (preço pago)"),
     }
 
