@@ -330,20 +330,24 @@ def test_contas_irregulares_viram_alerta_e_o_socio_homonimo_e_indicio(tmp_path):
                                       "cpf_cnpj": "***111222**", "qualificacao": "Sócio"})
     r = federais.conferir(ctx.banco.con, ate=date(2026, 11, 28))
     contas = [a for a in r.alertas if a.tipo == "contas_irregulares_tcm"]
-    assert len(contas) == 5
-    debito = next(a for a in contas if "FMMDE" in a.descricao)
-    assert debito.gravidade == "alta" and debito.mes == "2020-09"
-    assert next(a for a in contas if "COMURG" in a.descricao).gravidade == "media"
+    # Trava revista em 28/11/2026 pela decisão do usuário R-01 ("Quero somente dados de 2024, 2025 e 2026",
+    # config/decisoes_usuario.yml): as 5 linhas de Goiânia viravam alerta, inclusive as julgadas em 2020, 2022 e
+    # 2023 (o débito do FMMDE de 2020-09 era a alta). Agora só o julgamento de 2024 em diante vira alerta do mês
+    # dele; as 5 linhas continuam no retrato da lista e no cruzamento com os sócios.
+    assert len(contas) == 2 and all(a.mes >= "2024-01" for a in contas)
+    assert not any("FMMDE" in a.descricao or "COMURG" in a.descricao for a in contas)
+    assert ctx.banco.con.execute("SELECT count(*) FROM contas_irregulares_tcm").fetchone()[0] == 5
     socios = [a for a in r.alertas if a.tipo == "socio_com_contas_irregulares"]
     assert len(socios) == 1                       # o sócio de Aparecida não cruza com Goiânia
     s = socios[0]
     assert "CONTRATADA FICTICIA LTDA" in s.descricao and "7304/22 - 1" in s.descricao
     assert "homônimo" in s.descricao and s.dados["possivel_homonimo"]
+    assert s.mes == "2024-01"                     # julgado em 2023, cruzado no retrato lido no escopo
     f = federais.ficha(s, "2026-11")
     assert f.codigo.startswith("PRC-TCM01-") and "Alerta é indício, não acusação." in f.observacao
-    f2 = federais.ficha(debito, "2026-11")
+    f2 = federais.ficha(contas[0], "2026-11")
     assert f2.codigo.startswith("PCT-TC02-") and f2.familia.value == "PCT"
-    assert r.por_tipo()["contas_irregulares_tcm"] == 5
+    assert r.por_tipo()["contas_irregulares_tcm"] == 2
 
 
 # --- Transferegov: API fora do ar (requisitos 150 e 48) -------------------------------------------
