@@ -116,6 +116,11 @@
     var r = L.contarPagina(contagem, temas, pagina);
     return { n: r.n, critica: r.critica, semdado: 0, rotulo: '' };
   };
+  // 03/12/2026, pedido da titular: a seta de voltar ao topo aparece só em página de rolagem grande (mais de duas
+  // telas de altura) e depois de rolar uma tela inteira; no alto da página ela some.
+  L.mostrarTopo = function (rolado, altoPagina, altoJanela) {
+    return altoJanela > 0 && altoPagina > altoJanela * 2 && rolado > altoJanela;
+  };
   L.estadoEtapa = function (rs) {
     var t = { n: 0, critica: 0, semdado: 0 };
     rs.forEach(function (r) { t.n += r.n; t.critica += r.critica; t.semdado += r.semdado; });
@@ -1655,6 +1660,24 @@
     window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(ver); } }, { passive: true });
     ver();
   }
+  function seta() {
+    var bt = document.getElementById('ao-topo'), pedido = false;
+    if (!bt) return;
+    function ver() {
+      pedido = false;
+      var raiz = document.documentElement;
+      var mostra = L.mostrarTopo(window.scrollY || raiz.scrollTop, raiz.scrollHeight, window.innerHeight);
+      if (bt.dataset.visivel !== String(mostra)) bt.dataset.visivel = mostra;
+    }
+    function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(ver); } }
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    bt.addEventListener('click', function () {
+      var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: calmo ? 'auto' : 'smooth' });
+    });
+    ver();
+  }
   function atualizarMoldura() {
     var cont = L.contar(IND, S.c, S.s), porTela = {};
     C.paginas.forEach(function (p) { porTela[p.id] = L.contarTela(cont, TEMAS, p.id, C.fixas); });
@@ -1745,6 +1768,7 @@
   function altura() { document.documentElement.style.setProperty('--alto-topo', topo.offsetHeight + 'px'); }
   altura(); window.addEventListener('resize', altura);
   montarFluxo();
+  seta();
   desenhar();
   if (U.get('apresentar') === '1') apresentar(true, +(U.get('l') || 0));
   if (location.hash) { var alvo = document.getElementById(location.hash.slice(1)); if (alvo) setTimeout(function () { alvo.scrollIntoView(); if (alvo.tagName === 'DETAILS') alvo.open = true; }, 30); }
