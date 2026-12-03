@@ -440,6 +440,21 @@ CANDIDATOS: dict[str, list[str]] = {
           **({"AJAXREQUEST": "_viewRoot"} if ajax else {})})
         for orgao in ("28", "1") for ajax in (True, False)
     ],
+    # A página "simplificada" da BSIT só traz o total por vínculo do órgão (sondagem de 03/12). O portal por
+    # http e a lista de páginas de transparência da Prefeitura (WordPress, tipo sing_transparencia) para achar a
+    # página por servidor, se houver.
+    "g_rh": [
+        "http://goiania.bsit-br.com.br/portal/",
+        "http://goiania.bsit-br.com.br/portal/index.jsf",
+        "http://goiania.bsit-br.com.br/portal/employee-general-data.jsf",
+        "http://goiania.bsit-br.com.br/portal/employee.jsf",
+        "https://www.goiania.go.gov.br/wp-json/wp/v2/types",
+        "https://www.goiania.go.gov.br/wp-json/wp/v2/sing_transparencia?per_page=100&_fields=link,title",
+        "https://www.goiania.go.gov.br/wp-json/wp/v2/sing_transparencia?per_page=100&page=2&_fields=link,title",
+        "https://www.goiania.go.gov.br/wp-json/wp/v2/search?search=servidor&per_page=50",
+        "https://www.goiania.go.gov.br/wp-json/wp/v2/search?search=remunera%C3%A7%C3%A3o&per_page=50",
+        "https://www.goiania.go.gov.br/wp-json/wp/v2/search?search=jeton&per_page=50",
+    ],
     "e_legislacao": [
         "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/lo_20251022_000011510.html",
         "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260109_000011589.html",
@@ -597,7 +612,7 @@ def _seguir(fonte: str, url: str, leitura) -> list:
         return []
     texto = leitura.texto
     novos: list = []
-    if fonte in ("goiania", "fns2", "fnde2") or fonte.startswith("g_") or \
+    if fonte in ("goiania", "fns2", "fnde2") or fonte == "g_folha" or \
             (fonte.startswith("d2_") and fonte != "d2_transweb_popup"):
         # As páginas dos portais: os links internos (.aspx, scripts com os endereços da API).
         base = re.match(r"https?://[^/]+", url).group(0)
