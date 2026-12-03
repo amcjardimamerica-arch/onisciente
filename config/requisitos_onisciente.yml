@@ -736,7 +736,9 @@
   requisito: Lei Orgânica art. 104
   situacao: parcial
   evidencia: Quadro da Lei Orgânica (art. 104, controle interno) e pedido à Controladoria quando o relatório não está publicado
-  falta: O relatório do controle interno e as comunicações do art. 104 não estão no banco; falta coletá-los
+  falta: O relatório do controle interno e as comunicações do art. 104 não são publicados; em 03/12/2026 os 21 documentos
+    do Balanço Geral de 2024 e os 21 de 2025 (portal de contabilidade) e as páginas da Controladoria não trazem o relatório.
+    A ausência é alerta de transparência; falta o pedido de acesso à Controladoria
   trava: testes/test_conferencias_banco.py::test_lei_organica_quinquenio_e_controle_interno
 - id: 91
   bloco: Mapa legal

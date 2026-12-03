@@ -40,7 +40,9 @@ def conferir(base: Base) -> Parte:
     parte.ausencias.append(Ausencia(
         o_que_falta="Comunicações da Controladoria ao Tribunal de Contas sobre irregularidades apuradas, com as datas",
         conferencia_impedida="conferir se cada indício confirmado foi comunicado ao Tribunal (CONTROLE-INTERNO)",
-        onde_deveria_estar="Portal da Transparência de Goiânia (controle interno) e relatório anual da Controladoria",
+        onde_deveria_estar=("Portal da Transparência de Goiânia (controle interno) e relatório anual da Controladoria, "
+                            "anexo à prestação de contas; em 03/12/2026 os 21 documentos do Balanço Geral de 2024 e os "
+                            "21 de 2025 (portal de contabilidade) e as páginas da Controladoria não trazem o relatório"),
         fundamento="Lei Orgânica, art. 104; CF, art. 74, § 1º; Decreto 265/2016",
         periodo=f"exercício {base.ate.year}", orgao=CGM, bloco="Controle interno"))
     return parte
