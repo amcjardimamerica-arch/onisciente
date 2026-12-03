@@ -2005,6 +2005,14 @@ TEMPO_DO_MOTOR.update({"cnpj": 150, "impedimentos": 15})
 TABELAS_DO_MOTOR["cnpj"] = [("coletas", "motor = 'cnpj'")]
 TABELAS_DO_MOTOR["impedimentos"] = [("coletas", "motor = 'impedimentos'")]
 
+# Bloco 8: os documentos dos contratos no PNCP (o termo assinado, quem assinou e quem representa a contratada),
+# frente Q (procurações). No --somar, só as coletas que falharam saem: o motor continua de onde parou.
+from .coletores import pncp_arquivos as _parq  # noqa: E402
+ESQUEMA += _parq.ESQUEMA
+MOTORES += (_parq.MOTOR,)
+TEMPO_DO_MOTOR[_parq.MOTOR] = _parq.TEMPO
+TABELAS_DO_MOTOR[_parq.MOTOR] = _parq.TABELAS_DO_MOTOR
+
 
 def _motor_execucao(ctx, alvo) -> None:
     if not alvo.portal_despesa:
@@ -2081,6 +2089,7 @@ def rodar(desde: str, ate: str, *, motores=MOTORES, caminho=BANCO, hoje: date | 
     chamadas["execucao_goiania"] = lambda: _motor_execucao(ctx, alvo)
     chamadas["cnpj"] = lambda: _mcnpj.motor_cnpj(ctx)
     chamadas["impedimentos"] = lambda: _mcnpj.motor_impedimentos(ctx)
+    chamadas[_parq.MOTOR] = lambda: _parq.motor(ctx)
     for nome in motores:
         inicio = time.monotonic()
         if tempo_limitado:

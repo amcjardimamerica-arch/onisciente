@@ -1156,6 +1156,24 @@
       h += painel('receita', 'A empresa por trás do contrato', '', vazio('Aguardando a coleta das empresas na Receita Federal',
         'Quando a frente das empresas entregar o cartão do CNPJ, o quadro de sócios e administradores e as sanções (CEIS e CNEP), cada fornecedor acima ganha a idade da empresa, quem a administra, se podia contratar com o Município e os alertas de empresa recente e sem experiência. Nenhum CPF aparece.'));
     }
+    // Quem assina pela empresa (frente Q, procurações): o termo do contrato no PNCP contra o quadro de sócios.
+    var pq = D.procuracoes, cpq = coleta('procuracoes');
+    if (pq) {
+      var pqi = (pq.indicios || []).filter(function (a) { return !S.s || !a.orgao || a.orgao === S.s; }), pqc = pq.cobertura || {};
+      h += painel('procuracoes', 'Quem assina pela empresa', 'O termo do contrato publicado no PNCP nomeia quem representa a contratada (Lei 14.133/2021, art. 89, § 1º). Quem assina sem estar no quadro de sócios e administradores da Receita pode agir por procuração: é indício a conferir, não acusação, e a providência é pedir a cópia da procuração pela Lei de Acesso à Informação.',
+        '<div class="grade g3">' + kpi('Termos lidos', L.int(pqc.documentos_lidos || 0), 'documentos do PNCP dos ' + L.int(pqc.contratos || 0) + ' contratos de 2024 a 2026') +
+        kpi('Indícios a conferir', L.int(pqi.length), pqi.length ? 'representante fora do quadro, procuração citada ou termo sem representante' : 'nenhum no recorte', pqi.length ? 'ruim' : 'bom') +
+        kpi('Documentos não lidos', L.int(pq.falhas || 0), pq.falhas ? selo('cinza', 'falha de leitura do sistema') : 'todos os baixados foram lidos', pq.falhas ? 'ruim' : '') + '</div>' +
+        (pqi.length ? '<ul class="lista">' + pqi.slice(0, 40).map(function (a) {
+          return '<li>' + selo('indicio', a.titulo || a.tipo) + ' <b>' + esc(a.razao || '') + '</b>' + (a.cnpj ? ' <span class="nota mono">' + esc(a.cnpj) + '</span>' : '') +
+            '<br><span class="nota">' + esc(a.texto) + (a.por_nome ? ' Casado só pelo nome (sem CPF de um dos lados): pode ser homônimo.' : '') + '</span> ' +
+            origem(a.fonte, 'documento no PNCP') + ' ' + hashCurto(a.hash, 'hash do achado') +
+            (a.providencia ? '<br><span class="nota">Providência: ' + esc(a.providencia) + '</span>' : '') + '</li>';
+        }).join('') + '</ul>' + (pqi.length > 40 ? '<p class="nota">Os 40 primeiros de ' + pqi.length + '.</p>' : '') : '') +
+        (pq.falhas ? '<p>' + selo('cinza', L.int(pq.falhas) + ' documento(s) sem texto') + ' <span class="nota">PDF digitalizado sem camada de texto ou download que falhou: nesses contratos o representante não foi conferido. É falha do próprio sistema, não do Município.</span></p>' : ''), { eyebrow: 'Procurações' });
+    } else if (cpq) {
+      h += painel('procuracoes', 'Quem assina pela empresa', '', naoFeita(cpq, 'documentos dos contratos no PNCP', 'Quando o robô baixar o termo de cada contrato, esta parte mostra quem assinou pela contratada e se a pessoa está no quadro de sócios e administradores da Receita.'));
+    }
     var conc = D.concentracao.filter(function (x) { return x.mes <= S.c && x.mes >= jan[0] && (!S.s || x.orgao === S.s); });
     h += painel('concentracao', 'Poucos levam quase tudo', 'Órgãos em que poucos credores levam a maior parte do contratado no ano.',
       conc.length ? '<div class="grade g2">' + conc.map(function (x) {

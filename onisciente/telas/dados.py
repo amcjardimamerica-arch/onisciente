@@ -980,7 +980,34 @@ def empresas(ctx: Contexto) -> dict:
     lista = sorted(fornecedores.values(), key=lambda f: -sum(c[3]["v"] for c in f["contratos"]))
     lista = [f for f in lista if f["contratos"]]
     return {"fornecedores": lista[:600], "total_fornecedores": len(lista), "concentracao": concentracao,
-            "receita": bool(receita), "cobertura": cobertura}
+            "receita": bool(receita), "cobertura": cobertura, "procuracoes": _procuracoes(ctx)}
+
+
+def _procuracoes(ctx: Contexto) -> dict | None:
+    """Quem representa a contratada no contrato (frente Q): cada indício com o documento do PNCP como fonte
+    (endereço e SHA-256 do arquivo) e o hash do achado. ``None`` enquanto a coleta não foi feita."""
+    proc = ctx.entrada("procuracoes")
+    if not proc:
+        return None
+    itens = []
+    for i, a in enumerate((proc.get("indicios") or [])[:200]):
+        docs = a.get("documentos") or []
+        d0 = docs[0] if docs else {}
+        contrato = (a.get("contratos") or [""])[0]
+        k = ctx.originais.externo(
+            f"proc:{str(a.get('hash') or i)[:16]}", f"PNCP: {limpa(d0.get('rotulo')) or 'documento'} do contrato "
+            f"{contrato}", d0.get("url", ""), sha256=d0.get("sha256", ""), quando=d0.get("quando", ""),
+            registro=d0.get("registro", ""))
+        itens.append({"tipo": a.get("tipo"), "titulo": limpa(a.get("titulo") or a.get("tipo")),
+                      "gravidade": a.get("gravidade") or "media", "cnpj": documento_publico(a.get("cnpj") or ""),
+                      "razao": limpa(a.get("razao"), 160), "texto": limpa(a.get("texto"), 600), "mes": a.get("mes", ""),
+                      "orgao": a.get("orgao") or "",
+                      "contratos": [str(c) for c in a.get("contratos") or []][:6], "por_nome": bool(a.get("por_nome")),
+                      "providencia": limpa(a.get("providencia"), 600), "fonte": k, "hash": a.get("hash") or ""})
+    cob = proc.get("cobertura") or {}
+    return {"cobertura": {k: v for k, v in cob.items() if isinstance(v, (int, float, bool))},
+            "falhas": proc.get("falhas") or 0, "titulos": proc.get("titulos") or {},
+            "por_tipo": proc.get("por_tipo") or {}, "indicios": itens}
 
 
 def licitacao(ctx: Contexto) -> dict:
@@ -1502,9 +1529,9 @@ def indice_das_fichas(fichas: list[dict]) -> list[dict]:
 
 
 def carregar_entradas(pasta: Path = ENTRADAS) -> dict[str, dict]:
-    """Os arquivos que as outras frentes entregam (selo, empresas, execução, federais)."""
+    """Os arquivos que as outras frentes entregam (selo, empresas, execução, federais, procurações)."""
     out = {}
-    for nome in ("selo_transparencia", "empresas", "execucao", "federais"):
+    for nome in ("selo_transparencia", "empresas", "execucao", "federais", "procuracoes"):
         arq = pasta / f"{nome}.json"
         if arq.is_file():
             try:
