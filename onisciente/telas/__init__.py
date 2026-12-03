@@ -2,7 +2,8 @@
 
     python -m onisciente telas            # gera docs/onisciente/app/
 
-Treze páginas, agrupadas pelas etapas do gasto público: origem do dinheiro, orçamento, contratação, liquidação,
+Catorze páginas (a da licitação e da modalidade desde 03/12/2026), agrupadas pelas etapas do gasto público:
+origem do dinheiro, orçamento, contratação, liquidação,
 pagamento e prestação de contas (o estudo de UX em docs/onisciente/ux/estudo_ux.md explica o porquê). Cada
 página leva embutidos os dados da sua tela, a tabela das fontes dos números que ela mostra e o índice das
 fichas (para os recortes e as contagens por etapa e condição). Nada vai à rede: só o banco e os módulos do
@@ -76,6 +77,7 @@ def montar(ctx: D.Contexto) -> tuple[dict, dict[str, dict], list[dict]]:
         "pessoal": D.pessoal(ctx),
         "precos": precos,
         "empresas": D.empresas(ctx),
+        "licitacao": D.licitacao(ctx),
         "contas": D.contas(ctx),
         "indicios": {"fichas": ind["fichas"], "familias": ind["familias"], "rotulos": ind["rotulos"],
                      "estacoes_da_familia": ind["estacoes_da_familia"], "estacoes": D.ESTACOES_TEXTO},

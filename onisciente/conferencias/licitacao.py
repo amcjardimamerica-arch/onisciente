@@ -675,6 +675,7 @@ def _despesa(empenhos: list[Empenho], pub: Publicados, regra: Regra, elementos_f
         hist = _norm(e.historico)
         if mod in EXTINTAS and ap is not None and ap >= 2024:
             extinta[(e.orgao, mod, e.licitacao)].append(e)
+            continue                       # o alerta é a modalidade; não se repete como licitação sem PNCP
         if (pj and mod != NAO_SE_APLICA and e.elemento.startswith("339093") and _INDENIZACAO.search(hist)
                 and not _PAGA_PESSOAL.search(hist)):
             indeniz[(e.orgao, e.data.year, _raiz(e.documento))].append(e)
@@ -801,7 +802,7 @@ def _despesa(empenhos: list[Empenho], pub: Publicados, regra: Regra, elementos_f
 
 
 def _pncp(compras: list[Compra], contratos: list[dict], itens: dict, coletas: dict, desde: int,
-          out: Licitacao) -> None:
+          out: Licitacao, prazos: tuple[int, int] = (PRAZO_LICITACAO, PRAZO_DIRETA)) -> None:
     """As conferências da contratação no PNCP: amparo, calamidade, deserta, inexigibilidade, pregão para obra e
     o prazo de publicação do contrato."""
     from .compras import ramo
@@ -886,10 +887,11 @@ def _pncp(compras: list[Compra], contratos: list[dict], itens: dict, coletas: di
                 "pregao_obra", c.orgao_cnpj, c.orgao, c.id, c.mes,
                 f"pregão {c.id} para \"{_trecho(c.objeto, 160)}\", de {_moeda(c.valor)}: o objeto descreve obra, para a "
                 f"qual o pregão não cabe", c.valor, **comum))
-    _publicacao(compras, contratos, coletas, desde, out)
+    _publicacao(compras, contratos, coletas, desde, out, prazos)
 
 
-def _publicacao(compras: list[Compra], contratos: list[dict], coletas: dict, desde: int, out: Licitacao) -> None:
+def _publicacao(compras: list[Compra], contratos: list[dict], coletas: dict, desde: int, out: Licitacao,
+                prazos: tuple[int, int] = (PRAZO_LICITACAO, PRAZO_DIRETA)) -> None:
     """Art. 94: o contrato no PNCP em até 20 dias úteis (licitação) ou 10 (contratação direta) da assinatura.
     O banco guarda o mês da publicação, não o dia: o atraso medido é o menor possível (até o primeiro dia do
     mês em que saiu), e só ele conta. Os contratos atrasados de um órgão publicados no mesmo mês formam um
@@ -907,7 +909,7 @@ def _publicacao(compras: list[Compra], contratos: list[dict], coletas: dict, des
             sem_contratacao += 1   # sem a contratação, não se sabe o prazo (nem se o regime é o da Lei 14.133)
             continue
         direta = c.modalidade in DIRETAS
-        prazo = PRAZO_DIRETA if direta else PRAZO_LICITACAO
+        prazo = prazos[1] if direta else prazos[0]
         inicio = date(int(mes[:4]), int(mes[5:7]), 1)
         if inicio <= assin:
             continue
@@ -929,11 +931,20 @@ def _publicacao(compras: list[Compra], contratos: list[dict], coletas: dict, des
         out.achados.append(_achado(
             "publicacao_atrasada", cnpj, pior["orgao"], f"{cnpj}-{mes}", mes,
             f"{len(lista)} contrato(s) de {_moeda(total)} publicados no PNCP em {mes[5:7]}/{mes[:4]} depois do prazo "
-            f"de 20 dias úteis (licitação) ou 10 (contratação direta, {diretas} deles); o maior atraso é o do "
+            f"de {prazos[0]} dias úteis (licitação) ou {prazos[1]} (contratação direta, {diretas} deles); o maior atraso é o do "
             f"contrato {pior['contrato']} com {pior['fornecedor']}, assinado em "
             f"{date.fromisoformat(pior['assinatura']).strftime('%d/%m/%Y')}: ao menos {pior['atraso']} dias úteis",
             total, 0.0, contratos=[x["contrato"] for x in lista][:60], maior_atraso=pior["atraso"],
             diretas=diretas, custodia=[o for x in lista[:5] for o in x["custodia"]]))
+
+
+def prazos_do_mapa(mapa: MapaLegal) -> tuple[int, int]:
+    """(licitação, contratação direta) em dias úteis, da regra PUBLICACAO-PNCP do mapa legal."""
+    try:
+        r = mapa.regra("PUBLICACAO-PNCP")
+    except KeyError:
+        return PRAZO_LICITACAO, PRAZO_DIRETA
+    return int(r.extras.get("licitacao", r.valor or PRAZO_LICITACAO)), int(r.extras.get("direta", PRAZO_DIRETA))
 
 
 def conferir(con, *, mapa: MapaLegal, desde: int | None = None) -> Licitacao:
@@ -959,7 +970,7 @@ def conferir(con, *, mapa: MapaLegal, desde: int | None = None) -> Licitacao:
     out.quadro_pncp = quadro_pncp(compras, contratos, desde)
     out.quadro_portal = quadro_portal(empenhos, publicados)
     out.quadro_amparos = quadro_amparos(compras, desde)
-    _pncp(compras, contratos, itens, coletas, desde, out)
+    _pncp(compras, contratos, itens, coletas, desde, out, prazos_do_mapa(mapa))
     _despesa(empenhos, publicados, regra, fora, _naturezas(con), out)
     out.achados = [a for a in out.achados if a.mes[:4].isdigit() and int(a.mes[:4]) >= desde]
     out.cobertura["empenhos_no_escopo"] = len(empenhos)

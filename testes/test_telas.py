@@ -37,6 +37,7 @@ FMAS = "01393989000103"
 OUTRO = "00000000000191"
 SHA_MSC = hashlib.sha256(b"matriz de janeiro").hexdigest()
 PAGINAS = ("index", "origem", "leis", "trilha", "secretarias", "pisos", "pessoal", "precos", "empresas", "contas",  # decisão do usuário de 28/11/2026: sem a metáfora do rio
+           "licitacao",  # 03/12/2026: a tela da licitação e da modalidade, pedida pela titular em 01/12/2026
            "indicios", "transparencia", "tempo")
 
 
