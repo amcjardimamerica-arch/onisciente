@@ -699,6 +699,15 @@ CANDIDATOS: dict[str, list[str]] = {
         "https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/gestao-do-programa/igd",
         "https://radardatransparencia.atricon.org.br/wp-json/wp/v2/pages?per_page=50&_fields=id,slug,link,content",
     ],
+    # Segunda volta do bloco 6: a data-base do Executivo (LC 335/2021, art. 78, citado pelas quatro leis de
+    # revisão), a Lei Orgânica no índice do Sileg pela data de promulgação e a página dos resultados do IDEB.
+    "h_bloco6b": [
+        "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2021/lc_20210101_000000335.html",
+        "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*_199004*&rows=100&fl=id&wt=json&sort=id%20asc",
+        "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*_1990*&rows=100&start=50&fl=id&wt=json"
+        "&sort=id%20asc",
+        "https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados/2005-2025",
+    ],
 }
 
 
