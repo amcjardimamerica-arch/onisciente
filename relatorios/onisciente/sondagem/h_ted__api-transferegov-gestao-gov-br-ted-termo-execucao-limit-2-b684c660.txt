@@ -1,0 +1,9 @@
+URL: https://api.transferegov.gestao.gov.br/ted/termo_execucao?limit=2
+POST: {}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 565
+
+[{"id_termo":9,"id_plano_acao":19,"tx_situacao_termo":"CUMPRIMENTO_OBJETO_INICIADO","tx_num_processo_sei":null,"dt_assinatura_termo":null,"dt_divulgacao_termo":null,"in_minuta_padrao":true,"tx_numero_ns_termo":"2022NS000303","dt_recebimento_termo":null,"dt_efetivacao_termo":null}, 
+ {"id_termo":16,"id_plano_acao":28,"tx_situacao_termo":"CUMPRIMENTO_OBJETO_INICIADO","tx_num_processo_sei":null,"dt_assinatura_termo":null,"dt_divulgacao_termo":null,"in_minuta_padrao":true,"tx_numero_ns_termo":"2022NS000308","dt_recebimento_termo":null,"dt_efetivacao_termo":null}]

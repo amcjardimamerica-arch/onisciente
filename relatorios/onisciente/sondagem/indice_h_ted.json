@@ -1,0 +1,38 @@
+{
+ "quando": "2026-12-04T00:05:32+00:00",
+ "leituras": [
+  {
+   "fonte": "h_ted",
+   "url": "https://api.transferegov.gestao.gov.br/ted/",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 116536,
+   "arquivo": "h_ted__api-transferegov-gestao-gov-br-ted-7d91d393.txt",
+   "segundos": 0.6
+  },
+  {
+   "fonte": "h_ted",
+   "url": "https://api.transferegov.gestao.gov.br/ted/plano_acao?limit=2",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 17133,
+   "arquivo": "h_ted__api-transferegov-gestao-gov-br-ted-plano-acao-limit-2-4f9a2c3b.txt",
+   "segundos": 0.8
+  },
+  {
+   "fonte": "h_ted",
+   "url": "https://api.transferegov.gestao.gov.br/ted/termo_execucao?limit=2",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 565,
+   "arquivo": "h_ted__api-transferegov-gestao-gov-br-ted-termo-execucao-limit-2-b684c660.txt",
+   "segundos": 0.4
+  }
+ ]
+}

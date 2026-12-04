@@ -1,0 +1,2980 @@
+URL: https://api.transferegov.gestao.gov.br/ted/
+POST: {}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 116536
+
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Instrumento por meio do qual \u00e9 ajustada a descentraliza\u00e7\u00e3o de cr\u00e9ditos entre \u00f3rg\u00e3os e/ou entidades integrantes dos Or\u00e7amentos Fiscal e da Seguridade Social da Uni\u00e3o, para execu\u00e7\u00e3o de a\u00e7\u00f5es de interesse da unidade or\u00e7ament\u00e1ria descentralizadora, nos termos estabelecidos no seu plano de trabalho.\n\nA API oferece diversos operadores para filtrar e ordenar dados, conforme descrito na <a href=\"\nhttps://postgrest.org/en/v11/api.html#operators\n\">documenta\u00e7\u00e3o oficial do PostgREST.</a>\n\n\u00c9 necess\u00e1rio especificar o operador correspondente no input do campo na requisi\u00e7\u00e3o. Por exemplo: Para um valor igual a 10, digita-se eq.10.",
+        "title": "API de Dados Abertos do M\u00f3dulo Termo de Execu\u00e7\u00e3o Descentralizada - TED",
+        "version": "11.2.0"
+    },
+    "host": "api.transferegov.gestao.gov.br",
+    "basePath": "/ted/",
+    "schemes": [
+        "https"
+    ],
+    "consumes": [
+        "application/json",
+        "application/vnd.pgrst.object+json;nulls=stripped",
+        "application/vnd.pgrst.object+json",
+        "text/csv"
+    ],
+    "produces": [
+        "application/json",
+        "application/vnd.pgrst.object+json;nulls=stripped",
+        "application/vnd.pgrst.object+json",
+        "text/csv"
+    ],
+    "paths": {
+        "/programa": {
+            "get": {
+                "tags": [
+                    "programa"
+                ],
+                "parameters": [
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.id_programa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.tx_codigo_programa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.aa_ano_programa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.tx_situacao_programa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.tx_nome_programa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.sigla_unidade_descentralizadora"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.unidade_descentralizadora"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.sigla_unidade_responsavel_acompanhamento"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.unidade_responsavel_acompanhamento"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.tx_nome_institucional_programa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.tx_objetivo_programa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.tx_descricao_programa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.in_grupo_investimento_obra"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.in_grupo_investimento_servico"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.in_grupo_investimento_equipamento"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.in_autoriza_subdescentralizacao_outro"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.in_autoriza_realizacao_despesas"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.in_autoriza_execucao_creditos_descentralizada"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.in_beneficiario_especifico"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.dt_recebimento_plano_beneficiario_inicio"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.dt_recebimento_plano_beneficiario_fim"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.in_chamamento_publico"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.dt_recebimento_plano_chamamento_inicio"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa.dt_recebimento_plano_chamamento_fim"
+                    },
+                    {
+                        "$ref": "#/parameters/select"
+                    },
+                    {
+                        "$ref": "#/parameters/order"
+                    },
+                    {
+                        "$ref": "#/parameters/range"
+                    },
+                    {
+                        "$ref": "#/parameters/rangeUnit"
+                    },
+                    {
+                        "$ref": "#/parameters/offset"
+                    },
+                    {
+                        "$ref": "#/parameters/limit"
+                    },
+                    {
+                        "$ref": "#/parameters/preferCount"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "items": {
+                                "$ref": "#/definitions/programa"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "206": {
+                        "description": "Partial Content"
+                    }
+                }
+            }
+        },
+        "/programa_beneficiario": {
+            "get": {
+                "tags": [
+                    "programa_beneficiario"
+                ],
+                "parameters": [
+                    {
+                        "$ref": "#/parameters/rowFilter.programa_beneficiario.tx_codigo_siorg"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa_beneficiario.tx_nome_beneficiario"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa_beneficiario.vl_valor_beneficiario"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa_beneficiario.id_programa"
+                    },
+                    {
+                        "$ref": "#/parameters/select"
+                    },
+                    {
+                        "$ref": "#/parameters/order"
+                    },
+                    {
+                        "$ref": "#/parameters/range"
+                    },
+                    {
+                        "$ref": "#/parameters/rangeUnit"
+                    },
+                    {
+                        "$ref": "#/parameters/offset"
+                    },
+                    {
+                        "$ref": "#/parameters/limit"
+                    },
+                    {
+                        "$ref": "#/parameters/preferCount"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "items": {
+                                "$ref": "#/definitions/programa_beneficiario"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "206": {
+                        "description": "Partial Content"
+                    }
+                }
+            }
+        },
+        "/programa_acao_orcamentaria": {
+            "get": {
+                "tags": [
+                    "programa_acao_orcamentaria"
+                ],
+                "parameters": [
+                    {
+                        "$ref": "#/parameters/rowFilter.programa_acao_orcamentaria.tx_codigo_acao_orcamentaria"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa_acao_orcamentaria.tx_descricao_acao_orcamentaria"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programa_acao_orcamentaria.id_programa"
+                    },
+                    {
+                        "$ref": "#/parameters/select"
+                    },
+                    {
+                        "$ref": "#/parameters/order"
+                    },
+                    {
+                        "$ref": "#/parameters/range"
+                    },
+                    {
+                        "$ref": "#/parameters/rangeUnit"
+                    },
+                    {
+                        "$ref": "#/parameters/offset"
+                    },
+                    {
+                        "$ref": "#/parameters/limit"
+                    },
+                    {
+                        "$ref": "#/parameters/preferCount"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "items": {
+                                "$ref": "#/definitions/programa_acao_orcamentaria"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "206": {
+                        "description": "Partial Content"
+                    }
+                }
+            }
+        },
+        "/plano_acao": {
+            "get": {
+                "tags": [
+                    "plano_acao"
+                ],
+                "parameters": [
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.id_plano_acao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.id_programa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.sigla_unidade_descentralizada"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.unidade_descentralizada"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.sigla_unidade_responsavel_execucao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.unidade_responsavel_execucao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.vl_total_plano_acao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.dt_inicio_vigencia"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.dt_fim_vigencia"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.tx_objeto_plano_acao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.tx_justificativa_plano_acao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.in_forma_execucao_direta"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.in_forma_execucao_particulares"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.in_forma_execucao_descentralizada"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.tx_situacao_plano_acao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.aa_ano_plano_acao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.vl_beneficiario_especifico"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.vl_chamamento_publico"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.sq_instrumento"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao.aa_instrumento"
+                    },
+                    {
+                        "$ref": "#/parameters/select"
+                    },
+                    {
+                        "$ref": "#/parameters/order"
+                    },
+                    {
+                        "$ref": "#/parameters/range"
+                    },
+                    {
+                        "$ref": "#/parameters/rangeUnit"
+                    },
+                    {
+                        "$ref": "#/parameters/offset"
+                    },
+                    {
+                        "$ref": "#/parameters/limit"
+                    },
+                    {
+                        "$ref": "#/parameters/preferCount"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "items": {
+                                "$ref": "#/definitions/plano_acao"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "206": {
+                        "description": "Partial Content"
+                    }
+                }
+            }
+        },
+        "/plano_acao_meta": {
+            "get": {
+                "tags": [
+                    "plano_acao_meta"
+                ],
+                "parameters": [
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_meta.id_plano_acao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_meta.id_meta"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_meta.nr_numero_meta"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_meta.tx_nome_meta"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_meta.tx_descricao_meta"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_meta.tp_unidade_meta"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_meta.nr_quantidade_meta"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_meta.vl_valor_unitario_meta"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_meta.dt_inicio_vigencia_meta"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_meta.dt_fim_vigencia_meta"
+                    },
+                    {
+                        "$ref": "#/parameters/select"
+                    },
+                    {
+                        "$ref": "#/parameters/order"
+                    },
+                    {
+                        "$ref": "#/parameters/range"
+                    },
+                    {
+                        "$ref": "#/parameters/rangeUnit"
+                    },
+                    {
+                        "$ref": "#/parameters/offset"
+                    },
+                    {
+                        "$ref": "#/parameters/limit"
+                    },
+                    {
+                        "$ref": "#/parameters/preferCount"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "items": {
+                                "$ref": "#/definitions/plano_acao_meta"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "206": {
+                        "description": "Partial Content"
+                    }
+                }
+            }
+        },
+        "/plano_acao_etapa": {
+            "get": {
+                "tags": [
+                    "plano_acao_etapa"
+                ],
+                "parameters": [
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_etapa.id_etapa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_etapa.id_meta"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_etapa.nr_numero_etapa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_etapa.tx_nome_etapa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_etapa.tx_descricao_etapa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_etapa.nr_quantidade_etapa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_etapa.vl_valor_unitario_etapa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_etapa.dt_inicio_vigencia_etapa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_etapa.dt_fim_vigencia_etapa"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_etapa.unidade_medida_etapa"
+                    },
+                    {
+                        "$ref": "#/parameters/select"
+                    },
+                    {
+                        "$ref": "#/parameters/order"
+                    },
+                    {
+                        "$ref": "#/parameters/range"
+                    },
+                    {
+                        "$ref": "#/parameters/rangeUnit"
+                    },
+                    {
+                        "$ref": "#/parameters/offset"
+                    },
+                    {
+                        "$ref": "#/parameters/limit"
+                    },
+                    {
+                        "$ref": "#/parameters/preferCount"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "items": {
+                                "$ref": "#/definitions/plano_acao_etapa"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "206": {
+                        "description": "Partial Content"
+                    }
+                }
+            }
+        },
+        "/plano_acao_analise": {
+            "get": {
+                "tags": [
+                    "plano_acao_analise"
+                ],
+                "parameters": [
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_analise.id_plano_acao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_analise.id_analise"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_analise.tx_justificativa_analise"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_analise.resultado_analise"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_analise.tx_situacao_analise"
+                    },
+                    {
+                        "$ref": "#/parameters/select"
+                    },
+                    {
+                        "$ref": "#/parameters/order"
+                    },
+                    {
+                        "$ref": "#/parameters/range"
+                    },
+                    {
+                        "$ref": "#/parameters/rangeUnit"
+                    },
+                    {
+                        "$ref": "#/parameters/offset"
+                    },
+                    {
+                        "$ref": "#/parameters/limit"
+                    },
+                    {
+                        "$ref": "#/parameters/preferCount"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "items": {
+                                "$ref": "#/definitions/plano_acao_analise"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "206": {
+                        "description": "Partial Content"
+                    }
+                }
+            }
+        },
+        "/plano_acao_parecer": {
+            "get": {
+                "tags": [
+                    "plano_acao_parecer"
+                ],
+                "parameters": [
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_parecer.id_plano_acao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_parecer.id_parecer"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_parecer.tp_analise_parecer"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_parecer.resultado_parecer"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_parecer.tx_parecer"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_parecer.plano_acao_hist_fk"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.plano_acao_parecer.dt_data_parecer"
+                    },
+                    {
+                        "$ref": "#/parameters/select"
+                    },
+                    {
+                        "$ref": "#/parameters/order"
+                    },
+                    {
+                        "$ref": "#/parameters/range"
+                    },
+                    {
+                        "$ref": "#/parameters/rangeUnit"
+                    },
+                    {
+                        "$ref": "#/parameters/offset"
+                    },
+                    {
+                        "$ref": "#/parameters/limit"
+                    },
+                    {
+                        "$ref": "#/parameters/preferCount"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "items": {
+                                "$ref": "#/definitions/plano_acao_parecer"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "206": {
+                        "description": "Partial Content"
+                    }
+                }
+            }
+        },
+        "/termo_execucao": {
+            "get": {
+                "tags": [
+                    "termo_execucao"
+                ],
+                "parameters": [
+                    {
+                        "$ref": "#/parameters/rowFilter.termo_execucao.id_termo"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.termo_execucao.id_plano_acao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.termo_execucao.tx_situacao_termo"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.termo_execucao.tx_num_processo_sei"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.termo_execucao.dt_assinatura_termo"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.termo_execucao.dt_divulgacao_termo"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.termo_execucao.in_minuta_padrao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.termo_execucao.tx_numero_ns_termo"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.termo_execucao.dt_recebimento_termo"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.termo_execucao.dt_efetivacao_termo"
+                    },
+                    {
+                        "$ref": "#/parameters/select"
+                    },
+                    {
+                        "$ref": "#/parameters/order"
+                    },
+                    {
+                        "$ref": "#/parameters/range"
+                    },
+                    {
+                        "$ref": "#/parameters/rangeUnit"
+                    },
+                    {
+                        "$ref": "#/parameters/offset"
+                    },
+                    {
+                        "$ref": "#/parameters/limit"
+                    },
+                    {
+                        "$ref": "#/parameters/preferCount"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "items": {
+                                "$ref": "#/definitions/termo_execucao"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "206": {
+                        "description": "Partial Content"
+                    }
+                }
+            }
+        },
+        "/nota_credito": {
+            "get": {
+                "tags": [
+                    "nota_credito"
+                ],
+                "parameters": [
+                    {
+                        "$ref": "#/parameters/rowFilter.nota_credito.id_nota"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.nota_credito.id_plano_acao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.nota_credito.tx_minuta_nota"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.nota_credito.tx_numero_nota"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.nota_credito.dt_emissao_nota"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.nota_credito.cd_gestao_emitente_nota"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.nota_credito.cd_gestao_favorecida_nota"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.nota_credito.tx_situacao_nota"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.nota_credito.cd_ug_emitente_nota"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.nota_credito.cd_ug_favorecida_nota"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.nota_credito.tx_observacao_nota"
+                    },
+                    {
+                        "$ref": "#/parameters/select"
+                    },
+                    {
+                        "$ref": "#/parameters/order"
+                    },
+                    {
+                        "$ref": "#/parameters/range"
+                    },
+                    {
+                        "$ref": "#/parameters/rangeUnit"
+                    },
+                    {
+                        "$ref": "#/parameters/offset"
+                    },
+                    {
+                        "$ref": "#/parameters/limit"
+                    },
+                    {
+                        "$ref": "#/parameters/preferCount"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "items": {
+                                "$ref": "#/definitions/nota_credito"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "206": {
+                        "description": "Partial Content"
+                    }
+                }
+            }
+        },
+        "/evento": {
+            "get": {
+                "tags": [
+                    "evento"
+                ],
+                "parameters": [
+                    {
+                        "$ref": "#/parameters/rowFilter.evento.id_nota"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.evento.cd_evento"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.evento.cd_ptres_evento"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.evento.cd_fonte_recurso_evento"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.evento.cd_plano_interno_evento"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.evento.vl_evento"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.evento.cd_ug_responsavel_evento"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.evento.codigo_natureza"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.evento.descricao_natureza"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.evento.nome_esfera_orcamentaria"
+                    },
+                    {
+                        "$ref": "#/parameters/select"
+                    },
+                    {
+                        "$ref": "#/parameters/order"
+                    },
+                    {
+                        "$ref": "#/parameters/range"
+                    },
+                    {
+                        "$ref": "#/parameters/rangeUnit"
+                    },
+                    {
+                        "$ref": "#/parameters/offset"
+                    },
+                    {
+                        "$ref": "#/parameters/limit"
+                    },
+                    {
+                        "$ref": "#/parameters/preferCount"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "items": {
+                                "$ref": "#/definitions/evento"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "206": {
+                        "description": "Partial Content"
+                    }
+                }
+            }
+        },
+        "/programacao_financeira": {
+            "get": {
+                "tags": [
+                    "programacao_financeira"
+                ],
+                "parameters": [
+                    {
+                        "$ref": "#/parameters/rowFilter.programacao_financeira.id_programacao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programacao_financeira.id_plano_acao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programacao_financeira.tp_pf_tipo_programacao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programacao_financeira.tx_minuta_programacao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programacao_financeira.tx_numero_programacao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programacao_financeira.tx_situacao_programacao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programacao_financeira.tx_observacao_programacao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programacao_financeira.ug_emitente_programacao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programacao_financeira.ug_favorecida_programacao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.programacao_financeira.dh_recebimento_programacao"
+                    },
+                    {
+                        "$ref": "#/parameters/select"
+                    },
+                    {
+                        "$ref": "#/parameters/order"
+                    },
+                    {
+                        "$ref": "#/parameters/range"
+                    },
+                    {
+                        "$ref": "#/parameters/rangeUnit"
+                    },
+                    {
+                        "$ref": "#/parameters/offset"
+                    },
+                    {
+                        "$ref": "#/parameters/limit"
+                    },
+                    {
+                        "$ref": "#/parameters/preferCount"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "items": {
+                                "$ref": "#/definitions/programacao_financeira"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "206": {
+                        "description": "Partial Content"
+                    }
+                }
+            }
+        },
+        "/trf": {
+            "get": {
+                "tags": [
+                    "trf"
+                ],
+                "parameters": [
+                    {
+                        "$ref": "#/parameters/rowFilter.trf.id_programacao"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.trf.cd_vinculacao_trf"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.trf.cd_fonte_recurso_trf"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.trf.cd_categoria_gasto_trf"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.trf.vl_valor_trf"
+                    },
+                    {
+                        "$ref": "#/parameters/rowFilter.trf.cd_situacao_contabil_trf"
+                    },
+                    {
+                        "$ref": "#/parameters/select"
+                    },
+                    {
+                        "$ref": "#/parameters/order"
+                    },
+                    {
+                        "$ref": "#/parameters/range"
+                    },
+                    {
+                        "$ref": "#/parameters/rangeUnit"
+                    },
+                    {
+                        "$ref": "#/parameters/offset"
+                    },
+                    {
+                        "$ref": "#/parameters/limit"
+                    },
+                    {
+                        "$ref": "#/parameters/preferCount"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "items": {
+                                "$ref": "#/definitions/trf"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "206": {
+                        "description": "Partial Content"
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "programa": {
+            "properties": {
+                "id_programa": {
+                    "description": "Identificador \u00danico do Programa",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "tx_codigo_programa": {
+                    "description": "C\u00f3digo do Programa",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "aa_ano_programa": {
+                    "description": "Ano do Programa",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "tx_situacao_programa": {
+                    "description": "Situa\u00e7\u00e3o do Programa",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_nome_programa": {
+                    "description": "Nome do Programa",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "sigla_unidade_descentralizadora": {
+                    "description": "Sigla da Unidade Descentralizadora",
+                    "format": "character varying",
+                    "maxLength": 50,
+                    "type": "string"
+                },
+                "unidade_descentralizadora": {
+                    "description": "Unidade Descentralizadora",
+                    "format": "character varying",
+                    "maxLength": 200,
+                    "type": "string"
+                },
+                "sigla_unidade_responsavel_acompanhamento": {
+                    "description": "Sigla da Unidade Respons\u00e1vel do Acompanhamento",
+                    "format": "character varying",
+                    "maxLength": 50,
+                    "type": "string"
+                },
+                "unidade_responsavel_acompanhamento": {
+                    "description": "Unidade Respons\u00e1vel do Acompanhamento",
+                    "format": "character varying",
+                    "maxLength": 200,
+                    "type": "string"
+                },
+                "tx_nome_institucional_programa": {
+                    "description": "Nome Institucional do Programa",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_objetivo_programa": {
+                    "description": "Objetivo do Programa",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_descricao_programa": {
+                    "description": "Descri\u00e7\u00e3o do Programa",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "in_grupo_investimento_obra": {
+                    "description": "Indicador do Grupo de Investimento da Obra",
+                    "format": "boolean",
+                    "type": "boolean"
+                },
+                "in_grupo_investimento_servico": {
+                    "description": "Indicador do Grupo de Investimento de Servi\u00e7o",
+                    "format": "boolean",
+                    "type": "boolean"
+                },
+                "in_grupo_investimento_equipamento": {
+                    "description": "Indicador do Grupo de Investimento de Equipamento",
+                    "format": "boolean",
+                    "type": "boolean"
+                },
+                "in_autoriza_subdescentralizacao_outro": {
+                    "description": "Indicador Autoriza Subdescentraliza\u00e7\u00e3o de Outro",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "in_autoriza_realizacao_despesas": {
+                    "description": "Indicador Autoriza Reliza\u00e7\u00e3o de Despesas",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "in_autoriza_execucao_creditos_descentralizada": {
+                    "description": "Indicador Autoriza Execu\u00e7\u00e3o de Cr\u00e9ditos Descentralizada",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "in_beneficiario_especifico": {
+                    "description": "Indicador de Benefici\u00e1rio Espec\u00edfico",
+                    "format": "boolean",
+                    "type": "boolean"
+                },
+                "dt_recebimento_plano_beneficiario_inicio": {
+                    "description": "Data de In\u00edcio do Recebimento do Plano de Benefici\u00e1rio",
+                    "format": "date",
+                    "type": "string"
+                },
+                "dt_recebimento_plano_beneficiario_fim": {
+                    "description": "Data Final do Recebimento do Plano de Benefici\u00e1rio",
+                    "format": "date",
+                    "type": "string"
+                },
+                "in_chamamento_publico": {
+                    "description": "Indicador de Chamamento P\u00fablico",
+                    "format": "boolean",
+                    "type": "boolean"
+                },
+                "dt_recebimento_plano_chamamento_inicio": {
+                    "description": "Data de In\u00edcio do Recebimento do Plano de Chamamento",
+                    "format": "date",
+                    "type": "string"
+                },
+                "dt_recebimento_plano_chamamento_fim": {
+                    "description": "Data Final do Recebimento do Plano de Chamamento",
+                    "format": "date",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "programa_beneficiario": {
+            "properties": {
+                "tx_codigo_siorg": {
+                    "description": "C\u00f3digo SIORG",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_nome_beneficiario": {
+                    "description": "Nome do Benefici\u00e1rio",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "vl_valor_beneficiario": {
+                    "description": "Valor do Benefici\u00e1rio",
+                    "format": "double precision",
+                    "type": "number"
+                },
+                "id_programa": {
+                    "description": "Identificador \u00danico do Programa",
+                    "format": "bigint",
+                    "type": "integer"
+                }
+            },
+            "type": "object"
+        },
+        "programa_acao_orcamentaria": {
+            "properties": {
+                "tx_codigo_acao_orcamentaria": {
+                    "description": "C\u00f3digo da A\u00e7\u00e3o Or\u00e7ament\u00e1ria",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_descricao_acao_orcamentaria": {
+                    "description": "Descri\u00e7\u00e3o do Programa da A\u00e7\u00e3o Ornament\u00e1ria",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "id_programa": {
+                    "description": "Identificador \u00danico do Programa",
+                    "format": "bigint",
+                    "type": "integer"
+                }
+            },
+            "type": "object"
+        },
+        "plano_acao": {
+            "properties": {
+                "id_plano_acao": {
+                    "description": "Identificador \u00danico do Plano de A\u00e7\u00e3o",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "id_programa": {
+                    "description": "Identificador \u00danico do Programa",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "sigla_unidade_descentralizada": {
+                    "description": "Sigla da Unidade Descentralizada",
+                    "format": "character varying",
+                    "maxLength": 50,
+                    "type": "string"
+                },
+                "unidade_descentralizada": {
+                    "description": "Unidade Descentralizada",
+                    "format": "character varying",
+                    "maxLength": 200,
+                    "type": "string"
+                },
+                "sigla_unidade_responsavel_execucao": {
+                    "description": "Sigla da Unidade Respons\u00e1vel da Execu\u00e7\u00e3o",
+                    "format": "character varying",
+                    "maxLength": 50,
+                    "type": "string"
+                },
+                "unidade_responsavel_execucao": {
+                    "description": "Unidade Respons\u00e1vel da Execu\u00e7\u00e3o",
+                    "format": "character varying",
+                    "maxLength": 200,
+                    "type": "string"
+                },
+                "vl_total_plano_acao": {
+                    "description": "Valor Total do Plano de A\u00e7\u00e3o",
+                    "format": "double precision",
+                    "type": "number"
+                },
+                "dt_inicio_vigencia": {
+                    "description": "Data do In\u00edcio da Vig\u00eancia do Plano de A\u00e7\u00e3o",
+                    "format": "date",
+                    "type": "string"
+                },
+                "dt_fim_vigencia": {
+                    "description": "Data Final da Vig\u00eancia do Plano de A\u00e7\u00e3o",
+                    "format": "date",
+                    "type": "string"
+                },
+                "tx_objeto_plano_acao": {
+                    "description": "Objeto do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_justificativa_plano_acao": {
+                    "description": "Justificativa do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "in_forma_execucao_direta": {
+                    "description": "Indicador da Forma de Execu\u00e7\u00e3o Direta",
+                    "format": "boolean",
+                    "type": "boolean"
+                },
+                "in_forma_execucao_particulares": {
+                    "description": "Indicador da Forma de Execu\u00e7\u00e3o Particulares",
+                    "format": "boolean",
+                    "type": "boolean"
+                },
+                "in_forma_execucao_descentralizada": {
+                    "description": "Indicador da Forma de Execu\u00e7\u00e3o Descentralizada",
+                    "format": "boolean",
+                    "type": "boolean"
+                },
+                "tx_situacao_plano_acao": {
+                    "description": "Situa\u00e7\u00e3o do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "aa_ano_plano_acao": {
+                    "description": "Ano do Plano de A\u00e7\u00e3o",
+                    "format": "smallint",
+                    "type": "integer"
+                },
+                "vl_beneficiario_especifico": {
+                    "description": "Valor do Benefici\u00e1rio Espec\u00edfico",
+                    "format": "double precision",
+                    "type": "number"
+                },
+                "vl_chamamento_publico": {
+                    "description": "Valor do Chamamento P\u00fablico",
+                    "format": "double precision",
+                    "type": "number"
+                },
+                "sq_instrumento": {
+                    "description": "Sequencial do Instrumento",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "aa_instrumento": {
+                    "description": "Ano do Instrumento",
+                    "format": "integer",
+                    "type": "integer"
+                }
+            },
+            "type": "object"
+        },
+        "plano_acao_meta": {
+            "properties": {
+                "id_plano_acao": {
+                    "description": "Identificador \u00danico do Plano de A\u00e7\u00e3o",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "id_meta": {
+                    "description": "Identificador \u00danico da Meta",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "nr_numero_meta": {
+                    "description": "N\u00famero da Meta do Plano de A\u00e7\u00e3o",
+                    "format": "integer",
+                    "type": "integer"
+                },
+                "tx_nome_meta": {
+                    "description": "Nome da Meta do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_descricao_meta": {
+                    "description": "Descri\u00e7\u00e3o da Meta do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tp_unidade_meta": {
+                    "description": "Tipo de Unidade da Meta do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "nr_quantidade_meta": {
+                    "description": "N\u00famero de Quantidade da Meta do Plano de A\u00e7\u00e3o",
+                    "format": "integer",
+                    "type": "integer"
+                },
+                "vl_valor_unitario_meta": {
+                    "description": "Valor Unit\u00e1rio da Meta do Plano de A\u00e7\u00e3o",
+                    "format": "double precision",
+                    "type": "number"
+                },
+                "dt_inicio_vigencia_meta": {
+                    "description": "Data de In\u00edcio da Vig\u00eancia de Meta do Plano de A\u00e7\u00e3o",
+                    "format": "date",
+                    "type": "string"
+                },
+                "dt_fim_vigencia_meta": {
+                    "description": "Data Final da Vig\u00eancia de Meta do Plano de A\u00e7\u00e3o",
+                    "format": "date",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "plano_acao_etapa": {
+            "properties": {
+                "id_etapa": {
+                    "description": "Identificador \u00danico da Etapa do Plano de A\u00e7\u00e3o",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "id_meta": {
+                    "description": "Identificador \u00danico da Meta",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "nr_numero_etapa": {
+                    "description": "N\u00famero da Etapa do Plano de A\u00e7\u00e3o",
+                    "format": "integer",
+                    "type": "integer"
+                },
+                "tx_nome_etapa": {
+                    "description": "Nome da Etapa do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_descricao_etapa": {
+                    "description": "Descri\u00e7\u00e3o da Etapa do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "nr_quantidade_etapa": {
+                    "description": "N\u00famero de Quantidade da Etapa do Plano de A\u00e7\u00e3o",
+                    "format": "integer",
+                    "type": "integer"
+                },
+                "vl_valor_unitario_etapa": {
+                    "description": "Valor Unit\u00e1rio da Etapa do Plano de A\u00e7\u00e3o",
+                    "format": "double precision",
+                    "type": "number"
+                },
+                "dt_inicio_vigencia_etapa": {
+                    "description": "Data de In\u00edcio da Vig\u00eancia da Etapa do Plano de A\u00e7\u00e3o",
+                    "format": "date",
+                    "type": "string"
+                },
+                "dt_fim_vigencia_etapa": {
+                    "description": "Data Final da Vig\u00eancia da Etapa do Plano de A\u00e7\u00e3o",
+                    "format": "date",
+                    "type": "string"
+                },
+                "unidade_medida_etapa": {
+                    "description": "Unidade de Medida da Etapa do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "plano_acao_analise": {
+            "properties": {
+                "id_plano_acao": {
+                    "description": "Identificador \u00danico do Plano de A\u00e7\u00e3o",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "id_analise": {
+                    "description": "Identificador \u00danico da An\u00e1lise ",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "tx_justificativa_analise": {
+                    "description": "Justificativa da An\u00e1lise do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "resultado_analise": {
+                    "description": "Resultado da An\u00e1lise do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_situacao_analise": {
+                    "description": "Situa\u00e7\u00e3o da An\u00e1lise do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "plano_acao_parecer": {
+            "properties": {
+                "id_plano_acao": {
+                    "description": "Identificador \u00danico do Plano de A\u00e7\u00e3o",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "id_parecer": {
+                    "description": "Identificador \u00danico do Parecer",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "tp_analise_parecer": {
+                    "description": "Tipo da An\u00e1lise do Parecer do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "resultado_parecer": {
+                    "description": "Resultado do Parecer do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_parecer": {
+                    "description": "Parecer do Plano de A\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "plano_acao_hist_fk": {
+                    "description": "N\u00famero do Hist\u00f3rico do Plano de A\u00e7\u00e3o",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "dt_data_parecer": {
+                    "description": "Data do Parecer do Plano de A\u00e7\u00e3o",
+                    "format": "timestamp without time zone",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "termo_execucao": {
+            "properties": {
+                "id_termo": {
+                    "description": "Identificador \u00danico do Termo",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "id_plano_acao": {
+                    "description": "Identificador \u00danico do Plano de A\u00e7\u00e3o",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "tx_situacao_termo": {
+                    "description": "Situa\u00e7\u00e3o do Termo de Execu\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_num_processo_sei": {
+                    "description": "N\u00famero do Processo SEI de Execu\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "dt_assinatura_termo": {
+                    "description": "Data de Assinatura do Termo de Execu\u00e7\u00e3o",
+                    "format": "date",
+                    "type": "string"
+                },
+                "dt_divulgacao_termo": {
+                    "description": "Data de Divulga\u00e7\u00e3o do Termo de Execu\u00e7\u00e3o",
+                    "format": "date",
+                    "type": "string"
+                },
+                "in_minuta_padrao": {
+                    "description": "Indicador Minuta Padr\u00e3o do Termo de Execu\u00e7\u00e3o",
+                    "format": "boolean",
+                    "type": "boolean"
+                },
+                "tx_numero_ns_termo": {
+                    "description": "N\u00famero NS do Termo de Execu\u00e7\u00e3o",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "dt_recebimento_termo": {
+                    "description": "Data do Recebimento do Termo de Execu\u00e7\u00e3o",
+                    "format": "timestamp without time zone",
+                    "type": "string"
+                },
+                "dt_efetivacao_termo": {
+                    "description": "Data da Efetiva\u00e7\u00e3o do Termo de Execu\u00e7\u00e3o",
+                    "format": "timestamp without time zone",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "nota_credito": {
+            "properties": {
+                "id_nota": {
+                    "description": "Identificador \u00danico da Nota de Cr\u00e9dito",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "id_plano_acao": {
+                    "description": "Identificador \u00danico do Plano de A\u00e7\u00e3o",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "tx_minuta_nota": {
+                    "description": "Minuta da Nota de Cr\u00e9dito",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_numero_nota": {
+                    "description": "N\u00famero da Nota de Cr\u00e9dito",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "dt_emissao_nota": {
+                    "description": "Data de Emiss\u00e3o da Nota de Cr\u00e9dito",
+                    "format": "timestamp without time zone",
+                    "type": "string"
+                },
+                "cd_gestao_emitente_nota": {
+                    "description": "C\u00f3digo da Gest\u00e3o Emitente da Nota de Cr\u00e9dito",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "cd_gestao_favorecida_nota": {
+                    "description": "C\u00f3digo da Gest\u00e3o Favorecida da Nota de Cr\u00e9dito",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_situacao_nota": {
+                    "description": "Situa\u00e7\u00e3o da Nota de Cr\u00e9dito",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "cd_ug_emitente_nota": {
+                    "description": "C\u00f3digo da Unidade Gestora Emitente da Nota de Cr\u00e9dito",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "cd_ug_favorecida_nota": {
+                    "description": "C\u00f3digo da Unidade Gestora Favorecida da Nota de Cr\u00e9dito",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_observacao_nota": {
+                    "description": "Observa\u00e7\u00e3o da Nota de Cr\u00e9dito",
+                    "format": "character varying",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "evento": {
+            "properties": {
+                "id_nota": {
+                    "description": "Identificador \u00danico da Nota de Cr\u00e9dito",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "cd_evento": {
+                    "description": "C\u00f3digo do Evento",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "cd_ptres_evento": {
+                    "description": "C\u00f3digo PTRES do Evento",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "cd_fonte_recurso_evento": {
+                    "description": "C\u00f3digo da Fonte de Recurso do Evento",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "cd_plano_interno_evento": {
+                    "description": "C\u00f3digo do Plano Interno do Evento",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "vl_evento": {
+                    "description": "Valor do Evento",
+                    "format": "double precision",
+                    "type": "number"
+                },
+                "cd_ug_responsavel_evento": {
+                    "description": "C\u00f3digo da Unidade Gestora Respons\u00e1vel do Evento",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "codigo_natureza": {
+                    "description": "C\u00f3digo de Natureza do Evento",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "descricao_natureza": {
+                    "description": "Descri\u00e7\u00e3o de Natureza do Evento",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "nome_esfera_orcamentaria": {
+                    "description": "Nome da Esfera Or\u00e7ament\u00e1ria do Evento",
+                    "format": "character varying",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "programacao_financeira": {
+            "properties": {
+                "id_programacao": {
+                    "description": "Identificador \u00danico Programa\u00e7\u00e3o Financeira",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "id_plano_acao": {
+                    "description": "Identificador \u00danico do Plano de A\u00e7\u00e3o",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "tp_pf_tipo_programacao": {
+                    "description": "Tipo de Programa\u00e7\u00e3o Financeira",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_minuta_programacao": {
+                    "description": "Minuta da Programa\u00e7\u00e3o Financeira",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_numero_programacao": {
+                    "description": "N\u00famero da Programa\u00e7\u00e3o Financeira",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_situacao_programacao": {
+                    "description": "Situa\u00e7\u00e3o da Programa\u00e7\u00e3o Financeira",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "tx_observacao_programacao": {
+                    "description": "Observa\u00e7\u00e3o da Programa\u00e7\u00e3o Financeira",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "ug_emitente_programacao": {
+                    "description": "Unidade Gestora Emitente da Programa\u00e7\u00e3o Financeira",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "ug_favorecida_programacao": {
+                    "description": "Unidade Gestora Favorecida da Programa\u00e7\u00e3o Financeira",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "dh_recebimento_programacao": {
+                    "description": "Documento H\u00e1bil do Recebimento da Programa\u00e7\u00e3o Financeira",
+                    "format": "timestamp without time zone",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
+        "trf": {
+            "properties": {
+                "id_programacao": {
+                    "description": "Identificador \u00danico Programa\u00e7\u00e3o Financeira",
+                    "format": "bigint",
+                    "type": "integer"
+                },
+                "cd_vinculacao_trf": {
+                    "description": "C\u00f3digo de Vincula\u00e7\u00e3o TRF",
+                    "format": "integer",
+                    "type": "integer"
+                },
+                "cd_fonte_recurso_trf": {
+                    "description": "C\u00f3digo de Fonte Recurso do TRF",
+                    "format": "character varying",
+                    "type": "string"
+                },
+                "cd_categoria_gasto_trf": {
+                    "description": "C\u00f3digo Categoria Gasto TRF",
+                    "format": "text",
+                    "type": "string"
+                },
+                "vl_valor_trf": {
+                    "description": "Valor do TRF",
+                    "format": "double precision",
+                    "type": "number"
+                },
+                "cd_situacao_contabil_trf": {
+                    "description": "C\u00f3digo de Situa\u00e7\u00e3o Cont\u00e1bil do TRF",
+                    "format": "character varying",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        }
+    },
+    "parameters": {
+        "preferParams": {
+            "name": "Prefer",
+            "description": "Preference",
+            "required": false,
+            "enum": [
+                "params=single-object"
+            ],
+            "in": "header",
+            "type": "string"
+        },
+        "preferReturn": {
+            "name": "Prefer",
+            "description": "Preference",
+            "required": false,
+            "enum": [
+                "return=representation",
+                "return=minimal",
+                "return=none"
+            ],
+            "in": "header",
+            "type": "string"
+        },
+        "preferCount": {
+            "name": "Prefer",
+            "description": "Preference",
+            "required": false,
+            "enum": [
+                "count=none"
+            ],
+            "in": "header",
+            "type": "string"
+        },
+        "preferPost": {
+            "name": "Prefer",
+            "description": "Preference",
+            "required": false,
+            "enum": [
+                "return=representation",
+                "return=minimal",
+                "return=none",
+                "resolution=ignore-duplicates",
+                "resolution=merge-duplicates"
+            ],
+            "in": "header",
+            "type": "string"
+        },
+        "select": {
+            "name": "select",
+            "description": "Filtering Columns",
+            "required": false,
+            "in": "query",
+            "type": "string"
+        },
+        "on_conflict": {
+            "name": "on_conflict",
+            "description": "On Conflict",
+            "required": false,
+            "in": "query",
+            "type": "string"
+        },
+        "order": {
+            "name": "order",
+            "description": "Ordering",
+            "required": false,
+            "in": "query",
+            "type": "string"
+        },
+        "range": {
+            "name": "Range",
+            "description": "Limiting and Pagination",
+            "required": false,
+            "in": "header",
+            "type": "string"
+        },
+        "rangeUnit": {
+            "name": "Range-Unit",
+            "description": "Limiting and Pagination",
+            "required": false,
+            "default": "items",
+            "in": "header",
+            "type": "string"
+        },
+        "offset": {
+            "name": "offset",
+            "description": "Limiting and Pagination",
+            "required": false,
+            "in": "query",
+            "type": "string"
+        },
+        "limit": {
+            "name": "limit",
+            "description": "Limiting and Pagination",
+            "required": false,
+            "in": "query",
+            "type": "string"
+        },
+        "body.plano_acao_analise": {
+            "name": "plano_acao_analise",
+            "description": "plano_acao_analise",
+            "required": false,
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/plano_acao_analise"
+            }
+        },
+        "rowFilter.plano_acao_analise.id_plano_acao": {
+            "name": "id_plano_acao",
+            "description": "Identificador \u00danico do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_analise.id_analise": {
+            "name": "id_analise",
+            "description": "Identificador \u00danico da An\u00e1lise ",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_analise.tx_justificativa_analise": {
+            "name": "tx_justificativa_analise",
+            "description": "Justificativa da An\u00e1lise do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_analise.resultado_analise": {
+            "name": "resultado_analise",
+            "description": "Resultado da An\u00e1lise do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_analise.tx_situacao_analise": {
+            "name": "tx_situacao_analise",
+            "description": "Situa\u00e7\u00e3o da An\u00e1lise do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "body.trf": {
+            "name": "trf",
+            "description": "trf",
+            "required": false,
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/trf"
+            }
+        },
+        "rowFilter.trf.id_programacao": {
+            "name": "id_programacao",
+            "description": "Identificador \u00danico Programa\u00e7\u00e3o Financeira",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.trf.cd_vinculacao_trf": {
+            "name": "cd_vinculacao_trf",
+            "description": "C\u00f3digo de Vincula\u00e7\u00e3o TRF",
+            "required": false,
+            "format": "integer",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.trf.cd_fonte_recurso_trf": {
+            "name": "cd_fonte_recurso_trf",
+            "description": "C\u00f3digo de Fonte Recurso do TRF",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.trf.cd_categoria_gasto_trf": {
+            "name": "cd_categoria_gasto_trf",
+            "description": "C\u00f3digo Categoria Gasto TRF",
+            "required": false,
+            "format": "text",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.trf.vl_valor_trf": {
+            "name": "vl_valor_trf",
+            "description": "Valor do TRF",
+            "required": false,
+            "format": "double precision",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.trf.cd_situacao_contabil_trf": {
+            "name": "cd_situacao_contabil_trf",
+            "description": "C\u00f3digo de Situa\u00e7\u00e3o Cont\u00e1bil do TRF",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "body.programa_beneficiario": {
+            "name": "programa_beneficiario",
+            "description": "programa_beneficiario",
+            "required": false,
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/programa_beneficiario"
+            }
+        },
+        "rowFilter.programa_beneficiario.tx_codigo_siorg": {
+            "name": "tx_codigo_siorg",
+            "description": "C\u00f3digo SIORG",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa_beneficiario.tx_nome_beneficiario": {
+            "name": "tx_nome_beneficiario",
+            "description": "Nome do Benefici\u00e1rio",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa_beneficiario.vl_valor_beneficiario": {
+            "name": "vl_valor_beneficiario",
+            "description": "Valor do Benefici\u00e1rio",
+            "required": false,
+            "format": "double precision",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa_beneficiario.id_programa": {
+            "name": "id_programa",
+            "description": "Identificador \u00danico do Programa",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "body.evento": {
+            "name": "evento",
+            "description": "evento",
+            "required": false,
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/evento"
+            }
+        },
+        "rowFilter.evento.id_nota": {
+            "name": "id_nota",
+            "description": "Identificador \u00danico da Nota de Cr\u00e9dito",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.evento.cd_evento": {
+            "name": "cd_evento",
+            "description": "C\u00f3digo do Evento",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.evento.cd_ptres_evento": {
+            "name": "cd_ptres_evento",
+            "description": "C\u00f3digo PTRES do Evento",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.evento.cd_fonte_recurso_evento": {
+            "name": "cd_fonte_recurso_evento",
+            "description": "C\u00f3digo da Fonte de Recurso do Evento",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.evento.cd_plano_interno_evento": {
+            "name": "cd_plano_interno_evento",
+            "description": "C\u00f3digo do Plano Interno do Evento",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.evento.vl_evento": {
+            "name": "vl_evento",
+            "description": "Valor do Evento",
+            "required": false,
+            "format": "double precision",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.evento.cd_ug_responsavel_evento": {
+            "name": "cd_ug_responsavel_evento",
+            "description": "C\u00f3digo da Unidade Gestora Respons\u00e1vel do Evento",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.evento.codigo_natureza": {
+            "name": "codigo_natureza",
+            "description": "C\u00f3digo de Natureza do Evento",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.evento.descricao_natureza": {
+            "name": "descricao_natureza",
+            "description": "Descri\u00e7\u00e3o de Natureza do Evento",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.evento.nome_esfera_orcamentaria": {
+            "name": "nome_esfera_orcamentaria",
+            "description": "Nome da Esfera Or\u00e7ament\u00e1ria do Evento",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "body.plano_acao_etapa": {
+            "name": "plano_acao_etapa",
+            "description": "plano_acao_etapa",
+            "required": false,
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/plano_acao_etapa"
+            }
+        },
+        "rowFilter.plano_acao_etapa.id_etapa": {
+            "name": "id_etapa",
+            "description": "Identificador \u00danico da Etapa do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_etapa.id_meta": {
+            "name": "id_meta",
+            "description": "Identificador \u00danico da Meta",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_etapa.nr_numero_etapa": {
+            "name": "nr_numero_etapa",
+            "description": "N\u00famero da Etapa do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "integer",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_etapa.tx_nome_etapa": {
+            "name": "tx_nome_etapa",
+            "description": "Nome da Etapa do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_etapa.tx_descricao_etapa": {
+            "name": "tx_descricao_etapa",
+            "description": "Descri\u00e7\u00e3o da Etapa do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_etapa.nr_quantidade_etapa": {
+            "name": "nr_quantidade_etapa",
+            "description": "N\u00famero de Quantidade da Etapa do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "integer",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_etapa.vl_valor_unitario_etapa": {
+            "name": "vl_valor_unitario_etapa",
+            "description": "Valor Unit\u00e1rio da Etapa do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "double precision",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_etapa.dt_inicio_vigencia_etapa": {
+            "name": "dt_inicio_vigencia_etapa",
+            "description": "Data de In\u00edcio da Vig\u00eancia da Etapa do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "date",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_etapa.dt_fim_vigencia_etapa": {
+            "name": "dt_fim_vigencia_etapa",
+            "description": "Data Final da Vig\u00eancia da Etapa do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "date",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_etapa.unidade_medida_etapa": {
+            "name": "unidade_medida_etapa",
+            "description": "Unidade de Medida da Etapa do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "body.programacao_financeira": {
+            "name": "programacao_financeira",
+            "description": "programacao_financeira",
+            "required": false,
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/programacao_financeira"
+            }
+        },
+        "rowFilter.programacao_financeira.id_programacao": {
+            "name": "id_programacao",
+            "description": "Identificador \u00danico Programa\u00e7\u00e3o Financeira",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programacao_financeira.id_plano_acao": {
+            "name": "id_plano_acao",
+            "description": "Identificador \u00danico do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programacao_financeira.tp_pf_tipo_programacao": {
+            "name": "tp_pf_tipo_programacao",
+            "description": "Tipo de Programa\u00e7\u00e3o Financeira",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programacao_financeira.tx_minuta_programacao": {
+            "name": "tx_minuta_programacao",
+            "description": "Minuta da Programa\u00e7\u00e3o Financeira",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programacao_financeira.tx_numero_programacao": {
+            "name": "tx_numero_programacao",
+            "description": "N\u00famero da Programa\u00e7\u00e3o Financeira",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programacao_financeira.tx_situacao_programacao": {
+            "name": "tx_situacao_programacao",
+            "description": "Situa\u00e7\u00e3o da Programa\u00e7\u00e3o Financeira",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programacao_financeira.tx_observacao_programacao": {
+            "name": "tx_observacao_programacao",
+            "description": "Observa\u00e7\u00e3o da Programa\u00e7\u00e3o Financeira",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programacao_financeira.ug_emitente_programacao": {
+            "name": "ug_emitente_programacao",
+            "description": "Unidade Gestora Emitente da Programa\u00e7\u00e3o Financeira",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programacao_financeira.ug_favorecida_programacao": {
+            "name": "ug_favorecida_programacao",
+            "description": "Unidade Gestora Favorecida da Programa\u00e7\u00e3o Financeira",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programacao_financeira.dh_recebimento_programacao": {
+            "name": "dh_recebimento_programacao",
+            "description": "Documento H\u00e1bil do Recebimento da Programa\u00e7\u00e3o Financeira",
+            "required": false,
+            "format": "timestamp without time zone",
+            "in": "query",
+            "type": "string"
+        },
+        "body.programa": {
+            "name": "programa",
+            "description": "programa",
+            "required": false,
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/programa"
+            }
+        },
+        "rowFilter.programa.id_programa": {
+            "name": "id_programa",
+            "description": "Identificador \u00danico do Programa",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.tx_codigo_programa": {
+            "name": "tx_codigo_programa",
+            "description": "C\u00f3digo do Programa",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.aa_ano_programa": {
+            "name": "aa_ano_programa",
+            "description": "Ano do Programa",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.tx_situacao_programa": {
+            "name": "tx_situacao_programa",
+            "description": "Situa\u00e7\u00e3o do Programa",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.tx_nome_programa": {
+            "name": "tx_nome_programa",
+            "description": "Nome do Programa",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.sigla_unidade_descentralizadora": {
+            "name": "sigla_unidade_descentralizadora",
+            "description": "Sigla da Unidade Descentralizadora",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.unidade_descentralizadora": {
+            "name": "unidade_descentralizadora",
+            "description": "Unidade Descentralizadora",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.sigla_unidade_responsavel_acompanhamento": {
+            "name": "sigla_unidade_responsavel_acompanhamento",
+            "description": "Sigla da Unidade Respons\u00e1vel do Acompanhamento",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.unidade_responsavel_acompanhamento": {
+            "name": "unidade_responsavel_acompanhamento",
+            "description": "Unidade Respons\u00e1vel do Acompanhamento",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.tx_nome_institucional_programa": {
+            "name": "tx_nome_institucional_programa",
+            "description": "Nome Institucional do Programa",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.tx_objetivo_programa": {
+            "name": "tx_objetivo_programa",
+            "description": "Objetivo do Programa",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.tx_descricao_programa": {
+            "name": "tx_descricao_programa",
+            "description": "Descri\u00e7\u00e3o do Programa",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.in_grupo_investimento_obra": {
+            "name": "in_grupo_investimento_obra",
+            "description": "Indicador do Grupo de Investimento da Obra",
+            "required": false,
+            "format": "boolean",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.in_grupo_investimento_servico": {
+            "name": "in_grupo_investimento_servico",
+            "description": "Indicador do Grupo de Investimento de Servi\u00e7o",
+            "required": false,
+            "format": "boolean",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.in_grupo_investimento_equipamento": {
+            "name": "in_grupo_investimento_equipamento",
+            "description": "Indicador do Grupo de Investimento de Equipamento",
+            "required": false,
+            "format": "boolean",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.in_autoriza_subdescentralizacao_outro": {
+            "name": "in_autoriza_subdescentralizacao_outro",
+            "description": "Indicador Autoriza Subdescentraliza\u00e7\u00e3o de Outro",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.in_autoriza_realizacao_despesas": {
+            "name": "in_autoriza_realizacao_despesas",
+            "description": "Indicador Autoriza Reliza\u00e7\u00e3o de Despesas",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.in_autoriza_execucao_creditos_descentralizada": {
+            "name": "in_autoriza_execucao_creditos_descentralizada",
+            "description": "Indicador Autoriza Execu\u00e7\u00e3o de Cr\u00e9ditos Descentralizada",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.in_beneficiario_especifico": {
+            "name": "in_beneficiario_especifico",
+            "description": "Indicador de Benefici\u00e1rio Espec\u00edfico",
+            "required": false,
+            "format": "boolean",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.dt_recebimento_plano_beneficiario_inicio": {
+            "name": "dt_recebimento_plano_beneficiario_inicio",
+            "description": "Data de In\u00edcio do Recebimento do Plano de Benefici\u00e1rio",
+            "required": false,
+            "format": "date",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.dt_recebimento_plano_beneficiario_fim": {
+            "name": "dt_recebimento_plano_beneficiario_fim",
+            "description": "Data Final do Recebimento do Plano de Benefici\u00e1rio",
+            "required": false,
+            "format": "date",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.in_chamamento_publico": {
+            "name": "in_chamamento_publico",
+            "description": "Indicador de Chamamento P\u00fablico",
+            "required": false,
+            "format": "boolean",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.dt_recebimento_plano_chamamento_inicio": {
+            "name": "dt_recebimento_plano_chamamento_inicio",
+            "description": "Data de In\u00edcio do Recebimento do Plano de Chamamento",
+            "required": false,
+            "format": "date",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa.dt_recebimento_plano_chamamento_fim": {
+            "name": "dt_recebimento_plano_chamamento_fim",
+            "description": "Data Final do Recebimento do Plano de Chamamento",
+            "required": false,
+            "format": "date",
+            "in": "query",
+            "type": "string"
+        },
+        "body.nota_credito": {
+            "name": "nota_credito",
+            "description": "nota_credito",
+            "required": false,
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/nota_credito"
+            }
+        },
+        "rowFilter.nota_credito.id_nota": {
+            "name": "id_nota",
+            "description": "Identificador \u00danico da Nota de Cr\u00e9dito",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.nota_credito.id_plano_acao": {
+            "name": "id_plano_acao",
+            "description": "Identificador \u00danico do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.nota_credito.tx_minuta_nota": {
+            "name": "tx_minuta_nota",
+            "description": "Minuta da Nota de Cr\u00e9dito",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.nota_credito.tx_numero_nota": {
+            "name": "tx_numero_nota",
+            "description": "N\u00famero da Nota de Cr\u00e9dito",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.nota_credito.dt_emissao_nota": {
+            "name": "dt_emissao_nota",
+            "description": "Data de Emiss\u00e3o da Nota de Cr\u00e9dito",
+            "required": false,
+            "format": "timestamp without time zone",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.nota_credito.cd_gestao_emitente_nota": {
+            "name": "cd_gestao_emitente_nota",
+            "description": "C\u00f3digo da Gest\u00e3o Emitente da Nota de Cr\u00e9dito",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.nota_credito.cd_gestao_favorecida_nota": {
+            "name": "cd_gestao_favorecida_nota",
+            "description": "C\u00f3digo da Gest\u00e3o Favorecida da Nota de Cr\u00e9dito",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.nota_credito.tx_situacao_nota": {
+            "name": "tx_situacao_nota",
+            "description": "Situa\u00e7\u00e3o da Nota de Cr\u00e9dito",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.nota_credito.cd_ug_emitente_nota": {
+            "name": "cd_ug_emitente_nota",
+            "description": "C\u00f3digo da Unidade Gestora Emitente da Nota de Cr\u00e9dito",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.nota_credito.cd_ug_favorecida_nota": {
+            "name": "cd_ug_favorecida_nota",
+            "description": "C\u00f3digo da Unidade Gestora Favorecida da Nota de Cr\u00e9dito",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.nota_credito.tx_observacao_nota": {
+            "name": "tx_observacao_nota",
+            "description": "Observa\u00e7\u00e3o da Nota de Cr\u00e9dito",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "body.plano_acao": {
+            "name": "plano_acao",
+            "description": "plano_acao",
+            "required": false,
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/plano_acao"
+            }
+        },
+        "rowFilter.plano_acao.id_plano_acao": {
+            "name": "id_plano_acao",
+            "description": "Identificador \u00danico do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.id_programa": {
+            "name": "id_programa",
+            "description": "Identificador \u00danico do Programa",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.sigla_unidade_descentralizada": {
+            "name": "sigla_unidade_descentralizada",
+            "description": "Sigla da Unidade Descentralizada",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.unidade_descentralizada": {
+            "name": "unidade_descentralizada",
+            "description": "Unidade Descentralizada",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.sigla_unidade_responsavel_execucao": {
+            "name": "sigla_unidade_responsavel_execucao",
+            "description": "Sigla da Unidade Respons\u00e1vel da Execu\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.unidade_responsavel_execucao": {
+            "name": "unidade_responsavel_execucao",
+            "description": "Unidade Respons\u00e1vel da Execu\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.vl_total_plano_acao": {
+            "name": "vl_total_plano_acao",
+            "description": "Valor Total do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "double precision",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.dt_inicio_vigencia": {
+            "name": "dt_inicio_vigencia",
+            "description": "Data do In\u00edcio da Vig\u00eancia do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "date",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.dt_fim_vigencia": {
+            "name": "dt_fim_vigencia",
+            "description": "Data Final da Vig\u00eancia do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "date",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.tx_objeto_plano_acao": {
+            "name": "tx_objeto_plano_acao",
+            "description": "Objeto do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.tx_justificativa_plano_acao": {
+            "name": "tx_justificativa_plano_acao",
+            "description": "Justificativa do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.in_forma_execucao_direta": {
+            "name": "in_forma_execucao_direta",
+            "description": "Indicador da Forma de Execu\u00e7\u00e3o Direta",
+            "required": false,
+            "format": "boolean",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.in_forma_execucao_particulares": {
+            "name": "in_forma_execucao_particulares",
+            "description": "Indicador da Forma de Execu\u00e7\u00e3o Particulares",
+            "required": false,
+            "format": "boolean",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.in_forma_execucao_descentralizada": {
+            "name": "in_forma_execucao_descentralizada",
+            "description": "Indicador da Forma de Execu\u00e7\u00e3o Descentralizada",
+            "required": false,
+            "format": "boolean",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.tx_situacao_plano_acao": {
+            "name": "tx_situacao_plano_acao",
+            "description": "Situa\u00e7\u00e3o do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.aa_ano_plano_acao": {
+            "name": "aa_ano_plano_acao",
+            "description": "Ano do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "smallint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.vl_beneficiario_especifico": {
+            "name": "vl_beneficiario_especifico",
+            "description": "Valor do Benefici\u00e1rio Espec\u00edfico",
+            "required": false,
+            "format": "double precision",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.vl_chamamento_publico": {
+            "name": "vl_chamamento_publico",
+            "description": "Valor do Chamamento P\u00fablico",
+            "required": false,
+            "format": "double precision",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.sq_instrumento": {
+            "name": "sq_instrumento",
+            "description": "Sequencial do Instrumento",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao.aa_instrumento": {
+            "name": "aa_instrumento",
+            "description": "Ano do Instrumento",
+            "required": false,
+            "format": "integer",
+            "in": "query",
+            "type": "string"
+        },
+        "body.programa_acao_orcamentaria": {
+            "name": "programa_acao_orcamentaria",
+            "description": "programa_acao_orcamentaria",
+            "required": false,
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/programa_acao_orcamentaria"
+            }
+        },
+        "rowFilter.programa_acao_orcamentaria.tx_codigo_acao_orcamentaria": {
+            "name": "tx_codigo_acao_orcamentaria",
+            "description": "C\u00f3digo da A\u00e7\u00e3o Or\u00e7ament\u00e1ria",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa_acao_orcamentaria.tx_descricao_acao_orcamentaria": {
+            "name": "tx_descricao_acao_orcamentaria",
+            "description": "Descri\u00e7\u00e3o do Programa da A\u00e7\u00e3o Ornament\u00e1ria",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.programa_acao_orcamentaria.id_programa": {
+            "name": "id_programa",
+            "description": "Identificador \u00danico do Programa",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "body.plano_acao_parecer": {
+            "name": "plano_acao_parecer",
+            "description": "plano_acao_parecer",
+            "required": false,
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/plano_acao_parecer"
+            }
+        },
+        "rowFilter.plano_acao_parecer.id_plano_acao": {
+            "name": "id_plano_acao",
+            "description": "Identificador \u00danico do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_parecer.id_parecer": {
+            "name": "id_parecer",
+            "description": "Identificador \u00danico do Parecer",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_parecer.tp_analise_parecer": {
+            "name": "tp_analise_parecer",
+            "description": "Tipo da An\u00e1lise do Parecer do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_parecer.resultado_parecer": {
+            "name": "resultado_parecer",
+            "description": "Resultado do Parecer do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_parecer.tx_parecer": {
+            "name": "tx_parecer",
+            "description": "Parecer do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_parecer.plano_acao_hist_fk": {
+            "name": "plano_acao_hist_fk",
+            "description": "N\u00famero do Hist\u00f3rico do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_parecer.dt_data_parecer": {
+            "name": "dt_data_parecer",
+            "description": "Data do Parecer do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "timestamp without time zone",
+            "in": "query",
+            "type": "string"
+        },
+        "body.termo_execucao": {
+            "name": "termo_execucao",
+            "description": "termo_execucao",
+            "required": false,
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/termo_execucao"
+            }
+        },
+        "rowFilter.termo_execucao.id_termo": {
+            "name": "id_termo",
+            "description": "Identificador \u00danico do Termo",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.termo_execucao.id_plano_acao": {
+            "name": "id_plano_acao",
+            "description": "Identificador \u00danico do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.termo_execucao.tx_situacao_termo": {
+            "name": "tx_situacao_termo",
+            "description": "Situa\u00e7\u00e3o do Termo de Execu\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.termo_execucao.tx_num_processo_sei": {
+            "name": "tx_num_processo_sei",
+            "description": "N\u00famero do Processo SEI de Execu\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.termo_execucao.dt_assinatura_termo": {
+            "name": "dt_assinatura_termo",
+            "description": "Data de Assinatura do Termo de Execu\u00e7\u00e3o",
+            "required": false,
+            "format": "date",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.termo_execucao.dt_divulgacao_termo": {
+            "name": "dt_divulgacao_termo",
+            "description": "Data de Divulga\u00e7\u00e3o do Termo de Execu\u00e7\u00e3o",
+            "required": false,
+            "format": "date",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.termo_execucao.in_minuta_padrao": {
+            "name": "in_minuta_padrao",
+            "description": "Indicador Minuta Padr\u00e3o do Termo de Execu\u00e7\u00e3o",
+            "required": false,
+            "format": "boolean",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.termo_execucao.tx_numero_ns_termo": {
+            "name": "tx_numero_ns_termo",
+            "description": "N\u00famero NS do Termo de Execu\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.termo_execucao.dt_recebimento_termo": {
+            "name": "dt_recebimento_termo",
+            "description": "Data do Recebimento do Termo de Execu\u00e7\u00e3o",
+            "required": false,
+            "format": "timestamp without time zone",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.termo_execucao.dt_efetivacao_termo": {
+            "name": "dt_efetivacao_termo",
+            "description": "Data da Efetiva\u00e7\u00e3o do Termo de Execu\u00e7\u00e3o",
+            "required": false,
+            "format": "timestamp without time zone",
+            "in": "query",
+            "type": "string"
+        },
+        "body.plano_acao_meta": {
+            "name": "plano_acao_meta",
+            "description": "plano_acao_meta",
+            "required": false,
+            "in": "body",
+            "schema": {
+                "$ref": "#/definitions/plano_acao_meta"
+            }
+        },
+        "rowFilter.plano_acao_meta.id_plano_acao": {
+            "name": "id_plano_acao",
+            "description": "Identificador \u00danico do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_meta.id_meta": {
+            "name": "id_meta",
+            "description": "Identificador \u00danico da Meta",
+            "required": false,
+            "format": "bigint",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_meta.nr_numero_meta": {
+            "name": "nr_numero_meta",
+            "description": "N\u00famero da Meta do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "integer",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_meta.tx_nome_meta": {
+            "name": "tx_nome_meta",
+            "description": "Nome da Meta do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_meta.tx_descricao_meta": {
+            "name": "tx_descricao_meta",
+            "description": "Descri\u00e7\u00e3o da Meta do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_meta.tp_unidade_meta": {
+            "name": "tp_unidade_meta",
+            "description": "Tipo de Unidade da Meta do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "character varying",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_meta.nr_quantidade_meta": {
+            "name": "nr_quantidade_meta",
+            "description": "N\u00famero de Quantidade da Meta do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "integer",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_meta.vl_valor_unitario_meta": {
+            "name": "vl_valor_unitario_meta",
+            "description": "Valor Unit\u00e1rio da Meta do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "double precision",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_meta.dt_inicio_vigencia_meta": {
+            "name": "dt_inicio_vigencia_meta",
+            "description": "Data de In\u00edcio da Vig\u00eancia de Meta do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "date",
+            "in": "query",
+            "type": "string"
+        },
+        "rowFilter.plano_acao_meta.dt_fim_vigencia_meta": {
+            "name": "dt_fim_vigencia_meta",
+            "description": "Data Final da Vig\u00eancia de Meta do Plano de A\u00e7\u00e3o",
+            "required": false,
+            "format": "date",
+            "in": "query",
+            "type": "string"
+        }
+    },
+    "externalDocs": {
+        "description": "PostgREST Documentation",
+        "url": "https://postgrest.org/en/v11.2/api.html"
+    }
+}
