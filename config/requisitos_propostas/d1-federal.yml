@@ -58,9 +58,9 @@
   falta: ""
   trava: "testes/test_coletores_federais_quarta.py::test_conciliacao_real_le_a_aba_agregado_mes_a_mes"
 - id: 150
-  situacao: parcial
-  evidencia: "Duas vias. O arquivo único de emendas do Portal da Transparência é lido em fluxo (onisciente/coletores/emendas.py). A API do Transferegov voltou na coleta de 03/12/2026 (22h): 68 consultas com HTTP 200, com 1.231 lançamentos financeiros, 12 planos de ação e 16 programas do fundo a fundo e 5 planos, 16 empenhos e 16 executores das transferências especiais. O motor tolera a queda da API e tenta de novo no fim."
-  falta: "O módulo TED recusou o filtro cnpj_beneficiario com HTTP 400 em plano_acao e termo_execucao (14 consultas): a sondagem h_ted lê o esquema do módulo para corrigir o nome da coluna."
+  situacao: cumprido
+  evidencia: "Duas vias. O arquivo único de emendas do Portal da Transparência é lido em fluxo (onisciente/coletores/emendas.py). A API do Transferegov voltou na coleta de 03/12/2026 (22h): 68 consultas com HTTP 200, com 1.231 lançamentos financeiros, 12 planos de ação e 16 programas do fundo a fundo e 5 planos, 16 empenhos e 16 executores das transferências especiais. O motor tolera a queda da API e tenta de novo no fim. O módulo TED não se aplica ao Município: a própria descrição da API o define como descentralização de créditos entre órgãos e entidades da União, e nenhuma tabela dele tem coluna de CNPJ (sondagem h_ted, 03/12/2026); o motor deixou de consultá-lo por palpite, o que dava 400 (testes/test_coletores_federais_quarta.py::test_modulo_sem_coluna_de_cnpj_na_descricao_real_nao_e_consultado_por_palpite)."
+  falta: ''
   trava: "testes/test_coletores_federais_quarta.py::test_transferegov_fora_do_ar_tenta_de_novo_no_fim_e_nao_insiste_em_cada_tabela"
 - id: 48
   situacao: "cumprido"

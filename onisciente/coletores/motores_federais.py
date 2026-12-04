@@ -662,10 +662,17 @@ def _modulo_transferegov(ctx, modulo: str, cnpjs: list[str], *, ultima: bool) ->
     tabelas = dict(transferegov.PADRAO.get(modulo, {}))
     if raiz.ok:
         try:
-            descritas = transferegov.tabelas_com_cnpj(raiz.conteudo)
-            tabelas = descritas or tabelas
+            tabelas = transferegov.tabelas_com_cnpj(raiz.conteudo)
         except ValueError as e:
             _anotar(ctx, "transferegov", f"{modulo} raiz", "", raiz.url, f"formato: {e}")
+        else:
+            if not tabelas:
+                # A raiz descreveu o módulo e nenhuma tabela tem CNPJ: o palpite do PADRAO só daria 400. O TED, por
+                # exemplo, é descentralização entre órgãos da União (a própria descrição da API), sem o Município
+                # como parte: a coleta de 03/12/2026 recebeu 400 em 14 consultas antes desta correção.
+                _situacao(ctx, "transferegov", modulo, "vazio", via=transferegov.url_raiz(modulo), registros=0,
+                          erro="a descrição do módulo não tem coluna de CNPJ: nada a consultar pelo CNPJ do Município")
+                return False
     raiz_caiu = _fora_do_ar(raiz)
     lidos, falhas, ultimo, consultas = 0, 0, None, 0
     for tabela, coluna in sorted(tabelas.items()):

@@ -18,6 +18,7 @@ Respostas reais, reduzidas, em ``testes/dados/federais/``:
 from __future__ import annotations
 
 import io
+import json
 import zipfile
 from datetime import date
 from pathlib import Path
@@ -406,3 +407,33 @@ def test_sondagem_da_quarta_rodada_pede_so_o_que_depende_de_rede():
     # O que já é lido sai da sondagem.
     assert not any("repasse-dia/recuperar-data-ultimo-pagamento" in u for u in c["d1_fns"])
     assert not any("transf-municipios_2024" in u for u in c["d1_economia_go"])
+
+
+def test_modulo_sem_coluna_de_cnpj_na_descricao_real_nao_e_consultado_por_palpite(tmp_path):
+    """O TED descrito pela raiz real (sondagem h_ted, 03/12/2026) não tem coluna de CNPJ: é descentralização entre
+    órgãos da União. Antes, o motor caía no palpite do PADRAO e recebia 400 em cada tabela e CNPJ."""
+    sond = Path(__file__).resolve().parent.parent / "relatorios" / "onisciente" / "sondagem"
+    [arq] = sond.glob("h_ted__api-transferegov-gestao-gov-br-ted-7d91d393.txt")
+    texto = arq.read_text(encoding="utf-8")
+    raiz_ted = texto[texto.index("\n{") + 1:].encode("utf-8")
+    assert transferegov.tabelas_com_cnpj(raiz_ted) == {}
+    descricao = json.loads(raiz_ted)["info"]["description"]
+    assert "entre órgãos e/ou entidades integrantes dos Orçamentos Fiscal e da Seguridade Social da União" in descricao
+    urls = []
+
+    def leitor(url, **_):
+        urls.append(url)
+        if url == transferegov.url_raiz("ted"):
+            return _ok(url, raiz_ted)
+        if url == transferegov.url_raiz("transferenciasespeciais"):
+            return _ok(url, _bytes("transferegov_raiz.json"))
+        if "plano_acao_especial?" in url:
+            return _ok(url, _bytes("transferegov_planos.json"))
+        return _ok(url, b"[]")
+
+    ctx = _ctx(tmp_path, leitor)
+    mf.motor_transferegov(ctx, ["01612092000123"])
+    s = _situacoes(ctx, "transferegov")
+    assert s["ted"][0] == "vazio" and "não tem coluna de CNPJ" in s["ted"][1]
+    assert not [u for u in urls if "/ted/" in u and u != transferegov.url_raiz("ted")]
+    assert s["transferenciasespeciais"][0] == "lido"
