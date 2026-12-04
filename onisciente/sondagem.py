@@ -713,6 +713,13 @@ CANDIDATOS: dict[str, list[str]] = {
         "https://download.inep.gov.br/ideb/resultados/divulgacao_anos_iniciais_municipios_2025.zip",
         "https://download.inep.gov.br/ideb/resultados/divulgacao_anos_finais_municipios_2025.zip",
     ],
+    # O módulo TED do Transferegov voltou, mas plano_acao e termo_execucao recusaram o filtro cnpj_beneficiario
+    # com 400 na coleta de 03/12 (22h): o esquema do módulo (OpenAPI na raiz) diz o nome certo da coluna.
+    "h_ted": [
+        "https://api.transferegov.gestao.gov.br/ted/",
+        "https://api.transferegov.gestao.gov.br/ted/plano_acao?limit=2",
+        "https://api.transferegov.gestao.gov.br/ted/termo_execucao?limit=2",
+    ],
 }
 
 
