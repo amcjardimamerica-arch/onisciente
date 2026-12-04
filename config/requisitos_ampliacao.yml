@@ -183,10 +183,9 @@
 - id: 212
   bloco: Empresas contratadas
   requisito: O CEPIM e a lista de inidôneos do TCU são coletados com selo de fonte e data.
-  situacao: parcial
-  evidencia: onisciente/coletores/impedimentos.py e motor_cnpj.motor_impedimentos, testados com respostas guardadas.
-  falta: 'Depende de rede: o formato da API de inidôneos do TCU não está documentado e não foi lido; o parser é tolerante,
-    mas precisa da sondagem f_tcu e de uma rodada do motor impedimentos no GitHub para confirmar.'
+  situacao: "cumprido"
+  evidencia: "onisciente/coletores/impedimentos.py e motor_cnpj.motor_impedimentos. Rodada real no GitHub em 03/12/2026 (22h24): o arquivo diário do CEPIM no Portal da Transparência (data-base 02/12/2026, 3.507 entidades impedidas) e a API pública de responsáveis inidôneos do TCU (123 registros, uma página de 500), cada linha com a fonte e a data-base, e as duas respostas com HTTP 200 e sha256 na tabela coletas."
+  falta: ""
   trava: testes/test_empresas.py::test_motor_impedimentos_le_cepim_e_inidoneos_do_tcu
 - id: 213
   bloco: Empresas contratadas

@@ -382,13 +382,9 @@
 - id: 48
   bloco: Pisos e tetos
   requisito: Emendas especiais com 70% em capital
-  situacao: parcial
-  evidencia: 'Conferência _emendas em conferencias/federais.py: os 70% em capital (CF, art. 166-A, § 5º) são conferidos plano
-    de ação a plano de ação e no total do ano, pela regra EMENDA-CAPITAL do mapa legal. Os planos de transferência especial
-    de Goiânia já são lidos do arquivo do Portal (id 150), e o motor da API lê os planos de ação assim que ela volta (trava
-    da nova tentativa).'
-  falta: A planilha de planos do Portal não separa custeio de investimento. A separação continua dependendo dos planos de
-    ação da API do Transferegov, que está fora do ar.
+  situacao: "cumprido"
+  evidencia: "Conferência _emendas em conferencias/federais.py: os 70% em capital (CF, art. 166-A, § 5º) são conferidos plano de ação a plano de ação e no total do ano, pela regra EMENDA-CAPITAL do mapa legal. A API do Transferegov voltou na coleta de 03/12/2026 (22h): os 5 planos de ação especiais de Goiânia (2024: R$ 1,9 milhão; 2025: R$ 198 mil; 2026: R$ 3,58 milhões) vêm com custeio e investimento separados, todos 100% em capital."
+  falta: ""
   trava: testes/test_coletores_federais_quarta.py::test_transferegov_que_volta_na_nova_tentativa_e_lido
 - id: 49
   bloco: Pisos e tetos
@@ -1298,13 +1294,8 @@
   bloco: Fontes e cadência
   requisito: Transferegov (semanal)
   situacao: parcial
-  evidencia: 'Duas vias. O arquivo único de emendas do Portal da Transparência é lido em fluxo (onisciente/coletores/emendas.py):
-    no arquivo real de 28/11, 63 emendas, 34 convênios, 158 parcerias, 500 itens de plano de trabalho, 17 planos de transferência
-    especial e 6.823 favorecidos pessoa jurídica de Goiânia. A API do Transferegov deu 503 e o repositório de dados abertos
-    deu 404 na quarta rodada. O motor agora tolera a queda: com a raiz e a primeira consulta fora do ar, não insiste em cada
-    tabela e CNPJ, tenta o módulo de novo no fim do motor e, se continuar fora, grava falha dizendo que a próxima rodada tenta
-    outra vez; as emendas do Portal não dependem disso.'
-  falta: O fundo a fundo e os TED dependem da API, que segue fora do ar (d1_transferegov tenta de novo).
+  evidencia: "Duas vias. O arquivo único de emendas do Portal da Transparência é lido em fluxo (onisciente/coletores/emendas.py). A API do Transferegov voltou na coleta de 03/12/2026 (22h): 68 consultas com HTTP 200, com 1.231 lançamentos financeiros, 12 planos de ação e 16 programas do fundo a fundo e 5 planos, 16 empenhos e 16 executores das transferências especiais. O motor tolera a queda da API e tenta de novo no fim."
+  falta: "O módulo TED recusou o filtro cnpj_beneficiario com HTTP 400 em plano_acao e termo_execucao (14 consultas): a sondagem h_ted lê o esquema do módulo para corrigir o nome da coluna."
   trava: testes/test_coletores_federais_quarta.py::test_transferegov_fora_do_ar_tenta_de_novo_no_fim_e_nao_insiste_em_cada_tabela
 - id: 151
   bloco: Fontes e cadência
