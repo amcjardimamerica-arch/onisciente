@@ -50,13 +50,14 @@
    "ultimo_sucesso": "2026-11-28T11:31:05+00:00"
   },
   "diaria": {
-   "ultima_tentativa": "2026-12-03T01:34:12+00:00",
-   "inicio": "2026-12-03T00:15:31+00:00",
+   "ultima_tentativa": "2026-12-04T05:10:55+00:00",
+   "inicio": "2026-12-04T03:03:04+00:00",
    "ok": true,
    "erro": null,
    "resumo": {
     "rodada": "diaria",
     "quebrados": {},
+    "recorte": 0,
     "grupos": [
      {
       "motores": [
@@ -65,13 +66,14 @@
       ],
       "modo": "janela",
       "janela": "2026-11 a 2026-12",
-      "rastreio": "d122b8fd37fab7c3ae231fcaae44e97490038a8c1e7ad9afac0a05b9f34ce50f",
+      "rastreio": "8cdfe976e292c7558ec6a42e682a64b4b26de22ed3d36cafdaf95b7aab08ca9f",
       "quebrados": {}
      },
      {
       "motores": [
        "pncp",
-       "pncp_detalhe"
+       "pncp_detalhe",
+       "pncp_arquivos"
       ],
       "modo": "continuar",
       "janela": "2026-11 a 2026-12",
@@ -79,7 +81,7 @@
        "janelas_reabertas": 64,
        "detalhe_reaberto": 224
       },
-      "intervalo_do_banco": "2023-11 a 2026-12",
+      "intervalo_do_banco": "2024-01 a 2026-12",
       "quebrados": {}
      },
      {
@@ -88,7 +90,7 @@
       ],
       "modo": "janela",
       "janela": "2026-12 a 2026-12",
-      "rastreio": "fe456b0a5facdc168c8989c936cd9a36f71c720619c261bde914975a5efe3e7b",
+      "rastreio": "a2ad75beb4f78fcfb43b87b82d6fb85abe19c58c4de455ecacab554951a3caf9",
       "quebrados": {}
      },
      {
@@ -97,12 +99,12 @@
       ],
       "modo": "janela",
       "janela": "2026-11 a 2026-12",
-      "rastreio": "737caebd922000c78e322a0bd20d8755cda20b6920b646c9b1dedf575349965c",
+      "rastreio": "b94f39ac062a491fc0bc10d3386ddc3579d0b815be770d0aa0795f82dfadbac4",
       "quebrados": {}
      }
     ]
    },
-   "ultimo_sucesso": "2026-12-03T01:34:12+00:00"
+   "ultimo_sucesso": "2026-12-04T05:10:55+00:00"
   },
   "parecer": {
    "ultima_tentativa": "2026-11-29T21:58:34+00:00",
