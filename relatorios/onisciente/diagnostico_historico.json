@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-04T03:04:11+00:00",
+ "rodada": "2026-12-05T10:30:09+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -83,7 +83,7 @@
    "falhas": 0,
    "tentativas": 355,
    "http_429": 0,
-   "segundos": 384.2,
+   "segundos": 382.0,
    "erros": {}
   },
   {
@@ -165,43 +165,40 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 1921,
-   "ok": 1916,
-   "falhas": 5,
-   "tentativas": 2002,
+   "chamadas": 2028,
+   "ok": 2028,
+   "falhas": 0,
+   "tentativas": 2113,
    "http_429": 0,
-   "segundos": 42829.1,
-   "erros": {
-    "TimeoutError: The read operation timed out": 3,
-    "RemoteDisconnected: Remote end closed connection without response": 2
-   }
+   "segundos": 46608.7,
+   "erros": {}
   },
   {
    "motor": "pncp_arquivos",
    "nome": "Documentos dos contratos no PNCP (quem assina pela contratada)",
-   "chamadas": 3264,
-   "ok": 3264,
+   "chamadas": 4047,
+   "ok": 4047,
    "falhas": 0,
-   "tentativas": 3264,
+   "tentativas": 4047,
    "http_429": 0,
-   "segundos": 4674.5,
+   "segundos": 6475.3,
    "erros": {}
   },
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 16810,
-   "ok": 16746,
-   "falhas": 64,
-   "tentativas": 16902,
+   "chamadas": 16885,
+   "ok": 16820,
+   "falhas": 65,
+   "tentativas": 16976,
    "http_429": 0,
-   "segundos": 87238.9,
+   "segundos": 87299.1,
    "erros": {
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-04T01:21:25.986814424-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-04T01:21:26.148877739-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-04T01:21:53.097172511-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-04T01:21:54.616168688-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-04T01:22:16.613339824-03:00\",\"status\":\"40": 1
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-05T08:47:10.480951842-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-05T08:47:09.725226987-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-05T08:47:33.931809976-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-05T08:47:35.379488615-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-05T08:47:59.047302391-03:00\",\"status\":\"40": 1
    }
   },
   {
@@ -212,7 +209,7 @@
    "falhas": 46,
    "tentativas": 44,
    "http_429": 0,
-   "segundos": 279.2,
+   "segundos": 268.8,
    "erros": {
     "não tentado: 6 falhas de rede seguidas nesta fonte": 40,
     "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 6
@@ -261,7 +258,7 @@
    "falhas": 0,
    "tentativas": 72,
    "http_429": 0,
-   "segundos": 25.4,
+   "segundos": 24.8,
    "erros": {}
   },
   {
@@ -374,7 +371,7 @@
    "entregue": 27
   },
   "edicoes_diario": {
-   "querido_diario": 273,
+   "querido_diario": 274,
    "sileg": 730
   },
   "repasses_fnas": [
@@ -382,9 +379,9 @@
    26680069.8
   ],
   "repasses_fnas_arquivo": 0,
-  "contratacoes_pncp": 2770,
+  "contratacoes_pncp": 2772,
   "contratos_pncp": [
-   2271,
+   2272,
    61
   ],
   "fontes": [
@@ -728,13 +725,6 @@
    "proposta": "Ver a tabela coletas do banco para os endereços exatos."
   },
   {
-   "tipo": "falha",
-   "motor": "pncp",
-   "titulo": "Contratações (PNCP): 5 de 1921 chamadas falharam",
-   "detalhe": "Erro mais comum: TimeoutError: The read operation timed out (3 vezes).",
-   "proposta": "Ver a tabela coletas do banco para os endereços exatos."
-  },
-  {
    "tipo": "melhoria",
    "motor": "siconfi",
    "titulo": "O domínio educacao procura o anexo “RREO-Anexo 8”, que não veio do SICONFI",
@@ -803,13 +793,6 @@
    "titulo": "O Tesouro ainda não publicou 2026-11 a 2026-12",
    "detalhe": "A planilha mensal das transferências constitucionais sai depois do mês.",
    "proposta": "A coleta mensal confere de novo."
-  },
-  {
-   "tipo": "falha",
-   "motor": "pncp",
-   "titulo": "Contratos do PNCP não lidos por inteiro em 1 meses",
-   "detalhe": "Meses sem todos os órgãos lidos: 2026-11. Órgãos sem nenhum mês lido: 0 de 32.",
-   "proposta": "A API do PNCP leva cerca de 20 segundos por chamada: rodar de novo só o motor pncp, que continua dos órgãos já conhecidos."
   },
   {
    "tipo": "lacuna",
