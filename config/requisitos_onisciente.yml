@@ -230,9 +230,12 @@
   falta: 'Desde 03/12/2026 a ponte entre a fonte antiga do portal e a fonte nova da STN vem do histórico dos próprios
     empenhos do Município (onisciente/equivalencia_fontes.py, consenso de 90% das menções): dez códigos com ponte (107
     para 1600 com 1.092 menções, 102 para 1500, 125, 131, 137, 106, 181, 207, 281, 282). No banco de 03/12/2026 (35.948
-    percursos, R$ 27,6 bi pagos) origem acende em 22,90% do pago, fonte em 22,75% e dotação em 22,89%. Falta a ponte para
-    os códigos sem menção no histórico (100, 101, 118, 103, 190 e outros: 74% do empenhado), que só a tabela oficial
-    do TCM-GO ou do Município dá; ela entra por config/equivalencia_fontes.yml.'
+    percursos, R$ 27,6 bi pagos) origem acende em 22,90% do pago, fonte em 22,75% e dotação em 22,89%. Em 06/12/2026 a
+    tabela oficial de correlação do TCM-GO entrou em config/equivalencia_fontes.yml (lida no Chrome do usuário, com
+    endereço e SHA-256): 57 especificações com uma única fonte da STN, nos dois grupos. A ponte cobre agora 41,63% do
+    empenhado (era 25,83%). Falta a ponte para 100, 101, 103 e 190 (R$ 17,8 bi empenhados): no TCM-GO a especificação
+    leva a mais de uma fonte da STN conforme o detalhamento (DDD), que o portal de Goiânia não publica; só o
+    detalhamento ou a fonte STN de cada empenho, pedidos ao Município, fecham a ponte.'
   trava: testes/test_execucao.py::test_fonte_antiga_do_portal_nao_acende_origem_fonte_nem_dotacao
 - id: 31
   bloco: As 9 estações

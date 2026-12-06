@@ -55,3 +55,19 @@ def test_empenho_de_fonte_antiga_com_ponte_acende_origem_fonte_e_dotacao():
     assert not X.percursos(evs("100"), ctx)[0].acesas() & {Estacao.ORIGEM, Estacao.FONTE, Estacao.DOTACAO}
     assert X.fonte_nova("1600") == "1600" and X.fonte_nova("107", ctx.equivalencia) == "1600"
     assert X.fonte_nova("100", ctx.equivalencia) == ""
+
+
+def test_tabela_oficial_do_tcm_go_tem_origem_e_nunca_escolhe_entre_fontes():
+    """A tabela do TCM-GO (lida no Chrome do usuário em 06/12/2026) guarda o endereço e o SHA-256 do arquivo; o
+    Grupo do código antigo passa inteiro para a fonte nova; e nenhuma especificação com mais de uma fonte da STN
+    possível entra como ponte, porque a escolha dependeria do detalhamento que o portal não publica."""
+    import yaml
+    bruto = yaml.safe_load(E.OFICIAL.read_text(encoding="utf-8"))
+    assert bruto["fonte"].startswith("https://www.tcmgo.tc.br/") and len(bruto["sha256"]) == 64
+    ambiguas = set(bruto.get("sem_ponte_unica") or {})
+    for antiga, nova in (bruto.get("codigos") or {}).items():
+        antiga, nova = str(antiga), str(nova)
+        assert len(antiga) == 3 and len(nova) == 4 and antiga[0] == nova[0]
+        assert antiga[1:] not in ambiguas
+    # Os códigos de maior valor sem detalhamento continuam sem ponte.
+    assert not {"100", "101", "103", "190"} & set(map(str, bruto["codigos"]))
