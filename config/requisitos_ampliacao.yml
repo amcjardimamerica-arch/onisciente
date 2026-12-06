@@ -32,10 +32,12 @@
 - id: 188
   bloco: Selo de transparência (PNTP)
   requisito: Confronto do selo encontrado com o selo declarado e com o Radar da Transparência
-  situacao: parcial
-  evidencia: onisciente/selo/avaliador.py (DECLARADO, veredito, _radar), docs/onisciente/selo/goiania.html
-  falta: Ler o painel por entidade do Radar para Goiânia (sondagem e_radar no GitHub)
-  trava: testes/test_selo.py::test_auditoria_gera_quatro_notas_e_veredito
+  situacao: cumprido
+  evidencia: 'onisciente/selo/avaliador.py (DECLARADO, veredito, _radar), docs/onisciente/selo/goiania.html. O painel 6
+    do Radar recusa o robô; foi lido no Chrome do usuário em 06/12/2026 (dados/onisciente/capturas/radar_goiania_2026-12-06.json):
+    Prefeitura de Goiânia no ciclo 2026 com índice 95,85%, 100% dos essenciais, nível Diamante; série 2022 a 2026.'
+  falta: ''
+  trava: testes/test_selo.py::test_radar_lido_no_chrome_do_usuario_entra_quando_a_sondagem_nao_le
 - id: 189
   bloco: Selo de transparência (PNTP)
   requisito: Fundo e Conselho Municipal de Assistência Social conferidos pela lei, ausência de dado como alerta

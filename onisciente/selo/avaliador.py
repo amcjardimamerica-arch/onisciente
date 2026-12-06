@@ -43,8 +43,9 @@ DECLARADO = {
     "indice": "acima de 95%",
     "fonte": "Jornal Opção, 05/12/2025: Prefeitura de Goiânia recebe selo Diamante por nota máxima em transparência",
     "url": "https://www.jornalopcao.com.br/goiania/goiania-recebe-selo-diamante-por-nota-maxima-em-transparencia-publica-772080/",
-    "ciclo_2026": "O resultado do ciclo 2026 saiu em novembro de 2026 no Radar; uma manchete de 06/08/2026 (Mais Goiás) "
-                  "fala em 98,08% na validação do TCM-GO, mas a página recusou a leitura e o número não foi conferido.",
+    "ciclo_2026": "O Radar da Transparência (painel 6, lido no Chrome do usuário em 06/12/2026) dá ao ciclo 2026 da "
+                  "Prefeitura 95,85%, nível Diamante; a manchete de 06/08/2026 (Mais Goiás) falava em 98,08% na "
+                  "validação do TCM-GO, número que o Radar não confirma.",
 }
 
 # Dimensão suplementar da leitura restritiva (E12): o que a metodologia não mede e a lei exige.
@@ -172,6 +173,14 @@ def _radar(paginas: list[Pagina]) -> dict:
             nivel = re.search(r"diamante|ouro|prata|elevado|intermediario|basico|inicial", trecho)
             return {"lido": True, "url": p.url, "indice": m.group(1).replace(",", ".") if m else None,
                     "nivel": nivel.group(0) if nivel else None, "quando": p.quando.isoformat()}
+    # O painel 6 recusa o robô; a leitura feita no Chrome do usuário fica guardada em dados/onisciente/capturas.
+    capturas = sorted((RAIZ / "dados" / "onisciente" / "capturas").glob("radar_goiania_*.json"))
+    if capturas:
+        import json
+        c = json.loads(capturas[-1].read_text(encoding="utf-8"))
+        return {"lido": True, "url": c["pagina"], "indice": c["indice"], "nivel": c["nivel"].lower(),
+                "quando": c["lida_em"], "ciclo": c.get("ciclo"), "essenciais": c.get("essenciais"),
+                "historico": c.get("historico") or {}, "lida_por": c.get("lida_por")}
     return {"lido": False, "motivo": ("o painel 6 do Radar e os dados abertos do PNTP recusaram a leitura em "
                                       "27/11/2026; a sondagem e_radar no GitHub lê de novo" if not lidas else
                                       "as páginas do Radar lidas não trazem Goiânia no texto (painel por JavaScript)")}
