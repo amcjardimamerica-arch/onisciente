@@ -49,6 +49,11 @@ jobs:
           path: ${{ runner.temp }}/brutos
           retention-days: 14
           if-no-files-found: ignore
+      # O rastreio vai ao ramo comprimido (onisciente/rastreio_partes.py): o rastreio.db é o SQLite de trabalho,
+      # fora do git. Ele passou de 95 MB em 03/12/2026 com a folha por servidor (execução 47162831494).
+      - name: Exportar o rastreio comprimido
+        if: ${{ !cancelled() }}
+        run: python -m onisciente.rastreio_partes exportar dados/onisciente/historico.db
       # Guarda de tamanho: o GitHub recusa arquivo acima de 100 MiB, e um push recusado perde a rodada
       # inteira. Acima de 95 MB, os bancos sobem como artefato da execução e o fluxo falha sem enviar.
       - name: Guarda de tamanho dos bancos
@@ -58,8 +63,9 @@ jobs:
           LIMITE=95000000
           AVISO=70000000
           GRANDES=""
-          for f in dados/onisciente/*.db dados/onisciente/despesa/*.jsonl.gz dados/onisciente/folha/*.jsonl.gz; do
+          for f in dados/onisciente/*.db dados/onisciente/despesa/*.jsonl.gz dados/onisciente/folha/*.jsonl.gz dados/onisciente/rastreio/*.jsonl.gz; do
             [ -f "$f" ] || continue
+            [ "$f" != dados/onisciente/rastreio.db ] || continue   # o SQLite de trabalho do rastreio não vai ao ramo
             T=$(stat -c %s "$f"); echo "$f: $T bytes"
             if [ "$T" -gt "$LIMITE" ]; then GRANDES="$GRANDES $f ($T bytes)"
             elif [ "$T" -gt "$AVISO" ]; then
@@ -85,15 +91,19 @@ jobs:
             dados/onisciente/*.db
             dados/onisciente/despesa/
             dados/onisciente/folha/
+            dados/onisciente/rastreio/
           retention-days: 30
       - name: Publicar banco, relatórios e páginas
         if: ${{ !cancelled() && steps.tamanho.outputs.grande != '1' }}
         run: |
           git config user.name "vigilancia-bot"; git config user.email "bot@users.noreply.github.com"
           git add dados/onisciente/historico.db relatorios/onisciente docs/onisciente estado/onisciente_coleta.json
-          for f in dados/onisciente/rastreio.db dados/onisciente/precos.db dados/onisciente/sancoes.db dados/onisciente/series.db; do
+          for f in dados/onisciente/precos.db dados/onisciente/sancoes.db dados/onisciente/series.db; do
             [ ! -f "$f" ] || git add "$f"          # as partes do banco (onisciente/partes.py) e o rastreio
           done
+          # O rastreio vai comprimido (onisciente/rastreio_partes.py); o rastreio.db saiu do git em 03/12/2026.
+          git rm -q --cached --ignore-unmatch dados/onisciente/rastreio.db
+          [ ! -d dados/onisciente/rastreio ] || git add -A dados/onisciente/rastreio
           # A despesa vai comprimida, um .jsonl.gz por ano (o SQLite de trabalho dela fica fora do git).
           [ ! -d dados/onisciente/despesa ] || git add -A dados/onisciente/despesa
           [ ! -d dados/onisciente/folha ] || git add -A dados/onisciente/folha

@@ -174,8 +174,12 @@ def copiar_banco(origem, destino, *, rastreio: bool = False) -> Path:
     destino.parent.mkdir(parents=True, exist_ok=True)
     copiar = [origem, *(a for a in arquivos(origem) if not a.name.endswith(("-journal", ".tmp")))]
     if rastreio:
-        from . import rastreio as _rastreio
+        from . import rastreio as _rastreio, rastreio_partes
+        rastreio_partes.refazer_se_preciso(origem)     # o rastreio.db de trabalho, feito dos .gz do ramo
         copiar.append(_rastreio.caminho_do_rastreio(origem))
+        copiar += rastreio_partes.arquivos(origem)     # e os .gz, para a cópia (historico.db) não refazê-lo
+        feito_de = _rastreio.caminho_do_rastreio(origem)
+        copiar.append(feito_de.with_name(feito_de.name + rastreio_partes.SUFIXO_FEITO_DE))
     for arquivo in copiar:
         if arquivo.is_file():
             alvo = destino.parent / arquivo.relative_to(origem.parent)

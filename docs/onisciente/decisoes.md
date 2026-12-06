@@ -81,3 +81,34 @@ como "Origem e fonte".
 pareceres publicados sem metáfora) e, em `testes/test_telas.py`,
 `test_nenhuma_metafora_nas_telas_nem_no_app`, `test_inicio_tem_o_diagrama_das_etapas_e_toda_ficha_a_dois_cliques`,
 `test_cada_condicao_tem_o_seu_icone_igual_em_todas_as_paginas` e `test_selos_e_fichas_usam_o_icone_da_condicao`.
+
+## 2026-12-06: o rastreio vai ao ramo comprimido em partes (decisão do titular)
+
+**Decidido pelo titular** em 06/12/2026, 20:59Z, respondendo à pergunta "Troco a regra travada para o
+rastreio ir comprimido em partes e refaço a coleta?": "Faça a divisão e implante remontando os dados.
+Troque a regra e faça a coleta da folha".
+
+**O que revoga.** A regra da guarda de 26/11/2026 (`testes/test_fluxos_banco_guarda.py`) de que o
+`dados/onisciente/rastreio.db` vai ao ramo inteiro, no mesmo commit do banco.
+
+**O que vale agora.**
+
+* O rastreio por hash vai ao ramo em `dados/onisciente/rastreio/`: `esquema.json`, os selos em 16
+  arquivos `rastreio_selos_<0-f>.jsonl.gz` (pelo primeiro dígito do hash) e um `.jsonl.gz` por tabela
+  (`onisciente/rastreio_partes.py`).
+* O `rastreio.db` é o SQLite de trabalho, fora do git: é remontado das partes antes de cada coleta e de
+  cada leitura (`rastreio.anexar`, `partes.copiar_banco`), e a remontagem é conferida linha por linha.
+* Todo fluxo do grupo `onisciente-banco` exporta as partes antes da guarda de tamanho, tira o
+  `rastreio.db` do índice e envia a pasta inteira.
+* Nenhum arquivo versionado pode passar de 95 MB. A guarda dos fluxos confere cada parte do rastreio, e
+  uma trava nova confere todo arquivo do repositório.
+
+**Por quê.** A coleta de 03/12/2026 (execução 47162831494) trouxe a folha por servidor de fevereiro de
+2024 a novembro de 2026 e o rastreio chegou a 160 MB, acima da guarda de 95 MB: nada foi publicado. Sem
+a folha, o rastreio do ramo principal já estava em 79 MB em 06/12/2026, crescendo de 0,2 a 4 MB por dia.
+Em partes, o mesmo rastreio ocupa cerca de 48 MB em arquivos de cerca de 3 MB.
+
+**Travas.** `testes/test_fluxos_banco_guarda.py` (cada fluxo exporta as partes antes da guarda, a guarda
+confere as partes e pula o `rastreio.db`, o envio tira o `rastreio.db` do índice e adiciona a pasta,
+o artefato leva a pasta), `testes/test_tamanho_dos_arquivos.py` (nenhum arquivo versionado acima de 95
+MB e o `rastreio.db` fora do git) e `testes/test_rastreio_partes.py` (ida e volta linha por linha).
