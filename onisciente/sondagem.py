@@ -710,6 +710,13 @@ CANDIDATOS: dict[str, list[str]] = {
     ],
     # A Lei Orgânica foi promulgada em 04/04/1990: o índice do Sileg tem o Diário Oficial desse dia
     # (do_19900404_000000929.pdf). O texto indexado dele e o arquivo no Sileg (L20).
+    # O Querido Diário redireciona a API para api.queridodiario.org.br (visto no Chrome em 06/12/2026).
+    "qd_novo": [
+        "https://api.queridodiario.org.br/gazettes?territory_ids=5208707&published_since=2025-03-01"
+        "&published_until=2025-03-31&size=100",
+        "https://queridodiario.ok.org.br/api/gazettes?territory_ids=5208707&published_since=2025-03-01"
+        "&published_until=2025-03-31&size=5",
+    ],
     "h_lom": [
         "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:%22do_19900404_000000929.pdf%22"
         "&fl=id,attr_content&wt=json",
