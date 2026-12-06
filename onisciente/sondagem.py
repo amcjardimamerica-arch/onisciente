@@ -708,6 +708,15 @@ CANDIDATOS: dict[str, list[str]] = {
         "&sort=id%20asc",
         "https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados/2005-2025",
     ],
+    # A Lei Orgânica foi promulgada em 04/04/1990: o índice do Sileg tem o Diário Oficial desse dia
+    # (do_19900404_000000929.pdf). O texto indexado dele e o arquivo no Sileg (L20).
+    "h_lom": [
+        "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:%22do_19900404_000000929.pdf%22"
+        "&fl=id,attr_content&wt=json",
+        "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:%22do_19900430_000000930.pdf%22"
+        "&fl=id,attr_content&wt=json",
+        "http://sileg.goiania.go.gov.br/geral/do_19900404_000000929.pdf",
+    ],
     # O IDEB por município (anos iniciais e finais), os arquivos que a página de resultados do INEP lista (L21).
     "h_ideb": [
         "https://download.inep.gov.br/ideb/resultados/divulgacao_anos_iniciais_municipios_2025.zip",
