@@ -1,0 +1,89 @@
+{
+ "fonte": "INEP, resultados do IDEB por município (divulgação de 2025)",
+ "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados",
+ "arquivos": {
+  "anos_iniciais": {
+   "url": "https://download.inep.gov.br/ideb/resultados/divulgacao_anos_iniciais_municipios_2025.zip",
+   "bytes": 25308289,
+   "sha256": "89100286327ab07a4b1318ba51974d62da90af334f663bedf6374cb67298a3e7"
+  },
+  "anos_finais": {
+   "url": "https://download.inep.gov.br/ideb/resultados/divulgacao_anos_finais_municipios_2025.zip",
+   "bytes": 24381009,
+   "sha256": "5f81ae18d33567608f10551d4f563a6879afc0182ff28cfd81e913958a30a6b3"
+  }
+ },
+ "lida_em": "2026-12-06",
+ "lida_por": "Chrome do usuário (o servidor do INEP derruba a conexão do robô e tem a cadeia de certificado incompleta)",
+ "municipio": "Goiânia",
+ "codigo_ibge": "5208707",
+ "nota": "Só as linhas de Goiânia da planilha .xlsx de dentro de cada zip. '-' é o que a planilha traz quando não há resultado. O IDEB de 2021 vem na planilha como 20212 (nota de rodapé do INEP).",
+ "ideb": {
+  "anos_iniciais": {
+   "Municipal": {
+    "2019": "5.9",
+    "2021": "5.9",
+    "2023": "6.5",
+    "2025": "6.6"
+   },
+   "Estadual": {
+    "2019": "6.7",
+    "2021": "6.7",
+    "2023": "6.5",
+    "2025": "-"
+   },
+   "Federal": {
+    "2019": "6.6",
+    "2021": "6.1",
+    "2023": "-",
+    "2025": "6.4"
+   },
+   "Pública": {
+    "2019": "6",
+    "2021": "5.9",
+    "2023": "6.5",
+    "2025": "6.6"
+   }
+  },
+  "anos_finais": {
+   "Municipal": {
+    "2019": "5",
+    "2021": "5.1",
+    "2023": "5.4",
+    "2025": "5.4"
+   },
+   "Estadual": {
+    "2019": "5.5",
+    "2021": "5.3",
+    "2023": "5.6",
+    "2025": "5.9"
+   },
+   "Federal": {
+    "2019": "-",
+    "2021": "-",
+    "2023": "-",
+    "2025": "5.8"
+   },
+   "Pública": {
+    "2019": "5.4",
+    "2021": "5.3",
+    "2023": "5.6",
+    "2025": "5.8"
+   }
+  }
+ },
+ "saeb": {
+  "anos_iniciais": {
+   "Municipal": {
+    "2023": "235.98",
+    "2025": "237.67"
+   }
+  },
+  "anos_finais": {
+   "Municipal": {
+    "2023": "262.36",
+    "2025": "261.37"
+   }
+  }
+ }
+}
