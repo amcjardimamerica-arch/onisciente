@@ -42,9 +42,11 @@ SICONFI_ANTIGAS = ("https://apidatatransparencia.tesouro.gov.br/ords/siconfi/tt/
 # O Querido Diário mudou a API para o próprio domínio (queridodiario.ok.org.br/api); o
 # subdomínio antigo passou a recusar o aperto de mão TLS (alerta 40) para qualquer cliente,
 # curl e openssl inclusive, nas rodadas de 26 e 27/11. A via nova vem primeiro; a antiga
-# fica de reserva, e a que respondeu fica anotada no banco (meta ``qd_via``).
+# fica de reserva, e a que respondeu fica anotada no banco (meta ``qd_via``). Em 06/12/2026 a API passou a
+# redirecionar para api.queridodiario.org.br, que respondeu ao robô na sondagem ``qd_novo``: é a terceira via.
 QUERIDO_DIARIO_VIAS = ("https://queridodiario.ok.org.br/api/gazettes",
-                       "https://api.queridodiario.ok.org.br/gazettes")
+                       "https://api.queridodiario.ok.org.br/gazettes",
+                       "https://api.queridodiario.org.br/gazettes")
 QUERIDO_DIARIO = QUERIDO_DIARIO_VIAS[0]
 SILEG_SOLR = "https://sileg.goiania.go.gov.br/solr-4.1.0/select"
 PNCP = "https://pncp.gov.br/api/consulta/v1/"
