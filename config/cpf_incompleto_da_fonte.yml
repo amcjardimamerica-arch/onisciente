@@ -48,6 +48,13 @@ no_banco:
     fonte_que_publica_inteiro:
       - "Os mesmos do cpf_parcial"
 
+  - tabela: transferegov_registros
+    coluna: json
+    fonte: Transferegov, módulo fundo a fundo (gestao_financeira_lancamentos), campo doc_favorecido_gestao_financeira_mask
+    forma: "***NNNNN*** (a API publica o CPF do favorecido pessoa física já mascarado nesse campo; o CNPJ vem inteiro)"
+    fonte_que_publica_inteiro:
+      - "Cruzamento no próprio banco: o mesmo favorecido (nome e dígitos do meio) com o CPF inteiro na despesa de Goiânia, no PNCP ou no FNS"
+      - "Portal da Transparência da União, pagamentos da transferência fundo a fundo (a_conferir)"
 nos_publicados_antigos:
   # Páginas do Cadê o Queijo feitas a partir do texto do Diário Oficial do Município, que já publica o CPF de
   # servidores e beneficiários mascarado (***.NNN.NNN-**). Ficam como a fonte publicou.
