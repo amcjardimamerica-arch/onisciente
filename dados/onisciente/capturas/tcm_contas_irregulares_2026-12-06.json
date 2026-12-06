@@ -1,0 +1,696 @@
+{
+ "fonte": "TCM-GO, acesso à informação, listas de contas irregulares ou com parecer de reprovação",
+ "pagina": "https://acessoainformacao.tcmgo.tc.br/cidadao/outras_informacoes/contas_irregulares_tcm/tipo_id=1",
+ "pedido": {
+  "metodo": "POST",
+  "endereco": "https://acessoainformacao.tcmgo.tc.br/api",
+  "corpo": {
+   "multi_request": "true",
+   "params": {
+    "0-x": {
+     "tipo_id": "1, 2 e 3",
+     "limit": "0, 1000",
+     "acao": "contas_irregulares_tcm/listar",
+     "txtbusca": "GOIANIA"
+    }
+   }
+  }
+ },
+ "lida_em": "2026-12-06",
+ "lida_por": "Chrome do usuário (a página responde 403 ao robô)",
+ "respostas": {
+  "1": {
+   "linhas": 3,
+   "sha256_do_json": "47c1820116eb336b1117578122559dad8712a7a796a7adab785d0fc350a075bd"
+  },
+  "2": {
+   "linhas": 89,
+   "sha256_do_json": "efcfc12fea64ba53c932c614fa5d8137f0c1639e00899c4ede314acdc6a4cbcc"
+  },
+  "3": {
+   "linhas": 37,
+   "sha256_do_json": "7be16bedb29d20fe5b559c1f7309a86cfb5a95028ccd083de3a589e892415416"
+  }
+ },
+ "nota": "Só as linhas de Goiânia (o nome antes de ' - ' é GOIANIA), com o CPF como a página publica: do 4º ao 8º dígito. O CSV dos dados abertos publica só os dois primeiros. Os demais campos (datas, acórdão, assunto) são os mesmos do CSV já coletado.",
+ "linhas": [
+  {
+   "tipo_id": "1",
+   "tipo_nome": "Contas de Prefeitos e Ex-Prefeitos",
+   "processo_fase": "04514/23 - 1",
+   "nome": "ROGERIO OLIVEIRA DA CRUZ",
+   "cpf": "***.428.37*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "02223/24 - 1",
+   "nome": "LUIZ AUGUSTO DE SOUSA",
+   "cpf": "***.457.79*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "02223/24 - 1",
+   "nome": "RICARDO FERNANDES BARBOSA",
+   "cpf": "***.611.26*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "01305/24 - 2",
+   "nome": "LUIZ CARLOS DA SILVA JUNIOR",
+   "cpf": "***.170.62*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "07345/25 - 1",
+   "nome": "ALEX JOSE SILVA",
+   "cpf": "***.723.35*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "03158/24 - 1",
+   "nome": "DURVAL FERREIRA FONSECA PEDROSO",
+   "cpf": "***.190.05*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "07184/24 - 1",
+   "nome": "ANA CAROLINA NUNES DE SOUZA ALMEIDA",
+   "cpf": "***.373.69*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "07047/24 - 1",
+   "nome": "ALEX JOSE SILVA",
+   "cpf": "***.723.35*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "06952/24 - 1",
+   "nome": "RODRIGO SILVEIRA MELO",
+   "cpf": "***.065.68*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "10169/23 - 1",
+   "nome": "ALISSON SILVA BORGES",
+   "cpf": "***.254.49*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "10169/23 - 1",
+   "nome": "ALEX GAMA DE SANTANA",
+   "cpf": "***.870.32*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "06672/23 - 2",
+   "nome": "RODRIGO SILVEIRA MELO",
+   "cpf": "***.065.68*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "07049/23 - 1",
+   "nome": "RODRIGO SILVEIRA MELO",
+   "cpf": "***.065.68*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "07049/23 - 1",
+   "nome": "ANA CAROLINA NUNES DE SOUZA ALMEIDA",
+   "cpf": "***.373.69*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "07050/23 - 1",
+   "nome": "RODRIGO SILVEIRA MELO",
+   "cpf": "***.065.68*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "07050/23 - 1",
+   "nome": "PABLO HENRIQUE SILVA REZENDE",
+   "cpf": "***.359.81*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "01672/23 - 3",
+   "nome": "CARLOS ALBERTO BRANCO ANTUNES JUNIOR",
+   "cpf": "***.687.23*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "05317/16 - 1",
+   "nome": "ORMANDO JOSE PIRES JUNIOR",
+   "cpf": "***.216.23*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "05317/16 - 1",
+   "nome": "ADEMAR AZEVEDO SOARES",
+   "cpf": "***.598.33*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "11269/13 - 1",
+   "nome": "LUCIANO HENRIQUE DE CASTRO",
+   "cpf": "***.855.04*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "11269/13 - 1",
+   "nome": "PAULO DE TARSO BATISTA",
+   "cpf": "***.253.42*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "11269/13 - 1",
+   "nome": "WILLION CARLOS REIS DE BARROS",
+   "cpf": "***.898.47*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "11269/13 - 1",
+   "nome": "PAULO CESAR FORNAZIER",
+   "cpf": "***.065.38*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "08235/22 - 2",
+   "nome": "RODRIGO SILVEIRA MELO",
+   "cpf": "***.065.68*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "20905/12 - 3",
+   "nome": "LUCIANO HENRIQUE DE CASTRO",
+   "cpf": "***.855.04*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "21708/13 - 7",
+   "nome": "PAULO CESAR FORNAZIER",
+   "cpf": "***.065.38*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "21708/13 - 7",
+   "nome": "LUCIANO HENRIQUE DE CASTRO",
+   "cpf": "***.855.04*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "21708/13 - 6",
+   "nome": "JOSE ANTONIO NACIFF NETO",
+   "cpf": "***.193.74*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "21708/13 - 7",
+   "nome": "JOSE ANTONIO NACIFF NETO",
+   "cpf": "***.193.74*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "21708/13 - 6",
+   "nome": "PAULO CESAR FORNAZIER",
+   "cpf": "***.065.38*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "21708/13 - 6",
+   "nome": "LUCIANO HENRIQUE DE CASTRO",
+   "cpf": "***.855.04*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "02450/23 - 1",
+   "nome": "DURVAL FERREIRA FONSECA PEDROSO",
+   "cpf": "***.190.05*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "07794/22 - 1",
+   "nome": "DURVAL FERREIRA FONSECA PEDROSO",
+   "cpf": "***.190.05*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "07304/22 - 1",
+   "nome": "ALEX GAMA DE SANTANA",
+   "cpf": "***.870.32*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "24146/12 - 4",
+   "nome": "LUIZ CARLOS ORRO DE FREITAS",
+   "cpf": "***.900.46*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "24146/12 - 4",
+   "nome": "WESLEY BATISTA DA SILVA",
+   "cpf": "***.537.58*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "07225/22 - 1",
+   "nome": "RODRIGO SILVEIRA MELO",
+   "cpf": "***.065.68*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "07225/22 - 1",
+   "nome": "ILTON BELCHIOR CRUVINEL",
+   "cpf": "***.839.40*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "11069/25 - 1",
+   "nome": "ALEX GAMA DE SANTANA",
+   "cpf": "***.870.32*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "15737/15 - 1",
+   "nome": "JAIRO GOMES DAS NEVES",
+   "cpf": "***.851.37*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "15737/15 - 1",
+   "nome": "RODRIGO GONCALVES",
+   "cpf": "***.432.01*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "15737/15 - 1",
+   "nome": "JOSE ALFREDO ROSENDO COELHO",
+   "cpf": "***.858.00*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "15737/15 - 1",
+   "nome": "SEBASTIAO PEIXOTO MOURA",
+   "cpf": "***.683.09*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "15737/15 - 1",
+   "nome": "GERALDO MAGELA GONCALVES",
+   "cpf": "***.557.46*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "12718/15 - 1",
+   "nome": "WASHINGTON DOS SANTOS RAMALHO",
+   "cpf": "***.837.40*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "12718/15 - 1",
+   "nome": "NIVALDO DOS SANTOS",
+   "cpf": "***.275.76*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "01259/21 - 2",
+   "nome": "FATIMA MRUE",
+   "cpf": "***.954.91*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "06418/21 - 1",
+   "nome": "ILTON BELCHIOR CRUVINEL",
+   "cpf": "***.839.40*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "06209/21 - 1",
+   "nome": "ILTON BELCHIOR CRUVINEL",
+   "cpf": "***.839.40*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "06419/21 - 1",
+   "nome": "ILTON BELCHIOR CRUVINEL",
+   "cpf": "***.839.40*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "06485/21 - 1",
+   "nome": "NELCIVONE SOARES DE MELO",
+   "cpf": "***.473.35*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "06485/21 - 1",
+   "nome": "MICHEL TODEL GORSKI",
+   "cpf": "***.143.55*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "06485/21 - 1",
+   "nome": "ANTONIO QUEIROGA GALVAO FILHO",
+   "cpf": "***.371.41*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "06485/21 - 1",
+   "nome": "YARA EMY TANIMITSU HASEGAWA",
+   "cpf": "***.712.89*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "06485/21 - 1",
+   "nome": "SEBASTIAO FERREIRA LEITE",
+   "cpf": "***.130.94*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "06485/21 - 1",
+   "nome": "MARIA CECILIA BARBIERI GORSKI",
+   "cpf": "***.578.50*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "06670/20 - 1",
+   "nome": "ILTON BELCHIOR CRUVINEL",
+   "cpf": "***.839.40*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "06761/20 - 1",
+   "nome": "ILTON BELCHIOR CRUVINEL",
+   "cpf": "***.839.40*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "06760/20 - 1",
+   "nome": "ILTON BELCHIOR CRUVINEL",
+   "cpf": "***.839.40*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "10844/16 - 3",
+   "nome": "WASHINGTON DOS SANTOS RAMALHO",
+   "cpf": "***.837.40*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "01911/18 - 2",
+   "nome": "FATIMA MRUE",
+   "cpf": "***.954.91*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "04029/18 - 2",
+   "nome": "SEBASTIAO PEIXOTO MOURA",
+   "cpf": "***.683.09*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "02553/18 - 2",
+   "nome": "JOSE EULALIO VIEIRA",
+   "cpf": "***.907.77*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "01757/17 - 2",
+   "nome": "FERNANDO MACHADO DE ARAUJO",
+   "cpf": "***.175.98*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "02677/19 - 1",
+   "nome": "RONALDO VIEIRA",
+   "cpf": "***.290.94*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "15216/09 - 1",
+   "nome": "FERNANDO MACHADO DE ARAUJO",
+   "cpf": "***.175.98*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "02778/17 - 2",
+   "nome": "HAROISO FERREIRA DE OLIVEIRA",
+   "cpf": "***.542.40*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "02778/17 - 2",
+   "nome": "VALTER PEREIRA DA SILVA",
+   "cpf": "***.356.47*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "11123/17 - 1",
+   "nome": "JOSE MARCOS DE PAULA MACHADO",
+   "cpf": "***.673.26*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "11547/17 - 1",
+   "nome": "JOSE MARCOS DE PAULA MACHADO",
+   "cpf": "***.673.26*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "03621/16 - 2",
+   "nome": "FERNANDO MACHADO DE ARAUJO",
+   "cpf": "***.175.98*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "19277/18 - 1",
+   "nome": "ANDERSON GONCALVES DA SILVA",
+   "cpf": "***.781.23*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "19277/18 - 1",
+   "nome": "HAROISO FERREIRA DE OLIVEIRA",
+   "cpf": "***.542.40*.**"
+  },
+  {
+   "tipo_id": "2",
+   "tipo_nome": "Contas de gestão de demais autoridades",
+   "processo_fase": "18805/18 - 1",
+   "nome": "ALEXANDRE SILVA DE MAGALHAES",
+   "cpf": "***.733.50*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "03158/24 - 1",
+   "nome": "WILSON MODESTO POLLARA",
+   "cpf": "***.708.30*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "02162/23 - 1",
+   "nome": "WELMES MARQUES DA SILVA",
+   "cpf": "***.189.66*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "04630/22 - 1",
+   "nome": "WALKENIO VICENTE CAVARZAN",
+   "cpf": "***.060.88*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "14615/15 - 1",
+   "nome": "MARCIA ELAINE DE BRITO REIS",
+   "cpf": "***.945.19*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "14615/15 - 1",
+   "nome": "WASHINGTON DOS SANTOS RAMALHO",
+   "cpf": "***.837.40*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "04714/21 - 3",
+   "nome": "PATRICIA DUARTE SANTOS ALCOVIAS",
+   "cpf": "***.729.62*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "04714/21 - 3",
+   "nome": "MARIA BERNADETE DOS SANTOS",
+   "cpf": "***.013.26*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "04714/21 - 2",
+   "nome": "PATRICIA DUARTE SANTOS ALCOVIAS",
+   "cpf": "***.729.62*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "21584/14 - 3",
+   "nome": "JOSE GERALDO FAGUNDES FREIRE",
+   "cpf": "***.790.21*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "09809/16 - 2",
+   "nome": "WASHINGTON DOS SANTOS RAMALHO",
+   "cpf": "***.837.40*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "15426/15 - 1",
+   "nome": "DANILO DE SOUSA MORAIS",
+   "cpf": "***.505.08*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "18782/14 - 1",
+   "nome": "ORMANDO JOSE PIRES JUNIOR",
+   "cpf": "***.216.23*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "18782/14 - 1",
+   "nome": "LUCIANO HENRIQUE DE CASTRO",
+   "cpf": "***.855.04*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "18782/14 - 1",
+   "nome": "PAULO DE TARSO BATISTA",
+   "cpf": "***.253.42*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "10060/20 - 2",
+   "nome": "LUCIANO HENRIQUE DE CASTRO",
+   "cpf": "***.855.04*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "12243/19 - 1",
+   "nome": "LUCIANO HENRIQUE DE CASTRO",
+   "cpf": "***.855.04*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "12243/19 - 1",
+   "nome": "CARLOS GRANJEIRO KECHICHIAN",
+   "cpf": "***.384.26*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "01052/14 - 1",
+   "nome": "CARLOS GRANJEIRO KECHICHIAN",
+   "cpf": "***.384.26*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "10615/13 - 4",
+   "nome": "DARIO DELIO CAMPOS",
+   "cpf": "***.308.07*.**"
+  },
+  {
+   "tipo_id": "3",
+   "tipo_nome": "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "processo_fase": "20306/12 - 2",
+   "nome": "JOSE SEBBA JUNIOR",
+   "cpf": "***.527.34*.**"
+  }
+ ]
+}
