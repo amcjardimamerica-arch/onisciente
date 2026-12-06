@@ -85,6 +85,7 @@ def montar(ctx: D.Contexto) -> tuple[dict, dict[str, dict], list[dict]]:
         "indicios": {"fichas": ind["fichas"], "familias": ind["familias"], "rotulos": ind["rotulos"],
                      "estacoes_da_familia": ind["estacoes_da_familia"], "estacoes": D.ESTACOES_TEXTO},
         "transparencia": D.transparencia(ctx),
+        "sem_publicacao": D.sem_publicacao(ctx),
         "tempo": D.tempo(ctx),
     }
     # 03/12/2026: a etapa do cruzamento com a JUCEG e o CPF das empresas (pedido da titular), e as contagens das
@@ -100,6 +101,9 @@ def montar(ctx: D.Contexto) -> tuple[dict, dict[str, dict], list[dict]]:
                    "critica": int((pf.get("forte") or 0) + (lf.get("forte") or 0)),
                    "rotulo": "indício(s) forte(s) e médio(s) de parentesco e de laranja, 2024 a 2026"},
         "juceg": J.contagem(paginas["juceg"]),
+        # 06/12/2026: os dados a pedir por acesso à informação, na cor do "a confirmar" (ausência de publicação).
+        "sem_publicacao": {"n": len(paginas["sem_publicacao"]["pedidos"]), "critica": 0, "semdado": True,
+                           "rotulo": "dado(s) sem publicação a pedir por acesso à informação"},
     }
     for pid, temas in TEMAS_DA_PAGINA.items():
         if pid in paginas and pid != "indicios":

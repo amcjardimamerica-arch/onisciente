@@ -63,6 +63,8 @@ ICONES = {
                     '<path d="M7 8.5h2M7 12h2M7 15.5h2M15 13.5h2M15 17h2"/>'),
     "normas": ('<path d="M12 4v16M7 20h10M5 7.5h14"/><path d="m6.5 7.5-3 6.5h6zM17.5 7.5l-3 6.5h6z"/>'
                '<path d="M3.5 14a3 1.6 0 0 0 6 0M14.5 14a3 1.6 0 0 0 6 0"/>'),
+    # 06/12/2026: os dados sem publicação (o envelope do pedido de acesso à informação).
+    "oficio": ('<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.6 7 8.4 6.2L20.4 7"/>'),
     "conforme": '<circle cx="12" cy="12" r="9"/><path d="m7.8 12.4 2.8 2.8 5.6-6"/>',
     "alerta": '<path d="M12 3.2 21.6 20H2.4z"/><path d="M12 9.5v5M12 17.3v.2"/>',
     "semdado": ('<rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke-dasharray="3.2 2.4"/>'
@@ -174,7 +176,7 @@ def regua(paginas: list[dict], atual: str) -> str:
             f'<a class="trilho-mapa" href="#fluxo">{icone("consulta")}<span>Ver o fluxo</span></a></div></nav>')
 
 
-_ICONE_DA_CONSULTA = {"indicios": "alerta", "secretarias": "secretarias", "leis": "normas"}
+_ICONE_DA_CONSULTA = {"indicios": "alerta", "secretarias": "secretarias", "leis": "normas", "sem_publicacao": "oficio"}
 
 
 def html(pagina: dict, comum: dict, dados: dict, fontes: dict, indice: list, *, versao_estatico: str) -> str:

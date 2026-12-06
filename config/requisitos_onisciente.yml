@@ -681,7 +681,9 @@
     seis pastas em 2026 (Saúde 13,3%, Educação 5,2%, Infraestrutura 9,9%, Comurg 60,8%, Assistência 29,9%, Administração 23,0%
     do pago); cobertura 0,0 em todas.'
   falta: 'A cobertura passa a acender só onde a fonte do empenho tem ponte para a fonte nova (desde 03/12/2026, pelo
-    histórico do Município: 22,9% do pago); os códigos 100, 101, 118 e 103 esperam a tabela oficial do TCM-GO. A prestação do índice vem das parcerias
+    histórico do Município: 22,9% do pago; desde 06/12/2026 também pela tabela oficial do TCM-GO, com 41,63% do pago); os
+    códigos 100, 101, 103 e 190 dependem do detalhamento (DDD) de cada empenho, que o portal não publica e que a aba Dados
+    sem Publicação pede à SEFIN. A prestação do índice vem das parcerias
     do Município (com_prestacao_por_parceria), não das de cada pasta. A tempestividade usa a data da versão em vigor, então
     uma retificação conta como entrega tardia.'
   trava: testes/test_execucao.py::test_trilha_da_secretaria_conta_so_o_pago_do_exercicio

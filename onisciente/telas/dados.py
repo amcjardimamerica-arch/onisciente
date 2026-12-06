@@ -66,6 +66,9 @@ PAGINAS = (
     ("indicios", "Desconformidades", "Consulta", "Todas as desconformidades, por etapa, condição, gravidade e secretaria"),
     ("secretarias", "Secretarias", "Consulta", "Quanto cada secretaria contratou e quanto destoa"),
     ("leis", "Normas", "Consulta", "A régua de cada conferência e onde está a norma"),
+    # Pedido da titular de 06/12/2026: os pedidos de acesso à informação ficam nesta aba, prontos e não enviados.
+    ("sem_publicacao", "Dados sem Publicação", "Consulta",
+     "O dado exato a pedir para cada lacuna do sistema e o ofício pronto, um por órgão"),
 )
 
 # Os temas de desconformidade: cada ficha cai em um tema, cada tema numa etapa e numa tela (e numa seção dela).
@@ -1226,6 +1229,34 @@ def transparencia(ctx: Contexto) -> dict:
             "falhas": falhas, "selo": selo_dados,
             "escada": [{"n": d.numero, "nome": d.nome, "fundamento": d.fundamento, "agir": d.prazo_para_agir,
                         "decidir": d.prazo_para_decidir, "obs": d.observacao} for d in ESCADA]}
+
+
+def sem_publicacao(ctx: Contexto) -> dict:
+    """Pedido da titular de 06/12/2026: o que falta publicar, o dado exato a pedir para fechar cada lacuna do
+    sistema e o ofício de acesso à informação pronto, um por órgão. Nada é enviado: o texto fica pronto para quem
+    assina."""
+    from .. import sem_publicacao as sp
+    from ..legal import normas as nm
+    try:
+        aus_normas = nm.ausencias(mapa=ctx.mapa, banco=ctx.banco)
+    except Exception:  # noqa: BLE001 - sem as procuras do Sileg, as normas ficam fora desta rodada
+        aus_normas = []
+    pedidos = sp.montar(panoramas=ctx.panoramas, municipio=_ausencias_municipio(ctx), normas=aus_normas)
+    itens = []
+    for p in pedidos:
+        d = p.como_dict()
+        itens.append({**{k: (limpa(v) if isinstance(v, str) else v) for k, v in d.items()},
+                      "fonte": ctx.originais.sem_original(f"semp:{p.id}", limpa(p.ausencia.o_que_falta, 120),
+                                                          f"Não publicado. Deveria estar em: {d['onde']}.",
+                                                          selo="roxo")})
+    oficios = [{"destinatario": o.destinatario, "esfera": esfera_do(o.destinatario), "itens": len(o.itens),
+                "texto": sem_travessao(o.texto(hoje=ctx.hoje))} for o in sp.oficios(pedidos, ctx.hoje)]
+    return {"aviso": sp.AVISO, "assunto": sp.ASSUNTO, "pedidos": itens, "oficios": oficios, "escada": sp.escada()}
+
+
+def esfera_do(destinatario: str) -> str:
+    from ..lai import esfera
+    return esfera(destinatario)
 
 
 _COR_AUDITADO = {"cumpre": "verde", "falha": "azul", "sem_dado": "cinza"}

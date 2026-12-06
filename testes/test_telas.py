@@ -40,6 +40,7 @@ PAGINAS = ("index", "origem", "leis", "trilha", "secretarias", "pisos", "pessoal
            "licitacao",  # 03/12/2026: a tela da licitação e da modalidade, pedida pela titular em 01/12/2026
            "grupos",  # 03/12/2026: a tela dos grupos empresariais e do parentesco, pedida pela titular em 28/11 e 01/12/2026
            "juceg",  # 03/12/2026: a etapa do cruzamento com a JUCEG e o CPF das empresas, pedida pela titular em 03/12/2026
+           "sem_publicacao",  # 06/12/2026: os dados sem publicação e os ofícios de acesso à informação, pedidos pela titular
            "indicios", "transparencia", "tempo")
 
 
@@ -1023,7 +1024,7 @@ def test_o_fluxo_das_etapas_esta_em_todas_as_telas_com_o_cruzamento(site):
         cruz = html.split('data-etapa="cruzamento"', 1)[1].split("</ul>", 1)[0]
         assert 'href="grupos.html"' in cruz and 'href="juceg.html"' in cruz, p
         assert 'id="trilho"' in html and 'class="fluxo-pe"' in html, p
-        assert html.count('aria-current="step"') == 2 or p in ("indicios", "secretarias", "leis"), p
+        assert html.count('aria-current="step"') == 2 or p in ("indicios", "secretarias", "leis", "sem_publicacao"), p  # as telas da Consulta ficam fora do fluxo
 
 
 def test_o_fluxo_nao_tem_rolagem_lateral():

@@ -147,3 +147,29 @@ decisoes:
         exercícios anteriores com restos a pagar pagos, convênios de emendas anteriores a 2024, acórdãos do TCU
         de 2022 e 2023 sobre Goiânia, contas irregulares julgadas antes de 2024 e sanções encerradas antes
         de 2024.
+
+  - id: L-01
+    data: "2026-12-06T21:03Z"
+    texto_do_usuario: >-
+      Não vai fazer pedido de lei de acesso a inforamação por aqui / Crie junto da aba "Consulta" ao lado de
+      "Desconformidades" "Secretarias" e "Normas" uma aba de Dados sem Publicação, onde ali serão feitos os
+      pedidos de Lei de Acesso a Informação. Automatize a criação de ofícios e de quais dados especificamente
+      devem ser solicitados para suprir laculas no sistema
+    regra: >-
+      O sistema não envia pedido de acesso à informação. A aba "Dados sem Publicação", no grupo Consulta depois de
+      Normas, lista cada lacuna do sistema com o dado exato a pedir, a conferência que ele destrava, onde deveria
+      estar publicado e o fundamento, e monta o ofício de cada órgão pronto para quem assina protocolar. A lista
+      junta o registro das lacunas conhecidas (config/dados_sem_publicacao.yml) com o que as conferências apuram a
+      cada geração (ausências dos panoramas, demonstrativos vencidos e normas não localizadas).
+    cumprida_em:
+      - onisciente/sem_publicacao.py (a lista do que pedir, sem repetição, e os ofícios por órgão)
+      - config/dados_sem_publicacao.yml (as lacunas conhecidas, cada uma com o dado exato e os requisitos)
+      - onisciente/telas/dados.py (PAGINAS e sem_publicacao) e onisciente/telas/estatico/app.js (a tela)
+    travas:
+      - testes/test_sem_publicacao.py
+    travas_detalhe:
+      - testes/test_sem_publicacao.py::test_aba_fica_na_consulta_ao_lado_de_desconformidades_secretarias_e_normas
+      - testes/test_sem_publicacao.py::test_cada_lacuna_diz_o_dado_exato_e_vira_item_de_oficio
+      - testes/test_sem_publicacao.py::test_conferencias_do_mes_entram_sozinhas_sem_repetir
+      - testes/test_sem_publicacao.py::test_nada_e_enviado_por_aqui
+      - testes/test_sem_publicacao.py::test_o_mesmo_pedido_em_meses_seguidos_e_os_nomes_do_mesmo_orgao_viram_um_so
