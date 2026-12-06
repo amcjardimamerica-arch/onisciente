@@ -1,6 +1,6 @@
 # Diagnóstico da coleta histórica (2024-01 a 2026-12)
 
-Rodada de 2026-12-05T10:30:09+00:00. Banco: `dados/onisciente/historico.db`.
+Rodada de 2026-12-06T10:12:46+00:00. Banco: `dados/onisciente/historico.db`.
 
 Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (ela respondeu e o dado não estava lá). As duas nunca se misturam.
 
@@ -11,21 +11,21 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Cadastro das empresas na Receita Federal (CNPJ e QSA) | 1355 | 1353 | 2 | 0 | 547.0 |
 | Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 2.0 |
 | Cota-parte do Estado (Secretaria da Economia de Goiás) | 6 | 6 | 0 | 0 | 41.6 |
-| Execução item a item no portal de Goiânia (TransWeb) | 355 | 355 | 0 | 0 | 382.0 |
+| Execução item a item no portal de Goiânia (TransWeb) | 355 | 355 | 0 | 0 | 379.5 |
 | Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 130.7 |
 | FNDE (liberações da educação) | 1231 | 1231 | 0 | 0 | 1027.2 |
 | Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 106.8 |
 | Portais e endereços configurados | 25 | 20 | 5 | 0 | 243.8 |
 | Impedimentos (CEPIM e inidôneos do TCU) | 5 | 1 | 4 | 0 | 2.9 |
 | Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.5 |
-| Contratações (PNCP) | 2028 | 2028 | 0 | 0 | 46608.7 |
+| Contratações (PNCP) | 2142 | 2142 | 0 | 0 | 51024.3 |
 | Documentos dos contratos no PNCP (quem assina pela contratada) | 4047 | 4047 | 0 | 0 | 6475.3 |
-| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 16885 | 16820 | 65 | 0 | 87299.1 |
-| Diário Oficial pelo Querido Diário | 72 | 26 | 46 | 0 | 268.8 |
+| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 16952 | 16888 | 64 | 0 | 87247.3 |
+| Diário Oficial pelo Querido Diário | 72 | 26 | 46 | 0 | 278.9 |
 | Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 2.7 |
 | SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 25.7 |
 | SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 1.1 |
-| Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 24.8 |
+| Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 25.1 |
 | Leis de Goiânia baixadas do SILEG | 47 | 47 | 0 | 0 | 23.3 |
 | Procura das leis não localizadas no SILEG | 15 | 15 | 0 | 0 | 7.3 |
 | Demonstrativo da educação (SIOPE) | 17 | 16 | 1 | 0 | 74.1 |
