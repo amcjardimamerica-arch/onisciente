@@ -700,6 +700,7 @@ def motor_querido_diario(ctx: Contexto, ibge: int) -> None:
                                           "LIMIT 1", (mes,)).fetchone():
             continue                             # fonte fora do ar: o mês já lido fica como estava
         ctx.banco.con.execute("DELETE FROM diario_oficial WHERE fonte = 'querido_diario' AND mes = ?", (mes,))
+        ctx.banco.con.execute("DELETE FROM diario_oficial_mes WHERE fonte = 'querido_diario' AND mes = ?", (mes,))
         for (dia, edicao, extra), item in sorted(edicoes.items()):
             ctx.banco.inserir("diario_oficial", {
                 "fonte": "querido_diario", "mes": mes, "data": dia, "edicao": edicao,
