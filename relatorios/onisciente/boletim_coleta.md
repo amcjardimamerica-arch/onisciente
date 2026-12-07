@@ -1,7 +1,7 @@
-# Coleta em andamento: boletim de 2026-12-07T01:51+00:00
+# Coleta em andamento: boletim de 2026-12-07T02:01+00:00
 
-Desde 2026-12-06T21:10:47+00:00: 9062 chamadas registradas.
-Última chamada: 2026-12-07T01:51:29+00:00 (arquivo 25141524000123-1-000537/2026 2).
+Desde 2026-12-06T21:10:47+00:00: 9398 chamadas registradas.
+Última chamada: 2026-12-07T01:59:57+00:00 (arquivo 25141524000123-1-000787/2026 3).
 
 ## Por fonte
 
@@ -10,7 +10,7 @@ Desde 2026-12-06T21:10:47+00:00: 9062 chamadas registradas.
 | goiania.bsit-br.com.br | ok | 1722 |
 | goiania.bsit-br.com.br | tempo do motor nesta rodada esgotado | 1 |
 | pncp.gov.br/api/consulta | ok | 140 |
-| pncp.gov.br/api/pncp | ok | 7019 |
+| pncp.gov.br/api/pncp | ok | 7355 |
 | pncp.gov.br/api/pncp | HTTP 403 | 158 |
 | pncp.gov.br/api/pncp | RemoteDisconnected | 22 |
 
@@ -20,7 +20,7 @@ Desde 2026-12-06T21:10:47+00:00: 9062 chamadas registradas.
 |---|---|---|---|---|
 | goiania.bsit-br.com.br | 1722 | 3.1 | 5.6 | 20.3 |
 | pncp.gov.br/api/consulta | 140 | 23.0 | 74.6 | 126.5 |
-| pncp.gov.br/api/pncp | 7019 | 0.6 | 2.4 | 37.4 |
+| pncp.gov.br/api/pncp | 7355 | 0.6 | 2.4 | 37.4 |
 
 ## O que o banco tem agora
 
