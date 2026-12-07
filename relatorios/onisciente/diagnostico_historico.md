@@ -1,6 +1,6 @@
 # Diagnóstico da coleta histórica (2024-01 a 2026-12)
 
-Rodada de 2026-12-07T06:05:56+00:00. Banco: `dados/onisciente/historico.db`.
+Rodada de 2026-12-07T13:01:51+00:00. Banco: `dados/onisciente/historico.db`.
 
 Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (ela respondeu e o dado não estava lá). As duas nunca se misturam.
 
@@ -18,6 +18,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | folha_goiania | 1723 | 1722 | 1 | 0 | 6213.6 |
 | Portais e endereços configurados | 25 | 20 | 5 | 0 | 243.8 |
 | Impedimentos (CEPIM e inidôneos do TCU) | 2 | 2 | 0 | 0 | 1.8 |
+| ipca | 2 | 2 | 0 | 0 | 0.7 |
 | Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.5 |
 | Contratações (PNCP) | 1904 | 1904 | 0 | 0 | 42871.8 |
 | Documentos dos contratos no PNCP (quem assina pela contratada) | 3433 | 3380 | 53 | 0 | 5125.5 |
