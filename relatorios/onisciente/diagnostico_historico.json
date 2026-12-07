@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-03T22:22:37+00:00",
+ "rodada": "2026-12-06T21:11:10+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -122,6 +122,19 @@
    "erros": {}
   },
   {
+   "motor": "folha_goiania",
+   "nome": "folha_goiania",
+   "chamadas": 1723,
+   "ok": 1722,
+   "falhas": 1,
+   "tentativas": 1722,
+   "http_429": 0,
+   "segundos": 6213.6,
+   "erros": {
+    "não tentado: tempo do motor nesta rodada esgotado": 1
+   }
+  },
+  {
    "motor": "fontes",
    "nome": "Portais e endereços configurados",
    "chamadas": 25,
@@ -162,14 +175,40 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 1772,
-   "ok": 1764,
-   "falhas": 8,
-   "tentativas": 1839,
+   "chamadas": 1904,
+   "ok": 1904,
+   "falhas": 0,
+   "tentativas": 1993,
    "http_429": 0,
-   "segundos": 38389.7,
+   "segundos": 42871.8,
+   "erros": {}
+  },
+  {
+   "motor": "pncp_arquivos",
+   "nome": "Documentos dos contratos no PNCP (quem assina pela contratada)",
+   "chamadas": 3433,
+   "ok": 3380,
+   "falhas": 53,
+   "tentativas": 3433,
+   "http_429": 0,
+   "segundos": 5125.5,
    "erros": {
-    "não tentado: tempo do motor nesta rodada esgotado": 8
+    "HTTP 403": 44,
+    "RemoteDisconnected: Remote end closed connection without response": 9
+   }
+  },
+  {
+   "motor": "pncp_compras_arquivos",
+   "nome": "Documentos das contratações no PNCP (edital, termo de referência, estudo técnico)",
+   "chamadas": 4102,
+   "ok": 3975,
+   "falhas": 127,
+   "tentativas": 4102,
+   "http_429": 0,
+   "segundos": 3964.1,
+   "erros": {
+    "HTTP 403": 114,
+    "RemoteDisconnected: Remote end closed connection without response": 13
    }
   },
   {
@@ -370,9 +409,9 @@
    26680069.8
   ],
   "repasses_fnas_arquivo": 0,
-  "contratacoes_pncp": 2602,
+  "contratacoes_pncp": 2772,
   "contratos_pncp": [
-   2270,
+   2272,
    61
   ],
   "fontes": [
@@ -713,13 +752,6 @@
    "motor": "fnas",
    "titulo": "Repasses federais (FNAS): 1 de 4 chamadas falharam",
    "detalhe": "Erro mais comum: planilha do ano não publicada na página do FNAS (1 vezes).",
-   "proposta": "Ver a tabela coletas do banco para os endereços exatos."
-  },
-  {
-   "tipo": "falha",
-   "motor": "pncp",
-   "titulo": "Contratações (PNCP): 8 de 1772 chamadas falharam",
-   "detalhe": "Erro mais comum: não tentado: tempo do motor nesta rodada esgotado (8 vezes).",
    "proposta": "Ver a tabela coletas do banco para os endereços exatos."
   },
   {
