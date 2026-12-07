@@ -85,7 +85,7 @@ def _linhas(ls) -> list[dict]:
 
 def _pessoa(p) -> dict:
     if isinstance(p, G.Pessoa):
-        return {"nome": p.nome, "doc": p.doc, "papel": limpa(p.qualificacao, 80), "empresa": p.cnpj,
+        return {"nome": p.nome, "doc": p.mostrar, "papel": limpa(p.qualificacao, 80), "empresa": p.cnpj,
                 "tipo": "socio", "l": _linhas([p.linha])}
     return {"nome": p.nome, "doc": p.cpf, "papel": limpa(p.papel, 200), "empresa": "", "tipo": "agente",
             "l": _linhas([p.linha])}
@@ -149,7 +149,7 @@ def dados(ctx, resultado: G.Resultado | None = None) -> dict:
             "sinais": [{"tipo": s["tipo"], "titulo": TITULOS_SINAIS.get(s["tipo"], s["tipo"]), "texto": limpa(s["texto"], 400),
                         "l": _linhas(s.get("linhas") or [])} for s in g.sinais],
             "parentes": parentes})
-    laranjas = [{"nome": x.pessoa.nome, "doc": x.pessoa.doc, "papel": limpa(x.pessoa.qualificacao, 80),
+    laranjas = [{"nome": x.pessoa.nome, "doc": x.pessoa.mostrar, "papel": limpa(x.pessoa.qualificacao, 80),
                  "empresas": [limpa(e, 120) for e in x.empresas], "nota": x.nota, "faixa": x.faixa,
                  "motivos": [{"t": limpa(t, 400), "l": _linhas(ls)} for t, ls in x.motivos]}
                 for x in res.laranjas[:LARANJAS_NA_TELA]]

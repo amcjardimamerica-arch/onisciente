@@ -1,0 +1,479 @@
+URL: http://goiania.bsit-br.com.br/portal/employee-general-data.jsf
+POST: {}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 29534
+
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd" >
+
+<html lang="pt-BR" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Gest&atilde;o P&uacute;blica</title>
+	<meta charset="iso-8859-1" />
+	<!--[if IE 9]>
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<![endif]-->
+	
+	<!--[if IE 8]>
+	<meta http-equiv="X-UA-Compatible" content="IE=8" />
+	<![endif]-->
+	
+	<!--[if gt IE 10]>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<![endif]-->
+	
+	<link class="component" href="/faces/a4j/s/3_3_3.Finalorg/richfaces/renderkit/html/css/basic_classes.xcss/DATB/eAG7sPfl7QtADAAdlAaj;jsessionid=48A8ABA603E92ECFDD60F5E2487BBAC4" rel="stylesheet" type="text/css" /><link class="component" href="/faces/a4j/s/3_3_3.Finalorg/richfaces/renderkit/html/css/extended_classes.xcss/DATB/eAG7sPfl7QtADAAdlAaj;jsessionid=48A8ABA603E92ECFDD60F5E2487BBAC4" media="rich-extended-skinning" rel="stylesheet" type="text/css" /><link class="component" href="/faces/a4j/s/3_3_3.Final/org/richfaces/skin.xcss/DATB/eAG7sPfl7QtADAAdlAaj;jsessionid=48A8ABA603E92ECFDD60F5E2487BBAC4" rel="stylesheet" type="text/css" /><script src="/faces/a4j/g/3_3_3.Finalorg.ajax4jsf.javascript.AjaxScript" type="text/javascript"></script><script src="/faces/a4j/g/3_3_3.Finalorg.ajax4jsf.javascript.PrototypeScript" type="text/javascript"></script><script src="/faces/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/utils.js" type="text/javascript"></script><script src="/faces/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/browser_info.js" type="text/javascript"></script><script src="/faces/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/modalPanel.js" type="text/javascript"></script><script src="/faces/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/modalPanelBorders.js" type="text/javascript"></script><script src="/faces/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/datascroller.js" type="text/javascript"></script><script type="text/javascript">window.RICH_FACES_EXTENDED_SKINNING_ON=true;</script><script src="/faces/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/skinning.js" type="text/javascript"></script><style type="text/css">
+	label {
+		margin-right:20px;
+		margin-left:7px;	
+	}
+	input[type=radio] {    
+	    margin-right:0px;
+	}
+	</style>
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+	<meta name="apple-mobile-web-app-capable" content="yes" />
+	<link type="text/css" rel="stylesheet" href="/css/jade/bootstrap.min.css?v=20152606" />
+	<link type="text/css" rel="stylesheet" href="/css/jade/bootstrap-pcuoldiveo.css" />
+	<link rel="shortcut icon" href="/assets/images/icon-sigep.png" />
+	 <!--[if lt IE 9]>
+				<script type="text/javascript" src="/js/html5.js"></script>
+				<script type="text/javascript" src="/js/respond.min.js"></script>
+		<![endif]-->
+	<link href="/css/jade/jquery-ui-1.10.3.custom.min.css" rel="stylesheet" type="text/css" />
+	<link href="/css/jade/home.css?v=201506071700" rel="stylesheet" type="text/css" />
+    <link type="text/css" rel="stylesheet" href="/assets/css/styles.css" />
+	
+	<script src="/js/analytics.js" type="text/javascript"></script>
+	<script src="/js/jquery.maskedinput-1.2.2.js" type="text/javascript"></script>
+	<script src="/js/jquery.numeric.js" type="text/javascript"></script>
+	<script src="/js/jquery.maskMoney.0.2.js?t=202410160839" type="text/javascript"></script>
+	<script src="/js/jquery.alphanumeric.js" type="text/javascript"></script>
+	<script src="/js/public-management.js" type="text/javascript"></script>
+
+	<script src="/js/fingertechweb.js" type="text/javascript"></script>
+	
+	<script type="text/javascript">
+		var $r = jQuery.noConflict();
+	</script>
+
+</head>
+<body id="home" class="logged" style="background-image:url(/imagens/fundo2.png); background-repeat:repeat;">
+
+<div style="position:fixed !important; z-index:9999; text-align:right; bottom:0; margin-bottom:0; right:0; margin-right:0; margin:0; padding:0px 0px 7px 0px; border-image:0">
+	<a href="http://www.bsit-br.com.br/" target="_blank">
+		<img title="Desenvolvido por: SIGEP - Sistema Integrado de Gest&atilde;o P&uacute;blica" alt="Desenvolvido por: SIGEP - Sistema Integrado de Gest&atilde;o P&uacute;blica" width="80" height="25" src="/imagens/assinatura.gif" border="0" />
+	</a>
+</div>
+<header><?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd" >
+
+
+	<script type="text/javascript" src="/js/scripts.js"></script>
+	<script type="text/javascript" src="/js/jquery.cookie.js"></script>
+
+	<link rel="alternate stylesheet" type="text/css" media="screen" href="/css/contraste.css" title="high-contrast-w-b" />
+
+	<style>
+		#acessibilidademin {  z-index:9999; position:fixed !important; cursor:pointer; font-weight: bold; font-size: 16px; text-align:right; top:0; left:0; margin:150px 0px 0px 0px; padding:7px; border-image:0; border-top-right-radius: 20px; border-bottom-right-radius: 20px; border: 1px solid rgb(221, 221, 221); background-color:rgb(11 19 103); color: rgb(255, 254, 254); }
+		#acessibilidademax {  z-index:9999; position:fixed !important; padding: 12px;float: left; width: 200px; margin-top: 5px; background-color:rgb(221, 221, 221); border: 1px solid #ddd;margin-left:-500px; }
+		#acessibilidademax .titulo { font-size: 12px; color: #999;height: 30px; padding:0px !important; margin:0px !important; cursor:pointer; font-weight:bolder;  }
+		#acessibilidademax .titulo div { margin:0px; padding:5px }
+	</style>
+		<div id="acessibilidademin">
+			<i class="entypo entypo-accessibility"></i>
+		</div>
+		<div id="acessibilidademax">
+			<div class="container-fluid">
+				<div class="row" id="fecharacessibilidade">
+					<div class="col-sm-8">Acessibilidade</div>
+					<div class="col-sm" style="float: right">
+						<img src="../imagens/close.png" alt="SIGEP - Sistema Integrado de Gest&atilde;o P&uacute;blica" title="SIGEP - Sistema Integrado de Gest&atilde;o P&uacute;blica" />
+					</div>
+				</div>
+			</div>
+			<div id="row" style="float: left; width: 100%; margin-top: 10px;">
+				<div style="float: left; margin-bottom: 10px;">Contraste do site: </div>
+				<button id="inst-bar-opt-contrast" style="width: 172px; margin-bottom:10px; " class="btn btn-primary">Contraste</button>
+
+				<div style="float:left;width: 200px;margin-bottom:10px;">Tamanho da fonte: </div>
+				<button id="aumentarfonte" style="width: 83px; margin-bottom:10px; " class="btn btn-primary">A +</button>
+				<button id="diminuirfonte" style="width: 83px; margin-bottom:10px; " class="btn btn-primary">A -</button>
+				<button id="fontepadrao" style="width: 172px; margin-bottom:10px; " class="btn btn-primary">A</button>
+			</div>
+		</div>
+
+</header>
+		
+		<section class="container mainSection">
+		  <div class="row"><?xml version="1.0" encoding="ISO-8859-1" ?>
+
+
+        <div class="col-sm-3" style="padding: 0;">
+<form id="menuForm" name="menuForm" method="post" action="/portal/employee-general-data.jsf;jsessionid=48A8ABA603E92ECFDD60F5E2487BBAC4" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="menuForm" value="menuForm" />
+
+                <aside class="mainSidebar" id="sidebar">
+                    <ul class="nav nav-list" id="menu-sidebar">
+                        <li class="nav-header branch item-solutions">
+                            <input id="searchInput" style="width: 100%; height: 40px;" placeholder="Pesquisar menu" oninput="filterMenu()" autocomplete="off" />
+                            <ul id="searchSuggestions" class="search-suggestions" style="display: none;">
+                            </ul>
+                        </li>
+                        <li class="nav-header branch item-resume">
+                            <a href="portal.jsf">
+                                <i class="entypo entypo-globe"></i>
+                                    P&aacute;gina Inicial
+                            </a>
+                        </li>
+
+                        <li class="nav-header branch item-solutions">
+                            <a href="#" class="tree-toggler" data-name="menu_pessoa">
+                                <i class="entypo entypo-users"></i>
+                                Servidores
+                                <span class="entypo entypo-chevron-up in entypo-down-open-1"></span>
+                            </a>
+                            <ul style="display: none;" class="nav nav-list tree">
+                                    <li class="menu-item">
+                                        <a href="/portal/employee-login.jsf">
+                                            01 - Portal do Servidor
+                                        </a>
+                                    </li>
+
+                                <li class="menu-item">
+                                    <a href="/portal/employee-register.jsf">
+                                        02 - Primeiro Acesso
+                                    </a>
+                                </li>
+
+                                <li class="menu-item">
+                                    <a href="/portal/recovery-password.jsf">
+                                        03 - Esqueci Minha Senha
+                                    </a>
+                                </li>
+
+                                <li class="menu-item">
+                                    <a href="/portal/admin-login.jsf">
+                                        04 - Login Administrativo
+                                    </a>
+                                </li>
+                                <li class="menu-item">
+                                    <a href="/portal/selection-process-registrations.jsf">
+                                        05 - Inscri&ccedil;&otilde;es Processo Seletivo
+                                    </a>
+                                </li>
+                                    <li class="menu-item">
+                                        <a href="/portal/employee-send-email-portal.jsf">
+                                            06 - Enviar contracheque por email
+                                        </a>
+                                    </li>
+
+                            </ul>
+                        </li>
+                    </ul>
+                </aside><input type="hidden" name="javax.faces.ViewState" id="javax.faces.ViewState" value="j_id1" autocomplete="off" />
+</form>
+        </div>
+
+        <script>
+            function filterMenu() {
+                var input = document.getElementById('searchInput');
+                var filter = input.value.toLowerCase();
+                var menuItems = document.querySelectorAll('.menu-item');
+                var suggestionsList = document.getElementById('searchSuggestions');
+
+                suggestionsList.innerHTML = '';
+
+                if (filter === '') {
+                    suggestionsList.style.display = 'none';
+                    return;
+                }
+
+                var suggestionsFound = false;
+
+                Array.from(menuItems).forEach(function(item) {
+                    var text = item.textContent || item.innerText;
+                    var link = item.querySelector('a').getAttribute('href');
+
+                    if (text.toLowerCase().includes(filter)) {
+
+                        var suggestionItem = document.createElement('li');
+                        suggestionItem.classList.add('suggestion-item');
+                        suggestionItem.innerHTML = '<a href="' + link + '">' + text + '</a>';
+
+
+                        suggestionsList.appendChild(suggestionItem);
+                        suggestionsFound = true;
+                    }
+                });
+
+                if (suggestionsFound) {
+                    suggestionsList.style.display = 'block';
+                } else {
+                    suggestionsList.style.display = 'none';
+                }
+            }
+
+            document.getElementById('searchSuggestions').addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    window.location.href = e.target.getAttribute('href');
+                }
+            });
+        </script>
+
+        <style>
+            #searchSuggestions {
+                list-style-type: none;
+                padding: 0;
+                margin: 0;
+                background-color: white;
+                border: 1px solid #ddd;
+                max-height: 200px;
+                overflow-y: auto;
+                position: absolute;
+                width: 100%;
+                z-index: 100;
+            }
+
+            .suggestion-item {
+                padding: 5px;
+                cursor: pointer;
+            }
+
+            .suggestion-item:hover {
+                background-color: #f0f0f0;
+            }
+
+            .suggestion-item a {
+                text-decoration: none;
+                color: #333;
+            }
+        </style>
+		    <div class="outSidebar hidden-xs"></div>
+		    <div class="col-sm-9" id="content">
+		      <div id="panelNotices">
+		        <ul>
+		        </ul>
+		      </div>
+		      <hr class="transparentHR" /><div id="panelFeatures"></div>
+<form id="downloadTMForm" name="downloadTMForm" method="post" action="/portal/employee-general-data.jsf;jsessionid=48A8ABA603E92ECFDD60F5E2487BBAC4" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="downloadTMForm" value="downloadTMForm" />
+
+
+                <script type="text/javascript">
+                    function processDownload() {
+                          var process = document
+                                .getElementById("downloadTMForm:generateFile");
+                        if (process.value == 'true') {
+                            document
+                                    .getElementById(
+                                            "downloadTMForm:downloadAnalyticFile")
+                                    .click();
+                        }
+                    }
+                </script><input id="downloadTMForm:generateFile" type="hidden" name="downloadTMForm:generateFile" value="false" />
+<script type="text/javascript" language="Javascript">function dpf(f) {var adp = f.adp;if (adp != null) {for (var i = 0;i < adp.length;i++) {f.removeChild(adp[i]);}}};function apf(f, pvp) {var adp = new Array();f.adp = adp;var i = 0;for (k in pvp) {var p = document.createElement("input");p.type = "hidden";p.name = k;p.value = pvp[k];f.appendChild(p);adp[i++] = p;}};function jsfcljs(f, pvp, t) {apf(f, pvp);var ft = f.target;if (t) {f.target = t;}f.submit();f.target = ft;dpf(f);};</script>
+<a id="downloadTMForm:downloadAnalyticFile" href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('downloadTMForm'),{'downloadTMForm:downloadAnalyticFile':'downloadTMForm:downloadAnalyticFile'},'');}return false"></a><a id="downloadTMForm:downloadAnalyticWindow" href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('downloadTMForm'),{'downloadTMForm:downloadAnalyticWindow':'downloadTMForm:downloadAnalyticWindow'},'_blank');}return false"></a><input type="hidden" name="javax.faces.ViewState" id="javax.faces.ViewState" value="j_id1" autocomplete="off" />
+</form><div id="panelInitial">
+				<div class="meio">
+<form id="employeeGeneralDataForm" name="employeeGeneralDataForm" method="post" action="/portal/employee-general-data.jsf;jsessionid=48A8ABA603E92ECFDD60F5E2487BBAC4" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="employeeGeneralDataForm" value="employeeGeneralDataForm" />
+
+						<div style="clear: both"></div>
+						<div><ul id="employeeGeneralDataForm:messagesGlobal"><li class="alert alert-danger">	N&atilde;o foram localizadas informa&ccedil;&otilde;es para os filtros informados </li></ul>
+						</div>
+						<ul id="sortable">
+							<li id="monitoring">
+								<div style="background-image:url(/imagens/jade/barra.png); background-repeat:repeat-y; font-weight:bold; color:#FFF; margin-bottom:20px; padding:4px; font-size:18px">Dados Gerais Folha</div>
+								<div class="panel-collapse" style="padding:0px 0px 10px 0px;">
+									<span style="color:#29a082;">Voc&ecirc; est&aacute; aqui:</span>
+									<a href="portal.jsf">Portal da transpar&ecirc;ncia &gt;</a>
+									<a href="#" style="color:#29a082; font-weight: 600;">Dados Gerais Folha</a>
+								</div>
+                                <div style="clear: both"></div>
+								   <div style="float: left; margin: 0px 10px 0px 0px; width: 550px;">
+										<label style="margin: 0px 0 0 0px; font-weight: normal"><span style="color: #F00; font-style: italic; font-size: 11px">*
+										</span> Institui&ccedil;&atilde;o:</label><select id="employeeGeneralDataForm:institutions" name="employeeGeneralDataForm:institutions" class="form-control" size="1">	<option value="">SELECIONE</option>
+	<option value="1" selected="selected">01 - SECRETARIA MUNICIPAL DE GOVERNO</option>
+	<option value="2">02 - PROCURADORIA GERAL DO MUNICIPIO</option>
+	<option value="3">03 - SECRETARIA MUNICIPAL DE COMUNICACAO</option>
+	<option value="4">04 - SECRETARIA MUNICIPAL DE ADMINISTRACAO</option>
+	<option value="5">05 - SECRETARIA MUNICIPAL DE FINANCAS</option>
+	<option value="6">06 - SECRETARIA MUNICIPAL DE EDUCA&Ccedil;&Atilde;O - SME</option>
+	<option value="67">07 - SECRETARIA MUNICIPAL DE INFRA_ESTRUTURA</option>
+	<option value="69">08 - SECRETARIA MUNICIPAL DE FISCALIZACAO URBANA</option>
+	<option value="7">09 - SECRETARIA MUNICIPAL DE CULTURA</option>
+	<option value="8">10 - SECRETARIA MUNICIPAL DE SAUDE</option>
+	<option value="71">11 - SECRETARIA MUNICIPAL DE TURISMO E DESEN. ECONOMICO</option>
+	<option value="72">12 - SECRETARIA MUNICIPAL DO MEIO AMBIENTE</option>
+	<option value="9">13 - CONTROLADORIA GERAL DO MUNICIPIO</option>
+	<option value="10">14 - SECRETARIA MUNICIPAL DE PLANEJAMENTO URBANO (INATIVA)</option>
+	<option value="73">15 - SECRETARIA MUNICIPAL DE ESPORTE E LAZER (INATIVA)</option>
+	<option value="74">16 - SECRETARIA MUNICIPAL DE TURISMO</option>
+	<option value="75">17 - SECRETARIA MUNICIPAL DO TRABALHO, EMPREGO E RENDA</option>
+	<option value="11">18 - SECRETARIA MUNICIPAL DE DESENVOLVIMENTO HUMANO E SOCIAL (INATIVA)</option>
+	<option value="76">19 - SECRETARIA MUNICIPAL DE HABITACAO</option>
+	<option value="77">20 - AGENCIA MUNICIPAL DE OBRAS</option>
+	<option value="12">23 - AGENCIA DE REGULACAO DE GOIANIA</option>
+	<option value="13">24 - AG&Ecirc;NCIA MUNICIPAL DE TURISMO, EVENTOS E LAZER</option>
+	<option value="14">25 - AG&Ecirc;NCIA MUNICIPAL DO MEIO AMBIENTE</option>
+	<option value="15">26 - AG&Ecirc;NCIA DA GUARDA CIVIL METROPOLITANA DE GOI&Acirc;NIA</option>
+	<option value="78">27 - AGENCIA MUNIC. DE CIENCIA, TECNOLOGIA E INOVACAO</option>
+	<option value="79">28 - PARQUE MUTIRAMA DE GOIANIA</option>
+	<option value="80">30 - INSTITUTO DE PLANEJAMENTO MUNICIPAL DE GOIANIA</option>
+	<option value="16">33 - FUNDO FINANCEIRO DO MUNICIPIO DE GOIANIA-FUNFIN</option>
+	<option value="17">34 - FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA</option>
+	<option value="18">35 - INSTITUTO MUNICIPAL DE ASSIST&Ecirc;NCIA &Agrave; SA&Uacute;DE DOS SERVIDORES DE GOI&Acirc;NIA</option>
+	<option value="19">36 - INSTITUTO DE PREVID&Ecirc;NCIA DOS SERVIDORES DO MUNIC&Iacute;PIO DE GOI&Acirc;NIA</option>
+	<option value="81">37 - SECRETARIA MUNICIPAL DE TURISMO DE GOIANIA</option>
+	<option value="20">38 - SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA</option>
+	<option value="21">39 - SECRETARIA MUNICIPAL DE MOBILIDADE</option>
+	<option value="82">40 - INSTITUTO DE DESENVOLVIMENTO DE RECURSOS HUMANOS</option>
+	<option value="83">41 - SECRETARIA MUNCIPAL DE COMPRAS E LICITACOES</option>
+	<option value="84">42 - SECRETARIA MUNICIPAL DE DEFESA SOCIAL</option>
+	<option value="22">43 - SECRETARIA MUNICIPAL DE POL&Iacute;TICAS PARA AS MULHERES</option>
+	<option value="85">44 - SECRETARIA DE GESTAO DE PESSOAS</option>
+	<option value="23">45 - SECRETARIA MUNICIPAL DE DESENVOLVIMENTO E ECONOMIA CRIATIVA</option>
+	<option value="86">46 - SECRETARIA MUNICIPAL DE FISCALIZACAO</option>
+	<option value="24">47 - SECRETARIA MUNICIPAL DE DIREITOS HUMANOS E POL&Iacute;TICAS AFIRMATIVAS</option>
+	<option value="87">48 - SECRETARIA MUN. DE POLITICAS JUVENTUDE</option>
+	<option value="88">49 - SEC.MUNIC.DE POLITICAS PARA PROMOC.DA IGUAL.RACIAL</option>
+	<option value="89">50 - PARQUE ZOOLOGICO DE GOIANIA</option>
+	<option value="90">51 - SECRETARIA MUNICIPAL DA CASA CIVIL</option>
+	<option value="91">52 - SEC. MUNICIPAL DE CIENCIA, TECNOLOGIA E INOVACAO</option>
+	<option value="25">53 - FUNDO DE MANUTENCAO E DESENVOLVIMENTO DA EDUCACAO BASICA</option>
+	<option value="26">54 - SECRETARIA MUNICIPAL DE EDUCACAO E ESPORTE</option>
+	<option value="27">55 - FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO</option>
+	<option value="28">56 - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL (FOLHA)</option>
+	<option value="92">60 - PARQUE MUTIRAMA DE GOIANIA</option>
+	<option value="29">61 - SECRETARIA MUNICIPAL DE INOVA&Ccedil;&Atilde;O, CI&Ecirc;NCIA E TECNOLOGIA</option>
+	<option value="30">62 - SECRETARIA MUNICIPAL DE RELA&Ccedil;&Otilde;ES INSTITUCIONAIS</option>
+	<option value="31">63 - SECRETARIA MUNICIPAL DOS ESPORTES</option>
+	<option value="32">64 - ESCRITORIO DE PRIORIDADES ESTRATEGICAS</option>
+	<option value="33">65 - PROGRAMA DE DEFESA DO CONSUMIDOR - PROCON</option>
+	<option value="93">70 - AGENCIA MUNICIPAL DE TRANSITO,TRANS. MOBILIDADE</option>
+	<option value="94">80 - FUNDACAO MUNICIPAL DE DESENVOLVIMENTO COMUNITARIO</option>
+	<option value="95">81 - FUNDACAO ORQUESTRA SINFONICA DE GOIANIA</option>
+	<option value="96">85 - FUNDACAO MUSEU DE ORNITOLOGIA</option>
+	<option value="34">89 - COMURG OPERACIONAIS</option>
+	<option value="35">90 - COMPANHIA DE URBANIZACAO DE GOIANIA</option>
+	<option value="97">91 - COMPANHIA DE ILUMINACAO DO MUNICIPIO DE GOIANIA</option>
+	<option value="98">100 - COMPANHIA DE PAVIMENTACAO DE GOIANIA</option>
+	<option value="36">110 - CIA DE PROCESSAMENTO DE DADOS DO MUNICIPIO DE GOIANIA</option>
+	<option value="99">120 - CIA. DE OBRAS E HABITACAO DO MUNICIPIO DE GOIANIA</option>
+	<option value="100">130 - CAMARA MUNICIPAL DE GOIANIA</option>
+	<option value="101">140 - SOC.CIDADAO-2000</option>
+	<option value="37">150 - COMPANHIA METROPOLITANA DE TRANSPORTE COLETIVO</option>
+	<option value="102">200 - SISTEMA DE CRED.POP.- CREDICIDADANIA-BANCO DO POVO</option>
+	<option value="38">300 - FUNDO MUNICIPAL DE PROTECAO E DEFESA DO CONSUMIDOR</option>
+	<option value="39">301 - FUNDO MUNICIPAL DE DESENVOLVIMENTO URBANO</option>
+	<option value="40">302 - FUNDO DE APOIO A CULTURA</option>
+	<option value="41">303 - FUNDO MUNICIPAL DOS DIREITOS DA CRIANCA E DO ADOLESCENTE</option>
+	<option value="42">304 - FUNDO MUNICIPAL DE SAUDE (PRESTADORES)</option>
+	<option value="43">305 - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL</option>
+	<option value="45">307 - FUNDO DE APOIO A CIENCIA TECNOLOGIA E INOVACAO DE GOIANIA</option>
+	<option value="46">308 - FUNDO MUNICIPAL DO MEIO AMBIENTE (CNPJ SEMMA)</option>
+	<option value="47">309 - FUNDO MUNICIPAL DE HABITACAO DE INTERESSE SOCIAL</option>
+	<option value="48">310 - FUNDO MUNICIPAL DO MEIO AMBIENTE</option>
+	<option value="49">311 - FUNDO MUNICIPAL DE ASSISTENCIA AO TRABALHADOR</option>
+	<option value="50">312 - FUNDO MUNICIPAL DE TURISMO</option>
+	<option value="51">313 - FUNDO MUNICIPAL DE POLITICAS PUBLICAS SOBRE DROGAS</option>
+	<option value="52">314 - FUNDEB</option>
+	<option value="53">315 - FUNDO MUNICIPAL DE DESENVOLVIMENTO ECONOMICO</option>
+	<option value="54">316 - LIVRE</option>
+	<option value="103">318 - FUNDO MUNICIPAL DE CAPACITA&Ccedil;&Atilde;O E DESENVOLVIMENTO DO SERVIDOR P&Uacute;BLICO MUNICIPAL</option>
+	<option value="55">319 - FUNDO MUNICIPAL DE ESPORTE E LAZER DE GOIANIA</option>
+	<option value="56">320 - FUNDO MUNICIPAL DA GUARDA CIVIL METROPOLITANA</option>
+	<option value="57">321 - FUNDO MUNICIPAL DO IDOSO</option>
+	<option value="58">322 - FUNDO MUNICIPAL DE SANEAMENTO BASICO</option>
+	<option value="59">400 - FISCAIS SEC.SAUDE</option>
+	<option value="105">500 - SECRETARIA MUNICIPAL DA CASA CIVIL</option>
+	<option value="106">501 - SECRETARIA MUNICIPAL DE HABITA&Ccedil;&Atilde;O E REGULARIZA&Ccedil;&Atilde;O FUNDI&Aacute;RIA</option>
+	<option value="107">502 - SECRETARIA MUNICIPAL DE EFICI&Ecirc;NCIA</option>
+	<option value="108">503 - SECRETARIA MUNICIPAL DE ARTICULA&Ccedil;&Atilde;O INSTITUCIONAL DE CAPTA&Ccedil;&Atilde;O</option>
+	<option value="109">504 - SECRETARIA MUNICIPAL DE GEST&Atilde;O DE NEG&Oacute;CIOS E PARCERIAS</option>
+	<option value="110">505 - SECRETARIA MUNICIPAL DA FAZENDA</option>
+	<option value="111">506 - SECRETARIA MUNICIPAL DE ENGENHARIA DE TR&Acirc;NSITO</option>
+	<option value="112">507 - SECRETARIA MUNICIPAL DE DESENVOLVIMENTO, IND&Uacute;STRIA, COM&Eacute;RCIO, AGRICULTURA E SERV</option>
+	<option value="113">508 - SECRETARIA MUNICIPAL DE INOVA&Ccedil;&Atilde;O E TRANSFORMA&Ccedil;&Atilde;O DIGITAL</option>
+	<option value="114">509 - SECRETARIA MUNICIPAL DE POL&Iacute;TICAS PARA MULHERES, ASSIST&Ecirc;NCIA SOCIAL E DIREITOS H</option>
+	<option value="115">510 - AG&Ecirc;NCIA MUNICIPAL DE TURISMO E EVENTOS - GOIANIATUR</option>
+	<option value="117">511 - SECRETARIA MUNICIPAL DE ESPORTE E LAZER</option>
+	<option value="118">512 - SECRETARIA MUNICIPAL DE PLANEJAMENTO E URBANISMO ESTRAT&Eacute;GICO</option>
+	<option value="60">600 - FUNDEB</option>
+	<option value="61">601 - FMMDE</option>
+	<option value="104">602 - ESPORTE</option>
+	<option value="62">800 - PATRIMONIO PROVISORIO</option>
+	<option value="63">820 - SUP. DE OBRAS DE PAVIMENTACAO DA CAPITAL</option>
+	<option value="64">916 - DEPTO CONTROLE ARRECADACAO</option>
+	<option value="65">999 - ORGAOS EXTERNOS A PREFEITURA</option>
+	<option value="66">1000 - PREFEITURA DE GOI&Acirc;NIA</option>
+	<option value="119">1001 - SECRETARIA MUNICIPAL DE EFICIENCIA</option>
+	<option value="120">1002 - SECRETARIA MUNICIPAL DE EDUCA&Ccedil;&Atilde;O - SME</option>
+</select>
+								   </div>
+								   <div style="float: left; margin: 0px 10px 0px 10px; width: 140px;">
+									   <span style="margin: 0px 0px 0px 0px; font-weight: normal"><span style="color: #F00; font-style: italic; font-size: 11px">*
+									   </span> Refer&ecirc;ncia:</span><input id="employeeGeneralDataForm:reference" type="text" name="employeeGeneralDataForm:reference" value="11/2026" class="form-control" />
+												<script type="text/javascript">
+													$r(document)
+															.ready(
+																	function() {
+																		var selector = "#employeeGeneralDataForm\\:reference";
+																		try {
+																			selector = eval("#employeeGeneralDataForm\\:reference");
+																		} catch (e) {
+																		}
+																		$r(selector).mask(
+																				'99/9999');
+																	});
+												</script>
+								   </div>
+                                <div style="margin: 0px 0px 10px 10px; float: right">
+                                   <div style="margin:17px 10px 0px 0px; float: right"><input class="btn btn-primary" id="employeeGeneralDataForm:employeeTransparencyFind" name="employeeGeneralDataForm:employeeTransparencyFind" onclick="A4J.AJAX.Submit('employeeGeneralDataForm',event,{'similarityGroupingId':'employeeGeneralDataForm:employeeTransparencyFind','actionUrl':'/portal/employee\x2Dgeneral\x2Ddata.jsf;jsessionid=48A8ABA603E92ECFDD60F5E2487BBAC4','parameters':{'employeeGeneralDataForm:employeeTransparencyFind':'employeeGeneralDataForm:employeeTransparencyFind'} } );return false;" value="Consultar" type="button" />
+                                   </div><img alt="" class="rich-spacer " height="1" id="employeeGeneralDataForm:j_id163" src="/faces/a4j/g/3_3_3.Finalimages/spacer.gif" width="10px" />
+                                </div>
+
+
+								<div style="clear: both"></div>
+								<div style="float: left; margin: 0px 10px 0px 0px; width: 100%;">
+								</div>
+							</li>
+                            <div class="panel-collapse" style="padding:10px 0px 10px 0px;">Atualizado em 03/12/2026
+                            </div>
+						</ul><input type="hidden" name="javax.faces.ViewState" id="javax.faces.ViewState" value="j_id1" autocomplete="off" />
+</form>
+				</div></div>
+		    </div>
+		  </div>
+		</section>
+<footer id="topoSup">
+
+<div class="container" style="margin-bottom:30px;">
+
+<div style="text-transform:lowercase; font-weight:normal; font-size:13px; float:left; text-align:left; width:60%; border:0px solid red">
+<div style="margin-right:30px; float:left"><img src="/imagens/jade/icon-home.png" height="20px" /> <a class="fonteRodape" href="http://www.bsit-br.com.br/" target="_blank">www.bsit-br.com.br</a></div>
+</div>
+
+
+
+<div style="float:right; text-align:right; width:40%; border:0px solid red"><span class="fonteRodape">&copy; 2015 - Gest&atilde;o P&uacute;blica. Todos os direitos reservados.</span></div>
+
+
+</div>
+	
+</footer>
+
+<script src="/js/jquery-1.11.0.min.js" type="text/javascript"></script>
+<script type="text/javascript">
+	var $j = jQuery.noConflict();
+</script>
+
+<script src="/js/bootstrap.min.js" type="text/javascript"></script>
+<script src="/js/bootstrap-pcuoldiveo.js" type="text/javascript"></script>
+<script src="/js/require.2.1.9.min.js" data-main="/js/" type="text/javascript"></script>
+</body>
+
+</html>

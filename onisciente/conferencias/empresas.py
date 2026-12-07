@@ -27,6 +27,7 @@ indício para apuração, nunca acusação, e a ficha diz isso.
 
 from __future__ import annotations
 
+
 import re
 import sqlite3
 from collections import Counter, defaultdict
@@ -241,6 +242,7 @@ class Pessoa:
     qualificacao: str
     faixa: str
     gestao: bool
+    mostrar: str = ""       # o documento para o texto: o CPF inteiro de outra fonte, quando há (P-02)
 
 
 def _contratos(con: sqlite3.Connection, cfg: dict) -> list[Contrato]:
@@ -289,8 +291,16 @@ def _empresas(con: sqlite3.Connection) -> tuple[dict[str, dict], dict[str, list[
     if _tabela(con, "cnpj_socios"):
         cur = con.execute("SELECT * FROM cnpj_socios")
         nomes = [c[0] for c in cur.description]
+        # O CPF inteiro que outra fonte publica para o mesmo sócio (nome e seis do meio) vai ao lado, em
+        # "_mostrar"; a coluna da Receita fica como veio (decisão do usuário de 03/12/2026, P-02).
+        from .. import cpf_sem_mascara
+        inteiros = cpf_sem_mascara.inteiros_do_banco(con)
         for linha in cur:
             r = dict(zip(nomes, linha))
+            for col, col_nome in (("cpf_cnpj", "nome"), ("representante_cpf", "representante")):
+                mostrado = cpf_sem_mascara.mostrar(r.get(col_nome), r.get(col), inteiros)
+                if r.get(col) and mostrado != r.get(col):
+                    r[f"{col}_mostrar"] = mostrado
             socios[r["cnpj"]].append(r)
     if _tabela(con, "cnpj_codigos"):
         cnaes = {c: d for c, d in con.execute("SELECT codigo, descricao FROM cnpj_codigos WHERE tabela = 'Cnaes'")}
@@ -306,7 +316,7 @@ def _servidores(con: sqlite3.Connection) -> list[dict] | None:
     """A folha nominal, se alguma frente a coletou: ``servidores(nome, cpf, cargo, orgao, inicio, fim)``
     (as colunas além do nome são opcionais). ``None`` quando não há folha no banco."""
     if not _tabela(con, "servidores"):
-        return None
+        return _servidores_da_folha(con)
     cols = [c[1] for c in con.execute("PRAGMA table_info(servidores)")]
     if "nome" not in cols:
         return None
@@ -314,6 +324,26 @@ def _servidores(con: sqlite3.Connection) -> list[dict] | None:
     linhas = [dict(zip(("nome", "cpf", "cargo", "orgao", "inicio", "fim"), r))
               for r in con.execute(f"SELECT {sel} FROM servidores")]
     return linhas or None
+
+
+def _servidores_da_folha(con: sqlite3.Connection) -> list[dict] | None:
+    """A folha por servidor de Goiânia (motor ``folha_goiania``, lacuna L1): uma pessoa por matrícula e órgão,
+    com o cargo e a lotação mais recentes, a admissão e a exoneração. Os conselheiros pagos por jeton ficam de
+    fora: não são servidores (Lei Orgânica, art. 29). A folha não publica CPF; o cruzamento é só pelo nome, e o
+    achado sai com o nome como a folha o publica (decisão P-03 da titular, 07/12/2026: nada é ocultado), marcado
+    "mesmo nome" porque sem CPF não há como confirmar que é a mesma pessoa."""
+    if not _tabela(con, "folha_servidores"):
+        return None
+    linhas = con.execute(
+        "SELECT nome, cargo, lotacao, orgao_id, min(admissao), max(coalesce(exoneracao, '')), max(competencia) "
+        "FROM folha_servidores WHERE coalesce(tipo_admissao, '') <> 'JETON' AND coalesce(nome, '') <> '' "
+        "GROUP BY matricula, orgao_id, nome").fetchall()
+    ultimo_mes = max((u for *_, u in linhas), default="")
+    # Sem a data de exoneração, quem sumiu da folha antes do último mês publicado deixou o órgão naquele mês.
+    return [{"nome": nome, "cpf": None, "cargo": cargo, "orgao": lotacao or f"órgão {orgao}",
+             "inicio": admissao or None,
+             "fim": exoneracao or (f"{ultima}-31" if ultima and ultima < ultimo_mes else None)}
+            for nome, cargo, lotacao, orgao, admissao, exoneracao, ultima in linhas] or None
 
 
 def pessoas_da_empresa(socios: list[dict]) -> list[Pessoa]:
@@ -330,12 +360,14 @@ def pessoas_da_empresa(socios: list[dict]) -> list[Pessoa]:
         else:
             continue
         out.append(Pessoa(chave, nome, s.get("cpf_cnpj") or "", s.get("qualificacao") or "",
-                          str(s.get("faixa_etaria") or ""), _gestao(s.get("qualificacao"))))
+                          str(s.get("faixa_etaria") or ""), _gestao(s.get("qualificacao")),
+                          s.get("cpf_cnpj_mostrar") or s.get("cpf_cnpj") or ""))
         rep = _norm(s.get("representante"))
         if rep:
             out.append(Pessoa(f"PF:{rep}|{miolo_cpf(s.get('representante_cpf'))}", rep,
                               s.get("representante_cpf") or "", s.get("qualificacao_representante") or
-                              "representante legal", "", True))
+                              "representante legal", "", True,
+                              s.get("representante_cpf_mostrar") or s.get("representante_cpf") or ""))
     return out
 
 
@@ -444,6 +476,9 @@ class _Conferidor:
         self.achados: list[Achado] = achados
         self.pessoas = {cnpj: pessoas_da_empresa(lista) for cnpj, lista in socios.items()}
         self._indice: tuple | None = None          # das sanções, montado no primeiro uso (_candidatas)
+        # Os servidores pelo nome normalizado, na ordem da folha (montado no primeiro uso): com a folha de 2024
+        # a 2026 são dezenas de milhares de pessoas, e comparar cada sócio com cada uma travava a conferência.
+        self._servidores_por_nome: dict[str, list[dict]] | None = None
         self._do_basico: tuple | None = None       # contratos e itens por CNPJ básico (_experiencia)
 
     def add(self, tipo: str, c: Contrato, chave: str, descricao: str, *, valor: float | None = None,
@@ -756,7 +791,7 @@ class _Conferidor:
                              por_nome=parcial)
                 else:
                     self.add("socio_sancionado", c, f"{c.id}-{s.cadastro}-{doc}",
-                             f"{pessoa.nome} ({pessoa.qualificacao or 'sócio'}, {pessoa.doc or 'documento não '
+                             f"{pessoa.nome} ({pessoa.qualificacao or 'sócio'}, {pessoa.mostrar or pessoa.doc or 'documento não '
                              'publicado'}) da contratada {c.fornecedor} (CNPJ {c.ni}) consta no {s.cadastro} "
                              f"({s.tipo or 'sanção'}; {periodo}) {momento} do contrato {c.id}",
                              gravidade="alta", cadastro=s.cadastro, por_nome=parcial)
@@ -771,10 +806,12 @@ class _Conferidor:
                     alvos.append((p.nome, miolo_cpf(p.doc), p.qualificacao or "sócio"))
         else:
             alvos.append((_norm(c.fornecedor), c.ni if len(c.ni) == 6 else c.ni[3:9], "fornecedor pessoa física"))
-        for nome, miolo, papel in alvos:
+        if self._servidores_por_nome is None:
+            self._servidores_por_nome = defaultdict(list)
             for s in self.servidores:
-                if _norm(s.get("nome")) != nome:
-                    continue
+                self._servidores_por_nome[_norm(s.get("nome"))].append(s)
+        for nome, miolo, papel in alvos:
+            for s in self._servidores_por_nome.get(nome, ()):
                 sm = miolo_cpf(s.get("cpf"))
                 if sm and miolo and sm != miolo:
                     continue
@@ -782,8 +819,9 @@ class _Conferidor:
                     continue
                 if s.get("fim") and str(s["fim"])[:10] < c.data:
                     continue
-                self.add("socio_servidor", c, f"{c.id}-{nome}",
-                         f"{nome} ({papel}) {'da contratada ' + c.fornecedor + ' (CNPJ ' + c.ni + ')' if c.pj else ''}"
+                quem, chave = f"{nome} ({papel})", f"{c.id}-{nome}"
+                self.add("socio_servidor", c, chave,
+                         f"{quem} {'da contratada ' + c.fornecedor + ' (CNPJ ' + c.ni + ')' if c.pj else ''}"
                          f" tem o mesmo nome{' e os mesmos dígitos de CPF' if sm and miolo else ''} de servidor do "
                          f"Município ({s.get('cargo') or 'cargo não informado'}, {s.get('orgao') or 'lotação não '
                          'informada'}) na data do contrato {c.id}", gravidade="alta",
@@ -963,7 +1001,7 @@ class _Conferidor:
                 ref = max(ref_pasta, key=lambda x: x.data)
             empresas = sorted({f"{self._nome(c.ni)} ({c.ni})" for c in ligados})
             self.add("socio_laranja", ref, f"laranja-{chave}",
-                     f"{p.nome} ({p.qualificacao or 'sócio'}, {p.doc or 'documento não publicado'}) "
+                     f"{p.nome} ({p.qualificacao or 'sócio'}, {p.mostrar or p.doc or 'documento não publicado'}) "
                      + " e ".join(motivos) + ": " + ", ".join(empresas[:12]),
                      valor=sum(c.valor for c in ligados), contratos=[c.id for c in ligados],
                      gravidade="alta" if len(raizes) >= minimo else "media", empresas=len(raizes))
@@ -1242,7 +1280,7 @@ def pagina(conf: ConferenciasEmpresas, *, hoje: date | None = None) -> str:
             if qsa:
                 corpo.append('<div class="tabela"><table><tr><th>Sócio ou administrador</th><th>Documento</th>'
                              "<th>Qualificação</th><th>Entrada</th><th>Faixa etária</th></tr>" + "".join(
-                                 f"<tr><td>{escape(q.get('nome') or '')}</td><td>{escape(q.get('cpf_cnpj') or '')}</td>"
+                                 f"<tr><td>{escape(q.get('nome') or '')}</td><td>{escape(q.get('cpf_cnpj_mostrar') or q.get('cpf_cnpj') or '')}</td>"
                                  f"<td>{escape(q.get('qualificacao') or '')}</td><td>{_data_br(q.get('data_entrada'))}</td>"
                                  f"<td>{escape(rf.FAIXAS_ETARIAS.get(str(q.get('faixa_etaria') or ''), ''))}</td></tr>"
                                  for q in qsa) + "</table></div>")

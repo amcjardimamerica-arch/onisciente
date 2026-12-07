@@ -436,6 +436,33 @@ def test_sem_folha_a_conferencia_roda_e_vira_alerta_de_transparencia(banco):
     assert any(x.codigo.startswith("EMP-SERV00") for x in c.fichas("2025-06"))
 
 
+def test_socio_servidor_pela_folha_por_servidor_com_o_nome(banco):
+    """Sem a tabela ``servidores``, a folha por servidor de Goiânia (motor folha_goiania) alimenta o cruzamento;
+    o achado leva o nome como a folha o publica (decisão P-03 da titular, 07/12/2026), marcado "mesmo nome" por
+    não haver CPF, e jeton não conta como servidor. Quem saiu da folha antes do último mês publicado deixou o órgão naquele mês."""
+    from onisciente.coletores import folha_goiania as fg
+    banco.con.execute("DROP TABLE servidores")
+    banco.con.executescript(fg.ESQUEMA)
+    linhas = [("2024-01", "4", 1, "77", "MARIA SERVIDORA", "2020-01-01", "", "ASSESSOR ESPECIAL", "SEMAD",
+               "Folha Mensal", "NOMEADO EFETIVO E ESTAVEL (CONCURSADO)"),
+              ("2026-10", "4", 1, "77", "MARIA SERVIDORA", "2020-01-01", "", "ASSESSOR ESPECIAL", "SEMAD",
+               "Folha Mensal", "NOMEADO EFETIVO E ESTAVEL (CONCURSADO)"),
+              ("2026-10", "111", 1, "88", "JOAO DA SILVA", "2025-05-01", "", "JETON", "GERENCIA JARI / CADEP",
+               "Folha Mensal", "JETON")]
+    banco.con.executemany("INSERT INTO folha_servidores (competencia, orgao_id, linha, matricula, nome, admissao, "
+                          "exoneracao, cargo, lotacao, folha, tipo_admissao) VALUES (?,?,?,?,?,?,?,?,?,?,?)", linhas)
+    c = empresas.conferir(banco.con, hoje=date(2026, 11, 27))
+    serv = _de(c, "socio_servidor")
+    assert len(serv) == 1 and serv[0].dados["cnpj"] == E and not _de(c, "folha_ausente")
+    assert "MARIA SERVIDORA" in serv[0].descricao and "MARIA SERVIDORA" in serv[0].chave
+    assert "ASSESSOR ESPECIAL" in serv[0].descricao and "mesmo nome" in serv[0].descricao
+    assert not any("JOAO" in a.descricao for a in serv)
+    banco.con.execute("DELETE FROM folha_servidores WHERE competencia = '2026-10' AND matricula = '77'")
+    banco.con.execute("INSERT INTO folha_servidores (competencia, orgao_id, linha, matricula, nome) "
+                      "VALUES ('2026-10', '4', 2, '99', 'OUTRA PESSOA')")
+    assert not _de(empresas.conferir(banco.con, hoje=date(2026, 11, 27)), "socio_servidor")
+
+
 def test_sancionada_na_data_e_socio_inidoneo(conf):
     sanc = _de(conf, "sancionada")
     assert [(a.dados["cnpj"], a.dados["cadastro"], a.dados["gravidade"]) for a in sanc] == [(D, "CEIS", "critica")]
@@ -551,3 +578,31 @@ def test_sancoes_sem_linhas_sao_nao_conferidas_e_nunca_empresa_limpa(banco, tmp_
     assert len(f) == 1 and f[0].verificacao is Verificacao.INCONCLUSIVO
     assert "ausência de dado" in f[0].como_esta and "HTTP 403" in f[0].como_esta
     assert "não conferidos" in empresas.pagina(c) and "não conferidos" in empresas.secao_parecer(c, "2025-06")
+
+
+def test_lista_de_inidoneos_do_tcu_pela_resposta_real_por_post(tmp_path):
+    """Bloco 5 (lacuna L14, 03/12/2026): a lista pública do TCU só responde a POST com corpo JSON e conta as
+    páginas a partir de 1 (o GET dava 405). A página é a resposta real da sondagem f_tcu3 (5 de 123 registros,
+    25 páginas de 5); o documento vem em ``numeroRegistro`` e as datas no formato dd/mm/aaaa."""
+    real = (DADOS / "tcu_inidoneos_real_pagina1.json").read_bytes()
+    linhas, mais = imp.pagina_tcu(real)
+    assert len(linhas) == 5 and mais is True
+    primeira = linhas[0]
+    assert primeira["cnpj_cpf"] == "30139983000102" and primeira["processo"] == "011.773/2022-7"
+    assert (primeira["inicio"], primeira["fim"]) == ("2025-02-01", "2028-02-01")
+    assert imp.url_tcu(0) == imp.TCU_INIDONEOS + "?paginaAtual=1&tamanhoPagina=500"
+    pedidos = []
+
+    def ler(url, formulario=None, cabecalhos=None, **_):
+        pedidos.append((url, formulario, (cabecalhos or {}).get("Content-Type")))
+        if "responsaveis-inidoneos" in url:
+            return base.Leitura(True, url, real, http=200)
+        return base.Leitura(False, url, b"", http=404, erro="HTTP 404")
+
+    b = historico.Banco(tmp_path / "h.db")
+    ctx = historico.Contexto(b, ["2026-12"], date(2026, 12, 3), ler_url=ler, dormir=lambda s: None, pausa=0)
+    r = motor_cnpj.motor_impedimentos(ctx)
+    tcu = [p for p in pedidos if "responsaveis-inidoneos" in p[0]]
+    assert tcu[0] == (imp.TCU_INIDONEOS + "?paginaAtual=1&tamanhoPagina=500", "{}", "application/json")
+    assert r["tcu"] == {"linhas": 5}
+    assert b.consultar("SELECT metodo FROM coletas WHERE motor = 'impedimentos' AND alvo = 'tcu 0'") == [("POST",)]

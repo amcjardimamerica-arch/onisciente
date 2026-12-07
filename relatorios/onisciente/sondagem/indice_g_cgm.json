@@ -1,0 +1,82 @@
+{
+ "quando": "2026-12-03T16:59:21+00:00",
+ "leituras": [
+  {
+   "fonte": "g_cgm",
+   "url": "https://www.goiania.go.gov.br/secretaria/controladoria-geral-do-municipio/",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 190681,
+   "arquivo": "g_cgm__www-goiania-go-gov-br-secretaria-controladoria-geral-do-municipio-b2553b22.txt",
+   "segundos": 1.5
+  },
+  {
+   "fonte": "g_cgm",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/",
+   "post": null,
+   "ok": false,
+   "http": 404,
+   "erro": "HTTP 404",
+   "bytes": 65536,
+   "arquivo": "g_cgm__www-goiania-go-gov-br-sing-transparencia-d742bdc8.txt",
+   "segundos": 1.3
+  },
+  {
+   "fonte": "g_cgm",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/prestacao-de-contas/",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144581,
+   "arquivo": "g_cgm__www-goiania-go-gov-br-sing-transparencia-prestacao-de-contas-8f41de8c.txt",
+   "segundos": 1.3
+  },
+  {
+   "fonte": "g_cgm",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/controle-interno/",
+   "post": null,
+   "ok": false,
+   "http": 404,
+   "erro": "HTTP 404",
+   "bytes": 65536,
+   "arquivo": "g_cgm__www-goiania-go-gov-br-sing-transparencia-controle-interno-ae41471f.txt",
+   "segundos": 1.5
+  },
+  {
+   "fonte": "g_cgm",
+   "url": "https://www10.goiania.go.gov.br/transweb/Portal_Contabilidade.aspx",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 16327,
+   "arquivo": "g_cgm__www10-goiania-go-gov-br-transweb-portal-contabilidade-aspx-5e85a66a.txt",
+   "segundos": 1.1
+  },
+  {
+   "fonte": "g_cgm",
+   "url": "https://www.goiania.go.gov.br/controladoria/",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 107003,
+   "arquivo": "g_cgm__www-goiania-go-gov-br-controladoria-3add19c4.txt",
+   "segundos": 1.5
+  },
+  {
+   "fonte": "g_cgm",
+   "url": "https://www.goiania.go.gov.br/secretaria/controladoria-geral-do-municipio/diretoria-de-administracao-e-financas-2/",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 157279,
+   "arquivo": "g_cgm__www-goiania-go-gov-br-secretaria-controladoria-geral-do-municipio-dire-2cf16f67.txt",
+   "segundos": 0.8
+  }
+ ]
+}

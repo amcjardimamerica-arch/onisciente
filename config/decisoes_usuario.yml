@@ -60,6 +60,44 @@ decisoes:
       historico --desde 2024-11 --ate 2026-11 --motores execucao_goiania --somar --releitura-completa), e as
       entidades do FNS pelo motor fns.
 
+  - id: P-02
+    data: "2026-12-03T15:32Z"
+    texto_do_usuario: >-
+      O CPF não deve ser mascarado em nenhum item do sistema / os dados são públicos e referentes a contratos
+      públicos / Crie uma nova regra que não deve mascarar nenhum dado pessoal encontrato com CPF, pois o CPF
+      constitui dado essencial de fiscalização e funcionamento do sistema
+    regra: >-
+      Nenhum item do sistema mascara, suprime, corta ou troca o CPF nem o dado pessoal que vem com ele (o nome):
+      coletores, bancos, conferências, telas, pareceres, relatórios, exportações e a leitura antiga do Diário
+      Oficial (Cadê o Queijo). Toda máscara de CPF guardada nos bancos tem de ser a da própria fonte e estar
+      registrada em config/cpf_incompleto_da_fonte.yml como dado incompleto da fonte, com a fonte que publica o
+      CPF inteiro. Quando outra fonte do banco publica o CPF inteiro da mesma pessoa (o mesmo nome e os mesmos
+      seis dígitos do meio, um só CPF), a tela e o parecer mostram o CPF inteiro, dizendo de onde ele veio e como
+      a primeira fonte o publicou; a coluna da fonte fica como veio (P-01). O que o sistema mascarou volta da
+      fonte (releitura).
+    amplia: P-01
+    revoga:
+      - o_que: >-
+          A supressão de CPF da leitura antiga do Diário Oficial (config/termos.yml, redacao_pessoal "cpf", que
+          trocava o CPF por [CPF-SUPRIMIDO] em cadeoqueijo/filtro.py) e a verificação que a exigia
+          (testes/autonomia_cadeoqueijo.py, "CPF suprimido").
+      - o_que: >-
+          O sócio mostrado na tela de grupos e no relatório de empresas só com o CPF mascarado da Receita quando
+          o banco já tem o CPF inteiro da mesma pessoa publicado por outra fonte.
+    cumprida_em:
+      - onisciente/cpf_sem_mascara.py (inventário, o que é da fonte, o completável, o relatório)
+      - config/cpf_incompleto_da_fonte.yml (o que a fonte publica mascarado e onde buscar inteiro)
+      - onisciente/conferencias/grupos.py e onisciente/conferencias/empresas.py (o CPF inteiro de outra fonte)
+      - onisciente/historico.py (o PNCP relê primeiro o ano com CPF mascarado pelo sistema)
+      - config/termos.yml (sem supressão de CPF)
+    travas:
+      - testes/test_cpf_sem_mascara.py
+    travas_detalhe:
+      - testes/test_cpf_sem_mascara.py::test_toda_mascara_do_banco_e_da_fonte_e_esta_registrada
+      - testes/test_cpf_sem_mascara.py::test_nenhuma_supressao_de_cpf_na_leitura_do_diario
+      - testes/test_cpf_sem_mascara.py::test_tela_mostra_o_cpf_inteiro_que_outra_fonte_publica
+      - testes/test_cpf_sem_mascara.py::test_nenhum_publicado_com_mascara_do_sistema
+
   - id: R-01
     data: "2026-11-28T12:10Z"
     texto_do_usuario: "Quero somente dados de 2024, 2025 e 2026"
@@ -109,3 +147,106 @@ decisoes:
         exercícios anteriores com restos a pagar pagos, convênios de emendas anteriores a 2024, acórdãos do TCU
         de 2022 e 2023 sobre Goiânia, contas irregulares julgadas antes de 2024 e sanções encerradas antes
         de 2024.
+
+  - id: L-01
+    data: "2026-12-06T21:03Z"
+    texto_do_usuario: >-
+      Não vai fazer pedido de lei de acesso a inforamação por aqui / Crie junto da aba "Consulta" ao lado de
+      "Desconformidades" "Secretarias" e "Normas" uma aba de Dados sem Publicação, onde ali serão feitos os
+      pedidos de Lei de Acesso a Informação. Automatize a criação de ofícios e de quais dados especificamente
+      devem ser solicitados para suprir laculas no sistema
+    regra: >-
+      O sistema não envia pedido de acesso à informação. A aba "Dados sem Publicação", no grupo Consulta depois de
+      Normas, lista cada lacuna do sistema com o dado exato a pedir, a conferência que ele destrava, onde deveria
+      estar publicado e o fundamento, e monta o ofício de cada órgão pronto para quem assina protocolar. A lista
+      junta o registro das lacunas conhecidas (config/dados_sem_publicacao.yml) com o que as conferências apuram a
+      cada geração (ausências dos panoramas, demonstrativos vencidos e normas não localizadas).
+    cumprida_em:
+      - onisciente/sem_publicacao.py (a lista do que pedir, sem repetição, e os ofícios por órgão)
+      - config/dados_sem_publicacao.yml (as lacunas conhecidas, cada uma com o dado exato e os requisitos)
+      - onisciente/telas/dados.py (PAGINAS e sem_publicacao) e onisciente/telas/estatico/app.js (a tela)
+    travas:
+      - testes/test_sem_publicacao.py
+    travas_detalhe:
+      - testes/test_sem_publicacao.py::test_aba_fica_na_consulta_ao_lado_de_desconformidades_secretarias_e_normas
+      - testes/test_sem_publicacao.py::test_cada_lacuna_diz_o_dado_exato_e_vira_item_de_oficio
+      - testes/test_sem_publicacao.py::test_conferencias_do_mes_entram_sozinhas_sem_repetir
+      - testes/test_sem_publicacao.py::test_nada_e_enviado_por_aqui
+      - testes/test_sem_publicacao.py::test_o_mesmo_pedido_em_meses_seguidos_e_os_nomes_do_mesmo_orgao_viram_um_so
+
+  - id: B-01
+    data: "2026-12-07T10:01Z"
+    texto_do_usuario: >-
+      O limite do github deve ser removido. O banco deve ter o tamanho necessário que for. / Sem o limite, publique
+      no painel / Quero dados completos e não precisa comprimir / Faça algo que funciona e atinja a finalidade
+    regra: >-
+      O banco do Onisciente não tem limite de tamanho: tem o tamanho que os dados completos de 2024 a 2026 pedirem.
+      Nenhum dado é cortado, resumido ou descartado para caber. O que segue valendo é o limite que o próprio GitHub
+      impõe a cada arquivo (100 MiB, recusado no envio), que não é do sistema e não pode ser tirado: por isso cada
+      arquivo versionado fica abaixo de 95 MB (testes/test_tamanho_dos_arquivos.py), e as tabelas grandes vão em
+      partes. As partes da folha e do rastreio seguem em gzip porque a compressão é sem perda (o arquivo volta byte
+      a byte) e é o que deixa o envio e a leitura no fluxo do GitHub funcionarem; não é corte de dado.
+    revoga:
+      - o_que: >-
+          O limite de 500 MB do banco inteiro da decisão de 27/11/2026 (docs/onisciente/decisoes.md, requisito 156),
+          conferido em testes/test_agenda.py::test_sqlite_atende_o_tamanho_e_a_consulta_de_referencia.
+    cumprida_em:
+      - docs/onisciente/decisoes.md (a decisão de 07/12/2026)
+      - testes/test_agenda.py (a trava mede a consulta de referência e não mede mais o tamanho)
+    travas:
+      - testes/test_agenda.py::test_sqlite_atende_o_tamanho_e_a_consulta_de_referencia
+      - testes/test_agenda.py::test_banco_sem_limite_de_tamanho_pela_decisao_b01
+      - testes/test_tamanho_dos_arquivos.py::test_nenhum_arquivo_versionado_passa_de_95_mb
+
+  - id: P-03
+    data: "2026-12-07T10:43Z"
+    texto_do_usuario: >-
+      Crie uma regra absoluta e não me encha o saco com isso mais / Quero que TODOS OS DADOS DE PESSOAS, COM CPF,
+      RG, ENDEREÇO, CEP, CONTA BANCÁRIA, [...] E QUALQUER [...] DADO QUE FOR ENCONTRADO PESSOAL SEJA COLOCADO NO
+      SISEMA / Estou cansado de falar que todo dado encontrato é público e nada deve ser suprimido ou ocultado ou
+      transformado ou qualquer outra [...] interpretação sua / Se encontrou é porque é dado disponível. O sistema
+      pega dados PÚBLICOS e que tem fiscalização pela Lei de Acesso a Informação e Transparência das Contas
+      Públicas. / Quero dados integrais e sem qualquer alteração. O código hash serve para isso, para não ter
+      [...] nenhuma de alteração entre a coleta e processamento dos dados / Faça e não em pergunte novamente de
+      dados pessoais. Quero tudo conforme veio. Não é um sistema que cria ou manipula informações. ele lê elas
+      conforme disponibilizadas e faz o processamento dos dados. Todos dados devem ser no máximo avaliado e
+      interpretado, mas jamais alterado
+    regra: >-
+      Regra absoluta: todo dado de pessoa que as fontes públicas já lidas pelo sistema publicam (nome, CPF, RG,
+      endereço, CEP, conta bancária e qualquer outro) entra no sistema integral, como a fonte publicou, e vai ao
+      parecer e ao site sem ser suprimido, ocultado, mascarado, trocado por apelido ou por hash, nem transformado.
+      O que a fonte publica mascarado fica como veio. O sistema só avalia e interpreta; o rastreio por hash prova
+      que nada mudou entre a coleta e o processamento. Nenhuma pergunta à titular antes de publicar nome ou outro
+      dado pessoal vindo dessas fontes. A coleta continua nas fontes públicas de gasto e transparência que o
+      sistema já usa.
+    revoga:
+      - o_que: >-
+          O achado de sócio que tem o mesmo nome de servidor da folha saía sem o nome ("um(a) sócio", chave por
+          hash do nome, marca ``anonimo`` em onisciente/conferencias/empresas.py).
+      - o_que: >-
+          As conferências da folha (onisciente/conferencias/folha.py) não publicavam nome ("nome tirado da folha só
+          vai ao site com o sim do titular"), e as travas exigiam o parecer sem nome
+          (testes/test_folha_conferencias.py e testes/test_empresas.py).
+      - o_que: >-
+          A tela de pessoal mostrava só a contagem dos atos do Diário Oficial ("nenhum nome, matrícula ou CPF
+          aparece nas telas"), e o coletor do FNDE deixava de fora as pessoas físicas da lista do SIMAD.
+      - pedido: a pergunta à titular antes de publicar nomes de sócios e servidores (pendente desde 06/12/2026)
+    cumprida_em:
+      - onisciente/conferencias/empresas.py (sócio com o mesmo nome de servidor da folha sai com o nome)
+      - onisciente/conferencias/folha.py (as fichas do piso e do jeton dizem quem, com o nome da folha)
+      - onisciente/telas/dados.py e onisciente/telas/estatico/app.js (os atos de pessoal do Diário Oficial com o nome)
+      - onisciente/coletores/fnde.py e motores_federais.py (a pessoa física da lista do SIMAD entra em fnde_pessoas)
+      - docs/onisciente/decisoes.md (a decisão de 07/12/2026, 10:43Z)
+    travas:
+      - testes/test_dado_integral.py
+      - testes/test_folha_conferencias.py
+      - testes/test_empresas.py
+    travas_detalhe:
+      - testes/test_dado_integral.py::test_decisao_p03_registrada
+      - testes/test_dado_integral.py::test_nenhum_modulo_oculta_o_nome_ou_o_dado_da_fonte
+      - testes/test_dado_integral.py::test_pessoa_fisica_da_lista_do_fnde_entra_com_o_nome
+      - testes/test_dado_integral.py::test_atos_de_pessoal_do_diario_vao_a_tela_com_o_nome
+      - testes/test_folha_conferencias.py::test_vencimento_inicial_do_magisterio_abaixo_do_piso_vira_indicio_com_o_nome
+      - testes/test_folha_conferencias.py::test_jeton_da_jari_e_do_cadep_no_teto_todo_mes_e_acima_do_teto
+      - testes/test_folha_conferencias.py::test_folha_real_de_2024_a_2026_conferida_com_os_nomes
+      - testes/test_empresas.py::test_socio_servidor_pela_folha_por_servidor_com_o_nome

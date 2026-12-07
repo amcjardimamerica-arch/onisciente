@@ -1,0 +1,8 @@
+URL: https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2024/10/arquivos
+POST: {}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 445
+
+[{"uri":"https://pncp.gov.br/pncp-api/v1/orgaos/17577524000142/compras/2024/10/arquivos/1","url":"https://pncp.gov.br/pncp-api/v1/orgaos/17577524000142/compras/2024/10/arquivos/1","tipoDocumentoDescricao":"Edital","cnpj":"17577524000142","anoCompra":2024,"sequencialCompra":10,"sequencialDocumento":1,"statusAtivo":true,"dataPublicacaoPncp":"2024-10-04T07:37:30","titulo":"92674805900072024000","tipoDocumentoId":2,"tipoDocumentoNome":"Edital"}]

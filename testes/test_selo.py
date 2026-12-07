@@ -345,3 +345,13 @@ def test_propostas_de_requisitos_tem_trava_que_existe():
             assert i["falta"].strip()
         arquivo, _, funcao = i["trava"].partition("::")
         assert arquivo == "testes/test_selo.py" and funcao in nomes, i["trava"]
+
+
+def test_radar_lido_no_chrome_do_usuario_entra_quando_a_sondagem_nao_le():
+    """O painel 6 do Radar recusa o robô; a leitura do Chrome do usuário (06/12/2026) fica em
+    dados/onisciente/capturas com a página, a data e quem leu, e o relatório mostra de onde veio."""
+    from onisciente.selo.avaliador import _radar
+    r = _radar([])
+    assert r["lido"] and r["nivel"] == "diamante" and r["indice"] == "95.85" and r["ciclo"] == 2026
+    assert r["url"].startswith("https://radardatransparencia.atricon.org.br/") and "Chrome" in r["lida_por"]
+    assert r["historico"]["2025"] == "95.41"

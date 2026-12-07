@@ -49,10 +49,16 @@ PARTES: dict[str, tuple[str, ...]] = {
     "sancoes": ("sancoes",),
     "series": ("siconfi_itens", "msc_itens", "externos_itens"),
     "despesa": ("despesa_eventos",),
+    "folha": ("folha_servidores",),
 }
 # Partes comprimidas: no ramo, um .jsonl.gz por tabela e ano (a coluna diz o ano); na conexão, um SQLite
 # de trabalho refeito a partir deles.
-COMPRIMIDAS: dict[str, dict[str, str]] = {"despesa": {"despesa_eventos": "data"}}
+COMPRIMIDAS: dict[str, dict[str, str]] = {"despesa": {"despesa_eventos": "data"},
+                                          "folha": {"folha_servidores": "competencia"}}
+# Tabelas comprimidas em um .gz por mês (a coluna começa com AAAA-MM), não por ano: a folha por servidor de
+# Goiânia tem dezenas de milhares de linhas por mês, e um arquivo por ano seria regravado inteiro a cada mês
+# novo. Por mês, o mês que não mudou dá o mesmo arquivo e o git não vê mudança.
+MENSAIS: set[str] = {"folha_servidores"}
 PARTE_DA_TABELA = {t: p for p, tabelas in PARTES.items() for t in tabelas}
 NOME_DIVIDIDO = "historico.db"
 CONTROLE = "partes_comprimidas"     # no SQLite de trabalho: os .gz de que ele foi feito (arquivo, sha256)
@@ -168,8 +174,12 @@ def copiar_banco(origem, destino, *, rastreio: bool = False) -> Path:
     destino.parent.mkdir(parents=True, exist_ok=True)
     copiar = [origem, *(a for a in arquivos(origem) if not a.name.endswith(("-journal", ".tmp")))]
     if rastreio:
-        from . import rastreio as _rastreio
+        from . import rastreio as _rastreio, rastreio_partes
+        rastreio_partes.refazer_se_preciso(origem)     # o rastreio.db de trabalho, feito dos .gz do ramo
         copiar.append(_rastreio.caminho_do_rastreio(origem))
+        copiar += rastreio_partes.arquivos(origem)     # e os .gz, para a cópia (historico.db) não refazê-lo
+        feito_de = _rastreio.caminho_do_rastreio(origem)
+        copiar.append(feito_de.with_name(feito_de.name + rastreio_partes.SUFIXO_FEITO_DE))
     for arquivo in copiar:
         if arquivo.is_file():
             alvo = destino.parent / arquivo.relative_to(origem.parent)
@@ -268,7 +278,10 @@ class Conexao(sqlite3.Connection):
                 self._exportando = False
 
 
-def _ano_de(ref: str) -> str:
+def _ano_de(ref: str, mensal: bool = False) -> str:
+    if mensal:
+        return (f"CASE WHEN {ref} GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]*' THEN substr({ref}, 1, 7) "
+                f"ELSE '{SEM_ANO}' END")
     return f"CASE WHEN {ref} GLOB '[0-9][0-9][0-9][0-9]*' THEN substr({ref}, 1, 4) ELSE '{SEM_ANO}' END"
 
 
@@ -287,7 +300,7 @@ def vigiar(con) -> None:
                                             "(parte TEXT, tabela TEXT, ano TEXT, PRIMARY KEY (parte, tabela, ano))")
             for quando, refs in (("INSERT", ("NEW",)), ("UPDATE", ("OLD", "NEW")), ("DELETE", ("OLD",))):
                 corpo = " ".join(f"INSERT OR IGNORE INTO {SUJAS} VALUES ('{parte}', '{tabela}', "
-                                 f"{_ano_de(r + '.' + nome_col)});" for r in refs)
+                                 f"{_ano_de(r + '.' + nome_col, tabela in MENSAIS)});" for r in refs)
                 sqlite3.Connection.execute(
                     con, f'CREATE TEMP TRIGGER IF NOT EXISTS "{SUJAS}_{quando.lower()}_{tabela}" AFTER {quando} '
                          f"ON {parte}.\"{tabela}\" BEGIN {corpo} END")
@@ -425,7 +438,9 @@ def refazer_se_preciso(principal, parte: str) -> bool:
     return True
 
 
-def _ano(coluna: str) -> str:
+def _ano(coluna: str, mensal: bool = False) -> str:
+    if mensal:
+        return _ano_de(f'"{coluna}"', True)
     return (f"CASE WHEN \"{coluna}\" GLOB '[0-9][0-9][0-9][0-9]*' THEN substr(\"{coluna}\", 1, 4) "
             f"ELSE '{SEM_ANO}' END")
 
@@ -459,7 +474,7 @@ def exportar(con, *, partes_: tuple[str, ...] | None = None, so_sujas: bool = Fa
                                                  "AND tbl_name = ? AND sql IS NOT NULL ORDER BY name", (tabela,))]
             colunas = [c[1] for c in con.execute(f"PRAGMA {parte}.table_info({tabela})")]
             ordem = ", ".join(f'"{c}"' for c in colunas)
-            presentes = [a for (a,) in con.execute(f"SELECT DISTINCT {_ano(coluna)} FROM {parte}.{tabela} ORDER BY 1")]
+            presentes = [a for (a,) in con.execute(f"SELECT DISTINCT {_ano(coluna, tabela in MENSAIS)} FROM {parte}.{tabela} ORDER BY 1")]
             if so_sujas:
                 mudados = sujas.get((parte, tabela), set())
                 anos = sorted(mudados & set(presentes))
@@ -473,7 +488,7 @@ def exportar(con, *, partes_: tuple[str, ...] | None = None, so_sujas: bool = Fa
                 n = 0
                 with gzip.GzipFile(filename="", fileobj=buf, mode="wb", mtime=0, compresslevel=NIVEL_GZIP) as g:
                     g.write((json.dumps(cab, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8"))
-                    for r in con.execute(f"SELECT {ordem} FROM {parte}.{tabela} WHERE {_ano(coluna)} = ? "
+                    for r in con.execute(f"SELECT {ordem} FROM {parte}.{tabela} WHERE {_ano(coluna, tabela in MENSAIS)} = ? "
                                          f"ORDER BY {ordem}", (ano,)):
                         g.write((json.dumps([_valor(v) for v in r], ensure_ascii=False,
                                             separators=(",", ":")) + "\n").encode("utf-8"))

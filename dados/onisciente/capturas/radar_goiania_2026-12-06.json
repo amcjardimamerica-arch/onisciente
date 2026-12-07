@@ -1,0 +1,23 @@
+{
+ "fonte": "Radar da Transparência (Atricon, PNTP), Painel 6, avaliações das entidades",
+ "pagina": "https://radardatransparencia.atricon.org.br/painel-6/",
+ "busca": "Prefeitura Municipal de Goiânia",
+ "lida_em": "2026-12-06",
+ "lida_por": "Chrome do usuário (o painel 6 responde 403 ao robô e monta a lista por JavaScript)",
+ "entidade": "Prefeitura Municipal de Goiânia",
+ "municipio": "Goiânia",
+ "uf": "GO",
+ "poder": "Executivo",
+ "esfera": "Municipal",
+ "ciclo": 2026,
+ "indice": "95.85",
+ "essenciais": "100.00",
+ "nivel": "Diamante",
+ "historico": {
+  "2022": "80.30",
+  "2023": "86.05",
+  "2024": "80.01",
+  "2025": "95.41",
+  "2026": "95.85"
+ }
+}

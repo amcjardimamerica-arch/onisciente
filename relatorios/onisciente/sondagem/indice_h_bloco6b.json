@@ -1,0 +1,49 @@
+{
+ "quando": "2026-12-03T20:44:38+00:00",
+ "leituras": [
+  {
+   "fonte": "h_bloco6b",
+   "url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2021/lc_20210101_000000335.html",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 401071,
+   "arquivo": "h_bloco6b__www-goiania-go-gov-br-html-gabinete-civil-sileg-dados-legis-2021-lc-20-6514b93c.txt",
+   "segundos": 1.0
+  },
+  {
+   "fonte": "h_bloco6b",
+   "url": "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*_199004*&rows=100&fl=id&wt=json&sort=id%20asc",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 540,
+   "arquivo": "h_bloco6b__sileg-goiania-go-gov-br-solr-4-1-0-select-q-id-199004-rows-100-fl-id-w-a4a061ce.txt",
+   "segundos": 0.8
+  },
+  {
+   "fonte": "h_bloco6b",
+   "url": "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*_1990*&rows=100&start=50&fl=id&wt=json&sort=id%20asc",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 15614,
+   "arquivo": "h_bloco6b__sileg-goiania-go-gov-br-solr-4-1-0-select-q-id-1990-rows-100-start-50-3f393b43.txt",
+   "segundos": 0.7
+  },
+  {
+   "fonte": "h_bloco6b",
+   "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados/2005-2025",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 230021,
+   "arquivo": "h_bloco6b__www-gov-br-inep-pt-br-areas-de-atuacao-pesquisas-estatisticas-e-indica-197b6046.txt",
+   "segundos": 1.7
+  }
+ ]
+}

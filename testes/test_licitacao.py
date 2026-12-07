@@ -97,6 +97,13 @@ def banco(tmp_path: Path):
             "Lei 14.133/2021, Art. 75, III, a")
     _compra(b, "01234567000100-1-000008/2025", "2025-08", "Pregão - Eletrônico", SMS,
             "Execução de obras de engenharia para a construção da UBS Leste", 2000000.0, "Lei 14.133/2021, Art. 28, I")
+    # Lacuna L7 (03/12/2026): a lista de documentos do pregão para obra no PNCP tem só o termo de referência.
+    b.inserir("pncp_compras_arquivos_listas", {"compra_id": "01234567000100-1-000008/2025", "documentos": 1,
+                                               "edital_ou_aviso": 0, "url": "https://pncp.gov.br/api/pncp/v1/orgaos/"
+                                               "01234567000100/compras/2025/8/arquivos", "sha256": "c" * 64,
+                                               "quando": "2026-12-03T17:00:00+00:00"})
+    b.inserir("pncp_compras_arquivos", {"compra_id": "01234567000100-1-000008/2025", "sequencial_documento": 1,
+                                        "tipo": "Termo de Referência", "situacao": "lido"})
     _compra(b, "01234567000100-1-000009/2025", "2025-09", "Inexigibilidade", SMS,
             "Credenciamento de clínicas para exames de imagem", 800000.0, "Lei 14.133/2021, Art. 74, IV")
     _compra(b, "01393989000103-1-000010/2023", "2023-10", "Dispensa", FMAS, "Material de limpeza", 10000.0, "")
@@ -384,3 +391,16 @@ def test_proposta_l_licitacao_tem_travas_que_existem():
             arq, func = it["trava"].split("::")
             texto = (RAIZ / arq).read_text(encoding="utf-8")
             assert re.search(rf"^def {func}\(", texto, re.M), it["trava"]
+
+
+def test_contrato_sem_detalhe_lido_tem_a_prova_da_pagina_do_mes():
+    """03/12/2026: o contrato publicado no mês corrente ainda não tem o detalhe lido; a prova é a página do mês
+    do órgão que o trouxe."""
+    pagina = {"url": "https://pncp.gov.br/api/consulta/v1/contratos?cnpjOrgao=1", "sha256": "ab", "coletado_em": "x",
+              "fonte": "PNCP"}
+    coletas = {("contratos 25141524000123 2026-12", "2026-12"): pagina}
+    assert L.custodia_do_contrato("25141524000123-2-001081/2026", coletas, "2026-12") == [pagina]
+    assert L.custodia_do_contrato("25141524000123-2-001081/2026", coletas) == []
+    detalhe = dict(pagina, url="https://pncp.gov.br/api/pncp/v1/orgaos/x/contratos/2026/1081")
+    coletas["contrato 25141524000123-2-001081/2026"] = detalhe
+    assert L.custodia_do_contrato("25141524000123-2-001081/2026", coletas, "2026-12") == [detalhe]

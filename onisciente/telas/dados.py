@@ -66,6 +66,9 @@ PAGINAS = (
     ("indicios", "Desconformidades", "Consulta", "Todas as desconformidades, por etapa, condição, gravidade e secretaria"),
     ("secretarias", "Secretarias", "Consulta", "Quanto cada secretaria contratou e quanto destoa"),
     ("leis", "Normas", "Consulta", "A régua de cada conferência e onde está a norma"),
+    # Pedido da titular de 06/12/2026: os pedidos de acesso à informação ficam nesta aba, prontos e não enviados.
+    ("sem_publicacao", "Dados sem Publicação", "Consulta",
+     "O dado exato a pedir para cada lacuna do sistema e o ofício pronto, um por órgão"),
 )
 
 # Os temas de desconformidade: cada ficha cai em um tema, cada tema numa etapa e numa tela (e numa seção dela).
@@ -838,7 +841,8 @@ def pessoal(ctx: Contexto) -> dict:
 
 
 def _nomeacoes(ctx: Contexto) -> dict | None:
-    """Atos de pessoal da pasta no Diário Oficial: só contagens, por mês e por ato (sem nomes)."""
+    """Atos de pessoal da pasta no Diário Oficial: a contagem por mês e por ato e cada ato com o nome, o cargo e a
+    edição, como o Diário publicou (decisão P-03 da titular, 07/12/2026)."""
     if not NOMEACOES.exists():
         return None
     try:
@@ -846,12 +850,15 @@ def _nomeacoes(ctx: Contexto) -> dict | None:
     except ValueError:
         return None
     por_mes: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    lista: dict[str, list[list]] = defaultdict(list)
     edicoes: dict[str, dict] = {}
     for r in bruto.get("registros") or []:
         mes = str(r.get("data") or "")[:7]
         if not mes:
             continue
         por_mes[mes][r.get("ato") or "Outro"] += 1
+        lista[mes].append([r.get("data") or "", r.get("ato") or "Outro", r.get("nome_completo") or "",
+                           r.get("cargo") or "", r.get("url_edicao") or "", r.get("pagina")])
         if r.get("url_edicao"):
             edicoes.setdefault(mes, {"url": r["url_edicao"], "sha": r.get("sha256_edicao", ""), "edicao": r.get("edicao")})
     meses = {}
@@ -861,7 +868,8 @@ def _nomeacoes(ctx: Contexto) -> dict | None:
                                   ed.get("url", ""), sha256=ed.get("sha", ""),
                                   nota="A edição aberta é a primeira do mês com ato; cada ato aponta a sua.")
         meses[mes] = {a: N(n, k) for a, n in atos.items()}
-    return {"meses": meses, "quadro_atual": bruto.get("quadro_atual"), "regra": bruto.get("regra_de_analise", "")}
+    return {"meses": meses, "atos": {m: sorted(v) for m, v in sorted(lista.items())},
+            "quadro_atual": bruto.get("quadro_atual"), "regra": bruto.get("regra_de_analise", "")}
 
 
 # =============================================================================================
@@ -1226,6 +1234,34 @@ def transparencia(ctx: Contexto) -> dict:
             "falhas": falhas, "selo": selo_dados,
             "escada": [{"n": d.numero, "nome": d.nome, "fundamento": d.fundamento, "agir": d.prazo_para_agir,
                         "decidir": d.prazo_para_decidir, "obs": d.observacao} for d in ESCADA]}
+
+
+def sem_publicacao(ctx: Contexto) -> dict:
+    """Pedido da titular de 06/12/2026: o que falta publicar, o dado exato a pedir para fechar cada lacuna do
+    sistema e o ofício de acesso à informação pronto, um por órgão. Nada é enviado: o texto fica pronto para quem
+    assina."""
+    from .. import sem_publicacao as sp
+    from ..legal import normas as nm
+    try:
+        aus_normas = nm.ausencias(mapa=ctx.mapa, banco=ctx.banco)
+    except Exception:  # noqa: BLE001 - sem as procuras do Sileg, as normas ficam fora desta rodada
+        aus_normas = []
+    pedidos = sp.montar(panoramas=ctx.panoramas, municipio=_ausencias_municipio(ctx), normas=aus_normas)
+    itens = []
+    for p in pedidos:
+        d = p.como_dict()
+        itens.append({**{k: (limpa(v) if isinstance(v, str) else v) for k, v in d.items()},
+                      "fonte": ctx.originais.sem_original(f"semp:{p.id}", limpa(p.ausencia.o_que_falta, 120),
+                                                          f"Não publicado. Deveria estar em: {d['onde']}.",
+                                                          selo="roxo")})
+    oficios = [{"destinatario": o.destinatario, "esfera": esfera_do(o.destinatario), "itens": len(o.itens),
+                "texto": sem_travessao(o.texto(hoje=ctx.hoje))} for o in sp.oficios(pedidos, ctx.hoje)]
+    return {"aviso": sp.AVISO, "assunto": sp.ASSUNTO, "pedidos": itens, "oficios": oficios, "escada": sp.escada()}
+
+
+def esfera_do(destinatario: str) -> str:
+    from ..lai import esfera
+    return esfera(destinatario)
 
 
 _COR_AUDITADO = {"cumpre": "verde", "falha": "azul", "sem_dado": "cinza"}

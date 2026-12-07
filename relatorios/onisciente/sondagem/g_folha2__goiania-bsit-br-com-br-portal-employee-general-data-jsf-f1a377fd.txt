@@ -1,0 +1,7 @@
+URL: http://goiania.bsit-br.com.br/portal/employee-general-data.jsf
+POST: {"downloadTMForm": "downloadTMForm", "downloadTMForm:generateFile": "true", "javax.faces.ViewState": "j_id1", "downloadTMForm:downloadAnalyticWindow": "downloadTMForm:downloadAnalyticWindow"}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 0
+

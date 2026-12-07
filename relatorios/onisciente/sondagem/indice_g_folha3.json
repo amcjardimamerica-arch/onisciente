@@ -1,0 +1,27 @@
+{
+ "quando": "2026-12-03T16:03:46+00:00",
+ "leituras": [
+  {
+   "fonte": "g_folha3",
+   "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 119405,
+   "arquivo": "g_folha3__goiania-bsit-br-com-br-portal-employee-transparency-simplified-jsf-043f638c.txt",
+   "segundos": 4.7
+  },
+  {
+   "fonte": "g_folha3",
+   "url": "http://goiania.bsit-br.com.br/portal/employee-transparency.jsf",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 134792,
+   "arquivo": "g_folha3__goiania-bsit-br-com-br-portal-employee-transparency-jsf-1dd4dd23.txt",
+   "segundos": 3.1
+  }
+ ]
+}

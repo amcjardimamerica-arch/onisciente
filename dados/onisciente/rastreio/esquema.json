@@ -1,0 +1,95 @@
+{
+ "indices": {},
+ "tabelas": {
+  "rastreio_devolvidas": {
+   "chave": [
+    "retirada"
+   ],
+   "colunas": [
+    "retirada",
+    "tabela",
+    "hash",
+    "devolvida_por"
+   ],
+   "sql": "CREATE TABLE rastreio_devolvidas (retirada INTEGER PRIMARY KEY, tabela INTEGER NOT NULL, hash BLOB NOT NULL, devolvida_por INTEGER NOT NULL)"
+  },
+  "rastreio_origens": {
+   "chave": [
+    "id"
+   ],
+   "colunas": [
+    "id",
+    "coleta",
+    "resposta",
+    "requisicao"
+   ],
+   "sql": "CREATE TABLE rastreio_origens (id INTEGER PRIMARY KEY, coleta BLOB UNIQUE NOT NULL, resposta TEXT, requisicao TEXT)"
+  },
+  "rastreio_retiradas": {
+   "chave": [
+    "id"
+   ],
+   "colunas": [
+    "id",
+    "tabela",
+    "rodada",
+    "origem",
+    "n",
+    "descartada",
+    "retirada_por",
+    "motivo",
+    "novo"
+   ],
+   "sql": "CREATE TABLE rastreio_retiradas (id INTEGER PRIMARY KEY, tabela INTEGER NOT NULL, rodada INTEGER NOT NULL, origem INTEGER, n INTEGER NOT NULL, descartada INTEGER, retirada_por INTEGER NOT NULL, motivo TEXT NOT NULL, novo BLOB)"
+  },
+  "rastreio_rodadas": {
+   "chave": [
+    "id"
+   ],
+   "colunas": [
+    "id",
+    "inicio",
+    "fim",
+    "modo",
+    "motores",
+    "respostas",
+    "registros",
+    "raiz",
+    "tabelas",
+    "abertura",
+    "descartes",
+    "detalhe",
+    "anterior",
+    "hash",
+    "herdada"
+   ],
+   "sql": "CREATE TABLE rastreio_rodadas (id INTEGER PRIMARY KEY, inicio TEXT, fim TEXT, modo TEXT, motores TEXT, respostas INTEGER, registros INTEGER, raiz TEXT, tabelas TEXT, abertura TEXT, descartes TEXT, detalhe TEXT, anterior TEXT, hash TEXT, herdada INTEGER NOT NULL DEFAULT 0)"
+  },
+  "rastreio_selos": {
+   "chave": [
+    "tabela",
+    "hash"
+   ],
+   "colunas": [
+    "tabela",
+    "hash",
+    "rodada",
+    "origem",
+    "n",
+    "descartada"
+   ],
+   "sql": "CREATE TABLE rastreio_selos (tabela INTEGER NOT NULL, hash BLOB NOT NULL, rodada INTEGER NOT NULL, origem INTEGER, n INTEGER NOT NULL DEFAULT 1, descartada INTEGER, PRIMARY KEY (tabela, hash)) WITHOUT ROWID"
+  },
+  "rastreio_tabelas": {
+   "chave": [
+    "id"
+   ],
+   "colunas": [
+    "id",
+    "nome"
+   ],
+   "sql": "CREATE TABLE rastreio_tabelas (id INTEGER PRIMARY KEY, nome TEXT UNIQUE NOT NULL)"
+  }
+ },
+ "versao": 1
+}

@@ -92,6 +92,7 @@ REGRAS: tuple[Regra, ...] = (
     Regra("fns_entidades", "ano < {ano}", "entidade que recebeu do FNS em ano anterior"),
     Regra("liberacoes_fnde", "ano < {ano}", "liberação do FNDE de ano anterior"),
     Regra("fnde_entidades", "ano < {ano}", "entidade que recebeu do FNDE em ano anterior"),
+    Regra("fnde_pessoas", "ano < {ano}", "pessoa física da lista do FNDE de ano anterior"),
     Regra("repasse_dia_fns", "data < {dia}", "repasse diário do FNS de dia anterior"),
     Regra("repasse_dia_fns_dias", "data < {dia}", "dia lido do repasse diário do FNS anterior ao escopo"),
     Regra("despesa_eventos", "data < {dia}", "empenho, liquidação ou pagamento de Goiânia anterior ao escopo"),
@@ -109,6 +110,14 @@ REGRAS: tuple[Regra, ...] = (
           "documento de contrato publicado no PNCP antes do escopo"),
     Regra("pncp_arquivos_listas", "contrato_id IN (SELECT pncp_id FROM contratos_pncp WHERE mes < {mes})",
           "lista de documentos de contrato publicado no PNCP antes do escopo"),
+    # 03/12/2026: os documentos das contratações (motor pncp_compras_arquivos, lacuna L7) seguem a compra.
+    Regra("pncp_compras_arquivos", "compra_id IN (SELECT pncp_id FROM contratacoes_pncp WHERE mes < {mes})",
+          "documento de compra publicada no PNCP antes do escopo"),
+    Regra("pncp_compras_arquivos_listas", "compra_id IN (SELECT pncp_id FROM contratacoes_pncp WHERE mes < {mes})",
+          "lista de documentos de compra publicada no PNCP antes do escopo"),
+    # 03/12/2026: a folha por servidor de Goiânia (motor folha_goiania, lacunas L1 e L2) segue o mês da folha.
+    Regra("folha_servidores", "competencia < {mes}", "folha por servidor de Goiânia anterior ao escopo"),
+    Regra("folha_planilhas", "competencia < {mes}", "planilha da folha de Goiânia anterior ao escopo"),
     Regra("pncp_cobrancas", "contrato_id IN (SELECT pncp_id FROM contratos_pncp WHERE mes < {mes})",
           "nota fiscal de contrato publicado no PNCP antes do escopo"),
     Regra("pncp_nf_itens", "contrato_id IN (SELECT pncp_id FROM contratos_pncp WHERE mes < {mes})",
@@ -146,6 +155,8 @@ FICA: dict[str, str] = {
     "normas_procura": "procura da lei em vigor no Diário Oficial",
     "fontes": "situação das fontes, lida no escopo",
     "fontes_federais": "situação das fontes federais, lida no escopo",
+    "ipca_mensal": "índice de referência (IPCA): começa em janeiro do ano anterior ao escopo para medir a revisão "
+                   "geral de 2024 contra os doze meses que a antecedem; não é dado de execução",
 }
 
 # Os casos de fronteira: ficam no banco, contados e listados, até o usuário decidir.

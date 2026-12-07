@@ -1,0 +1,7 @@
+URL: https://download.inep.gov.br/ideb/resultados/divulgacao_anos_finais_municipios_2025.zip
+POST: {}
+OK: False
+HTTP: None
+ERRO: URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+BYTES: 0
+

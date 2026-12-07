@@ -50,6 +50,7 @@ NOME_DOS_MOTORES = {
     "cnpj": "Cadastro das empresas na Receita Federal (CNPJ e QSA)",
     "impedimentos": "Impedimentos (CEPIM e inidôneos do TCU)",
     "pncp_arquivos": "Documentos dos contratos no PNCP (quem assina pela contratada)",
+    "pncp_compras_arquivos": "Documentos das contratações no PNCP (edital, termo de referência, estudo técnico)",
 }
 
 

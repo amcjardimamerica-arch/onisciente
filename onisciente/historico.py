@@ -42,9 +42,11 @@ SICONFI_ANTIGAS = ("https://apidatatransparencia.tesouro.gov.br/ords/siconfi/tt/
 # O Querido Diário mudou a API para o próprio domínio (queridodiario.ok.org.br/api); o
 # subdomínio antigo passou a recusar o aperto de mão TLS (alerta 40) para qualquer cliente,
 # curl e openssl inclusive, nas rodadas de 26 e 27/11. A via nova vem primeiro; a antiga
-# fica de reserva, e a que respondeu fica anotada no banco (meta ``qd_via``).
+# fica de reserva, e a que respondeu fica anotada no banco (meta ``qd_via``). Em 06/12/2026 a API passou a
+# redirecionar para api.queridodiario.org.br, que respondeu ao robô na sondagem ``qd_novo``: é a terceira via.
 QUERIDO_DIARIO_VIAS = ("https://queridodiario.ok.org.br/api/gazettes",
-                       "https://api.queridodiario.ok.org.br/gazettes")
+                       "https://api.queridodiario.ok.org.br/gazettes",
+                       "https://api.queridodiario.org.br/gazettes")
 QUERIDO_DIARIO = QUERIDO_DIARIO_VIAS[0]
 SILEG_SOLR = "https://sileg.goiania.go.gov.br/solr-4.1.0/select"
 PNCP = "https://pncp.gov.br/api/consulta/v1/"
@@ -694,6 +696,11 @@ def motor_querido_diario(ctx: Contexto, ibge: int) -> None:
                 offset += len(pagina)
                 if not pagina or offset >= int(dados.get("total_gazettes") or 0):
                     break
+        if erro and ctx.banco.con.execute("SELECT 1 FROM diario_oficial WHERE fonte = 'querido_diario' AND mes = ? "
+                                          "LIMIT 1", (mes,)).fetchone():
+            continue                             # fonte fora do ar: o mês já lido fica como estava
+        ctx.banco.con.execute("DELETE FROM diario_oficial WHERE fonte = 'querido_diario' AND mes = ?", (mes,))
+        ctx.banco.con.execute("DELETE FROM diario_oficial_mes WHERE fonte = 'querido_diario' AND mes = ?", (mes,))
         for (dia, edicao, extra), item in sorted(edicoes.items()):
             ctx.banco.inserir("diario_oficial", {
                 "fonte": "querido_diario", "mes": mes, "data": dia, "edicao": edicao,
@@ -1064,12 +1071,17 @@ def _pncp_descobrir(ctx: Contexto, ibge: int, municipio: str, orgaos: dict[str, 
 
 def _anos_pncp_mascarados(banco) -> set[tuple[str, str]]:
     """(CNPJ do órgão, ano da publicação) dos contratos guardados com o CPF do fornecedor mascarado."""
+    return {(str(c), str(m)[:4]) for c, m in _meses_pncp_mascarados(banco)}
+
+
+def _meses_pncp_mascarados(banco) -> set[tuple[str, str]]:
+    """(CNPJ do órgão, mês da publicação) dos contratos guardados com o CPF do fornecedor mascarado."""
     from .restauracao_fonte import tem_mascara
     try:
         linhas = banco.consultar("SELECT orgao_cnpj, mes, fornecedor_ni, fornecedor FROM contratos_pncp")
     except Exception:  # noqa: BLE001 - banco novo, sem a tabela
         return set()
-    return {(str(c), str(m)[:4]) for c, m, ni, nome in linhas if c and m and (tem_mascara(ni) or tem_mascara(nome))}
+    return {(str(c), str(m)[:7]) for c, m, ni, nome in linhas if c and m and (tem_mascara(ni) or tem_mascara(nome))}
 
 
 def motor_pncp(ctx: Contexto, ibge: int, municipio: str, cnpjs_conhecidos=(),
@@ -1106,7 +1118,12 @@ def motor_pncp(ctx: Contexto, ibge: int, municipio: str, cnpjs_conhecidos=(),
     ja_lidos = {(j["cnpj"], m) for j in janelas_lidas for m in j["meses"]}
     procura = [m for m in anterior.get("procura") or [] if m != corrente]
     procura_mod = [k for k in anterior.get("procura_modalidades") or [] if str(k).split(" ")[0] != corrente]
-    com_datas = [k for k in anterior.get("janelas_datas") or [] if str(k).split(" ")[-1] != corrente]
+    # 03/12/2026 (decisão P da titular): o mês com contrato guardado com o CPF mascarado pelo sistema perde a marca
+    # de "lido com a data" e é lido de novo; a leitura grava o documento inteiro como a fonte publica. Sem isso, os
+    # meses já lidos antes da decisão (2024-04 e 2024-09 do FUNDEB) ficavam mascarados para sempre.
+    mascarados_mes = {f"{c} {m}" for c, m in _meses_pncp_mascarados(ctx.banco)}
+    com_datas = [k for k in anterior.get("janelas_datas") or []
+                 if str(k).split(" ")[-1] != corrente and str(k) not in mascarados_mes]
     com_datas_set = set(com_datas)
     recusadas: dict = dict(anterior.get("recusadas") or {})
 
@@ -2166,6 +2183,30 @@ MOTORES += (_parq.MOTOR,)
 TEMPO_DO_MOTOR[_parq.MOTOR] = _parq.TEMPO
 TABELAS_DO_MOTOR[_parq.MOTOR] = _parq.TABELAS_DO_MOTOR
 
+# Bloco 9: a folha de pagamento por servidor de Goiânia e o jeton (portal de pessoal, planilha "Gerar XLS"),
+# lacunas L1 e L2 do relatório de 03/12/2026. A folha vai para a parte comprimida "folha", um .gz por mês.
+from .coletores import folha_goiania as _folha  # noqa: E402
+ESQUEMA += _folha.ESQUEMA
+MOTORES += (_folha.MOTOR,)
+TEMPO_DO_MOTOR[_folha.MOTOR] = _folha.TEMPO
+TABELAS_DO_MOTOR[_folha.MOTOR] = _folha.TABELAS_DO_MOTOR
+
+# Bloco 10: os documentos das contratações no PNCP (edital, aviso, termo de referência, estudo técnico, ato que
+# autoriza a contratação direta), lacuna L7 do relatório de 03/12/2026. Continua de onde parou.
+from .coletores import pncp_compras_arquivos as _pcomp  # noqa: E402
+ESQUEMA += _pcomp.ESQUEMA
+MOTORES += (_pcomp.MOTOR,)
+TEMPO_DO_MOTOR[_pcomp.MOTOR] = _pcomp.TEMPO
+TABELAS_DO_MOTOR[_pcomp.MOTOR] = _pcomp.TABELAS_DO_MOTOR
+
+# Bloco 11: o IPCA mês a mês (IBGE e Banco Central), para a revisão geral anual, lacuna L20 do relatório de
+# 03/12/2026. Índice de referência: começa em janeiro do ano anterior ao primeiro exercício do escopo.
+from .coletores import ipca as _ipca  # noqa: E402
+ESQUEMA += _ipca.ESQUEMA
+MOTORES += (_ipca.MOTOR,)
+TEMPO_DO_MOTOR[_ipca.MOTOR] = _ipca.TEMPO
+TABELAS_DO_MOTOR[_ipca.MOTOR] = _ipca.TABELAS_DO_MOTOR
+
 
 def _motor_execucao(ctx, alvo) -> None:
     if not alvo.portal_despesa:
@@ -2218,6 +2259,11 @@ def rodar(desde: str, ate: str, *, motores=MOTORES, caminho=BANCO, hoje: date | 
             elif nome == "pncp" and pncp_anterior:
                 banco.con.execute("DELETE FROM coletas WHERE motor = 'pncp' AND ok = 0")
                 banco.con.execute("DELETE FROM meta WHERE chave = 'motor:pncp'")
+            elif nome == "querido_diario":
+                # 07/12/2026: a releitura com a fonte fora do ar apagou as 272 edições de 2024. As edições
+                # ficam; o motor troca um mês só quando a fonte respondeu por ele inteiro.
+                banco.con.execute("DELETE FROM coletas WHERE motor = 'qd' AND ok = 0")
+                banco.con.execute("DELETE FROM meta WHERE chave = 'motor:querido_diario'")
             else:
                 banco.apagar_motor(nome)
     else:
@@ -2249,6 +2295,9 @@ def rodar(desde: str, ate: str, *, motores=MOTORES, caminho=BANCO, hoje: date | 
     chamadas["cnpj"] = lambda: _mcnpj.motor_cnpj(ctx)
     chamadas["impedimentos"] = lambda: _mcnpj.motor_impedimentos(ctx)
     chamadas[_parq.MOTOR] = lambda: _parq.motor(ctx)
+    chamadas[_folha.MOTOR] = lambda: _folha.motor(ctx)
+    chamadas[_pcomp.MOTOR] = lambda: _pcomp.motor(ctx)
+    chamadas[_ipca.MOTOR] = lambda: _ipca.motor(ctx)
     for nome in motores:
         inicio = time.monotonic()
         if tempo_limitado:

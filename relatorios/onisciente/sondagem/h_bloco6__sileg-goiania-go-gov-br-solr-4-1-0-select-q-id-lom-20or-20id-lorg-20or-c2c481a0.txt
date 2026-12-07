@@ -1,0 +1,8 @@
+URL: https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*lom*%20OR%20id:*lorg*%20OR%20id:*le_*&rows=50&fl=id&wt=json
+POST: {}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 192
+
+{"responseHeader":{"status":0,"QTime":10,"params":{"fl":"id","q":"id:*lom* OR id:*lorg* OR id:*le_*","wt":"json","rows":"50"}},"response":{"numFound":0,"start":0,"docs":[]},"highlighting":{}}

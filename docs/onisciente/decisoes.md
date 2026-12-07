@@ -25,10 +25,44 @@ a coleta incremental da agenda (`onisciente/agenda.py`) usa `ATTACH` para somar 
 ao banco sem refazer nada. Com a série estendida até 2019 o banco deve ficar perto de 3,5
 vezes o tamanho de hoje, cerca de 250 MB, ainda folgado.
 
-**Quando rever.** Se o arquivo passar de 500 MB ou a consulta de referência passar de 2 s.
+**Quando rever.** Se o arquivo passar de 500 MB ou a consulta de referência passar de 2 s. (O limite de 500 MB foi revogado pela titular em 07/12/2026; ver a decisão de 07/12 acima.)
 As duas medidas são a trava: `testes/test_agenda.py::test_sqlite_atende_o_tamanho_e_a_consulta_de_referencia`.
 Se ela falhar, a decisão volta para a mesa (DuckDB lendo o próprio SQLite, ou Parquet por
 exercício para as tabelas de itens e preços).
+
+## 2026-12-07: todo dado pessoal das fontes públicas entra integral, sem ocultar nada (regra absoluta)
+
+**Decidido pela titular**, 07/12/2026, 10:43Z (config/decisoes_usuario.yml, P-03): "Quero dados integrais e sem
+qualquer alteração. [...] Faça e não em pergunte novamente de dados pessoais. Quero tudo conforme veio." Todo dado
+de pessoa que as fontes públicas já lidas pelo sistema publicam (nome, CPF, RG, endereço, CEP, conta bancária e
+qualquer outro) entra como a fonte publicou e vai ao parecer e ao site sem ser suprimido, ocultado, mascarado,
+trocado por apelido ou hash, nem transformado. O sistema só avalia e interpreta; o rastreio prova que nada mudou.
+Nenhuma pergunta antes de publicar nome vindo dessas fontes.
+
+**O que mudou.** O sócio com o mesmo nome de servidor da folha sai com o nome (antes, "um(a) sócio" e a chave por
+hash). As fichas da folha dizem quem: o efetivo do vencimento inicial pago abaixo do piso, cada conselheiro do
+jeton acima do teto (os 31 pagamentos), os do teto no último mês e os do jeton fora da folha mensal. Os quadros
+seguem contando por mês. O achado por nome continua dizendo "mesmo nome", porque a folha não publica CPF.
+
+**Trava.** `testes/test_dado_integral.py` falha se a decisão sair do registro ou se um módulo voltar a ocultar o
+nome (marca de anônimo, "um(a)", nome trocado por hash ou a espera de um sim para publicar nome);
+`testes/test_folha_conferencias.py` e `testes/test_empresas.py` exigem os nomes no parecer.
+
+## 2026-12-07: o banco não tem limite de tamanho (revoga o limite de 500 MB de 27/11)
+
+**Decidido pela titular**, 07/12/2026, 10:01Z (config/decisoes_usuario.yml, B-01): "O limite do github deve ser
+removido. O banco deve ter o tamanho necessário que for." O banco tem o tamanho que os dados completos pedirem,
+e nada é cortado para caber. O SQLite continua: com a folha inteira (35 meses, 1.843.474 linhas) o banco chegou
+a 815 MB e a consulta de referência segue abaixo de 2 s.
+
+**O que continua.** O GitHub recusa qualquer arquivo acima de 100 MiB, e esse limite não é do sistema: cada
+arquivo versionado fica abaixo de 95 MB, e as tabelas grandes vão em partes. A folha e o rastreio vão em gzip,
+que é compressão sem perda (o dado volta inteiro); o SQLite de trabalho é remontado das partes a cada rodada.
+
+**Trava.** `testes/test_agenda.py::test_sqlite_atende_o_tamanho_e_a_consulta_de_referencia` mede só a consulta
+de referência (abaixo de 2 s); `testes/test_agenda.py::test_banco_sem_limite_de_tamanho_pela_decisao_b01`
+falha se um limite de tamanho do banco voltar sem nova decisão; `testes/test_tamanho_dos_arquivos.py` guarda o
+limite do GitHub por arquivo.
 
 ## 2026-11-27: as leis vêm do ctresb/leis e do Sileg direto, sem o leis-mcp (requisito 95)
 
@@ -81,3 +115,34 @@ como "Origem e fonte".
 pareceres publicados sem metáfora) e, em `testes/test_telas.py`,
 `test_nenhuma_metafora_nas_telas_nem_no_app`, `test_inicio_tem_o_diagrama_das_etapas_e_toda_ficha_a_dois_cliques`,
 `test_cada_condicao_tem_o_seu_icone_igual_em_todas_as_paginas` e `test_selos_e_fichas_usam_o_icone_da_condicao`.
+
+## 2026-12-06: o rastreio vai ao ramo comprimido em partes (decisão do titular)
+
+**Decidido pelo titular** em 06/12/2026, 20:59Z, respondendo à pergunta "Troco a regra travada para o
+rastreio ir comprimido em partes e refaço a coleta?": "Faça a divisão e implante remontando os dados.
+Troque a regra e faça a coleta da folha".
+
+**O que revoga.** A regra da guarda de 26/11/2026 (`testes/test_fluxos_banco_guarda.py`) de que o
+`dados/onisciente/rastreio.db` vai ao ramo inteiro, no mesmo commit do banco.
+
+**O que vale agora.**
+
+* O rastreio por hash vai ao ramo em `dados/onisciente/rastreio/`: `esquema.json`, os selos em 16
+  arquivos `rastreio_selos_<0-f>.jsonl.gz` (pelo primeiro dígito do hash) e um `.jsonl.gz` por tabela
+  (`onisciente/rastreio_partes.py`).
+* O `rastreio.db` é o SQLite de trabalho, fora do git: é remontado das partes antes de cada coleta e de
+  cada leitura (`rastreio.anexar`, `partes.copiar_banco`), e a remontagem é conferida linha por linha.
+* Todo fluxo do grupo `onisciente-banco` exporta as partes antes da guarda de tamanho, tira o
+  `rastreio.db` do índice e envia a pasta inteira.
+* Nenhum arquivo versionado pode passar de 95 MB. A guarda dos fluxos confere cada parte do rastreio, e
+  uma trava nova confere todo arquivo do repositório.
+
+**Por quê.** A coleta de 03/12/2026 (execução 47162831494) trouxe a folha por servidor de fevereiro de
+2024 a novembro de 2026 e o rastreio chegou a 160 MB, acima da guarda de 95 MB: nada foi publicado. Sem
+a folha, o rastreio do ramo principal já estava em 79 MB em 06/12/2026, crescendo de 0,2 a 4 MB por dia.
+Em partes, o mesmo rastreio ocupa cerca de 48 MB em arquivos de cerca de 3 MB.
+
+**Travas.** `testes/test_fluxos_banco_guarda.py` (cada fluxo exporta as partes antes da guarda, a guarda
+confere as partes e pula o `rastreio.db`, o envio tira o `rastreio.db` do índice e adiciona a pasta,
+o artefato leva a pasta), `testes/test_tamanho_dos_arquivos.py` (nenhum arquivo versionado acima de 95
+MB e o `rastreio.db` fora do git) e `testes/test_rastreio_partes.py` (ida e volta linha por linha).

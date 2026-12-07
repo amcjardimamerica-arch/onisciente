@@ -1,0 +1,38 @@
+{
+ "quando": "2026-12-06T14:04:39+00:00",
+ "leituras": [
+  {
+   "fonte": "h_lom",
+   "url": "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:%22do_19900404_000000929.pdf%22&fl=id,attr_content&wt=json",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 310293,
+   "arquivo": "h_lom__sileg-goiania-go-gov-br-solr-4-1-0-select-q-id-22do-19900404-000000929-111b7881.txt",
+   "segundos": 1.3
+  },
+  {
+   "fonte": "h_lom",
+   "url": "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:%22do_19900430_000000930.pdf%22&fl=id,attr_content&wt=json",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 352113,
+   "arquivo": "h_lom__sileg-goiania-go-gov-br-solr-4-1-0-select-q-id-22do-19900430-000000930-e344b97c.txt",
+   "segundos": 0.3
+  },
+  {
+   "fonte": "h_lom",
+   "url": "http://sileg.goiania.go.gov.br/geral/do_19900404_000000929.pdf",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 3009707,
+   "arquivo": "h_lom__sileg-goiania-go-gov-br-geral-do-19900404-000000929-pdf-6449605c.txt",
+   "segundos": 1.8
+  }
+ ]
+}

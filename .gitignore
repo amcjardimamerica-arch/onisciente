@@ -34,3 +34,17 @@ dados/onisciente/despesa/*.tmp
 # Documentos dos contratos baixados do PNCP pelo motor pncp_arquivos (frente Q): cópia de trabalho; a prova é o
 # par (endereço do PNCP, SHA-256) gravado na tabela pncp_arquivos.
 dados/onisciente/pncp_arquivos/
+dados/onisciente/pncp_compras_arquivos/
+
+# A folha por servidor (motor folha_goiania): o SQLite de trabalho é refeito dos .jsonl.gz, um por mês.
+dados/onisciente/folha/*.sqlite
+dados/onisciente/folha/*.sqlite-journal
+dados/onisciente/folha/*.sqlite.tmp
+dados/onisciente/folha/*.tmp
+
+# Onisciente: o rastreio.db é o SQLite de trabalho, refeito dos .jsonl.gz de dados/onisciente/rastreio
+# (onisciente/rastreio_partes.py; passou de 95 MB em 03/12/2026). Fora do git, com o que sobra dele.
+dados/onisciente/rastreio.db
+dados/onisciente/rastreio.db.*
+dados/onisciente/rastreio.db-journal
+dados/onisciente/rastreio/*.novo

@@ -227,10 +227,15 @@
     19.351.827.348,10 pagos; pela fração do pago, previsão 99,92%, empenho, liquidação e pagamento 100%, vínculo 12,62% (6.369
     percursos, com o contrato do mesmo órgão no PNCP quando o nome do órgão casa com o CNPJ: 17 dos 29 órgãos do portal),
     prestação 67,52%; origem, fonte e dotação 0%.'
-  falta: 'Origem, fonte e dotação não acendem em nenhum percurso porque a fonte do portal é o código antigo de três dígitos
-    (100, 102, 107) e a matriz de saldos usa a destinação nova (500, 1500); só 543 dos 24.101 empenhos trazem a fonte nova
-    no histórico (STN: dddd), pouco para uma tabela de equivalência. Fecha quando houver a equivalência fonte antiga para
-    destinação nova (tabela da STN ou do Município) ou a exportação trouxer a fonte nova.'
+  falta: 'Desde 03/12/2026 a ponte entre a fonte antiga do portal e a fonte nova da STN vem do histórico dos próprios
+    empenhos do Município (onisciente/equivalencia_fontes.py, consenso de 90% das menções): dez códigos com ponte (107
+    para 1600 com 1.092 menções, 102 para 1500, 125, 131, 137, 106, 181, 207, 281, 282). No banco de 03/12/2026 (35.948
+    percursos, R$ 27,6 bi pagos) origem acende em 22,90% do pago, fonte em 22,75% e dotação em 22,89%. Em 06/12/2026 a
+    tabela oficial de correlação do TCM-GO entrou em config/equivalencia_fontes.yml (lida no Chrome do usuário, com
+    endereço e SHA-256): 57 especificações com uma única fonte da STN, nos dois grupos. A ponte cobre agora 41,63% do
+    empenhado (era 25,83%). Falta a ponte para 100, 101, 103 e 190 (R$ 17,8 bi empenhados): no TCM-GO a especificação
+    leva a mais de uma fonte da STN conforme o detalhamento (DDD), que o portal de Goiânia não publica; só o
+    detalhamento ou a fonte STN de cada empenho, pedidos ao Município, fecham a ponte.'
   trava: testes/test_execucao.py::test_fonte_antiga_do_portal_nao_acende_origem_fonte_nem_dotacao
 - id: 31
   bloco: As 9 estações
@@ -241,9 +246,8 @@
     24.101 empenhos, 62.207 liquidações, 62.129 pagamentos, 7.442 anulações; 2.118 contratos do PNCP): integridade 0,0 sobre
     R$ 19,35 bi pagos; sem as três estações da fonte, 9,37% do pago (3.460 percursos) estaria completo. A conferência inteira
     roda em cerca de 2,7 s.'
-  falta: 'A integridade fica 0 enquanto origem, fonte e dotação não acendem: a fonte do portal é o código antigo de três dígitos
-    (100, 102, 107) e a matriz de saldos usa a destinação nova (500, 1500); só 543 dos 24.101 empenhos trazem a fonte nova
-    no histórico (STN: dddd), pouco para uma tabela de equivalência.'
+  falta: 'Com a ponte do histórico (03/12/2026), a integridade sobe de 0 para 2,57% do pago no banco de 03/12/2026;
+    o resto espera a tabela oficial de equivalência para os códigos 100, 101, 118 e 103, que o histórico não cobre.'
   trava: testes/test_execucao.py::test_recorte_real_reproduz_as_conferencias_do_banco_inteiro
 - id: 32
   bloco: As 9 estações
@@ -381,13 +385,9 @@
 - id: 48
   bloco: Pisos e tetos
   requisito: Emendas especiais com 70% em capital
-  situacao: parcial
-  evidencia: 'Conferência _emendas em conferencias/federais.py: os 70% em capital (CF, art. 166-A, § 5º) são conferidos plano
-    de ação a plano de ação e no total do ano, pela regra EMENDA-CAPITAL do mapa legal. Os planos de transferência especial
-    de Goiânia já são lidos do arquivo do Portal (id 150), e o motor da API lê os planos de ação assim que ela volta (trava
-    da nova tentativa).'
-  falta: A planilha de planos do Portal não separa custeio de investimento. A separação continua dependendo dos planos de
-    ação da API do Transferegov, que está fora do ar.
+  situacao: "cumprido"
+  evidencia: "Conferência _emendas em conferencias/federais.py: os 70% em capital (CF, art. 166-A, § 5º) são conferidos plano de ação a plano de ação e no total do ano, pela regra EMENDA-CAPITAL do mapa legal. A API do Transferegov voltou na coleta de 03/12/2026 (22h): os 5 planos de ação especiais de Goiânia (2024: R$ 1,9 milhão; 2025: R$ 198 mil; 2026: R$ 3,58 milhões) vêm com custeio e investimento separados, todos 100% em capital."
+  falta: ""
   trava: testes/test_coletores_federais_quarta.py::test_transferegov_que_volta_na_nova_tentativa_e_lido
 - id: 49
   bloco: Pisos e tetos
@@ -645,11 +645,11 @@
 - id: 79
   bloco: Ausências e integridade
   requisito: Tempestividade
-  situacao: parcial
-  evidencia: 'onisciente/tempo.py mede cada RREO, RGF, DCA, MSC e SIOPS contra o prazo legal (no banco real: 31 no prazo,
-    15 atrasados, 31 não medidos por reenvio em lote). O motor sileg grava os dias com edição do Diário em diario_oficial_dias.'
-  falta: A tabela diario_oficial_dias só se enche na primeira rodada diária com rede; a contagem de dias de publicação por
-    mês depende dela. As regras PRAZO-<DOC> em regras/mapa_legal.yml são da Frente C.
+  situacao: cumprido
+  evidencia: 'onisciente/tempo.py mede cada RREO, RGF, DCA, MSC e SIOPS contra o prazo legal, pelas regras PRAZO-RREO,
+    PRAZO-RGF, PRAZO-DCA, PRAZO-MSC, PRAZO-SIOPS e PRAZO-DEMONSTRATIVOS do mapa legal. O motor sileg gravou os dias com
+    edição do Diário em diario_oficial_dias: 692 dias de janeiro de 2024 a novembro de 2026 (coleta de 07/12/2026).'
+  falta: ''
   trava: testes/test_agenda.py::test_tempestividade_medida_no_banco_real
 - id: 80
   bloco: Ausências e integridade
@@ -680,9 +680,10 @@
     24.101 empenhos, 62.207 liquidações, 62.129 pagamentos, 7.442 anulações; 2.118 contratos do PNCP): vínculo medido nas
     seis pastas em 2026 (Saúde 13,3%, Educação 5,2%, Infraestrutura 9,9%, Comurg 60,8%, Assistência 29,9%, Administração 23,0%
     do pago); cobertura 0,0 em todas.'
-  falta: 'A cobertura fica 0 porque nenhum percurso acende origem, fonte e dotação: a fonte do portal é o código antigo de
-    três dígitos (100, 102, 107) e a matriz de saldos usa a destinação nova (500, 1500); só 543 dos 24.101 empenhos trazem
-    a fonte nova no histórico (STN: dddd), pouco para uma tabela de equivalência. A prestação do índice vem das parcerias
+  falta: 'A cobertura passa a acender só onde a fonte do empenho tem ponte para a fonte nova (desde 03/12/2026, pelo
+    histórico do Município: 22,9% do pago; desde 06/12/2026 também pela tabela oficial do TCM-GO, com 41,63% do pago); os
+    códigos 100, 101, 103 e 190 dependem do detalhamento (DDD) de cada empenho, que o portal não publica e que a aba Dados
+    sem Publicação pede à SEFIN. A prestação do índice vem das parcerias
     do Município (com_prestacao_por_parceria), não das de cada pasta. A tempestividade usa a data da versão em vigor, então
     uma retificação conta como entrega tardia.'
   trava: testes/test_execucao.py::test_trilha_da_secretaria_conta_so_o_pago_do_exercicio
@@ -736,7 +737,9 @@
   requisito: Lei Orgânica art. 104
   situacao: parcial
   evidencia: Quadro da Lei Orgânica (art. 104, controle interno) e pedido à Controladoria quando o relatório não está publicado
-  falta: O relatório do controle interno e as comunicações do art. 104 não estão no banco; falta coletá-los
+  falta: O relatório do controle interno e as comunicações do art. 104 não são publicados; em 03/12/2026 os 21 documentos
+    do Balanço Geral de 2024 e os 21 de 2025 (portal de contabilidade) e as páginas da Controladoria não trazem o relatório.
+    A ausência é alerta de transparência; falta o pedido de acesso à Controladoria
   trava: testes/test_conferencias_banco.py::test_lei_organica_quinquenio_e_controle_interno
 - id: 91
   bloco: Mapa legal
@@ -856,8 +859,9 @@
   evidencia: 'Qualidade do plano de cada pasta no último exercício fechado: aderência (1 menos a parte da dotação inicial
     refeita por créditos) e execução (liquidado sobre autorizado), nota de 0 a 100; o plano, a norma, o indicador setorial
     e a fonte ficam no [qualidade] de cada dominios/*.toml.'
-  falta: O indicador de resultado de cada plano (cobertura da atenção primária no e-Gestor, IDEB etc.) depende de coletas
-    que ainda não rodam.
+  falta: O IDEB da rede municipal já entra no plano de Educação (6,6 nos anos iniciais e 5,4 nos finais em 2025, planilha
+    do INEP lida pelo Chrome da titular em 06/12/2026). Faltam os indicadores das outras pastas (cobertura da atenção
+    primária no e-Gestor, famílias do PAIF no RMA, SNIS) e as vagas em creche do Censo Escolar.
   trava: testes/test_dominios.py::test_qualidade_do_plano_por_secretaria
 - id: 107
   bloco: Secretarias
@@ -887,30 +891,36 @@
   bloco: Pessoal (família PES)
   requisito: Revisão geral anual
   situacao: parcial
-  evidencia: Regra REVISAO-GERAL-ANUAL; ficha PES-REVISAO indiciária e pedido das tabelas de vencimento
-  falta: O IPCA e as tabelas de vencimento não estão no banco; falta coletá-los para confirmar
+  evidencia: Regra REVISAO-GERAL-ANUAL com a data-base de 1º de maio (LC 335/2021, art. 78); motor ipca (IBGE e Banco Central) e o índice de cada lei contra o IPCA dos doze meses até abril; ficha PES-REVISAO indiciária e pedido das tabelas de vencimento
+  falta: As tabelas de vencimento de cada carreira não são publicadas; o IPCA entra no banco na próxima rodada mensal (motor ipca)
   trava: testes/test_conferencias_banco.py::test_revisao_geral_fica_indiciaria_e_pede_as_tabelas
 - id: 111
   bloco: Pessoal (família PES)
   requisito: Piso do magistério
-  situacao: parcial
-  evidencia: Regra PISO-MAGISTERIO e pedido da folha do magistério ao órgão que a guarda
-  falta: A folha por servidor não está no banco; falta coletá-la
-  trava: testes/test_conferencias_banco.py::test_cada_regra_da_folha_vira_pedido_ao_orgao_que_tem_a_folha
+  situacao: cumprido
+  evidencia: 'Regra PISO-MAGISTERIO conferida na folha por servidor de janeiro de 2024 a novembro de 2026 (coleta de
+    07/12/2026): o menor vencimento pago aos efetivos de cada jornada contra o piso proporcional, uma linha por ano e
+    jornada, com o nome da folha (decisão P-03 de 07/12/2026). Fica indício até a tabela de vencimentos da carreira (pedida na aba Dados sem Publicação).'
+  falta: ''
+  trava: testes/test_folha_conferencias.py::test_folha_real_de_2024_a_2026_conferida_com_os_nomes
 - id: 112
   bloco: Pessoal (família PES)
   requisito: Quinquênio
   situacao: parcial
-  evidencia: Regra QUINQUENIO (tolerância zero) e pedido da folha
-  falta: A folha por servidor não está no banco; falta coletá-la
+  evidencia: Regra QUINQUENIO (tolerância zero); a folha por servidor de 2024 a 2026 está no banco, com a data de
+    admissão de cada servidor
+  falta: A planilha da folha traz o salário, os proventos e os descontos somados, sem a verba do adicional por tempo
+    de serviço; a conferência do quinquênio precisa do contracheque por verba (pedido ao órgão).
   trava: testes/test_conferencias_banco.py::test_cada_regra_da_folha_vira_pedido_ao_orgao_que_tem_a_folha
 - id: 113
   bloco: Pessoal (família PES)
   requisito: Jeton
-  situacao: parcial
-  evidencia: Regra JETON e pedido dos jetons pagos
-  falta: Os pagamentos de jeton por conselheiro não estão no banco; falta coletá-los
-  trava: testes/test_conferencias_banco.py::test_cada_regra_da_folha_vira_pedido_ao_orgao_que_tem_a_folha
+  situacao: cumprido
+  evidencia: 'Regra JETON conferida mês a mês na folha de jetons da JARI e do CADEP de janeiro de 2024 a novembro de
+    2026 (coleta de 07/12/2026): conselheiros pagos, no teto, acima do teto e jeton em 13º ou férias; os outros
+    colegiados com jeton ficam em nota.'
+  falta: ''
+  trava: testes/test_folha_conferencias.py::test_folha_real_de_2024_a_2026_conferida_com_os_nomes
 - id: 114
   bloco: Pessoal (família PES)
   requisito: Aposentadorias
@@ -1295,14 +1305,9 @@
 - id: 150
   bloco: Fontes e cadência
   requisito: Transferegov (semanal)
-  situacao: parcial
-  evidencia: 'Duas vias. O arquivo único de emendas do Portal da Transparência é lido em fluxo (onisciente/coletores/emendas.py):
-    no arquivo real de 28/11, 63 emendas, 34 convênios, 158 parcerias, 500 itens de plano de trabalho, 17 planos de transferência
-    especial e 6.823 favorecidos pessoa jurídica de Goiânia. A API do Transferegov deu 503 e o repositório de dados abertos
-    deu 404 na quarta rodada. O motor agora tolera a queda: com a raiz e a primeira consulta fora do ar, não insiste em cada
-    tabela e CNPJ, tenta o módulo de novo no fim do motor e, se continuar fora, grava falha dizendo que a próxima rodada tenta
-    outra vez; as emendas do Portal não dependem disso.'
-  falta: O fundo a fundo e os TED dependem da API, que segue fora do ar (d1_transferegov tenta de novo).
+  situacao: cumprido
+  evidencia: "Duas vias. O arquivo único de emendas do Portal da Transparência é lido em fluxo (onisciente/coletores/emendas.py). A API do Transferegov voltou na coleta de 03/12/2026 (22h): 68 consultas com HTTP 200, com 1.231 lançamentos financeiros, 12 planos de ação e 16 programas do fundo a fundo e 5 planos, 16 empenhos e 16 executores das transferências especiais. O motor tolera a queda da API e tenta de novo no fim. O módulo TED não se aplica ao Município: a própria descrição da API o define como descentralização de créditos entre órgãos e entidades da União, e nenhuma tabela dele tem coluna de CNPJ (sondagem h_ted, 03/12/2026); o motor deixou de consultá-lo por palpite, o que dava 400 (testes/test_coletores_federais_quarta.py::test_modulo_sem_coluna_de_cnpj_na_descricao_real_nao_e_consultado_por_palpite)."
+  falta: ''
   trava: testes/test_coletores_federais_quarta.py::test_transferegov_fora_do_ar_tenta_de_novo_no_fim_e_nao_insiste_em_cada_tabela
 - id: 151
   bloco: Fontes e cadência
@@ -1414,7 +1419,7 @@
   requisito: DuckDB / Parquet
   situacao: cumprido
   evidencia: 'Decisão registrada em docs/onisciente/decisoes.md: fica em SQLite (69 MB; consulta de referência em 0,13 s).
-    Rever acima de 500 MB ou 2 s.'
+    Rever acima de 2 s; sem limite de tamanho pela decisão B-01 da titular (07/12/2026).'
   falta: ''
   trava: testes/test_agenda.py::test_sqlite_atende_o_tamanho_e_a_consulta_de_referencia
 - id: 157
@@ -1550,7 +1555,7 @@
   bloco: Telas do protótipo
   requisito: Pessoal
   situacao: cumprido
-  evidencia: pessoal.html com a série do RGF e as contagens de nomeações, sem nomes nem CPF
+  evidencia: pessoal.html com a série do RGF, a contagem das nomeações e cada ato com o nome como o Diário publicou (decisão P-03, 07/12/2026)
   falta: ''
   trava: testes/test_telas.py::test_banco_real_rio_pisos_e_pessoal
 - id: 175

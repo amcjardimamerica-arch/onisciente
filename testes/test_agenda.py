@@ -1,6 +1,7 @@
 """Agenda própria: os fluxos do GitHub com relógio, a coleta incremental, a falha do parecer
 como falha do sistema, a série desde o começo do escopo (2024-01), o Diário Oficial, a tempestividade e o SQLite."""
 
+import inspect
 import json
 import re
 import sqlite3
@@ -339,6 +340,23 @@ def test_querido_diario_troca_para_a_via_que_responde(tmp_path):
     assert historico.QUERIDO_DIARIO_VIAS[0] == "https://queridodiario.ok.org.br/api/gazettes"
 
 
+def test_releitura_do_querido_diario_fora_do_ar_nao_apaga_o_que_ja_foi_lido(tmp_path):
+    """07/12/2026: a releitura (--somar) com o Querido Diário fora do ar apagou as 272 edições de 2024. O mês já
+    lido fica como estava quando a fonte não responde; quando ela responde, o mês é trocado pelo novo."""
+    caminho = tmp_path / "h.db"
+    historico.rodar("2025-01", "2025-02", motores=("querido_diario",), caminho=caminho, hoje=date(2026, 1, 1),
+                    ler_url=QDFalso(), **_sem_pausa()).fechar()
+
+    def fora(url, **_):
+        return base.Leitura(False, url, http=503, erro="HTTP 503")
+    banco = historico.rodar("2025-01", "2025-02", motores=("querido_diario",), caminho=caminho,
+                            hoje=date(2026, 1, 1), ler_url=fora, somar=True, **_sem_pausa())
+    meses = dict(banco.consultar("SELECT mes, edicoes FROM diario_oficial_mes"))
+    n = banco.consultar("SELECT count(*) FROM diario_oficial WHERE fonte = 'querido_diario'")[0][0]
+    banco.fechar()
+    assert meses == {"2025-01": 1, "2025-02": 1} and n == 2
+
+
 def test_sileg_conta_os_dias_de_publicacao_no_coletor(tmp_path):
     ids = ["./do_20261103_000001.pdf", "./do_20261103_000002_suplemento.pdf", "./do_20261104_000003.pdf",
            "./do_20261110_000004.pdf"]
@@ -372,7 +390,7 @@ def test_prazo_legal_de_cada_documento():
 def test_tempestividade_medida_no_banco_real(tmp_path):
     copia = tmp_path / "historico.db"
     # 28/11/2026, divisão do banco em partes: a cópia leva as partes (sem elas a abertura criaria partes vazias).
-    partes.copiar_banco(BANCO_REAL, copia)
+    partes.copiar_banco(BANCO_REAL, copia, rastreio=True)   # com o rastreio: sem ele a abertura sela tudo de novo
     banco = historico.Banco.abrir(copia)
     dia = date(2026, 11, 27)
     itens = {i["rotulo"]: i for i in tempo.tempestividade_dos_documentos(banco, dia)}
@@ -427,16 +445,29 @@ def test_tempestividade_medida_no_banco_real(tmp_path):
 
 # --- Arquitetura: o SQLite atende (requisito 156) -------------------------------------------
 
+def test_banco_sem_limite_de_tamanho_pela_decisao_b01():
+    """Decisão B-01 da titular (07/12/2026, 10:01Z): o banco tem o tamanho que os dados completos pedirem. Falha se a
+    decisão sair do registro ou se um limite de tamanho do banco inteiro voltar a esta trava sem nova decisão."""
+    import yaml
+    registro = yaml.safe_load((RAIZ / "config" / "decisoes_usuario.yml").read_text(encoding="utf-8"))
+    b01 = next(d for d in registro["decisoes"] if d["id"] == "B-01")
+    assert "tamanho necessário" in b01["texto_do_usuario"]
+    assert "sem perda" in b01["regra"] and "100 MiB" in b01["regra"]
+    assert "500 MB" in b01["revoga"][0]["o_que"]
+    assert "2026-12-07: o banco não tem limite de tamanho" in (RAIZ / "docs" / "onisciente" / "decisoes.md").read_text(encoding="utf-8")
+    fonte = inspect.getsource(test_sqlite_atende_o_tamanho_e_a_consulta_de_referencia)
+    assert "st_size" not in fonte and "1024 * 1024" not in fonte
+
+
 def test_sqlite_atende_o_tamanho_e_a_consulta_de_referencia():
-    """Decisão em docs/onisciente/decisoes.md: revê-la se o banco passar de 500 MB ou a consulta
-    de referência passar de 2 segundos."""
+    """Decisão em docs/onisciente/decisoes.md: revê-la se a consulta de referência passar de 2 segundos.
+    O limite de 500 MB do banco foi revogado pela titular em 07/12/2026 (config/decisoes_usuario.yml, B-01): o
+    banco tem o tamanho que os dados completos pedirem."""
     # 28/11/2026, divisão do banco em partes (onisciente/partes.py): precos_referencia, sancoes, as séries e a
-    # despesa saíram do historico.db para arquivos anexados. O limite de 500 MB vale para o banco inteiro (o
-    # principal somado às partes), e a consulta de referência passa pela conexão que anexa as partes.
+    # despesa saíram do historico.db para arquivos anexados; a consulta de referência passa pela conexão que
+    # anexa as partes. Sem limite de tamanho do banco desde a decisão B-01 (07/12/2026).
     from onisciente import partes
     con = partes.conectar_leitura(BANCO_REAL)
-    arquivos = [BANCO_REAL] + [partes.caminho_da_parte(BANCO_REAL, p) for p in partes.PARTES]
-    assert sum(a.stat().st_size for a in arquivos if a.exists()) < 500 * 1024 * 1024
     inicio = time.perf_counter()
     linhas = con.execute(
         "SELECT i.catalogo, substr(COALESCE(i.data_resultado, i.data_inclusao), 1, 7), COUNT(*), "

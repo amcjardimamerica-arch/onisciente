@@ -152,6 +152,15 @@ def secao_execucao(ex: S.ExecucaoSecretaria, contas: dict, q: S.QualidadeDoPlano
                  f'<td class="num">{_pct(q.execucao)}</td></tr>'
                  f'<tr><td>Nota do plano (de 0 a 100)</td><td class="num">{"sem medida" if q.nota is None else q.nota}'
                  "</td></tr></table></div>")
+        if q.serie_indicador:
+            anos = sorted({a for v in q.serie_indicador.values() for a in v}, key=int)
+            cab = "".join(f"<th>{escape(a)}</th>" for a in anos)
+            linhas = "".join(
+                f"<tr><td>{escape(etapa.replace('_', ' ').capitalize())}</td>"
+                + "".join(f'<td class="num">{escape(str(v.get(a, "-")))}</td>' for a in anos) + "</tr>"
+                for etapa, v in q.serie_indicador.items())
+            s.append(f'<p class="sub">{escape(q.indicador)} · {escape(q.fonte_indicador)}</p>')
+            s.append(f'<div class="tabela"><table><tr><th>Etapa</th>{cab}</tr>{linhas}</table></div>')
         if q.motivo_indicador:
             s.append(f'<p class="omitido">{escape(q.motivo_indicador[:1].upper() + q.motivo_indicador[1:])}.</p>')
     return "\n".join(s)

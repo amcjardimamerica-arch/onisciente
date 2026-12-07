@@ -1,0 +1,258 @@
+URL: http://goiania.bsit-br.com.br/js/scripts.js
+POST: {}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 7245
+
+jQuery(function() {
+	jQuery('#demo-menu a').each(function() { // highlight active menu
+		var linkedExample = (/demo\/([a-z\-]*)/.exec(this.href) || [])[1];
+		if (linkedExample == example) this.parentNode.className = 'active';
+	});
+	jQuery('#styleswitcher a').each(function() { // highlight active style
+		var linkedTheme = (/demo\/[a-z\-]*\/([a-z\-]*)/.exec(this.href) || [])[1] || 'default';
+		if (linkedTheme == theme) this.parentNode.className = 'active';
+	});
+	
+	// key listeners for the previous and next arrows
+	jQuery(document).keydown(function (e) {
+		var anchor;
+		if (e.target.tagName != 'INPUT') {
+			if (e.keyCode == 39) {
+				anchor = document.getElementById('next-example');
+				
+			}
+			else 
+				if (e.keyCode == 37) {
+				anchor = document.getElementById('previous-example');
+			}
+			
+			if (anchor) { 
+				location.href = anchor.href;
+			}				
+		}
+		
+	})
+	jQuery(document).ready(function($){
+
+		/* --------------------- ACESSIBILIDADE --------------------- */
+
+		$("#acessibilidademin").click(function(){
+			if($(this).css('margin-left') == '0px'){
+
+				$(this).animate({"margin-left": "-500px"}, 500);
+				$("#acessibilidademax").animate({"margin-left": "0px"}, 500);
+			}else{
+
+				$(this).animate({"margin-left": "0px"}, 500);
+				$("#acessibilidademax").animate({"margin-left": "-500px"}, 500);
+			}
+		});
+
+		$("#fecharacessibilidade").click(function(){
+			$("#acessibilidademin").animate({"margin-left": "0px"}, 500);
+			$("#acessibilidademax").animate({"margin-left": "-500px"}, 500);
+		});
+
+		$("#aumentarfonte").click(function(){
+			var fonteatual = $('body').css('font-size').replace('px','');
+			var numerico = new Number(fonteatual);
+			numerico = parseInt(numerico);
+
+			if(numerico < 17){
+				numerico += 1;
+				$('body').css('font-size',numerico+'px');
+				var elements = document.getElementsByClassName('rich-table-cell');
+				var elementTitles = document.getElementsByClassName('tree-toggler');
+				var collections = document.getElementsByTagName("*");
+
+				for (var i = 0; i < elements.length; i++) {
+					var element = elements[i];
+					element.style.fontSize = numerico + "px";
+				}
+
+				for (var i = 0; i < elementTitles.length; i++) {
+					var elementTitle = elementTitles[i];
+					elementTitle.style.fontSize = numerico + "px";
+				}
+
+				for (var i = 0; i < collections.length; i++) {
+					var element = collections[i];
+					element.style.fontSize = numerico + "px";
+				}
+			}
+		});
+
+		$("#diminuirfonte").click(function(){
+			var fonteatual = $('body').css('font-size').replace('px','');
+			var numerico = new Number(fonteatual);
+			numerico = parseInt(numerico);
+
+			if(numerico > 7){
+				numerico -= 1;
+				$('body').css('font-size',numerico+'px');
+				var elements = document.getElementsByClassName('rich-table-cell');
+				var elementTitles = document.getElementsByClassName('tree-toggler');
+				var collections = document.getElementsByTagName("*");
+
+				for (var i = 0; i < elements.length; i++) {
+					var element = elements[i];
+					element.style.fontSize = numerico + "px";
+				}
+
+				for (var i = 0; i < elementTitles.length; i++) {
+					var elementTitle = elementTitles[i];
+					elementTitle.style.fontSize = numerico + "px";
+				}
+
+				for (var i = 0; i < collections.length; i++) {
+					var element = collections[i];
+					element.style.fontSize = numerico + "px";
+				}
+			}
+		});
+
+		$("#fontepadrao").click(function(){
+			$('body').css('font-size','13px');
+			var elements = document.getElementsByClassName('rich-table-cell');
+			var elementTitles = document.getElementsByClassName('tree-toggler');
+			var collections = document.getElementsByTagName("*");
+
+			for (var i = 0; i < elements.length; i++) {
+				var element = elements[i];
+				element.style.fontSize = "11px !important";
+			}
+
+			for (var i = 0; i < elementTitles.length; i++) {
+				var elementTitle = elementTitles[i];
+				elementTitle.style.fontSize = "16px";
+			}
+
+			for (var i = 0; i < collections.length; i++) {
+				var element = collections[i];
+				element.style.fontSize = "13px";
+			}
+		});
+
+		// if($.cookie("instbar-contrast")) {
+		// 	setActiveStyleSheet( $.cookie("instbar-contrast") );
+		// }
+
+		$('#inst-bar-opt-contrast').click(function(e) {
+			e.preventDefault();
+			if ( getActiveStyleSheet() == 'high-contrast-w-b') {
+				setActiveStyleSheet('default');
+			} else {
+				setActiveStyleSheet('high-contrast-w-b');
+			}
+		});
+	
+	});
+});
+
+function setActiveStyleSheet(title) {
+	var i, a, main;
+	for(i=0; (a = document.getElementsByTagName("link")[i]); i++) {
+
+		if(a.getAttribute("rel").indexOf("style") != -1 && a.getAttribute("title")) {
+			a.disabled = true;
+			if(a.getAttribute("title") == title) a.disabled = false;
+		}
+	}
+	// $.cookie("instbar-contrast",title, {expires: 365, path: '/'});
+}
+
+function getActiveStyleSheet() {
+	var i, a;
+	for(i=0; (a = document.getElementsByTagName("link")[i]); i++) {
+		if(a.getAttribute("rel").indexOf("style") != -1 && a.getAttribute("title") && !a.disabled) return a.getAttribute("title");
+	}
+	return null;
+}
+
+function clicarBotao(idBotao, e) {
+    var botao = document.getElementById(idBotao);
+    var key;
+    if (window.event)
+        key = window.event.keyCode; // IE
+    else
+        key = e.which; // firefox
+    if (key === 13) {
+        botao.click();
+        return false;
+    }
+}
+
+function viewOptions(btn, example) {
+	var options = demo[example].options, 
+		s = '';
+		
+	function clean(str) {
+		return str.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+	}
+	
+	function doLevel(level, obj) {
+		jQuery.each(obj, function(member, value) {
+			// compute indentation
+			var indent = '';
+			for (var j = 0; j < level; j++) indent += '	';
+			
+			if (typeof value == 'string')
+				s += indent + member +": '"+ clean(value) +"',\n";
+				
+			else if (typeof value == 'number')
+				s += indent + member +": "+ value +",\n";
+				
+			else if (typeof value == 'function')
+				s += indent + member +": "+ clean(value.toString()) +",\n";
+				
+			else if (jQuery.isArray(value)) {
+				s += indent + member +": [";
+				$.each(value, function(member, value) {
+					if (typeof value == 'string')
+						s += "'"+ clean(value) +"', ";
+						
+					else if (typeof value == 'number')
+						s += value +", ";
+					
+					else if (typeof value == 'object') {
+						s += indent +"{\n";
+						doLevel(level + 1, value);
+						s += indent +"}, ";
+					}
+					
+				});
+				s = s.replace(/, $/, '');
+				s += "],\n";
+			}
+				
+			else if (typeof value == 'object') {
+				s += indent + member +": {\n";
+				doLevel(level + 1, value);
+				s += indent +"},\n";
+			}
+			
+		});
+		// strip out stray commas
+		//s = s.replace(/,([\s]?)$/, '\n$1}');
+	};
+	
+	doLevel(0, options);
+	
+	// strip out stray commas
+	s = s.replace(/,\n([\s]?)}/g, '\n$1}');
+	s = s.replace(/,\n$/, '');
+	
+	// pop up the Highslide
+	hs.htmlExpand(btn, { 
+		width: 1000,
+		align: 'center',
+		dimmingOpacity: .1,
+		allowWidthReduction: true,  
+		headingText: 'Configuration options',
+		wrapperClassName: 'titlebar',
+		maincontentText: '<pre style="margin: 0">'+ s +'</pre>'
+	});
+}
+

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import ssl
+import http.client
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -42,12 +43,17 @@ class Leitura:
 
 
 def ler(url: str, *, tempo: int = 60, fonte: str = "",
-        cabecalhos: dict[str, str] | None = None, formulario: dict | None = None) -> Leitura:
+        cabecalhos: dict[str, str] | None = None, formulario: dict | str | bytes | None = None) -> Leitura:
     """Lê uma URL pública. Nunca levanta exceção: devolve a falha descrita.
 
     ``formulario`` envia os campos por POST, como o botão de consulta de uma página pública.
     """
-    dados = urllib.parse.urlencode(formulario, doseq=True).encode() if formulario else None
+    if isinstance(formulario, (str, bytes)):
+        # Corpo pronto (JSON de uma API que só aceita POST, como a lista de inidôneos do TCU): vai como está,
+        # com o Content-Type que os cabeçalhos dizem.
+        dados = formulario.encode() if isinstance(formulario, str) else formulario
+    else:
+        dados = urllib.parse.urlencode(formulario, doseq=True).encode() if formulario else None
     pedido = urllib.request.Request(url, data=dados, headers={"User-Agent": AGENTE, **(cabecalhos or {})})
     contexto = None
     for tentativa in (1, 2):
@@ -66,7 +72,9 @@ def ler(url: str, *, tempo: int = 60, fonte: str = "",
                 corpo = b""
             return Leitura(False, url, corpo, erro=f"HTTP {e.code}", http=e.code,
                            espera=_segundos_pedidos(e.headers.get("Retry-After") if e.headers else None))
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as e:
+            # HTTPException: a resposta cortada no meio do corpo (IncompleteRead, rodada de sondagem de
+            # 03/12/2026 no PDF do Balanço Geral) derrubava a rodada inteira; agora é falha descrita.
             motivo = getattr(e, "reason", e)
             if tentativa == 1 and _aperto_de_mao_recusado(motivo):
                 contexto = contexto_tls_compativel()   # servidor antigo: cifras mais velhas

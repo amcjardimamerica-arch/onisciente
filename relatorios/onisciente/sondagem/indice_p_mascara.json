@@ -1,0 +1,38 @@
+{
+ "quando": "2026-12-03T17:16:21+00:00",
+ "leituras": [
+  {
+   "fonte": "p_mascara",
+   "url": "https://pncp.gov.br/api/pncp/v1/orgaos/04973965000111/contratos/2024/1",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 2031,
+   "arquivo": "p_mascara__pncp-gov-br-api-pncp-v1-orgaos-04973965000111-contratos-2024-1-2761955f.txt",
+   "segundos": 0.8
+  },
+  {
+   "fonte": "p_mascara",
+   "url": "https://pncp.gov.br/api/pncp/v1/orgaos/04973965000111/contratos/2023/1",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 2000,
+   "arquivo": "p_mascara__pncp-gov-br-api-pncp-v1-orgaos-04973965000111-contratos-2023-1-f02f7ae7.txt",
+   "segundos": 0.6
+  },
+  {
+   "fonte": "p_mascara",
+   "url": "https://pncp.gov.br/api/pncp/v1/orgaos/04973965000111/contratos/2023/16",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 2311,
+   "arquivo": "p_mascara__pncp-gov-br-api-pncp-v1-orgaos-04973965000111-contratos-2023-16-012a6041.txt",
+   "segundos": 0.7
+  }
+ ]
+}

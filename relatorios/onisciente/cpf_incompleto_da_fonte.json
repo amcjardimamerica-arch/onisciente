@@ -1,0 +1,92 @@
+{
+  "decisao": "P-02 (config/decisoes_usuario.yml)",
+  "mascarado_pelo_sistema": [
+    {
+      "tabela": "contratos_pncp",
+      "coluna": "fornecedor",
+      "linhas": 1
+    },
+    {
+      "tabela": "contratos_pncp",
+      "coluna": "fornecedor_ni",
+      "linhas": 2
+    }
+  ],
+  "incompleto_da_fonte": [
+    {
+      "tabela": "cnpj_empresas",
+      "coluna": "razao",
+      "linhas": 5,
+      "exemplo_da_forma": "***38708***",
+      "fonte": "Receita Federal, razão social do MEI (o CPF do titular no fim do nome vem mascarado)",
+      "fonte_que_publica_inteiro": [
+        "Despesa de Goiânia (Portal da Transparência): o favorecido MEI vem como NOME e CPF inteiro",
+        "PNCP, quando o MEI contrata como pessoa física (a_conferir)"
+      ]
+    },
+    {
+      "tabela": "cnpj_historico",
+      "coluna": "valor",
+      "linhas": 5,
+      "exemplo_da_forma": "***38708***",
+      "fonte": "Receita Federal, razão social do MEI guardada no histórico da empresa",
+      "fonte_que_publica_inteiro": [
+        "Os mesmos da razão social do MEI"
+      ]
+    },
+    {
+      "tabela": "cnpj_socios",
+      "coluna": "cpf_cnpj",
+      "linhas": 2179,
+      "exemplo_da_forma": "***820201**",
+      "fonte": "Receita Federal, quadro de sócios do CNPJ (dados abertos e as APIs que o repetem)",
+      "fonte_que_publica_inteiro": [
+        "Cruzamento no próprio banco: a mesma pessoa (nome e seis do meio) com o CPF inteiro no PNCP, na despesa de Goiânia, nas sanções ou no FNS",
+        "JUCEG: contrato social e alterações arquivados trazem o CPF inteiro do sócio (cópia de ato pode ser paga; só com o sim do usuário)"
+      ]
+    },
+    {
+      "tabela": "cnpj_socios",
+      "coluna": "representante_cpf",
+      "linhas": 2420,
+      "exemplo_da_forma": "***000000**",
+      "fonte": "Receita Federal, quadro de sócios do CNPJ (representante legal do sócio)",
+      "fonte_que_publica_inteiro": [
+        "Cruzamento no próprio banco, como no sócio",
+        "JUCEG: o ato arquivado que nomeia o representante (pode ser pago; só com o sim do usuário)"
+      ]
+    },
+    {
+      "tabela": "contas_irregulares_tcm",
+      "coluna": "cpf_parcial",
+      "linhas": 94,
+      "exemplo_da_forma": "07***.***-***",
+      "fonte": "TCM-GO, lista de responsáveis com contas julgadas irregulares",
+      "fonte_que_publica_inteiro": [
+        "O acórdão do TCM-GO (inteiro teor) que julgou as contas (a_conferir)",
+        "Pedido por LAI ao TCM-GO (texto preparado; só sai com o sim do usuário)"
+      ]
+    },
+    {
+      "tabela": "contas_irregulares_tcm",
+      "coluna": "json",
+      "linhas": 94,
+      "exemplo_da_forma": "07***.***-***",
+      "fonte": "TCM-GO, a resposta da lista de contas irregulares guardada como veio",
+      "fonte_que_publica_inteiro": [
+        "Os mesmos do cpf_parcial"
+      ]
+    }
+  ],
+  "completaveis_pelo_cruzamento": {
+    "cnpj_socios.cpf_cnpj": {
+      "pessoas": 2108,
+      "com_cpf_inteiro_em_outra_fonte": 27
+    },
+    "cnpj_socios.representante_cpf": {
+      "pessoas": 201,
+      "com_cpf_inteiro_em_outra_fonte": 1
+    }
+  },
+  "publicados_com_mascara_do_sistema": 47
+}

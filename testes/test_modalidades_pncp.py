@@ -345,3 +345,27 @@ def test_ano_com_cpf_mascarado_e_lido_de_novo_primeiro(tmp_path):
     assert ctx.banco.consultar("SELECT fornecedor_ni FROM contratos_pncp WHERE pncp_id = ?",
                                f"{outro}-2-000001/2024") == [("12345070159",)]
     assert historico._anos_pncp_mascarados(ctx.banco) == set()
+
+
+def test_mes_ja_lido_com_a_data_e_cpf_mascarado_e_lido_de_novo(tmp_path):
+    """Decisão P da titular (03/12/2026, CPF nunca mascarado): depois da releitura ficaram três contratos do PNCP com
+    ***.NNN.NNN-** num mês que a rodada anterior já marcara como lido com a data exata (2024-04 e 2024-09); a API
+    publica o CPF inteiro (sondagem p_mascara de 03/12/2026). O mês mascarado perde a marca e é lido de novo."""
+    outro = "01414465000151"
+    meses = ["2024-04", "2025-04"]
+    ctx, anterior = _banco_de_antes(tmp_path, meses)
+    anterior["janelas"].append({"cnpj": outro, "meses": meses, "lida": True})
+    anterior["janelas_datas"] = [f"{c} {m}" for c in (ORGAO, outro) for m in meses]
+    anterior["procura_modalidades"] = [f"{m} m{c}" for m in meses for c in pncp_modalidades.NOVAS]
+    ctx.banco.inserir("contratos_pncp", {"pncp_id": f"{outro}-2-000001/2024", "mes": "2024-04", "orgao_cnpj": outro,
+                                         "fornecedor_ni": "***.450.701-**", "fornecedor": "FULANA"})
+    contrato = {"numeroControlePNCP": f"{outro}-2-000001/2024", "dataPublicacaoPncp": "2024-04-25T12:58:10",
+                "dataAssinatura": "2024-03-05", "niFornecedor": "12345070159", "nomeRazaoSocialFornecedor": "FULANA",
+                "orgaoEntidade": {"cnpj": outro, "razaoSocial": "SECRETARIA MUNICIPAL DE FINANCAS"}}
+    pncp = Pncp(contratos=[contrato])
+    ctx.ler_url = pncp
+    historico.motor_pncp(ctx, IBGE, "Goiânia", {ORGAO: "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL", outro: ""}, anterior)
+    assert pncp.contratos_pedidos() == [(outro, "202404", "202404")]   # só o mês mascarado volta à fonte
+    assert ctx.banco.consultar("SELECT fornecedor_ni FROM contratos_pncp WHERE pncp_id = ?",
+                               f"{outro}-2-000001/2024") == [("12345070159",)]
+    assert historico._meses_pncp_mascarados(ctx.banco) == set()

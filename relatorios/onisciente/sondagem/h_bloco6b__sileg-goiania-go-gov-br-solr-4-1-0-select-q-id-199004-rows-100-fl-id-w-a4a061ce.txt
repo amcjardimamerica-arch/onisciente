@@ -1,0 +1,8 @@
+URL: https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*_199004*&rows=100&fl=id&wt=json&sort=id%20asc
+POST: {}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 540
+
+{"responseHeader":{"status":0,"QTime":20,"params":{"sort":"id asc","fl":"id","q":"id:*_199004*","wt":"json","rows":"100"}},"response":{"numFound":3,"start":0,"docs":[{"id":"/opt/glassfish3/glassfish/domains/casacivilDOM/applications/diario/geral/lp/./lo_19900418_000006862.pdf"},{"id":"do_19900404_000000929.pdf"},{"id":"do_19900430_000000930.pdf"}]},"highlighting":{"/opt/glassfish3/glassfish/domains/casacivilDOM/applications/diario/geral/lp/./lo_19900418_000006862.pdf":{},"do_19900404_000000929.pdf":{},"do_19900430_000000930.pdf":{}}}

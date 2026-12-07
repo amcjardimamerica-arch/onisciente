@@ -1,22 +1,19 @@
 {
- "gerado_em": "2026-12-03",
+ "gerado_em": "2026-12-07",
  "situacao": "dado",
  "motivo": "",
  "cobertura": {
-  "contratos": 2267,
-  "contratos_pessoa_juridica": 1342,
+  "contratos": 2272,
+  "contratos_pessoa_juridica": 1347,
   "contratos_pessoa_fisica": 925,
-  "cnpjs": 927,
-  "cnpjs_com_cadastro": 847,
-  "cnpjs_com_qsa": 789,
+  "cnpjs": 930,
+  "cnpjs_com_cadastro": 848,
+  "cnpjs_com_qsa": 790,
   "cnpjs_nao_encontrados": 0,
-  "folha": 0,
-  "sancoes_nao_conferidas": {
-   "TCU-INIDONEOS": "a última coleta falhou em 2026-12-01: HTTP 405: {\"mensagem\":\"Método não suportado na requisição para o endpoint /api/publico/responsaveis-inidoneos-com-paginacao. org.springframework.web.HttpRequestM…"
-  },
+  "folha": 87473,
+  "sancoes_nao_conferidas": {},
   "lacunas": [
-   "80 de 927 CNPJs contratados sem o cadastro da Receita no banco",
-   "cadastros de sanções e impedimentos sem nenhuma linha no banco, portanto não conferidos (ausência de dado, nunca atestado de empresa sem sanção): TCU-INIDONEOS (a última coleta falhou em 2026-12-01: HTTP 405: {\"mensagem\":\"Método não suportado na requisição para o endpoint /api/publico/responsaveis-inidoneos-com-paginacao. org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'G)"
+   "82 de 930 CNPJs contratados sem o cadastro da Receita no banco"
   ],
   "cadastro_coletado": true
  },
@@ -24,15 +21,15 @@
   "situacao_irregular": 7,
   "pouco_tempo": 59,
   "perto_da_licitacao": 84,
-  "sem_experiencia": 1071,
-  "cnae_incompativel": 161,
+  "sem_experiencia": 1075,
+  "cnae_incompativel": 162,
   "cnae_recente": 0,
-  "capital_baixo": 228,
+  "capital_baixo": 230,
   "porte_acima": 57,
-  "sancionada": 229,
+  "sancionada": 228,
   "socio_sancionado": 0,
-  "socio_servidor": 0,
-  "folha_ausente": 1,
+  "socio_servidor": 60,
+  "folha_ausente": 0,
   "vinculo_mesma_compra": 16,
   "rodizio": 33,
   "socio_laranja": 45,
@@ -417,6 +414,42 @@
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
      "texto": "a contratada COMPANHIA DE URBANIZACAO DE GOIANIA - COMURG (00418160000155) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 27/04/2026 no ramo do objeto; contrato 17497764000137-2-000003/2026, de R$ 7.255.767.050,40",
+     "mes": "2026-05",
+     "contratos": [
+      "17497764000137-2-000003/2026"
+     ],
+     "orgao": "17497764000137",
+     "valor": 7255767050.4
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "CELSO DELLALIBERA (Diretor) da contratada COMPANHIA DE URBANIZACAO DE GOIANIA - COMURG (CNPJ 00418160000155) tem o mesmo nome de servidor do Município (SECRETÁRIO (SEC), GABINETE DO SECRETARIO) na data do contrato 17497764000137-2-000003/2026",
+     "mes": "2026-05",
+     "contratos": [
+      "17497764000137-2-000003/2026"
+     ],
+     "orgao": "17497764000137",
+     "valor": 7255767050.4
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MURILLO MARQUES DE SOUZA (Conselheiro de Administração) da contratada COMPANHIA DE URBANIZACAO DE GOIANIA - COMURG (CNPJ 00418160000155) tem o mesmo nome de servidor do Município (ASSESSOR ESPECIAL (CDS-8), ASSESSORIA ESPECIAL DE PREFEITO V) na data do contrato 17497764000137-2-000003/2026",
+     "mes": "2026-05",
+     "contratos": [
+      "17497764000137-2-000003/2026"
+     ],
+     "orgao": "17497764000137",
+     "valor": 7255767050.4
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "WILSON GAMBOGE JUNIOR (Conselheiro de Administração) da contratada COMPANHIA DE URBANIZACAO DE GOIANIA - COMURG (CNPJ 00418160000155) tem o mesmo nome de servidor do Município (TÉCNICO JUDICIÁRIO - GOIÁS, PROCURADORIA GERAL DO MUNICIPIO) na data do contrato 17497764000137-2-000003/2026",
      "mes": "2026-05",
      "contratos": [
       "17497764000137-2-000003/2026"
@@ -1090,6 +1123,35 @@
    "url": "",
    "lido_em": "2026-11-28",
    "fonte_cadastro": "BrasilAPI (espelho dos dados abertos do CNPJ da Receita Federal)"
+  },
+  {
+   "cnpj": "01007905000156",
+   "razao": "OBRA DE ASSIST SOCIAL ORG PROT AO MENINO S R CASSIA GO",
+   "abertura": "",
+   "situacao": "",
+   "capital": null,
+   "cnae": "",
+   "socios": [],
+   "sancoes": [],
+   "contratos": 1,
+   "cadastro": false,
+   "alertas": [
+    {
+     "tipo": "sem_experiencia",
+     "titulo": "Contratada sem experiência registrada no objeto",
+     "gravidade": "media",
+     "texto": "a contratada OBRA DE ASSIST SOCIAL ORG PROT AO MENINO S R CASSIA GO (01007905000156) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 04/07/2024 no ramo locação de imóvel; contrato 04973965000111-2-000063/2024, de R$ 480.000,00",
+     "mes": "2026-12",
+     "contratos": [
+      "04973965000111-2-000063/2024"
+     ],
+     "orgao": "04973965000111",
+     "valor": 480000.0
+    }
+   ],
+   "url": "",
+   "lido_em": "",
+   "fonte_cadastro": ""
   },
   {
    "cnpj": "01070380000101",
@@ -2585,6 +2647,18 @@
      ],
      "orgao": "25141524000123",
      "valor": 49972075.8
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "LEANDRO SOUZA (Sócio) da contratada HOSPITAL SANTA LUCIA LTDA (CNPJ 01552868000167) tem o mesmo nome de servidor do Município (MÉDICO - ORTOPEDISTA / TRAUMATOLOGISTA, GERENCIA DA JUNTA MEDICA E SAUDE DO SERVIDOR) na data do contrato 25141524000123-2-000010/2026",
+     "mes": "2026-03",
+     "contratos": [
+      "25141524000123-2-000010/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 49972075.8
     }
    ],
    "url": "",
@@ -2853,6 +2927,18 @@
      "valor": 5823561.25
     },
     {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "GILSON MOURA DE BRITO (Sócio) da contratada HOSPITAL SANTA CATARINA LTDA (CNPJ 01567668000188) tem o mesmo nome de servidor do Município (MÉDICO, FUNDO FINANCEIRO DO MUNICIPIO DE GOIANIA-FUNFIN) na data do contrato 02371916000183-2-000034/2025",
+     "mes": "2025-11",
+     "contratos": [
+      "02371916000183-2-000034/2025"
+     ],
+     "orgao": "02371916000183",
+     "valor": 5823561.25
+    },
+    {
      "tipo": "capital_baixo",
      "titulo": "Capital social incompatível com o valor do contrato",
      "gravidade": "alta",
@@ -2892,7 +2978,7 @@
      "tipo": "socio_laranja",
      "titulo": "Sócio em muitas contratadas ou com idade atípica",
      "gravidade": "media",
-     "texto": "FRANCISCO VASCONCELOS DO CARMO (Administrador, ***517931**) tem idade atípica para sócio de contratada (mais de 80 anos): HOSPITAL SANTA CATARINA LTDA (01567668000188)",
+     "texto": "FRANCISCO VASCONCELOS DO CARMO (Administrador, 026.517.931-91, CPF inteiro em PNCP, despesa de Goiânia, a Receita publica ***517931**) tem idade atípica para sócio de contratada (mais de 80 anos): HOSPITAL SANTA CATARINA LTDA (01567668000188)",
      "mes": "2026-08",
      "contratos": [
       "02371916000183-2-000034/2025",
@@ -2900,6 +2986,18 @@
      ],
      "orgao": "25141524000123",
      "valor": 8364195.8
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "GILSON MOURA DE BRITO (Sócio) da contratada HOSPITAL SANTA CATARINA LTDA (CNPJ 01567668000188) tem o mesmo nome de servidor do Município (MÉDICO, FUNDO FINANCEIRO DO MUNICIPIO DE GOIANIA-FUNFIN) na data do contrato 25141524000123-2-000285/2026",
+     "mes": "2026-08",
+     "contratos": [
+      "25141524000123-2-000285/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 2540634.55
     }
    ],
    "url": "",
@@ -3834,6 +3932,30 @@
      ],
      "orgao": "02371916000183",
      "valor": 7409645.72
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MARCIO ANTONIO BRANQUINHO REIS (Sócio) da contratada HOSPITAL OTORRINO DE GOIANIA LTDA (CNPJ 01604628000169) tem o mesmo nome de servidor do Município (MÉDICO - OTORRINOLARINGOLOGISTA, FUNDO FINANCEIRO DO MUNICIPIO DE GOIANIA-FUNFIN) na data do contrato 02371916000183-2-000028/2025",
+     "mes": "2025-11",
+     "contratos": [
+      "02371916000183-2-000028/2025"
+     ],
+     "orgao": "02371916000183",
+     "valor": 7409645.72
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "VICTOR LABRES DA SILVA CASTRO (Sócio) da contratada HOSPITAL OTORRINO DE GOIANIA LTDA (CNPJ 01604628000169) tem o mesmo nome de servidor do Município (MÉDICO - CLINICO GERAL/ GENERALISTA, GERENCIA DE AUDITORIA) na data do contrato 02371916000183-2-000028/2025",
+     "mes": "2025-11",
+     "contratos": [
+      "02371916000183-2-000028/2025"
+     ],
+     "orgao": "02371916000183",
+     "valor": 7409645.72
     }
    ],
    "url": "",
@@ -4104,6 +4226,54 @@
      ],
      "orgao": "02371916000183",
      "valor": 702074.06
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "EDUARDO EUSTAQUIO DE ALMEIDA FILHO (Administrador) da contratada HOSPITAL E MATERNIDADE VILA NOVA LTDA (CNPJ 01615319000194) tem o mesmo nome de servidor do Município (MÉDICO - OFTALMOLOGISTA, DIR. ATENCAO SECUNDARIA E URGENCIA E EMERGENCIA) na data do contrato 02371916000183-2-000029/2025",
+     "mes": "2025-11",
+     "contratos": [
+      "02371916000183-2-000029/2025"
+     ],
+     "orgao": "02371916000183",
+     "valor": 702074.06
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "HUMBERTO CARLOS BORGES (Sócio-Administrador) da contratada HOSPITAL E MATERNIDADE VILA NOVA LTDA (CNPJ 01615319000194) tem o mesmo nome de servidor do Município (MÉDICO - GINECOLOGISTA / OBSTETRA, MATERNIDADE NASCER CIDADAO) na data do contrato 02371916000183-2-000029/2025",
+     "mes": "2025-11",
+     "contratos": [
+      "02371916000183-2-000029/2025"
+     ],
+     "orgao": "02371916000183",
+     "valor": 702074.06
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "UBIRATAN JOSE MARTINS SOBRINHO (Sócio) da contratada HOSPITAL E MATERNIDADE VILA NOVA LTDA (CNPJ 01615319000194) tem o mesmo nome de servidor do Município (MÉDICO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 02371916000183-2-000029/2025",
+     "mes": "2025-11",
+     "contratos": [
+      "02371916000183-2-000029/2025"
+     ],
+     "orgao": "02371916000183",
+     "valor": 702074.06
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "WELLINGTON ANTONIO DOS SANTOS (Sócio) da contratada HOSPITAL E MATERNIDADE VILA NOVA LTDA (CNPJ 01615319000194) tem o mesmo nome de servidor do Município (MÉDICO - ORTOPEDISTA / TRAUMATOLOGISTA, DISTRITO SANITARIO CAMPINAS/CENTRO) na data do contrato 02371916000183-2-000029/2025",
+     "mes": "2025-11",
+     "contratos": [
+      "02371916000183-2-000029/2025"
+     ],
+     "orgao": "02371916000183",
+     "valor": 702074.06
     }
    ],
    "url": "",
@@ -4320,6 +4490,54 @@
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
      "texto": "a contratada HOSPITAL GOIANIA LESTE LTDA (01615632000122) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 13/11/2024 no ramo do objeto; contrato 02371916000183-2-000004/2024, de R$ 15.066.611,35",
+     "mes": "2025-07",
+     "contratos": [
+      "02371916000183-2-000004/2024"
+     ],
+     "orgao": "02371916000183",
+     "valor": 15066611.35
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "JARDEL TEIXEIRA COSTA (Sócio) da contratada HOSPITAL GOIANIA LESTE LTDA (CNPJ 01615632000122) tem o mesmo nome de servidor do Município (MÉDICO - CLINICO GERAL/ GENERALISTA, CAIS PARQUE DAS AMENDOEIRAS) na data do contrato 02371916000183-2-000004/2024",
+     "mes": "2025-07",
+     "contratos": [
+      "02371916000183-2-000004/2024"
+     ],
+     "orgao": "02371916000183",
+     "valor": 15066611.35
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "LEANDRO MATOS (Sócio) da contratada HOSPITAL GOIANIA LESTE LTDA (CNPJ 01615632000122) tem o mesmo nome de servidor do Município (MÉDICO - GINECOLOGISTA / OBSTETRA, DISTRITO SANITARIO LESTE) na data do contrato 02371916000183-2-000004/2024",
+     "mes": "2025-07",
+     "contratos": [
+      "02371916000183-2-000004/2024"
+     ],
+     "orgao": "02371916000183",
+     "valor": 15066611.35
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "ROZIMAR VITAL DE FREITAS (Sócio) da contratada HOSPITAL GOIANIA LESTE LTDA (CNPJ 01615632000122) tem o mesmo nome de servidor do Município (MÉDICO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 02371916000183-2-000004/2024",
+     "mes": "2025-07",
+     "contratos": [
+      "02371916000183-2-000004/2024"
+     ],
+     "orgao": "02371916000183",
+     "valor": 15066611.35
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "WILSON MOISES OLIVEIRA MARTINS (Sócio) da contratada HOSPITAL GOIANIA LESTE LTDA (CNPJ 01615632000122) tem o mesmo nome de servidor do Município (MÉDICO - CLINICO GERAL/ GENERALISTA, CAIS JARDIM CURITIBA.) na data do contrato 02371916000183-2-000004/2024",
      "mes": "2025-07",
      "contratos": [
       "02371916000183-2-000004/2024"
@@ -4960,6 +5178,18 @@
      "valor": 1087500.0
     },
     {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "VIVIANE CAMPOS PONCIANO (Sócio) da contratada RENALCLINICA CLINICA DE NEFROLOGIA LIMITADA (CNPJ 02043906000119) tem o mesmo nome de servidor do Município (MÉDICO - NEFROLOGISTA, DEPARTAMENTO DE REGULACAO) na data do contrato 02371916000183-2-000047/2025",
+     "mes": "2025-12",
+     "contratos": [
+      "02371916000183-2-000047/2025"
+     ],
+     "orgao": "02371916000183",
+     "valor": 1087500.0
+    },
+    {
      "tipo": "capital_baixo",
      "titulo": "Capital social incompatível com o valor do contrato",
      "gravidade": "media",
@@ -4988,6 +5218,18 @@
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
      "texto": "a contratada RENALCLINICA CLINICA DE NEFROLOGIA LIMITADA (02043906000119) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 06/03/2026 no ramo tecnologia e sistemas; contrato 25141524000123-2-000065/2026, de R$ 27.873.342,60",
+     "mes": "2026-05",
+     "contratos": [
+      "25141524000123-2-000065/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 27873342.6
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "VIVIANE CAMPOS PONCIANO (Sócio) da contratada RENALCLINICA CLINICA DE NEFROLOGIA LIMITADA (CNPJ 02043906000119) tem o mesmo nome de servidor do Município (MÉDICO - NEFROLOGISTA, DEPARTAMENTO DE REGULACAO) na data do contrato 25141524000123-2-000065/2026",
      "mes": "2026-05",
      "contratos": [
       "25141524000123-2-000065/2026"
@@ -5976,6 +6218,18 @@
      ],
      "orgao": "02371916000183",
      "valor": 53814488.32
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "SYD DE OLIVEIRA REIS (Sócio-Administrador) da contratada NUCLEO DE ANALISES CLINICAS LTDA (CNPJ 02766038000103) tem o mesmo nome de servidor do Município (MÉDICO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 02371916000183-2-000042/2025",
+     "mes": "2025-11",
+     "contratos": [
+      "02371916000183-2-000042/2025"
+     ],
+     "orgao": "02371916000183",
+     "valor": 42627253.13
     }
    ],
    "url": "",
@@ -6300,6 +6554,18 @@
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
      "texto": "a contratada INSTITUTO VIDEIRA DA INFANCIA E JUVENTUDE DE GOIANIA (02922045000149) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 19/11/2024 no ramo locação de imóvel; contrato 04973965000111-2-000053/2024, de R$ 1.341.480,00",
+     "mes": "2024-11",
+     "contratos": [
+      "04973965000111-2-000053/2024"
+     ],
+     "orgao": "04973965000111",
+     "valor": 1341480.0
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "PAULA DO VALLE CARNEIRO MARRA DA CRUZ (Administrador) da contratada INSTITUTO VIDEIRA DA INFANCIA E JUVENTUDE DE GOIANIA (CNPJ 02922045000149) tem o mesmo nome de servidor do Município (ESPECIALISTA EM SAÚDE - PSICÓLOGO, AMBULATORIO MUNICIPAL DE PSIQUIATRIA) na data do contrato 04973965000111-2-000053/2024",
      "mes": "2024-11",
      "contratos": [
       "04973965000111-2-000053/2024"
@@ -8239,6 +8505,18 @@
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
      "texto": "a contratada LABORATORIO OLIVEIRA MEDICINA DIAGNOSTICA LTDA (03845195000169) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 11/08/2026 no ramo tecnologia e sistemas; contrato 25141524000123-2-000268/2026, de R$ 5.717.046,00",
+     "mes": "2026-08",
+     "contratos": [
+      "25141524000123-2-000268/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 5717046.0
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "JOAO BATISTA DE OLIVEIRA (Sócio-Administrador) da contratada LABORATORIO OLIVEIRA MEDICINA DIAGNOSTICA LTDA (CNPJ 03845195000169) tem o mesmo nome de servidor do Município (MOTORISTA, SECRETARIA MUNICIPAL DE EFICIÊNCIA) na data do contrato 25141524000123-2-000268/2026",
      "mes": "2026-08",
      "contratos": [
       "25141524000123-2-000268/2026"
@@ -10340,7 +10618,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada KASA KOMPLETA COMERCIO E SERVICOS LTDA (04932770000123) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE SENGES; de 14/08/2025 a 14/08/2027) na data da assinatura do contrato 04973965000111-2-000024/2026, assinado em 14/07/2026",
+     "texto": "a contratada KASA KOMPLETA COMERCIO E SERVICOS LTDA (04932770000123) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Governo do Estado do Rio Grande do Sul (RS); de 15/06/2026 a 15/12/2026) na data da assinatura do contrato 04973965000111-2-000024/2026, assinado em 14/07/2026",
      "mes": "2026-07",
      "contratos": [
       "04973965000111-2-000024/2026"
@@ -10352,7 +10630,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada KASA KOMPLETA COMERCIO E SERVICOS LTDA (04932770000123) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Governo do Estado do Rio Grande do Sul (RS); de 15/06/2026 a 15/12/2026) na data da assinatura do contrato 04973965000111-2-000024/2026, assinado em 14/07/2026",
+     "texto": "a contratada KASA KOMPLETA COMERCIO E SERVICOS LTDA (04932770000123) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE SENGES; de 14/08/2025 a 14/08/2027) na data da assinatura do contrato 04973965000111-2-000024/2026, assinado em 14/07/2026",
      "mes": "2026-07",
      "contratos": [
       "04973965000111-2-000024/2026"
@@ -10850,9 +11128,22 @@
     }
    ],
    "sancoes": [],
-   "contratos": 0,
+   "contratos": 1,
    "cadastro": true,
-   "alertas": [],
+   "alertas": [
+    {
+     "tipo": "sem_experiencia",
+     "titulo": "Contratada sem experiência registrada no objeto",
+     "gravidade": "media",
+     "texto": "a contratada JML 3 SOLUCOES E TRANSPORTES LTDA (05411610000100) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 24/11/2026 no ramo transporte; contrato 25141524000123-2-001082/2026, de R$ 16.478.262,24",
+     "mes": "2026-12",
+     "contratos": [
+      "25141524000123-2-001082/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 16478262.24
+    }
+   ],
    "url": "",
    "lido_em": "2026-11-28",
    "fonte_cadastro": "BrasilAPI (espelho dos dados abertos do CNPJ da Receita Federal)"
@@ -11603,7 +11894,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada MEDIC STOCK COMERCIO DE PRODUTOS MEDICOS HOSPITALARES LTDA (05997927000161) consta no CNEP (Publicação extraordinária da decisão condenatória, Secretaria de Estado de Controle e Transparência - (SECONT/Espírito Santo); de 02/10/2023 a sem prazo) na data da assinatura do contrato 25141524000123-2-000031/2026, assinado em 06/04/2026",
+     "texto": "a contratada MEDIC STOCK COMERCIO DE PRODUTOS MEDICOS HOSPITALARES LTDA (05997927000161) consta no CNEP (Multa, Secretaria de Estado de Controle e Transparência - (SECONT/Espírito Santo); de 02/10/2023 a sem prazo) na data da assinatura do contrato 25141524000123-2-000031/2026, assinado em 06/04/2026",
      "mes": "2026-04",
      "contratos": [
       "25141524000123-2-000031/2026"
@@ -11615,7 +11906,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada MEDIC STOCK COMERCIO DE PRODUTOS MEDICOS HOSPITALARES LTDA (05997927000161) consta no CNEP (Multa, Secretaria de Estado de Controle e Transparência - (SECONT/Espírito Santo); de 02/10/2023 a sem prazo) na data da assinatura do contrato 25141524000123-2-000031/2026, assinado em 06/04/2026",
+     "texto": "a contratada MEDIC STOCK COMERCIO DE PRODUTOS MEDICOS HOSPITALARES LTDA (05997927000161) consta no CNEP (Publicação extraordinária da decisão condenatória, Secretaria de Estado de Controle e Transparência - (SECONT/Espírito Santo); de 02/10/2023 a sem prazo) na data da assinatura do contrato 25141524000123-2-000031/2026, assinado em 06/04/2026",
      "mes": "2026-04",
      "contratos": [
       "25141524000123-2-000031/2026"
@@ -13148,7 +13439,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada VARGAS COMERCIO DE FERRAMENTAS LTDA (07514710000189) consta no CEIS (Suspensão, EDF-SECRETARIA DE ADMINISTRAÇÃO PENITENCIÁRIA; de 08/09/2026 a 08/09/2027) durante a vigência do contrato do contrato 17577524000142-2-000061/2026, assinado em 27/08/2026",
+     "texto": "a contratada VARGAS COMERCIO DE FERRAMENTAS LTDA (07514710000189) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, UNIVERSIDADE FEDERAL DE GOIAS; de 21/09/2026 a 17/12/2026) durante a vigência do contrato do contrato 17577524000142-2-000061/2026, assinado em 27/08/2026",
      "mes": "2026-09",
      "contratos": [
       "17577524000142-2-000061/2026"
@@ -13160,7 +13451,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada VARGAS COMERCIO DE FERRAMENTAS LTDA (07514710000189) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, UNIVERSIDADE FEDERAL DE GOIAS; de 21/09/2026 a 17/12/2026) durante a vigência do contrato do contrato 17577524000142-2-000061/2026, assinado em 27/08/2026",
+     "texto": "a contratada VARGAS COMERCIO DE FERRAMENTAS LTDA (07514710000189) consta no CEIS (Suspensão, EDF-SECRETARIA DE ADMINISTRAÇÃO PENITENCIÁRIA; de 08/09/2026 a 08/09/2027) durante a vigência do contrato do contrato 17577524000142-2-000061/2026, assinado em 27/08/2026",
      "mes": "2026-09",
      "contratos": [
       "17577524000142-2-000061/2026"
@@ -20191,6 +20482,18 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
+     "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE BELO JARDIM - PE; de 24/08/2026 a 24/08/2029) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "17497764000137-2-000010/2025"
+     ],
+     "orgao": "17497764000137",
+     "valor": 1158.15
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
      "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 25/08/2026 a 25/08/2027) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
      "mes": "2025-10",
      "contratos": [
@@ -20227,18 +20530,6 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE BELO JARDIM - PE; de 24/08/2026 a 24/08/2029) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "17497764000137-2-000010/2025"
-     ],
-     "orgao": "17497764000137",
-     "valor": 1158.15
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
      "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Suspensão, COMPANHIA DE SANEAMENTO MUNICIPAL JUIZ FORA; de 02/03/2026 a 02/09/2027) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
      "mes": "2025-10",
      "contratos": [
@@ -20258,6 +20549,18 @@
      ],
      "orgao": "17497764000137",
      "valor": 1158.15
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE BELO JARDIM - PE; de 24/08/2026 a 24/08/2029) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "17497764000137-2-000032/2025"
+     ],
+     "orgao": "17497764000137",
+     "valor": 764.0
     },
     {
      "tipo": "sancionada",
@@ -20288,18 +20591,6 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
      "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE ASSIS - SP; de 13/07/2026 a 12/07/2028) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "17497764000137-2-000032/2025"
-     ],
-     "orgao": "17497764000137",
-     "valor": 764.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE BELO JARDIM - PE; de 24/08/2026 a 24/08/2029) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000032/2025"
@@ -21618,6 +21909,18 @@
      "valor": 3993.77
     },
     {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "JOYCE NASCIMENTO FERNANDES (Sócio) da contratada NTECH ENGENHARIA LTDA (CNPJ 15582483000157) tem o mesmo nome de servidor do Município (FUNCIONARIO A DISPOSICAO DA PREFEITURA, GER. DE POSSE, CADASTROS E ATUALIZACAO DE DADOS) na data do contrato 00001727000193-2-000017/2024",
+     "mes": "2024-12",
+     "contratos": [
+      "00001727000193-2-000017/2024"
+     ],
+     "orgao": "00001727000193",
+     "valor": 3993.77
+    },
+    {
      "tipo": "sem_experiencia",
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
@@ -21910,7 +22213,7 @@
     }
    ],
    "sancoes": [],
-   "contratos": 1,
+   "contratos": 2,
    "cadastro": true,
    "alertas": [
     {
@@ -21936,6 +22239,42 @@
      ],
      "orgao": "02371916000183",
      "valor": 1911489.06
+    },
+    {
+     "tipo": "capital_baixo",
+     "titulo": "Capital social incompatível com o valor do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada CIAMI - CENTRO INTEGRADO DE ATENDIMENTO A MELHOR IDADE LTDA (CNPJ 16705125000157) tem capital social de R$ 6.000,00, 0.3% do contrato 25141524000123-2-001080/2026 (R$ 1.867.475,40), abaixo de 10%",
+     "mes": "2026-12",
+     "contratos": [
+      "25141524000123-2-001080/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 1867475.4
+    },
+    {
+     "tipo": "cnae_incompativel",
+     "titulo": "Atividade (CNAE) da contratada incompatível com o objeto",
+     "gravidade": "alta",
+     "texto": "o objeto do contrato 25141524000123-2-001080/2026 ( Prestação de serviços médicos de assistência à saúde ambulatorial e/ou apoio diagnóstico terapêutico aos usuários do Sistema Único de Saúde, SUS, conforme reg) é do ramo tecnologia e sistemas, e nenhuma das 3 atividades da contratada CIAMI - CENTRO INTEGRADO DE ATENDIMENTO A MELHOR IDADE LTDA (CNPJ 16705125000157) corresponde a ele: 8630503, 8630502, 8630506",
+     "mes": "2026-12",
+     "contratos": [
+      "25141524000123-2-001080/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 1867475.4
+    },
+    {
+     "tipo": "sem_experiencia",
+     "titulo": "Contratada sem experiência registrada no objeto",
+     "gravidade": "media",
+     "texto": "a contratada CIAMI - CENTRO INTEGRADO DE ATENDIMENTO A MELHOR IDADE LTDA (16705125000157) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 25/11/2026 no ramo tecnologia e sistemas; contrato 25141524000123-2-001080/2026, de R$ 1.867.475,40",
+     "mes": "2026-12",
+     "contratos": [
+      "25141524000123-2-001080/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 1867475.4
     }
    ],
    "url": "",
@@ -22455,6 +22794,18 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
+     "texto": "a contratada TEIXEIRA IMPRESSAO DIGITAL E SOLUCOES GRAFICAS LTDA (17615848000128) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, SUPERINTENDÊNCIA DA ZONA FRANCA DE MANAUS; de 21/01/2026 a 20/01/2028) durante a vigência do contrato do contrato 00001727000193-2-000003/2025, assinado em 11/02/2025",
+     "mes": "2025-02",
+     "contratos": [
+      "00001727000193-2-000003/2025"
+     ],
+     "orgao": "00001727000193",
+     "valor": 217500.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
      "texto": "a contratada TEIXEIRA IMPRESSAO DIGITAL E SOLUCOES GRAFICAS LTDA (17615848000128) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CAETITE - BA; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 00001727000193-2-000003/2025, assinado em 11/02/2025",
      "mes": "2025-02",
      "contratos": [
@@ -22480,18 +22831,6 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
      "texto": "a contratada TEIXEIRA IMPRESSAO DIGITAL E SOLUCOES GRAFICAS LTDA (17615848000128) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Município de Matupá/MT; de 22/07/2025 a 22/07/2028) durante a vigência do contrato do contrato 00001727000193-2-000003/2025, assinado em 11/02/2025",
-     "mes": "2025-02",
-     "contratos": [
-      "00001727000193-2-000003/2025"
-     ],
-     "orgao": "00001727000193",
-     "valor": 217500.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada TEIXEIRA IMPRESSAO DIGITAL E SOLUCOES GRAFICAS LTDA (17615848000128) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, SUPERINTENDÊNCIA DA ZONA FRANCA DE MANAUS; de 21/01/2026 a 20/01/2028) durante a vigência do contrato do contrato 00001727000193-2-000003/2025, assinado em 11/02/2025",
      "mes": "2025-02",
      "contratos": [
       "00001727000193-2-000003/2025"
@@ -24171,7 +24510,7 @@
     }
    ],
    "sancoes": [],
-   "contratos": 2,
+   "contratos": 3,
    "cadastro": true,
    "alertas": [
     {
@@ -24199,16 +24538,28 @@
      "valor": 165722.0
     },
     {
+     "tipo": "capital_baixo",
+     "titulo": "Capital social incompatível com o valor do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada DCB DISTRIBUIDORA CIRURGICA BRASILEIRA LTDA (CNPJ 20235404000171) tem capital social de R$ 0,00, 0.0% do contrato 25141524000123-2-001083/2026 (R$ 486.050,00), abaixo de 10%",
+     "mes": "2026-12",
+     "contratos": [
+      "25141524000123-2-001083/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 486050.0
+    },
+    {
      "tipo": "sem_experiencia",
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
-     "texto": "a contratada DCB DISTRIBUIDORA CIRURGICA BRASILEIRA LTDA (20235404000171) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 11/08/2026 no ramo do objeto; contrato 25141524000123-2-000847/2026, de R$ 165.722,00",
-     "mes": "2026-10",
+     "texto": "a contratada DCB DISTRIBUIDORA CIRURGICA BRASILEIRA LTDA (20235404000171) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 03/03/2026 no ramo do objeto; contrato 25141524000123-2-001083/2026, de R$ 486.050,00",
+     "mes": "2026-12",
      "contratos": [
-      "25141524000123-2-000847/2026"
+      "25141524000123-2-001083/2026"
      ],
      "orgao": "25141524000123",
-     "valor": 165722.0
+     "valor": 486050.0
     }
    ],
    "url": "",
@@ -25417,18 +25768,6 @@
    "contratos": 1,
    "cadastro": true,
    "alertas": [
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada LOCMAQ LOCADORA DE MAQUINAS LTDA (21801980000100) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE SAO LOURENÇO DA MATA; de 02/12/2025 a 03/12/2026) na data da assinatura do contrato 25141524000123-2-001021/2026, assinado em 26/10/2026",
-     "mes": "2026-11",
-     "contratos": [
-      "25141524000123-2-001021/2026"
-     ],
-     "orgao": "25141524000123",
-     "valor": 459000.0
-    },
     {
      "tipo": "sem_experiencia",
      "titulo": "Contratada sem experiência registrada no objeto",
@@ -26725,8 +27064,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada INFINITI EMPREENDIMENTOS LTDA (23829339000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CAMPO BELO-MG; de 12/06/2026 a 12/06/2028) durante a vigência do contrato do contrato 25141524000123-2-000030/2026, assinado em 06/04/2026",
+     "gravidade": "critica",
+     "texto": "a contratada INFINITI EMPREENDIMENTOS LTDA (23829339000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE BELO JARDIM - PE; de 05/12/2025 a 05/12/2028) na data da assinatura do contrato 25141524000123-2-000030/2026, assinado em 06/04/2026",
      "mes": "2026-04",
      "contratos": [
       "25141524000123-2-000030/2026"
@@ -26737,8 +27076,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada INFINITI EMPREENDIMENTOS LTDA (23829339000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE BELO JARDIM - PE; de 05/12/2025 a 05/12/2028) na data da assinatura do contrato 25141524000123-2-000030/2026, assinado em 06/04/2026",
+     "gravidade": "alta",
+     "texto": "a contratada INFINITI EMPREENDIMENTOS LTDA (23829339000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CAMPO BELO-MG; de 12/06/2026 a 12/06/2028) durante a vigência do contrato do contrato 25141524000123-2-000030/2026, assinado em 06/04/2026",
      "mes": "2026-04",
      "contratos": [
       "25141524000123-2-000030/2026"
@@ -27646,6 +27985,18 @@
      ],
      "orgao": "00001727000193",
      "valor": 685000.0
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "ELIANE OLIMPIO DE SOUZA ROCHA (Sócio) da contratada GOTHERM ENGENHARIA TERMICA LTDA (CNPJ 25123894000138) tem o mesmo nome de servidor do Município (MÉDICO, FUNDO FINANCEIRO DO MUNICIPIO DE GOIANIA-FUNFIN) na data do contrato 00001727000193-2-000003/2026",
+     "mes": "2026-03",
+     "contratos": [
+      "00001727000193-2-000003/2026"
+     ],
+     "orgao": "00001727000193",
+     "valor": 685000.0
     }
    ],
    "url": "",
@@ -28141,6 +28492,18 @@
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
      "texto": "a contratada CONFIAR - CENTRO DE ONCOLOGIA E FISICA APLICADA A RADIOTERAPIA LTDA (26044170000161) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 31/10/2024 no ramo do objeto; contrato 02371916000183-2-000010/2024, de R$ 3.369.214,65",
+     "mes": "2025-07",
+     "contratos": [
+      "02371916000183-2-000010/2024"
+     ],
+     "orgao": "02371916000183",
+     "valor": 3369214.65
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MARCOS ANTONIO DOS SANTOS (Sócio-Administrador) da contratada CONFIAR - CENTRO DE ONCOLOGIA E FISICA APLICADA A RADIOTERAPIA LTDA (CNPJ 26044170000161) tem o mesmo nome de servidor do Município (GUARDA CIVIL METROPOLITANO, COORDENADORIA DO PACO MUNICIPAL) na data do contrato 02371916000183-2-000010/2024",
      "mes": "2025-07",
      "contratos": [
       "02371916000183-2-000010/2024"
@@ -28902,6 +29265,18 @@
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
      "texto": "a contratada ASSOCIACAO DOS PROCURADORES DE GOIANIA - APROG (26660289000169) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 22/10/2026 no ramo do objeto; contrato 17577524000142-2-000106/2026, de R$ 50.700,00",
+     "mes": "2026-10",
+     "contratos": [
+      "17577524000142-2-000106/2026"
+     ],
+     "orgao": "17577524000142",
+     "valor": 50700.0
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "JOSE PAULO MACHADO E VASCONCELOS JUNIOR (Presidente) da contratada ASSOCIACAO DOS PROCURADORES DE GOIANIA - APROG (CNPJ 26660289000169) tem o mesmo nome de servidor do Município (PROCURADOR DO MUNICÍPIO, PROCURADORIA ESPECIAL) na data do contrato 17577524000142-2-000106/2026",
      "mes": "2026-10",
      "contratos": [
       "17577524000142-2-000106/2026"
@@ -31460,8 +31835,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CAMARA MUNICIPAL DE PIRACICABA - SP; de 18/11/2025 a 17/11/2027) na data da assinatura do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
+     "gravidade": "alta",
+     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 17/09/2026 a 17/11/2028) durante a vigência do contrato do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000059/2026"
@@ -31472,8 +31847,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 17/09/2026 a 17/11/2028) durante a vigência do contrato do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
+     "gravidade": "critica",
+     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CAMARA MUNICIPAL DE PIRACICABA - SP; de 18/11/2025 a 17/11/2027) na data da assinatura do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000059/2026"
@@ -31497,7 +31872,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Câmara Municipal de São José (SC); de 05/05/2026 a 05/05/2027) na data da assinatura do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
+     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSELHO REGIONAL DE MEDICINA/RN; de 16/07/2026 a 16/07/2029) na data da assinatura do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000059/2026"
@@ -31509,7 +31884,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSELHO REGIONAL DE MEDICINA/RN; de 16/07/2026 a 16/07/2029) na data da assinatura do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
+     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Câmara Municipal de São José (SC); de 05/05/2026 a 05/05/2027) na data da assinatura do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000059/2026"
@@ -35901,7 +36276,7 @@
   },
   {
    "cnpj": "35558526000176",
-   "razao": "JANUARIA DE CAMPOS GODOY CRISTINO OGATA ***.268.388-**",
+   "razao": "JANUARIA DE CAMPOS GODOY CRISTINO OGATA 22026838879",
    "abertura": "",
    "situacao": "",
    "capital": null,
@@ -35915,7 +36290,7 @@
      "tipo": "sem_experiencia",
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
-     "texto": "a contratada JANUARIA DE CAMPOS GODOY CRISTINO OGATA ***.268.388-** (35558526000176) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 06/11/2023 no ramo do objeto; contrato 04973965000111-2-000016/2023, de R$ 5.250,00",
+     "texto": "a contratada JANUARIA DE CAMPOS GODOY CRISTINO OGATA 22026838879 (35558526000176) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 06/11/2023 no ramo do objeto; contrato 04973965000111-2-000016/2023, de R$ 5.250,00",
      "mes": "2024-09",
      "contratos": [
       "04973965000111-2-000016/2023"
@@ -37537,6 +37912,18 @@
      ],
      "orgao": "02371916000183",
      "valor": 4362707.69
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "SYD DE OLIVEIRA REIS (Sócio-Administrador) da contratada CENTRO MEDICO NUCLEO LTDA (CNPJ 37134473000191) tem o mesmo nome de servidor do Município (MÉDICO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 02371916000183-2-000010/2025",
+     "mes": "2025-07",
+     "contratos": [
+      "02371916000183-2-000010/2025"
+     ],
+     "orgao": "02371916000183",
+     "valor": 4362707.69
     }
    ],
    "url": "",
@@ -37576,6 +37963,18 @@
      "titulo": "Capital social incompatível com o valor do contrato",
      "gravidade": "media",
      "texto": "a contratada CENTRO MEDICO NUCLEO LTDA (CNPJ 37134473000272) tem capital social de R$ 100.000,00, 1.5% do contrato 02371916000183-2-000038/2025 (R$ 6.824.527,50), abaixo de 10%",
+     "mes": "2025-11",
+     "contratos": [
+      "02371916000183-2-000038/2025"
+     ],
+     "orgao": "02371916000183",
+     "valor": 6824527.5
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "SYD DE OLIVEIRA REIS (Sócio-Administrador) da contratada CENTRO MEDICO NUCLEO LTDA (CNPJ 37134473000272) tem o mesmo nome de servidor do Município (MÉDICO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 02371916000183-2-000038/2025",
      "mes": "2025-11",
      "contratos": [
       "02371916000183-2-000038/2025"
@@ -38869,6 +39268,18 @@
      ],
      "orgao": "02371916000183",
      "valor": 1895707.35
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "BEATRIZ ALVES DOS SANTOS (Sócio-Administrador) da contratada PLENOS EXCELENCIA EM SAUDE MENTAL LTDA (CNPJ 38710074000194) tem o mesmo nome de servidor do Município (AGENTE DE APOIO ADMINISTRATIVO, GERENCIA DA JUNTA MEDICA E SAUDE DO SERVIDOR) na data do contrato 02371916000183-2-000033/2025",
+     "mes": "2025-11",
+     "contratos": [
+      "02371916000183-2-000033/2025"
+     ],
+     "orgao": "02371916000183",
+     "valor": 1895707.35
     }
    ],
    "url": "",
@@ -39288,7 +39699,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, SECRETARIA DE ESTADO DA ADMINISTRAÇÃO; de 17/09/2026 a 16/01/2027) na data da assinatura do contrato 25141524000123-2-001029/2026, assinado em 04/11/2026",
+     "texto": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPB-SECRETARIA ESTADO D ADMINISTRAÇÃO PARAIBA; de 17/09/2026 a 15/01/2027) na data da assinatura do contrato 25141524000123-2-001029/2026, assinado em 04/11/2026",
      "mes": "2026-11",
      "contratos": [
       "25141524000123-2-001029/2026"
@@ -39300,7 +39711,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPB-SECRETARIA ESTADO D ADMINISTRAÇÃO PARAIBA; de 17/09/2026 a 15/01/2027) na data da assinatura do contrato 25141524000123-2-001029/2026, assinado em 04/11/2026",
+     "texto": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, SECRETARIA DE ESTADO DA ADMINISTRAÇÃO; de 17/09/2026 a 16/01/2027) na data da assinatura do contrato 25141524000123-2-001029/2026, assinado em 04/11/2026",
      "mes": "2026-11",
      "contratos": [
       "25141524000123-2-001029/2026"
@@ -41112,6 +41523,18 @@
      ],
      "orgao": "04973965000111",
      "valor": 31692.0
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "JOSE CARLOS DOS SANTOS (Sócio-Administrador) da contratada GLOBAL COMERCIO DE VARIEDADES LTDA (CNPJ 42376992000104) tem o mesmo nome de servidor do Município (AUXILIAR DE SERVICOS E OBRAS PUBLICAS, GER. EXTRACAO, BRITAGEM E USINAGEM DE ASFALTO) na data do contrato 04973965000111-2-000001/2025",
+     "mes": "2025-05",
+     "contratos": [
+      "04973965000111-2-000001/2025"
+     ],
+     "orgao": "04973965000111",
+     "valor": 31692.0
     }
    ],
    "url": "",
@@ -41317,7 +41740,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) durante a vigência do contrato do contrato 17577524000142-2-000010/2025, assinado em 21/10/2025",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 17577524000142-2-000010/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000010/2025"
@@ -41329,7 +41752,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 17577524000142-2-000010/2025, assinado em 21/10/2025",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) durante a vigência do contrato do contrato 17577524000142-2-000010/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000010/2025"
@@ -41376,8 +41799,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) na data da assinatura do contrato 40475427000160-2-000008/2025, assinado em 12/11/2025",
+     "gravidade": "alta",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 40475427000160-2-000008/2025, assinado em 12/11/2025",
      "mes": "2025-11",
      "contratos": [
       "40475427000160-2-000008/2025"
@@ -41388,8 +41811,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 40475427000160-2-000008/2025, assinado em 12/11/2025",
+     "gravidade": "critica",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) na data da assinatura do contrato 40475427000160-2-000008/2025, assinado em 12/11/2025",
      "mes": "2025-11",
      "contratos": [
       "40475427000160-2-000008/2025"
@@ -41437,7 +41860,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) na data da assinatura do contrato 01393989000103-2-000003/2026, assinado em 26/03/2026",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 01393989000103-2-000003/2026, assinado em 26/03/2026",
      "mes": "2026-04",
      "contratos": [
       "01393989000103-2-000003/2026"
@@ -41449,7 +41872,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 01393989000103-2-000003/2026, assinado em 26/03/2026",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) na data da assinatura do contrato 01393989000103-2-000003/2026, assinado em 26/03/2026",
      "mes": "2026-04",
      "contratos": [
       "01393989000103-2-000003/2026"
@@ -41485,7 +41908,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) na data da assinatura do contrato 04973965000111-2-000009/2026, assinado em 27/04/2026",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 04973965000111-2-000009/2026, assinado em 27/04/2026",
      "mes": "2026-04",
      "contratos": [
       "04973965000111-2-000009/2026"
@@ -41497,7 +41920,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 04973965000111-2-000009/2026, assinado em 27/04/2026",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) na data da assinatura do contrato 04973965000111-2-000009/2026, assinado em 27/04/2026",
      "mes": "2026-04",
      "contratos": [
       "04973965000111-2-000009/2026"
@@ -41545,7 +41968,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) na data da assinatura do contrato 08931821000153-2-000025/2026, assinado em 28/11/2025",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 08931821000153-2-000025/2026, assinado em 28/11/2025",
      "mes": "2026-09",
      "contratos": [
       "08931821000153-2-000025/2026"
@@ -41557,7 +41980,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 08931821000153-2-000025/2026, assinado em 28/11/2025",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) na data da assinatura do contrato 08931821000153-2-000025/2026, assinado em 28/11/2025",
      "mes": "2026-09",
      "contratos": [
       "08931821000153-2-000025/2026"
@@ -42132,7 +42555,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada GCM COMERCIAL LTDA (43471316000174) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Urbanizadora Municipal S/A - URBAM; de 04/12/2025 a 04/12/2027) durante a vigência do contrato do contrato 17497764000137-2-000042/2025, assinado em 23/10/2025",
+     "texto": "a contratada GCM COMERCIAL LTDA (43471316000174) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Urbanizadora Municipal S/A - URBAM; de 18/03/2026 a 18/09/2026) durante a vigência do contrato do contrato 17497764000137-2-000042/2025, assinado em 23/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000042/2025"
@@ -42144,7 +42567,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada GCM COMERCIAL LTDA (43471316000174) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Urbanizadora Municipal S/A - URBAM; de 18/03/2026 a 18/09/2026) durante a vigência do contrato do contrato 17497764000137-2-000042/2025, assinado em 23/10/2025",
+     "texto": "a contratada GCM COMERCIAL LTDA (43471316000174) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Urbanizadora Municipal S/A - URBAM; de 04/12/2025 a 04/12/2027) durante a vigência do contrato do contrato 17497764000137-2-000042/2025, assinado em 23/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000042/2025"
@@ -42499,8 +42922,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, INST.FED.DE EDUC.,CIENCIA E TEC. GOIANO; de 14/09/2026 a 14/03/2028) durante a vigência do contrato do contrato 04973965000111-2-000056/2026, assinado em 04/09/2026",
+     "gravidade": "critica",
+     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PRESIDENCIA DA REPUBLICA; de 31/07/2026 a 31/07/2028) na data da assinatura do contrato 04973965000111-2-000056/2026, assinado em 04/09/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000056/2026"
@@ -42523,8 +42946,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PRESIDENCIA DA REPUBLICA; de 31/07/2026 a 31/07/2028) na data da assinatura do contrato 04973965000111-2-000056/2026, assinado em 04/09/2026",
+     "gravidade": "alta",
+     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, INST.FED.DE EDUC.,CIENCIA E TEC. GOIANO; de 14/09/2026 a 14/03/2028) durante a vigência do contrato do contrato 04973965000111-2-000056/2026, assinado em 04/09/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000056/2026"
@@ -42559,8 +42982,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, INST.FED.DE EDUC.,CIENCIA E TEC. GOIANO; de 14/09/2026 a 14/03/2028) durante a vigência do contrato do contrato 17577524000142-2-000049/2026, assinado em 04/09/2026",
+     "gravidade": "critica",
+     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PRESIDENCIA DA REPUBLICA; de 31/07/2026 a 31/07/2028) na data da assinatura do contrato 17577524000142-2-000049/2026, assinado em 04/09/2026",
      "mes": "2026-09",
      "contratos": [
       "17577524000142-2-000049/2026"
@@ -42583,8 +43006,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PRESIDENCIA DA REPUBLICA; de 31/07/2026 a 31/07/2028) na data da assinatura do contrato 17577524000142-2-000049/2026, assinado em 04/09/2026",
+     "gravidade": "alta",
+     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, INST.FED.DE EDUC.,CIENCIA E TEC. GOIANO; de 14/09/2026 a 14/03/2028) durante a vigência do contrato do contrato 17577524000142-2-000049/2026, assinado em 04/09/2026",
      "mes": "2026-09",
      "contratos": [
       "17577524000142-2-000049/2026"
@@ -42632,7 +43055,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, INST.FED.DE EDUC.,CIENCIA E TEC. GOIANO; de 14/09/2026 a 14/03/2028) durante a vigência do contrato do contrato 08931821000153-2-000029/2026, assinado em 18/03/2026",
+     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PRESIDENCIA DA REPUBLICA; de 31/07/2026 a 31/07/2028) durante a vigência do contrato do contrato 08931821000153-2-000029/2026, assinado em 18/03/2026",
      "mes": "2026-10",
      "contratos": [
       "08931821000153-2-000029/2026"
@@ -42656,7 +43079,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PRESIDENCIA DA REPUBLICA; de 31/07/2026 a 31/07/2028) durante a vigência do contrato do contrato 08931821000153-2-000029/2026, assinado em 18/03/2026",
+     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, INST.FED.DE EDUC.,CIENCIA E TEC. GOIANO; de 14/09/2026 a 14/03/2028) durante a vigência do contrato do contrato 08931821000153-2-000029/2026, assinado em 18/03/2026",
      "mes": "2026-10",
      "contratos": [
       "08931821000153-2-000029/2026"
@@ -43002,6 +43425,18 @@
      "valor": 167225.0
     },
     {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "ANTONIO PEREIRA DA SILVA (Sócio-Administrador) da contratada FABRICA DOS SABORES, PANIFICADORA E CONFEITARIA LTDA (CNPJ 44105325000104) tem o mesmo nome de servidor do Município (AGENTE DE APOIO EDUCACIONAL, FUNDO FINANCEIRO DO MUNICIPIO DE GOIANIA-FUNFIN) na data do contrato 04973965000111-2-000026/2026",
+     "mes": "2026-07",
+     "contratos": [
+      "04973965000111-2-000026/2026"
+     ],
+     "orgao": "04973965000111",
+     "valor": 167225.0
+    },
+    {
      "tipo": "cnae_incompativel",
      "titulo": "Atividade (CNAE) da contratada incompatível com o objeto",
      "gravidade": "alta",
@@ -43030,6 +43465,18 @@
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
      "texto": "a contratada FABRICA DOS SABORES, PANIFICADORA E CONFEITARIA LTDA (44105325000104) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 13/10/2026 no ramo saúde e assistência; contrato 01393989000103-2-000031/2026, de R$ 65.100,00",
+     "mes": "2026-10",
+     "contratos": [
+      "01393989000103-2-000031/2026"
+     ],
+     "orgao": "01393989000103",
+     "valor": 65100.0
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "ANTONIO PEREIRA DA SILVA (Sócio-Administrador) da contratada FABRICA DOS SABORES, PANIFICADORA E CONFEITARIA LTDA (CNPJ 44105325000104) tem o mesmo nome de servidor do Município (AGENTE DE APOIO EDUCACIONAL, FUNDO FINANCEIRO DO MUNICIPIO DE GOIANIA-FUNFIN) na data do contrato 01393989000103-2-000031/2026",
      "mes": "2026-10",
      "contratos": [
       "01393989000103-2-000031/2026"
@@ -43234,32 +43681,20 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, DEPARTAMENTO DE POLICIA RODOVIARIA FEDERAL/MJ; de 06/07/2026 a 06/02/2027) durante a vigência do contrato do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "25141524000123-2-000078/2025"
+     ],
+     "orgao": "25141524000123",
+     "valor": 1380.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
      "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Suspensão, TRIBUNAL REGIONAL FEDERAL - 3A REGIAO; de 19/02/2025 a 18/02/2027) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "25141524000123-2-000078/2025"
-     ],
-     "orgao": "25141524000123",
-     "valor": 1380.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA DA SEGURANCA PUBLICA; de 19/08/2025 a 20/08/2028) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "25141524000123-2-000078/2025"
-     ],
-     "orgao": "25141524000123",
-     "valor": 1380.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Araucária (PR); de 19/01/2026 a 19/01/2028) durante a vigência do contrato do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "25141524000123-2-000078/2025"
@@ -43283,7 +43718,19 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, DEPARTAMENTO DE POLICIA RODOVIARIA FEDERAL/MJ; de 06/07/2026 a 06/02/2027) durante a vigência do contrato do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
+     "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Araucária (PR); de 19/01/2026 a 19/01/2028) durante a vigência do contrato do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "25141524000123-2-000078/2025"
+     ],
+     "orgao": "25141524000123",
+     "valor": 1380.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "critica",
+     "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA DA SEGURANCA PUBLICA; de 19/08/2025 a 20/08/2028) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "25141524000123-2-000078/2025"
@@ -44901,18 +45348,6 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE PRUDENTÓPOLIS - PR; de 19/02/2025 a 19/02/2028) na data da assinatura do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "17497764000137-2-000029/2025"
-     ],
-     "orgao": "17497764000137",
-     "valor": 91569.2
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
      "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSELHO REGION. DE ENGENHARIA E AGRONOMIA/PR; de 12/09/2025 a 11/09/2027) na data da assinatura do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
      "mes": "2025-10",
      "contratos": [
@@ -44936,8 +45371,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, TRIBUNAL DE CONTAS DO ESTADO DO R. DE JANEIRO; de 31/07/2026 a 31/07/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
+     "gravidade": "critica",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE PRUDENTÓPOLIS - PR; de 19/02/2025 a 19/02/2028) na data da assinatura do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000029/2025"
@@ -44961,7 +45396,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EES-POLÍCIA CIENTÍFICA E.DO ESPÍRITO SANTO; de 19/06/2026 a 18/06/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Sobral (CE); de 24/09/2026 a 24/09/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000029/2025"
@@ -44973,7 +45408,19 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Sobral (CE); de 24/09/2026 a 24/09/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, TRIBUNAL DE CONTAS DO ESTADO DO R. DE JANEIRO; de 31/07/2026 a 31/07/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "17497764000137-2-000029/2025"
+     ],
+     "orgao": "17497764000137",
+     "valor": 91569.2
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EES-POLÍCIA CIENTÍFICA E.DO ESPÍRITO SANTO; de 19/06/2026 a 18/06/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000029/2025"
@@ -45009,18 +45456,6 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE PRUDENTÓPOLIS - PR; de 19/02/2025 a 19/02/2028) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
-     "mes": "2026-11",
-     "contratos": [
-      "17577524000142-2-000117/2026"
-     ],
-     "orgao": "17577524000142",
-     "valor": 91569.2
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
      "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSELHO REGION. DE ENGENHARIA E AGRONOMIA/PR; de 12/09/2025 a 11/09/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
      "mes": "2026-11",
      "contratos": [
@@ -45044,8 +45479,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, TRIBUNAL DE CONTAS DO ESTADO DO R. DE JANEIRO; de 31/07/2026 a 31/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
+     "gravidade": "critica",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE PRUDENTÓPOLIS - PR; de 19/02/2025 a 19/02/2028) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
      "mes": "2026-11",
      "contratos": [
       "17577524000142-2-000117/2026"
@@ -45068,8 +45503,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EES-POLÍCIA CIENTÍFICA E.DO ESPÍRITO SANTO; de 19/06/2026 a 18/06/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
+     "gravidade": "alta",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Sobral (CE); de 24/09/2026 a 24/09/2027) durante a vigência do contrato do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
      "mes": "2026-11",
      "contratos": [
       "17577524000142-2-000117/2026"
@@ -45081,7 +45516,19 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Sobral (CE); de 24/09/2026 a 24/09/2027) durante a vigência do contrato do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, TRIBUNAL DE CONTAS DO ESTADO DO R. DE JANEIRO; de 31/07/2026 a 31/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
+     "mes": "2026-11",
+     "contratos": [
+      "17577524000142-2-000117/2026"
+     ],
+     "orgao": "17577524000142",
+     "valor": 91569.2
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "critica",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EES-POLÍCIA CIENTÍFICA E.DO ESPÍRITO SANTO; de 19/06/2026 a 18/06/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
      "mes": "2026-11",
      "contratos": [
       "17577524000142-2-000117/2026"
@@ -47444,7 +47891,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada SOLUCAO MATERIAIS E SERVICOS LTDA (48920400000141) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, FUNDACAO OSWALDO CRUZ; de 23/09/2025 a 23/09/2028) na data da assinatura do contrato 17577524000142-2-000019/2025, assinado em 21/10/2025",
+     "texto": "a contratada SOLUCAO MATERIAIS E SERVICOS LTDA (48920400000141) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Secretaria de Estado de Justiça e Cidadania do DF; de 25/08/2025 a 24/08/2028) na data da assinatura do contrato 17577524000142-2-000019/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000019/2025"
@@ -47456,7 +47903,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada SOLUCAO MATERIAIS E SERVICOS LTDA (48920400000141) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Secretaria de Estado de Justiça e Cidadania do DF; de 25/08/2025 a 24/08/2028) na data da assinatura do contrato 17577524000142-2-000019/2025, assinado em 21/10/2025",
+     "texto": "a contratada SOLUCAO MATERIAIS E SERVICOS LTDA (48920400000141) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, FUNDACAO OSWALDO CRUZ; de 23/09/2025 a 23/09/2028) na data da assinatura do contrato 17577524000142-2-000019/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000019/2025"
@@ -48629,6 +49076,18 @@
      "valor": 85.0
     },
     {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "ELIZAMERCE ALVES MACHADO DA COSTA (Sócio-Administrador) da contratada PARAFUSOS.COM FERRAMENTAS E ACESSORIOS LTDA (CNPJ 50187999000106) tem o mesmo nome de servidor do Município (TÉCNICO EM SAÚDE, FUNDO FINANCEIRO DO MUNICIPIO DE GOIANIA-FUNFIN) na data do contrato 04973965000111-2-000038/2024",
+     "mes": "2024-09",
+     "contratos": [
+      "04973965000111-2-000038/2024"
+     ],
+     "orgao": "04973965000111",
+     "valor": 85.0
+    },
+    {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
@@ -48653,6 +49112,30 @@
      "valor": 5940.0
     },
     {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "ELIZAMERCE ALVES MACHADO DA COSTA (Sócio-Administrador) da contratada PARAFUSOS.COM FERRAMENTAS E ACESSORIOS LTDA (CNPJ 50187999000106) tem o mesmo nome de servidor do Município (TÉCNICO EM SAÚDE, FUNDO FINANCEIRO DO MUNICIPIO DE GOIANIA-FUNFIN) na data do contrato 17497764000137-2-000021/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "17497764000137-2-000021/2025"
+     ],
+     "orgao": "17497764000137",
+     "valor": 5940.0
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "ELIZAMERCE ALVES MACHADO DA COSTA (Sócio-Administrador) da contratada PARAFUSOS.COM FERRAMENTAS E ACESSORIOS LTDA (CNPJ 50187999000106) tem o mesmo nome de servidor do Município (TÉCNICO EM SAÚDE, FUNDO FINANCEIRO DO MUNICIPIO DE GOIANIA-FUNFIN) na data do contrato 08931821000153-2-000004/2026",
+     "mes": "2026-03",
+     "contratos": [
+      "08931821000153-2-000004/2026"
+     ],
+     "orgao": "08931821000153",
+     "valor": 1246.6
+    },
+    {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
@@ -48669,6 +49152,18 @@
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
      "texto": "a contratada PARAFUSOS.COM FERRAMENTAS E ACESSORIOS LTDA (50187999000106) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 07/08/2026 no ramo do objeto; contrato 17577524000142-2-000045/2026, de R$ 1.100,00",
+     "mes": "2026-09",
+     "contratos": [
+      "17577524000142-2-000045/2026"
+     ],
+     "orgao": "17577524000142",
+     "valor": 1100.0
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "ELIZAMERCE ALVES MACHADO DA COSTA (Sócio-Administrador) da contratada PARAFUSOS.COM FERRAMENTAS E ACESSORIOS LTDA (CNPJ 50187999000106) tem o mesmo nome de servidor do Município (TÉCNICO EM SAÚDE, FUNDO FINANCEIRO DO MUNICIPIO DE GOIANIA-FUNFIN) na data do contrato 17577524000142-2-000045/2026",
      "mes": "2026-09",
      "contratos": [
       "17577524000142-2-000045/2026"
@@ -49288,8 +49783,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EDF-SECRETARIA DE ESTADO DE ECONOMIA DO DF; de 30/04/2026 a 30/04/2028) na data da assinatura do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
+     "gravidade": "alta",
+     "texto": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 03/09/2026 a 03/03/2027) durante a vigência do contrato do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
      "mes": "2026-07",
      "contratos": [
       "25141524000123-2-000094/2026"
@@ -49301,7 +49796,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, FUNDO CONSTITUCIONAL DO DISTRITO FEDERAL; de 30/04/2026 a 30/04/2028) na data da assinatura do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
+     "texto": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EDF-SECRETARIA DE ESTADO DE ECONOMIA DO DF; de 30/04/2026 a 30/04/2028) na data da assinatura do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
      "mes": "2026-07",
      "contratos": [
       "25141524000123-2-000094/2026"
@@ -49325,7 +49820,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 03/09/2026 a 03/03/2027) durante a vigência do contrato do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
+     "texto": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Controladoria Geral do Estado de Rondônia - RO; de 31/08/2026 a 31/08/2027) durante a vigência do contrato do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
      "mes": "2026-07",
      "contratos": [
       "25141524000123-2-000094/2026"
@@ -49336,8 +49831,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Controladoria Geral do Estado de Rondônia - RO; de 31/08/2026 a 31/08/2027) durante a vigência do contrato do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
+     "gravidade": "critica",
+     "texto": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, FUNDO CONSTITUCIONAL DO DISTRITO FEDERAL; de 30/04/2026 a 30/04/2028) na data da assinatura do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
      "mes": "2026-07",
      "contratos": [
       "25141524000123-2-000094/2026"
@@ -52005,7 +52500,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE FERNANDOPOLIS - SP; de 11/05/2026 a 11/05/2027) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
+     "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, MSC-PREFEITURA MUNICIPAL DE SÃO JOÃO BATISTA; de 11/06/2026 a 11/06/2028) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000048/2026"
@@ -52017,7 +52512,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, MSC-PREFEITURA MUNICIPAL DE SÃO JOÃO BATISTA; de 11/06/2026 a 11/06/2028) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
+     "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE FERNANDOPOLIS - SP; de 11/05/2026 a 11/05/2027) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000048/2026"
@@ -52040,8 +52535,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CONCORDIA - SC; de 08/09/2026 a 08/09/2028) durante a vigência do contrato do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
+     "gravidade": "critica",
+     "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de João Pessoa (PB); de 17/07/2026 a 17/07/2027) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000048/2026"
@@ -52052,8 +52547,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de João Pessoa (PB); de 17/07/2026 a 17/07/2027) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
+     "gravidade": "alta",
+     "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CONCORDIA - SC; de 08/09/2026 a 08/09/2028) durante a vigência do contrato do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000048/2026"
@@ -53600,6 +54095,18 @@
      "valor": 1143000.0
     },
     {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MARIA ROSA DE JESUS (Sócio-Administrador) da contratada GESNER COMERCIAL LTDA (CNPJ 55216226000116) tem o mesmo nome de servidor do Município (AGENTE DE APOIO ADMINISTRATIVO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 04973965000111-2-000036/2025",
+     "mes": "2025-07",
+     "contratos": [
+      "04973965000111-2-000036/2025"
+     ],
+     "orgao": "04973965000111",
+     "valor": 10800.0
+    },
+    {
      "tipo": "vinculo_mesma_compra",
      "titulo": "Empresas ligadas na mesma compra",
      "gravidade": "alta",
@@ -53612,10 +54119,34 @@
      "valor": 0.0
     },
     {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MARIA ROSA DE JESUS (Sócio-Administrador) da contratada GESNER COMERCIAL LTDA (CNPJ 55216226000116) tem o mesmo nome de servidor do Município (AGENTE DE APOIO ADMINISTRATIVO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 00001727000193-2-000034/2025",
+     "mes": "2025-08",
+     "contratos": [
+      "00001727000193-2-000034/2025"
+     ],
+     "orgao": "00001727000193",
+     "valor": 16100.0
+    },
+    {
      "tipo": "perto_da_licitacao",
      "titulo": "Contratada aberta perto da licitação",
      "gravidade": "alta",
      "texto": "a contratada GESNER COMERCIAL LTDA (CNPJ 55216226000116) foi aberta em 21/05/2024, 302 dias antes da publicação da compra em 19/03/2025 (04973965000111-1-000010/2025), dentro da janela de 365 dias",
+     "mes": "2025-09",
+     "contratos": [
+      "04973965000111-2-000042/2025"
+     ],
+     "orgao": "04973965000111",
+     "valor": 7294.0
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MARIA ROSA DE JESUS (Sócio-Administrador) da contratada GESNER COMERCIAL LTDA (CNPJ 55216226000116) tem o mesmo nome de servidor do Município (AGENTE DE APOIO ADMINISTRATIVO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 04973965000111-2-000042/2025",
      "mes": "2025-09",
      "contratos": [
       "04973965000111-2-000042/2025"
@@ -53641,6 +54172,18 @@
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
      "texto": "a contratada GESNER COMERCIAL LTDA (55216226000116) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 27/05/2026 no ramo limpeza e higiene; contrato 17577524000142-2-000010/2026, de R$ 184.991,84",
+     "mes": "2026-05",
+     "contratos": [
+      "17577524000142-2-000010/2026"
+     ],
+     "orgao": "17577524000142",
+     "valor": 184991.84
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MARIA ROSA DE JESUS (Sócio-Administrador) da contratada GESNER COMERCIAL LTDA (CNPJ 55216226000116) tem o mesmo nome de servidor do Município (AGENTE DE APOIO ADMINISTRATIVO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 17577524000142-2-000010/2026",
      "mes": "2026-05",
      "contratos": [
       "17577524000142-2-000010/2026"
@@ -53675,6 +54218,30 @@
      "valor": 46153.6
     },
     {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MARIA ROSA DE JESUS (Sócio-Administrador) da contratada GESNER COMERCIAL LTDA (CNPJ 55216226000116) tem o mesmo nome de servidor do Município (AGENTE DE APOIO ADMINISTRATIVO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 01393989000103-2-000018/2026",
+     "mes": "2026-06",
+     "contratos": [
+      "01393989000103-2-000018/2026"
+     ],
+     "orgao": "01393989000103",
+     "valor": 139940.68
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MARIA ROSA DE JESUS (Sócio-Administrador) da contratada GESNER COMERCIAL LTDA (CNPJ 55216226000116) tem o mesmo nome de servidor do Município (AGENTE DE APOIO ADMINISTRATIVO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 08931821000153-2-000024/2026",
+     "mes": "2026-06",
+     "contratos": [
+      "08931821000153-2-000024/2026"
+     ],
+     "orgao": "08931821000153",
+     "valor": 46153.6
+    },
+    {
      "tipo": "vinculo_mesma_compra",
      "titulo": "Empresas ligadas na mesma compra",
      "gravidade": "alta",
@@ -53690,6 +54257,78 @@
      ],
      "orgao": "08931821000153",
      "valor": 1037451.9
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MARIA ROSA DE JESUS (Sócio-Administrador) da contratada GESNER COMERCIAL LTDA (CNPJ 55216226000116) tem o mesmo nome de servidor do Município (AGENTE DE APOIO ADMINISTRATIVO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 04973965000111-2-000044/2026",
+     "mes": "2026-09",
+     "contratos": [
+      "04973965000111-2-000044/2026"
+     ],
+     "orgao": "04973965000111",
+     "valor": 313939.0
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MARIA ROSA DE JESUS (Sócio-Administrador) da contratada GESNER COMERCIAL LTDA (CNPJ 55216226000116) tem o mesmo nome de servidor do Município (AGENTE DE APOIO ADMINISTRATIVO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 17577524000142-2-000073/2026",
+     "mes": "2026-09",
+     "contratos": [
+      "17577524000142-2-000073/2026"
+     ],
+     "orgao": "17577524000142",
+     "valor": 72024.4
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MARIA ROSA DE JESUS (Sócio-Administrador) da contratada GESNER COMERCIAL LTDA (CNPJ 55216226000116) tem o mesmo nome de servidor do Município (AGENTE DE APOIO ADMINISTRATIVO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 17577524000142-2-000081/2026",
+     "mes": "2026-09",
+     "contratos": [
+      "17577524000142-2-000081/2026"
+     ],
+     "orgao": "17577524000142",
+     "valor": 7179.28
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MARIA ROSA DE JESUS (Sócio-Administrador) da contratada GESNER COMERCIAL LTDA (CNPJ 55216226000116) tem o mesmo nome de servidor do Município (AGENTE DE APOIO ADMINISTRATIVO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 17577524000142-2-000095/2026",
+     "mes": "2026-10",
+     "contratos": [
+      "17577524000142-2-000095/2026"
+     ],
+     "orgao": "17577524000142",
+     "valor": 22003.2
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MARIA ROSA DE JESUS (Sócio-Administrador) da contratada GESNER COMERCIAL LTDA (CNPJ 55216226000116) tem o mesmo nome de servidor do Município (AGENTE DE APOIO ADMINISTRATIVO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 25141524000123-2-000004/2022",
+     "mes": "2026-10",
+     "contratos": [
+      "25141524000123-2-000004/2022"
+     ],
+     "orgao": "25141524000123",
+     "valor": 24117.5
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "MARIA ROSA DE JESUS (Sócio-Administrador) da contratada GESNER COMERCIAL LTDA (CNPJ 55216226000116) tem o mesmo nome de servidor do Município (AGENTE DE APOIO ADMINISTRATIVO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 25141524000123-2-001010/2026",
+     "mes": "2026-10",
+     "contratos": [
+      "25141524000123-2-001010/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 21117.0
     }
    ],
    "url": "",
@@ -55485,6 +56124,35 @@
    "fonte_cadastro": "BrasilAPI (espelho dos dados abertos do CNPJ da Receita Federal)"
   },
   {
+   "cnpj": "57228594000100",
+   "razao": "DM SOLUCOES INTEGRADAS LTDA",
+   "abertura": "",
+   "situacao": "",
+   "capital": null,
+   "cnae": "",
+   "socios": [],
+   "sancoes": [],
+   "contratos": 1,
+   "cadastro": false,
+   "alertas": [
+    {
+     "tipo": "sem_experiencia",
+     "titulo": "Contratada sem experiência registrada no objeto",
+     "gravidade": "media",
+     "texto": "a contratada DM SOLUCOES INTEGRADAS LTDA (57228594000100) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 18/08/2026 no ramo do objeto; contrato 25141524000123-2-001081/2026, de R$ 247.102,60",
+     "mes": "2026-12",
+     "contratos": [
+      "25141524000123-2-001081/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 247102.6
+    }
+   ],
+   "url": "",
+   "lido_em": "",
+   "fonte_cadastro": ""
+  },
+  {
    "cnpj": "57328584000146",
    "razao": "DMG-CERTIFICADOS DIGITAIS LTDA",
    "abertura": "2024-09-17",
@@ -56099,8 +56767,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 12/01/2026 a 12/01/2028) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
+     "gravidade": "critica",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 23/09/2025 a 23/09/2027) na data da assinatura do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000013/2025"
@@ -56111,8 +56779,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 23/09/2025 a 23/09/2027) na data da assinatura do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
+     "gravidade": "alta",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 12/01/2026 a 12/01/2028) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000013/2025"
@@ -56148,7 +56816,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE ENTRE RIOS DO OESTE; de 02/04/2026 a 02/04/2028) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Justiça Federal da Bahia; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000013/2025"
@@ -56172,7 +56840,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Justiça Federal da Bahia; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE ENTRE RIOS DO OESTE; de 02/04/2026 a 02/04/2028) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000013/2025"
@@ -56207,8 +56875,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 12/01/2026 a 12/01/2028) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
+     "gravidade": "critica",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 23/09/2025 a 23/09/2027) na data da assinatura do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "25141524000123-2-000080/2025"
@@ -56219,8 +56887,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 23/09/2025 a 23/09/2027) na data da assinatura do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
+     "gravidade": "alta",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 12/01/2026 a 12/01/2028) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "25141524000123-2-000080/2025"
@@ -56256,7 +56924,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE ENTRE RIOS DO OESTE; de 02/04/2026 a 02/04/2028) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Justiça Federal da Bahia; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "25141524000123-2-000080/2025"
@@ -56280,7 +56948,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Justiça Federal da Bahia; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE ENTRE RIOS DO OESTE; de 02/04/2026 a 02/04/2028) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "25141524000123-2-000080/2025"
@@ -63008,6 +63676,18 @@
      "valor": 643800.0
     },
     {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "VERA LUCIA MENDES (Administrador) da contratada GENESIO A MENDES & CIA LTDA (CNPJ 82873068000816) tem o mesmo nome de servidor do Município (PROFISSIONAL DE EDUCACAO II, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 25141524000123-2-000104/2025",
+     "mes": "2025-12",
+     "contratos": [
+      "25141524000123-2-000104/2025"
+     ],
+     "orgao": "25141524000123",
+     "valor": 643800.0
+    },
+    {
      "tipo": "cnae_incompativel",
      "titulo": "Atividade (CNAE) da contratada incompatível com o objeto",
      "gravidade": "alta",
@@ -63024,6 +63704,18 @@
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
      "texto": "a contratada GENESIO A MENDES & CIA LTDA (82873068000816) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 24/07/2026 no ramo tecnologia e sistemas; contrato 25141524000123-2-000107/2026, de R$ 118.065,00",
+     "mes": "2026-07",
+     "contratos": [
+      "25141524000123-2-000107/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 118065.0
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "VERA LUCIA MENDES (Administrador) da contratada GENESIO A MENDES & CIA LTDA (CNPJ 82873068000816) tem o mesmo nome de servidor do Município (PROFISSIONAL DE EDUCACAO II, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 25141524000123-2-000107/2026",
      "mes": "2026-07",
      "contratos": [
       "25141524000123-2-000107/2026"
@@ -63056,6 +63748,18 @@
      ],
      "orgao": "25141524000123",
      "valor": 1287641.0
+    },
+    {
+     "tipo": "socio_servidor",
+     "titulo": "Sócio ou administrador da contratada é servidor do Município",
+     "gravidade": "alta",
+     "texto": "VERA LUCIA MENDES (Administrador) da contratada GENESIO A MENDES & CIA LTDA (CNPJ 82873068000816) tem o mesmo nome de servidor do Município (PROFISSIONAL DE EDUCACAO II, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 25141524000123-2-001038/2026",
+     "mes": "2026-11",
+     "contratos": [
+      "25141524000123-2-001038/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 525776.0
     }
    ],
    "url": "",
@@ -63421,14 +64125,124 @@
  ],
  "alertas_gerais": [
   {
-   "tipo": "folha_ausente",
-   "titulo": "Folha nominal dos servidores não disponível para o cruzamento",
-   "gravidade": "media",
-   "texto": "a folha nominal dos servidores e agentes públicos do Município (nome, CPF, cargo e lotação) não está no banco; o cruzamento de 1184 contratos com o quadro societário das contratadas não pôde ser feito, e por isso nenhum sócio ou administrador servidor seria apontado mesmo que existisse",
-   "mes": "2026-11",
-   "contratos": [],
-   "orgao": "",
-   "valor": 0.0
+   "tipo": "socio_servidor",
+   "titulo": "Sócio ou administrador da contratada é servidor do Município",
+   "gravidade": "alta",
+   "texto": "EBERTH FRANCO VENCIO (fornecedor pessoa física) tem o mesmo nome de servidor do Município (MÉDICO DO ESTADO GOÍAS, DISTRITO SANITARIO LESTE) na data do contrato 02371916000183-2-000062/2025",
+   "mes": "2026-01",
+   "contratos": [
+    "02371916000183-2-000062/2025"
+   ],
+   "orgao": "02371916000183",
+   "valor": 458500.0
+  },
+  {
+   "tipo": "socio_servidor",
+   "titulo": "Sócio ou administrador da contratada é servidor do Município",
+   "gravidade": "alta",
+   "texto": "EDVALDO ROMEIRO DOS SANTOS (fornecedor pessoa física) tem o mesmo nome de servidor do Município (MÉDICO, FUNDO FINANCEIRO DO MUNICIPIO DE GOIANIA-FUNFIN) na data do contrato 02371916000183-2-000063/2025",
+   "mes": "2026-01",
+   "contratos": [
+    "02371916000183-2-000063/2025"
+   ],
+   "orgao": "02371916000183",
+   "valor": 709562.5
+  },
+  {
+   "tipo": "socio_servidor",
+   "titulo": "Sócio ou administrador da contratada é servidor do Município",
+   "gravidade": "alta",
+   "texto": "FRANCIS RODRIGUES DE CERQUEIRA FURBINO (fornecedor pessoa física) tem o mesmo nome de servidor do Município (ESPECIALISTA EM SAÚDE - CIRURGIÃO DENTISTA - CLÍNICO GERAL, CENTRO DE SAUDE JOSE DO EGIDIO MARTINS (VILA UNIAO) na data do contrato 02371916000183-2-000066/2025",
+   "mes": "2026-01",
+   "contratos": [
+    "02371916000183-2-000066/2025"
+   ],
+   "orgao": "02371916000183",
+   "valor": 89763.94
+  },
+  {
+   "tipo": "socio_servidor",
+   "titulo": "Sócio ou administrador da contratada é servidor do Município",
+   "gravidade": "alta",
+   "texto": "LUCIANA FALEIRO MARQUES (fornecedor pessoa física) tem o mesmo nome de servidor do Município (ESPECIALISTA EM SAÚDE - PSICÓLOGO, DISTRITO SANITARIO LESTE) na data do contrato 02371916000183-2-000075/2025",
+   "mes": "2026-01",
+   "contratos": [
+    "02371916000183-2-000075/2025"
+   ],
+   "orgao": "02371916000183",
+   "valor": 326400.0
+  },
+  {
+   "tipo": "socio_servidor",
+   "titulo": "Sócio ou administrador da contratada é servidor do Município",
+   "gravidade": "alta",
+   "texto": "ROBERTO MASSAYOSHI GONDO (fornecedor pessoa física) tem o mesmo nome de servidor do Município (ESPECIALISTA EM SAÚDE - CIRURGIÃO DENTISTA - CLÍNICO GERAL, CEO CIAMS NOVO HORIZONTE) na data do contrato 02371916000183-2-000086/2025",
+   "mes": "2026-01",
+   "contratos": [
+    "02371916000183-2-000086/2025"
+   ],
+   "orgao": "02371916000183",
+   "valor": 142794.56
+  },
+  {
+   "tipo": "socio_servidor",
+   "titulo": "Sócio ou administrador da contratada é servidor do Município",
+   "gravidade": "alta",
+   "texto": "ROZIMAR VITAL DE FREITAS (fornecedor pessoa física) tem o mesmo nome de servidor do Município (MÉDICO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 02371916000183-2-000090/2025",
+   "mes": "2026-01",
+   "contratos": [
+    "02371916000183-2-000090/2025"
+   ],
+   "orgao": "02371916000183",
+   "valor": 357838.62
+  },
+  {
+   "tipo": "socio_servidor",
+   "titulo": "Sócio ou administrador da contratada é servidor do Município",
+   "gravidade": "alta",
+   "texto": "SERGIO SOARES DE OLIVEIRA (fornecedor pessoa física) tem o mesmo nome de servidor do Município (MÉDICO, FUNDO FINANCEIRO DO MUNICIPIO DE GOIANIA-FUNFIN) na data do contrato 02371916000183-2-000091/2025",
+   "mes": "2026-01",
+   "contratos": [
+    "02371916000183-2-000091/2025"
+   ],
+   "orgao": "02371916000183",
+   "valor": 228608.69
+  },
+  {
+   "tipo": "socio_servidor",
+   "titulo": "Sócio ou administrador da contratada é servidor do Município",
+   "gravidade": "alta",
+   "texto": "WAGNER VERISSIMO DA SILVA (fornecedor pessoa física) tem o mesmo nome de servidor do Município (GUARDA CIVIL METROPOLITANO, 5A UNIDADE DE COMANDO REGIONAL) na data do contrato 02371916000183-2-000096/2025",
+   "mes": "2026-01",
+   "contratos": [
+    "02371916000183-2-000096/2025"
+   ],
+   "orgao": "02371916000183",
+   "valor": 144625.0
+  },
+  {
+   "tipo": "socio_servidor",
+   "titulo": "Sócio ou administrador da contratada é servidor do Município",
+   "gravidade": "alta",
+   "texto": "CACILDO GOMES DORNINGER (fornecedor pessoa física) tem o mesmo nome de servidor do Município (MÉDICO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 25141524000123-2-000432/2026",
+   "mes": "2026-09",
+   "contratos": [
+    "25141524000123-2-000432/2026"
+   ],
+   "orgao": "25141524000123",
+   "valor": 684000.0
+  },
+  {
+   "tipo": "socio_servidor",
+   "titulo": "Sócio ou administrador da contratada é servidor do Município",
+   "gravidade": "alta",
+   "texto": "UBIRATAN JOSE MARTINS SOBRINHO (fornecedor pessoa física) tem o mesmo nome de servidor do Município (MÉDICO, FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA) na data do contrato 25141524000123-2-000922/2026",
+   "mes": "2026-10",
+   "contratos": [
+    "25141524000123-2-000922/2026"
+   ],
+   "orgao": "25141524000123",
+   "valor": 396000.0
   }
  ]
 }

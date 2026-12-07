@@ -101,6 +101,7 @@ def unificar_socio_servidor(fichas: list[Ficha], raiz: Path) -> list[Ficha]:
     servidores = [i for i, f in enumerate(fichas) if f.codigo.startswith("EMP-SERV01-")]
     if not alertas or not servidores:
         return fichas
+    nomes = {i: _nome(fichas[i].como_esta) for i in servidores}     # uma vez só: com a folha são milhares
     sai: set[str] = set()
     citacoes: dict[int, list[str]] = {}
     for n, a in enumerate(alertas, 1):
@@ -110,8 +111,8 @@ def unificar_socio_servidor(fichas: list[Ficha], raiz: Path) -> list[Ficha]:
         empresa = _nome(a.get("empresa") or a.get("razao_social"))
         if not quem:
             continue
-        iguais = [i for i in servidores if _nome(fichas[i].como_esta).startswith(quem + " (")
-                  and (not empresa or empresa in _nome(fichas[i].como_esta))]
+        iguais = [i for i in servidores if nomes[i].startswith(quem + " (")
+                  and (not empresa or empresa in nomes[i])]
         if iguais:
             sai.add(f"VIN-RATO-{n:03d}")
             for i in iguais:

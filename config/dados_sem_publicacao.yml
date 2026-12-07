@@ -1,0 +1,183 @@
+# Dados sem publicação: o dado exato a pedir por Lei de Acesso à Informação para fechar cada lacuna do Onisciente.
+#
+# Pedido da titular de 06/12/2026, 21:03Z: "Não vai fazer pedido de lei de acesso a informação por aqui. Crie junto
+# da aba Consulta, ao lado de Desconformidades, Secretarias e Normas, uma aba de Dados sem Publicação, onde ali serão
+# feitos os pedidos de Lei de Acesso a Informação. Automatize a criação de ofícios e de quais dados especificamente
+# devem ser solicitados para suprir lacunas no sistema."
+#
+# Nada aqui é enviado: a aba monta o texto de cada ofício para a titular assinar e protocolar.
+#
+# Este registro guarda as lacunas que o sistema conhece pela investigação (relatório de lacunas de 03/12/2026, os
+# rascunhos dos blocos 4 e 6 e o que a leitura no Chrome mostrou em 06/12/2026). A aba soma a eles, sozinha, o que
+# as conferências apuram a cada geração: as ausências dos panoramas, os demonstrativos vencidos (SICONFI, SIOPS e
+# SIOPE) e as normas que o mapa legal e o Sileg não localizam. Cada item diz o dado exato, a conferência que fica
+# impedida, onde deveria estar publicado, o fundamento e os requisitos que espera.
+#
+# "cobre" diz o que as conferências apuram e o item já pede com o dado exato: a aba soma a competência ao
+# item em vez de repetir o pedido.
+#
+# Um item sai daqui quando o dado entra no banco (o requisito vira cumprido) ou quando o órgão o publica.
+
+pedidos:
+  - id: fonte_ddd_empenho
+    o_que_falta: >-
+      O detalhamento da fonte de recursos de cada empenho de 2024, 2025 e 2026 cuja fonte no Portal da
+      Transparência é 100, 101, 103, 115, 190, 200 ou 290: o código completo da Especificação e do Detalhamento do
+      TCM-GO (EE.DDD) e a fonte ou destinação de recursos da Portaria STN 710/2021 correspondente, com o número do
+      empenho, o exercício e o órgão, em planilha
+    periodo: "2024 a 2026"
+    conferencia_impedida: >-
+      Recurso vinculado gasto fora da finalidade e integridade da trilha de cada empenho; a tabela oficial do TCM-GO
+      liga cada uma dessas especificações a mais de uma fonte da STN e a escolha depende do detalhamento, que o portal
+      não publica (mais de R$ 18,8 bilhões em empenhos de 2024 a 2026 só nos códigos 100, 101, 103 e 190)
+    onde_deveria_estar: "Portal da Transparência de Goiânia, despesa por empenho, com a fonte completa"
+    fundamento: "LC 101/2000, arts. 8º, parágrafo único, 48-A e 50, I; Portaria STN 710/2021; Lei 12.527/2011, art. 8º"
+    orgao: "Secretaria Municipal de Finanças de Goiânia (SEFIN)"
+    requisitos: [30, 31, 83]
+    origem: "Tabela de correlação do TCM-GO lida no Chrome em 06/12/2026 (config/equivalencia_fontes.yml, sem_ponte_unica)"
+
+  - id: ordem_de_pagamento
+    o_que_falta: >-
+      A relação das ordens de pagamento emitidas de 2024 a 2026: número e data de cada ordem, empenho e liquidação
+      a que se refere, credor, valor, conta bancária de saída e data do débito
+    periodo: "2024 a 2026"
+    conferencia_impedida: >-
+      Estação da ordem de pagamento na trilha de cada empenho e a ordem cronológica dos pagamentos (Lei 14.133/2021,
+      art. 141); a exportação do portal traz o número da ordem mas não o ato
+    onde_deveria_estar: "Portal da Transparência de Goiânia, despesa, pagamentos"
+    fundamento: "LC 101/2000, art. 48-A, I; Lei 4.320/1964, art. 64; Lei 14.133/2021, art. 141; Lei 12.527/2011, art. 8º"
+    orgao: "Secretaria Municipal de Finanças de Goiânia (SEFIN)"
+    requisitos: [132]
+    origem: "0 atos de ordem de pagamento em 155.879 eventos da trilha (requisito 132)"
+
+  - id: credito_da_folha
+    o_que_falta: >-
+      A data em que cada folha mensal de pagamento dos servidores do Poder Executivo foi creditada em conta, por
+      folha (ativos, inativos, pensionistas, comissionados, contratos temporários), de janeiro de 2024 a dezembro de
+      2026
+    periodo: "2024 a 2026"
+    conferencia_impedida: "Folha paga até o dia 5 do mês seguinte e atraso no pagamento dos servidores"
+    onde_deveria_estar: "Portal da Transparência de Goiânia, pessoal, folha de pagamento"
+    fundamento: "Lei Orgânica do Município de Goiânia, art. 30; Lei 12.527/2011, art. 8º; Lei municipal 9.262/2013, art. 7º"
+    orgao: "Secretaria Municipal de Administração de Goiânia"
+    requisitos: [86, 117]
+    origem: "A folha publicada traz o valor por servidor, não a data do crédito"
+    cobre: ["Data de crédito da folha"]
+
+  - id: jeton
+    o_que_falta: >-
+      Os pagamentos de jeton a cada conselheiro de conselho municipal e de órgão colegiado de 2024 a 2026, inclusive
+      da JARI e do CADEP: nome, conselho, sessão (com a ata), data e valor de cada pagamento, e a norma que fixa o
+      valor
+    periodo: "2024 a 2026"
+    conferencia_impedida: "Jeton pago dentro do valor e do número de reuniões que a lei permite"
+    onde_deveria_estar: "Portal da Transparência de Goiânia, pessoal, e página de cada conselho"
+    fundamento: "Lei 12.527/2011, art. 8º; Lei municipal 9.262/2013, art. 7º"
+    orgao: "Secretaria Municipal de Administração de Goiânia"
+    requisitos: [113]
+    origem: "Os pagamentos de jeton por conselheiro não aparecem na folha publicada"
+    cobre: ["Folha de jetons"]
+
+  - id: tabelas_de_carreira
+    o_que_falta: >-
+      As tabelas de vencimento de cada carreira do Poder Executivo (planos de carreira das Leis 7.998/2000,
+      8.623/2008, 8.916/2010, 9.128/2011, 9.129/2011 e demais), vigentes em abril e em dezembro de 2024, 2025 e 2026,
+      ou seja, antes e depois de cada revisão geral anual das Leis 11.248/2024, 11.479/2025 e 11.668/2026
+    periodo: "2024 a 2026"
+    conferencia_impedida: "Revisão geral anual aplicada a todas as carreiras pelo mesmo índice e piso do magistério"
+    onde_deveria_estar: "Portal da Transparência de Goiânia, pessoal, estrutura remuneratória"
+    fundamento: "Constituição Federal, art. 37, X; Lei 12.527/2011, art. 8º, § 1º, III; Lei municipal 9.262/2013, art. 7º"
+    orgao: "Secretaria Municipal de Administração de Goiânia"
+    requisitos: [110, 111]
+    origem: "Rascunho do bloco 6 (03/12/2026)"
+    cobre: ["Tabelas de vencimento de cada carreira"]
+
+  - id: imoveis_locados
+    o_que_falta: >-
+      O laudo ou relatório de avaliação prévia de cada imóvel locado pelo Município, por seus fundos e por suas
+      autarquias, com contrato vigente em algum momento de 2024, 2025 ou 2026: endereço, área construída e área do
+      terreno em metros quadrados, valor de mercado apurado, data da avaliação e número do contrato de locação
+    periodo: "2024 a 2026"
+    conferencia_impedida: "Aluguel por metro quadrado contra o valor de mercado (Lei 14.133/2021, art. 74, V, § 5º)"
+    onde_deveria_estar: "Processo da contratação no PNCP e Portal da Transparência de Goiânia, contratos"
+    fundamento: "Lei 14.133/2021, arts. 74, § 5º, e 174; Lei 12.527/2011, arts. 8º e 10"
+    orgao: "Secretaria Municipal de Administração de Goiânia"
+    requisitos: [54]
+    origem: "Rascunho do bloco 6 (03/12/2026); a área não está nos contratos do PNCP"
+    cobre: ["laudo de avaliação prévia e valor mensal"]
+
+  - id: controle_interno_relatorios
+    o_que_falta: >-
+      Cópia dos relatórios e pareceres do controle interno sobre as contas anuais do Município dos exercícios de 2024
+      e 2025
+    periodo: "2024 e 2025"
+    conferencia_impedida: "Controle interno atuante e contas anuais acompanhadas do relatório do controle interno"
+    onde_deveria_estar: "Balanço Geral publicado no portal de contabilidade e página da Controladoria"
+    fundamento: "Constituição Federal, art. 74; Lei Orgânica do Município de Goiânia, art. 104; Lei 12.527/2011, art. 8º"
+    orgao: "Controladoria Geral do Município de Goiânia"
+    requisitos: [90]
+    origem: "Os 21 documentos do Balanço Geral de 2024 e os 21 de 2025 não trazem o relatório (03/12/2026)"
+
+  - id: controle_interno_comunicacoes
+    o_que_falta: >-
+      A relação das comunicações feitas ao TCM-GO sobre irregularidades apuradas pelo controle interno em 2024, 2025
+      e 2026, com a data e o assunto de cada uma
+    periodo: "2024 a 2026"
+    conferencia_impedida: "Dever do controle interno de dar ciência ao Tribunal das irregularidades (art. 74, § 1º)"
+    onde_deveria_estar: "Página da Controladoria Geral do Município"
+    fundamento: "Constituição Federal, art. 74, § 1º; Lei Orgânica do Município de Goiânia, art. 104; Lei 12.527/2011, art. 8º"
+    orgao: "Controladoria Geral do Município de Goiânia"
+    requisitos: [90]
+    origem: "Rascunho do bloco 4 (03/12/2026)"
+    cobre: ["Comunicações da Controladoria ao Tribunal"]
+
+  - id: tcm_datas_de_envio
+    o_que_falta: >-
+      As datas de envio ao TCM-GO das prestações de contas mensais e anuais do Município de Goiânia, de seus fundos
+      e de suas entidades, de 2024, 2025 e 2026, com a data de recebimento registrada pelo Tribunal para cada remessa
+    periodo: "2024 a 2026"
+    conferencia_impedida: "Contas entregues no prazo (45 dias, 60, 60 e 75 dias, 60 dias) e prazos da Lei Orgânica"
+    onde_deveria_estar: "Portal do TCM-GO, situação das prestações de contas por município"
+    fundamento: "Lei 12.527/2011, arts. 8º e 10; LC 101/2000, art. 49"
+    orgao: "Tribunal de Contas dos Municípios do Estado de Goiás (TCM-GO)"
+    requisitos: [89, 101]
+    origem: "Rascunho do bloco 4 (03/12/2026); o registro das datas está vazio"
+    cobre: ["Datas de entrega das contas de governo e de gestão"]
+
+  - id: tcm_situacao_das_contas
+    o_que_falta: >-
+      A situação de cada prestação de contas anual de 2024 e 2025 do Município, de seus fundos e entidades (em
+      análise, parecer prévio emitido, julgada), com o número do processo e a data
+    periodo: "2024 e 2025"
+    conferencia_impedida: "Contas de governo e de gestão de cada fundo, autarquia e estatal, julgadas ou pendentes"
+    onde_deveria_estar: "Portal do TCM-GO, consulta de processos"
+    fundamento: "Lei 12.527/2011, arts. 8º e 10"
+    orgao: "Tribunal de Contas dos Municípios do Estado de Goiás (TCM-GO)"
+    requisitos: [100]
+    origem: "Rascunho do bloco 4 (03/12/2026)"
+
+  - id: tcm_cpf_e_lista
+    o_que_falta: >-
+      Para cada um dos 94 responsáveis de Goiânia nas listas de contas julgadas irregulares do TCM-GO: o CPF
+      completo, o número do processo e do acórdão, a data do trânsito em julgado e a lista em que está (com débito,
+      sem débito ou gestão de demais autoridades)
+    periodo: "lista vigente em 06/12/2026"
+    conferencia_impedida: >-
+      Identificar o responsável sem ambiguidade nos contratos e na folha (o portal publica cinco dígitos do CPF e os
+      dados abertos só dois) e a gravidade do alerta: em 19 nomes a página e os dados abertos põem o responsável em
+      listas diferentes
+    onde_deveria_estar: "Portal de acesso à informação do TCM-GO e dados abertos do Tribunal"
+    fundamento: "Lei 12.527/2011, arts. 8º e 10; Lei 9.504/1997, art. 11, § 5º"
+    orgao: "Tribunal de Contas dos Municípios do Estado de Goiás (TCM-GO)"
+    requisitos: [154, 227]
+    origem: "Lista lida no Chrome em 06/12/2026 (dados/onisciente/capturas/tcm_contas_irregulares_2026-12-06.json)"
+
+  - id: lei_organica
+    o_que_falta: "O texto consolidado e atualizado da Lei Orgânica do Município de Goiânia, com todas as emendas"
+    periodo: "vigente"
+    conferencia_impedida: "Quinquênio (art. 28), servidor que dirige contratada (art. 29), controle interno (art. 104) e prazos das contas"
+    onde_deveria_estar: "Sistema de Legislação de Goiânia (Sileg) e página da Câmara Municipal"
+    fundamento: "Lei 12.527/2011, art. 8º; Lei municipal 9.262/2013, art. 7º"
+    orgao: "Câmara Municipal de Goiânia"
+    requisitos: [87]
+    origem: "O texto da Lei Orgânica não está no banco"

@@ -1,0 +1,168 @@
+URL: http://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf
+POST: {"employeeGeneralDataForm": "employeeGeneralDataForm", "employeeGeneralDataForm:institutions": "28", "employeeGeneralDataForm:reference": "10/2026", "javax.faces.ViewState": "j_id1", "employeeGeneralDataForm:employeeTransparencyFind": "employeeGeneralDataForm:employeeTransparencyFind", "AJAXREQUEST": "_viewRoot"}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 13095
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt_BR"><head><script src="/faces/a4j/g/3_3_3.Finalorg.ajax4jsf.javascript.AjaxScript" type="text/javascript"></script><script src="/faces/a4j/g/3_3_3.Finalorg.ajax4jsf.javascript.PrototypeScript" type="text/javascript"></script><script src="/faces/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/datascroller.js" type="text/javascript"></script></head><body>
+<form id="employeeGeneralDataForm" name="employeeGeneralDataForm" method="post" action="/portal/employee-general-data-simplified.jsf" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="employeeGeneralDataForm" value="employeeGeneralDataForm" />
+
+						<div style="clear: both"></div>
+						<div><ul id="employeeGeneralDataForm:messagesGlobal"><li class="alert alert-danger">	Não foram localizadas informações para os filtros informados </li></ul>
+						</div>
+						<ul id="sortable">
+							<li id="monitoring">
+								<div style="background-image:url(/imagens/jade/barra.png); background-repeat:repeat-y; font-weight:bold; color:#FFF; margin-bottom:20px; padding:4px; font-size:18px">Dados Gerais Folha</div>
+                                <div style="clear: both"></div>
+								   <div style="float: left; margin: 0px 10px 0px 0px; width: 550px;">
+										<label style="margin: 0px 0 0 0px; font-weight: normal"><span style="color: #F00; font-style: italic; font-size: 11px">*
+										</span> Instituição:</label><select id="employeeGeneralDataForm:institutions" name="employeeGeneralDataForm:institutions" class="form-control" size="1">	<option value="">SELECIONE</option>
+	<option value="1">01 - SECRETARIA MUNICIPAL DE GOVERNO</option>
+	<option value="2">02 - PROCURADORIA GERAL DO MUNICIPIO</option>
+	<option value="3">03 - SECRETARIA MUNICIPAL DE COMUNICACAO</option>
+	<option value="4">04 - SECRETARIA MUNICIPAL DE ADMINISTRACAO</option>
+	<option value="5">05 - SECRETARIA MUNICIPAL DE FINANCAS</option>
+	<option value="6">06 - SECRETARIA MUNICIPAL DE EDUCAÇÃO - SME</option>
+	<option value="67">07 - SECRETARIA MUNICIPAL DE INFRA_ESTRUTURA</option>
+	<option value="69">08 - SECRETARIA MUNICIPAL DE FISCALIZACAO URBANA</option>
+	<option value="7">09 - SECRETARIA MUNICIPAL DE CULTURA</option>
+	<option value="8">10 - SECRETARIA MUNICIPAL DE SAUDE</option>
+	<option value="71">11 - SECRETARIA MUNICIPAL DE TURISMO E DESEN. ECONOMICO</option>
+	<option value="72">12 - SECRETARIA MUNICIPAL DO MEIO AMBIENTE</option>
+	<option value="9">13 - CONTROLADORIA GERAL DO MUNICIPIO</option>
+	<option value="10">14 - SECRETARIA MUNICIPAL DE PLANEJAMENTO URBANO (INATIVA)</option>
+	<option value="73">15 - SECRETARIA MUNICIPAL DE ESPORTE E LAZER (INATIVA)</option>
+	<option value="74">16 - SECRETARIA MUNICIPAL DE TURISMO</option>
+	<option value="75">17 - SECRETARIA MUNICIPAL DO TRABALHO, EMPREGO E RENDA</option>
+	<option value="11">18 - SECRETARIA MUNICIPAL DE DESENVOLVIMENTO HUMANO E SOCIAL (INATIVA)</option>
+	<option value="76">19 - SECRETARIA MUNICIPAL DE HABITACAO</option>
+	<option value="77">20 - AGENCIA MUNICIPAL DE OBRAS</option>
+	<option value="12">23 - AGENCIA DE REGULACAO DE GOIANIA</option>
+	<option value="13">24 - AGÊNCIA MUNICIPAL DE TURISMO, EVENTOS E LAZER</option>
+	<option value="14">25 - AGÊNCIA MUNICIPAL DO MEIO AMBIENTE</option>
+	<option value="15">26 - AGÊNCIA DA GUARDA CIVIL METROPOLITANA DE GOIÂNIA</option>
+	<option value="78">27 - AGENCIA MUNIC. DE CIENCIA, TECNOLOGIA E INOVACAO</option>
+	<option value="79">28 - PARQUE MUTIRAMA DE GOIANIA</option>
+	<option value="80">30 - INSTITUTO DE PLANEJAMENTO MUNICIPAL DE GOIANIA</option>
+	<option value="16">33 - FUNDO FINANCEIRO DO MUNICIPIO DE GOIANIA-FUNFIN</option>
+	<option value="17">34 - FUNDO PREVIDENCIARIO DO MUNICIPIO DE GOIANIA</option>
+	<option value="18">35 - INSTITUTO MUNICIPAL DE ASSISTÊNCIA À SAÚDE DOS SERVIDORES DE GOIÂNIA</option>
+	<option value="19">36 - INSTITUTO DE PREVIDÊNCIA DOS SERVIDORES DO MUNICÍPIO DE GOIÂNIA</option>
+	<option value="81">37 - SECRETARIA MUNICIPAL DE TURISMO DE GOIANIA</option>
+	<option value="20">38 - SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA</option>
+	<option value="21">39 - SECRETARIA MUNICIPAL DE MOBILIDADE</option>
+	<option value="82">40 - INSTITUTO DE DESENVOLVIMENTO DE RECURSOS HUMANOS</option>
+	<option value="83">41 - SECRETARIA MUNCIPAL DE COMPRAS E LICITACOES</option>
+	<option value="84">42 - SECRETARIA MUNICIPAL DE DEFESA SOCIAL</option>
+	<option value="22">43 - SECRETARIA MUNICIPAL DE POLÍTICAS PARA AS MULHERES</option>
+	<option value="85">44 - SECRETARIA DE GESTAO DE PESSOAS</option>
+	<option value="23">45 - SECRETARIA MUNICIPAL DE DESENVOLVIMENTO E ECONOMIA CRIATIVA</option>
+	<option value="86">46 - SECRETARIA MUNICIPAL DE FISCALIZACAO</option>
+	<option value="24">47 - SECRETARIA MUNICIPAL DE DIREITOS HUMANOS E POLÍTICAS AFIRMATIVAS</option>
+	<option value="87">48 - SECRETARIA MUN. DE POLITICAS JUVENTUDE</option>
+	<option value="88">49 - SEC.MUNIC.DE POLITICAS PARA PROMOC.DA IGUAL.RACIAL</option>
+	<option value="89">50 - PARQUE ZOOLOGICO DE GOIANIA</option>
+	<option value="90">51 - SECRETARIA MUNICIPAL DA CASA CIVIL</option>
+	<option value="91">52 - SEC. MUNICIPAL DE CIENCIA, TECNOLOGIA E INOVACAO</option>
+	<option value="25">53 - FUNDO DE MANUTENCAO E DESENVOLVIMENTO DA EDUCACAO BASICA</option>
+	<option value="26">54 - SECRETARIA MUNICIPAL DE EDUCACAO E ESPORTE</option>
+	<option value="27">55 - FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO</option>
+	<option value="28" selected="selected">56 - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL (FOLHA)</option>
+	<option value="92">60 - PARQUE MUTIRAMA DE GOIANIA</option>
+	<option value="29">61 - SECRETARIA MUNICIPAL DE INOVAÇÃO, CIÊNCIA E TECNOLOGIA</option>
+	<option value="30">62 - SECRETARIA MUNICIPAL DE RELAÇÕES INSTITUCIONAIS</option>
+	<option value="31">63 - SECRETARIA MUNICIPAL DOS ESPORTES</option>
+	<option value="32">64 - ESCRITORIO DE PRIORIDADES ESTRATEGICAS</option>
+	<option value="33">65 - PROGRAMA DE DEFESA DO CONSUMIDOR - PROCON</option>
+	<option value="93">70 - AGENCIA MUNICIPAL DE TRANSITO,TRANS. MOBILIDADE</option>
+	<option value="94">80 - FUNDACAO MUNICIPAL DE DESENVOLVIMENTO COMUNITARIO</option>
+	<option value="95">81 - FUNDACAO ORQUESTRA SINFONICA DE GOIANIA</option>
+	<option value="96">85 - FUNDACAO MUSEU DE ORNITOLOGIA</option>
+	<option value="34">89 - COMURG OPERACIONAIS</option>
+	<option value="35">90 - COMPANHIA DE URBANIZACAO DE GOIANIA</option>
+	<option value="97">91 - COMPANHIA DE ILUMINACAO DO MUNICIPIO DE GOIANIA</option>
+	<option value="98">100 - COMPANHIA DE PAVIMENTACAO DE GOIANIA</option>
+	<option value="36">110 - CIA DE PROCESSAMENTO DE DADOS DO MUNICIPIO DE GOIANIA</option>
+	<option value="99">120 - CIA. DE OBRAS E HABITACAO DO MUNICIPIO DE GOIANIA</option>
+	<option value="100">130 - CAMARA MUNICIPAL DE GOIANIA</option>
+	<option value="101">140 - SOC.CIDADAO-2000</option>
+	<option value="37">150 - COMPANHIA METROPOLITANA DE TRANSPORTE COLETIVO</option>
+	<option value="102">200 - SISTEMA DE CRED.POP.- CREDICIDADANIA-BANCO DO POVO</option>
+	<option value="38">300 - FUNDO MUNICIPAL DE PROTECAO E DEFESA DO CONSUMIDOR</option>
+	<option value="39">301 - FUNDO MUNICIPAL DE DESENVOLVIMENTO URBANO</option>
+	<option value="40">302 - FUNDO DE APOIO A CULTURA</option>
+	<option value="41">303 - FUNDO MUNICIPAL DOS DIREITOS DA CRIANCA E DO ADOLESCENTE</option>
+	<option value="42">304 - FUNDO MUNICIPAL DE SAUDE (PRESTADORES)</option>
+	<option value="43">305 - FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL</option>
+	<option value="45">307 - FUNDO DE APOIO A CIENCIA TECNOLOGIA E INOVACAO DE GOIANIA</option>
+	<option value="46">308 - FUNDO MUNICIPAL DO MEIO AMBIENTE (CNPJ SEMMA)</option>
+	<option value="47">309 - FUNDO MUNICIPAL DE HABITACAO DE INTERESSE SOCIAL</option>
+	<option value="48">310 - FUNDO MUNICIPAL DO MEIO AMBIENTE</option>
+	<option value="49">311 - FUNDO MUNICIPAL DE ASSISTENCIA AO TRABALHADOR</option>
+	<option value="50">312 - FUNDO MUNICIPAL DE TURISMO</option>
+	<option value="51">313 - FUNDO MUNICIPAL DE POLITICAS PUBLICAS SOBRE DROGAS</option>
+	<option value="52">314 - FUNDEB</option>
+	<option value="53">315 - FUNDO MUNICIPAL DE DESENVOLVIMENTO ECONOMICO</option>
+	<option value="54">316 - LIVRE</option>
+	<option value="103">318 - FUNDO MUNICIPAL DE CAPACITAÇÃO E DESENVOLVIMENTO DO SERVIDOR PÚBLICO MUNICIPAL</option>
+	<option value="55">319 - FUNDO MUNICIPAL DE ESPORTE E LAZER DE GOIANIA</option>
+	<option value="56">320 - FUNDO MUNICIPAL DA GUARDA CIVIL METROPOLITANA</option>
+	<option value="57">321 - FUNDO MUNICIPAL DO IDOSO</option>
+	<option value="58">322 - FUNDO MUNICIPAL DE SANEAMENTO BASICO</option>
+	<option value="59">400 - FISCAIS SEC.SAUDE</option>
+	<option value="105">500 - SECRETARIA MUNICIPAL DA CASA CIVIL</option>
+	<option value="106">501 - SECRETARIA MUNICIPAL DE HABITAÇÃO E REGULARIZAÇÃO FUNDIÁRIA</option>
+	<option value="107">502 - SECRETARIA MUNICIPAL DE EFICIÊNCIA</option>
+	<option value="108">503 - SECRETARIA MUNICIPAL DE ARTICULAÇÃO INSTITUCIONAL DE CAPTAÇÃO</option>
+	<option value="109">504 - SECRETARIA MUNICIPAL DE GESTÃO DE NEGÓCIOS E PARCERIAS</option>
+	<option value="110">505 - SECRETARIA MUNICIPAL DA FAZENDA</option>
+	<option value="111">506 - SECRETARIA MUNICIPAL DE ENGENHARIA DE TRÂNSITO</option>
+	<option value="112">507 - SECRETARIA MUNICIPAL DE DESENVOLVIMENTO, INDÚSTRIA, COMÉRCIO, AGRICULTURA E SERV</option>
+	<option value="113">508 - SECRETARIA MUNICIPAL DE INOVAÇÃO E TRANSFORMAÇÃO DIGITAL</option>
+	<option value="114">509 - SECRETARIA MUNICIPAL DE POLÍTICAS PARA MULHERES, ASSISTÊNCIA SOCIAL E DIREITOS H</option>
+	<option value="115">510 - AGÊNCIA MUNICIPAL DE TURISMO E EVENTOS - GOIANIATUR</option>
+	<option value="117">511 - SECRETARIA MUNICIPAL DE ESPORTE E LAZER</option>
+	<option value="118">512 - SECRETARIA MUNICIPAL DE PLANEJAMENTO E URBANISMO ESTRATÉGICO</option>
+	<option value="60">600 - FUNDEB</option>
+	<option value="61">601 - FMMDE</option>
+	<option value="104">602 - ESPORTE</option>
+	<option value="62">800 - PATRIMONIO PROVISORIO</option>
+	<option value="63">820 - SUP. DE OBRAS DE PAVIMENTACAO DA CAPITAL</option>
+	<option value="64">916 - DEPTO CONTROLE ARRECADACAO</option>
+	<option value="65">999 - ORGAOS EXTERNOS A PREFEITURA</option>
+	<option value="66">1000 - PREFEITURA DE GOIÂNIA</option>
+	<option value="119">1001 - SECRETARIA MUNICIPAL DE EFICIENCIA</option>
+	<option value="120">1002 - SECRETARIA MUNICIPAL DE EDUCAÇÃO - SME</option>
+</select>
+								   </div>
+								   <div style="float: left; margin: 0px 10px 0px 10px; width: 140px;">
+									   <span style="margin: 0px 0px 0px 0px; font-weight: normal"><span style="color: #F00; font-style: italic; font-size: 11px">*
+									   </span> Referência:</span><input id="employeeGeneralDataForm:reference" type="text" name="employeeGeneralDataForm:reference" value="10/2026" class="form-control" />
+												<script type="text/javascript">
+													$r(document)
+															.ready(
+																	function() {
+																		var selector = "#employeeGeneralDataForm\\:reference";
+																		try {
+																			selector = eval("#employeeGeneralDataForm\\:reference");
+																		} catch (e) {
+																		}
+																		$r(selector).mask(
+																				'99/9999');
+																	});
+												</script>
+								   </div>
+                                <div style="margin: 10px 0px 10px 10px; float: right">
+                                   <div style="margin:17px 10px 0px 0px; float: right"><input class="btn btn-primary" id="employeeGeneralDataForm:employeeTransparencyFind" name="employeeGeneralDataForm:employeeTransparencyFind" onclick="A4J.AJAX.Submit('employeeGeneralDataForm',event,{'similarityGroupingId':'employeeGeneralDataForm:employeeTransparencyFind','parameters':{'employeeGeneralDataForm:employeeTransparencyFind':'employeeGeneralDataForm:employeeTransparencyFind'} } );return false;" value="Consultar" type="button" />
+                                   </div><img alt="" class="rich-spacer " height="1" id="employeeGeneralDataForm:j_id12" src="/faces/a4j/g/3_3_3.Finalimages/spacer.gif" width="10px" />
+                                </div>
+
+
+								<div style="clear: both"></div>
+								<div style="float: left; margin: 0px 10px 0px 0px; width: 100%;">
+								</div>
+							</li>
+						</ul><input type="hidden" name="javax.faces.ViewState" id="javax.faces.ViewState" value="j_id1" autocomplete="off" />
+</form><meta name="Ajax-Update-Ids" content="employeeGeneralDataForm" /><span id="ajax-view-state"><input type="hidden" name="javax.faces.ViewState" id="javax.faces.ViewState" value="j_id1" autocomplete="off" /></span><meta id="Ajax-Response" name="Ajax-Response" content="true" /><meta name="Ajax-Update-Ids" content="employeeGeneralDataForm" /><span id="ajax-view-state"><input type="hidden" name="javax.faces.ViewState" id="javax.faces.ViewState" value="j_id1" autocomplete="off" /></span><meta id="Ajax-Response" name="Ajax-Response" content="true" /></body></html>

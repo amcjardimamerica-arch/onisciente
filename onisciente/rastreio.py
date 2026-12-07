@@ -245,6 +245,8 @@ def anexar(con, *, somente_leitura: bool = False) -> bool:
         return True
     principal = _arquivo_principal(con)
     if principal:
+        from . import rastreio_partes
+        rastreio_partes.refazer_se_preciso(principal)     # no ramo, o rastreio vai em .jsonl.gz (03/12/2026)
         destino = caminho_do_rastreio(principal)
         if somente_leitura and not destino.exists():
             return False
@@ -784,6 +786,8 @@ def migrar(con) -> int | None:
 def _abrir_rastreio_de(caminho):
     """Uma conexão só de leitura com o rastreio de um banco (o arquivo à parte; num banco antigo, o
     próprio banco). None quando não há rastreio."""
+    from . import rastreio_partes
+    rastreio_partes.refazer_se_preciso(caminho)
     for arquivo in (caminho_do_rastreio(caminho), Path(caminho)):
         if not arquivo.exists():
             continue

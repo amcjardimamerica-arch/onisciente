@@ -1,0 +1,27 @@
+{
+ "quando": "2026-12-03T17:33:20+00:00",
+ "leituras": [
+  {
+   "fonte": "f_tcu3",
+   "url": "https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos-com-paginacao?paginaAtual=1&tamanhoPagina=5",
+   "post": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 2959,
+   "arquivo": "f_tcu3__certidoes-apps-tcu-gov-br-api-publico-responsaveis-inidoneos-com-pagin-4757e1ff.txt",
+   "segundos": 0.8
+  },
+  {
+   "fonte": "f_tcu3",
+   "url": "https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos/exportar-para-csv?paginaAtual=1&tamanhoPagina=50000",
+   "post": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 33503,
+   "arquivo": "f_tcu3__certidoes-apps-tcu-gov-br-api-publico-responsaveis-inidoneos-exportar-79192e36.txt",
+   "segundos": 0.8
+  }
+ ]
+}

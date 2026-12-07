@@ -107,7 +107,7 @@ def test_duas_vias_rgf_contra_rreo_em_todos_os_quadrimestres():
 def test_divergencia_entre_rgf_e_rreo_vira_ficha(tmp_path):
     copia = tmp_path / "historico.db"
     # 28/11/2026, divisão do banco em partes: a cópia leva as partes e a conexão as enxerga.
-    partes.copiar_banco(BANCO, copia)
+    partes.copiar_banco(BANCO, copia, rastreio=True)   # com o rastreio: sem ele a abertura sela de novo as 2,6 milhões de linhas
     con = partes.conectar(copia)   # 28/11/2026, divisão do banco em partes
     con.execute("update siconfi_itens set valor = valor * 1.05 where demonstrativo='RREO' and "
                 "exercicio=2025 and periodo=6 and anexo='RREO-Anexo 03' and "
@@ -125,7 +125,7 @@ def test_divergencia_entre_rgf_e_rreo_vira_ficha(tmp_path):
 def test_declarado_diferente_do_calculo_proprio_vira_ficha(tmp_path):
     copia = tmp_path / "historico.db"
     # 28/11/2026, divisão do banco em partes: a cópia leva as partes e a conexão as enxerga.
-    partes.copiar_banco(BANCO, copia)
+    partes.copiar_banco(BANCO, copia, rastreio=True)   # com o rastreio: sem ele a abertura sela de novo as 2,6 milhões de linhas
     con = partes.conectar(copia)   # 28/11/2026, divisão do banco em partes
     con.execute("update siconfi_itens set valor = 40.0 where demonstrativo='RGF' and exercicio=2025 and "
                 "periodo=3 and anexo='RGF-Anexo 01' and cod_conta='DespesaComPessoalTotal' and "
@@ -309,7 +309,7 @@ def _banco_com_siops(tmp_path, *, exercicio=2025, periodo=6, ajuste=None):
     from onisciente.coletores import siops
     copia = tmp_path / "historico.db"
     # 28/11/2026, divisão do banco em partes: a cópia leva as partes e a conexão as enxerga.
-    partes.copiar_banco(BANCO, copia)
+    partes.copiar_banco(BANCO, copia, rastreio=True)   # com o rastreio: sem ele a abertura sela de novo as 2,6 milhões de linhas
     b = historico.Banco.abrir(copia)
     d = siops.ler((DADOS / "siops_goiania_2025_6bim.html").read_text(encoding="utf-8"))
     for linha in d.linhas:
@@ -391,7 +391,7 @@ def _banco_com_siope(tmp_path, *, ajuste=None):
     from onisciente.coletores import siope
     copia = tmp_path / "historico.db"
     # 28/11/2026, divisão do banco em partes: a cópia leva as partes e a conexão as enxerga.
-    partes.copiar_banco(BANCO, copia)
+    partes.copiar_banco(BANCO, copia, rastreio=True)   # com o rastreio: sem ele a abertura sela de novo as 2,6 milhões de linhas
     b = historico.Banco.abrir(copia)
     b.con.execute("DELETE FROM externos_itens WHERE fonte = 'SIOPE'")
     b.con.execute("DELETE FROM externos_periodos WHERE fonte = 'SIOPE'")
@@ -457,7 +457,7 @@ def test_piso_antes_do_fim_do_ano_segue_o_ritmo_do_ano_anterior():
 def test_piso_abaixo_do_ritmo_do_ano_anterior_e_alerta(tmp_path):
     copia = tmp_path / "historico.db"
     # 28/11/2026, divisão do banco em partes: a cópia leva as partes e a conexão as enxerga.
-    partes.copiar_banco(BANCO, copia)
+    partes.copiar_banco(BANCO, copia, rastreio=True)   # com o rastreio: sem ele a abertura sela de novo as 2,6 milhões de linhas
     con = partes.conectar(copia)   # 28/11/2026, divisão do banco em partes
     con.execute("update externos_itens set valor = 500000000 where fonte = 'SIOPE' and exercicio = 2026 "
                 "and periodo = 4 and rotulo like '28-%' and coluna = 0")

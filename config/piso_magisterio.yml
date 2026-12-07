@@ -1,0 +1,15 @@
+# Piso salarial profissional nacional do magistério público da educação básica (Lei 11.738/2008, art. 2º e 5º),
+# para a jornada de 40 horas semanais, em vigor a partir de janeiro de cada ano.
+# Usado pela conferência PISO-MAGISTERIO (onisciente/conferencias/folha.py). Valores conferidos em 03/12/2026.
+2024:
+  valor: 4580.57
+  ato: Portaria MEC 61, de 31 de janeiro de 2024
+  fonte: https://portaldeprefeitura.com.br/bastidores-da-politica/camara-federal/piso-dos-professores-mec-oficializa-valor-de-r-4-58057/527190/
+2025:
+  valor: 4867.77
+  ato: Portaria MEC de 31 de janeiro de 2025 (reajuste de 6,27%)
+  fonte: https://agenciagov.ebc.com.br/noticias/202501/piso-salarial-dos-professores-tem-reajuste-acima-da-inflacao
+2026:
+  valor: 5130.63
+  ato: Medida Provisória 1.334/2026 e Portaria MEC 82, de 29 de janeiro de 2026 (reajuste de 5,4%)
+  fonte: https://agenciagov.ebc.com.br/noticias/202601/piso-do-magisterio-tera-ganho-real-em-2026-1

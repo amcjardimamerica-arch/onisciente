@@ -17,10 +17,15 @@ que tem o documento, com o ofício pronto.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+from datetime import date
 from statistics import median
 
 from .. import escopo
+from .. import partes as _partes
+from ..coletores import ipca as _ipca
 from ..nucleo.ausencias import Ausencia
+from ..nucleo.custodia import Original
 from ..nucleo.indicios import Familia, emitir
 from ..nucleo.provas import Nivel
 from ..nucleo.selos import Selo, Verificacao, Via, selar
@@ -106,6 +111,7 @@ def conferir(base: Base) -> Parte:
         _atrasos(base, meses, parte)
         _aposentadorias(base, meses, parte)
     _revisao(base, parte)
+    _dia_do_pagamento(base, parte)
     _ausencias(base, parte)
     return parte
 
@@ -154,6 +160,119 @@ def _atrasos(base: Base, meses: list[str], parte: Parte) -> None:
                    "depende da folha publicada.")
     if q.linhas:
         parte.quadros.append(q)
+
+
+@dataclass(frozen=True)
+class PagamentoTardio:
+    """Um pagamento da folha (ordem na despesa de Goiânia) depois do dia do mês seguinte à liquidação."""
+    empenho: str
+    liquidado_em: date
+    pago_em: date
+    limite: date
+    orgao: str
+    credor: str
+    pessoa_fisica: bool
+    valor: float
+    elemento: str
+    url: str
+    sha256: str
+
+    @property
+    def dias(self) -> int:
+        return (self.pago_em - self.limite).days
+
+
+def _limite(liquidado: date, dia: int) -> date:
+    ano, mes = (liquidado.year + 1, 1) if liquidado.month == 12 else (liquidado.year, liquidado.month + 1)
+    return date(ano, mes, dia)
+
+
+def pagamentos_tardios(eventos: list[tuple], naturezas: tuple[str, ...], dia: int) -> tuple[int, list[PagamentoTardio]]:
+    """Cada pagamento da folha confrontado com a liquidação que ele paga (a última do mesmo empenho até a data do
+    pagamento): o que se liquida num mês é pago até o ``dia`` do seguinte. ``eventos`` são linhas (tipo, empenho,
+    data, órgão, credor, documento, valor, elemento, url, sha256) da despesa de Goiânia. Devolve o número de
+    pagamentos conferidos e os que passaram do dia."""
+    liquidacoes: dict[str, list[date]] = {}
+    pagamentos = []
+    for tipo, emp, dia_txt, orgao, credor, doc, valor, elem, url, sha in eventos:
+        if not str(elem or "").startswith(naturezas):
+            continue
+        try:
+            d = date.fromisoformat(dia_txt)
+        except (TypeError, ValueError):
+            continue
+        if tipo == "liquidacao":
+            liquidacoes.setdefault(emp, []).append(d)
+        elif tipo == "pagamento":
+            pagamentos.append((emp, d, orgao or "", credor or "", doc or "", float(valor or 0.0), elem, url or "",
+                               sha or ""))
+    conferidos, tardios = 0, []
+    for emp, d, orgao, credor, doc, valor, elem, url, sha in pagamentos:
+        antes = [x for x in liquidacoes.get(emp, []) if x <= d]
+        if not antes:
+            continue
+        conferidos += 1
+        liquidado = max(antes)
+        limite = _limite(liquidado, dia)
+        if d > limite:
+            tardios.append(PagamentoTardio(emp, liquidado, d, limite, orgao, credor, len(doc) == 11, valor, elem,
+                                           url, sha))
+    return conferidos, sorted(tardios, key=lambda t: (t.pago_em, t.empenho))
+
+
+def _dia_do_pagamento(base: Base, parte: Parte) -> None:
+    """FOLHA-DIA-5 pela data de cada pagamento da folha publicada na despesa de Goiânia (ordem de pagamento ao
+    banco da folha ou ao servidor), contra a liquidação do mesmo empenho. A data da ordem é o primeiro dia em que
+    o crédito pode cair: a ordem depois do dia 5 é crédito depois do dia 5."""
+    if not _partes.tem_tabela(base.con, "despesa_eventos"):
+        return
+    eventos = base.con.execute(
+        "select tipo, empenho, data, orgao, credor, documento, valor, elemento, url, sha256 from despesa_eventos "
+        "where tipo in ('liquidacao', 'pagamento') and data <= ?", (base.ate.isoformat(),)).fetchall()
+    regra = base.mapa.regra("FOLHA-DIA-5")
+    dia = int(regra.valor or 5)
+    naturezas = GRUPOS["ativos"][0] + GRUPOS["inativos"][0]
+    conferidos, tardios = pagamentos_tardios(eventos, naturezas, dia)
+    if not conferidos:
+        return
+    q = Quadro(4, f"Folha paga depois do dia {dia} do mês seguinte à liquidação",
+               "Despesa de Goiânia (Portal da Transparência), evento a evento: cada pagamento de vencimentos, "
+               "aposentadorias e pensões contra a liquidação do mesmo empenho que ele paga.",
+               ["Pago em", "Órgão", "Liquidado em", "Prazo", "Dias de atraso", "Valor", "Credor"],
+               regra=f"FOLHA-DIA-5: o liquidado num mês é pago até o dia {dia} do seguinte ({regra.norma}).")
+    for t in tardios:
+        credor = "pagamento direto a servidor ou beneficiário" if t.pessoa_fisica else t.credor
+        q.linhas.append(Linha(t.empenho, [t.pago_em.isoformat(), t.orgao, t.liquidado_em.isoformat(),
+                                          t.limite.isoformat(), str(t.dias), moeda(t.valor), credor], Selo.AZUL,
+                              Original(url=t.url, coletado_em="", sha256=t.sha256,
+                                       fonte=f"despesa de Goiânia: empenho {t.empenho}")))
+    q.notas.append(f"{conferidos} pagamentos da folha conferidos; {len(tardios)} depois do prazo, somando "
+                   f"{moeda(sum(t.valor for t in tardios))}. A competência é a do mês da liquidação; a data do "
+                   "crédito em conta não é publicada, e a da ordem é o dia mais cedo em que ele pode cair.")
+    parte.quadros.append(q)
+    if not tardios:
+        return
+    por_orgao: dict[str, float] = {}
+    for t in tardios:
+        por_orgao[t.orgao] = por_orgao.get(t.orgao, 0.0) + t.valor
+    lista = "; ".join(f"{o}: {moeda(v)}" for o, v in sorted(por_orgao.items(), key=lambda x: -x[1]))
+    maior = max(tardios, key=lambda t: t.valor)
+    parte.fichas.append(emitir(
+        codigo=f"PES-FOLHA-DIA-{dia}-PAGO-{tardios[-1].pago_em.year}",
+        familia=Familia.PES,
+        titulo=f"Folha paga depois do dia {dia} do mês seguinte",
+        gravidade=regra.gravidade,
+        como_deveria=f"{regra.titulo}: o que se liquida num mês é pago até o dia {dia} do seguinte.",
+        norma=regra.norma,
+        como_esta=(f"{len(tardios)} de {conferidos} pagamentos da folha saíram depois do prazo, somando "
+                   f"{moeda(sum(t.valor for t in tardios))} ({lista}). O maior: empenho {maior.empenho}, liquidado em "
+                   f"{maior.liquidado_em:%d/%m/%Y} e pago em {maior.pago_em:%d/%m/%Y} ({maior.dias} dias depois do "
+                   f"prazo, {moeda(maior.valor)})."),
+        niveis=[Nivel.B],
+        providencia=("Pedir a data de crédito em conta de cada uma dessas folhas e o demonstrativo dos encargos de "
+                     "atraso pagos aos servidores e beneficiários."),
+        observacao="indício, não acusação: a data publicada é a da ordem de pagamento",
+    ))
 
 
 def _aposentadorias(base: Base, meses: list[str], parte: Parte) -> None:
@@ -213,12 +332,34 @@ def _aposentadorias(base: Base, meses: list[str], parte: Parte) -> None:
         parte.quadros.append(q)
 
 
+_MESES = ("dezembro", "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro",
+          "outubro", "novembro", "dezembro")
+
+
+def _mes_ano(dia: str) -> str:
+    return f"{_MESES[int(dia[5:7])]} de {dia[:4]}"
+
+
+def _meses_entre(inicio: str, fim: str) -> int:
+    a1, m1 = (int(x) for x in inicio.split("-"))
+    a2, m2 = (int(x) for x in fim.split("-"))
+    return (a2 - a1) * 12 + (m2 - m1)
+
+
 def _revisao(base: Base, parte: Parte) -> None:
     regra = base.mapa.regra("REVISAO-GERAL-ANUAL")
     revisoes = regra.get("revisoes") or {}
-    q = Quadro(4, "Revisão geral anual: índice e carreiras alcançadas",
-               "As leis de revisão do Executivo. A inflação do período entra quando o IPCA estiver no banco.",
-               ["Ano", "Lei", "Índice", "Carreiras de fora"],
+    mes_base = int(regra.get("data_base_mes") or 5)
+    norma_base = regra.get("data_base_norma") or "data-base"
+    # Lacuna L20 (03/12/2026): com o IPCA no banco, o índice de cada lei vai contra a inflação dos doze meses
+    # que antecedem a data-base (IBGE; o Banco Central é a segunda via).
+    serie = _ipca.serie(base.con) if base.tem("ipca_mensal") else {}
+    rotulo_ipca = f"IPCA 12 meses até {_MESES[mes_base - 1 or 12]}"
+    q = Quadro(4, "Revisão geral anual: índice, inflação e carreiras alcançadas",
+               (f"As leis de revisão do Executivo, contra o IPCA dos doze meses antes da data-base de 1º de "
+                f"{_MESES[mes_base]} ({norma_base}), pelo IBGE." if serie else
+                "As leis de revisão do Executivo. A inflação do período entra quando o IPCA estiver no banco."),
+               ["Ano", "Lei", "Índice", rotulo_ipca, "Pago desde", "Carreiras de fora"],
                regra=f"REVISAO-GERAL-ANUAL: {regra.get('justificativa', '')}")
     for ano in sorted(revisoes):
         # Escopo (decisão do usuário, 28/11/2026, R-01): revisão anterior a 2024 não entra.
@@ -226,18 +367,36 @@ def _revisao(base: Base, parte: Parte) -> None:
             continue
         r = revisoes[ano]
         excl = tuple(r.get("excluidas") or ())
-        q.linhas.append(Linha(str(ano), [r.get("lei", ""), pct(float(r["indice"]), 2), ", ".join(excl) or "nenhuma"],
-                              Selo.AZUL))
-        # Sem o IPCA no banco, a inflação não entra: só a distinção entre carreiras é conferida.
-        ficha = conferir_revisao_geral(RevisaoGeral(int(ano), float(r["indice"]), float(r["indice"]),
+        indice = float(r["indice"])
+        inflacao = _ipca.acumulado(serie, _ipca.mes_anterior(int(ano), mes_base)) if serie else None
+        pago = str(r.get("pago_desde") or "")
+        atraso = _meses_entre(f"{int(ano):04d}-{mes_base:02d}", pago[:7]) if pago else 0
+        perda = inflacao is not None and indice + 1e-9 < inflacao
+        selo = Selo.VERMELHO if (perda or excl) else (Selo.VERDE if inflacao is not None else Selo.AZUL)
+        q.linhas.append(Linha(str(ano), [r.get("lei", ""), pct(indice, 2),
+                                         pct(inflacao, 2) if inflacao is not None else "não está no banco",
+                                         _mes_ano(pago) if pago else "não informado", ", ".join(excl) or "nenhuma"],
+                              selo))
+        ficha = conferir_revisao_geral(RevisaoGeral(int(ano), indice, inflacao if inflacao is not None else indice,
                                                     r.get("lei", ""), excl))
         if ficha is not None:
-            # Uma via só (o texto da lei): a exclusão pode ter motivo próprio (piso da carreira, lei
-            # específica), então a ficha fica indiciária até a justificativa ser lida.
+            if atraso > 0:
+                ficha.como_esta = (ficha.como_esta.rstrip(".") + f"; paga a partir de {_mes_ano(pago)}, {atraso} "
+                                   f"{'mês' if atraso == 1 else 'meses'} depois da data-base de 1º de "
+                                   f"{_MESES[mes_base]} ({norma_base}).")
+            # Uma via para a distinção (o texto da lei: a exclusão pode ter motivo próprio, como o piso da
+            # carreira) e o STF não obriga a repor a inflação inteira (Tema 19): a ficha fica indiciária.
             ficha.verificacao = Verificacao.INDICIARIO
-            ficha.observacao = ("indício, não acusação; a comparação com o IPCA depende da série de inflação, "
+            ficha.observacao = ("indício, não acusação; a inflação é o IPCA do IBGE dos doze meses antes da "
+                                "data-base" if inflacao is not None else
+                                "indício, não acusação; a comparação com o IPCA depende da série de inflação, "
                                 "que não está no banco")
             parte.fichas.append(ficha)
+    if serie:
+        divergentes = _ipca.divergencias(base.con)
+        if divergentes:
+            q.notas.append("IBGE e Banco Central divergem em " + ", ".join(m for m, _, _ in divergentes[:6])
+                           + "; vale o IBGE, fonte oficial do índice.")
     if q.linhas:
         parte.quadros.append(q)
         parte.ausencias.append(Ausencia(
@@ -264,7 +423,7 @@ FOLHA = (
      "conferir o dia exato do repasse contra o dia 20 (PREVIDENCIA-DIA-20)", PREVIDENCIA, "LC 312/2018 e LC 336/2021"),
     ("Guias de recolhimento do FGTS dos empregados celetistas com a data de pagamento",
      "conferir o dia exato do depósito contra o dia 20 (FGTS-DIA-20)", SEMAD, "Lei 8.036/1990, art. 15"),
-    ("Folha de pagamento por competência, com cargo e valor (sem CPF nem matrícula)",
+    ("Folha de pagamento por competência, com matrícula, cargo e valor de cada servidor",
      "estimar o valor devido a cada carreira pela folha (VALOR-DEVIDO)", SEMAD, "Lei Orgânica, art. 30"),
 )
 

@@ -1,0 +1,148 @@
+{
+ "quando": "2026-12-03T20:40:18+00:00",
+ "leituras": [
+  {
+   "fonte": "h_bloco6",
+   "url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/202201-202611",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 14473,
+   "arquivo": "h_bloco6__apisidra-ibge-gov-br-values-t-1737-n1-all-v-63-p-202201-202611-e44db77a.txt",
+   "segundos": 0.5
+  },
+  {
+   "fonte": "h_bloco6",
+   "url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/-60/variaveis/63?localidades=N1[all]",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 1168,
+   "arquivo": "h_bloco6__servicodados-ibge-gov-br-api-v3-agregados-1737-periodos-60-variaveis-6-225cf087.txt",
+   "segundos": 0.6
+  },
+  {
+   "fonte": "h_bloco6",
+   "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2022&dataFinal=30/11/2026",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 2154,
+   "arquivo": "h_bloco6__api-bcb-gov-br-dados-serie-bcdata-sgs-433-dados-formato-json-datainici-488a042e.txt",
+   "segundos": 0.4
+  },
+  {
+   "fonte": "h_bloco6",
+   "url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2023/lo_20231220_000011108.html",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 46455,
+   "arquivo": "h_bloco6__www-goiania-go-gov-br-html-gabinete-civil-sileg-dados-legis-2023-lo-20-a8b28e30.txt",
+   "segundos": 1.0
+  },
+  {
+   "fonte": "h_bloco6",
+   "url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2024/lo_20240917_000011248.html",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 11870,
+   "arquivo": "h_bloco6__www-goiania-go-gov-br-html-gabinete-civil-sileg-dados-legis-2024-lo-20-c3d0cf2f.txt",
+   "segundos": 0.5
+  },
+  {
+   "fonte": "h_bloco6",
+   "url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/lo_20250919_000011479.html",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 10684,
+   "arquivo": "h_bloco6__www-goiania-go-gov-br-html-gabinete-civil-sileg-dados-legis-2025-lo-20-64bc63bf.txt",
+   "segundos": 0.5
+  },
+  {
+   "fonte": "h_bloco6",
+   "url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260713_000011668.html",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 12119,
+   "arquivo": "h_bloco6__www-goiania-go-gov-br-html-gabinete-civil-sileg-dados-legis-2026-lo-20-092bc1d3.txt",
+   "segundos": 0.5
+  },
+  {
+   "fonte": "h_bloco6",
+   "url": "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*_1990*&rows=50&fl=id&wt=json&sort=id%20asc",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 11297,
+   "arquivo": "h_bloco6__sileg-goiania-go-gov-br-solr-4-1-0-select-q-id-1990-rows-50-fl-id-wt-j-5b1b3ebf.txt",
+   "segundos": 0.7
+  },
+  {
+   "fonte": "h_bloco6",
+   "url": "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=attr_content:%22Lei%20Org%C3%A2nica%20do%20Munic%C3%ADpio%20de%20Goi%C3%A2nia%22%20AND%20attr_content:%22promulga%22&rows=50&fl=id&wt=json",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 248766,
+   "arquivo": "h_bloco6__sileg-goiania-go-gov-br-solr-4-1-0-select-q-attr-content-22lei-20org-c-48bdb510.txt",
+   "segundos": 1.3
+  },
+  {
+   "fonte": "h_bloco6",
+   "url": "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*lom*%20OR%20id:*lorg*%20OR%20id:*le_*&rows=50&fl=id&wt=json",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 192,
+   "arquivo": "h_bloco6__sileg-goiania-go-gov-br-solr-4-1-0-select-q-id-lom-20or-20id-lorg-20or-c2c481a0.txt",
+   "segundos": 0.5
+  },
+  {
+   "fonte": "h_bloco6",
+   "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 226807,
+   "arquivo": "h_bloco6__www-gov-br-inep-pt-br-areas-de-atuacao-pesquisas-estatisticas-e-indica-5bca0571.txt",
+   "segundos": 2.0
+  },
+  {
+   "fonte": "h_bloco6",
+   "url": "https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/gestao-do-programa/igd",
+   "post": null,
+   "ok": false,
+   "http": 404,
+   "erro": "HTTP 404",
+   "bytes": 26,
+   "arquivo": "h_bloco6__www-gov-br-mds-pt-br-acoes-e-programas-bolsa-familia-gestao-do-program-d7fc7e20.txt",
+   "segundos": 0.4
+  },
+  {
+   "fonte": "h_bloco6",
+   "url": "https://radardatransparencia.atricon.org.br/wp-json/wp/v2/pages?per_page=50&_fields=id,slug,link,content",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 1488526,
+   "arquivo": "h_bloco6__radardatransparencia-atricon-org-br-wp-json-wp-v2-pages-per-page-50-fi-50a3660e.txt",
+   "segundos": 3.5
+  }
+ ]
+}

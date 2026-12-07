@@ -432,3 +432,42 @@ def test_alerta_a1_do_rato_e_cruzamento_de_empresas_viram_um_so(tmp_path):
     assert unica.verificacao is not Verificacao.CONFIRMADO
     assert emp.como_esta.endswith("servidor.")                               # a ficha original não muda
     assert heranca.unificar_socio_servidor(rato, tmp_path) == rato           # sem o cruzamento, nada muda
+
+
+# --- Requisito 117: folha paga depois do dia 5 (pela data do pagamento na despesa de Goiânia) ------------
+
+def test_folha_paga_depois_do_dia_5_pela_liquidacao_do_mesmo_empenho():
+    from onisciente.conferencias import pessoal
+    ev = [("liquidacao", "E1", "2025-12-22", "IPSM", "BANCO", "60701190000104", 10.0, "31900100", "u1", "h1"),
+          ("pagamento", "E1", "2026-01-06", "IPSM", "BANCO", "60701190000104", 10.0, "31900100", "u1", "h1"),
+          ("liquidacao", "E2", "2026-01-26", "SEMAD", "BANCO", "60701190000104", 5.0, "31901100", "u2", "h2"),
+          ("pagamento", "E2", "2026-02-05", "SEMAD", "BANCO", "60701190000104", 5.0, "31901100", "u2", "h2"),
+          ("pagamento", "E3", "2026-03-30", "SEMAD", "BANCO", "60701190000104", 5.0, "31901100", "u3", "h3"),
+          ("liquidacao", "E4", "2026-01-10", "SEMAD", "FORNECEDOR", "1", 5.0, "33903900", "u4", "h4"),
+          ("pagamento", "E4", "2026-04-10", "SEMAD", "FORNECEDOR", "1", 5.0, "33903900", "u4", "h4")]
+    conferidos, tardios = pessoal.pagamentos_tardios(ev, ("319011", "319001"), 5)
+    # Dezembro paga até 5 de janeiro (a virada do ano); o dia 5 ainda está no prazo; pagamento sem liquidação
+    # não é conferido; outra natureza não entra.
+    assert conferidos == 2 and [t.empenho for t in tardios] == ["E1"]
+    assert tardios[0].limite == date(2026, 1, 5) and tardios[0].dias == 1
+
+
+def test_folha_paga_depois_do_dia_5_no_banco_real_sem_nome_de_pessoa(auditoria, fichas):
+    q = _quadro(auditoria, "Folha paga depois do dia 5")
+    assert q.linhas and all(x.original and x.original.sha256 for x in q.linhas)
+    assert any("pagamentos da folha conferidos" in n for n in q.notas)
+    # O servidor ou beneficiário pago direto não aparece pelo nome no quadro nem na ficha.
+    from onisciente.conferencias import pessoal
+    lt = Leitor(BANCO)
+    try:
+        ev = lt.con.execute("select tipo, empenho, data, orgao, credor, documento, valor, elemento, url, sha256 "
+                            "from despesa_eventos where tipo in ('liquidacao', 'pagamento') and data <= ?",
+                            (OUT.isoformat(),)).fetchall()
+    finally:
+        lt.fechar()
+    pessoas = {t.credor for t in pessoal.pagamentos_tardios(ev, pessoal.GRUPOS["ativos"][0]
+                                                             + pessoal.GRUPOS["inativos"][0], 5)[1] if t.pessoa_fisica}
+    texto = " ".join(" ".join(map(str, x.valores)) for x in q.linhas) + \
+        " ".join(f.como_esta for c, f in fichas.items() if c.startswith("PES-FOLHA-DIA-5-PAGO-"))
+    assert pessoas and not [n for n in pessoas if n in texto]
+    assert any(c.startswith("PES-FOLHA-DIA-5-PAGO-") for c in fichas)

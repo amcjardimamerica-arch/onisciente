@@ -1,0 +1,1204 @@
+URL: https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2023/lo_20231220_000011108.html
+POST: {}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 46455
+
+<html lang="br">
+<!--  
+*************************************************************
+---------------------- NOME DA NORMA --------------------------
+**************************************************************-->
+<head>   
+	<meta charset="utf-8">
+	<title>LO Nº 11.108, DE 20 DE DEZEMBRO DE 2023</title>
+	<link rel="shortcut icon" href="../web/favicon.ico" />
+	<link type="text/css" href="../web/css/ui-lightness/jquery-ui-1.10.3.custom.css" rel="stylesheet" />	 	
+	<link type="text/css" href="../web/css/jquery.ui.datepicker.css" rel="stylesheet" />	
+	<link type="text/css" href="../web/css/estiloleis.css" rel="stylesheet" />	
+	
+	<script type="text/javascript" src="../web/js/jquery-1.9.1.js"></script>
+	<script type="text/javascript" src="../web/js/jquery-ui-1.10.3.custom.js"></script>
+	<script type="text/javascript" src="../web/js/jquery.ui.datepicker-br.js"></script>
+
+	<script type="text/javascript" src="../web/js/eventos.js"></script>		
+		
+		
+</head>
+
+
+
+<!--  
+*************************************************************
+---------------------- BRASÃO --------------------------
+**************************************************************--> 
+
+<div class="brasao">
+	<img src="../web/brasao_sei.png" alt="Brasão da Prefeitura de Goiânia">
+	<p>Prefeitura de Goiânia</p>
+	<p class="brasao">Chefia da Casa Civil</p>
+	
+</div>
+
+
+<!--  
+*************************************************************
+---------------------- EPÍGRAFE --------------------------
+**************************************************************--> 
+
+<h3 class="lei">﻿LEI Nº 11.108, DE 20 DE DEZEMBRO DE 2023</h3>
+
+<!--  
+*************************************************************
+---------------------- EMENTA DA LEI --------------------------
+**************************************************************--> 
+
+<table width=100%>
+ <tr width=100% >
+	<td width=50%>
+	
+		<a target="_blank" href="../2023/lo_20231220_000011108_men_000000101.pdf">Mensagem de veto</a>
+
+	</td>
+	<td width=50%>
+	
+		<p class="ementasemitalico"> 
+			Concede a revisão geral anual da remuneração aos servidores públicos municipais, referente ao ano de 2023, na forma que especifica.
+		<p>
+
+	</td>
+	
+ </tr>  
+ 
+</table>
+</br>
+
+	<p class="nota">     
+	<b>Nota:</b> ver
+	<a href="../2024/dc_20240315_000000820.html"> Decreto nº 820, de 2024</a> - regulamenta as tabelas de vencimentos.
+	</p>
+<!--  
+*************************************************************
+--------------------- PREÂMBULO ------------------------------
+**************************************************************--> 
+
+<h3 class="preambulo2" >
+<b>O PREFEITO DE GOIÂNIA,</b> Faço saber que a Câmara Municipal de Goiânia, Estado de Goiás, aprova e eu, sanciono a seguinte Lei:
+</h3>
+
+<!--  
+*************************************************************
+--------------------- CORPO DA LEI ------------------------------
+**************************************************************-->
+<p class="artigo" >
+<a id="ART000001"> </a>
+Art. 1º Esta Lei dispõe sobre a concessão da revisão geral da remuneração aos
+servidores públicos municipais prevista no inciso X do art. 37 da 
+<a class="link" onclick="leiFederal()" >Constituição Federal</a> e na 
+<a href="../2021/lc_20210101_000000335.html">Lei Complementar nº 335, de 1º de janeiro de 2021</a>.
+</p>
+
+<p class="artigo" >
+<a id="ART000002"> </a>
+Art. 2º A revisão geral anual da remuneração dos servidores públicos ativos,
+inativos, pensionistas e agentes políticos do Poder Executivo do Município de Goiânia, referente à data-base de 2023, observado o 
+<a href="../2021/lc_20210101_000000335.html#ART000078">art. 78 da Lei Complementar nº 335, de 2021</a>, será concedida no percentual de 4,18% (quatro vírgula dezoito por cento), a ser pago a partir de 1º de dezembro de 2023.
+</p>
+
+	<p class="paragrafo" >
+	<a id="ART000002PAR000001"> </a>
+	Parágrafo único. A revisão de que trata este artigo ficará obrigatoriamente condicionada à previsão orçamentária, à disponibilidade financeira e ao cumprimento das restrições fiscais da 
+	<a class="link" onclick="leiFederal()" >Lei Complementar federal nº 101, de 4 de maio de 2000</a> - Lei de Responsabilidade Fiscal.
+	</p>
+
+<p class="artigo" >
+<a id="ART000003"> </a>
+Art. 3º A revisão geral de que trata esta Lei refere-se à remuneração dos servidores públicos municipais pertencentes aos cargos previstos nas seguintes leis:
+</p>
+
+	<p class="inciso" >
+	<a id="ART000003INC0000001"> </a>
+	I - <a href="../2000/lo_20000627_000007998.html">Lei nº 7.998, de 27 de junho de 2000</a>;
+	</p>
+
+	<p class="inciso" >
+	<a id="ART000003INC0000002"> </a>
+	II - <a href="../2008/lo_20080326_000008623.html">Lei nº 8.623, de 26 de março de 2008</a>;
+	</p>
+
+	<p class="inciso" >
+	<a id="ART000003INC0000003"> </a>
+	III - <a href="../2010/lo_20100430_000008904.html">Lei nº 8.904, de 30 de abril de 2010</a>;
+	</p>
+
+	<p class="inciso" >
+	<a id="ART000003INC0000004"> </a>
+	IV - <a href="../2010/lo_20100602_000008916.html">Lei nº 8.916, de 2 de junho de 2010</a>;
+	</p>
+
+	<p class="inciso" >
+	<a id="ART000003INC0000005"> </a>
+	V - <a href="../2011/lo_20111229_000009128.html">Lei nº 9.128, de 29 de dezembro de 2011</a>;
+	</p>			
+
+	<p class="inciso" >
+	<a id="ART000003INC0000006"> </a>
+	VI - <a href="../2013/lo_20131108_000009354.html">Lei nº 9.354, de 8 de novembro de 2013</a>;
+	</p>
+
+	<p class="inciso" >
+	<a id="ART000003INC0000007"> </a>
+	VII - <a href="../2013/lo_20131227_000009375.html">Lei nº 9.375, de 27 de dezembro de 2013</a>;
+	</p>
+
+	<p class="inciso" >
+	<a id="ART000003INC0000008"> </a>
+	VIII - <a href="../2014/lo_20141020_000009483.html">Lei nº 9.483, de 20 de outubro de 2014</a>;
+	</p>
+
+	<p class="inciso" >
+	<a id="ART000003INC0000009"> </a>
+	IX - <a href="../2012/lc_20121228_000000236.html">Lei Complementar nº 236, de 28 de dezembro de 2012</a>;
+	</p>
+
+	<p class="inciso" >
+	<a id="ART000003INC0000010"> </a>
+	X - <a href="../2018/lc_20180928_000000312.html">Lei Complementar nº 312, de 28 de setembro de 2018</a>;
+	</p>
+
+	<p class="inciso" >
+	<a id="ART000003INC0000011"> </a>
+	XI - <a href="../2018/lc_20181030_000000313.html">Lei Complementar nº 313, de 30 de outubro de 2018</a>;
+	<a href="#PROMULGACAO">(Promulgação de partes vetadas.)</a>
+	</p>
+
+	<p class="inciso" >
+	<a id="ART000003INC0000012"> </a>
+	XII - <a href="../2022/lc_20221219_000000360.html">Lei Complementar nº 360, de 19 de dezembro de 2022</a>;
+	</p>
+
+	<p class="inciso" >
+	<a id="ART000003INC0000013"> </a>
+	XIII - <a href="../2021/lc_20210101_000000335.html">Lei Complementar nº 335, de 2021</a>;
+	</p>
+
+	<p class="inciso" >
+	<a id="ART000003INC0000014"> </a>
+	XIV - <a href="../2011/lo_20111229_000009129.html">Lei nº 9.129, de 29 de dezembro de 2011</a>; 
+	<a href="#PROMULGACAO">(Promulgação de partes vetadas.)</a>
+	</p>
+
+	<p class="inciso" >
+	<a id="ART000003INC0000015"> </a>
+	XV - <a href="../2011/lc_20110124_000000212.html">Lei Complementar nº 212, de 24 de janeiro de 2011</a>. 
+	<a href="#PROMULGACAO">(Promulgação de partes vetadas.)</a>
+	</p>
+
+<p class="artigo" >
+<a id="ART000004"> </a>
+Art. 4º Decreto do Chefe do Poder Executivo municipal publicará, no Diário Oficial
+do Município, as tabelas de vencimentos, observado o disposto nesta Lei e no 
+<a href="../1992/lc_19920511_000000011.html#ART000056">§ 1º do art. 56 da Lei Complementar nº 11, de 11 de maio de 1992</a>.
+</p>
+
+<p class="artigo" >
+<a id="ART000005"> </a>
+Art. 5º O valor da Unidade Padrão de Vencimento - UPV da administração pública
+municipal fica previsto em R$ 19,44 (dezenove reais e quarenta e quatro centavos), a partir de 1º de dezembro de 2023.
+</p>
+
+<p class="artigo" >
+<a id="ART000006"> </a>
+Art. 6º As disposições de que trata esta Lei não se aplicam:
+</p>
+
+	<p class="inciso" >
+	<a id="ART000006INC0000001"> </a>
+	I - aos empregados da Companhia de Urbanização de Goiânia - COMURG;
+	</p>
+
+	<p class="inciso" >
+	<a id="ART000006INC0000002"> </a>
+	II - aos profissionais do magistério.
+	</p>
+
+	<p class="paragrafo" >
+	<a id="ART000006PAR000001"> </a>
+	Parágrafo único. O reajuste das carreiras de que trata este artigo será previsto em normas específicas.
+	</p>
+
+<p class="artigo" >
+<a id="ART000007"> </a>
+Art. 7º As despesas decorrentes da execução desta Lei correrão à conta dos recursos próprios consignados na Lei Orçamentária Anual.
+</p>
+
+<p class="artigo" >
+<a id="ART000008"> </a>
+Art. 8º Fica o Chefe do Poder Executivo autorizado a abrir os créditos adicionais
+de natureza suplementar ou especial necessários ao cumprimento desta Lei, mediante decreto.
+</p>
+
+<p class="artigo" >
+<a id="ART000009"> </a>
+Art. 9º Os efeitos financeiros desta Lei retroagem a 1º de maio de 2023. <a href="#PROMULGACAO">(Promulgação de partes vetadas.)</a>
+&emsp;<a class="link" onclick="consultaADI_TJGO()" >(Declarado inconstitucional por decisão de mérito - Vide ADI nº 5852628-79.)</a>
+</p>
+
+<p class="artigo" >
+<a id="ART000010"> </a>
+Art. 10. Os vencimentos e as vantagens pessoais incorporadas dos servidores
+integrantes do Quadro de Servidores do Poder Legislativo ficam reajustados em 4,18% (quatro vírgula dezoito por cento), a partir de 1º de dezembro de 2023, em conformidade com o disposto no inciso X do art. 37 da 
+<a class="link" onclick="leiFederal()" >Constituição Federal</a>, na 
+<a href="../2022/lo_20220715_000010801.html">Lei nº 10.801, de 15 de julho de 2022</a>, e na 
+<a href="../2022/lo_20220715_000010802.html">Lei nº 10.802, de 15 de julho de 2022</a>.
+</p>
+
+	<p class="paragrafo" >
+	<a id="ART000010PAR000001"> </a>
+	§ 1º A revisão de que trata este artigo ficará obrigatoriamente condicionada à previsão orçamentária, à disponibilidade financeira e ao cumprimento das restrições fiscais da 
+	<a class="link" onclick="leiFederal()" >Lei Complementar federal nº 101, de 4 de maio de 2000</a> - Lei de Responsabilidade Fiscal.
+	</p>
+
+	<p class="paragrafo" >
+	<a id="ART000010PAR000002"> </a>
+	§ 2º Aos proventos dos aposentados e pensionistas vinculados ao Poder Legislativo aplica-se o disposto no <b>caput</b> deste artigo, conforme preceitua o § 8º do art. 40 da <a class="link" onclick="leiFederal()" >Constituição Federal</a>.
+	</p>
+
+	<p class="paragrafo" >
+	<a id="ART000010PAR000003"> </a>
+	§ 3º Em cumprimento ao que determina o inciso X do art. 37 da 
+	<a class="link" onclick="leiFederal()" >Constituição Federal</a>, ficam reajustados, no mesmo índice e na mesma data definidos no <b>caput</b> deste artigo, os subsídios dos agentes políticos do Poder Legislativo.
+	</p>
+
+	<p class="paragrafo" >
+	<a id="ART000010PAR000004"> </a>
+	§ 4º A remuneração dos ocupantes dos cargos e funções de que tratam a 
+	<a href="../2022/lo_20220715_000010801.html">Lei nº 10.801, de 2022</a>, e a 
+	<a href="../2022/lo_20220715_000010802.html">Lei nº 10.802, de 2022</a>, fica reajustada no mesmo índice e na mesma data definidos no <b>caput</b> deste artigo.
+	</p>
+
+<p class="artigo" >
+<a id="ART000011"> </a>
+Art. 11. A revisão geral anual da remuneração percentual de 4,18%
+(quatro vírgula dezoito por cento) também fica concedida aos trabalhadores da
+Companhia de Urbanização de Goiânia - COMURG. 
+<a href="#PROMULGACAO">(Promulgação de partes vetadas.)</a>
+</p>
+
+<p class="artigo" >
+<a id="ART000012"> </a>
+Art. 12. As leis dispostas no art. 3º que percebem regulamentação de
+auxílio-alimentação também perceberão revisão geral anual no percentual de 4,18%
+(quatro vírgula dezoito por cento) no valor desse auxílio. 
+<a href="#PROMULGACAO">(Promulgação de partes vetadas.)</a>
+</p>
+
+<p class="artigo" >
+<a id="ART000013"> </a>
+Art. 13. Ficam alteradas as atribuições gerais do cargo de Coordenador de Serviço
+Especializado em Segurança e Medicina do Trabalho - SESMT previstas no 
+<a href="../2022/lo_20220715_000010801.html#ANE000006">Anexo VI da Lei nº 10.801, de 15 de julho de 2022</a>, que passa a vigorar com a seguinte redação:
+</p>
+
+<h2 class="capitulo2">
+	<p>ANEXO VI</p>
+	<p>UNIDADES ADMINISTRATIVAS BÁSICAS E COMPLEMENTARES DA ESTRUTURA, SEUS RESPECTIVOS CARGOS DE PROVIMENTO EM COMISSÃO E FUNÇÕES DE CONFIANÇA, SÍMBOLOS E QUANTITATIVOS</p>
+</h2>
+
+<!--  
+*************************************************************
+--------------------------- INICIO DE TABELA -------------------
+**************************************************************--> 
+<div class="tabela">
+<table border="1" cellspacing="0" style="margin-left: auto; margin-right: auto; width: 700px;">
+	<tbody>
+		<tr>
+			<td>
+			<p align="justify" class="Tabela_Texto_Justificado">Coordenador do Serviço Especializado em Segurança e Medicina do Trabalho (SESMT)</p>
+			</td>
+			<td style="width: 58px;">
+			<p align="center" class="Tabela_Texto_Justificado"><br>
+			<br>
+			DAS-2</p>
+			</td>
+			<td style="width: 509px;">
+			<p align="justify" class="Tabela_Texto_Justificado">Exercer atividades de planejamento, coordenação e execução de programas destinados à prevenção e vigilância à saúde dos servidores; supervisionar a elaboração e divulgação de material informativo, bem como promover campanhas educativas e palestras para discutir a prevenção da saúde ocupacional; avaliar, acompanhar e tomar demais providências quanto aos encaminhamentos dos servidores readaptados, reabilitados, assim como problemas de reabilitação psicossocial; promover o acompanhamento dos servidores com necessidades especiais; gerir os programas de saúde e segurança do trabalho junto à equipe técnica dos serviços especializados em engenharia de segurança e medicina do trabalho; realizar a gestão do mapeamento dos riscos de insalubridade e periculosidade do local de trabalho para elaboração dos laudos de insalubridade e periculosidade; coordenar a elaboração do Laudo Técnico das Condições Ambientais de Trabalho - LTCAT; realizar outras atividades inerentes ao cargo.</p>
+			</td>
+		</tr>
+	</tbody>
+</table>	
+</div>
+<!--  
+*************************************************************
+---------------------------  FINAL DE TABELA  -------------------
+**************************************************************--> 
+
+<p class="artigo" >
+<a id="ART000014"> </a>
+Art. 14. Fica alterado o quantitativo da função de confiança de Agente de Contratação, previsto no 
+<a href="../2022/lo_20220715_000010801.html#ANE000001">Anexo I da Lei nº 10.801, de 15 de julho de 2022</a>, que passa a vigorar da seguinte forma:
+</p>
+
+<h2 class="capitulo2">
+	<p>ANEXO I</p>
+	<p>UNIDADES ADMINISTRATIVAS BÁSICAS E COMPLEMENTARES DA ESTRUTURA, SEUS RESPECTIVOS CARGOS DE PROVIMENTO EM COMISSÃO E FUNÇÕES DE CONFIANÇA, SÍMBOLOS E QUANTITATIVOS</p>
+</h2>
+
+<!--  
+*************************************************************
+--------------------------- INICIO DE TABELA -------------------
+**************************************************************--> 
+<div class="tabela">
+	<table border="1" cellspacing="0" style="margin-left:auto;margin-right:auto;width:700px;">
+	<tbody>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Centralizado">UNIDADE ADMINISTRATIVA</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">ESTRUTURA</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">CARGO/FUNÇÃO DE CONFIANÇA</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">SÍMBOLO</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">QUANTIDADE</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Justificado">Diretoria de Compras e Licitações</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">......................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">................................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">.........................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">.......................</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Justificado">Agente de Contratação</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">Compl.</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">Agente de Contratação</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">AFC-2</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">3</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+<!--  
+*************************************************************
+---------------------------  FINAL DE TABELA  -------------------
+**************************************************************--> 
+
+<p class="artigo" >
+<a id="ART000015"> </a>
+Art. 15. Fica criada, na estrutura administrativa da Câmara Municipal de Goiânia,
+a função de confiança de Chefe do Núcleo de Assistência à Gerência de Contratos, Símbolo AFC-3, vinculada à Diretoria Geral e que passa a fazer parte integrante do 
+<a href="../2022/lo_20220715_000010801.html#ANE000001">Anexo I da Lei nº 10.801, de 15 de julho de 2022</a>, passando a vigorar da seguinte forma:
+</p>
+
+<h2 class="capitulo2">
+	<p>"ANEXO I</p>
+	<p>UNIDADES ADMINISTRATIVAS BÁSICAS E COMPLEMENTARES DA ESTRUTURA, SEUS RESPECTIVOS CARGOS DE PROVIMENTO EM COMISSÃO E FUNÇÕES DE CONFIANÇA, SÍMBOLOS E QUANTITATIVOS</p>
+</h2>
+
+<!--  
+*************************************************************
+--------------------------- INICIO DE TABELA -------------------
+**************************************************************--> 
+<div class="tabela">
+	<table border="1" cellspacing="0" style="margin-left: auto; margin-right: auto; width: 700px;">
+	<tbody>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Centralizado">UNIDADE ADMINISTRATIVA</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">ESTRUTURA</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">CARGO/FUNÇÃO DE CONFIANÇA</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">SÍMBOLO</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">QUANTIDADE</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Justificado">Diretoria Geral</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">......................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">................................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">.........................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">.......................</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Justificado">Chefia do Núcleo de Assistência Administrativa</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">.......................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">................................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">.........................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">.......................</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Justificado">Assessoria de Gestão de Contratos</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">.......................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">................................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">.........................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">.......................</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Justificado">Gerência de Contratos</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">.......................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">................................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">.........................</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">.......................</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Justificado">Chefe do Núcleo de Assistência à Gerência de Contratos</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">Compl.</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">Chefe do Núcleo de Assistência à Gerência de Contratos</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">AFC-3</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">1</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+<!--  
+*************************************************************
+---------------------------  FINAL DE TABELA  -------------------
+**************************************************************--> 
+
+<p class="artigo" >
+<a id="ART000016"> </a>
+Art. 16. Fica alterada a estrutura organizacional da Diretoria Geral da Câmara Municipal de Goiânia, passando o 
+<a href="../2022/lo_20220715_000010801.html#ART000005INC000002">art. 5º, inciso II, alínea “c”, da Lei nº 10.801, de 15 de julho de 2022</a>, a vigorar com a seguinte redação:
+</p>
+
+	<p class="citacaosemitalico">
+		“Art. 5º ...............................................................
+	</p>
+
+	<p class="citacaosemitalico">
+		............................................................................
+	</p>
+
+	<p class="citacaosemitalico">
+		II - .......................................................................
+	</p>
+
+	<p class="citacaosemitalico">
+		............................................................................
+	</p>
+
+	<p class="citacaosemitalico">
+		c) Diretoria Geral
+	</p>
+
+	<p class="citacaosemitalico">
+		1. Chefia do Núcleo de Assistência Administrativa
+	</p>
+
+	<p class="citacaosemitalico">
+		2. Assessoria de Gestão de Contratos
+	</p>
+
+	<p class="citacaosemitalico">
+		2.1. Gerência de Contratos
+	</p>
+
+	<p class="citacaosemitalico">
+		2.1.1. Chefia do Núcleo de Assistência à Gerência de Contratos
+	</p>
+
+	<p class="citacaosemitalico">
+		................................................................... (NR)”
+	</p>
+
+<p class="artigo" >
+<a id="ART000017"> </a>
+Art. 17. Ficam acrescentadas as atribuições básicas da função de Chefe do Núcleo
+de Assistência à Gerência de Contratos no Quadro de Atribuições das Funções de Confiança da Câmara Municipal de Goiânia, previsto no 
+<a href="../2022/lo_20220715_000010801.html#ANE000006">Anexo VI da Lei nº 10.801, de 15 de julho de 2022</a>, que passa a vigorar com a seguinte redação:
+</p>
+
+<h2 class="capitulo2">
+	<p>ANEXO VI</p>
+	<p>QUADRO DE ATRIBUIÇÕES BÁSICAS DOS CARGOS COMISSIONADOS E FUNÇÕES DE CONFIANÇA DA ESTRUTURA ADMINISTRATIVA DA CÂMARA MUNICIPAL DE GOIÂNIA</p>
+</h2>
+
+<!--  
+*************************************************************
+--------------------------- INICIO DE TABELA -------------------
+**************************************************************--> 
+<div class="tabela">
+	<table border="1" cellpadding="2" cellspacing="0" style="margin-left:auto;margin-right:auto;width:700px;">
+	<tbody>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Centralizado">QUADRO DE ATRIBUIÇÕES DAS FUNÇÕES DE CONFIANÇA DA CÂMARA MUNICIPAL DE GOIÂNIA</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Centralizado">FUNÇÃO DE CONFIANÇA</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado"><br>
+			SÍMBOLO</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">ATRIBUIÇÃO</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Centralizado">Chefe do Núcleo de Assistência à Gerência de Contratos</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">AFC-3</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Justificado" align="justify">Prestar assistência na elaboração, revisão e no momento de assinatura dos contratos, convênios, termos aditivos e outros instrumentos a serem firmados pela Câmara Municipal de Goiânia; verificar a regularidade fiscal e das empresas contratadas; acompanhar o prazo de vigência dos contratos em execução na Câmara; auxiliar na realização dos registros no Portal da Transparência da Câmara, no Sistema de Contratos e Convênios (SCC) da Prefeitura Municipal de Goiânia, bem como nos cadastros perante o TCM/GO e outros órgãos oficiais; auxiliar a Gerência de Contratos na instrução de processos de licitação, nos processos de alteração contratual e na solicitação de providências junto às empresas e aos setores da Câmara; exercer outras atividades correlatas.</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+<!--  
+*************************************************************
+---------------------------  FINAL DE TABELA  -------------------
+**************************************************************--> 
+
+<p class="artigo" >
+<a id="ART000018"> </a>
+Art. 18. Fica alterado o <a href="../2022/lo_20220715_000010801.html#ANE000004">Anexo IV, da Lei nº 10.801 de 15 de julho de 2022</a>, que passa a vigorar da seguinte forma:
+</p>
+
+<h2 class="capitulo2">
+	<p>“ANEXO IV</p>
+	<p>CARGOS DE ASSESSORAMENTO AMPLO DE PROVIMENTO EM COMISSÃO COM SEUS RESPECTIVOS SÍMBOLOS, QUANTITATIVOS E VALORES DE REMUNERAÇÃO”</p>
+</h2>
+
+<!--  
+*************************************************************
+--------------------------- INICIO DE TABELA -------------------
+**************************************************************--> 
+<div class="tabela">
+<table border="1" cellspacing="0" style="margin-left: auto; margin-right: auto; width: 700px;">
+	<tbody>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Centralizado">CARGO</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">SÍMBOLO</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">QUANTIDADE</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">REMUNERAÇÃO</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Centralizado">ASSESSOR ESPECIAL I</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">AE-1</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">17</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">10.343,92</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Centralizado">ASSESSOR ESPECIAL II</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">AE-2</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">116</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">5.861,54</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Centralizado">ASSESSOR ESPECIAL III</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">AE-3</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">128</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">4.689,22</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Centralizado">ASSESSOR ESPECIAL IV</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">AE-4</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">47</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">3.751,38</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Centralizado">ASSESSOR ESPECIAL V</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">AE-5</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">145</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">2.694,39</p>
+			</td>
+		</tr>
+	</tbody>
+</table>	
+</div>
+<!--  
+*************************************************************
+---------------------------  FINAL DE TABELA  -------------------
+**************************************************************--> 
+
+<p class="artigo" >
+<a id="ART000019"> </a>
+Art. 19. O <a href="../2022/lo_20220715_000010801.html#ART000024">§ 7º do artigo 24</a> e o <a href="../2022/lo_20220715_000010801.html#ART000036">§ 2º do artigo 36 da Lei nº 10.801, de 15 de julho de 2022</a>, passam a vigorar da seguinte forma:
+</p>
+
+	<p class="citacaosemitalico">
+		“Art.7º.................................................................
+	</p>
+
+	<p class="citacaosemitalico">
+		...................................................................………
+	</p>
+
+	<p class="citacaosemitalico">
+		§ 7º A verba de gabinete ou os valores dos cargos a que se refere o § 1º deste artigo serão reajustados, anualmente, na mesma data e nos mesmos índices de correção dos vencimentos dos servidores efetivos da Câmara Municipal de Goiânia.”
+	</p>
+
+	<p class="citacaosemitalico">
+		“Art. 36.....................…………………………………………
+	</p>		
+
+	<p class="citacaosemitalico">
+		….......…................................................................
+	</p>
+
+	<p class="citacaosemitalico">
+		§ 2º Em decorrência da disposição do <b>caput</b> deste artigo, o valor máximo da verba de gabinete destinado à nomeação de assessores parlamentares de que trata § 5º do art. 24 desta Lei será de R$ 99.609,41 (noventa e nove mil, seiscentos e nove reais e quarenta e um centavos) mensais por gabinete parlamentar.”
+	</p>
+
+<p class="artigo" >
+<a id="ART000020"> </a>
+Art. 20. Ficam alteradas as descrições dos cargos de Técnico em Segurança do Trabalho e Assistente Social, previstas no 
+<a href="../2022/lo_20220715_000010802.html#ANE000003">Anexo III da Lei nº 10.802, de 15 de julho de 2022</a>, que passa a vigorar com a seguinte redação:
+</p>
+
+<h2 class="capitulo2">
+	<p>“ANEXO III</p>
+	<p>DESCRIÇÃO DE CARGOS DO QUADRO DE PESSOAL PERMANENTE DA CÂMARA MUNICIPAL DE GOIÂNIA”</p>
+</h2>
+
+<!--  
+*************************************************************
+--------------------------- INICIO DE TABELA -------------------
+**************************************************************--> 
+<div class="tabela">
+	<table border="1" cellspacing="0" style="margin-left:auto;margin-right:auto;width:700px;">
+	<tbody>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Centralizado">GRUPO OCUPACIONAL: NÍVEL MÉDIO</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Centralizado">CARGO</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">CARGA HORÁRIA SEMANAL</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">QUANT</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Centralizado">Técnico em Segurança do Trabalho</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">30</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">02</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Centralizado">FORMAÇÃO E REQUISITOS DE INVESTIDURA</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Justificado">· Ensino médio profissionalizante na área ou ensino médio completo acrescido de curso técnico na área;</p>
+
+			<p class="Tabela_Texto_Justificado">· Registro profissional no órgão competente;<br>
+			· Habilidade específica a ser verificada por intermédio de prova objetiva.</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Centralizado">DESCRIÇÃO SUMÁRIA</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Justificado">Exercer atividade de nível médio, relacionada à execução de tarefas que envolvam a prevenção de acidentes e a promoção de segurança no ambiente de trabalho.</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Centralizado">ATRIBUIÇÕES</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Justificado" align="justify">· Participar da elaboração e da implementação da Política de Saúde e Segurança do Servidor da Câmara Municipal de Goiânia, bem como promover campanhas internas de prevenção de acidentes do trabalho;</p>
+
+			<p class="Tabela_Texto_Justificado">· Planejar, elaborar, executar e manter o Programa de Gerenciamento de Riscos (PGR) do servidor da Câmara Municipal de Goiânia, ou documento que vier a substituí-lo, de acordo com a legislação vigente, que trata da prevenção de acidentes e a promoção de segurança no ambiente de trabalho;</p>
+
+			<p class="Tabela_Texto_Justificado">· Orientar e assessorar os diversos órgãos da Câmara Municipal de Goiânia em assuntos relacionados à prevenção de acidentes e a promoção de segurança no ambiente de trabalho, bem como elaborar e propor normas e regulamentos internos de segurança do trabalho;</p>
+
+			<p class="Tabela_Texto_Justificado">· Inspecionar áreas e equipamentos dos órgãos, quanto à segurança do trabalho;<br>
+			· Enviar relatórios periódicos aos diversos setores, comunicando a existência de riscos, a ocorrência de acidentes e as medidas aconselháveis para a prevenção de acidentes no trabalho;</p>
+
+			<p class="Tabela_Texto_Justificado">· Indicar o uso de equipamentos de segurança, inclusive os equipamentos de&nbsp;proteção individual (EPI), verificando sua qualidade e seu funcionamento, bem como inspecionando a sua utilização;</p>
+
+			<p class="Tabela_Texto_Justificado">· Estabelecer, em conjunto com o órgão de suprimento, os níveis de estoque de materiais e equipamentos de segurança e supervisionar sua &nbsp;aquisição, distribuição e manutenção;<br>
+			·&nbsp;Promover a manutenção rotineira, distribuição, instalação e controle dos equipamentos contra incêndios;<br>
+			·&nbsp;Analisar acidentes, investigar as causas e propor medidas preventivas e corretivas;<br>
+			·&nbsp;Informar dados relativos ao Programa de Gerenciamento de Riscos (PGR), ou documento que vier a substituí-lo, de acordo com a legislação vigente, que contribuam para a elaboração do Programa de Controle Médico de Saúde Ocupacional (PCMSO) e do Programa de Qualidade de Vida (PQV);<br>
+			·&nbsp;Acompanhar a legislação pertinente à segurança e medicina do trabalho, observando as condições de trabalho;<br>
+			·&nbsp;Prover informações a partir de relatórios, de forma a subsidiar o Laudo técnico de Periculosidade ou Insalubridade emitido pelo Médico do Trabalho;<br>
+			·&nbsp;Auxiliar na elaboração de relatórios de atividades e comunicados aos setores, manter cadastro e análise de estatística dos acidentes, a fim de orientar a prevenção e calcular custos;<br>
+			·&nbsp;Executar outras tarefas, correlatas às elencadas e pertinentes às competências do SESMT-CMG;<br>
+			· Acompanhar e dar suporte à Comissão Interna de Prevenção de Acidentes - CIPA;<br>
+			·&nbsp;Realizar trabalhos que exijam conhecimentos básicos de informática, inclusive digitação;<br>
+			·&nbsp;Realizar outras atividades inerentes à área de atuação e &nbsp;à &nbsp;competência &nbsp;da unidade onde for lotado.</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+<!--  
+*************************************************************
+---------------------------  FINAL DE TABELA  -------------------
+**************************************************************--> 
+
+
+	<p class="comentario2">
+		….......…................................................................
+	</p>
+
+<h2 class="capitulo2">
+	<p>“ANEXO III</p>
+	<p>DESCRIÇÃO DE CARGOS DO QUADRO DE PESSOAL PERMANENTE DA CÂMARA MUNICIPAL DE GOIÂNIA”</p>
+</h2>
+
+<!--  
+*************************************************************
+--------------------------- INICIO DE TABELA -------------------
+**************************************************************--> 
+<div class="tabela">
+	<table border="1" cellspacing="0" style="margin-left:auto;margin-right:auto;width:700px;">
+	<tbody>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Centralizado">GRUPO OCUPACIONAL: NÍVEL SUPERIOR</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Centralizado">CARGO</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">CARGA HORÁRIA SEMANAL</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">QUANT</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<p class="Tabela_Texto_Centralizado">Assistente Social</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">30</p>
+			</td>
+			<td>
+			<p class="Tabela_Texto_Centralizado">03</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Centralizado">FORMAÇÃO E REQUISITOS DE INVESTIDURA</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Justificado">· Diploma de conclusão de curso de nível superior em Serviço Social, devidamente registrado e fornecido por instituição de nível superior reconhecida pelo Ministério da Educação (MEC);</p>
+
+			<p class="Tabela_Texto_Justificado">· Registro no Conselho Regional da Categoria;</p>
+
+			<p class="Tabela_Texto_Justificado">· Habilidades profissionais específicas a serem verificadas mediante prova objetiva.</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Centralizado">DESCRIÇÃO SUMÁRIA</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Justificado">· Exercer atividades de nível superior, de natureza técnica, relacionada ao planejamento, à organização, à coordenação, à supervisão e à execução de tarefas atinentes à função de Assistente Social.</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Centralizado">ATRIBUIÇÕES</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+			<p class="Tabela_Texto_Justificado">· Assessorar gestão de benefícios e/ou vantagens garantidas aos servidores da Câmara Municipal de Goiânia;</p>
+
+			<p class="Tabela_Texto_Justificado">· Elaborar políticas, diretrizes, programas sociais, projetos, pareceres, informativos e relatórios;</p>
+
+			<p class="Tabela_Texto_Justificado">· Prestar atendimento e orientação social aos servidores, bem como o fazer o acompanhamento sócio-funcional e familiar dos mesmos;</p>
+
+			<p class="Tabela_Texto_Justificado">· Prestar assistência nas situações de readaptação e de reabilitação funcional;<br>
+			· Participar de atividades internas e externas relacionadas à prevenção das doenças e à promoção da saúde e do bem-estar social;</p>
+
+			<p class="Tabela_Texto_Justificado">· Realizar estudos e pesquisas sobre as necessidades, condições ou situações sociais que interferem no desenvolvimento sócio-funcional dos servidores;</p>
+
+			<p class="Tabela_Texto_Justificado">· Fornecer à Mesa Diretora subsídios para o planejamento, a administração e o desenvolvimento dos recursos humanos da Câmara Municipal de Goiânia;</p>
+
+			<p class="Tabela_Texto_Justificado">· Prestar assessoramento e consultoria, à Diretoria Legislativa e comissões temáticas;</p>
+
+			<p class="Tabela_Texto_Justificado">· Prestar consultoria teórica e fundamentação técnica que auxilie a atuação parlamentar, com levantamento de dados para análise de matérias que forem encaminhadas às comissões, nas audiências públicas, seminários e outras atividades com o mesmo fim;</p>
+
+			<p class="Tabela_Texto_Justificado">· Prestar assessoramento e suporte técnico na realização de audiências públicas, de seminários legislativos, de fóruns técnicos e ciclos de debates;</p>
+
+			<p class="Tabela_Texto_Justificado">· Atuar em conjunto com a Procuradoria Jurídica e demais órgãos da Casa visando ao acerto das proposições legislativas que tramitam nas comissões;</p>
+
+			<p class="Tabela_Texto_Justificado">· Representar a Câmara Municipal de Goiânia, quando solicitado, junto a instituições e órgãos de outros poderes e Ministério Público;</p>
+
+			<p class="Tabela_Texto_Justificado">· Elaborar, coordenar, executar e avaliar planos, programas e projetos que sejam do âmbito de atuação do Serviço Social com participação da sociedade civil;</p>
+
+			<p class="Tabela_Texto_Justificado">· Realizar vistorias, perícias técnicas para emissão de laudos e pareceres sobre a&nbsp;matéria de Serviço Social;</p>
+
+			<p class="Tabela_Texto_Justificado">· Capacitar, avaliar e supervisionar estagiários de Serviço Social;<br>
+			· Realizar trabalhos que exijam conhecimentos básicos de informática, inclusive digitação;&nbsp;<br>
+			· Realizar outras atividades inerentes à área de atuação e à competência da unidade onde for lotado.”</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+<!--  
+*************************************************************
+---------------------------  FINAL DE TABELA  -------------------
+**************************************************************--> 
+
+
+	<p class="comentario2">
+		….......…................................................................
+	</p>
+
+<p class="artigo" >
+<a id="ART000021"> </a>
+Art. 21. Esta Lei entra em vigor na data de sua publicação.
+</p>
+
+<!--  
+*************************************************************
+---------------------------FECHO DA LEI ------------------------------
+**************************************************************--> 				
+<p class="fecho2">
+Goiânia, 20 de dezembro de 2023.
+</p>
+
+<!--  
+*************************************************************
+--------------------------- ASSINATURA ------------------------------
+**************************************************************-->
+
+<div class="assinaturaprefeitosemnegrito" >
+<p>ROGÉRIO CRUZ</p>
+<p>Prefeito de Goiânia 
+</p>
+</div>
+
+<!--  
+*************************************************************
+------------------------- AUTORIA DO PROJETO DE LEI ------------------------
+**************************************************************-->
+
+<div class="autoriadoprojeto" >
+<p>Projeto de lei de autoria do Poder Executivo.</p>
+</div>
+
+<!--  
+*************************************************************
+------------------------- PUBLICAÇÃO NO DOM ------------------------
+**************************************************************-->
+
+<p class="diariooficial">
+Este texto não substitui o publicado no 
+<a target="_blank" href="https://www.goiania.go.gov.br/Download/legislacao/diariooficial/2023/do_20231220_000008191.pdf">
+DOM 8191 de 20/12/2023.</a>
+</p>
+
+
+</div>
+
+
+<!--  
+*************************************************************
+------------------------  PROMULGAÇÃO DE VETO ------------------------------
+**************************************************************-->
+<a id="PROMULGACAO"> </a>
+
+<!--- Quebra de página na impressão do HTML ------->
+<div style="page-break-after: always; margin-top: 100px"></div>
+
+
+<!--  
+*************************************************************
+---------------------- BRASÃO --------------------------
+**************************************************************-->  
+
+<div class="brasao">
+	<img src="../web/brasao_sei.png" alt="Brasão da Prefeitura de Goiânia">
+	<p>Prefeitura de Goiânia</p>
+	<p class="brasao">Chefia da Casa Civil</p>
+	
+</div>
+
+<!--  
+*************************************************************
+---------------------- EPÍGRAFE --------------------------
+**************************************************************--> 
+
+<h3 class="lei">﻿LEI  Nº 11.108, DE 20 DE DEZEMBRO DE 2023</h3>
+
+<!--  
+*************************************************************
+---------------------- EMENTA DA LEI --------------------------
+**************************************************************--> 
+
+<table width=100%>
+ <tr width=100% >
+	<td width=50%>
+
+	</td>
+	<td width=50%>
+	
+		<p class="ementasemitalico">
+        Concede a revisão geral anual da remuneração aos servidores públicos municipais, referente ao ano de 2023, na forma que especifica. 
+		<p>
+
+	</td>
+	
+ </tr>  
+ 
+</table>
+
+<!--  
+*************************************************************
+--------------------- PREÂMBULO ------------------------------
+**************************************************************--> 
+
+<p class="fecho2">
+<b>O PODER LEGISLATIVO</b> aprova e eu, <b>PRESIDENTE DA CÂMARA MUNICIPAL DE GOIÂNIA</b>, promulgo a seguinte lei: 
+</h3>
+
+<!--  
+*************************************************************
+--------------------- CORPO DA LEI ------------------------------
+**************************************************************--> 
+
+	<p class="artigo" >
+	(…)
+	</p>
+	
+	<p class="artigo" >
+	Art. 3º........................................................
+	</p>
+	
+	
+	<p class="artigo" >
+	................................................................ 
+	</p>
+	
+	<p class="artigo" >
+	XI - <a href="../2018/lc_20181030_000000313.html">Lei Complementar nº 313, de 30 de outubro de 2018</a>;
+	</p>
+	
+	<p class="artigo" >
+	XIV - <a href="../2011/lo_20111229_000009129.html">Lei nº 9.129, de 29 de dezembro de 2011</a>; e 
+	</p>
+	
+	<p class="artigo" >
+	XV - <a href="../2011/lc_20110124_000000212.html">Lei Complementar nº 212, de 24 de janeiro de 2011</a>. 
+	</p>
+	
+	<p class="artigo" >
+	(…)
+	</p>
+	
+	<p class="artigo" >
+	Art. 9º Os efeitos financeiros desta Lei retroagem a 1º de maio de 2023. 
+	&emsp;<a class="link" onclick="consultaADI_TJGO()" >(Declarado inconstitucional por decisão de mérito - Vide ADI nº 5852628-79.)</a>
+	</p>
+	
+	<p class="artigo" >
+	(…)
+	</p>
+	
+	<p class="artigo" >
+	Art. 11. A revisão geral anual da remuneração percentual de 4,18% (quatro vírgula dezoito por cento) também fica concedida aos trabalhadores da Companhia de Urbanização de Goiânia - COMURG. 
+	</p>
+	
+	<p class="artigo" >
+	Art. 12. As leis dispostas no art. 3º que percebem regulamentação de auxílio-alimentação também perceberão revisão geral anual no percentual de 4,18% (quatro vírgula dezoito por cento) no valor desse auxílio. 
+	</p>
+	
+	<p class="artigo" >
+	(…)
+	</p>
+	
+<!--  
+*************************************************************
+---------------------------FECHO DA LEI ------------------------------
+**************************************************************--> 				
+
+<p class="fecho2">
+<b>CÂMARA MUNICIPAL DE GOIÂNIA</b>, 06 de agosto de 2024.
+</p>
+
+<!--  
+*************************************************************
+--------------------------- ASSINATURA ------------------------------
+**************************************************************-->
+
+<div class="assinaturaprefeitosemnegrito" >
+<p> ROMÁRIO POLICARPO </p>
+<p> Presidente da Câmara Municipal de Goiânia </p>
+</div>
+
+<!--  
+*************************************************************
+------------------------- PUBLICAÇÃO NO DOM ------------------------
+**************************************************************-->
+
+<p class="diariooficial">
+    Este texto não substitui o publicado no 
+	<a target="_blank" href="https://www.goiania.go.gov.br/Download/legislacao/diariooficial/2024/do_20240814_000008354.pdf">
+	DOM 8354 de 14/08/2024.
+	</a>
+</p>
+
+</html>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8d7ec16f5090428486d4568efe8ca4fc","r":1,"spa":2}' crossorigin="anonymous"></script>

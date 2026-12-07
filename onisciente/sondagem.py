@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import inspect
+import dataclasses
 import json
 import time
 import re
@@ -32,10 +33,14 @@ PASTA = RAIZ / "relatorios" / "onisciente" / "sondagem"
 LIMITE = 600_000
 LIMITE_GRANDE = 6_000_000   # a MSC vem em páginas de milhares de linhas: guarda a página inteira
 GRANDES = {"msc", "pncp_detalhe", "pncp_dados", "d2_transweb",   # d2_transweb: a exportação CSV do mês (1,5 MB)
-           "d1_fns", "d1_tcm"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
+           "d1_fns", "d1_tcm", "g_folha2", "g_folha4", "g_folha5", "g_folha6", "g_folha7", "g_folha8", "g_loa", "p_compras_docs", "g_sumario", "f_tcu2", "h_ideb"}   # Frente D1 (rodada 11): a página de 1000 ordens do FNS (691 KB) e o CSV do TCM-GO
 DADOS = "https://dadosabertos.compras.gov.br/"
 # Cabeçalhos que a própria página manda a um serviço (pelo começo do endereço).
-CABECALHOS = {"https://virtual.tcmgo.tc.br/jurisprudencia/api/": {"X-Cliente": "portal"}}
+CABECALHOS = {"https://virtual.tcmgo.tc.br/jurisprudencia/api/": {"X-Cliente": "portal"},
+              # A lista de inidôneos do TCU: a página manda POST com corpo JSON (pacote index-BYlpM_Uj.js).
+              "https://certidoes.apps.tcu.gov.br/api/": {"Content-Type": "application/json",
+                                                        "Accept": "application/json, text/plain, */*",
+                                                        "Referer": "https://certidoes.apps.tcu.gov.br/lista-inidoneos"}}
 
 OLINDA = "https://www.fnde.gov.br/olinda-ide/servico/"
 CANDIDATOS: dict[str, list[str]] = {
@@ -425,6 +430,179 @@ CANDIDATOS: dict[str, list[str]] = {
         "https://www10.goiania.go.gov.br/transweb/PerguntasFrequentes.aspx",
     ],
     "e_folha": ["https://www.goiania.go.gov.br/sing_transparencia/folha-de-pagamento-dados-gerais/"],
+    # Bloco 1 da lista do que falta (03/12): a folha por servidor. A página da Prefeitura só redireciona para o
+    # portal da BSIT (JSF); o navegador da sessão não alcançou o portal em 03/12 (erro de conexão no upstream).
+    "g_folha": [
+        # O https do portal tem o certificado vencido (sondagem de 03/12); o http responde. Uma leitura só da
+        # página (a sessão e o ViewState j_id1) e então a consulta, como o botão Consultar: o Fundo Municipal de
+        # Assistência Social (folha, código 56) e o Gabinete, no mês 10/2026, pela via AJAX e pela comum.
+        "http://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
+    ] + [
+        ("http://goiania.bsit-br.com.br/portal/employee-general-data-simplified.jsf",
+         {"employeeGeneralDataForm": "employeeGeneralDataForm", "employeeGeneralDataForm:institutions": orgao,
+          "employeeGeneralDataForm:reference": "10/2026", "javax.faces.ViewState": "j_id1",
+          "employeeGeneralDataForm:employeeTransparencyFind": "employeeGeneralDataForm:employeeTransparencyFind",
+          **({"AJAXREQUEST": "_viewRoot"} if ajax else {})})
+        for orgao in ("28", "1") for ajax in (True, False)
+    ],
+    # A página "simplificada" da BSIT só traz o total por vínculo do órgão (sondagem de 03/12). O portal por
+    # http e a lista de páginas de transparência da Prefeitura (WordPress, tipo sing_transparencia) para achar a
+    # página por servidor, se houver.
+    "g_rh": [
+        "http://goiania.bsit-br.com.br/portal/",
+        "http://goiania.bsit-br.com.br/portal/index.jsf",
+        "http://goiania.bsit-br.com.br/portal/employee-general-data.jsf",
+        "http://goiania.bsit-br.com.br/portal/employee.jsf",
+        "https://www.goiania.go.gov.br/wp-json/wp/v2/types",
+        "https://www.goiania.go.gov.br/wp-json/wp/v2/sing_transparencia?per_page=100&_fields=link,title",
+        "https://www.goiania.go.gov.br/wp-json/wp/v2/sing_transparencia?per_page=100&page=2&_fields=link,title",
+        "https://www.goiania.go.gov.br/wp-json/wp/v2/search?search=servidor&per_page=50",
+        "https://www.goiania.go.gov.br/wp-json/wp/v2/search?search=remunera%C3%A7%C3%A3o&per_page=50",
+        "https://www.goiania.go.gov.br/wp-json/wp/v2/search?search=jeton&per_page=50",
+    ],
+    # A lista de páginas da Prefeitura tem "Folha de Pagamento Detalhada" (relacao-de-servidores) e "Padrão
+    # Remuneratório"; a página não simplificada da BSIT tem um formulário de baixar o arquivo analítico depois
+    # da consulta. A sessão nova começa no ViewState j_id1.
+    # A "Folha de Pagamento Detalhada" da Prefeitura redireciona para esta página da BSIT (sondagem de 03/12).
+    "g_folha3": ["http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+                 "http://goiania.bsit-br.com.br/portal/employee-transparency.jsf"],
+    # A consulta da folha por servidor (matrícula, nome, cargo, lotação, admissão, proventos, descontos, líquido)
+    # e o botão Gerar CSV, que prepara o arquivo e o entrega pelo link escondido downloadAnalyticFile. Jeton é
+    # cargo (9998 - JETON, código 346) e tipo de admissão (13).
+    "g_folha4": ["http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf"] + [
+        ("http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+         {"employeeSearchForm": "employeeSearchForm", "employeeSearchForm:institutions": orgao,
+          "employeeSearchForm:reference": "10/2026", "employeeSearchForm:registration": "",
+          "employeeSearchForm:payrollTypeId": "1", "employeeSearchForm:name": "",
+          "employeeSearchForm:position": cargo, "employeeSearchForm:admissionType": "",
+          "employeeSearchForm:generateFile": gerar, "javax.faces.ViewState": "j_id1",
+          **({"AJAXREQUEST": "_viewRoot", botao: botao} if botao else
+             {"employeeSearchForm:downloadAnalyticFile": "employeeSearchForm:downloadAnalyticFile"})})
+        for orgao, cargo, botao, gerar in (
+            ("1", "", "employeeSearchForm:employeeTransparencyFind", "false"),
+            ("5", "346", "employeeSearchForm:employeeTransparencyFind", "false"),
+            ("1", "", "employeeSearchForm:generateCSV", "false"),
+            ("1", "", "", "true"),
+        )
+    ],
+    # O botão Gerar XLS (generateSummaryXLS) é envio comum do formulário: a planilha da consulta inteira, sem
+    # as páginas de dez. O jeton no Fundo Municipal de Assistência Social, na Educação e na Cultura.
+    "g_folha5": ["http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf"] + [
+        ("http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+         {"employeeSearchForm": "employeeSearchForm", "employeeSearchForm:institutions": orgao,
+          "employeeSearchForm:reference": "10/2026", "employeeSearchForm:registration": "",
+          "employeeSearchForm:payrollTypeId": "1", "employeeSearchForm:name": "",
+          "employeeSearchForm:position": "", "employeeSearchForm:admissionType": tipo,
+          "employeeSearchForm:generateFile": "false", "javax.faces.ViewState": "j_id1",
+          **({"AJAXREQUEST": "_viewRoot", botao: botao} if "Find" in botao else {botao: botao})})
+        for orgao, tipo, botao in (
+            ("1", "", "employeeSearchForm:employeeTransparencyFind"),
+            ("1", "", "employeeSearchForm:generateSummaryXLS"),
+            ("43", "13", "employeeSearchForm:employeeTransparencyFind"),
+            ("6", "13", "employeeSearchForm:employeeTransparencyFind"),
+            ("7", "13", "employeeSearchForm:employeeTransparencyFind"),
+            ("5", "13", "employeeSearchForm:employeeTransparencyFind"),
+        )
+    ],
+    # A planilha (Gerar XLS) da folha inteira de um órgão num mês: o tamanho na Educação e na Saúde, se o portal
+    # guarda janeiro de 2024, todas as folhas de uma vez (tipo vazio) e o jeton da Cultura.
+    "g_folha6": ["http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf"] + [
+        ("http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+         {"employeeSearchForm": "employeeSearchForm", "employeeSearchForm:institutions": orgao,
+          "employeeSearchForm:reference": ref, "employeeSearchForm:registration": "",
+          "employeeSearchForm:payrollTypeId": folha, "employeeSearchForm:name": "",
+          "employeeSearchForm:position": "", "employeeSearchForm:admissionType": tipo,
+          "employeeSearchForm:generateFile": "false", "javax.faces.ViewState": "j_id1",
+          "employeeSearchForm:generateSummaryXLS": "employeeSearchForm:generateSummaryXLS"})
+        for orgao, ref, folha, tipo in (
+            ("6", "10/2026", "1", ""),
+            ("8", "10/2026", "1", ""),
+            ("1", "01/2024", "1", ""),
+            ("1", "12/2025", "", ""),
+            ("7", "10/2026", "1", "13"),
+        )
+    ],
+    # Conferências da folha (bloco 1): a folha mensal da Educação (órgão 120, código 1002) para o piso do
+    # magistério, e os jetons (tipo de admissão 13) da Mobilidade, Engenharia de Trânsito, Finanças, Fazenda e
+    # Prefeitura para achar a JARI e o CADEP da regra JETON.
+    "g_folha7": ["http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf"] + [
+        ("http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+         {"employeeSearchForm": "employeeSearchForm", "employeeSearchForm:institutions": orgao,
+          "employeeSearchForm:reference": ref, "employeeSearchForm:registration": "",
+          "employeeSearchForm:payrollTypeId": folha, "employeeSearchForm:name": "",
+          "employeeSearchForm:position": "", "employeeSearchForm:admissionType": tipo,
+          "employeeSearchForm:generateFile": "false", "javax.faces.ViewState": "j_id1",
+          "employeeSearchForm:generateSummaryXLS": "employeeSearchForm:generateSummaryXLS"})
+        for orgao, ref, folha, tipo in (
+            ("120", "10/2026", "1", ""),
+            ("21", "10/2026", "1", "13"),
+            ("111", "10/2026", "1", "13"),
+            ("5", "10/2026", "1", "13"),
+            ("110", "10/2026", "1", "13"),
+            ("66", "10/2026", "1", "13"),
+        )
+    ],
+    # A Educação (1002) veio vazia em 10/2026: os professores podem estar no FUNDEB (53) ou no FMDE (55).
+    "g_folha8": ["http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf"] + [
+        ("http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+         {"employeeSearchForm": "employeeSearchForm", "employeeSearchForm:institutions": orgao,
+          "employeeSearchForm:reference": ref, "employeeSearchForm:registration": "",
+          "employeeSearchForm:payrollTypeId": "1", "employeeSearchForm:name": "",
+          "employeeSearchForm:position": "", "employeeSearchForm:admissionType": "",
+          "employeeSearchForm:generateFile": "false", "javax.faces.ViewState": "j_id1",
+          "employeeSearchForm:generateSummaryXLS": "employeeSearchForm:generateSummaryXLS"})
+        for orgao, ref in (("25", "10/2026"), ("27", "10/2026"), ("120", "03/2025"))
+    ],
+    # Lacuna L4 (equivalência de fontes): a LOA de 2026 de Goiânia, para ver se o quadro de detalhamento traz a
+    # fonte antiga de três dígitos ao lado da destinação nova da STN.
+    # Lacuna L7 (bloco 3): a lista de documentos de cada contratação no PNCP (edital, termo de referência,
+    # estudo técnico, aviso de contratação direta) e um documento baixado, para o motor dos documentos da compra.
+    # Lacuna L19 (bloco 4): o relatório do controle interno (Controladoria Geral do Município) e o que a página dela
+    # publica, para o motor do controle interno.
+    "g_cgm": [
+        "https://www.goiania.go.gov.br/secretaria/controladoria-geral-do-municipio/",
+        "https://www.goiania.go.gov.br/sing_transparencia/",
+        "https://www.goiania.go.gov.br/sing_transparencia/prestacao-de-contas/",
+        "https://www.goiania.go.gov.br/sing_transparencia/controle-interno/",
+        "https://www10.goiania.go.gov.br/transweb/Portal_Contabilidade.aspx",
+        "https://www.goiania.go.gov.br/controladoria/",
+        "https://www.goiania.go.gov.br/secretaria/controladoria-geral-do-municipio/diretoria-de-administracao-e-financas-2/",
+    ],
+    "g_balanco": ["https://www10.goiania.go.gov.br/transweb/Portal_Contabilidade.aspx"],
+    # L19: o sumário e a nota explicativa do Balanço Geral de 2024 e 2025 (o relatório do controle interno
+    # não aparece entre os 21 documentos de cada ano; o sumário diz se ele integra a prestação de contas).
+    "g_sumario": ["https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8319856.pdf", "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8319889.pdf",
+                  "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877777.pdf", "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877800.pdf"],
+    # Os três contratos do PNCP que ainda têm ***.NNN.NNN-** depois da releitura de 03/12/2026: a máscara é
+    # da fonte (o PNCP publica assim) ou do sistema? A resposta da própria API decide (P-01).
+    "p_mascara": ["https://pncp.gov.br/api/pncp/v1/orgaos/04973965000111/contratos/2024/1", "https://pncp.gov.br/api/pncp/v1/orgaos/04973965000111/contratos/2023/1", "https://pncp.gov.br/api/pncp/v1/orgaos/04973965000111/contratos/2023/16"],
+    "p_compras_docs": [
+        "https://pncp.gov.br/api/pncp/v1/orgaos/02371916000183/compras/2026/49/arquivos",
+        "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2026/10/arquivos",
+        "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2025/13/arquivos",
+        "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2024/10/arquivos",
+        "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/compras/2025/13/arquivos/1",
+        "https://pncp.gov.br/api/pncp/v1/orgaos/02371916000183/compras/2026/49/arquivos/1",
+    ],
+    "g_loa": [
+        "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260109_000011590.html",
+    ],
+    "g_folha2": [
+        "https://www.goiania.go.gov.br/sing_transparencia/relacao-de-servidores/",
+        "https://www.goiania.go.gov.br/sing_transparencia/padrao-remuneratorio/",
+        "http://goiania.bsit-br.com.br/portal/employee-general-data.jsf",
+        ("http://goiania.bsit-br.com.br/portal/employee-general-data.jsf",
+         {"employeeGeneralDataForm": "employeeGeneralDataForm", "employeeGeneralDataForm:institutions": "28",
+          "employeeGeneralDataForm:reference": "10/2026", "javax.faces.ViewState": "j_id1",
+          "employeeGeneralDataForm:employeeTransparencyFind": "employeeGeneralDataForm:employeeTransparencyFind",
+          "AJAXREQUEST": "_viewRoot"}),
+        ("http://goiania.bsit-br.com.br/portal/employee-general-data.jsf",
+         {"downloadTMForm": "downloadTMForm", "downloadTMForm:generateFile": "true", "javax.faces.ViewState": "j_id1",
+          "downloadTMForm:downloadAnalyticFile": "downloadTMForm:downloadAnalyticFile"}),
+        ("http://goiania.bsit-br.com.br/portal/employee-general-data.jsf",
+         {"downloadTMForm": "downloadTMForm", "downloadTMForm:generateFile": "true", "javax.faces.ViewState": "j_id1",
+          "downloadTMForm:downloadAnalyticWindow": "downloadTMForm:downloadAnalyticWindow"}),
+    ],
     "e_legislacao": [
         "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/lo_20251022_000011510.html",
         "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260109_000011589.html",
@@ -480,12 +658,83 @@ CANDIDATOS: dict[str, list[str]] = {
         "https://portaldatransparencia.gov.br/download-de-dados/cepim/20261126",
         "https://portaldatransparencia.gov.br/download-de-dados/cepim/20261125",
     ],
+    # Bloco 5 (L14, 03/12/2026): a lista de inidôneos do TCU é uma página React; a API com paginação respondeu 405 ao
+    # GET. O pacote de scripts da página diz o método e o corpo que ela usa.
+    "f_tcu2": [
+        "https://certidoes.apps.tcu.gov.br/assets/index-BYlpM_Uj.js",
+        "https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos",
+        "https://sites.tcu.gov.br/dados-abertos/inidoneos-irregulares/",
+    ],
+    # O pacote da página mostrou o pedido: POST com corpo JSON (o filtro; vazio = todos), a paginação na query
+    # (paginaAtual a partir de 1) e a exportação CSV com tamanhoPagina 50000.
+    "f_tcu3": [
+        ("https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos-com-paginacao?paginaAtual=1&tamanhoPagina=5", "{}"),
+        ("https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos/exportar-para-csv?paginaAtual=1&tamanhoPagina=50000", "{}"),
+    ],
     "f_tcu": [
         "https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos-com-paginacao",
         "https://certidoes.apps.tcu.gov.br/api/publico/responsaveis-inidoneos-com-paginacao?pagina=0"
         "&tamanhoPagina=50",
         "https://certidoes.apps.tcu.gov.br/lista-inidoneos",
         "https://contas.tcu.gov.br/ords/condenacao/consulta/inidoneos",
+    ],
+    # Bloco 6 das lacunas (pedido do titular "Seguir a ordem toda", 03/12/2026): o IPCA mês a mês por
+    # duas vias (IBGE e Banco Central), o texto inteiro das quatro leis de revisão geral e o índice do
+    # Sileg à procura da Lei Orgânica (L20); as páginas do IDEB, do IGD e do Radar (L16, L21, L23).
+    "h_bloco6": [
+        "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/202201-202611",
+        "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/-60/variaveis/63?localidades=N1[all]",
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2022"
+        "&dataFinal=30/11/2026",
+        "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2023/lo_20231220_000011108.html",
+        "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2024/lo_20240917_000011248.html",
+        "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/lo_20250919_000011479.html",
+        "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260713_000011668.html",
+        "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*_1990*&rows=50&fl=id&wt=json&sort=id%20asc",
+        "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=attr_content:%22Lei%20Org%C3%A2nica%20do%20"
+        "Munic%C3%ADpio%20de%20Goi%C3%A2nia%22%20AND%20attr_content:%22promulga%22&rows=50&fl=id&wt=json",
+        "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*lom*%20OR%20id:*lorg*%20OR%20id:*le_*"
+        "&rows=50&fl=id&wt=json",
+        "https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados",
+        "https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia/gestao-do-programa/igd",
+        "https://radardatransparencia.atricon.org.br/wp-json/wp/v2/pages?per_page=50&_fields=id,slug,link,content",
+    ],
+    # Segunda volta do bloco 6: a data-base do Executivo (LC 335/2021, art. 78, citado pelas quatro leis de
+    # revisão), a Lei Orgânica no índice do Sileg pela data de promulgação e a página dos resultados do IDEB.
+    "h_bloco6b": [
+        "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2021/lc_20210101_000000335.html",
+        "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*_199004*&rows=100&fl=id&wt=json&sort=id%20asc",
+        "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:*_1990*&rows=100&start=50&fl=id&wt=json"
+        "&sort=id%20asc",
+        "https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados/2005-2025",
+    ],
+    # A Lei Orgânica foi promulgada em 04/04/1990: o índice do Sileg tem o Diário Oficial desse dia
+    # (do_19900404_000000929.pdf). O texto indexado dele e o arquivo no Sileg (L20).
+    # O Querido Diário redireciona a API para api.queridodiario.org.br (visto no Chrome em 06/12/2026).
+    "qd_novo": [
+        "https://api.queridodiario.org.br/gazettes?territory_ids=5208707&published_since=2025-03-01"
+        "&published_until=2025-03-31&size=100",
+        "https://queridodiario.ok.org.br/api/gazettes?territory_ids=5208707&published_since=2025-03-01"
+        "&published_until=2025-03-31&size=5",
+    ],
+    "h_lom": [
+        "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:%22do_19900404_000000929.pdf%22"
+        "&fl=id,attr_content&wt=json",
+        "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:%22do_19900430_000000930.pdf%22"
+        "&fl=id,attr_content&wt=json",
+        "http://sileg.goiania.go.gov.br/geral/do_19900404_000000929.pdf",
+    ],
+    # O IDEB por município (anos iniciais e finais), os arquivos que a página de resultados do INEP lista (L21).
+    "h_ideb": [
+        "https://download.inep.gov.br/ideb/resultados/divulgacao_anos_iniciais_municipios_2025.zip",
+        "https://download.inep.gov.br/ideb/resultados/divulgacao_anos_finais_municipios_2025.zip",
+    ],
+    # O módulo TED do Transferegov voltou, mas plano_acao e termo_execucao recusaram o filtro cnpj_beneficiario
+    # com 400 na coleta de 03/12 (22h): o esquema do módulo (OpenAPI na raiz) diz o nome certo da coluna.
+    "h_ted": [
+        "https://api.transferegov.gestao.gov.br/ted/",
+        "https://api.transferegov.gestao.gov.br/ted/plano_acao?limit=2",
+        "https://api.transferegov.gestao.gov.br/ted/termo_execucao?limit=2",
     ],
 }
 
@@ -501,8 +750,8 @@ def _guardar(fonte: str, url: str, leitura, formulario: dict | None = None,
     PASTA.mkdir(parents=True, exist_ok=True)
     arq = PASTA / f"{fonte}__{_slug(url, formulario)}.txt"
     bruto = leitura.conteudo[:LIMITE_GRANDE if fonte in GRANDES else LIMITE]
-    if leitura.ok and bruto.startswith((b"%PDF", b"PK\x03\x04")):   # binário: os bytes como vieram, em base64
-        sufixo = ".pdf.b64" if bruto.startswith(b"%PDF") else ".zip.b64"
+    if leitura.ok and bruto.startswith((b"%PDF", b"PK\x03\x04", b"\xd0\xcf\x11\xe0")):   # binário: em base64
+        sufixo = {b"%P": ".pdf.b64", b"PK": ".zip.b64"}.get(bruto[:2], ".xls.b64")
         arq.with_suffix(sufixo).write_text(base64.b64encode(leitura.conteudo).decode())
     try:
         # Frente D1: o corpo da recusa também (a mensagem do 400/500 diz o parâmetro que falta).
@@ -582,10 +831,11 @@ def _seguir(fonte: str, url: str, leitura) -> list:
         return []
     texto = leitura.texto
     novos: list = []
-    if fonte in ("goiania", "fns2", "fnde2") or (fonte.startswith("d2_") and fonte != "d2_transweb_popup"):
+    if fonte in ("goiania", "fns2", "fnde2") or fonte in ("g_folha", "g_folha2") or \
+            (fonte.startswith("d2_") and fonte != "d2_transweb_popup"):
         # As páginas dos portais: os links internos (.aspx, scripts com os endereços da API).
         base = re.match(r"https?://[^/]+", url).group(0)
-        for href in re.findall(r"""(?:href|src)=["']([^"'#]+\.(?:aspx|js|php)[^"']*)["']""", texto, re.I):
+        for href in re.findall(r"""(?:href|src)=["']([^"'#]+\.(?:aspx|js|php|jsf|xhtml)[^"']*)["']""", texto, re.I):
             if fonte == "d2_transweb":
                 href = unescape(href)   # o link do EmpenhoPopUp traz "&amp;" no HTML; o pedido leva "&"
             if href.startswith("//"):
@@ -678,6 +928,56 @@ def _conversa_despesas(fonte: str, url: str, leitura, *, ler_=None, guardar=None
                 estado, ajax_da_pagina, _html, _lido = G.depois_da_resposta(estado, ajax_da_pagina, lida2.conteudo)
     enviar("c_exportar_csv", G.corpo_exportar(form, c, valores, "CSV", estado=estado), ajax=False)
     enviar("d_buscar_postback", G.corpo_buscar(form, c, valores, ajax=False), ajax=False)
+    return out
+
+
+def _conversa_contabilidade(fonte: str, url: str, leitura, *, ler_=None, guardar=None,
+                            anos: tuple[str, ...] = ("2026", "2025", "2024")) -> list[dict]:
+    """g_cgm, segunda rodada (lacuna L19, o relatório do controle interno): a Portal_Contabilidade.aspx
+    (a "Prestação de Contas (Balanço Geral)" do site da Prefeitura) só lista os documentos depois de
+    escolher o Grupo (o select dispara um OsAjax ``Change`` que enche o Ano) e o Ano, e de apertar
+    Pesquisar (outro OsAjax). Repete a conversa na mesma sessão para cada ano do escopo e guarda cada
+    resposta, para ver se o relatório do controle interno está entre os documentos do Balanço Geral."""
+    from .coletores import goiania_transweb as G
+    ler_ = ler_ or ler
+    guardar = guardar or _guardar
+    forms = [f for f in G.formularios(leitura.conteudo) if f.achar(["wtCboGrupo"])]
+    if not forms:
+        return []
+    form = forms[0]
+    grupo = form.achar(["wtCboGrupo"])
+    ano_campo = next((n for n in form.opcoes if n != grupo), None)
+    pesquisar = next((n for n, rot in form.botoes if "Pesquisar" in rot), None)
+    acao = urljoin(url, form.acao or url)
+    cab = G.cabecalhos_osajax(url)
+    out: list[dict] = []
+
+    def enviar(passo: str, corpo: dict):
+        destino = f"{acao}?_ts={int(time.time() * 1000)}"
+        extra = {"cabecalhos": cab} if _aceita(ler_, "cabecalhos") else {}
+        lida = ler_(destino, tempo=90, fonte=fonte, formulario=corpo, **extra)
+        reg = guardar(fonte, destino + "#" + passo, lida, corpo, **({"cabecalhos": cab} if _aceita(guardar, "cabecalhos") else {}))
+        reg["passo"] = passo
+        out.append(reg)
+        return lida
+
+    grupo_valor = next((v for v, t in form.opcoes.get(grupo, []) if "Balan" in t), "5")
+    corpo = form.envio_ajax({grupo: grupo_valor}, grupo, evento="Change")
+    lida = enviar("a_grupo_balanco", corpo)
+    if lida is None or not lida.ok:
+        return out
+    estado, ajax, html, lido = G.depois_da_resposta(G.estado_do_envio(corpo, form), list(form.ajax), lida.conteudo)
+    opcoes = re.findall(r'<option[^>]*value="([^"]*)"[^>]*>\s*([^<]*)<', html if isinstance(html, str) else
+                        html.decode("utf-8", "replace"))
+    escolhas = [(v, t.strip()) for v, t in opcoes if t.strip() in anos]
+    if not escolhas:
+        out.append({"fonte": fonte, "url": acao, "post": None, "ok": False, "http": None, "bytes": 0,
+                    "arquivo": "", "passo": "b_anos", "erro": f"nenhum ano do escopo nas opções: {opcoes[:20]}"})
+        return out
+    for valor, texto in escolhas:
+        base = dataclasses.replace(form, campos=dict(estado), ajax=ajax)
+        corpo = base.envio_ajax({grupo: grupo_valor, ano_campo: valor}, pesquisar)
+        enviar(f"c_pesquisar_{texto}", corpo)
     return out
 
 
@@ -866,6 +1166,9 @@ def sondar(fontes: list[str] | None = None) -> list[dict]:
             if fonte == "d2_transweb" and formulario is None and leitura.ok and \
                     url.split("?", 1)[0].endswith("/Portal_Despesas.aspx"):
                 resultado.extend(_conversa_despesas(fonte, url, leitura))
+            if fonte in ("g_cgm", "g_balanco") and formulario is None and leitura.ok and \
+                    url.split("?", 1)[0].endswith("/Portal_Contabilidade.aspx"):
+                resultado.extend(_conversa_contabilidade(fonte, url, leitura))
     nome = "indice.json" if not fontes else f"indice_{'_'.join(fontes)}.json"
     (PASTA / nome).write_text(json.dumps(
         {"quando": datetime.now(timezone.utc).isoformat(timespec="seconds"), "leituras": resultado,

@@ -28,12 +28,14 @@ cada um, no exercício e até o último bimestre entregue:
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
 
+from .. import RAIZ
 from .. import partes as _partes
 from ..config import Dominio
 from ..nucleo.integridade import IndiceIntegridade
@@ -402,6 +404,8 @@ class QualidadeDoPlano:
     fonte_indicador: str = ""
     valor_indicador: float | None = None
     motivo_indicador: str = ""
+    serie_indicador: dict = field(default_factory=dict)   # etapa -> {ano: valor}, como a fonte publica
+    ano_indicador: int | None = None
 
     @property
     def nota(self) -> float | None:
@@ -414,7 +418,8 @@ class QualidadeDoPlano:
                 "autorizado": self.autorizado, "liquidado": self.liquidado, "aderencia": self.aderencia,
                 "execucao": self.execucao, "nota": self.nota, "indicador": self.indicador,
                 "fonte_indicador": self.fonte_indicador, "valor_indicador": self.valor_indicador,
-                "motivo_indicador": self.motivo_indicador}
+                "motivo_indicador": self.motivo_indicador, "serie_indicador": self.serie_indicador,
+                "ano_indicador": self.ano_indicador}
 
 
 def qualidade_do_plano(con: sqlite3.Connection, d: Dominio, ate: date) -> QualidadeDoPlano | None:
@@ -431,13 +436,53 @@ def qualidade_do_plano(con: sqlite3.Connection, d: Dominio, ate: date) -> Qualid
     q = d.qualidade
     ader = None if not ini or aut is None else max(0.0, 1 - abs(aut - ini) / ini)
     exe = None if not aut or liq is None else max(0.0, min(1.0, liq / aut))
+    lido = indicador_da_captura(q, exercicio)
     return QualidadeDoPlano(
         plano=q.get("plano", f"plano municipal de {d.nome}"), norma=q.get("norma_do_plano", ""), exercicio=exercicio,
         inicial=ini, autorizado=aut, liquidado=liq, aderencia=None if ader is None else round(ader, 4),
         execucao=None if exe is None else round(exe, 4), indicador=q.get("indicador", ""),
-        fonte_indicador=q.get("fonte", ""),
-        motivo_indicador=(f"{q.get('indicador')} depende da coleta de {q.get('fonte')}, que ainda não roda"
-                          if q.get("indicador") else ""))
+        fonte_indicador=q.get("fonte", ""), valor_indicador=lido["valor"], serie_indicador=lido["serie"],
+        ano_indicador=lido["ano"], motivo_indicador=motivo_do_indicador(q, lido))
+
+
+def indicador_da_captura(q: dict, exercicio: int, raiz: Path | None = None) -> dict:
+    """O indicador de resultado lido da captura guardada (a mais recente que casa com ``captura``): a série da rede
+    como a fonte publica e o valor do último ano divulgado até o exercício. Sem captura, nada é lido."""
+    vazio = {"valor": None, "serie": {}, "ano": None, "arquivo": ""}
+    padrao = q.get("captura")
+    if not padrao:
+        return vazio
+    base = raiz or RAIZ
+    arquivos = sorted(base.glob(padrao))
+    if not arquivos:
+        return vazio
+    dados = json.loads(arquivos[-1].read_text(encoding="utf-8"))
+    rede = q.get("rede", "Municipal")
+    serie = {etapa: dict(redes.get(rede) or {}) for etapa, redes in (dados.get("ideb") or {}).items()}
+    valor, ano = None, None
+    primeira = next(iter(serie.values()), {})
+    for a in sorted(primeira, key=int):
+        v = _numero(primeira[a])
+        if int(a) <= exercicio and v is not None:
+            valor, ano = v, int(a)
+    return {"valor": valor, "serie": serie, "ano": ano, "arquivo": arquivos[-1].name}
+
+
+def _numero(v) -> float | None:
+    try:
+        return float(str(v).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+
+
+def motivo_do_indicador(q: dict, lido: dict) -> str:
+    if not q.get("indicador"):
+        return ""
+    if lido["valor"] is None:
+        return f"{q.get('indicador')} depende da coleta de {q.get('fonte')}, que ainda não roda"
+    if q.get("pendente"):
+        return f"{q.get('pendente')} depende da coleta de {q.get('fonte_pendente')}, que ainda não roda"
+    return ""
 
 
 # --- As contas uma a uma pela matriz (as nove maiores saídas) ------------------------------------------

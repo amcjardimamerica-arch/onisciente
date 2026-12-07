@@ -1,0 +1,7 @@
+URL: https://goiania.bsit-br.com.br/portal/
+POST: {}
+OK: False
+HTTP: None
+ERRO: URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)
+BYTES: 0
+

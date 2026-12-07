@@ -80,7 +80,9 @@ RODADAS: dict[str, Rodada] = {r.nome: r for r in (
     Rodada("diaria", "Diário Oficial e compras públicas", "todo dia, 23h em Goiânia", 1, (
         Grupo(("sileg", "querido_diario"), janela=2),
         # pncp_arquivos: os documentos dos contratos (procurações, frente Q); continua de onde parou.
-        Grupo(("pncp", "pncp_detalhe", "pncp_arquivos"), janela=2, modo="continuar", reabrir=("meses",)),
+        # pncp_compras_arquivos: os documentos das contratações (edital, termo de referência, lacuna L7).
+        Grupo(("pncp", "pncp_detalhe", "pncp_arquivos", "pncp_compras_arquivos"), janela=2, modo="continuar",
+              reabrir=("meses",)),
         Grupo(("sancoes",), janela=1),        # CEIS e CNEP: o arquivo do dia substitui o anterior
         Grupo(("execucao_goiania",), janela=2),  # empenhos e pagamentos; o próprio motor continua de onde parou
     ), fluxo="onisciente-agenda-diaria.yml"),
@@ -93,6 +95,8 @@ RODADAS: dict[str, Rodada] = {r.nome: r for r in (
         Grupo(("msc", "tesouro", "transferencias", "fontes"), janela=3),
         Grupo(("economia_go",), janela=3),    # cota-parte do Estado (ICMS e IPVA)
         Grupo(("cnpj",), janela=1),           # base mensal da Receita; nos outros meses, só os CNPJs novos
+        Grupo(("folha_goiania",), janela=3),  # folha por servidor de Goiânia (lacunas L1 e L2): os 3 últimos meses
+        Grupo(("ipca",), janela=1),           # IPCA do IBGE e do Banco Central (lacuna L20): a série inteira a cada mês
     ), fluxo="onisciente-agenda-mensal.yml"),
     Rodada("leis", "Leis federais e de Goiânia e decisões dos tribunais de contas", "toda segunda-feira, 9h em Goiânia", 7, (
         Grupo(("normas",), janela=1),

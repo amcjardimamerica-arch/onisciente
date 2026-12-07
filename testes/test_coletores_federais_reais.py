@@ -83,6 +83,9 @@ def test_motor_fnde_com_a_lista_real_pede_cada_cnpj_pelo_formulario_oculto(tmp_p
     por_cnpj = [u for u in pedidos if "p_cgc=" in u]
     assert len(por_cnpj) == 6 and all(u.startswith(fnde.LIBERACOES + "?p_ano=2025&") for u in por_cnpj)
     assert ctx.banco.consultar("select count(*) from fnde_entidades where ano = 2025") == [(6,)]
+    # Decisão P-03 da titular (07/12/2026): as pessoas físicas da lista entram com o nome.
+    assert ctx.banco.consultar("select nome from fnde_pessoas where ano = 2025 order by nome") == [
+        ("PESSOA FICTICIA 1",), ("PESSOA FICTICIA 2",)]
     assert ctx.banco.consultar("select sum(valor) from liberacoes_fnde") == [(1_353_368.0,)]
     assert _situacao(ctx, "fnde")[0][1] == "lido"
 

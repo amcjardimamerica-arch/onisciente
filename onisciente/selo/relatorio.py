@@ -206,8 +206,13 @@ def _ficha_html(f: dict) -> str:
 def _radar(aud: Auditoria) -> str:
     r = aud.radar
     if r.get("lido"):
-        return (f"<p>O Radar da Transparência mostra para Goiânia índice {escape(str(r.get('indice')))}% e nível "
-                f"{escape(str(r.get('nivel')))} (lido em {escape(r['quando'])}, {escape(r['url'])}).</p>")
+        ciclo = f" no ciclo {r['ciclo']}" if r.get("ciclo") else ""
+        essenciais = f", {escape(str(r['essenciais']))}% dos critérios essenciais" if r.get("essenciais") else ""
+        serie = ", ".join(f"{a}: {escape(str(v))}%" for a, v in sorted((r.get("historico") or {}).items()))
+        return (f"<p>O Radar da Transparência mostra para Goiânia{ciclo} índice {escape(str(r.get('indice')))}% e nível "
+                f"{escape(str(r.get('nivel')))}{essenciais} (lido em {escape(r['quando'])}, {escape(r['url'])}"
+                + (f", {escape(r['lida_por'])}" if r.get("lida_por") else "") + ").</p>"
+                + (f"<p>Série do índice no Radar: {serie}.</p>" if serie else ""))
     return f'<p class="omitido">Radar da Transparência não lido: {escape(r.get("motivo", ""))}.</p>'
 
 
