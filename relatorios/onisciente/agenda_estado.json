@@ -50,13 +50,14 @@
    "ultimo_sucesso": "2026-11-28T11:31:05+00:00"
   },
   "diaria": {
-   "ultima_tentativa": "2026-12-03T01:34:12+00:00",
-   "inicio": "2026-12-03T00:15:31+00:00",
+   "ultima_tentativa": "2026-12-06T11:43:39+00:00",
+   "inicio": "2026-12-06T10:11:50+00:00",
    "ok": true,
    "erro": null,
    "resumo": {
     "rodada": "diaria",
     "quebrados": {},
+    "recorte": 0,
     "grupos": [
      {
       "motores": [
@@ -65,13 +66,14 @@
       ],
       "modo": "janela",
       "janela": "2026-11 a 2026-12",
-      "rastreio": "d122b8fd37fab7c3ae231fcaae44e97490038a8c1e7ad9afac0a05b9f34ce50f",
+      "rastreio": "ffdb781d9f1bf31063e5ecbaef07a4eb6cc8c5e3776cae8bd2d24ad2b4a38a95",
       "quebrados": {}
      },
      {
       "motores": [
        "pncp",
-       "pncp_detalhe"
+       "pncp_detalhe",
+       "pncp_arquivos"
       ],
       "modo": "continuar",
       "janela": "2026-11 a 2026-12",
@@ -79,7 +81,7 @@
        "janelas_reabertas": 64,
        "detalhe_reaberto": 224
       },
-      "intervalo_do_banco": "2023-11 a 2026-12",
+      "intervalo_do_banco": "2024-01 a 2026-12",
       "quebrados": {}
      },
      {
@@ -88,7 +90,7 @@
       ],
       "modo": "janela",
       "janela": "2026-12 a 2026-12",
-      "rastreio": "fe456b0a5facdc168c8989c936cd9a36f71c720619c261bde914975a5efe3e7b",
+      "rastreio": "0ee33c420bc5121c4f66ba8be42195856aff6d36fab6621c886cc4d49102313b",
       "quebrados": {}
      },
      {
@@ -97,22 +99,22 @@
       ],
       "modo": "janela",
       "janela": "2026-11 a 2026-12",
-      "rastreio": "737caebd922000c78e322a0bd20d8755cda20b6920b646c9b1dedf575349965c",
+      "rastreio": "0ed3c37b62c4c30526814cdf9ec031da4c0481e7c3e0fa4b9d310dd1f9edbfb8",
       "quebrados": {}
      }
     ]
    },
-   "ultimo_sucesso": "2026-12-03T01:34:12+00:00"
+   "ultimo_sucesso": "2026-12-06T11:43:39+00:00"
   },
   "parecer": {
-   "ultima_tentativa": "2026-11-29T21:58:34+00:00",
-   "inicio": "2026-11-29T21:58:18+00:00",
+   "ultima_tentativa": "2026-12-07T02:05:57+00:00",
+   "inicio": "2026-12-07T02:05:30+00:00",
    "ok": true,
    "erro": null,
    "resumo": {
     "grupos": []
    },
-   "ultimo_sucesso": "2026-11-29T21:58:34+00:00"
+   "ultimo_sucesso": "2026-12-07T02:05:57+00:00"
   },
   "leis": {
    "ultima_tentativa": "2026-12-01T01:47:19+00:00",

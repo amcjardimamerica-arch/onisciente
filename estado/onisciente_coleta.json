@@ -1,17 +1,17 @@
 {
   "fontes": {
     "agenda-diaria": {
-      "ultima_tentativa": "2026-12-03T01:34:12+00:00",
+      "ultima_tentativa": "2026-12-06T11:43:39+00:00",
       "url": "agenda:diaria",
       "ciclo_dias": 1,
-      "ultimo_sucesso": "2026-12-03T01:34:12+00:00",
+      "ultimo_sucesso": "2026-12-06T11:43:39+00:00",
       "sha256": null
     },
     "agenda-parecer": {
-      "ultima_tentativa": "2026-11-29T21:58:34+00:00",
+      "ultima_tentativa": "2026-12-07T02:05:57+00:00",
       "url": "agenda:parecer",
       "ciclo_dias": 7,
-      "ultimo_sucesso": "2026-11-29T21:58:34+00:00",
+      "ultimo_sucesso": "2026-12-07T02:05:57+00:00",
       "sha256": null
     },
     "ctresb": {

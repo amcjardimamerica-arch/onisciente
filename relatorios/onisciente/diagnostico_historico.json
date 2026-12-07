@@ -850,8 +850,8 @@
   {
    "tipo": "melhoria",
    "motor": "pareceres",
-   "titulo": "Não há verificação mensal em 26 dos 36 meses",
-   "detalhe": "Meses sem verificação do Cadê o Queijo: 2024-01 a 2025-12, 2026-11 a 2026-12.",
+   "titulo": "Não há verificação mensal em 25 dos 36 meses",
+   "detalhe": "Meses sem verificação do Cadê o Queijo: 2024-01 a 2025-12, 2026-12.",
    "proposta": "Com o banco histórico, refazer as verificações retroativas desses meses (o motor antigo só roda o exercício corrente)."
   },
   {
