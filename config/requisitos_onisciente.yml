@@ -859,8 +859,9 @@
   evidencia: 'Qualidade do plano de cada pasta no último exercício fechado: aderência (1 menos a parte da dotação inicial
     refeita por créditos) e execução (liquidado sobre autorizado), nota de 0 a 100; o plano, a norma, o indicador setorial
     e a fonte ficam no [qualidade] de cada dominios/*.toml.'
-  falta: O indicador de resultado de cada plano (cobertura da atenção primária no e-Gestor, IDEB etc.) depende de coletas
-    que ainda não rodam.
+  falta: O IDEB da rede municipal já entra no plano de Educação (6,6 nos anos iniciais e 5,4 nos finais em 2025, planilha
+    do INEP lida pelo Chrome da titular em 06/12/2026). Faltam os indicadores das outras pastas (cobertura da atenção
+    primária no e-Gestor, famílias do PAIF no RMA, SNIS) e as vagas em creche do Censo Escolar.
   trava: testes/test_dominios.py::test_qualidade_do_plano_por_secretaria
 - id: 107
   bloco: Secretarias

@@ -193,6 +193,23 @@ def test_qualidade_do_plano_por_secretaria():
         con.close()
 
 
+def test_ideb_da_rede_municipal_entra_no_plano_de_educacao():
+    """Requisito 106: o IDEB da rede municipal, lido da planilha do INEP pelo Chrome da titular (06/12/2026), é o
+    indicador de resultado do Plano Municipal de Educação, com a série como o INEP publica; o que ainda não é
+    coletado (vagas em creche) segue dito como falta, e a saúde, sem captura, continua sem valor."""
+    alvo = carregar_alvo()
+    q = alvo.dominios["educacao"].qualidade
+    lido = S.indicador_da_captura(q, 2025)
+    assert lido["serie"]["anos_iniciais"] == {"2019": "5.9", "2021": "5.9", "2023": "6.5", "2025": "6.6"}
+    assert lido["serie"]["anos_finais"]["2025"] == "5.4"
+    assert (lido["valor"], lido["ano"]) == (6.6, 2025)
+    assert S.indicador_da_captura(q, 2024)["ano"] == 2023          # o último ano divulgado até o exercício
+    assert "vagas em creche" in S.motivo_do_indicador(q, lido)
+    saude = alvo.dominios["saude"].qualidade
+    vazio = S.indicador_da_captura(saude, 2025)
+    assert vazio["valor"] is None and "ainda não roda" in S.motivo_do_indicador(saude, vazio)
+
+
 # --- As contas uma a uma (132) e o rio da pasta (130) ---------------------------------------------
 
 @real
