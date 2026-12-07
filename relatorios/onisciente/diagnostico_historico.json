@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-06T21:11:10+00:00",
+ "rodada": "2026-12-07T03:09:43+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -232,14 +232,15 @@
    "motor": "qd",
    "nome": "Diário Oficial pelo Querido Diário",
    "chamadas": 72,
-   "ok": 26,
-   "falhas": 46,
-   "tentativas": 44,
+   "ok": 23,
+   "falhas": 49,
+   "tentativas": 38,
    "http_429": 0,
-   "segundos": 265.0,
+   "segundos": 807.7,
    "erros": {
-    "não tentado: 6 falhas de rede seguidas nesta fonte": 40,
-    "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 6
+    "não tentado: tempo do motor nesta rodada esgotado": 46,
+    "HTTP 503": 2,
+    "TimeoutError: The read operation timed out": 1
    }
   },
   {
@@ -401,7 +402,7 @@
    "entregue": 27
   },
   "edicoes_diario": {
-   "querido_diario": 271,
+   "querido_diario": 272,
    "sileg": 730
   },
   "repasses_fnas": [
@@ -530,8 +531,8 @@
    "pncp": "✓"
   },
   "2024-11": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✓",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -539,8 +540,8 @@
    "pncp": "✓"
   },
   "2024-12": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -548,8 +549,8 @@
    "pncp": "✓"
   },
   "2025-01": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -557,8 +558,8 @@
    "pncp": "✓"
   },
   "2025-02": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -566,8 +567,8 @@
    "pncp": "✓"
   },
   "2025-03": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -575,8 +576,8 @@
    "pncp": "✓"
   },
   "2025-04": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -584,8 +585,8 @@
    "pncp": "✓"
   },
   "2025-05": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -593,8 +594,8 @@
    "pncp": "✓"
   },
   "2025-06": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -602,8 +603,8 @@
    "pncp": "✓"
   },
   "2025-07": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -611,8 +612,8 @@
    "pncp": "✓"
   },
   "2025-08": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -620,8 +621,8 @@
    "pncp": "✓"
   },
   "2025-09": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -629,8 +630,8 @@
    "pncp": "✓"
   },
   "2025-10": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -638,8 +639,8 @@
    "pncp": "✓"
   },
   "2025-11": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -647,8 +648,8 @@
    "pncp": "✓"
   },
   "2025-12": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -656,92 +657,92 @@
    "pncp": "✓"
   },
   "2026-01": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-02": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-03": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-04": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-05": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-06": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-07": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-08": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-09": {
-   "querido_diario": "✗",
    "sileg": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-10": {
    "sileg": "✓",
-   "querido_diario": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-11": {
    "sileg": "✓",
-   "querido_diario": "✓",
+   "querido_diario": "✗",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-12": {
    "sileg": "·",
-   "querido_diario": "✓",
+   "querido_diario": "✗",
    "fnas": "·",
    "pncp": "✓"
   }
@@ -771,9 +772,9 @@
   {
    "tipo": "falha",
    "motor": "querido_diario",
-   "titulo": "O Querido Diário não respondeu em 23 de 36 meses",
-   "detalhe": "Meses: 2024-11 a 2026-09. Erro: URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011).",
-   "proposta": "O servidor recusou o aperto de mão TLS (alerta 40), também para o curl e o openssl com TLS 1.2 e 1.3 na mesma máquina: o bloqueio está do lado da fonte, não nas cifras do robô. A outra via fica como principal, e a coleta mensal tenta de novo e avisa quando a fonte voltar."
+   "titulo": "O Querido Diário não respondeu em 25 de 36 meses",
+   "detalhe": "Meses: 2024-12 a 2026-12. Erro: HTTP 503.",
+   "proposta": "Conferir o endereço da API e manter a outra via como reserva."
   },
   {
    "tipo": "melhoria",
@@ -785,8 +786,8 @@
   {
    "tipo": "melhoria",
    "motor": "qd",
-   "titulo": "As duas vias do Diário Oficial contam edições diferentes em 31 meses",
-   "detalhe": "Querido Diário × SILEG: 2024-03 (22 × 21); 2024-05 (22 × 21); 2024-06 (23 × 21); 2024-07 (25 × 27); 2024-10 (25 × 22); 2024-11 (0 × 20); 2024-12 (0 × 20); 2025-01 (0 × 24); 2025-02 (0 × 21); 2025-03 (0 × 20); 2025-04 (0 × 19); 2025-05 (0 × 20)…",
+   "titulo": "As duas vias do Diário Oficial contam edições diferentes em 29 meses",
+   "detalhe": "Querido Diário × SILEG: 2024-03 (22 × 21); 2024-05 (22 × 21); 2024-06 (23 × 21); 2024-07 (25 × 27); 2024-10 (25 × 22); 2024-12 (21 × 20); 2025-01 (0 × 24); 2025-02 (0 × 21); 2025-03 (0 × 20); 2025-04 (0 × 19); 2025-05 (0 × 20); 2025-06 (0 × 20)…",
    "proposta": "Conferir edição a edição: a que falta numa via é lida pela outra, e a diferença persistente vira alerta de publicação incompleta."
   },
   {
