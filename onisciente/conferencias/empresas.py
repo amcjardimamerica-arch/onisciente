@@ -27,7 +27,6 @@ indício para apuração, nunca acusação, e a ficha diz isso.
 
 from __future__ import annotations
 
-import hashlib
 
 import re
 import sqlite3
@@ -331,8 +330,8 @@ def _servidores_da_folha(con: sqlite3.Connection) -> list[dict] | None:
     """A folha por servidor de Goiânia (motor ``folha_goiania``, lacuna L1): uma pessoa por matrícula e órgão,
     com o cargo e a lotação mais recentes, a admissão e a exoneração. Os conselheiros pagos por jeton ficam de
     fora: não são servidores (Lei Orgânica, art. 29). A folha não publica CPF; o cruzamento é só pelo nome, e o
-    achado sai sem o nome da pessoa (``anonimo``), porque nome tirado da folha só vai ao site com o sim do
-    titular."""
+    achado sai com o nome como a folha o publica (decisão P-03 da titular, 07/12/2026: nada é ocultado), marcado
+    "mesmo nome" porque sem CPF não há como confirmar que é a mesma pessoa."""
     if not _tabela(con, "folha_servidores"):
         return None
     linhas = con.execute(
@@ -343,8 +342,7 @@ def _servidores_da_folha(con: sqlite3.Connection) -> list[dict] | None:
     # Sem a data de exoneração, quem sumiu da folha antes do último mês publicado deixou o órgão naquele mês.
     return [{"nome": nome, "cpf": None, "cargo": cargo, "orgao": lotacao or f"órgão {orgao}",
              "inicio": admissao or None,
-             "fim": exoneracao or (f"{ultima}-31" if ultima and ultima < ultimo_mes else None),
-             "anonimo": True}
+             "fim": exoneracao or (f"{ultima}-31" if ultima and ultima < ultimo_mes else None)}
             for nome, cargo, lotacao, orgao, admissao, exoneracao, ultima in linhas] or None
 
 
@@ -821,9 +819,7 @@ class _Conferidor:
                     continue
                 if s.get("fim") and str(s["fim"])[:10] < c.data:
                     continue
-                anonimo = bool(s.get("anonimo"))
-                quem = f"um(a) {papel}" if anonimo else f"{nome} ({papel})"
-                chave = f"{c.id}-{hashlib.sha256(nome.encode()).hexdigest()[:12]}" if anonimo else f"{c.id}-{nome}"
+                quem, chave = f"{nome} ({papel})", f"{c.id}-{nome}"
                 self.add("socio_servidor", c, chave,
                          f"{quem} {'da contratada ' + c.fornecedor + ' (CNPJ ' + c.ni + ')' if c.pj else ''}"
                          f" tem o mesmo nome{' e os mesmos dígitos de CPF' if sm and miolo else ''} de servidor do "

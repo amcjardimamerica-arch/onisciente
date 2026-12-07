@@ -26,6 +26,20 @@ def test_leitor_xls_le_a_planilha_do_portal_sem_dependencia():
         xls_biff.ler(b"<html>nada</html>")
 
 
+def test_planilha_cortada_com_assinatura_ole2_e_planilha_invalida():
+    """Uma resposta cortada que ainda começa com a assinatura OLE2 não para o motor: vira PlanilhaInvalida, que o
+    coletor anota como falha e refaz na próxima rodada. Cortada em qualquer ponto, nunca devolve só as primeiras
+    linhas como se fosse a planilha inteira."""
+    inteira = xls_biff.ler(JETON)
+    assert inteira
+    for corte in range(40, len(JETON), 97):
+        try:
+            lida = xls_biff.ler(JETON[:corte])
+        except xls_biff.PlanilhaInvalida:
+            continue
+        assert lida == inteira, corte   # o corte só levou o enchimento do último setor: o dado veio inteiro
+
+
 def test_planilha_vira_linhas_como_a_fonte_publica():
     linhas = fg.linhas_da_planilha(JETON)
     assert len(linhas) == 26 and {r["tipo_admissao"] for r in linhas} == {"JETON"}

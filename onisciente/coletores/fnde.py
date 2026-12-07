@@ -55,7 +55,7 @@ def entidades(pagina: str) -> list[dict]:
     """As entidades do município na lista do SIMAD: CNPJ, nome e o endereço das liberações.
 
     Lê as chamadas ``enviarFormulario(...)`` da página real (o CNPJ vem em ``p_cgc``; as pessoas
-    físicas vêm com ``p_cgc`` vazio e ficam de fora), os links com ``p_cgc=`` e, por fim, as células
+    físicas vêm com ``p_cgc`` vazio e são lidas por ``pessoas``), os links com ``p_cgc=`` e, por fim, as células
     com CNPJ das tabelas. Levanta ``ValueError`` se a página não traz nenhuma entidade com CNPJ.
     """
     vistos: dict[str, dict] = {}
@@ -87,6 +87,19 @@ def entidades(pagina: str) -> list[dict]:
             return []
         raise ValueError("a página não traz a lista de entidades com CNPJ")
     return sorted(vistos.values(), key=lambda e: e["cnpj"])
+
+
+def pessoas(pagina: str) -> list[dict]:
+    """As pessoas físicas da lista do SIMAD (bolsistas), com o nome como a página publica. O SIMAD não traz CNPJ
+    nem página de liberações por pessoa; o nome entra no banco assim mesmo (decisão P-03 da titular, 07/12/2026:
+    todo dado pessoal publicado entra integral)."""
+    vistos: dict[str, dict] = {}
+    for _ano, programa, _uf, _municipio, tp, cgc, rotulo in CHAMADA.findall(pagina):
+        nome = re.sub(r"\s+", " ", rotulo).strip()
+        if cf.digitos(cgc) or not nome or not re.search(r"[A-Za-zÀ-ÿ]", nome):
+            continue
+        vistos.setdefault(nome, {"cnpj": "", "nome": nome, "programa": programa or None, "tipo": tp or None})
+    return sorted(vistos.values(), key=lambda e: e["nome"])
 
 
 MESES = {"JAN": 1, "FEV": 2, "MAR": 3, "ABR": 4, "MAI": 5, "JUN": 6, "JUL": 7, "AGO": 8, "SET": 9, "OUT": 10,

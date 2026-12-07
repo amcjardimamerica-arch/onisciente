@@ -197,3 +197,56 @@ decisoes:
       - testes/test_agenda.py::test_sqlite_atende_o_tamanho_e_a_consulta_de_referencia
       - testes/test_agenda.py::test_banco_sem_limite_de_tamanho_pela_decisao_b01
       - testes/test_tamanho_dos_arquivos.py::test_nenhum_arquivo_versionado_passa_de_95_mb
+
+  - id: P-03
+    data: "2026-12-07T10:43Z"
+    texto_do_usuario: >-
+      Crie uma regra absoluta e não me encha o saco com isso mais / Quero que TODOS OS DADOS DE PESSOAS, COM CPF,
+      RG, ENDEREÇO, CEP, CONTA BANCÁRIA, [...] E QUALQUER [...] DADO QUE FOR ENCONTRADO PESSOAL SEJA COLOCADO NO
+      SISEMA / Estou cansado de falar que todo dado encontrato é público e nada deve ser suprimido ou ocultado ou
+      transformado ou qualquer outra [...] interpretação sua / Se encontrou é porque é dado disponível. O sistema
+      pega dados PÚBLICOS e que tem fiscalização pela Lei de Acesso a Informação e Transparência das Contas
+      Públicas. / Quero dados integrais e sem qualquer alteração. O código hash serve para isso, para não ter
+      [...] nenhuma de alteração entre a coleta e processamento dos dados / Faça e não em pergunte novamente de
+      dados pessoais. Quero tudo conforme veio. Não é um sistema que cria ou manipula informações. ele lê elas
+      conforme disponibilizadas e faz o processamento dos dados. Todos dados devem ser no máximo avaliado e
+      interpretado, mas jamais alterado
+    regra: >-
+      Regra absoluta: todo dado de pessoa que as fontes públicas já lidas pelo sistema publicam (nome, CPF, RG,
+      endereço, CEP, conta bancária e qualquer outro) entra no sistema integral, como a fonte publicou, e vai ao
+      parecer e ao site sem ser suprimido, ocultado, mascarado, trocado por apelido ou por hash, nem transformado.
+      O que a fonte publica mascarado fica como veio. O sistema só avalia e interpreta; o rastreio por hash prova
+      que nada mudou entre a coleta e o processamento. Nenhuma pergunta à titular antes de publicar nome ou outro
+      dado pessoal vindo dessas fontes. A coleta continua nas fontes públicas de gasto e transparência que o
+      sistema já usa.
+    revoga:
+      - o_que: >-
+          O achado de sócio que tem o mesmo nome de servidor da folha saía sem o nome ("um(a) sócio", chave por
+          hash do nome, marca ``anonimo`` em onisciente/conferencias/empresas.py).
+      - o_que: >-
+          As conferências da folha (onisciente/conferencias/folha.py) não publicavam nome ("nome tirado da folha só
+          vai ao site com o sim do titular"), e as travas exigiam o parecer sem nome
+          (testes/test_folha_conferencias.py e testes/test_empresas.py).
+      - o_que: >-
+          A tela de pessoal mostrava só a contagem dos atos do Diário Oficial ("nenhum nome, matrícula ou CPF
+          aparece nas telas"), e o coletor do FNDE deixava de fora as pessoas físicas da lista do SIMAD.
+      - pedido: a pergunta à titular antes de publicar nomes de sócios e servidores (pendente desde 06/12/2026)
+    cumprida_em:
+      - onisciente/conferencias/empresas.py (sócio com o mesmo nome de servidor da folha sai com o nome)
+      - onisciente/conferencias/folha.py (as fichas do piso e do jeton dizem quem, com o nome da folha)
+      - onisciente/telas/dados.py e onisciente/telas/estatico/app.js (os atos de pessoal do Diário Oficial com o nome)
+      - onisciente/coletores/fnde.py e motores_federais.py (a pessoa física da lista do SIMAD entra em fnde_pessoas)
+      - docs/onisciente/decisoes.md (a decisão de 07/12/2026, 10:43Z)
+    travas:
+      - testes/test_dado_integral.py
+      - testes/test_folha_conferencias.py
+      - testes/test_empresas.py
+    travas_detalhe:
+      - testes/test_dado_integral.py::test_decisao_p03_registrada
+      - testes/test_dado_integral.py::test_nenhum_modulo_oculta_o_nome_ou_o_dado_da_fonte
+      - testes/test_dado_integral.py::test_pessoa_fisica_da_lista_do_fnde_entra_com_o_nome
+      - testes/test_dado_integral.py::test_atos_de_pessoal_do_diario_vao_a_tela_com_o_nome
+      - testes/test_folha_conferencias.py::test_vencimento_inicial_do_magisterio_abaixo_do_piso_vira_indicio_com_o_nome
+      - testes/test_folha_conferencias.py::test_jeton_da_jari_e_do_cadep_no_teto_todo_mes_e_acima_do_teto
+      - testes/test_folha_conferencias.py::test_folha_real_de_2024_a_2026_conferida_com_os_nomes
+      - testes/test_empresas.py::test_socio_servidor_pela_folha_por_servidor_com_o_nome

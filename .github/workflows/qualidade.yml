@@ -19,7 +19,9 @@ concurrency:
 jobs:
   testes:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # 07/12/2026: o banco tem o tamanho que os dados pedem (decisão B-01): com a folha inteira a bateria passa de
+    # 15 minutos no executor do GitHub, e o corte a cancelava sem resultado.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

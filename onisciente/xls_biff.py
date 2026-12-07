@@ -65,20 +65,29 @@ def _fluxo_ole(dados: bytes, nome: str = "Workbook") -> bytes:
         raise PlanilhaInvalida("sem o fluxo Workbook")
     _, _, inicio, tamanho = alvo
     if tamanho >= corte_mini or raiz is None:
-        return cadeia(inicio)[:tamanho]
+        return _inteiro(cadeia(inicio), tamanho)
     mini_fat = list(struct.unpack_from(f"<{len(cadeia(mini_fat_inicio)) // 4}I", cadeia(mini_fat_inicio)))
     mini_fluxo = cadeia(raiz[2])
     partes, i = [], inicio
     while i not in (_FIM, _LIVRE) and i < len(mini_fat):
         partes.append(mini_fluxo[i * tam_mini:(i + 1) * tam_mini])
         i = mini_fat[i]
-    return b"".join(partes)[:tamanho]
+    return _inteiro(b"".join(partes), tamanho)
+
+
+def _inteiro(fluxo: bytes, tamanho: int) -> bytes:
+    """O fluxo do Workbook tem de vir inteiro: uma resposta cortada daria só as primeiras linhas, sem erro."""
+    if len(fluxo) < tamanho:
+        raise PlanilhaInvalida(f"planilha .xls cortada: o Workbook declara {tamanho} bytes e vieram {len(fluxo)}")
+    return fluxo[:tamanho]
 
 
 def _registros(fluxo: bytes):
     o = 0
     while o + 4 <= len(fluxo):
         tipo, tam = struct.unpack_from("<HH", fluxo, o)
+        if o + 4 + tam > len(fluxo):
+            raise PlanilhaInvalida("planilha .xls cortada: um registro passa do fim do Workbook")
         yield tipo, fluxo[o + 4:o + 4 + tam]
         o += 4 + tam
 
@@ -139,7 +148,17 @@ def _sst(blocos: list[bytes]) -> list[str]:
 
 
 def ler(dados: bytes) -> dict[str, list[list]]:
-    """Folha -> linhas (cada linha uma lista do tamanho da maior coluna usada; célula vazia é "")."""
+    """Folha -> linhas (cada linha uma lista do tamanho da maior coluna usada; célula vazia é "").
+
+    Uma resposta cortada ou malformada que ainda começa com a assinatura OLE2 faz o ``struct`` falhar no meio da
+    leitura: vira ``PlanilhaInvalida``, para o coletor anotar a falha e seguir para o órgão e o mês seguintes."""
+    try:
+        return _ler(dados)
+    except (struct.error, IndexError, KeyError, UnicodeDecodeError) as e:
+        raise PlanilhaInvalida(f"planilha .xls cortada ou malformada: {e}") from e
+
+
+def _ler(dados: bytes) -> dict[str, list[list]]:
     fluxo = _fluxo_ole(dados)
     nomes: list[str] = []
     sst_blocos: list[bytes] = []

@@ -696,6 +696,10 @@ def motor_querido_diario(ctx: Contexto, ibge: int) -> None:
                 offset += len(pagina)
                 if not pagina or offset >= int(dados.get("total_gazettes") or 0):
                     break
+        if erro and ctx.banco.con.execute("SELECT 1 FROM diario_oficial WHERE fonte = 'querido_diario' AND mes = ? "
+                                          "LIMIT 1", (mes,)).fetchone():
+            continue                             # fonte fora do ar: o mês já lido fica como estava
+        ctx.banco.con.execute("DELETE FROM diario_oficial WHERE fonte = 'querido_diario' AND mes = ?", (mes,))
         for (dia, edicao, extra), item in sorted(edicoes.items()):
             ctx.banco.inserir("diario_oficial", {
                 "fonte": "querido_diario", "mes": mes, "data": dia, "edicao": edicao,
@@ -2254,6 +2258,11 @@ def rodar(desde: str, ate: str, *, motores=MOTORES, caminho=BANCO, hoje: date | 
             elif nome == "pncp" and pncp_anterior:
                 banco.con.execute("DELETE FROM coletas WHERE motor = 'pncp' AND ok = 0")
                 banco.con.execute("DELETE FROM meta WHERE chave = 'motor:pncp'")
+            elif nome == "querido_diario":
+                # 07/12/2026: a releitura com a fonte fora do ar apagou as 272 edições de 2024. As edições
+                # ficam; o motor troca um mês só quando a fonte respondeu por ele inteiro.
+                banco.con.execute("DELETE FROM coletas WHERE motor = 'qd' AND ok = 0")
+                banco.con.execute("DELETE FROM meta WHERE chave = 'motor:querido_diario'")
             else:
                 banco.apagar_motor(nome)
     else:

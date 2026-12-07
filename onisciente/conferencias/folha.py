@@ -15,8 +15,9 @@ pedido e passam a ser conferidas.
   conselheiros, todo mês, é indício de jeton fixo, sem ligação com as sessões (pede as atas). Jeton em folha de
   13º ou de férias também é indício: jeton não é remuneração mensal.
 
-Nada aqui publica o nome de ninguém: a folha traz nomes, e nome tirado da folha só vai ao site com o sim do
-titular. As linhas levam o órgão, o cargo, a contagem e os valores.
+Os nomes saem como a folha os publica (decisão P-03 da titular, 07/12/2026: todo dado da fonte pública entra
+integral, sem ocultar, suprimir ou transformar). Os quadros contam por mês; as fichas dizem quem: o efetivo do
+vencimento inicial pago abaixo do piso e cada conselheiro do jeton acima do teto, no teto ou fora da folha mensal.
 """
 
 from __future__ import annotations
@@ -75,7 +76,7 @@ def conferir(base: Base) -> Parte:
 
 def _linhas(base: Base, onde: str, args=()) -> list[tuple]:
     return base.con.execute(
-        "select competencia, orgao_id, cargo, lotacao, folha, tipo_admissao, carga_horaria, salario, proventos "
+        "select competencia, orgao_id, cargo, lotacao, folha, tipo_admissao, carga_horaria, salario, proventos, nome "
         f"from folha_servidores where competencia <= ? and {onde}", (base.mes_limite, *args)).fetchall()
 
 
@@ -85,7 +86,8 @@ def vencimentos_iniciais(linhas: list[tuple], tabela: dict[int, float]) -> list[
     """Por mês e jornada, o menor salário dos efetivos do magistério (o vencimento inicial pago) contra o piso
     proporcional, com quantos efetivos ganham abaixo dele e quantos temporários."""
     grupos: dict[tuple[str, float], dict] = {}
-    for comp, _orgao, cargo, _lot, folha, tipo, carga, salario, _prov in linhas:
+    for comp, _orgao, cargo, _lot, folha, tipo, carga, salario, _prov, *resto in linhas:
+        nome = resto[0] if resto else None
         if folha != MENSAL or not MAGISTERIO.search(_sem_acento(cargo)) or not salario or salario <= 0:
             continue
         semanais = horas_semanais(carga)
@@ -94,11 +96,17 @@ def vencimentos_iniciais(linhas: list[tuple], tabela: dict[int, float]) -> list[
             continue
         g = grupos.setdefault((comp, semanais), {"competencia": comp, "semanais": semanais, "efetivos": [],
                                                   "temporarios": []})
-        g["temporarios" if TEMPORARIO.search(_sem_acento(f"{tipo} {cargo}")) else "efetivos"].append(salario)
+        if TEMPORARIO.search(_sem_acento(f"{tipo} {cargo}")):
+            g["temporarios"].append(salario)
+        else:
+            g["efetivos"].append(salario)
+            g.setdefault("nomes", []).append((salario, nome or "", cargo or ""))
     saida = []
     for (comp, semanais), g in sorted(grupos.items()):
         piso = piso_proporcional(tabela[int(comp[:4])], semanais)
+        menor = min(g.get("nomes") or [], default=None)
         saida.append({**g, "piso": piso, "piso_40h": tabela[int(comp[:4])], "inicial": min(g["efetivos"], default=None),
+                      "quem": f"{menor[1]} ({menor[2]})" if menor and menor[1] else None,
                       "abaixo": sum(1 for s in g["efetivos"] if s < piso - 0.01),
                       "temporarios_abaixo": sum(1 for s in g["temporarios"] if s < piso - 0.01),
                       "n": len(g["efetivos"])})
@@ -156,7 +164,8 @@ def _piso(base: Base, parte: Parte) -> None:
                        f"vencimento pago a efetivos do magistério ficou abaixo do piso proporcional. Em "
                        f"{ult['competencia']}, jornada de {ult['semanais']:g} horas: vencimento inicial de "
                        f"{moeda(ult['inicial'])} contra {moeda(ult['piso'])}; {ult['abaixo']} de {ult['n']} efetivos "
-                       "abaixo do piso."),
+                       "abaixo do piso." + (f" O vencimento inicial pago é o de {ult['quem']}." if ult.get("quem")
+                                            else "")),
             niveis=[Nivel.B],
             providencia=("Pedir à Secretaria de Educação a tabela de vencimentos do magistério de cada ano, com a lei "
                          "que a fixou, e a explicação de como o piso nacional é cumprido (complemento, abono ou "
@@ -174,7 +183,9 @@ def jetons(linhas: list[tuple], valor: float, sessoes: int) -> dict:
     teto = round(valor * sessoes, 2)
     meses: dict[str, Counter] = defaultdict(Counter)
     outros: dict[str, Counter] = defaultdict(Counter)
-    for comp, orgao, _cargo, lot, folha, tipo, _carga, _sal, proventos in linhas:
+    pessoas: dict[str, dict[str, list]] = {}                     # por mês: quem ficou acima, no teto e fora
+    for comp, orgao, _cargo, lot, folha, tipo, _carga, _sal, proventos, *resto in linhas:
+        nome = (resto[0] if resto else None) or "nome não publicado"
         if _sem_acento(tipo) != "JETON":
             continue
         if not JARI_CADEP.search(_sem_acento(lot)):
@@ -187,15 +198,19 @@ def jetons(linhas: list[tuple], valor: float, sessoes: int) -> dict:
         if folha != MENSAL:
             c["fora_da_mensal"] += 1
             c["valor_fora"] += prov
+            pessoas.setdefault(comp, {"acima": [], "no_teto": [], "fora": []})["fora"].append((nome, prov, folha))
             continue
         c["conselheiros"] += 1
         c["valor"] += prov
+        quem = pessoas.setdefault(comp, {"acima": [], "no_teto": [], "fora": []})
         if prov > teto + 0.01:
             c["acima"] += 1
             c["excesso"] += prov - teto
+            quem["acima"].append((nome, prov, folha))
         elif abs(prov - teto) <= 0.01:
             c["no_teto"] += 1
-    return {"teto": teto, "meses": dict(meses), "outros": dict(outros)}
+            quem["no_teto"].append((nome, prov, folha))
+    return {"teto": teto, "meses": dict(meses), "outros": dict(outros), "pessoas": pessoas}
 
 
 def _jeton(base: Base, parte: Parte) -> None:
@@ -222,7 +237,7 @@ def _jeton(base: Base, parte: Parte) -> None:
         q.notas.append(f"Outro colegiado com jeton, sem regra no mapa legal: {lot.title()}, {c['conselheiros']} "
                        f"pagamentos somando {moeda(c['valor'])} no período.")
     parte.quadros.append(q)
-    meses = r["meses"]
+    meses, pessoas = r["meses"], r["pessoas"]
     acima = {m: c for m, c in meses.items() if c["acima"]}
     if acima:
         exc = sum(c["excesso"] for c in acima.values())
@@ -232,7 +247,9 @@ def _jeton(base: Base, parte: Parte) -> None:
             como_deveria=f"{regra.titulo}: até {sessoes} sessões de {moeda(valor)} no mês ({moeda(teto)}).",
             norma=regra.norma,
             como_esta=(f"{sum(c['acima'] for c in acima.values())} pagamentos acima do teto em {len(acima)} mês(es) "
-                       f"({min(acima)} a {max(acima)}), com excesso somado de {moeda(exc)}."),
+                       f"({min(acima)} a {max(acima)}), com excesso somado de {moeda(exc)}: "
+                       + "; ".join(f"{m}, {n}, {moeda(v)}" for m in sorted(acima)
+                                   for n, v, _f in sorted(pessoas.get(m, {}).get("acima", []))) + "."),
             niveis=[Nivel.B],
             providencia="Pedir as atas das sessões e a folha de jetons dos meses apontados, por conselheiro.",
             observacao="valor pago acima do teto da própria lei"))
@@ -248,7 +265,8 @@ def _jeton(base: Base, parte: Parte) -> None:
             norma=regra.norma,
             como_esta=(f"Em {len(cheios)} mês(es) ({cheios[0]} a {cheios[-1]}) todos os conselheiros pagos (até {n} no "
                        f"mês) receberam exatamente o teto de {moeda(teto)}, como se cada um tivesse ido a {sessoes} "
-                       "sessões, todo mês."),
+                       f"sessões, todo mês. Em {cheios[-1]}: "
+                       + ", ".join(sorted(n for n, _v, _f in pessoas.get(cheios[-1], {}).get("no_teto", []))) + "."),
             niveis=[Nivel.B],
             providencia=("Pedir as atas e as listas de presença das sessões da JARI e do CADEP desses meses e a "
                          "folha de jetons por conselheiro e sessão."),
@@ -261,7 +279,9 @@ def _jeton(base: Base, parte: Parte) -> None:
             como_deveria="O jeton paga a sessão; não gera 13º nem férias.", norma=regra.norma,
             como_esta=(f"{sum(c['fora_da_mensal'] for c in fora.values())} pagamentos de jeton da JARI e do CADEP em "
                        f"folha que não é a mensal, em {len(fora)} mês(es), somando "
-                       f"{moeda(sum(c['valor_fora'] for c in fora.values()))}."),
+                       f"{moeda(sum(c['valor_fora'] for c in fora.values()))}: "
+                       + "; ".join(f"{m}, {n}, {moeda(v)} ({f})" for m in sorted(fora)
+                                   for n, v, f in sorted(pessoas.get(m, {}).get("fora", []))) + "."),
             niveis=[Nivel.B],
             providencia="Pedir a folha de jetons desses meses com o fundamento de cada pagamento fora da folha mensal.",
             observacao="indício, não acusação"))

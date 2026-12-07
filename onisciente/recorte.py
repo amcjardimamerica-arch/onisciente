@@ -92,6 +92,7 @@ REGRAS: tuple[Regra, ...] = (
     Regra("fns_entidades", "ano < {ano}", "entidade que recebeu do FNS em ano anterior"),
     Regra("liberacoes_fnde", "ano < {ano}", "liberação do FNDE de ano anterior"),
     Regra("fnde_entidades", "ano < {ano}", "entidade que recebeu do FNDE em ano anterior"),
+    Regra("fnde_pessoas", "ano < {ano}", "pessoa física da lista do FNDE de ano anterior"),
     Regra("repasse_dia_fns", "data < {dia}", "repasse diário do FNS de dia anterior"),
     Regra("repasse_dia_fns_dias", "data < {dia}", "dia lido do repasse diário do FNS anterior ao escopo"),
     Regra("despesa_eventos", "data < {dia}", "empenho, liquidação ou pagamento de Goiânia anterior ao escopo"),

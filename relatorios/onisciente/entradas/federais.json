@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-03",
+ "gerado_em": "2026-12-07",
  "situacao": "dado",
  "motivo": "",
  "origens": {
@@ -10,13 +10,13 @@
   },
   "FNDE": {
    "situacao": "dado",
-   "linhas": 4464,
+   "linhas": 4467,
    "motivo": ""
   },
   "Transferegov": {
-   "situacao": "coleta_nao_feita",
-   "linhas": 0,
-   "motivo": "transferenciasespeciais: falha (API fora do ar: a raiz e a primeira consulta falharam (não tentado: 6 falhas de rede seguidas nesta fonte; não tentado: 6 falhas de rede seguidas nesta fonte); ); fundoafundo: falha (API fora do ar: a raiz e a primeira consulta falharam (não tentado: 6 falhas de rede…"
+   "situacao": "dado",
+   "linhas": 5,
+   "motivo": ""
   },
   "FNAS": {
    "situacao": "dado",
@@ -58187,6 +58187,15 @@
   {
    "origem": "FNDE",
    "mes": "2026-11",
+   "programa": "PIEC - PDDE EDUCACAO CONECTADA (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3892.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-11",
    "programa": "PRONATEC-Mulheres Mil-Transf. Est. e Municíp (PRONATEC MULHERES MIL TRANSF. ESTADO/MUNICÍP. - OFERTA DE VAGAS - REDE ESTADUAL/MUNICIPAL, POR PACTU)",
    "valor": 152051.12,
    "fonte_destino": "",
@@ -58626,6 +58635,24 @@
    "lido_em": ""
   },
   {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PIEC - PDDE EDUCACAO CONECTADA (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3892.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PRONATEC-Mulheres Mil-Transf. Est. e Municíp (PRONATEC MULHERES MIL TRANSF. ESTADO/MUNICÍP. - OFERTA DE VAGAS - REDE ESTADUAL/MUNICIPAL, POR PACTU)",
+   "valor": 456153.37,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
    "origem": "FNS",
    "mes": "2026-12",
    "programa": "Estruturação da Rede de Serviços Públicos de Saúde EMENDA - ESTRUTURAÇÃO DE UNIDADES DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
@@ -58662,7 +58689,58 @@
    "lido_em": ""
   }
  ],
- "emendas": [],
+ "emendas": [
+  {
+   "codigo": "09032024-069852",
+   "ano": 2024,
+   "situacao": "CIENTE",
+   "parlamentar": "Gustavo Gayer",
+   "emenda": "202443880012 2024",
+   "custeio": 0.0,
+   "investimento": 300000.0,
+   "total": 300000.0
+  },
+  {
+   "codigo": "09032024-070064",
+   "ano": 2024,
+   "situacao": "CIENTE",
+   "parlamentar": "Silvye Alves",
+   "emenda": "202444780004 2024",
+   "custeio": 0.0,
+   "investimento": 100000.0,
+   "total": 100000.0
+  },
+  {
+   "codigo": "09032024-071854",
+   "ano": 2024,
+   "situacao": "CIENTE",
+   "parlamentar": "Magda Mofatto",
+   "emenda": "202429350004 2024",
+   "custeio": 0.0,
+   "investimento": 1500000.0,
+   "total": 1500000.0
+  },
+  {
+   "codigo": "09032025-083016",
+   "ano": 2025,
+   "situacao": "IMPEDIDO",
+   "parlamentar": "Adriano do Baldy",
+   "emenda": "202539000012 2025",
+   "custeio": 0.0,
+   "investimento": 198000.0,
+   "total": 198000.0
+  },
+  {
+   "codigo": "09032026-097585",
+   "ano": 2026,
+   "situacao": "IMPEDIDO",
+   "parlamentar": "Dr. Ismael Alexandrino",
+   "emenda": "202643930007 2026",
+   "custeio": 0.0,
+   "investimento": 3582000.0,
+   "total": 3582000.0
+  }
+ ],
  "conferencias": [
   {
    "titulo": "SUS fundo a fundo",
@@ -58902,7 +58980,7 @@
    "vias": [
     {
      "fonte": "FNDE, liberações do SIMAD",
-     "valor": 5896642.0
+     "valor": 5900534.0
     },
     {
      "fonte": "Portal da Transparência, SIAFI",
@@ -58924,6 +59002,45 @@
     {
      "fonte": "Portal da Transparência, SIAFI",
      "valor": 2464.14
+    }
+   ]
+  },
+  {
+   "titulo": "Emendas especiais de 2024: 100.0% em capital",
+   "referencia": "3 planos de ação, R$ 1.900.000,00 em investimento de R$ 1.900.000,00",
+   "norma": "CF, art. 166-A, § 5º",
+   "selo": "azul",
+   "divergencia": false,
+   "vias": [
+    {
+     "fonte": "Transferegov, planos de ação das transferências especiais",
+     "valor": 1900000.0
+    }
+   ]
+  },
+  {
+   "titulo": "Emendas especiais de 2025: 100.0% em capital",
+   "referencia": "1 planos de ação, R$ 198.000,00 em investimento de R$ 198.000,00",
+   "norma": "CF, art. 166-A, § 5º",
+   "selo": "azul",
+   "divergencia": false,
+   "vias": [
+    {
+     "fonte": "Transferegov, planos de ação das transferências especiais",
+     "valor": 198000.0
+    }
+   ]
+  },
+  {
+   "titulo": "Emendas especiais de 2026: 100.0% em capital",
+   "referencia": "1 planos de ação, R$ 3.582.000,00 em investimento de R$ 3.582.000,00",
+   "norma": "CF, art. 166-A, § 5º",
+   "selo": "azul",
+   "divergencia": false,
+   "vias": [
+    {
+     "fonte": "Transferegov, planos de ação das transferências especiais",
+     "valor": 3582000.0
     }
    ]
   },
@@ -78764,16 +78881,6 @@
   },
   {
    "tipo": "contratada_sancionada",
-   "chave": "25141524000123-2-001021/2026-CEIS-371605",
-   "mes": "2026-11",
-   "descricao": "o contrato 25141524000123-2-001021/2026 (O objeto do presente Termo de Contrato é a Aquisição de COPOS DESCARTÁVEIS, por meio da modalidade PREGÃO ELETRÔNICO com), de R$ 459.000,00, com LOCMAQ LOCADORA DE MAQUINAS LTDA (CNPJ 21801980000100), vigente de 03/11/2026 a 03/11/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por PREFEITURA MUNICIPAL DE SA…",
-   "gravidade": "media",
-   "valor": 459000.0,
-   "limite": 0.0,
-   "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
-  },
-  {
-   "tipo": "contratada_sancionada",
    "chave": "25141524000123-2-001025/2026-CEIS-395425",
    "mes": "2026-11",
    "descricao": "o contrato 25141524000123-2-001025/2026 (Aquisição de insumos médico-hospitalares, por DISPENSA DE LICITAÇÃO, em CARÁTER EMERGENCIAL, fundamentada no Artigo 75, ), de R$ 390.480,00, com TW SOLUCOES E COMERCIO LTDA (CNPJ 55674216000124), vigente de 04/11/2026 a 04/12/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por ESE-CONSORCIO INTERM. VALE DO S…",
@@ -78896,9 +79003,9 @@
    "tipo": "fnde_divergencia",
    "chave": "FNDE-2026-0515",
    "mes": "2026-11",
-   "descricao": "Dinheiro Direto na Escola (PDDE), 2026-01 a 2026-11, ação 0515: o FNDE liberou R$ 5.896.642,00 e o SIAFI mostra R$ 4.025.395,00 (diferença R$ 1.871.247,00)",
+   "descricao": "Dinheiro Direto na Escola (PDDE), 2026-01 a 2026-11, ação 0515: o FNDE liberou R$ 5.900.534,00 e o SIAFI mostra R$ 4.025.395,00 (diferença R$ 1.875.139,00)",
    "gravidade": "alta",
-   "valor": 1871247.0,
+   "valor": 1875139.0,
    "limite": 0.0,
    "orgao": "Fundo Nacional de Desenvolvimento da Educação"
   },
@@ -78914,6 +79021,6 @@
   }
  ],
  "problemas": {
-  "transferegov": "transferenciasespeciais: falha (API fora do ar: a raiz e a primeira consulta falharam (não tentado: 6 falhas de rede seguidas nesta fonte; não tentado: 6 falhas de rede seguidas nesta fonte); ); fundoafundo: falha (API fora do ar: a raiz e a primeira consulta falharam (não tentado: 6 falhas de rede…"
+  "transferegov": "ted: falha (14 de 14 consultas falharam; última: HTTP 400)"
  }
 }

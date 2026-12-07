@@ -841,7 +841,8 @@ def pessoal(ctx: Contexto) -> dict:
 
 
 def _nomeacoes(ctx: Contexto) -> dict | None:
-    """Atos de pessoal da pasta no Diário Oficial: só contagens, por mês e por ato (sem nomes)."""
+    """Atos de pessoal da pasta no Diário Oficial: a contagem por mês e por ato e cada ato com o nome, o cargo e a
+    edição, como o Diário publicou (decisão P-03 da titular, 07/12/2026)."""
     if not NOMEACOES.exists():
         return None
     try:
@@ -849,12 +850,15 @@ def _nomeacoes(ctx: Contexto) -> dict | None:
     except ValueError:
         return None
     por_mes: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    lista: dict[str, list[list]] = defaultdict(list)
     edicoes: dict[str, dict] = {}
     for r in bruto.get("registros") or []:
         mes = str(r.get("data") or "")[:7]
         if not mes:
             continue
         por_mes[mes][r.get("ato") or "Outro"] += 1
+        lista[mes].append([r.get("data") or "", r.get("ato") or "Outro", r.get("nome_completo") or "",
+                           r.get("cargo") or "", r.get("url_edicao") or "", r.get("pagina")])
         if r.get("url_edicao"):
             edicoes.setdefault(mes, {"url": r["url_edicao"], "sha": r.get("sha256_edicao", ""), "edicao": r.get("edicao")})
     meses = {}
@@ -864,7 +868,8 @@ def _nomeacoes(ctx: Contexto) -> dict | None:
                                   ed.get("url", ""), sha256=ed.get("sha", ""),
                                   nota="A edição aberta é a primeira do mês com ato; cada ato aponta a sua.")
         meses[mes] = {a: N(n, k) for a, n in atos.items()}
-    return {"meses": meses, "quadro_atual": bruto.get("quadro_atual"), "regra": bruto.get("regra_de_analise", "")}
+    return {"meses": meses, "atos": {m: sorted(v) for m, v in sorted(lista.items())},
+            "quadro_atual": bruto.get("quadro_atual"), "regra": bruto.get("regra_de_analise", "")}
 
 
 # =============================================================================================

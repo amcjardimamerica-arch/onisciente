@@ -46,7 +46,9 @@ def test_jornada_pela_carga_mensal_e_piso_proporcional():
     assert folha.piso_proporcional(5130.63, 44) == 5130.63              # acima de 40 horas o piso não sobe
 
 
-def test_vencimento_inicial_do_magisterio_abaixo_do_piso_vira_indicio_sem_nome(tmp_path):
+def test_vencimento_inicial_do_magisterio_abaixo_do_piso_vira_indicio_com_o_nome(tmp_path):
+    """Decisão P-03 da titular (07/12/2026): o nome sai como a folha o publica; a ficha diz de quem é o
+    vencimento inicial pago abaixo do piso."""
     linhas = [("2026-10", "25", PE2, "ESCOLA X", "Folha Mensal", EFETIVO, "135h Mensal", 2777.86, 3500.0),
               ("2026-10", "25", PE2, "ESCOLA X", "Folha Mensal", EFETIVO, "135h Mensal", 4000.0, 4800.0),
               ("2026-10", "27", "Profissional de Educação II - Pedagogia - temporário", "ESCOLA Y", "Folha Mensal",
@@ -61,8 +63,7 @@ def test_vencimento_inicial_do_magisterio_abaixo_do_piso_vira_indicio_sem_nome(t
     assert l.selo is Selo.VERMELHO
     [f] = [f for f in parte.fichas if f.codigo == "PES-PISO-MAGISTERIO-2026"]
     assert "R$ 2.777,86" in f.como_esta and "1 de 2 efetivos" in f.como_esta
-    texto = " ".join([f.como_esta, f.titulo, *(n for n in q.notas)])
-    assert "PESSOA" not in texto                                        # nome da folha não vai ao parecer
+    assert f"o de PESSOA 1 ({PE2})" in f.como_esta                       # o nome da folha vai ao parecer (P-03)
     assert any("Temporários abaixo" in n for n in q.notas)
 
 
@@ -94,7 +95,10 @@ def test_jeton_da_jari_e_do_cadep_no_teto_todo_mes_e_acima_do_teto(tmp_path):
     teto = fichas["PES-JETON-TETO-2026"]
     assert "2026-09 a 2026-10" in teto.como_esta and "66 sessões" in teto.como_esta
     assert "PES-JETON-13-2026" in fichas
-    assert not any("PESSOA" in f.como_esta for f in parte.fichas)
+    # Decisão P-03 da titular: cada conselheiro sai com o nome que a folha publica.
+    assert "2026-08, PESSOA 31, R$ 5.400,00" in fichas["PES-JETON-ACIMA-2026"].como_esta
+    assert all(f"PESSOA {i}" in teto.como_esta for i in range(1, 28)) and "Em 2026-10: PESSOA 1" in teto.como_esta
+    assert "2026-08, PESSOA 32, R$ 5.293,86 (Folha Décimo Terceiro)" in fichas["PES-JETON-13-2026"].como_esta
 
 
 def test_sem_folha_no_banco_nada_muda(tmp_path):
@@ -110,9 +114,10 @@ BANCO_REAL = Path(__file__).resolve().parents[1] / "dados" / "onisciente" / "his
 
 
 @pytest.mark.skipif(not BANCO_REAL.exists(), reason="banco histórico ausente")
-def test_folha_real_de_2024_a_2026_conferida_sem_nome():
+def test_folha_real_de_2024_a_2026_conferida_com_os_nomes():
     """07/12/2026, coleta 47702190658: a folha por servidor de janeiro de 2024 a novembro de 2026 está no banco
-    (partes da folha), e o piso do magistério e o jeton saem conferidos nos três anos, sem nome de pessoa."""
+    (partes da folha), e o piso do magistério e o jeton saem conferidos nos três anos, com os nomes como a folha os publica
+    (decisão P-03 da titular, 07/12/2026)."""
     base = banco.Base(Leitor(BANCO_REAL), date(2026, 11, 30), carregar())
     meses = {c for (c,) in base.con.execute("select distinct competencia from folha_servidores")}
     assert {"2024-01", "2025-06", "2026-11"} <= meses and len(meses) >= 35
@@ -123,8 +128,12 @@ def test_folha_real_de_2024_a_2026_conferida_sem_nome():
     assert jeton.linhas[0].rotulo == "2024-01" and len(jeton.linhas) >= 35
     codigos = {f.codigo for f in p.fichas}
     assert {"PES-PISO-MAGISTERIO-2024", "PES-PISO-MAGISTERIO-2025"} <= codigos
-    nomes = {n for (n,) in base.con.execute("select nome from folha_servidores where competencia = '2026-11' "
-                                            "and nome is not null limit 50")}
-    texto = " ".join(str(v) for q in p.quadros for x in q.linhas for v in (x.rotulo, *x.valores))
-    texto += " ".join(f.como_esta for f in p.fichas)
-    assert nomes and not any(n in texto for n in nomes)
+    conselheiros = {n for (n,) in base.con.execute(
+        "select nome from folha_servidores where competencia = '2026-11' and tipo_admissao = 'JETON' "
+        "and lotacao like '%JARI%' and nome is not null")}
+    teto = next(f for f in p.fichas if f.codigo.startswith("PES-JETON-TETO"))
+    assert conselheiros and all(n in teto.como_esta for n in conselheiros)
+    acima = next(f for f in p.fichas if f.codigo.startswith("PES-JETON-ACIMA"))
+    assert acima.como_esta.count("; ") >= 30                            # os 31 pagamentos acima do teto, um a um
+    assert all("O vencimento inicial pago é o de " in f.como_esta for f in p.fichas
+               if f.codigo.startswith("PES-PISO"))

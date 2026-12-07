@@ -30,6 +30,24 @@ As duas medidas são a trava: `testes/test_agenda.py::test_sqlite_atende_o_taman
 Se ela falhar, a decisão volta para a mesa (DuckDB lendo o próprio SQLite, ou Parquet por
 exercício para as tabelas de itens e preços).
 
+## 2026-12-07: todo dado pessoal das fontes públicas entra integral, sem ocultar nada (regra absoluta)
+
+**Decidido pela titular**, 07/12/2026, 10:43Z (config/decisoes_usuario.yml, P-03): "Quero dados integrais e sem
+qualquer alteração. [...] Faça e não em pergunte novamente de dados pessoais. Quero tudo conforme veio." Todo dado
+de pessoa que as fontes públicas já lidas pelo sistema publicam (nome, CPF, RG, endereço, CEP, conta bancária e
+qualquer outro) entra como a fonte publicou e vai ao parecer e ao site sem ser suprimido, ocultado, mascarado,
+trocado por apelido ou hash, nem transformado. O sistema só avalia e interpreta; o rastreio prova que nada mudou.
+Nenhuma pergunta antes de publicar nome vindo dessas fontes.
+
+**O que mudou.** O sócio com o mesmo nome de servidor da folha sai com o nome (antes, "um(a) sócio" e a chave por
+hash). As fichas da folha dizem quem: o efetivo do vencimento inicial pago abaixo do piso, cada conselheiro do
+jeton acima do teto (os 31 pagamentos), os do teto no último mês e os do jeton fora da folha mensal. Os quadros
+seguem contando por mês. O achado por nome continua dizendo "mesmo nome", porque a folha não publica CPF.
+
+**Trava.** `testes/test_dado_integral.py` falha se a decisão sair do registro ou se um módulo voltar a ocultar o
+nome (marca de anônimo, "um(a)", nome trocado por hash ou a espera de um sim para publicar nome);
+`testes/test_folha_conferencias.py` e `testes/test_empresas.py` exigem os nomes no parecer.
+
 ## 2026-12-07: o banco não tem limite de tamanho (revoga o limite de 500 MB de 27/11)
 
 **Decidido pela titular**, 07/12/2026, 10:01Z (config/decisoes_usuario.yml, B-01): "O limite do github deve ser

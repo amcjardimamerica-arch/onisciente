@@ -900,9 +900,9 @@
   situacao: cumprido
   evidencia: 'Regra PISO-MAGISTERIO conferida na folha por servidor de janeiro de 2024 a novembro de 2026 (coleta de
     07/12/2026): o menor vencimento pago aos efetivos de cada jornada contra o piso proporcional, uma linha por ano e
-    jornada, sem nome. Fica indício até a tabela de vencimentos da carreira (pedida na aba Dados sem Publicação).'
+    jornada, com o nome da folha (decisão P-03 de 07/12/2026). Fica indício até a tabela de vencimentos da carreira (pedida na aba Dados sem Publicação).'
   falta: ''
-  trava: testes/test_folha_conferencias.py::test_folha_real_de_2024_a_2026_conferida_sem_nome
+  trava: testes/test_folha_conferencias.py::test_folha_real_de_2024_a_2026_conferida_com_os_nomes
 - id: 112
   bloco: Pessoal (família PES)
   requisito: Quinquênio
@@ -920,7 +920,7 @@
     2026 (coleta de 07/12/2026): conselheiros pagos, no teto, acima do teto e jeton em 13º ou férias; os outros
     colegiados com jeton ficam em nota.'
   falta: ''
-  trava: testes/test_folha_conferencias.py::test_folha_real_de_2024_a_2026_conferida_sem_nome
+  trava: testes/test_folha_conferencias.py::test_folha_real_de_2024_a_2026_conferida_com_os_nomes
 - id: 114
   bloco: Pessoal (família PES)
   requisito: Aposentadorias
@@ -1555,7 +1555,7 @@
   bloco: Telas do protótipo
   requisito: Pessoal
   situacao: cumprido
-  evidencia: pessoal.html com a série do RGF e as contagens de nomeações, sem nomes nem CPF
+  evidencia: pessoal.html com a série do RGF, a contagem das nomeações e cada ato com o nome como o Diário publicou (decisão P-03, 07/12/2026)
   falta: ''
   trava: testes/test_telas.py::test_banco_real_rio_pisos_e_pessoal
 - id: 175

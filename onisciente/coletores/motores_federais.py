@@ -41,6 +41,7 @@ CREATE TABLE IF NOT EXISTS repasses_fns (ano INTEGER, mes TEXT, data TEXT, compe
     agencia TEXT, conta TEXT, ordem_bancaria TEXT, situacao TEXT, via TEXT);
 CREATE TABLE IF NOT EXISTS fnde_entidades (ano INTEGER, cnpj TEXT, nome TEXT, total_declarado REAL,
     liberacoes INTEGER, situacao TEXT, PRIMARY KEY (ano, cnpj));
+CREATE TABLE IF NOT EXISTS fnde_pessoas (ano INTEGER, nome TEXT, programa TEXT, tipo TEXT, PRIMARY KEY (ano, nome));
 CREATE TABLE IF NOT EXISTS liberacoes_fnde (ano INTEGER, mes TEXT, data TEXT, cnpj TEXT, entidade TEXT,
     programa TEXT, ordem_bancaria TEXT, banco TEXT, agencia TEXT, conta TEXT, valor REAL);
 CREATE TABLE IF NOT EXISTS emendas_municipio (planilha TEXT, emenda TEXT, ano INTEGER, mes TEXT, tipo TEXT,
@@ -81,7 +82,7 @@ TABELAS_DO_MOTOR = {
             ("repasse_dia_fns_dias", ""), ("fns_entidades", ""), ("fns_acoes", ""),
             ("fontes_federais", "motor = 'fns'")],
     "fnde": [("coletas", "motor = 'fnde'"), ("liberacoes_fnde", ""), ("fnde_entidades", ""),
-             ("fontes_federais", "motor = 'fnde'")],
+             ("fnde_pessoas", ""), ("fontes_federais", "motor = 'fnde'")],
     "transferegov": [("coletas", "motor = 'transferegov'"), ("transferegov_planos_especiais", ""),
                      ("emendas_municipio", ""),
                      ("transferegov_registros", ""), ("fontes_federais", "motor = 'transferegov'")],
@@ -523,6 +524,7 @@ def motor_fnde(ctx, uf: str, ibge6: str) -> None:
         ctx.antecipar("fnde", list(enderecos.values()), tempo=120)
         ctx.banco.con.execute("DELETE FROM liberacoes_fnde WHERE ano = ?", (ano,))
         ctx.banco.con.execute("DELETE FROM fnde_entidades WHERE ano = ?", (ano,))
+        ctx.banco.con.execute("DELETE FROM fnde_pessoas WHERE ano = ?", (ano,))
         total_linhas, problemas = 0, 0
         for e in ents:
             url = enderecos[e["cnpj"]]
@@ -548,6 +550,9 @@ def motor_fnde(ctx, uf: str, ibge6: str) -> None:
             linha_ent.update(total_declarado=total, liberacoes=len(libs), situacao="lido")
             ctx.banco.inserir("fnde_entidades", linha_ent)
             total_linhas += len(libs)
+        for pf in fnde.pessoas(cf.decodificar(lista.conteudo)):     # decisão P-03: a pessoa física entra também
+            ctx.banco.inserir("fnde_pessoas", {"ano": ano, "nome": pf["nome"], "programa": pf["programa"],
+                                               "tipo": pf["tipo"]})
         situacao = "lido" if total_linhas else "vazio"
         if problemas:
             situacao = "falha" if problemas == len(ents) else situacao

@@ -954,10 +954,16 @@
       var ms = Object.keys(nm.meses).filter(function (m) { return m <= S.c; }).sort().slice(-12), atos = {};
       ms.forEach(function (m) { Object.keys(nm.meses[m]).forEach(function (a) { atos[a] = 1; }); });
       atos = Object.keys(atos).sort();
-      h += painel('atos', 'Atos de pessoal da pasta no Diário Oficial', 'Contagem dos atos publicados nos últimos 12 meses com ato, por tipo. Só contagens: nenhum nome, matrícula ou CPF aparece nas telas.',
+      var lista = [];
+      ms.forEach(function (m) { ((nm.atos || {})[m] || []).forEach(function (x) { lista.push(x); }); });
+      h += painel('atos', 'Atos de pessoal da pasta no Diário Oficial', 'Os atos publicados nos últimos 12 meses com ato: a contagem por tipo e cada ato com o nome e o cargo como o Diário publicou.',
         ms.length ? '<div class="rola"><table class="t"><thead><tr><th>Mês</th>' + atos.map(function (a) { return '<th class="num">' + esc(a) + '</th>'; }).join('') + '</tr></thead><tbody>' +
           ms.map(function (m) { return '<tr><td>' + esc(L.mesCurto(m)) + '</td>' + atos.map(function (a) { return '<td class="num">' + (nm.meses[m][a] ? num(nm.meses[m][a], 'int') : '') + '</td>'; }).join('') + '</tr>'; }).join('') +
-          '</tbody></table></div>' : '<p class="sub">Nenhum ato até este período.</p>', { lamina: false });
+          '</tbody></table></div>' +
+          (lista.length ? '<div class="rola"><table class="t cartoes"><thead><tr><th>Data</th><th>Ato</th><th>Nome</th><th>Cargo</th><th>Edição</th></tr></thead><tbody>' +
+            lista.map(function (x) { return '<tr><td data-r="Data">' + esc(x[0]) + '</td><td data-r="Ato">' + esc(x[1]) + '</td><td data-r="Nome">' + esc(x[2]) + '</td><td data-r="Cargo">' + esc(x[3]) + '</td><td data-r="Edição">' + (x[4] ? '<a href="' + esc(x[4]) + '" target="_blank" rel="noopener">Diário' + (x[5] ? ', p. ' + esc(String(x[5])) : '') + '</a>' : '') + '</td></tr>'; }).join('') +
+            '</tbody></table></div>' : '')
+          : '<p class="sub">Nenhum ato até este período.</p>', { lamina: false });
     }
     h += blocoFichas(D.fichas, 'O que a lei manda pagar e não foi pago', 'As fichas de pessoal no recorte.', 'fichas');
     return h;
@@ -1566,6 +1572,62 @@
     return h;
   };
 
+  // --- Dados sem publicação ------------------------------------------------------------------
+  // Pedido da titular de 06/12/2026: os pedidos de acesso à informação ficam aqui, prontos e não enviados.
+  // Cada lacuna do sistema diz o dado exato a pedir, e os ofícios saem agrupados por órgão.
+  var TIPO_PEDIDO = { registro: 'lacuna conhecida', panorama: 'conferência do mês', prazo: 'prazo vencido', norma: 'norma não localizada' };
+  T.sem_publicacao = function () {
+    var ps = D.pedidos || [], ofs = D.oficios || [];
+    var orgaos = [];
+    ps.forEach(function (p) { if (orgaos.indexOf(p.orgao) < 0) orgaos.push(p.orgao); });
+    orgaos.sort();
+    var h = painel('resumo', 'Os dados que faltam publicar e o pedido de cada um',
+      ps.length + ' dado(s) a pedir, em ' + ofs.length + ' ofício(s), um por órgão. ' + esc(D.aviso),
+      '<p class="nota">' + selo('roxo') + ' Cada linha é uma lacuna do sistema: o dado exato a pedir, a conferência que ele destrava, onde a lei manda publicar e o fundamento. A lista se refaz a cada geração do painel: entra o que as conferências apuram como não publicado e sai o que passa a ser publicado.</p>',
+      { eyebrow: 'Acesso à informação' });
+    var filtros = '<div class="filtros" style="margin-bottom:10px"><label class="sr" for="busca-semp">Buscar</label><input type="search" id="busca-semp" placeholder="Buscar dado, órgão ou fundamento"> ' +
+      '<label class="sr" for="sel-orgao-semp">Órgão</label><select id="sel-orgao-semp"><option value="">Todos os órgãos</option>' +
+      orgaos.map(function (o) { return '<option value="' + esc(o) + '">' + esc(o) + '</option>'; }).join('') + '</select></div>';
+    h += painel('pedidos', 'O dado exato a pedir, lacuna por lacuna', 'Agrupado pelo órgão que guarda o dado.',
+      ps.length ? filtros + orgaos.map(function (o) {
+        var doOrgao = ps.filter(function (p) { return p.orgao === o; });
+        return '<div data-orgao="' + esc(o) + '"><h3 style="margin:14px 0 6px;font-size:16px">' + esc(o) + ' · ' + doOrgao.length + ' dado(s)</h3><div class="rola"><table class="t cartoes"><thead><tr><th>Dado a pedir</th><th>Conferência que destrava</th><th>Onde deveria estar</th><th>Fundamento</th></tr></thead><tbody>' +
+          doOrgao.map(function (p) {
+            var meta = [TIPO_PEDIDO[p.tipo] || p.tipo, p.periodo, p.requisitos && p.requisitos.length ? 'requisito(s) ' + p.requisitos.join(', ') : ''].filter(Boolean).join(' · ');
+            return '<tr data-busca-semp="' + esc((p.o_que_falta + ' ' + p.orgao + ' ' + p.fundamento + ' ' + p.conferencia_impedida).toLowerCase()) + '"><td data-r="Dado a pedir">' + selo('roxo') + ' <b>' + esc(p.o_que_falta) + '</b><br><span class="nota">' + esc(meta) + ' · ' + origem(p.fonte, 'ver a fonte') + '</span>' +
+              (p.origem ? '<br><span class="sub">' + esc(p.origem) + '</span>' : '') + '</td><td data-r="Conferência">' + esc(p.conferencia_impedida) + '</td><td data-r="Onde">' + esc(p.onde) + '</td><td data-r="Fundamento">' + esc(p.fundamento) + '</td></tr>';
+          }).join('') + '</tbody></table></div></div>';
+      }).join('') : '<p>' + selo('ok', 'nada faltando') + ' Nenhum dado sem publicação registrado.</p>');
+    h += painel('oficios-semp', 'Os ofícios prontos, um por órgão', 'O texto completo para conferir, assinar e protocolar. Nada é enviado por aqui.',
+      ofs.length ? ofs.map(function (o, i) {
+        return '<details' + (i ? '' : ' open') + '><summary><b>' + esc(o.destinatario) + '</b> · ' + o.itens + ' item(ns)</summary><p><button type="button" class="bt" data-copiar="ofsp-' + i + '">Copiar o texto</button></p><pre class="oficio" id="ofsp-' + i + '">' + esc(o.texto) + '</pre></details>';
+      }).join('') : '<p class="sub">Nenhum ofício a gerar.</p>');
+    h += painel('escada-semp', 'Se não responderem', 'A escada contra a não resposta, degrau por degrau.',
+      '<div class="escada">' + (D.escada || []).map(function (d) {
+        return '<div class="degrau"><p class="eyebrow">Degrau ' + d.n + '</p><h3>' + esc(d.nome) + '</h3><p>' + esc(d.fundamento) + '</p><p>' + (d.decidir ? 'Resposta em ' + d.decidir + ' dias. ' : '') + (d.agir ? 'Recurso em ' + d.agir + ' dias. ' : '') + esc(d.obs || '') + '</p></div>';
+      }).join('') + '</div>', { lamina: false });
+    depois.push(function () {
+      var b = document.getElementById('busca-semp'), so = document.getElementById('sel-orgao-semp');
+      function filtrar() {
+        var t = b ? b.value.toLowerCase() : '', o = so ? so.value : '';
+        document.querySelectorAll('[data-orgao]').forEach(function (g) {
+          var mostra = !o || g.dataset.orgao === o, algum = false;
+          g.querySelectorAll('[data-busca-semp]').forEach(function (tr) { var v = mostra && (!t || tr.dataset.buscaSemp.indexOf(t) >= 0); tr.hidden = !v; if (v) algum = true; });
+          g.hidden = !algum;
+        });
+      }
+      if (b) b.oninput = filtrar;
+      if (so) so.onchange = filtrar;
+      document.querySelectorAll('[data-copiar]').forEach(function (bt) {
+        bt.onclick = function () {
+          var t = document.getElementById(bt.dataset.copiar).textContent;
+          (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { bt.textContent = 'Copiado'; }, function () { bt.textContent = 'Selecione e copie'; });
+        };
+      });
+    });
+    return h;
+  };
+
   // --- Previsto e realizado-----------------------------------------------------------------
   T.tempo = function () {
     var fun = funcaoDoRecorte();
@@ -1629,7 +1691,8 @@
   // As normas não têm contagem; os grupos e a JUCEG têm a fixa de 2024 a 2026 (C.fixas).
   // 03/12/2026: as Desconformidades contam todas as fichas do recorte; Secretarias e Normas não têm contagem
   // própria (o zero com a bolinha verde dava a entender "tudo conforme").
-  var SEM_CONTA = ['leis', 'secretarias'];
+  // 06/12/2026: os Dados sem Publicação têm a contagem própria de pedidos (C.fixas), não a das fichas.
+  var SEM_CONTA = ['leis', 'secretarias', 'sem_publicacao'];
   // O fluxo no celular: os ladrilhos das etapas e, logo abaixo, a gaveta com as telas da etapa aberta.
   var gavetaEtapa = null;
   function abrirGaveta(etapa) {

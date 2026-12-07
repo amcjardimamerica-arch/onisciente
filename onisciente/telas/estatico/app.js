@@ -954,10 +954,16 @@
       var ms = Object.keys(nm.meses).filter(function (m) { return m <= S.c; }).sort().slice(-12), atos = {};
       ms.forEach(function (m) { Object.keys(nm.meses[m]).forEach(function (a) { atos[a] = 1; }); });
       atos = Object.keys(atos).sort();
-      h += painel('atos', 'Atos de pessoal da pasta no Diário Oficial', 'Contagem dos atos publicados nos últimos 12 meses com ato, por tipo. Só contagens: nenhum nome, matrícula ou CPF aparece nas telas.',
+      var lista = [];
+      ms.forEach(function (m) { ((nm.atos || {})[m] || []).forEach(function (x) { lista.push(x); }); });
+      h += painel('atos', 'Atos de pessoal da pasta no Diário Oficial', 'Os atos publicados nos últimos 12 meses com ato: a contagem por tipo e cada ato com o nome e o cargo como o Diário publicou.',
         ms.length ? '<div class="rola"><table class="t"><thead><tr><th>Mês</th>' + atos.map(function (a) { return '<th class="num">' + esc(a) + '</th>'; }).join('') + '</tr></thead><tbody>' +
           ms.map(function (m) { return '<tr><td>' + esc(L.mesCurto(m)) + '</td>' + atos.map(function (a) { return '<td class="num">' + (nm.meses[m][a] ? num(nm.meses[m][a], 'int') : '') + '</td>'; }).join('') + '</tr>'; }).join('') +
-          '</tbody></table></div>' : '<p class="sub">Nenhum ato até este período.</p>', { lamina: false });
+          '</tbody></table></div>' +
+          (lista.length ? '<div class="rola"><table class="t cartoes"><thead><tr><th>Data</th><th>Ato</th><th>Nome</th><th>Cargo</th><th>Edição</th></tr></thead><tbody>' +
+            lista.map(function (x) { return '<tr><td data-r="Data">' + esc(x[0]) + '</td><td data-r="Ato">' + esc(x[1]) + '</td><td data-r="Nome">' + esc(x[2]) + '</td><td data-r="Cargo">' + esc(x[3]) + '</td><td data-r="Edição">' + (x[4] ? '<a href="' + esc(x[4]) + '" target="_blank" rel="noopener">Diário' + (x[5] ? ', p. ' + esc(String(x[5])) : '') + '</a>' : '') + '</td></tr>'; }).join('') +
+            '</tbody></table></div>' : '')
+          : '<p class="sub">Nenhum ato até este período.</p>', { lamina: false });
     }
     h += blocoFichas(D.fichas, 'O que a lei manda pagar e não foi pago', 'As fichas de pessoal no recorte.', 'fichas');
     return h;
