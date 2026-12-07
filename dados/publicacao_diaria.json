@@ -645,18 +645,51 @@
       "situacao": "INEXISTENTE",
       "util": true,
       "nota": "nenhuma edição indexada para o dia"
+    },
+    "2026-12-01": {
+      "situacao": "INEXISTENTE",
+      "util": true,
+      "nota": "nenhuma edição indexada para o dia"
+    },
+    "2026-12-02": {
+      "situacao": "INEXISTENTE",
+      "util": true,
+      "nota": "nenhuma edição indexada para o dia"
+    },
+    "2026-12-03": {
+      "situacao": "INEXISTENTE",
+      "util": true,
+      "nota": "nenhuma edição indexada para o dia"
+    },
+    "2026-12-04": {
+      "situacao": "INEXISTENTE",
+      "util": true,
+      "nota": "nenhuma edição indexada para o dia"
+    },
+    "2026-12-05": {
+      "situacao": "NAO_UTIL",
+      "util": false
+    },
+    "2026-12-06": {
+      "situacao": "NAO_UTIL",
+      "util": false
+    },
+    "2026-12-07": {
+      "situacao": "INEXISTENTE",
+      "util": true,
+      "nota": "nenhuma edição indexada para o dia"
     }
   },
-  "gerado_em": "2026-11-30T21:59:19.128090+00:00",
+  "gerado_em": "2026-12-07T22:30:48.993622+00:00",
   "resumo": {
-    "dias_uteis": 88,
+    "dias_uteis": 93,
     "contagem": {
       "SEM_ATO": 5,
       "PUBLICOU": 9,
-      "INEXISTENTE": 74
+      "INEXISTENTE": 79
     },
     "ultima_publicacao": "2026-11-17",
-    "dias_desde_ultima": 13,
-    "inexistentes": 74
+    "dias_desde_ultima": 20,
+    "inexistentes": 79
   }
 }
