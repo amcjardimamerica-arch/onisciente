@@ -55,6 +55,29 @@ no_banco:
     fonte_que_publica_inteiro:
       - "Cruzamento no próprio banco: o mesmo favorecido (nome e dígitos do meio) com o CPF inteiro na despesa de Goiânia, no PNCP ou no FNS"
       - "Portal da Transparência da União, pagamentos da transferência fundo a fundo (a_conferir)"
+  # 07/12/2026, coleta 47702190658: os trechos lidos dos documentos que o órgão anexa no PNCP (contrato, ata,
+  # edital, inexigibilidade). O CPF mascarado está no PDF que o órgão publicou (testemunhas, presidente,
+  # artista): o coletor só extrai o texto do PDF e nenhum código do sistema mascara (trava
+  # testes/test_dado_da_fonte.py). O cadastro do contrato no PNCP traz o fornecedor com o documento inteiro.
+  - tabela: pncp_arquivos
+    coluna: fecho
+    fonte: Órgão contratante, documento do contrato anexado ao PNCP (bloco de assinaturas e testemunhas)
+    forma: "***.NNN.NNN-** (os seis dígitos do meio)"
+    fonte_que_publica_inteiro:
+      - "Cruzamento no próprio banco: a mesma pessoa (nome e seis do meio) com o CPF inteiro no PNCP, na despesa de Goiânia, nas sanções ou no FNS"
+      - "O processo administrativo do contrato no órgão (pedido por acesso à informação, na aba Dados sem Publicação)"
+  - tabela: pncp_arquivos
+    coluna: qualificacao
+    fonte: Órgão contratante, documento do contrato anexado ao PNCP (qualificação das partes)
+    forma: "***.NNN.NNN-** (os seis dígitos do meio)"
+    fonte_que_publica_inteiro:
+      - "Os mesmos do fecho"
+  - tabela: pncp_compras_arquivos
+    coluna: trechos
+    fonte: Órgão contratante, documentos da contratação anexados ao PNCP (edital, termo de referência, inexigibilidade)
+    forma: "***.NNN.NNN-** (os seis dígitos do meio)"
+    fonte_que_publica_inteiro:
+      - "Os mesmos do fecho"
 nos_publicados_antigos:
   # Páginas do Cadê o Queijo feitas a partir do texto do Diário Oficial do Município, que já publica o CPF de
   # servidores e beneficiários mascarado (***.NNN.NNN-**). Ficam como a fonte publicou.

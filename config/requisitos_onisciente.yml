@@ -897,24 +897,30 @@
 - id: 111
   bloco: Pessoal (família PES)
   requisito: Piso do magistério
-  situacao: parcial
-  evidencia: Regra PISO-MAGISTERIO e pedido da folha do magistério ao órgão que a guarda
-  falta: A folha por servidor não está no banco; falta coletá-la
-  trava: testes/test_conferencias_banco.py::test_cada_regra_da_folha_vira_pedido_ao_orgao_que_tem_a_folha
+  situacao: cumprido
+  evidencia: 'Regra PISO-MAGISTERIO conferida na folha por servidor de janeiro de 2024 a novembro de 2026 (coleta de
+    07/12/2026): o menor vencimento pago aos efetivos de cada jornada contra o piso proporcional, uma linha por ano e
+    jornada, sem nome. Fica indício até a tabela de vencimentos da carreira (pedida na aba Dados sem Publicação).'
+  falta: ''
+  trava: testes/test_folha_conferencias.py::test_folha_real_de_2024_a_2026_conferida_sem_nome
 - id: 112
   bloco: Pessoal (família PES)
   requisito: Quinquênio
   situacao: parcial
-  evidencia: Regra QUINQUENIO (tolerância zero) e pedido da folha
-  falta: A folha por servidor não está no banco; falta coletá-la
+  evidencia: Regra QUINQUENIO (tolerância zero); a folha por servidor de 2024 a 2026 está no banco, com a data de
+    admissão de cada servidor
+  falta: A planilha da folha traz o salário, os proventos e os descontos somados, sem a verba do adicional por tempo
+    de serviço; a conferência do quinquênio precisa do contracheque por verba (pedido ao órgão).
   trava: testes/test_conferencias_banco.py::test_cada_regra_da_folha_vira_pedido_ao_orgao_que_tem_a_folha
 - id: 113
   bloco: Pessoal (família PES)
   requisito: Jeton
-  situacao: parcial
-  evidencia: Regra JETON e pedido dos jetons pagos
-  falta: Os pagamentos de jeton por conselheiro não estão no banco; falta coletá-los
-  trava: testes/test_conferencias_banco.py::test_cada_regra_da_folha_vira_pedido_ao_orgao_que_tem_a_folha
+  situacao: cumprido
+  evidencia: 'Regra JETON conferida mês a mês na folha de jetons da JARI e do CADEP de janeiro de 2024 a novembro de
+    2026 (coleta de 07/12/2026): conselheiros pagos, no teto, acima do teto e jeton em 13º ou férias; os outros
+    colegiados com jeton ficam em nota.'
+  falta: ''
+  trava: testes/test_folha_conferencias.py::test_folha_real_de_2024_a_2026_conferida_sem_nome
 - id: 114
   bloco: Pessoal (família PES)
   requisito: Aposentadorias

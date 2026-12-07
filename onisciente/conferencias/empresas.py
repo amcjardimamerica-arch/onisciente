@@ -478,6 +478,9 @@ class _Conferidor:
         self.achados: list[Achado] = achados
         self.pessoas = {cnpj: pessoas_da_empresa(lista) for cnpj, lista in socios.items()}
         self._indice: tuple | None = None          # das sanções, montado no primeiro uso (_candidatas)
+        # Os servidores pelo nome normalizado, na ordem da folha (montado no primeiro uso): com a folha de 2024
+        # a 2026 são dezenas de milhares de pessoas, e comparar cada sócio com cada uma travava a conferência.
+        self._servidores_por_nome: dict[str, list[dict]] | None = None
         self._do_basico: tuple | None = None       # contratos e itens por CNPJ básico (_experiencia)
 
     def add(self, tipo: str, c: Contrato, chave: str, descricao: str, *, valor: float | None = None,
@@ -805,10 +808,12 @@ class _Conferidor:
                     alvos.append((p.nome, miolo_cpf(p.doc), p.qualificacao or "sócio"))
         else:
             alvos.append((_norm(c.fornecedor), c.ni if len(c.ni) == 6 else c.ni[3:9], "fornecedor pessoa física"))
-        for nome, miolo, papel in alvos:
+        if self._servidores_por_nome is None:
+            self._servidores_por_nome = defaultdict(list)
             for s in self.servidores:
-                if _norm(s.get("nome")) != nome:
-                    continue
+                self._servidores_por_nome[_norm(s.get("nome"))].append(s)
+        for nome, miolo, papel in alvos:
+            for s in self._servidores_por_nome.get(nome, ()):
                 sm = miolo_cpf(s.get("cpf"))
                 if sm and miolo and sm != miolo:
                     continue

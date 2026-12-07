@@ -104,3 +104,27 @@ def test_sem_folha_no_banco_nada_muda(tmp_path):
     con.close()
     parte = folha.conferir(banco.Base(Leitor(caminho), date(2026, 10, 31), carregar(), tmp_path))
     assert not parte.quadros and not parte.fichas
+
+
+BANCO_REAL = Path(__file__).resolve().parents[1] / "dados" / "onisciente" / "historico.db"
+
+
+@pytest.mark.skipif(not BANCO_REAL.exists(), reason="banco histórico ausente")
+def test_folha_real_de_2024_a_2026_conferida_sem_nome():
+    """07/12/2026, coleta 47702190658: a folha por servidor de janeiro de 2024 a novembro de 2026 está no banco
+    (partes da folha), e o piso do magistério e o jeton saem conferidos nos três anos, sem nome de pessoa."""
+    base = banco.Base(Leitor(BANCO_REAL), date(2026, 11, 30), carregar())
+    meses = {c for (c,) in base.con.execute("select distinct competencia from folha_servidores")}
+    assert {"2024-01", "2025-06", "2026-11"} <= meses and len(meses) >= 35
+    p = folha.conferir(base)
+    piso = next(q for q in p.quadros if q.titulo.startswith("Vencimento inicial do magistério"))
+    jeton = next(q for q in p.quadros if q.titulo.startswith("Jeton da JARI"))
+    assert {x.rotulo[:4] for x in piso.linhas} == {"2024", "2025", "2026"}
+    assert jeton.linhas[0].rotulo == "2024-01" and len(jeton.linhas) >= 35
+    codigos = {f.codigo for f in p.fichas}
+    assert {"PES-PISO-MAGISTERIO-2024", "PES-PISO-MAGISTERIO-2025"} <= codigos
+    nomes = {n for (n,) in base.con.execute("select nome from folha_servidores where competencia = '2026-11' "
+                                            "and nome is not null limit 50")}
+    texto = " ".join(str(v) for q in p.quadros for x in q.linhas for v in (x.rotulo, *x.valores))
+    texto += " ".join(f.como_esta for f in p.fichas)
+    assert nomes and not any(n in texto for n in nomes)

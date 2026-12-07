@@ -342,9 +342,7 @@ def test_nenhum_texto_da_fonte_e_cortado_na_gravacao():
 
 # --- O banco real -------------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="o banco real ainda tem o que o sistema mascarou entre ee68c14 e a "
-                   "decisão de 28/11/2026: sai depois do python -m onisciente restaurar-fonte --gravar e da "
-                   "releitura da despesa; quando passar, esta marca sai (P-01)")
+# A marca xfail saiu em 07/12/2026: a coleta 47702190658 releu a fonte e o banco real passou (P-01).
 def test_banco_real_sem_nada_mascarado_pelo_sistema():
     from onisciente import restauracao_fonte
     if not historico.BANCO.exists():
