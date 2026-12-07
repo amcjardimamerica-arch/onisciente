@@ -68,8 +68,11 @@ def _fluxo_ole(dados: bytes, nome: str = "Workbook") -> bytes:
         return _inteiro(cadeia(inicio), tamanho)
     mini_fat = list(struct.unpack_from(f"<{len(cadeia(mini_fat_inicio)) // 4}I", cadeia(mini_fat_inicio)))
     mini_fluxo = cadeia(raiz[2])
-    partes, i = [], inicio
+    partes, i, vistos = [], inicio, set()
     while i not in (_FIM, _LIVRE) and i < len(mini_fat):
+        if i in vistos:                          # cadeia em círculo: resposta malformada, não um laço sem fim
+            raise PlanilhaInvalida("planilha .xls malformada: a cadeia do mini-FAT volta sobre si mesma")
+        vistos.add(i)
         partes.append(mini_fluxo[i * tam_mini:(i + 1) * tam_mini])
         i = mini_fat[i]
     return _inteiro(b"".join(partes), tamanho)

@@ -26,6 +26,47 @@ def test_leitor_xls_le_a_planilha_do_portal_sem_dependencia():
         xls_biff.ler(b"<html>nada</html>")
 
 
+def _ole2_com_mini_fat_em_circulo() -> bytes:
+    """Um .xls mínimo cujo Workbook mora no mini-fluxo e cuja cadeia do mini-FAT volta sobre si (0 -> 1 -> 0)."""
+    import struct
+    fim, livre = 0xFFFFFFFE, 0xFFFFFFFF
+    cab = bytearray(512)
+    cab[:8] = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+    struct.pack_into("<HH", cab, 30, 9, 6)                     # setor de 512, mini-setor de 64
+    struct.pack_into("<II", cab, 44, 1, 1)                     # 1 setor de FAT; diretório no setor 1
+    struct.pack_into("<IIIII", cab, 56, 4096, 2, 1, fim, 0)    # mini-FAT no setor 2; sem DIFAT extra
+    struct.pack_into("<109I", cab, 76, 0, *[livre] * 108)
+    fat = struct.pack("<128I", 0xFFFFFFFD, fim, fim, fim, *[livre] * 124)
+
+    def entrada(nome: str, tipo: int, inicio: int, tamanho: int) -> bytes:
+        e = bytearray(128)
+        n = (nome + "\0").encode("utf-16-le")
+        e[:len(n)] = n
+        struct.pack_into("<H", e, 64, len(n))
+        e[66] = tipo
+        struct.pack_into("<II", e, 116, inicio, tamanho)
+        return bytes(e)
+
+    diretorio = entrada("Root Entry", 5, 3, 128) + entrada("Workbook", 2, 0, 128) + bytes(256)
+    mini_fat = struct.pack("<128I", 1, 0, *[livre] * 126)
+    return bytes(cab) + fat + diretorio + mini_fat + bytes(512)
+
+
+def test_mini_fat_em_circulo_e_planilha_invalida_e_nao_laco_sem_fim():
+    """Revisão automática do PR 20 (07/12/2026): uma resposta malformada com o mini-FAT em círculo não pode
+    prender o motor da folha num laço sem fim; vira PlanilhaInvalida, que o coletor anota e refaz."""
+    with pytest.raises(xls_biff.PlanilhaInvalida, match="volta sobre si"):
+        xls_biff.ler(_ole2_com_mini_fat_em_circulo())
+
+
+def test_folha_em_branco_sem_cabecalho_e_falha_e_nao_mes_vazio(monkeypatch):
+    """Revisão automática do PR 20 (07/12/2026): o mês sem folha vem com o cabeçalho; uma folha em branco, sem
+    ele, é resposta malformada e vira falha a refazer, sem apagar o que o mês já tem no banco."""
+    monkeypatch.setattr(xls_biff, "ler", lambda dados: {"servidores": []})
+    with pytest.raises(fg.PlanilhaDaFolhaInvalida, match="sem o cabeçalho"):
+        fg.linhas_da_planilha(VAZIA)
+
+
 def test_planilha_cortada_com_assinatura_ole2_e_planilha_invalida():
     """Uma resposta cortada que ainda começa com a assinatura OLE2 não para o motor: vira PlanilhaInvalida, que o
     coletor anota como falha e refaz na próxima rodada. Cortada em qualquer ponto, nunca devolve só as primeiras

@@ -95,7 +95,9 @@ def linhas_da_planilha(dados: bytes) -> list[dict]:
         raise PlanilhaDaFolhaInvalida("planilha sem folhas")
     tabela = next(iter(folhas.values()))
     if not tabela:
-        return []
+        # Mês sem folha vem com o cabeçalho e nenhuma linha; uma folha em branco, sem nem o cabeçalho, é resposta
+        # malformada: vira falha para nova tentativa e não apaga o que o mês já tem no banco.
+        raise PlanilhaDaFolhaInvalida("planilha em branco, sem o cabeçalho da folha")
     cab = [str(c).strip() for c in tabela[0]]
     if not {"Matrícula", "Nome", "Valor Proventos"} <= set(cab):
         raise PlanilhaDaFolhaInvalida(f"cabeçalho inesperado: {cab[:6]}")
