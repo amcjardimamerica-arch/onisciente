@@ -25,10 +25,26 @@ a coleta incremental da agenda (`onisciente/agenda.py`) usa `ATTACH` para somar 
 ao banco sem refazer nada. Com a série estendida até 2019 o banco deve ficar perto de 3,5
 vezes o tamanho de hoje, cerca de 250 MB, ainda folgado.
 
-**Quando rever.** Se o arquivo passar de 500 MB ou a consulta de referência passar de 2 s.
+**Quando rever.** Se o arquivo passar de 500 MB ou a consulta de referência passar de 2 s. (O limite de 500 MB foi revogado pela titular em 07/12/2026; ver a decisão de 07/12 acima.)
 As duas medidas são a trava: `testes/test_agenda.py::test_sqlite_atende_o_tamanho_e_a_consulta_de_referencia`.
 Se ela falhar, a decisão volta para a mesa (DuckDB lendo o próprio SQLite, ou Parquet por
 exercício para as tabelas de itens e preços).
+
+## 2026-12-07: o banco não tem limite de tamanho (revoga o limite de 500 MB de 27/11)
+
+**Decidido pela titular**, 07/12/2026, 10:01Z (config/decisoes_usuario.yml, B-01): "O limite do github deve ser
+removido. O banco deve ter o tamanho necessário que for." O banco tem o tamanho que os dados completos pedirem,
+e nada é cortado para caber. O SQLite continua: com a folha inteira (35 meses, 1.843.474 linhas) o banco chegou
+a 815 MB e a consulta de referência segue abaixo de 2 s.
+
+**O que continua.** O GitHub recusa qualquer arquivo acima de 100 MiB, e esse limite não é do sistema: cada
+arquivo versionado fica abaixo de 95 MB, e as tabelas grandes vão em partes. A folha e o rastreio vão em gzip,
+que é compressão sem perda (o dado volta inteiro); o SQLite de trabalho é remontado das partes a cada rodada.
+
+**Trava.** `testes/test_agenda.py::test_sqlite_atende_o_tamanho_e_a_consulta_de_referencia` mede só a consulta
+de referência (abaixo de 2 s); `testes/test_agenda.py::test_banco_sem_limite_de_tamanho_pela_decisao_b01`
+falha se um limite de tamanho do banco voltar sem nova decisão; `testes/test_tamanho_dos_arquivos.py` guarda o
+limite do GitHub por arquivo.
 
 ## 2026-11-27: as leis vêm do ctresb/leis e do Sileg direto, sem o leis-mcp (requisito 95)
 

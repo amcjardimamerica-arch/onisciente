@@ -173,3 +173,27 @@ decisoes:
       - testes/test_sem_publicacao.py::test_conferencias_do_mes_entram_sozinhas_sem_repetir
       - testes/test_sem_publicacao.py::test_nada_e_enviado_por_aqui
       - testes/test_sem_publicacao.py::test_o_mesmo_pedido_em_meses_seguidos_e_os_nomes_do_mesmo_orgao_viram_um_so
+
+  - id: B-01
+    data: "2026-12-07T10:01Z"
+    texto_do_usuario: >-
+      O limite do github deve ser removido. O banco deve ter o tamanho necessário que for. / Sem o limite, publique
+      no painel / Quero dados completos e não precisa comprimir / Faça algo que funciona e atinja a finalidade
+    regra: >-
+      O banco do Onisciente não tem limite de tamanho: tem o tamanho que os dados completos de 2024 a 2026 pedirem.
+      Nenhum dado é cortado, resumido ou descartado para caber. O que segue valendo é o limite que o próprio GitHub
+      impõe a cada arquivo (100 MiB, recusado no envio), que não é do sistema e não pode ser tirado: por isso cada
+      arquivo versionado fica abaixo de 95 MB (testes/test_tamanho_dos_arquivos.py), e as tabelas grandes vão em
+      partes. As partes da folha e do rastreio seguem em gzip porque a compressão é sem perda (o arquivo volta byte
+      a byte) e é o que deixa o envio e a leitura no fluxo do GitHub funcionarem; não é corte de dado.
+    revoga:
+      - o_que: >-
+          O limite de 500 MB do banco inteiro da decisão de 27/11/2026 (docs/onisciente/decisoes.md, requisito 156),
+          conferido em testes/test_agenda.py::test_sqlite_atende_o_tamanho_e_a_consulta_de_referencia.
+    cumprida_em:
+      - docs/onisciente/decisoes.md (a decisão de 07/12/2026)
+      - testes/test_agenda.py (a trava mede a consulta de referência e não mede mais o tamanho)
+    travas:
+      - testes/test_agenda.py::test_sqlite_atende_o_tamanho_e_a_consulta_de_referencia
+      - testes/test_agenda.py::test_banco_sem_limite_de_tamanho_pela_decisao_b01
+      - testes/test_tamanho_dos_arquivos.py::test_nenhum_arquivo_versionado_passa_de_95_mb

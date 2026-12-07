@@ -1419,7 +1419,7 @@
   requisito: DuckDB / Parquet
   situacao: cumprido
   evidencia: 'Decisão registrada em docs/onisciente/decisoes.md: fica em SQLite (69 MB; consulta de referência em 0,13 s).
-    Rever acima de 500 MB ou 2 s.'
+    Rever acima de 2 s; sem limite de tamanho pela decisão B-01 da titular (07/12/2026).'
   falta: ''
   trava: testes/test_agenda.py::test_sqlite_atende_o_tamanho_e_a_consulta_de_referencia
 - id: 157
