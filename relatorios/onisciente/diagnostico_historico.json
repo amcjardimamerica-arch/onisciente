@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-07T03:09:43+00:00",
+ "rodada": "2026-12-07T06:05:56+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -231,16 +231,17 @@
   {
    "motor": "qd",
    "nome": "Diário Oficial pelo Querido Diário",
-   "chamadas": 72,
-   "ok": 23,
-   "falhas": 49,
-   "tentativas": 38,
+   "chamadas": 198,
+   "ok": 0,
+   "falhas": 198,
+   "tentativas": 36,
    "http_429": 0,
-   "segundos": 807.7,
+   "segundos": 734.9,
    "erros": {
-    "não tentado: tempo do motor nesta rodada esgotado": 46,
-    "HTTP 503": 2,
-    "TimeoutError: The read operation timed out": 1
+    "não tentado: tempo do motor nesta rodada esgotado": 186,
+    "HTTP 503": 10,
+    "TimeoutError: The read operation timed out": 1,
+    "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 1
    }
   },
   {
@@ -402,7 +403,7 @@
    "entregue": 27
   },
   "edicoes_diario": {
-   "querido_diario": 272,
+   "querido_diario": 0,
    "sileg": 730
   },
   "repasses_fnas": [
@@ -442,7 +443,7 @@
  "cobertura": {
   "2024-01": {
    "sileg": "✓",
-   "querido_diario": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -451,7 +452,7 @@
   },
   "2024-02": {
    "sileg": "✓",
-   "querido_diario": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -460,7 +461,7 @@
   },
   "2024-03": {
    "sileg": "✓",
-   "querido_diario": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -469,7 +470,7 @@
   },
   "2024-04": {
    "sileg": "✓",
-   "querido_diario": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -478,7 +479,7 @@
   },
   "2024-05": {
    "sileg": "✓",
-   "querido_diario": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -487,7 +488,7 @@
   },
   "2024-06": {
    "sileg": "✓",
-   "querido_diario": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -496,7 +497,7 @@
   },
   "2024-07": {
    "sileg": "✓",
-   "querido_diario": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -505,7 +506,7 @@
   },
   "2024-08": {
    "sileg": "✓",
-   "querido_diario": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -514,7 +515,7 @@
   },
   "2024-09": {
    "sileg": "✓",
-   "querido_diario": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -523,7 +524,7 @@
   },
   "2024-10": {
    "sileg": "✓",
-   "querido_diario": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -532,7 +533,7 @@
   },
   "2024-11": {
    "sileg": "✓",
-   "querido_diario": "✓",
+   "querido_diario": "✗",
    "rreo": "✓",
    "rgf": "✓",
    "dca": "✓",
@@ -772,8 +773,8 @@
   {
    "tipo": "falha",
    "motor": "querido_diario",
-   "titulo": "O Querido Diário não respondeu em 25 de 36 meses",
-   "detalhe": "Meses: 2024-12 a 2026-12. Erro: HTTP 503.",
+   "titulo": "O Querido Diário não respondeu em 36 de 36 meses",
+   "detalhe": "Meses: 2024-01 a 2026-12. Erro: HTTP 503.",
    "proposta": "Conferir o endereço da API e manter a outra via como reserva."
   },
   {
@@ -786,8 +787,8 @@
   {
    "tipo": "melhoria",
    "motor": "qd",
-   "titulo": "As duas vias do Diário Oficial contam edições diferentes em 29 meses",
-   "detalhe": "Querido Diário × SILEG: 2024-03 (22 × 21); 2024-05 (22 × 21); 2024-06 (23 × 21); 2024-07 (25 × 27); 2024-10 (25 × 22); 2024-12 (21 × 20); 2025-01 (0 × 24); 2025-02 (0 × 21); 2025-03 (0 × 20); 2025-04 (0 × 19); 2025-05 (0 × 20); 2025-06 (0 × 20)…",
+   "titulo": "As duas vias do Diário Oficial contam edições diferentes em 35 meses",
+   "detalhe": "Querido Diário × SILEG: 2024-01 (0 × 25); 2024-02 (0 × 20); 2024-03 (0 × 21); 2024-04 (0 × 25); 2024-05 (0 × 21); 2024-06 (0 × 21); 2024-07 (0 × 27); 2024-08 (0 × 22); 2024-09 (0 × 22); 2024-10 (0 × 22); 2024-11 (0 × 20); 2024-12 (0 × 20)…",
    "proposta": "Conferir edição a edição: a que falta numa via é lida pela outra, e a diferença persistente vira alerta de publicação incompleta."
   },
   {

@@ -1,6 +1,6 @@
 # Diagnóstico da coleta histórica (2024-01 a 2026-12)
 
-Rodada de 2026-12-07T03:09:43+00:00. Banco: `dados/onisciente/historico.db`.
+Rodada de 2026-12-07T06:05:56+00:00. Banco: `dados/onisciente/historico.db`.
 
 Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (ela respondeu e o dado não estava lá). As duas nunca se misturam.
 
@@ -23,7 +23,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Documentos dos contratos no PNCP (quem assina pela contratada) | 3433 | 3380 | 53 | 0 | 5125.5 |
 | Documentos das contratações no PNCP (edital, termo de referência, estudo técnico) | 4102 | 3975 | 127 | 0 | 3964.1 |
 | Detalhe das compras e contratos (PNCP e Compras.gov.br) | 16508 | 16444 | 64 | 0 | 86979.9 |
-| Diário Oficial pelo Querido Diário | 72 | 23 | 49 | 0 | 807.7 |
+| Diário Oficial pelo Querido Diário | 198 | 0 | 198 | 0 | 734.9 |
 | Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 2.3 |
 | SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 25.7 |
 | SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 1.1 |
@@ -41,7 +41,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 ## O que entrou no banco
 
 - **SICONFI:** 41628 itens; períodos por situação: {"entregue": 27}.
-- **Diário Oficial:** edições somadas por via: {"querido_diario": 272, "sileg": 730}.
+- **Diário Oficial:** edições somadas por via: {"querido_diario": 0, "sileg": 730}.
 - **Repasses do FNAS:** 464 linhas, R$ 26.680.069,80.
 - **PNCP:** 2772 contratações e 2272 contratos de órgãos do Município (61 da pasta da assistência).
 - **Endereços configurados:** 20 de 25 abriram.
@@ -49,7 +49,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 ## Onde o sistema falha
 
 1. **Repasses federais (FNAS): 1 de 4 chamadas falharam.** Erro mais comum: planilha do ano não publicada na página do FNAS (1 vezes). *Proposta:* Ver a tabela coletas do banco para os endereços exatos.
-2. **O Querido Diário não respondeu em 25 de 36 meses.** Meses: 2024-12 a 2026-12. Erro: HTTP 503. *Proposta:* Conferir o endereço da API e manter a outra via como reserva.
+2. **O Querido Diário não respondeu em 36 de 36 meses.** Meses: 2024-01 a 2026-12. Erro: HTTP 503. *Proposta:* Conferir o endereço da API e manter a outra via como reserva.
 3. **3 de 25 endereços configurados não abriram.** Painel de preenchimento de prestação de contas (HTTP 404); CNAS — Resoluções (Participa + Brasil) (TimeoutError: The read operation timed out); MDS — Índice de Gestão Descentralizada (HTTP 404) *Proposta:* Marcar cada um como morto em config/portais.yml com o substituto, ou corrigir o endereço.
 4. **O coletor antigo do PNCP consulta o Brasil inteiro.** cadeoqueijo/coleta_pncp.py tira os CNPJs do Município de dados/destinatarios_2026.json, que não tem nenhum; sem CNPJ, pede todos os contratos do país e filtra por “GOIANIA” só nas 20 primeiras páginas. Por isso recebeu 429 e achou zero contratos. *Proposta:* Usar os órgãos descobertos pela coleta histórica (código IBGE) e consultar por CNPJ, mês a mês.
 
@@ -64,7 +64,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 1. **O domínio educacao procura o anexo “RREO-Anexo 8”, que não veio do SICONFI.** Nenhum período coletado traz um anexo com esse número; a consulta volta vazia e a segunda via do piso fica sem dado. Provavelmente porque esse anexo nasce no SIOPE (educação, FNDE) e não chega à base de dados abertos do SICONFI (a conferir). *Proposta:* Ler o piso direto do SIOPE (educação, FNDE) e manter o SICONFI como conferência.
 2. **O domínio saude procura o anexo “RREO-Anexo 12”, que não veio do SICONFI.** Nenhum período coletado traz um anexo com esse número; a consulta volta vazia e a segunda via do piso fica sem dado. Provavelmente porque esse anexo nasce no SIOPS (saúde, Ministério da Saúde) e não chega à base de dados abertos do SICONFI (a conferir). *Proposta:* Ler o piso direto do SIOPS (saúde, Ministério da Saúde) e manter o SICONFI como conferência.
 3. **O índice do SILEG não tem edição em 1 meses.** Meses sem nenhuma edição: 2026-12. *Proposta:* Completar esses meses pela outra via do Diário Oficial.
-4. **As duas vias do Diário Oficial contam edições diferentes em 29 meses.** Querido Diário × SILEG: 2024-03 (22 × 21); 2024-05 (22 × 21); 2024-06 (23 × 21); 2024-07 (25 × 27); 2024-10 (25 × 22); 2024-12 (21 × 20); 2025-01 (0 × 24); 2025-02 (0 × 21); 2025-03 (0 × 20); 2025-04 (0 × 19); 2025-05 (0 × 20); 2025-06 (0 × 20)… *Proposta:* Conferir edição a edição: a que falta numa via é lida pela outra, e a diferença persistente vira alerta de publicação incompleta.
+4. **As duas vias do Diário Oficial contam edições diferentes em 35 meses.** Querido Diário × SILEG: 2024-01 (0 × 25); 2024-02 (0 × 20); 2024-03 (0 × 21); 2024-04 (0 × 25); 2024-05 (0 × 21); 2024-06 (0 × 21); 2024-07 (0 × 27); 2024-08 (0 × 22); 2024-09 (0 × 22); 2024-10 (0 × 22); 2024-11 (0 × 20); 2024-12 (0 × 20)… *Proposta:* Conferir edição a edição: a que falta numa via é lida pela outra, e a diferença persistente vira alerta de publicação incompleta.
 5. **Sem repasse federal registrado em 12 meses.** Meses sem nenhuma linha de repasse para o município: 2026-01 a 2026-12. *Proposta:* Para os meses do ano corrente, usar o Portal da Transparência da União (transferências) como segunda via enquanto a planilha anual não sai.
 6. **Matriz de saldos contábeis ainda não enviada: 2026-11.** O prazo (último dia do mês seguinte) ainda corre. *Proposta:* A coleta mensal confere de novo; passado o prazo, vira lacuna.
 7. **O Tesouro ainda não publicou 2026-11 a 2026-12.** A planilha mensal das transferências constitucionais sai depois do mês. *Proposta:* A coleta mensal confere de novo.
@@ -78,17 +78,17 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 
 | Mês | Diário (QD) | Diário (SILEG) | RREO | RGF | DCA | FNAS | PNCP |
 |---|---|---|---|---|---|---|---|
-| 2024-01 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| 2024-02 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| 2024-03 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| 2024-04 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 2024-05 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 2024-06 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 2024-07 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 2024-08 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 2024-09 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 2024-10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 2024-11 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-01 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| 2024-02 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| 2024-03 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| 2024-04 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-05 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-06 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-07 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-08 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-09 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-10 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-11 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 2024-12 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 2025-01 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 2025-02 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
