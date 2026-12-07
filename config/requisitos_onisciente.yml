@@ -645,11 +645,11 @@
 - id: 79
   bloco: Ausências e integridade
   requisito: Tempestividade
-  situacao: parcial
-  evidencia: 'onisciente/tempo.py mede cada RREO, RGF, DCA, MSC e SIOPS contra o prazo legal (no banco real: 31 no prazo,
-    15 atrasados, 31 não medidos por reenvio em lote). O motor sileg grava os dias com edição do Diário em diario_oficial_dias.'
-  falta: A tabela diario_oficial_dias só se enche na primeira rodada diária com rede; a contagem de dias de publicação por
-    mês depende dela. As regras PRAZO-<DOC> em regras/mapa_legal.yml são da Frente C.
+  situacao: cumprido
+  evidencia: 'onisciente/tempo.py mede cada RREO, RGF, DCA, MSC e SIOPS contra o prazo legal, pelas regras PRAZO-RREO,
+    PRAZO-RGF, PRAZO-DCA, PRAZO-MSC, PRAZO-SIOPS e PRAZO-DEMONSTRATIVOS do mapa legal. O motor sileg gravou os dias com
+    edição do Diário em diario_oficial_dias: 692 dias de janeiro de 2024 a novembro de 2026 (coleta de 07/12/2026).'
+  falta: ''
   trava: testes/test_agenda.py::test_tempestividade_medida_no_banco_real
 - id: 80
   bloco: Ausências e integridade
