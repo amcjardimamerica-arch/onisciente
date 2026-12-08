@@ -23,6 +23,7 @@ from .. import partes as _partes
 from .. import RAIZ
 from ..conferencias import compras
 from ..legal.mapa import MapaLegal, carregar as carregar_mapa
+from . import captura_portal as captura_mod
 from . import fundos as fundos_mod
 from . import provas as provas_mod
 from .formula import LEITURAS, Nota, calcular, itens_da_leitura
@@ -105,6 +106,7 @@ class Auditoria:
     alertas_cruzados: dict
     paginas_lidas: int
     radar: dict
+    captura: dict = field(default_factory=dict)        # leitura no navegador (E17), se houver
 
     def nota(self, leitura: str, modo: str) -> Nota:
         return self.notas[f"{leitura}/{modo}"]
@@ -134,7 +136,7 @@ class Auditoria:
     def como_dict(self) -> dict:
         return {"ciclo": self.matriz.ciclo, "hoje": self.hoje.isoformat(), "declarado": DECLARADO,
                 "veredito": self.veredito, "notas": {k: v.como_dict() for k, v in self.notas.items()},
-                "radar": self.radar, "paginas_lidas": self.paginas_lidas,
+                "radar": self.radar, "paginas_lidas": self.paginas_lidas, "captura": self.captura,
                 "criterios": [r.como_dict(self.matriz) for r in self.resultados],
                 "fundos": [s.como_dict() for s in self.fundos], "repasses_fnas": self.repasses,
                 "alertas_cruzados": self.alertas_cruzados,
@@ -230,14 +232,19 @@ def avaliar(banco: Path | sqlite3.Connection | None = BANCO, *, raiz: Path = RAI
     situacoes = fundos_mod.avaliar(provas, repasses, paginas, raiz)
     provas += _provas_dos_fundos(situacoes)
 
+    captura = captura_mod.carregar(raiz / "dados" / "onisciente" / "capturas")
     criterios = sorted(matriz.do_executivo(), key=lambda c: c.ordem)
     resultados = []
     for c in criterios + list(SUPLEMENTARES):
         das = [p for p in provas if p.criterio == c.id]
         itens, notas = {}, {}
+        lida = captura.criterios.get(c.id) if captura and c.matriz != "onisciente" else None
         for leitura in LEITURAS:
-            ao_vivo, n = (verificar(c, paginas, leitura) if c.matriz != "onisciente"
-                          else ({i: None for i in c.itens}, []))
+            if lida is not None:      # E17: a leitura no navegador prevalece sobre a sondagem por termos
+                ao_vivo, n = captura_mod.itens(c, lida, leitura, captura.lida_em)
+            else:
+                ao_vivo, n = (verificar(c, paginas, leitura) if c.matriz != "onisciente"
+                              else ({i: None for i in c.itens}, []))
             itens[leitura] = combinar(c, ao_vivo, das, leitura)
             notas[leitura] = n
         if c.matriz == "onisciente":
@@ -256,7 +263,9 @@ def avaliar(banco: Path | sqlite3.Connection | None = BANCO, *, raiz: Path = RAI
 
     mes = f"{hoje:%Y-%m}"
     aud = Auditoria(matriz, hoje, resultados, notas, situacoes, repasses, [], _alertas_cruzados(conf),
-                    len(paginas), _radar(paginas))
+                    len(paginas), _radar(paginas),
+                    {"lida_em": captura.lida_em.isoformat(), "lida_por": captura.lida_por, "arquivo": captura.arquivo,
+                     "criterios": len(captura.criterios)} if captura else {})
     aud.achados = _achados(aud, mes) + fundos_mod.achados(situacoes, repasses, mes)
     return aud
 

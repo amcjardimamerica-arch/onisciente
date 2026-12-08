@@ -220,7 +220,9 @@ def pagina(aud: Auditoria) -> str:
     v = aud.veredito
     s = [f"<h1>Selo de transparência de Goiânia: auditoria independente</h1>",
          f'<p class="sub">Programa Nacional de Transparência Pública, ciclo {aud.matriz.ciclo} · gerado em '
-         f"{aud.hoje:%d/%m/%Y} · {aud.paginas_lidas} páginas do portal lidas pela sondagem</p>",
+         f"{aud.hoje:%d/%m/%Y} · {aud.paginas_lidas} páginas do portal lidas pela sondagem"
+         + (f" · {aud.captura['criterios']} critérios conferidos no portal pelo navegador em "
+            f"{date.fromisoformat(aud.captura['lida_em']):%d/%m/%Y}" if aud.captura else "") + "</p>",
          "<h2>1. Em uma frase</h2>", f'<p class="frase">{escape(v["frase"])}</p>',
          '<p class="omitido">Alerta é indício, não acusação. O sistema refaz a avaliação dos Tribunais de Contas com o '
          "que consegue provar e mostra também a leitura mais exigente onde a metodologia deixa margem.</p>",
