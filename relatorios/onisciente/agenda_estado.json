@@ -117,13 +117,14 @@
    "ultimo_sucesso": "2026-12-07T02:05:57+00:00"
   },
   "leis": {
-   "ultima_tentativa": "2026-12-01T01:47:19+00:00",
-   "inicio": "2026-12-01T01:43:45+00:00",
+   "ultima_tentativa": "2026-12-08T01:58:00+00:00",
+   "inicio": "2026-12-08T01:46:16+00:00",
    "ok": true,
    "erro": null,
    "resumo": {
     "rodada": "leis",
     "quebrados": {},
+    "recorte": 0,
     "oficio_normas_itens": 5,
     "grupos": [
      {
@@ -132,7 +133,7 @@
       ],
       "modo": "janela",
       "janela": "2026-12 a 2026-12",
-      "rastreio": "ac4b9262d41b8507e99b87ae1de5e8a3195f5630433d6e921f363063cc6d7c85",
+      "rastreio": "f841639963d9a6a3b0ff1c8cdbd4f57dedbf6bacfb4097d84ae9e7dc1b81252c",
       "quebrados": {}
      },
      {
@@ -142,7 +143,7 @@
       ],
       "modo": "janela",
       "janela": "2026-12 a 2026-12",
-      "rastreio": "993811e817009140df4583c3be7e250e1f1b7fe102452f538fe7001aa67e3ad5",
+      "rastreio": "0137f4e0de96233e35fbb258f15d4c14107262a02e0bbc8ce41867df2bf43e67",
       "quebrados": {}
      },
      {
@@ -151,12 +152,12 @@
       ],
       "modo": "janela",
       "janela": "2026-12 a 2026-12",
-      "rastreio": "f2abcafef3b00396a95cb31af203c48e5d92bc5c1d98953138bf36cf93cb5d24",
+      "rastreio": "e4f6b783a24c0abf1da5b4920e5a974f08748d428ccfb77e7913126737fe56e5",
       "quebrados": {}
      }
     ]
    },
-   "ultimo_sucesso": "2026-12-01T01:47:19+00:00"
+   "ultimo_sucesso": "2026-12-08T01:58:00+00:00"
   },
   "mensal": {
    "ultima_tentativa": "2026-12-03T11:22:58+00:00",
