@@ -12,13 +12,13 @@
  "veredito": {
   "oficial": "não se sustenta",
   "restritiva": "cai",
-  "frase": "Pela leitura oficial o Selo Diamante não se sustenta: mesmo contando como atendido tudo o que ainda não foi provado, o índice máximo é 89,01% e o nível é Ouro. Pela leitura restritiva o padrão cai para Intermediário (essenciais em falta: 3.1, 4.1, 4.3, O.2), mesmo no melhor caso."
+  "frase": "Pela leitura oficial o Selo Diamante não se sustenta: mesmo contando como atendido tudo o que ainda não foi provado, o índice máximo é 92,19% e o nível é Ouro. Pela leitura restritiva o padrão cai para Intermediário (essenciais em falta: 3.1, 4.1, 4.3, O.2), mesmo no melhor caso."
  },
  "notas": {
   "oficial/comprovada": {
    "leitura": "oficial",
    "modo": "comprovada",
-   "indice": 89.01,
+   "indice": 92.19,
    "essenciais_ok": true,
    "nivel": "Ouro",
    "selo": true,
@@ -27,7 +27,7 @@
   "oficial/teto": {
    "leitura": "oficial",
    "modo": "teto",
-   "indice": 89.01,
+   "indice": 92.19,
    "essenciais_ok": true,
    "nivel": "Ouro",
    "selo": true,
@@ -36,7 +36,7 @@
   "restritiva/comprovada": {
    "leitura": "restritiva",
    "modo": "comprovada",
-   "indice": 66.79,
+   "indice": 69.36,
    "essenciais_ok": false,
    "nivel": "Intermediário",
    "selo": false,
@@ -50,7 +50,7 @@
   "restritiva/teto": {
    "leitura": "restritiva",
    "modo": "teto",
-   "indice": 66.79,
+   "indice": 69.36,
    "essenciais_ok": false,
    "nivel": "Intermediário",
    "selo": false,
@@ -1478,29 +1478,29 @@
     "oficial": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false,
+     "serie_historica": true,
      "gravacao": true,
      "filtro": true
     },
     "restritiva": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false,
+     "serie_historica": true,
      "gravacao": true,
      "filtro": true
     }
    },
    "situacao": {
-    "oficial": "não atendido",
-    "restritiva": "não atendido"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "lido no navegador em 08/12/2026: Lista SISMP (www10) com número, modalidade, órgão e situação; filtro de ano 2013 a 2029; 2026 com registros e pregões de 2023; 2024 e 2025 não conferidos um a um; NucleoGov licitações mostra Nenhum resultado"
+     "lido no navegador em 08/12/2026: Lista SISMP (www10) com número, modalidade, órgão e situação; filtro de ano 2013 a 2029; 2026 com registros e pregões de 2023; 2024 e 2025 não conferidos um a um; NucleoGov licitações mostra Nenhum resultado. Conferido de novo: linhas em 2024 e 2025 (ex.: PE 3/2024, PE 4/2025)."
     ],
     "restritiva": [
-     "lido no navegador em 08/12/2026: Lista SISMP (www10) com número, modalidade, órgão e situação; filtro de ano 2013 a 2029; 2026 com registros e pregões de 2023; 2024 e 2025 não conferidos um a um; NucleoGov licitações mostra Nenhum resultado"
+     "lido no navegador em 08/12/2026: Lista SISMP (www10) com número, modalidade, órgão e situação; filtro de ano 2013 a 2029; 2026 com registros e pregões de 2023; 2024 e 2025 não conferidos um a um; NucleoGov licitações mostra Nenhum resultado. Conferido de novo: linhas em 2024 e 2025 (ex.: PE 3/2024, PE 4/2025)."
     ]
    }
   },
@@ -1518,25 +1518,25 @@
     "oficial": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false
+     "serie_historica": true
     },
     "restritiva": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não atendido",
-    "restritiva": "não atendido"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "lido no navegador em 08/12/2026: Cada licitação abre página de andamentos com o edital em PDF (ex. PE 1/2023 SEMAD); 2024 e 2025 não filtrados um a um"
+     "lido no navegador em 08/12/2026: Cada licitação abre página de andamentos com o edital em PDF (ex. PE 1/2023 SEMAD); 2024 e 2025 não filtrados um a um. Conferido de novo: edital em PDF no PE 3/2024 e no PE 4/2025."
     ],
     "restritiva": [
-     "lido no navegador em 08/12/2026: Cada licitação abre página de andamentos com o edital em PDF (ex. PE 1/2023 SEMAD); 2024 e 2025 não filtrados um a um"
+     "lido no navegador em 08/12/2026: Cada licitação abre página de andamentos com o edital em PDF (ex. PE 1/2023 SEMAD); 2024 e 2025 não filtrados um a um. Conferido de novo: edital em PDF no PE 3/2024 e no PE 4/2025."
     ]
    }
   },
@@ -1554,25 +1554,25 @@
     "oficial": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false
+     "serie_historica": true
     },
     "restritiva": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não atendido",
-    "restritiva": "não atendido"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "lido no navegador em 08/12/2026: Fase externa completa (edital, ata, resultado, adjudicação, homologação); fase interna (ETP, TR, pesquisa de preços) não vista no pregão aberto, só TR e parecer numa dispensa"
+     "lido no navegador em 08/12/2026: Fase externa completa (edital, ata, resultado, adjudicação, homologação); fase interna (ETP, TR, pesquisa de preços) não vista no pregão aberto, só TR e parecer numa dispensa. Conferido de novo: licitações de 2024 e 2025 abrem o detalhe com documentos anexados."
     ],
     "restritiva": [
-     "lido no navegador em 08/12/2026: Fase externa completa (edital, ata, resultado, adjudicação, homologação); fase interna (ETP, TR, pesquisa de preços) não vista no pregão aberto, só TR e parecer numa dispensa"
+     "lido no navegador em 08/12/2026: Fase externa completa (edital, ata, resultado, adjudicação, homologação); fase interna (ETP, TR, pesquisa de preços) não vista no pregão aberto, só TR e parecer numa dispensa. Conferido de novo: licitações de 2024 e 2025 abrem o detalhe com documentos anexados."
     ]
    }
   },
@@ -1590,7 +1590,7 @@
     "oficial": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false
+     "serie_historica": true
     },
     "restritiva": {
      "disponibilidade": false,
@@ -1599,7 +1599,7 @@
     }
    },
    "situacao": {
-    "oficial": "não atendido",
+    "oficial": "atendido",
     "restritiva": "não atendido"
    },
    "provas": [
@@ -1616,10 +1616,10 @@
    ],
    "notas": {
     "oficial": [
-     "lido no navegador em 08/12/2026: Dispensas e inexigibilidades na lista SISMP; ex. Dispensa GOIANIATUR 3/2026 com termo de referência, orçamento, parecer, empenho, nota fiscal e OP; NucleoGov dispensas mostra Nenhum resultado"
+     "lido no navegador em 08/12/2026: Dispensas e inexigibilidades na lista SISMP; ex. Dispensa GOIANIATUR 3/2026 com termo de referência, orçamento, parecer, empenho, nota fiscal e OP; NucleoGov dispensas mostra Nenhum resultado. Conferido de novo: dispensas 3/2024 e 1/2025 com TR, parecer, empenho, NF e OP em PDF."
     ],
     "restritiva": [
-     "lido no navegador em 08/12/2026: Dispensas e inexigibilidades na lista SISMP; ex. Dispensa GOIANIATUR 3/2026 com termo de referência, orçamento, parecer, empenho, nota fiscal e OP; NucleoGov dispensas mostra Nenhum resultado"
+     "lido no navegador em 08/12/2026: Dispensas e inexigibilidades na lista SISMP; ex. Dispensa GOIANIATUR 3/2026 com termo de referência, orçamento, parecer, empenho, nota fiscal e OP; NucleoGov dispensas mostra Nenhum resultado. Conferido de novo: dispensas 3/2024 e 1/2025 com TR, parecer, empenho, NF e OP em PDF."
     ]
    }
   },
@@ -1789,29 +1789,29 @@
     "oficial": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false,
+     "serie_historica": true,
      "gravacao": true,
      "filtro": true
     },
     "restritiva": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false,
+     "serie_historica": true,
      "gravacao": true,
      "filtro": true
     }
    },
    "situacao": {
-    "oficial": "não atendido",
-    "restritiva": "não atendido"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "lido no navegador em 08/12/2026: Lista Sicon com órgão, número, contratado, vigência e objeto, contratos e aditivos; firmatura 2023 com 3412 registros; filtro de período falhou ao testar 2025; NucleoGov contratos vazio"
+     "lido no navegador em 08/12/2026: Lista Sicon com órgão, número, contratado, vigência e objeto, contratos e aditivos; firmatura 2023 com 3412 registros; filtro de período falhou ao testar 2025; NucleoGov contratos vazio. Conferido de novo: contratos de 2024 e de 2025 listados, com empenhos e pagamentos."
     ],
     "restritiva": [
-     "lido no navegador em 08/12/2026: Lista Sicon com órgão, número, contratado, vigência e objeto, contratos e aditivos; firmatura 2023 com 3412 registros; filtro de período falhou ao testar 2025; NucleoGov contratos vazio"
+     "lido no navegador em 08/12/2026: Lista Sicon com órgão, número, contratado, vigência e objeto, contratos e aditivos; firmatura 2023 com 3412 registros; filtro de período falhou ao testar 2025; NucleoGov contratos vazio. Conferido de novo: contratos de 2024 e de 2025 listados, com empenhos e pagamentos."
     ]
    }
   },
@@ -1829,25 +1829,25 @@
     "oficial": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false
+     "serie_historica": true
     },
     "restritiva": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não atendido",
-    "restritiva": "não atendido"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "lido no navegador em 08/12/2026: Ficha de cada contrato ou aditivo com Arquivos Anexados e a íntegra em PDF (ex. Contrato 2/2023 AMMA), além de empenhos e pagamentos"
+     "lido no navegador em 08/12/2026: Ficha de cada contrato ou aditivo com Arquivos Anexados e a íntegra em PDF (ex. Contrato 2/2023 AMMA), além de empenhos e pagamentos. Conferido de novo: íntegra em PDF no AMMA 1/2024 e no AMMA 3/2025."
     ],
     "restritiva": [
-     "lido no navegador em 08/12/2026: Ficha de cada contrato ou aditivo com Arquivos Anexados e a íntegra em PDF (ex. Contrato 2/2023 AMMA), além de empenhos e pagamentos"
+     "lido no navegador em 08/12/2026: Ficha de cada contrato ou aditivo com Arquivos Anexados e a íntegra em PDF (ex. Contrato 2/2023 AMMA), além de empenhos e pagamentos. Conferido de novo: íntegra em PDF no AMMA 1/2024 e no AMMA 3/2025."
     ]
    }
   },
@@ -1865,25 +1865,25 @@
     "oficial": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false
+     "serie_historica": true
     },
     "restritiva": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não atendido",
-    "restritiva": "não atendido"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "lido no navegador em 08/12/2026: Lista de fiscais por mês e ano (filtro 2013 a 2026) com órgão e contratos; novembro 2026 com dezenas de fiscais; a página mostra Atualizado em 29/12/2026, data futura"
+     "lido no navegador em 08/12/2026: Lista de fiscais por mês e ano (filtro 2013 a 2026) com órgão e contratos; novembro 2026 com dezenas de fiscais; a página mostra Atualizado em 29/12/2026, data futura. Conferido de novo: fiscais em novembro de 2023, 2024 e 2025."
     ],
     "restritiva": [
-     "lido no navegador em 08/12/2026: Lista de fiscais por mês e ano (filtro 2013 a 2026) com órgão e contratos; novembro 2026 com dezenas de fiscais; a página mostra Atualizado em 29/12/2026, data futura"
+     "lido no navegador em 08/12/2026: Lista de fiscais por mês e ano (filtro 2013 a 2026) com órgão e contratos; novembro 2026 com dezenas de fiscais; a página mostra Atualizado em 29/12/2026, data futura. Conferido de novo: fiscais em novembro de 2023, 2024 e 2025."
     ]
    }
   },
@@ -1901,25 +1901,25 @@
     "oficial": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false
+     "serie_historica": true
     },
     "restritiva": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não atendido",
-    "restritiva": "não atendido"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "lido no navegador em 08/12/2026: Ordem cronológica com órgão, fonte, liquidação, pagamento, credor, empenho, OP, valor e coluna Justificativa (vazia nas linhas vistas); pagamentos de 07/12/2026; filtro de ano 2015 a 2026"
+     "lido no navegador em 08/12/2026: Ordem cronológica com órgão, fonte, liquidação, pagamento, credor, empenho, OP, valor e coluna Justificativa (vazia nas linhas vistas); pagamentos de 07/12/2026; filtro de ano 2015 a 2026. Conferido de novo: pagamentos em dezembro de 2023, 2024 e 2025; justificativa vazia."
     ],
     "restritiva": [
-     "lido no navegador em 08/12/2026: Ordem cronológica com órgão, fonte, liquidação, pagamento, credor, empenho, OP, valor e coluna Justificativa (vazia nas linhas vistas); pagamentos de 07/12/2026; filtro de ano 2015 a 2026"
+     "lido no navegador em 08/12/2026: Ordem cronológica com órgão, fonte, liquidação, pagamento, credor, empenho, OP, valor e coluna Justificativa (vazia nas linhas vistas); pagamentos de 07/12/2026; filtro de ano 2015 a 2026. Conferido de novo: pagamentos em dezembro de 2023, 2024 e 2025; justificativa vazia."
     ]
    }
   },
@@ -1937,27 +1937,27 @@
     "oficial": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false,
+     "serie_historica": true,
      "filtro": true
     },
     "restritiva": {
      "disponibilidade": true,
      "atualidade": true,
-     "serie_historica": false,
+     "serie_historica": true,
      "filtro": true
     }
    },
    "situacao": {
-    "oficial": "não atendido",
-    "restritiva": "não atendido"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "lido no navegador em 08/12/2026: Obras com objeto, início, término, valor, percentual executado e status; filtro de ano 2015 a 2026"
+     "lido no navegador em 08/12/2026: Obras com objeto, início, término, valor, percentual executado e status; filtro de ano 2015 a 2026. Conferido de novo: filtro 2024 traz 13 obras em execução no ano."
     ],
     "restritiva": [
-     "lido no navegador em 08/12/2026: Obras com objeto, início, término, valor, percentual executado e status; filtro de ano 2015 a 2026"
+     "lido no navegador em 08/12/2026: Obras com objeto, início, término, valor, percentual executado e status; filtro de ano 2015 a 2026. Conferido de novo: filtro 2024 traz 13 obras em execução no ano."
     ]
    }
   },
@@ -4358,14 +4358,14 @@
    "orgao": "PREFEITURA MUNICIPAL DE GOIANIA",
    "chave": "selo-2026",
    "mes": "2026-12",
-   "descricao": "Pela leitura oficial o Selo Diamante não se sustenta: mesmo contando como atendido tudo o que ainda não foi provado, o índice máximo é 89,01% e o nível é Ouro. Pela leitura restritiva o padrão cai para Intermediário (essenciais em falta: 3.1, 4.1, 4.3, O.2), mesmo no melhor caso.",
+   "descricao": "Pela leitura oficial o Selo Diamante não se sustenta: mesmo contando como atendido tudo o que ainda não foi provado, o índice máximo é 92,19% e o nível é Ouro. Pela leitura restritiva o padrão cai para Intermediário (essenciais em falta: 3.1, 4.1, 4.3, O.2), mesmo no melhor caso.",
    "valor": 0.0,
    "dados": {
     "oficial": {
      "oficial/comprovada": {
       "leitura": "oficial",
       "modo": "comprovada",
-      "indice": 89.01,
+      "indice": 92.19,
       "essenciais_ok": true,
       "nivel": "Ouro",
       "selo": true,
@@ -4374,7 +4374,7 @@
      "oficial/teto": {
       "leitura": "oficial",
       "modo": "teto",
-      "indice": 89.01,
+      "indice": 92.19,
       "essenciais_ok": true,
       "nivel": "Ouro",
       "selo": true,
@@ -4384,7 +4384,7 @@
     "restritiva": {
      "leitura": "restritiva",
      "modo": "teto",
-     "indice": 66.79,
+     "indice": 69.36,
      "essenciais_ok": false,
      "nivel": "Intermediário",
      "selo": false,
@@ -4657,7 +4657,7 @@
    "gravidade": "alta",
    "como_deveria": "O Selo Diamante do PNTP exige índice de 95% ou mais e 100% dos critérios essenciais, cada resposta Sim com o link da evidência (Cartilha PNTP 2026, Atricon).",
    "norma": "Cartilha e matriz do PNTP 2026 (Atricon); LC 101/2000, arts. 48 e 48-A; Lei 12.527/2011, art. 8º",
-   "como_esta": "Pela leitura oficial o Selo Diamante não se sustenta: mesmo contando como atendido tudo o que ainda não foi provado, o índice máximo é 89,01% e o nível é Ouro. Pela leitura restritiva o padrão cai para Intermediário (essenciais em falta: 3.1, 4.1, 4.3, O.2), mesmo no melhor caso.",
+   "como_esta": "Pela leitura oficial o Selo Diamante não se sustenta: mesmo contando como atendido tudo o que ainda não foi provado, o índice máximo é 92,19% e o nível é Ouro. Pela leitura restritiva o padrão cai para Intermediário (essenciais em falta: 3.1, 4.1, 4.3, O.2), mesmo no melhor caso.",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir ao TCM-GO os papéis de trabalho da validação do PNTP de Goiânia (respostas e links por critério) e à Controladoria a publicação do que falta; rodar a sondagem do selo.",
    "caso_semelhante": "",
@@ -4668,7 +4668,7 @@
    "observacao": "indício, não acusação",
    "apoio": [],
    "rastreio": {
-    "hash_achado": "41fef5715999e8d0b71296bef2a9f369e94f31aa9ffe5d9de350c7288636df4a",
+    "hash_achado": "c53553c73d9b967f00d01a986b0eacefc3a45fd9afe572f0cc1502eb5d7575f7",
     "hash_apoio": "",
     "apoio": []
    }

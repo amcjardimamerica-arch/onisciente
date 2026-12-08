@@ -915,6 +915,8 @@
    "atual": true,
    "anos": [
     2023,
+    2024,
+    2025,
     2026
    ],
    "formatos": [
@@ -922,7 +924,7 @@
     "csv"
    ],
    "filtros": 6,
-   "obs": "Lista SISMP (www10) com número, modalidade, órgão e situação; filtro de ano 2013 a 2029; 2026 com registros e pregões de 2023; 2024 e 2025 não conferidos um a um; NucleoGov licitações mostra Nenhum resultado"
+   "obs": "Lista SISMP (www10) com número, modalidade, órgão e situação; filtro de ano 2013 a 2029; 2026 com registros e pregões de 2023; 2024 e 2025 não conferidos um a um; NucleoGov licitações mostra Nenhum resultado. Conferido de novo: linhas em 2024 e 2025 (ex.: PE 3/2024, PE 4/2025)."
   },
   {
    "criterio": "8.2",
@@ -933,13 +935,15 @@
    "atual": true,
    "anos": [
     2023,
+    2024,
+    2025,
     2026
    ],
    "formatos": [
     "pdf"
    ],
    "filtros": 6,
-   "obs": "Cada licitação abre página de andamentos com o edital em PDF (ex. PE 1/2023 SEMAD); 2024 e 2025 não filtrados um a um"
+   "obs": "Cada licitação abre página de andamentos com o edital em PDF (ex. PE 1/2023 SEMAD); 2024 e 2025 não filtrados um a um. Conferido de novo: edital em PDF no PE 3/2024 e no PE 4/2025."
   },
   {
    "criterio": "8.3",
@@ -950,13 +954,15 @@
    "atual": true,
    "anos": [
     2023,
+    2024,
+    2025,
     2026
    ],
    "formatos": [
     "pdf"
    ],
    "filtros": 6,
-   "obs": "Fase externa completa (edital, ata, resultado, adjudicação, homologação); fase interna (ETP, TR, pesquisa de preços) não vista no pregão aberto, só TR e parecer numa dispensa"
+   "obs": "Fase externa completa (edital, ata, resultado, adjudicação, homologação); fase interna (ETP, TR, pesquisa de preços) não vista no pregão aberto, só TR e parecer numa dispensa. Conferido de novo: licitações de 2024 e 2025 abrem o detalhe com documentos anexados."
   },
   {
    "criterio": "8.4",
@@ -966,13 +972,16 @@
    "atualizado_em": "2026-12-08",
    "atual": true,
    "anos": [
+    2023,
+    2024,
+    2025,
     2026
    ],
    "formatos": [
     "pdf"
    ],
    "filtros": 6,
-   "obs": "Dispensas e inexigibilidades na lista SISMP; ex. Dispensa GOIANIATUR 3/2026 com termo de referência, orçamento, parecer, empenho, nota fiscal e OP; NucleoGov dispensas mostra Nenhum resultado"
+   "obs": "Dispensas e inexigibilidades na lista SISMP; ex. Dispensa GOIANIATUR 3/2026 com termo de referência, orçamento, parecer, empenho, nota fiscal e OP; NucleoGov dispensas mostra Nenhum resultado. Conferido de novo: dispensas 3/2024 e 1/2025 com TR, parecer, empenho, NF e OP em PDF."
   },
   {
    "criterio": "8.5",
@@ -1053,6 +1062,8 @@
    "atual": true,
    "anos": [
     2023,
+    2024,
+    2025,
     2026
    ],
    "formatos": [
@@ -1061,7 +1072,7 @@
     "json"
    ],
    "filtros": 6,
-   "obs": "Lista Sicon com órgão, número, contratado, vigência e objeto, contratos e aditivos; firmatura 2023 com 3412 registros; filtro de período falhou ao testar 2025; NucleoGov contratos vazio"
+   "obs": "Lista Sicon com órgão, número, contratado, vigência e objeto, contratos e aditivos; firmatura 2023 com 3412 registros; filtro de período falhou ao testar 2025; NucleoGov contratos vazio. Conferido de novo: contratos de 2024 e de 2025 listados, com empenhos e pagamentos."
   },
   {
    "criterio": "9.2",
@@ -1072,13 +1083,15 @@
    "atual": true,
    "anos": [
     2023,
+    2024,
+    2025,
     2026
    ],
    "formatos": [
     "pdf"
    ],
    "filtros": 6,
-   "obs": "Ficha de cada contrato ou aditivo com Arquivos Anexados e a íntegra em PDF (ex. Contrato 2/2023 AMMA), além de empenhos e pagamentos"
+   "obs": "Ficha de cada contrato ou aditivo com Arquivos Anexados e a íntegra em PDF (ex. Contrato 2/2023 AMMA), além de empenhos e pagamentos. Conferido de novo: íntegra em PDF no AMMA 1/2024 e no AMMA 3/2025."
   },
   {
    "criterio": "9.3",
@@ -1088,6 +1101,9 @@
    "atualizado_em": "2026-12-07",
    "atual": true,
    "anos": [
+    2023,
+    2024,
+    2025,
     2026
    ],
    "formatos": [
@@ -1096,7 +1112,7 @@
     "json"
    ],
    "filtros": 4,
-   "obs": "Lista de fiscais por mês e ano (filtro 2013 a 2026) com órgão e contratos; novembro 2026 com dezenas de fiscais; a página mostra Atualizado em 29/12/2026, data futura"
+   "obs": "Lista de fiscais por mês e ano (filtro 2013 a 2026) com órgão e contratos; novembro 2026 com dezenas de fiscais; a página mostra Atualizado em 29/12/2026, data futura. Conferido de novo: fiscais em novembro de 2023, 2024 e 2025."
   },
   {
    "criterio": "9.4",
@@ -1106,6 +1122,9 @@
    "atualizado_em": "2026-12-07",
    "atual": true,
    "anos": [
+    2023,
+    2024,
+    2025,
     2026
    ],
    "formatos": [
@@ -1114,7 +1133,7 @@
     "json"
    ],
    "filtros": 5,
-   "obs": "Ordem cronológica com órgão, fonte, liquidação, pagamento, credor, empenho, OP, valor e coluna Justificativa (vazia nas linhas vistas); pagamentos de 07/12/2026; filtro de ano 2015 a 2026"
+   "obs": "Ordem cronológica com órgão, fonte, liquidação, pagamento, credor, empenho, OP, valor e coluna Justificativa (vazia nas linhas vistas); pagamentos de 07/12/2026; filtro de ano 2015 a 2026. Conferido de novo: pagamentos em dezembro de 2023, 2024 e 2025; justificativa vazia."
   },
   {
    "criterio": "10.1",
@@ -1125,6 +1144,7 @@
    "atual": true,
    "anos": [
     2023,
+    2024,
     2025,
     2026
    ],
@@ -1137,7 +1157,7 @@
     "xml"
    ],
    "filtros": 3,
-   "obs": "Obras com objeto, início, término, valor, percentual executado e status; filtro de ano 2015 a 2026"
+   "obs": "Obras com objeto, início, término, valor, percentual executado e status; filtro de ano 2015 a 2026. Conferido de novo: filtro 2024 traz 13 obras em execução no ano."
   },
   {
    "criterio": "10.2",
