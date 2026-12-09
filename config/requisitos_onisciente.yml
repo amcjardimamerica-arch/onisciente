@@ -778,18 +778,22 @@
 - id: 96
   bloco: Leis e legislação de Goiânia
   requisito: Leis de Goiânia pelo Sileg
-  situacao: parcial
-  evidencia: Coletor onisciente/coletores/leis.py baixa cada norma municipal do mapa (47 endereços, 32 normas) para a tabela
-    normas_municipais, com sha256, formato e aviso de revogação.
-  falta: O download real do Sileg só acontece na primeira rodada leis com rede; o banco ainda tem normas_municipais com ok=0.
+  situacao: cumprido
+  evidencia: 'Coletor onisciente/coletores/leis.py baixa cada norma municipal do mapa (47 endereços, 32 normas) para a tabela
+    normas_municipais, com sha256, formato e aviso de revogação. A rodada leis real de 08/12/2026 (agenda semanal na main,
+    01:46Z a 01:58Z) baixou as 47 normas da lista: todas com HTTP 200, bytes e sha256 gravados em normas_municipais (ok=1
+    nas 47).'
+  falta: ''
   trava: testes/test_leis.py::test_normas_municipais_da_lista_sao_baixadas_do_sileg
 - id: 97
   bloco: Leis e legislação de Goiânia
   requisito: Normas municipais da lista (PPA, LDO, LOA, Estatuto, LC 335, previdência, Lei 9.262)
-  situacao: parcial
+  situacao: cumprido
   evidencia: PPA, LDO, LOA, Estatuto (LC 11/1992), LC 335, previdência (LC 312 e 336) e Lei 9.262 estão na lista baixada do
-    Sileg pelo motor normas.
-  falta: 'Textos reais ainda não baixados: depende da primeira rodada leis com rede.'
+    Sileg pelo motor normas. Na rodada leis real de 08/12/2026 vieram com HTTP 200 e sha256 o PPA 2026-2029 (Lei 11.510/2025),
+    a LDO 2026 (Lei 11.589/2026), a LOA 2026 (Lei 11.590/2026 e a ficha no Sileg), o Estatuto (LC 11/1992), a LC 335/2021,
+    a LC 312/2018 e a LC 336/2021 e a Lei 9.262/2013 (texto e PDF).
+  falta: ''
   trava: testes/test_leis.py::test_normas_municipais_da_lista_sao_baixadas_do_sileg
 - id: 98
   bloco: Leis e legislação de Goiânia
@@ -1119,23 +1123,26 @@
 - id: 139
   bloco: Fontes e cadência
   requisito: LOA e QDD (mensal)
-  situacao: parcial
+  situacao: cumprido
   evidencia: O QDD 2026 está em onisciente/legal/procuras.yml e é procurado toda semana no índice do Sileg (Diário Oficial);
-    se não for achado, vira item de ofício.
-  falta: A procura real no índice do Sileg depende da primeira rodada leis com rede.
+    se não for achado, vira item de ofício. A procura real no índice do Sileg achou e confirmou o QDD 2026 no Diário Oficial
+    de 29/09/2026 (do_20260929_000008873.pdf, tabela normas_procura).
+  falta: ''
   trava: testes/test_leis.py::test_norma_nao_localizada_e_procurada_no_indice_do_sileg
 - id: 140
   bloco: Fontes e cadência
   requisito: Diário Oficial (diário)
-  situacao: parcial
-  evidencia: motor_querido_diario tenta a via nova (queridodiario.ok.org.br/api/gazettes) e cai para a antiga só se a nova
-    não responder, gravando qd_via no meta; a sonda do fluxo testa as duas.
-  falta: 'A via nova não foi lida de verdade (sem rede aqui): conferir qd_via no meta após a primeira rodada diária.'
+  situacao: cumprido
+  evidencia: 'motor_querido_diario tenta a via nova (queridodiario.ok.org.br/api/gazettes) e cai para a antiga só se a nova
+    não responder, gravando qd_via no meta; a sonda do fluxo testa as duas. A rodada diária real (agenda das 2h UTC na main)
+    leu pela via nova: o meta do banco guarda qd_via = queridodiario.ok.org.br/api/gazettes, e diario_oficial tem as edições
+    de 02/01/2024 a 04/12/2026 (274), com a rodada de 08/12/2026 sem falha.'
+  falta: ''
   trava: testes/test_agenda.py::test_querido_diario_troca_para_a_via_que_responde
 - id: 141
   bloco: Fontes e cadência
   requisito: Portal da Transparência (diário)
-  situacao: parcial
+  situacao: cumprido
   evidencia: 'O motor execucao_goiania lê a página real Portal_Despesas.aspx pela exportação CSV do mês, o caminho que a sondagem
     d2_transweb de 28/11/2026 (run 46087866124) comprovou: GET da página, postback comum com mês e ano, selExportar = CSV
     e o botão OK; a resposta foi a planilha de outubro de 2026 (uma linha por liquidação e ordem de pagamento, só os empenhos
@@ -1187,12 +1194,11 @@
     pagamentos, iguais aos da exportação em número e em soma (16.441.027,87); as 2 linhas a mais do popup de liquidação são
     linhas sem saldo liquidado e as 25 a mais do de pagamento são linhas sem valor pago, que o coletor não conta como liquidação
     ou pagamento e a exportação também não traz como tal (os corpos das páginas 4 em diante não foram guardados, então o tipo
-    de cada uma, anulação ou ordem, ainda não foi visto) (trava: test_popup_real_de_1695_linhas_fecha_com_a_exportacao).'
-  falta: 'A leitura da fonte está provada: a exportação do mês, a lista por OsAjax e os popups página a página, conferidos
-    com a exportação. O requisito é Portal da Transparência (diário), no bloco Fontes e cadência: fica parcial até a coleta
-    rodar todo dia pela agenda, que já tem o grupo execucao_goiania, mas o cron só roda quando a versão nova entrar na main,
-    o que depende do sim do usuário. A próxima sondagem registra, no resumo de cada popup, as linhas que não são do tipo (outras_linhas),
-    para mostrar uma a uma as 2 anulações e as 25 ordens do empenho 20261201000430004.'
+    de cada uma, anulação ou ordem, ainda não foi visto) (trava: test_popup_real_de_1695_linhas_fecha_com_a_exportacao). A
+    versão nova entrou na main e o cron diário (0 2 * * *) roda o grupo execucao_goiania: a rodada de 08/12/2026 (13:02Z a
+    15:32Z, sem falha) leu novembro e dezembro de 2026 pela exportação e pelos popups, e despesa_eventos tem 234.695
+    eventos de 11/01/2024 a 04/12/2026.'
+  falta: ''
   trava: testes/test_execucao.py::test_popup_real_soma_das_duas_paginas_bate_com_a_exportacao_linha_a_linha
 - id: 142
   bloco: Fontes e cadência
