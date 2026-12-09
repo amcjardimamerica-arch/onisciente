@@ -1,0 +1,114 @@
+{
+ "lida_em": "2026-12-09",
+ "lida_por": "Chrome do titular (acessoainformacao.tcmgo.tc.br responde 403 ao robô); os PDFs foram baixados do S3 pelo robô e conferidos pelo sha256",
+ "listas": [
+  {
+   "lista": "governo_julgadas_camaras",
+   "pagina": "https://acessoainformacao.tcmgo.tc.br/cidadao/informacao/mp/id=44",
+   "linha_da_lista": 1083,
+   "rotulo": "27/08/2026",
+   "titulo_do_pdf": "CONTAS JULGADAS PELAS CÂMARAS MUNICIPAIS – Atualizada em 27/08/2026 Processo Município Nome Assunto Mes/Ano Data de Julgamento",
+   "url_pdf": "https://nucleogov.s3.us-east-2.amazonaws.com/ng_tcmgo/outros/fa57e8e6755042ce84fd2ec01f6ee6a8.pdf",
+   "sha256": "1604fdc33158e6d95c41a4e5690fc1e35bdf93e52ee3d32c9cd1e09ae9b3c5b2",
+   "bytes": 4586606,
+   "paginas": 80,
+   "goiania": [
+    {
+     "processo": "06914/15",
+     "municipio": "GOIANIA",
+     "responsavel": "PAULO DE SIQUEIRA GARCIA",
+     "assunto": "BALANCO GERAL",
+     "exercicio": "2014",
+     "data_julgamento": "23/09/2020",
+     "resultado": "00024/20AP",
+     "linha": "06914/15 GOIANIA PAULO DE SIQUEIRA GARCIA BALANCO GERAL 13/2014 23/09/2020 00024/20AP"
+    }
+   ]
+  },
+  {
+   "lista": "governo_julgadas_camaras",
+   "pagina": "https://acessoainformacao.tcmgo.tc.br/cidadao/informacao/mp/id=44",
+   "linha_da_lista": 1046,
+   "rotulo": "15/06/2026",
+   "titulo_do_pdf": "CONTAS DE RESPONSABILIDADE DE PREFEITOS REJEITADAS PELAS CÂMARAS Processo Município Nome CPF Assunto Mes/Ano Data de Julgamento",
+   "url_pdf": "https://nucleogov.s3.us-east-2.amazonaws.com/ng_tcmgo/outros/263025270811044fa39e0f96f311d7a0.pdf",
+   "sha256": "b117f33c60b8c2bb516f19d405a0ba02dc321567b67b80e35350b59908786e64",
+   "bytes": 522271,
+   "paginas": 20,
+   "goiania": [],
+   "nota": "Contas de prefeitos rejeitadas pelas Câmaras: nenhuma de Goiânia."
+  },
+  {
+   "lista": "governo_julgadas_camaras",
+   "pagina": "https://acessoainformacao.tcmgo.tc.br/cidadao/informacao/mp/id=44",
+   "linha_da_lista": 1044,
+   "rotulo": "30/09/2025",
+   "titulo_do_pdf": "CONTAS DE RESPONSABILIDADE DE PREFEITOS REJEITADAS PELAS CÂMARAS Processo Município Nome CPF Assunto Mes/Ano Data de Julgamento",
+   "url_pdf": "https://nucleogov.s3.us-east-2.amazonaws.com/ng_tcmgo/outros/f4abdd6e890a5b4db39aaf5fc00a69a2.pdf",
+   "sha256": "b117f33c60b8c2bb516f19d405a0ba02dc321567b67b80e35350b59908786e64",
+   "bytes": 522271,
+   "paginas": 20,
+   "goiania": [],
+   "nota": "Contas de prefeitos rejeitadas pelas Câmaras: nenhuma de Goiânia."
+  },
+  {
+   "lista": "governo_julgadas_camaras",
+   "pagina": "https://acessoainformacao.tcmgo.tc.br/cidadao/informacao/mp/id=44",
+   "linha_da_lista": 1045,
+   "rotulo": "22/08/2024",
+   "titulo_do_pdf": "CONTAS DE RESPONSABILIDADE DE PREFEITOS REJEITADAS PELAS CÂMARAS Processo Município Nome CPF Assunto Mes/Ano Data de Julgamento",
+   "url_pdf": "https://nucleogov.s3.us-east-2.amazonaws.com/ng_tcmgo/outros/a6a1d2726ed615d7c95c7f8ead6a5fd3.pdf",
+   "sha256": "b117f33c60b8c2bb516f19d405a0ba02dc321567b67b80e35350b59908786e64",
+   "bytes": 522271,
+   "paginas": 20,
+   "goiania": [],
+   "nota": "Contas de prefeitos rejeitadas pelas Câmaras: nenhuma de Goiânia."
+  },
+  {
+   "lista": "encaminhadas_tre",
+   "pagina": "https://acessoainformacao.tcmgo.tc.br/cidadao/informacao/mp/id=45",
+   "linha_da_lista": 1078,
+   "rotulo": "2026",
+   "titulo_do_pdf": "ESTADO DE GOIÁS TRIBUNAL DE CONTAS DOS MUNICÍPIOS RELAÇÃO DE AGENTES PÚBLICOS MUNICIPAIS COM CONTAS JULGADAS IRREGULARES PELO TCMGO E COM IMPUTAÇÃO DE DÉBITO.",
+   "url_pdf": "https://nucleogov.s3.us-east-2.amazonaws.com/ng_tcmgo/outros/bfa7022ad23dda292020cb7d1a46c383.pdf",
+   "sha256": "867a780a261c2a540348714ec6263aed6ec6d6c5573d855cb4f84040035c1e9c",
+   "bytes": 210670,
+   "paginas": 19,
+   "goiania": [],
+   "nota": "Nenhum agente de Goiânia na relação (a palavra Goiânia só aparece no endereço do Tribunal, no rodapé)."
+  },
+  {
+   "lista": "encaminhadas_tre",
+   "pagina": "https://acessoainformacao.tcmgo.tc.br/cidadao/informacao/mp/id=45",
+   "linha_da_lista": 1066,
+   "rotulo": "2024",
+   "titulo_do_pdf": "ESTADO DE GOIÁS TRIBUNAL DE CONTAS DOS MUNICÍPIOS RELAÇÃO DE AGENTES PÚBLICOS MUNICIPAIS COM CONTAS JULGADAS IRREGULARES PELO TCMGO E COM IMPUTAÇÃO DE DÉBITO.",
+   "url_pdf": "https://nucleogov.s3.us-east-2.amazonaws.com/ng_tcmgo/outros/24ab06f4ef6f2ecdda875d80ed7763b2.pdf",
+   "sha256": "d4f2f78056fe995242988ba6114d9f91f540d2f2c425816c52bd174f3e6ab89a",
+   "bytes": 250851,
+   "paginas": 23,
+   "goiania": [],
+   "nota": "Nenhum agente de Goiânia na relação (a palavra Goiânia só aparece no endereço do Tribunal, no rodapé)."
+  },
+  {
+   "lista": "encaminhadas_tre",
+   "pagina": "https://acessoainformacao.tcmgo.tc.br/cidadao/informacao/mp/id=45",
+   "linha_da_lista": 1065,
+   "rotulo": "2022",
+   "titulo_do_pdf": "CONTAS JULGADAS IRREGULARES, COM DÉBITO, TRANSITADAS EM JULGADO A PARTIR DE 02/10/2014 Município Nome CPF Fase do processo em que se deu a decisão Mês/Ano Proc./Fase Trânsito em",
+   "url_pdf": "https://nucleogov.s3.us-east-2.amazonaws.com/ng_tcmgo/outros/13cc2bc9d7cce996c5531d61f67e04c3.pdf",
+   "sha256": "b098d77e449e0acb90eed1b001690dd75c0f34c68ff2ee4f59b9b34cfd6f8aa7",
+   "bytes": 2635358,
+   "paginas": 36,
+   "goiania": [],
+   "nota": "38 linhas citam GOIANIA (agentes de Goiânia com contas irregulares e débito transitadas desde 02/10/2014); são as mesmas relações dos dados abertos de contas irregulares que o Onisciente já lê (contas_irregulares_tcm)."
+  }
+ ],
+ "contas_irregulares_html": {
+  "nota": "As três listas em HTML de contas irregulares (tipo_id 1, 2 e 3) somam 305, 679 e 399 linhas (1.383) com as colunas município, nome, processo, tipo e assunto, as mesmas dos dados abertos ws.tcm.go.gov.br/api/rest/dados/contas-irregulares (1.395 linhas na leitura do robô), que o Onisciente já lê.",
+  "tipo_1": 305,
+  "tipo_2": 679,
+  "tipo_3": 399
+ },
+ "painel_camaras": "tcmgo.tc.br/contaseleicoes/ abriu no Chrome como a lista histórica mp/id=31 (148 relações de contas irregulares de 2018 a 2026)."
+}

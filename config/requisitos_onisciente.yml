@@ -1344,7 +1344,7 @@
 - id: 154
   bloco: Fontes e cadência
   requisito: TCM-GO e TCU
-  situacao: parcial
+  situacao: cumprido
   evidencia: 'TCU com as duas vias reais (pesquisa documentosResumidos e dados abertos). A ordem padrão da pesquisa (DTRELEVANCIA
     desc) já vem da sessão mais nova para a mais antiga: as páginas reais com inicio=50 e inicio=100 vão de 28/10/2025 a 26/10/2022
     sem quebrar a ordem; a ordem por ano e número encerrou a conexão. Uma página que cai guarda as anteriores e anota o erro.
@@ -1406,13 +1406,14 @@
     e test_motor_tcm_cobre_o_ano_sem_exportacao_pela_busca_daquele_ano). Na mesma sondagem a pesquisa do TCU, na ordem do
     motor, respondeu inicio=0, 50, 100, 150 e 1300 de primeira (só o inicio=0 da ordem por ano, que o motor não usa, encerrou
     a conexão). A sondagem d1_tcu agora pede também as páginas inicio=0, 100 e 200 dos dados abertos do TCU, em seguida, como
-    o motor.'
-  falta: 'Os dados abertos do TCU: na coleta 6c474b1 a página inicio=200 foi recusada com HTTP 429 (sem Retry-After) e a via
-    ficou em falha, o que a conferência de cobertura aponta; a nova leitura depois de 2 minutos ainda não rodou numa coleta,
-    e a próxima sondagem d1_tcu mostra se o 429 vem já na terceira página seguida. O acesso à informação do TCM-GO (3 listas,
-    mp/id=44 e mp/id=45) e o painel das câmaras respondem 403 do próprio servidor; pelo texto do requisito (TCM-GO e TCU)
-    isso não impede o cumprido, porque o TCM-GO é lido por duas vias reais (a jurisprudência inteira de cada ano e as contas
-    irregulares dos dados abertos) e a falta das listas fica anotada na coleta.'
+    o motor. Na rodada leis real de 08/12/2026 os dados abertos do TCU leram as páginas inicio=0 a 500, todas com HTTP 200
+    (a de 200, que era recusada com 429, veio na 3ª tentativa). O acesso à informação do TCM-GO, que responde 403 ao robô,
+    foi aberto pelo Chrome do titular em 09/12/2026: as listas Contas de Governo julgadas pelas Câmaras (mp/id=44) e Contas
+    encaminhadas ao TRE (mp/id=45) abrem PDFs públicos no S3 do nucleogov, que o robô baixa; a captura dados/onisciente/capturas/tcmgo_listas_2026-12-09.json
+    guarda o endereço, o sha256 e as linhas de Goiânia (o último julgamento da Câmara é o das contas de 2014, em 23/09/2020),
+    e as três listas de contas irregulares em HTML (305, 679 e 399 linhas) são as mesmas dos dados abertos já lidos (trava
+    test_listas_do_tcm_lidas_pelo_chrome_trazem_o_julgamento_da_camara_de_goiania).'
+  falta: ''
   trava: testes/test_coletores_federais_decima.py::test_tcu_pesquisa_le_ate_o_total_e_diz_o_que_faltou
 - id: 155
   bloco: Arquitetura
