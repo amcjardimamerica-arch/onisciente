@@ -88,6 +88,7 @@ class Parte:
     contas: list["Conta"] = field(default_factory=list)
     parcerias: list = field(default_factory=list)          # as parcerias medidas uma a uma (prestacao.py)
     exercicio_das_parcerias: int | None = None
+    rato: list = field(default_factory=list)               # os alertas do Rato (heranca.py), para a unificação
 
 
 @dataclass
@@ -107,6 +108,7 @@ class Auditoria:
     exercicio_das_parcerias: int | None = None
     # A cadeia do rastreio por hash no banco (última rodada, hash, raiz e se a cadeia confere).
     rastreio: dict = field(default_factory=dict)
+    rato: list = field(default_factory=list)               # os alertas do Rato (conferencias/heranca.py)
 
     def juntar(self, parte: Parte) -> None:
         self.quadros += parte.quadros
@@ -115,6 +117,7 @@ class Auditoria:
         self.certificacoes += parte.certificacoes
         self.notas += parte.notas
         self.contas += parte.contas
+        self.rato += parte.rato
         if parte.parcerias:
             self.parcerias += parte.parcerias
             self.exercicio_das_parcerias = parte.exercicio_das_parcerias

@@ -404,3 +404,45 @@ def jurisprudencia(conteudo: bytes) -> tuple[list[dict], bool]:
     else:
         mais = int(paginacao.get("page") or 0) < int(paginacao.get("total_pages") or 0)
     return saida, mais
+
+
+# ---------------------------------------------------------------------------------------------
+# Listas do acesso à informação do TCM-GO lidas pelo Chrome do titular
+# ---------------------------------------------------------------------------------------------
+# acessoainformacao.tcmgo.tc.br responde 403 ao robô (coletas de 08/12/2026). Em 09/12/2026 o Chrome do titular
+# abriu as listas: cada linha da lista "Contas de Governo Julgadas pelas Câmaras Municipais" (mp/id=44) e
+# "Contas encaminhadas ao TRE" (mp/id=45) abre um PDF guardado em nucleogov.s3.us-east-2.amazonaws.com, que o
+# robô lê sem bloqueio. A captura (dados/onisciente/capturas/tcmgo_listas_*.json) guarda o endereço de cada PDF,
+# o sha256 e as linhas do município, como o PDF as traz.
+
+_LINHA_CAMARA = re.compile(r"^(?P<processo>\d{5}/\d{2})\s+(?P<resto>.+?)\s+(?P<assunto>BALANCO GERAL|BALANCETES? \w+)\s+"
+                           r"(?P<mes_ano>\d{2}/\d{4})\s+(?P<data>\d{2}/\d{2}/\d{4})\s+(?P<resultado>\S+)\s*$")
+
+
+def julgadas_pelas_camaras(texto: str, municipio: str = "GOIANIA") -> list[dict]:
+    """As linhas de um município no PDF "Contas julgadas pelas Câmaras Municipais" do TCM-GO.
+
+    O município vem antes do nome do responsável, sem separador; a linha conta quando o resto começa pelo
+    município seguido de espaço (GOIANIA não pega GOIANIRA nem GOIANAPOLIS, e APARECIDA GOIANIA começa por
+    APARECIDA). O resultado fica como o PDF publica (AP aprovada, RJ rejeitada)."""
+    alvo = municipio.upper() + " "
+    saida = []
+    for linha in texto.splitlines():
+        m = _LINHA_CAMARA.match(linha.strip())
+        if not m or not m.group("resto").upper().startswith(alvo):
+            continue
+        saida.append({"processo": m.group("processo"), "municipio": municipio.upper(),
+                      "responsavel": m.group("resto")[len(alvo):].strip(), "assunto": m.group("assunto"),
+                      "exercicio": m.group("mes_ano")[-4:], "data_julgamento": m.group("data"),
+                      "resultado": m.group("resultado"), "linha": linha.strip()})
+    return saida
+
+
+def captura_das_listas(pasta=None) -> dict | None:
+    """A captura mais recente das listas do acesso à informação do TCM-GO (Chrome do titular)."""
+    import json
+    from pathlib import Path
+
+    pasta = Path(pasta) if pasta else Path(__file__).resolve().parents[2] / "dados" / "onisciente" / "capturas"
+    arquivos = sorted(pasta.glob("tcmgo_listas_*.json"))
+    return json.loads(arquivos[-1].read_text(encoding="utf-8")) if arquivos else None

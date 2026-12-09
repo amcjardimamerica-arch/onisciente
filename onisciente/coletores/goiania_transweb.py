@@ -1082,6 +1082,52 @@ def eventos_do_popup(html, tipo: str, colunas: dict[str, tuple[str, ...]], base:
     return out
 
 
+def ordens_do_popup(html, tipo: str = "pagamento", colunas: dict[str, tuple[str, ...]] | None = None,
+                    base: dict | None = None, *, url: str = "") -> list[dict]:
+    """A ordem de pagamento como ato próprio (requisito 132), lida do popup de pagamento.
+
+    O PagamentoPopUp.aspx publica, linha a linha, o número da ordem ("Ordem de Pagamento"), a data dela
+    ("Data OP") e o valor dela ("Valor OP"), ao lado do valor pago ("Valor Pago", que desconta a guia e o
+    estorno). Cada linha com número e valor da ordem vira um evento ``ordem_pagamento`` com o número, a
+    data e o valor como o portal publicou; o pagamento da mesma linha continua sendo lido por
+    ``eventos_do_popup``. A exportação CSV não traz o valor nem a data da ordem em separado (só o número
+    com o pagamento), por isso a ordem vem daqui. ``tipo`` existe só para a assinatura de ``ler_popup``."""
+    colunas = colunas or {}
+    base = base or {}
+    if "valor_op" not in colunas or "ordem" not in colunas:
+        return []
+    achada = None
+    for t in tabelas(html):
+        m = mapear(t, colunas)
+        if "valor_op" in m and "ordem" in m:
+            achada = (t, m)
+            break
+    if achada is None:
+        return []
+    t, m = achada
+    fixos = {k: base.get(k, "") for k in ("empenho", "orgao", "credor", "documento", "elemento", "fonte",
+                                          "funcao", "subfuncao", "dotacao", "consulta")}
+    out = []
+    for linha in t.linhas:
+        def cel(campo: str) -> str:
+            i = m.get(campo)
+            return linha[i].texto if i is not None and i < len(linha) else ""
+        numero = cel("ordem").strip()
+        valor = valor_br(cel("valor_op"))
+        if not numero or valor is None or valor <= 0:
+            continue
+        dia = data_br(cel("data"))
+        ev = {k: "" for k in CAMPOS_EVENTO}
+        ev.update(fixos)
+        ev.update({"tipo": "ordem_pagamento", "ordem": numero, "data": dia.isoformat() if dia else "",
+                   "valor": round(valor, 2), "url": url})
+        fonte = re.sub(r"\D", "", cel("fonte"))
+        if fonte:
+            ev["fonte"] = fonte
+        out.append(ev)
+    return out
+
+
 def _popups_da_linha(c: Consulta, links: list[str]) -> dict[str, str]:
     """Os links da linha que são popups configurados: tipo -> URL (o "#" do valor zero fica fora)."""
     out = {}
@@ -1636,11 +1682,15 @@ class PopupLido:
 
 
 def ler_popup(ler: Ler, url: str, tipo: str, colunas: dict, base: dict, *, paginas_maximas: int = 60,
-              ajax: bool = True) -> PopupLido:
+              ajax: bool = True, extrator: Callable | None = None) -> PopupLido:
     """Um popup de liquidação ou de pagamento inteiro: a primeira página por GET e as seguintes pelo link
     do navegador da lista (o mesmo RichWidgets da lista de Portal_Despesas.aspx, por OsAjax com o
     __OSVSTATE da página), até o contador dizer que acabou. Sem contador e sem página cheia, a página
-    é a única. Sem o link da seguinte, devolve o que leu e ``completo`` falso."""
+    é a única. Sem o link da seguinte, devolve o que leu e ``completo`` falso.
+
+    ``extrator`` troca o que se tira de cada página (padrão: ``eventos_do_popup``); ``ordens_do_popup``
+    tira as ordens de pagamento do popup de pagamento."""
+    extrair = extrator or eventos_do_popup
     lida = ler(url)
     if not lida.ok:
         return PopupLido([], erro=f"popup de {tipo} não lido ({lida.erro or lida.http})")
@@ -1655,7 +1705,7 @@ def ler_popup(ler: Ler, url: str, tipo: str, colunas: dict, base: dict, *, pagin
         out.paginas += 1
         estado, links, html, lido = depois_da_resposta(estado, links, atual.conteudo)
         novas = 0
-        for e in eventos_do_popup(html, tipo, colunas, base, url=url):
+        for e in extrair(html, tipo, colunas, base, url=url):
             chave = (e["tipo"], e["ordem"], e["data"], e["valor"])
             if chave not in vistas:
                 vistas.add(chave)
@@ -1897,6 +1947,117 @@ def substituir_empenhos(con, eventos: list[dict], consulta: str, *, coletado_em:
     for emp in {e["empenho"] for e in eventos if e.get("empenho")}:
         con.execute("DELETE FROM despesa_eventos WHERE consulta = ? AND empenho = ?", (consulta, emp))
     return gravar(con, eventos, coletado_em=coletado_em)
+
+
+# --- A ordem de pagamento como ato próprio (requisito 132) -----------------------------------------
+# A exportação CSV publica cada pagamento com o número da ordem, mas não o valor nem a data da ordem; o
+# popup de pagamento publica os dois ("Valor OP" e "Data OP"). As ordens lidas do popup ficam numa consulta
+# própria (``<consulta>:ordens``): a releitura da exportação de um mês (``substituir_empenhos``) troca só o
+# que a consulta da exportação gravou, e a soma da janela da agenda troca por (consulta, empenho).
+
+SUFIXO_ORDENS = ":ordens"
+ORDENS_POR_RODADA = 300          # popups de pagamento lidos por rodada, quando o portal não diz outro número
+
+
+def consulta_das_ordens(consulta: str) -> str:
+    return consulta + SUFIXO_ORDENS
+
+
+def empenhos_sem_ordem(con, consulta: str, *, maiores: int = 9) -> list[dict]:
+    """Os empenhos com pagamento gravado pela ``consulta`` cuja ordem de pagamento (pelo número publicado com
+    o pagamento) ainda não foi lida como ato próprio, na ordem em que o motor os lê: primeiro os dos
+    ``maiores`` credores de cada função pelo pago (as saídas das contas uma a uma do parecer), depois os
+    demais; em cada grupo, do empenho de maior pago para o menor. Cada um vem com os dados do pagamento
+    gravado (órgão, credor, documento, natureza, fonte, função e subfunção), que a ordem herda."""
+    criar_tabelas(con)
+    lidas = {(e, o) for e, o in con.execute(
+        "select empenho, ordem from despesa_eventos where tipo = 'ordem_pagamento' and ordem != ''")}
+    por_emp: dict[str, dict] = {}
+    for emp, ordem, valor, orgao, credor, doc, elem, fonte, fun, sub in con.execute(
+            "select empenho, ordem, valor, orgao, credor, documento, elemento, fonte, funcao, subfuncao "
+            "from despesa_eventos where tipo = 'pagamento' and consulta = ? and empenho != '' "
+            "order by rowid", (consulta,)):
+        d = por_emp.setdefault(emp, {"empenho": emp, "orgao": orgao or "", "credor": credor or "",
+                                     "documento": doc or "", "elemento": elem or "", "fonte": fonte or "",
+                                     "funcao": fun or "", "subfuncao": sub or "", "pago": 0.0, "faltam": 0})
+        d["pago"] = round(d["pago"] + float(valor or 0.0), 2)
+        if ordem and (emp, ordem) not in lidas:
+            d["faltam"] += 1
+    por_credor: dict[tuple[str, str], float] = {}
+    for d in por_emp.values():
+        k = (d["funcao"], d["documento"] or d["credor"])
+        por_credor[k] = por_credor.get(k, 0.0) + d["pago"]
+    posicao: dict[tuple[str, str], int] = {}
+    for fun in {k[0] for k in por_credor}:
+        da_funcao = sorted((k for k in por_credor if k[0] == fun), key=lambda k: (-por_credor[k], k[1]))
+        for i, k in enumerate(da_funcao):
+            posicao[k] = i
+    faltam = [d for d in por_emp.values() if d["faltam"]]
+    faltam.sort(key=lambda d: (posicao[(d["funcao"], d["documento"] or d["credor"])] >= maiores, -d["pago"],
+                               d["empenho"]))
+    return faltam
+
+
+def motor_ordens(ctx, portal: Portal, *, consultas: Iterable[str] | None = None,
+                 limite: int | None = None) -> dict:
+    """Lê no popup de pagamento as ordens de pagamento dos empenhos pagos que o banco ainda não tem como ato
+    próprio (``empenhos_sem_ordem``), até ``ordens_por_rodada`` popups (ou ``limite``) e até o fim do tempo do
+    motor. O popup inteiro troca as ordens gravadas antes do mesmo empenho; o popup lido em parte só soma.
+    Registra a rodada em ``despesa_consultas`` (consulta ``<consulta>:ordens``, dia da leitura), com a
+    situação ``ordens``, ``ordens_em_parte`` ou ``falha``: nunca ``lida``, que é a dos meses inteiros."""
+    con = ctx.banco.con
+    criar_tabelas(con)
+    resumo = {"empenhos": 0, "ordens": 0, "em_parte": 0, "falhas": 0}
+    fim = getattr(ctx, "fim_do_motor", None)
+    for cid in (consultas or [c.id for c in portal.despesas]):
+        c = portal.consulta(cid)
+        p = c.popups.get("pagamento") or {}
+        if not (p.get("confirmado") and p.get("endereco") and "valor_op" in (p.get("colunas") or {})):
+            continue
+        teto = int(p.get("ordens_por_rodada", ORDENS_POR_RODADA)) if limite is None else limite
+        alvo = consulta_das_ordens(c.id)
+
+        def ler(url, formulario=None, cabecalhos=None, _alvo=alvo):
+            return ctx.ler("execucao_goiania", _alvo, url, formulario=formulario, tempo=90,
+                           **_so_com_cabecalhos(ctx.ler, cabecalhos))
+
+        lidos = ordens = em_parte = falhas = 0
+        notas: list[str] = []
+        with sessao_de_cookies():
+            for d in empenhos_sem_ordem(con, c.id)[:teto]:
+                if fim is not None and time.monotonic() > fim - 60:
+                    notas.append("parou antes do fim do tempo do motor")
+                    break
+                url = p["endereco"].format(empenho=d["empenho"])
+                popup = ler_popup(ler, url, "pagamento", p["colunas"], {**d, "consulta": alvo},
+                                  extrator=ordens_do_popup)
+                lidos += 1
+                if not popup.eventos:
+                    falhas += 1
+                    notas.append(f"{d['empenho']}: {popup.erro or 'popup sem ordem de pagamento legível'}")
+                    continue
+                if popup.completo:
+                    gravar_lista(con, popup.eventos, alvo)
+                else:
+                    gravar(con, popup.eventos)
+                    em_parte += 1
+                    notas.append(f"{d['empenho']}: {popup.erro}")
+                ordens += len(popup.eventos)
+                con.commit()
+        if not lidos:
+            continue
+        situacao = "falha" if falhas == lidos else ("ordens_em_parte" if em_parte or falhas else "ordens")
+        nota = f"{ordens} ordem(ns) de pagamento em {lidos} popup(s)" + (
+            ": " + "; ".join(notas[:5]) + (f" (+{len(notas) - 5})" if len(notas) > 5 else "") if notas else "")
+        con.execute("INSERT INTO despesa_consultas VALUES (?,?,?,?,?,?,?,?,?)",
+                    (alvo, ctx.hoje.isoformat(), "", situacao, ordens, lidos, p["endereco"].split("?", 1)[0],
+                     nota, datetime.now().isoformat()))
+        con.commit()
+        resumo["empenhos"] += lidos
+        resumo["ordens"] += ordens
+        resumo["em_parte"] += em_parte
+        resumo["falhas"] += falhas
+    return resumo
 
 
 @contextmanager

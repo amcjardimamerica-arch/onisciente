@@ -12,6 +12,9 @@ recorte = ["10"]
 orgaos = ["SAUDE", "FUNDO MUNICIPAL DE SAUDE"]
 # A transferência da União que alimenta a pasta, conferida na origem (rio/municipio.py, ORIGENS).
 origem = "SUS fundo a fundo"
+# O fundo federal que paga essa origem, lido na própria fonte (requisito 164): as ordens bancárias do FNS ao
+# Fundo Municipal de Saúde (repasses_fns), postas ao lado do SIAFI e da matriz na integridade da pasta.
+origem_na_fonte = "fns"
 
 [siconfi]
 demonstrativo = "rreo"
@@ -26,3 +29,23 @@ plano = "Plano Municipal de Saúde"
 norma_do_plano = "Lei 8.080/1990, art. 36; LC 141/2012, art. 30"
 indicador = "cobertura da atenção primária"
 fonte = "e-Gestor AB, Ministério da Saúde"
+
+# Requisito 106: a coleta do indicador (agenda mensal, onisciente-agenda-mensal.yml, motor indicadores). Desde 2024 a
+# cobertura da APS sai nos relatórios públicos da APS do Ministério da Saúde (o histórico do e-Gestor AB para em 2020);
+# as duas páginas são aplicações de navegador, e a coleta procura nelas um arquivo com a tabela (CSV, planilha ou
+# JSON). Se não houver, a tabela vem pelo Chrome da titular (captura). As colunas se ajustam aqui quando a sondagem
+# h_qualidade mostrar o formato real.
+[[qualidade.coleta]]
+id = "aps_cobertura"
+indicador = "cobertura da atenção primária"
+fonte = "e-Gestor AB / relatórios públicos da APS, Ministério da Saúde"
+principal = true
+unidade = "%"
+paginas = ["https://relatorioaps.saude.gov.br/cobertura/aps",
+           "https://egestorab.saude.gov.br/paginas/acessoPublico/relatorios/relHistoricoCoberturaAB.xhtml"]
+links = '(?i)cobertura.*\.(csv|xlsx|json|zip)(\?|$)'
+municipio = '(ibge|co_?municipio|cod.*munic.*|.*ibge.*)'
+periodo = '(compet.*|nu_?comp.*|periodo|mes.*ano|ano.*mes)'
+valor = '(.*cobertura.*aps.*|.*cobertura.*)'
+agregar = "unico"
+captura = "dados/onisciente/capturas/aps_goiania_*.json"

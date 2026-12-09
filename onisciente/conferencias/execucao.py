@@ -233,6 +233,7 @@ class EventoDespesa:
     subfuncao: str = ""
     url: str = ""
     sha256: str = ""
+    ordem: str = ""           # o número publicado: a liquidação, a ordem de pagamento (no pagamento e na ordem)
 
     @property
     def chave(self) -> str:
@@ -247,16 +248,16 @@ def ler_eventos(con: _sqlite3.Connection) -> list[EventoDespesa]:
     if not _tem_tabela(con, "despesa_eventos"):
         return []
     out = []
-    for (tipo, emp, dia, orgao, credor, doc, valor, elem, fonte, funcao, sub, url, sha) in con.execute(
+    for (tipo, emp, dia, orgao, credor, doc, valor, elem, fonte, funcao, sub, url, sha, ordem) in con.execute(
             "select tipo, empenho, data, orgao, credor, documento, valor, elemento, fonte, funcao, subfuncao, "
-            "url, sha256 from despesa_eventos where tipo != 'falha_detalhe'"):
+            "url, sha256, ordem from despesa_eventos where tipo != 'falha_detalhe'"):
         try:
             d = date.fromisoformat(dia) if dia else None
         except ValueError:
             d = None
         out.append(EventoDespesa(tipo, emp or "", d, orgao or "", credor or "", doc or "", float(valor or 0.0),
                                  elem or "", fonte or "", (funcao or "").zfill(2) if funcao else "",
-                                 (sub or "").zfill(3) if sub else "", url or "", sha or ""))
+                                 (sub or "").zfill(3) if sub else "", url or "", sha or "", ordem or ""))
     return out
 
 
@@ -888,6 +889,23 @@ def ficha_execucao(a: AchadoExecucao, competencia: str | None = None) -> Ficha:
 ESTACOES_LEGAIS = ("empenho", "liquidacao", "ordem_pagamento", "pagamento")   # Lei 4.320/1964, arts. 58 a 65
 
 
+def cobertura_das_ordens(evs: Iterable[EventoDespesa]) -> dict:
+    """Quantas ordens de pagamento (ato próprio, lido do popup de pagamento) cobrem os pagamentos da saída.
+
+    A estação "ordem de pagamento" só tem valor quando há ordem lida e todo pagamento tem o número da sua
+    ordem entre as ordens lidas: uma soma de parte das ordens pareceria a ordem inteira. Sem pagamento com
+    número (a ordem é o único ato lido), a ordem lida basta."""
+    evs = list(evs)
+    ordens = [e for e in evs if e.tipo == "ordem_pagamento"]
+    lidas = {(e.empenho, e.ordem) for e in ordens if e.ordem}
+    pagamentos = [e for e in evs if e.tipo == "pagamento"]
+    numeros = {(e.empenho, e.ordem) for e in pagamentos if e.ordem}
+    cobertos = numeros & lidas
+    completa = bool(ordens) and not (numeros - lidas) and all(e.ordem for e in pagamentos)
+    return {"lidas": len(ordens), "pagamentos": len(numeros), "cobertos": len(cobertos),
+            "valor_lido": round(sum(e.valor for e in ordens), 2), "completa": completa}
+
+
 def contas_item_a_item(eventos: Iterable[EventoDespesa], filtro=None, *, maiores: int = 9) -> list[dict]:
     """As ``maiores`` saídas (por credor, pelo pago) com as quatro estações legais e a cronologia."""
     por_credor: dict[str, list[EventoDespesa]] = defaultdict(list)
@@ -898,15 +916,19 @@ def contas_item_a_item(eventos: Iterable[EventoDespesa], filtro=None, *, maiores
     linhas = []
     for chave, evs in por_credor.items():
         estacoes = {t: round(sum(e.valor for e in evs if e.tipo == t), 2) for t in ESTACOES_LEGAIS}
-        if not any(e.tipo == "ordem_pagamento" for e in evs):
+        ordens = cobertura_das_ordens(evs)
+        if not ordens["completa"]:
             # A exportação do portal publica cada pagamento com o número da ordem, mas não o ato da ordem
-            # em separado: a estação fica sem valor (não lida), nunca zero (28/11/2026, banco real).
+            # em separado: a estação fica sem valor (não lida), nunca zero (28/11/2026, banco real). A ordem
+            # vem do popup de pagamento (valor e data da ordem); lida só para parte dos pagamentos, a
+            # estação continua sem valor e a linha diz quantas ordens foram lidas.
             estacoes["ordem_pagamento"] = None
         cronologia = [{"data": e.data.isoformat() if e.data else "", "estacao": e.tipo, "valor": e.valor,
-                       "empenho": e.empenho, "url": e.url} for e in sorted(evs, key=lambda e: (e.data or date.min))]
+                       "empenho": e.empenho, "url": e.url, "numero": e.ordem}
+                      for e in sorted(evs, key=lambda e: (e.data or date.min))]
         linhas.append({"saida": evs[0].credor or chave, "documento": evs[0].documento,
                        "orgao": evs[0].orgao, "estacoes": estacoes, "cronologia": cronologia,
-                       "origem": "portal da transparência, item a item"})
+                       "ordens": ordens, "origem": "portal da transparência, item a item"})
     # A maior saída é a que mais saiu do caixa: pago (ou a ordem, quando o pagamento não é publicado),
     # depois o liquidado, depois o empenhado.
     linhas.sort(key=lambda r: (-(r["estacoes"]["pagamento"] or r["estacoes"]["ordem_pagamento"] or 0.0),

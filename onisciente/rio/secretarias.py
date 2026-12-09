@@ -29,6 +29,7 @@ cada um, no exercício e até o último bimestre entregue:
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -222,6 +223,7 @@ class ExecucaoSecretaria:
     pago_com_vinculo: float | None = None                    # só com o item a item
     por_fonte: list[dict] = field(default_factory=list)
     notas: list[str] = field(default_factory=list)
+    origem: "OrigemDaSecretaria | None" = None                 # requisito 164: o fundo federal na fonte
 
     @property
     def rotulo(self) -> str:
@@ -245,7 +247,8 @@ class ExecucaoSecretaria:
         return {"dominio": self.dominio.id, "nome": self.dominio.nome, "exercicio": self.exercicio,
                 "bimestre": self.bimestre, "inicial": self.inicial,
                 "valores": {k: v.como_dict() for k, v in self.valores.items()},
-                "margens": None if m is None else m.como_dict(), "por_fonte": self.por_fonte, "notas": self.notas}
+                "margens": None if m is None else m.como_dict(), "por_fonte": self.por_fonte, "notas": self.notas,
+                "origem": None if self.origem is None else self.origem.como_dict()}
 
 
 def execucao(con: sqlite3.Connection, d: Dominio, exercicio: int, bimestre: int) -> ExecucaoSecretaria:
@@ -349,9 +352,7 @@ def tempestividade(con: sqlite3.Connection, exercicio: int, ate: date) -> tuple[
                                 "da versão em vigor no SICONFI")
 
 
-def coerencia(con: sqlite3.Connection, d: Dominio, exercicio: int, ate_bimestre: int) -> tuple[float | None, str]:
-    """A fração dos valores da secretaria (autorizado, empenhado e liquidado de cada bimestre) em que o
-    RREO e a matriz dizem o mesmo."""
+def _contagem_coerencia(con: sqlite3.Connection, d: Dominio, exercicio: int, ate_bimestre: int) -> tuple[int, int]:
     verdes = total = 0
     for _e, b, _t in bimestres_entregues(con, exercicio):
         if b > ate_bimestre:
@@ -362,6 +363,13 @@ def coerencia(con: sqlite3.Connection, d: Dominio, exercicio: int, ate_bimestre:
             if len(c.vias) >= 2:
                 total += 1
                 verdes += c.selo is Selo.VERDE
+    return verdes, total
+
+
+def coerencia(con: sqlite3.Connection, d: Dominio, exercicio: int, ate_bimestre: int) -> tuple[float | None, str]:
+    """A fração dos valores da secretaria (autorizado, empenhado e liquidado de cada bimestre) em que o
+    RREO e a matriz dizem o mesmo."""
+    verdes, total = _contagem_coerencia(con, d, exercicio, ate_bimestre)
     if not total:
         return None, "nenhum valor da secretaria com as duas vias no período"
     return verdes / total, f"{verdes} de {total} valores da pasta iguais no RREO Anexo 2 e na matriz"
@@ -369,10 +377,23 @@ def coerencia(con: sqlite3.Connection, d: Dominio, exercicio: int, ate_bimestre:
 
 def integridade_da_secretaria(con: sqlite3.Connection, d: Dominio, exercicio: int, bimestre: int, ate: date, *,
                               cobertura: float | None = None, vinculo: float | None = None,
-                              minimo: float = 50.0) -> IndiceIntegridade:
+                              minimo: float = 50.0, origem: "OrigemDaSecretaria | None" = None) -> IndiceIntegridade:
     """Requisito 83: o índice do núcleo medido para uma secretaria. O que não se mede fica sem nota,
-    com o motivo, e nunca conta como zero contra o Município."""
-    coe, m_coe = coerencia(con, d, exercicio, bimestre)
+    com o motivo, e nunca conta como zero contra o Município.
+
+    Com ``origem`` (requisito 164, ``origem_da_secretaria``), a coerência conta também a origem do dinheiro da
+    pasta bimestre a bimestre: o que o fundo federal diz ter pago (FNS ou FNDE), o que o SIAFI mostra e o que o
+    Município registrou na matriz, cada bimestre um valor a mais, verde só quando as três vias fecham."""
+    verdes, total = _contagem_coerencia(con, d, exercicio, bimestre)
+    m_coe = (f"{verdes} de {total} valores da pasta iguais no RREO Anexo 2 e na matriz" if total else
+             "nenhum valor da secretaria com as duas vias no período")
+    if origem is not None and origem.bimestres:
+        v_or = sum(1 for b in origem.bimestres if b["selo"] == Selo.VERDE.value)
+        verdes += v_or
+        total += len(origem.bimestres)
+        m_coe += (f"; a origem do dinheiro ({origem.nome}): {v_or} de {len(origem.bimestres)} bimestres em que "
+                  f"{origem.fundo}, SIAFI e matriz dizem o mesmo")
+    coe = verdes / total if total else None
     tem, m_tem = tempestividade(con, exercicio, ate)
     motivos = {"coerencia": m_coe, "tempestividade": m_tem}
     if cobertura is None:
@@ -386,6 +407,150 @@ def integridade_da_secretaria(con: sqlite3.Connection, d: Dominio, exercicio: in
         motivos["vinculo"] = "fração do pago da pasta com contrato publicado no PNCP"
     motivos["prestacao"] = "a prestação de contas das parcerias da pasta ainda não é lida"
     return IndiceIntegridade(cobertura, coe, tem, vinculo, None, minimo=minimo, motivos=motivos)
+
+
+# --- A origem do dinheiro da pasta (requisito 164, fase 4 do roteiro) --------------------------------------
+#
+# A pasta de Saúde recebe o SUS fundo a fundo e a de Educação as transferências do FNDE. Cada uma é lida na
+# própria fonte do fundo federal (as ordens bancárias do FNS ao Fundo Municipal de Saúde, ``repasses_fns``; as
+# liberações do FNDE às entidades do Município, ``liberacoes_fnde``) e posta ao lado do SIAFI (Portal da
+# Transparência) e do que o Município registrou na matriz de saldos contábeis, nas fontes que a vinculam
+# (``rio/municipio.py``, ORIGENS). O domínio diz no toml qual é a origem (``origem``) e qual fundo a paga
+# (``origem_na_fonte``); trocar de Município não muda nada aqui.
+
+TOLERANCIA_ORIGEM = 0.001      # a mesma das conferências federais (conferencias/federais.py, tolerancia_vias)
+FUNDOS = {"fns": "FNS", "fnde": "FNDE"}
+_NAO_MUNICIPAL = re.compile(r"^(CONS|CONSELHO|CONSELO|ASSOC|CAIXA|APM|UNIDADE EXEC)")
+
+
+def entidade_do_municipio(nome: str) -> bool:
+    """A entidade do FNDE é o próprio Município (Prefeitura, secretaria ou fundo municipal), e não um conselho
+    escolar, uma associação ou um órgão do Estado com sede na cidade: o PDDE e o que vai ao Estado não passam pelo
+    orçamento do Município e não podem ser cobrados na matriz dele."""
+    n = _norm(nome)
+    if _NAO_MUNICIPAL.match(n) or "ESTAD" in n:
+        return False
+    return n.startswith(("PREF", "MUNICIPIO DE")) or "SECRETARIA MUNICIPAL" in n or "FUNDO MUNICIPAL" in n
+
+
+def _pago_na_fonte(con: sqlite3.Connection, fundo: str, meses: list[str]) -> tuple[dict[str, float], int]:
+    """O que o fundo federal diz ter pago ao Município, mês a mês, e quantas linhas da fonte entraram."""
+    if not meses:
+        return {}, 0
+    marcas = ",".join("?" for _ in meses)
+    if fundo == "fns" and _tem(con, "repasses_fns"):
+        # O líquido é o que entra na conta do Fundo Municipal de Saúde: o desconto o Ministério paga direto ao
+        # prestador e o Município não o recebe (o bruto e o desconto ficam na tabela, como o FNS publica).
+        por_mes: dict[str, float] = {}
+        n = 0
+        for m, v, k in con.execute(f"select mes, sum(valor_liquido), count(*) from repasses_fns where mes in "
+                                   f"({marcas}) group by mes", meses):
+            por_mes[m] = v or 0.0
+            n += k
+        return por_mes, n
+    if fundo == "fnde" and _tem(con, "liberacoes_fnde"):
+        por_mes, n = {}, 0
+        for m, nome, v in con.execute(f"select mes, entidade, valor from liberacoes_fnde where mes in ({marcas})",
+                                      meses):
+            if entidade_do_municipio(nome or ""):
+                por_mes[m] = por_mes.get(m, 0.0) + (v or 0.0)
+                n += 1
+        return por_mes, n
+    return {}, 0
+
+
+@dataclass
+class OrigemDaSecretaria:
+    nome: str                     # a transferência (rio/municipio.py, ORIGENS)
+    fundo: str                    # FNS ou FNDE
+    exercicio: int
+    meses: list[str]
+    certificacao: Certificacao    # o exercício até o último bimestre, nas três vias
+    linhas: int                   # linhas da fonte do fundo que entraram
+    norma: str = ""
+    bimestres: list[dict] = field(default_factory=list)   # cada bimestre acumulado, com o selo
+    por_mes: list[dict] = field(default_factory=list)
+    detalhe: list[str] = field(default_factory=list)
+
+    @property
+    def selo(self) -> Selo | None:
+        return self.certificacao.selo
+
+    def como_dict(self) -> dict:
+        c = self.certificacao
+        return {"nome": self.nome, "fundo": self.fundo, "exercicio": self.exercicio, "meses": self.meses,
+                "selo": c.selo.value if c.selo else None, "divergencia": c.divergencia, "linhas": self.linhas,
+                "norma": self.norma, "vias": [{"fonte": v.fonte, "valor": v.valor} for v in c.vias],
+                "bimestres": self.bimestres, "por_mes": self.por_mes, "detalhe": self.detalhe}
+
+
+def _reais(v: float) -> str:
+    return "R$ " + f"{v:,.2f}".replace(",", "§").replace(".", ",").replace("§", ".")
+
+
+def _vias_da_origem(fundo: str, nome: str, federal: float | None, siafi: float | None,
+                    municipio: float | None) -> list[Via]:
+    from ..nucleo.provas import Nivel
+    rotulo = {"fns": "FNS, ordens bancárias ao Fundo Municipal de Saúde (valor líquido)",
+              "fnde": "FNDE, liberações às entidades do Município"}[fundo]
+    return [Via(rotulo, None if federal is None else round(federal, 2), Nivel.A),
+            Via("Portal da Transparência, SIAFI (o que a União transferiu)", None if siafi is None else round(siafi, 2),
+                Nivel.B),
+            Via(f"Matriz de saldos contábeis (o que o Município registrou em {nome})",
+                None if municipio is None else round(municipio, 2), Nivel.B)]
+
+
+def origem_da_secretaria(con: sqlite3.Connection, d: Dominio, exercicio: int, bimestre: int
+                         ) -> OrigemDaSecretaria | None:
+    """Requisito 164: a origem do dinheiro da pasta medida na fonte do fundo federal, no exercício até o
+    bimestre, nos meses que a matriz traz. None quando o domínio não diz origem ou fundo, ou o fundo não está no
+    banco."""
+    from .municipio import ORIGENS, _portal, _registrado
+    nome, fundo = d.extras.get("origem"), d.extras.get("origem_na_fonte")
+    o = next((x for x in ORIGENS if x.nome == nome), None)
+    if o is None or fundo not in FUNDOS:
+        return None
+    tabela = {"fns": "repasses_fns", "fnde": "liberacoes_fnde"}[fundo]
+    if not _tem(con, tabela) or not _tem(con, "msc_meses"):
+        return None
+    entregues = {m for (m,) in con.execute("select mes from msc_meses where situacao = 'entregue'")}
+    meses = [m for m in _meses(exercicio, 2 * bimestre) if m in entregues]
+    if not meses:
+        return None
+    federal, linhas = _pago_na_fonte(con, fundo, meses)
+    if not linhas:
+        return None
+    siafi, _l, com_tipo = _portal(con, o, meses) if _tem(con, "transferencias_federais") else ({}, {}, set())
+    registrado = _registrado(con, o, meses)
+
+    def _soma(por: dict[str, float], ms: list[str], so: set[str] | None = None) -> float | None:
+        ms = [m for m in ms if so is None or m in so]
+        return round(sum(por.get(m, 0.0) for m in ms), 2) if ms else None
+
+    def _selar(ms: list[str]) -> Certificacao:
+        return selar(_vias_da_origem(fundo, o.nome, _soma(federal, ms), _soma(siafi, ms, com_tipo) if
+                                     set(ms) <= com_tipo else None, _soma(registrado, ms)),
+                     tolerancia=TOLERANCIA_ORIGEM)
+
+    out = OrigemDaSecretaria(o.nome, FUNDOS[fundo], exercicio, meses, _selar(meses), linhas, norma=o.norma)
+    for _e, b, _t in bimestres_entregues(con, exercicio):
+        if b > bimestre:
+            continue
+        ms = [m for m in meses if int(m[5:7]) <= 2 * b]
+        if not ms:
+            continue
+        c = _selar(ms)
+        out.bimestres.append({"bimestre": b, "meses": len(ms), "selo": c.selo.value if c.selo else None,
+                              "vias": {v.fonte: v.valor for v in c.vias}})
+    for m in meses:
+        f, s_, r = federal.get(m), siafi.get(m) if m in com_tipo else None, registrado.get(m)
+        out.por_mes.append({"mes": m, "fundo": None if f is None else round(f, 2),
+                            "siafi": None if s_ is None else round(s_, 2), "municipio": None if r is None else round(r, 2)})
+        base = f or 0.0
+        if r is not None and abs(base - r) > max(1.0, TOLERANCIA_ORIGEM * max(abs(base), abs(r))):
+            out.detalhe.append(f"{m}: {FUNDOS[fundo]} {_reais(base)}, Município {_reais(r)} (diferença "
+                               f"{_reais(base - r)}).")
+    return out
 
 
 # --- A qualidade do plano municipal da pasta ----------------------------------------------------------
@@ -406,6 +571,9 @@ class QualidadeDoPlano:
     motivo_indicador: str = ""
     serie_indicador: dict = field(default_factory=dict)   # etapa -> {ano: valor}, como a fonte publica
     ano_indicador: int | None = None
+    # Os indicadores coletados pelo motor ``indicadores`` (``[[qualidade.coleta]]`` do toml), cada um com o valor
+    # do ano, a série, as linhas da fonte que entraram e o que falta.
+    coletados: list = field(default_factory=list)
 
     @property
     def nota(self) -> float | None:
@@ -419,7 +587,7 @@ class QualidadeDoPlano:
                 "execucao": self.execucao, "nota": self.nota, "indicador": self.indicador,
                 "fonte_indicador": self.fonte_indicador, "valor_indicador": self.valor_indicador,
                 "motivo_indicador": self.motivo_indicador, "serie_indicador": self.serie_indicador,
-                "ano_indicador": self.ano_indicador}
+                "ano_indicador": self.ano_indicador, "coletados": self.coletados}
 
 
 def qualidade_do_plano(con: sqlite3.Connection, d: Dominio, ate: date) -> QualidadeDoPlano | None:
@@ -437,12 +605,106 @@ def qualidade_do_plano(con: sqlite3.Connection, d: Dominio, ate: date) -> Qualid
     ader = None if not ini or aut is None else max(0.0, 1 - abs(aut - ini) / ini)
     exe = None if not aut or liq is None else max(0.0, min(1.0, liq / aut))
     lido = indicador_da_captura(q, exercicio)
+    coletados = [indicador_coletado(con, c, exercicio, ate) for c in q.get("coleta") or []]
+    motivo = motivo_do_indicador(q, lido)
+    indicador, fonte = q.get("indicador", ""), q.get("fonte", "")
+    principal = next((c for c in coletados if c["principal"]), None)
+    if lido["valor"] is None and principal is not None:
+        # O indicador principal da pasta vem da coleta (o toml não tem captura do INEP para ela).
+        lido = {"valor": principal["valor"], "serie": principal["serie"], "ano": principal["ano"], "arquivo": ""}
+        indicador, fonte = principal["indicador"] or indicador, principal["fonte"] or fonte
+        motivo = principal["motivo"] if principal["valor"] is None else ""
+        if principal["valor"] is None and not principal["tentada"]:
+            motivo = motivo_do_indicador(q, {"valor": None})       # nada tentado até a data: o motivo de sempre
+    elif q.get("pendente"):
+        cobre = next((c for c in coletados if c["cobre"] == q["pendente"]), None)
+        if cobre is not None and lido["valor"] is not None:
+            motivo = "" if cobre["valor"] is not None else (cobre["motivo"] if cobre["tentada"] else motivo)
     return QualidadeDoPlano(
         plano=q.get("plano", f"plano municipal de {d.nome}"), norma=q.get("norma_do_plano", ""), exercicio=exercicio,
         inicial=ini, autorizado=aut, liquidado=liq, aderencia=None if ader is None else round(ader, 4),
-        execucao=None if exe is None else round(exe, 4), indicador=q.get("indicador", ""),
-        fonte_indicador=q.get("fonte", ""), valor_indicador=lido["valor"], serie_indicador=lido["serie"],
-        ano_indicador=lido["ano"], motivo_indicador=motivo_do_indicador(q, lido))
+        execucao=None if exe is None else round(exe, 4), indicador=indicador,
+        fonte_indicador=fonte, valor_indicador=lido["valor"], serie_indicador=lido["serie"],
+        ano_indicador=lido["ano"], motivo_indicador=motivo, coletados=coletados)
+
+
+def _linhas_do_indicador(con: sqlite3.Connection, spec: dict, ate: date, raiz: Path) -> list[dict]:
+    """As linhas do indicador lidas até ``ate`` (o parecer de uma data só usa o que se leu até ela): as do banco
+    (motor ``indicadores``) e as da captura do Chrome da titular, quando o toml diz uma."""
+    from ..coletores import indicadores as ind
+    linhas = []
+    if _tem(con, "indicadores_linhas"):
+        cols = ("indicador", "ano", "periodo", "chave", "coluna", "valor", "lida_em", "origem")
+        linhas += [dict(zip(cols, r)) for r in con.execute(
+            f"select {', '.join(cols)} from indicadores_linhas where indicador = ? and lida_em <= ?",
+            (spec["id"], ate.isoformat()))]
+    linhas += [l for l in ind.linhas_da_captura(spec, raiz) if l["lida_em"] and l["lida_em"] <= ate.isoformat()]
+    return linhas
+
+
+def valores_por_ano(spec: dict, linhas: list[dict]) -> dict[int, tuple[str, float | None, int]]:
+    """{ano: (período, valor, chaves que entraram)}: no último período publicado de cada ano, o valor do toml
+    somado entre as chaves que passam no filtro (``agregar = "soma"``) ou o único valor (``"unico"``)."""
+    from ..coletores import indicadores as ind
+    por: dict[str, dict[str, dict[str, str]]] = defaultdict(lambda: defaultdict(dict))
+    for l in linhas:
+        por[l["periodo"]][l["chave"]][l["coluna"]] = l["valor"]
+    filtro = spec.get("filtro") or {}
+    saida: dict[int, tuple[str, float | None, int]] = {}
+    for per in sorted(por):
+        valores = []
+        for cel in por[per].values():
+            if any(not any(ind.casa(k, c) and str(v).strip() == str(alvo) for c, v in cel.items())
+                   for k, alvo in filtro.items()):
+                continue
+            col = next((c for c in cel if ind.casa(spec.get("valor") or "", c)), None)
+            if col is not None:
+                valores.append(ind.numero(cel[col]))
+        lidos = [v for v in valores if v is not None]
+        if spec.get("agregar") == "unico":
+            valor = lidos[0] if len(lidos) == 1 else None
+        else:
+            valor = round(sum(lidos), 4) if lidos else None
+        saida[int(per[:4])] = (per, valor, len(lidos))      # o último período do ano fica
+    return saida
+
+
+def indicador_coletado(con: sqlite3.Connection, spec: dict, exercicio: int, ate: date,
+                       raiz: Path | None = None) -> dict:
+    """Um ``[[qualidade.coleta]]`` lido do banco até ``ate``: o valor do último ano até o exercício, a série por
+    ano (texto, como o parecer a mostra), as linhas que entraram e, sem valor, por que não."""
+    linhas = _linhas_do_indicador(con, spec, ate, raiz or RAIZ)
+    anos = valores_por_ano(spec, linhas)
+    valor, ano, periodo = None, None, None
+    for a in sorted(anos):
+        if a <= exercicio and anos[a][1] is not None:
+            periodo, valor, ano = anos[a][0], anos[a][1], a
+    serie = {spec.get("indicador", spec["id"]): {str(a): _texto_do_valor(v) for a, (_p, v, _n) in sorted(anos.items())}}
+    tentativas = []
+    if _tem(con, "indicadores_arquivos"):
+        tentativas = con.execute("select url, ok, http, nota, lida_em from indicadores_arquivos where indicador = ? "
+                                 "and lida_em <= ? order by lida_em desc", (spec["id"], ate.isoformat())).fetchall()
+    motivo = ""
+    if valor is None:
+        if tentativas:
+            ultima = tentativas[0]
+            nota = next((t[3] for t in tentativas if t[3]), "") or f"HTTP {ultima[2]}"
+            motivo = (f"{spec.get('indicador')} não veio na coleta de {spec.get('fonte')} de {ultima[4]} "
+                      f"({len(tentativas)} leituras; a última nota: {nota})")
+            if spec.get("bloqueio"):
+                motivo += f"; {spec['bloqueio']}, e a leitura fica para o Chrome da titular"
+        else:
+            motivo = f"{spec.get('indicador')} depende da coleta de {spec.get('fonte')}, que ainda não roda"
+    return {"id": spec["id"], "indicador": spec.get("indicador", ""), "fonte": spec.get("fonte", ""),
+            "unidade": spec.get("unidade", ""), "principal": bool(spec.get("principal")), "cobre": spec.get("cobre"),
+            "valor": valor, "ano": ano, "periodo": periodo, "serie": {k: v for k, v in serie.items() if v},
+            "linhas": len(linhas), "tentada": bool(tentativas), "motivo": motivo}
+
+
+def _texto_do_valor(v: float | None) -> str:
+    if v is None:
+        return "-"
+    return str(int(v)) if float(v).is_integer() else f"{v:.2f}"
 
 
 def indicador_da_captura(q: dict, exercicio: int, raiz: Path | None = None) -> dict:

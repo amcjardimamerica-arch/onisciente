@@ -219,3 +219,24 @@ def test_sondagem_da_decima_rodada_pede_a_pagina_2_da_acao_e_o_tcm_pelo_municipi
     assert any(q["acoes"] == ["61659"] and q["page"] == ["2"] for q in pags)
     assert any(q["count"] == ["1000"] for q in pags)
     assert tcm.url_jurisprudencia("", 1, municipio="GOIANIA") in sondagem.CANDIDATOS["d1_tcm"]
+
+
+def test_listas_do_tcm_lidas_pelo_chrome_trazem_o_julgamento_da_camara_de_goiania():
+    """09/12/2026: o acesso à informação do TCM-GO recusa o robô (403); o Chrome do titular abriu as listas e o
+    PDF da lista "Contas julgadas pelas Câmaras Municipais" mostra o último julgamento das contas de Goiânia."""
+    from onisciente.coletores import tcm
+    texto = ("Processo Município Nome Assunto Mes/Ano Data de\n"
+             "06601/01 GOIANAPOLIS IVERTON JOAO GARCIA BALANCO GERAL 13/2000 13/10/2005 00451/05RJ \n"
+             "08863/06 APARECIDA GOIANIA JOSÉ MACEDO DE ARAÚJO BALANCO GERAL 13/2005 06/09/2013 00006/13AP \n"
+             "06914/15 GOIANIA PAULO DE SIQUEIRA GARCIA BALANCO GERAL 13/2014 23/09/2020 00024/20AP \n"
+             "07890/04 GOIANIRA EDILSON SOARES DE ASSIS BALANCO GERAL 13/2003 21/11/2012 00405/12RJ \n")
+    linhas = tcm.julgadas_pelas_camaras(texto)
+    assert [(x["processo"], x["exercicio"], x["data_julgamento"], x["resultado"]) for x in linhas] == [
+        ("06914/15", "2014", "23/09/2020", "00024/20AP")]
+    assert linhas[0]["responsavel"] == "PAULO DE SIQUEIRA GARCIA"          # como o PDF publica
+    cap = tcm.captura_das_listas()
+    assert cap and cap["lida_por"].startswith("Chrome do titular")
+    camaras = [x for x in cap["listas"] if x["lista"] == "governo_julgadas_camaras"]
+    assert camaras[0]["url_pdf"].startswith("https://nucleogov.s3.us-east-2.amazonaws.com/")
+    assert len(camaras[0]["sha256"]) == 64 and camaras[0]["goiania"][0]["exercicio"] == "2014"
+    assert {x["lista"] for x in cap["listas"]} == {"governo_julgadas_camaras", "encaminhadas_tre"}

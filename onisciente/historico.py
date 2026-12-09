@@ -2207,11 +2207,24 @@ MOTORES += (_ipca.MOTOR,)
 TEMPO_DO_MOTOR[_ipca.MOTOR] = _ipca.TEMPO
 TABELAS_DO_MOTOR[_ipca.MOTOR] = _ipca.TABELAS_DO_MOTOR
 
+# Bloco 12: os indicadores de resultado dos planos municipais (requisito 106): matrículas em creche (Censo Escolar),
+# cobertura da atenção primária, famílias do PAIF (RMA do SUAS) e o manejo de resíduos (SINISA), conforme o
+# [[qualidade.coleta]] de cada dominios/*.toml. Roda na agenda mensal.
+from .coletores import indicadores as _indic  # noqa: E402
+ESQUEMA += _indic.ESQUEMA
+MOTORES += (_indic.MOTOR,)
+TEMPO_DO_MOTOR[_indic.MOTOR] = _indic.TEMPO
+TABELAS_DO_MOTOR[_indic.MOTOR] = _indic.TABELAS_DO_MOTOR
+
 
 def _motor_execucao(ctx, alvo) -> None:
     if not alvo.portal_despesa:
         raise RuntimeError("o alvo não tem portal_despesa configurado: execução item a item não conferida")
-    goiania_transweb.motor(ctx, goiania_transweb.carregar_portal(alvo.portal_despesa))
+    portal = goiania_transweb.carregar_portal(alvo.portal_despesa)
+    goiania_transweb.motor(ctx, portal)
+    # A ordem de pagamento como ato próprio (requisito 132): o popup de pagamento dos empenhos pagos, no
+    # tempo que sobra ao motor, os das maiores saídas de cada função primeiro.
+    goiania_transweb.motor_ordens(ctx, portal)
 PARALELO = 6           # leituras simultâneas nas vias de detalhe (só onde o motor antecipa)
 
 
@@ -2298,6 +2311,7 @@ def rodar(desde: str, ate: str, *, motores=MOTORES, caminho=BANCO, hoje: date | 
     chamadas[_folha.MOTOR] = lambda: _folha.motor(ctx)
     chamadas[_pcomp.MOTOR] = lambda: _pcomp.motor(ctx)
     chamadas[_ipca.MOTOR] = lambda: _ipca.motor(ctx)
+    chamadas[_indic.MOTOR] = lambda: _indic.motor(ctx, alvo)
     for nome in motores:
         inicio = time.monotonic()
         if tempo_limitado:

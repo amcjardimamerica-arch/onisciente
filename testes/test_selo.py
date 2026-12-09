@@ -355,3 +355,71 @@ def test_radar_lido_no_chrome_do_usuario_entra_quando_a_sondagem_nao_le():
     assert r["lido"] and r["nivel"] == "diamante" and r["indice"] == "95.85" and r["ciclo"] == 2026
     assert r["url"].startswith("https://radardatransparencia.atricon.org.br/") and "Chrome" in r["lida_por"]
     assert r["historico"]["2025"] == "95.41"
+
+
+# --- Leitura do portal no navegador (E17, 08/12/2026) ---------------------------------------------
+
+def _registro(**k):
+    base = {"criterio": "3.1", "url": "https://goiania.nucleogov.com.br/cidadao/x", "encontrado": True,
+            "tem_dado": True, "atualizado_em": "2026-12-07", "atual": True, "anos": [2023, 2024, 2025, 2026],
+            "formatos": ["xls", "csv", "json"], "filtros": 7, "obs": "tabela com registros"}
+    base.update(k)
+    return base
+
+
+def test_captura_do_navegador_da_os_itens_pelas_regras_e04_a_e08(matriz):
+    from onisciente.selo.captura_portal import itens
+    lida = date(2026, 12, 8)
+    c = matriz.criterio("3.1")
+    for leitura in ("oficial", "restritiva"):
+        r, _ = itens(c, _registro(), leitura, lida)
+        assert r == {i: True for i in c.itens}, (leitura, r)
+    # PDF sozinho grava na oficial e não na restritiva (E04); ano corrente faltando só pesa na restritiva (E06)
+    so_pdf = _registro(formatos=["pdf"], anos=[2023, 2024, 2025], filtros=1)
+    of, _ = itens(c, so_pdf, "oficial", lida)
+    re_, _ = itens(c, so_pdf, "restritiva", lida)
+    assert of["gravacao"] and of["serie_historica"] and of["filtro"]
+    assert not re_["gravacao"] and not re_["serie_historica"] and not re_["filtro"]
+    # receita com dado de 10 dias: em dia na oficial, atrasada na restritiva (7 dias, E05)
+    velho = _registro(atualizado_em="2026-11-28")
+    assert itens(c, velho, "oficial", lida)[0]["atualidade"] is True
+    assert itens(c, velho, "restritiva", lida)[0]["atualidade"] is False
+
+
+def test_captura_nao_achada_ou_vazia_nao_vale(matriz):
+    from onisciente.selo.captura_portal import itens
+    c = matriz.criterio("9.1")
+    r, _ = itens(c, _registro(criterio="9.1", encontrado=False), "oficial", date(2026, 12, 8))
+    assert all(v is False for v in r.values())
+    vazio = _registro(criterio="9.1", tem_dado=False)
+    assert all(v is False for v in itens(c, vazio, "restritiva", date(2026, 12, 8))[0].values())
+    assert itens(c, vazio, "oficial", date(2026, 12, 8))[0]["disponibilidade"] is True
+
+
+def test_captura_do_navegador_prevalece_sobre_a_sondagem_por_termos(matriz, tmp_path):
+    """O hub WordPress não tem os termos (o dado vem no iframe por JavaScript); a leitura no navegador
+    decide o critério e a nota diz de onde veio."""
+    import shutil
+    raiz = tmp_path
+    (raiz / "dados" / "onisciente" / "capturas").mkdir(parents=True)
+    (raiz / "dados" / "onisciente" / "capturas" / "portal_goiania_2026-12-08.json").write_text(json.dumps(
+        {"lida_em": "2026-12-08", "lida_por": "navegador remoto", "criterios": [_registro()]}), encoding="utf-8")
+    sond = raiz / "relatorios" / "onisciente" / "sondagem"
+    sond.mkdir(parents=True)
+    shutil.copy(FIXTURES / next(p.name for p in FIXTURES.glob("e_*__*.txt")), sond)
+    aud = avaliar(None, raiz=raiz, sondagem=sond, hoje=date(2026, 12, 8))
+    r = next(x for x in aud.resultados if x.criterio.id == "3.1")
+    assert r.itens["oficial"] == {i: True for i in r.criterio.itens}
+    assert any("navegador" in n for n in r.notas["oficial"])
+    assert aud.captura["criterios"] == 1 and aud.captura["lida_em"] == "2026-12-08"
+
+
+def test_captura_real_do_portal_cobre_todos_os_criterios_do_executivo(matriz):
+    from onisciente.selo.captura_portal import carregar as carregar_captura
+    cap = carregar_captura()
+    assert cap is not None, "falta dados/onisciente/capturas/portal_goiania_<data>.json"
+    faltam = {c.id for c in matriz.do_executivo()} - set(cap.criterios)
+    assert not faltam, sorted(faltam)
+    for reg in cap.criterios.values():
+        assert reg.get("url", "").startswith(("https://", "http://")) or not reg["encontrado"], reg
+        assert isinstance(reg.get("encontrado"), bool) and reg.get("obs"), reg

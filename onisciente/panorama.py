@@ -50,8 +50,9 @@ class Panorama:
 
     def completar(self, *, banco: "Path | str | None" = None, mapa: "MapaLegal | None" = None,
                   raiz: "Path | None" = None) -> "Panorama":
-        """Junta ao panorama as conferências sobre o banco, as federais, as normas não localizadas e os
-        casos semelhantes do Mato. Idempotente: a segunda chamada não muda nada.
+        """Junta ao panorama as conferências sobre o banco, as federais, as normas não localizadas, os
+        casos semelhantes do Mato, a régua do Gato (a norma de cada ficha conferida no corpus normativo) e o
+        julgamento dominical do Fogo. Idempotente: a segunda chamada não muda nada.
 
         Roda só quando o panorama tem o Município pelo banco (``fiscal``), lendo o mesmo banco até o
         último dia da competência. As fichas novas entram uma vez cada (sem código repetido); as
@@ -100,7 +101,7 @@ class Panorama:
                 novas = self.auditoria.fichas(self.competencia)
                 novas += [f for f in self.federais.fichas(self.competencia) if f.origem == "onisciente"]
                 novas += list(self.empresas.fichas(self.competencia))
-                novas = heranca.unificar_socio_servidor(novas, raiz)
+                novas = heranca.unificar_socio_servidor(novas, raiz, self.auditoria.rato)
                 for f in novas:
                     if f.codigo not in vistos:
                         vistos.add(f.codigo)
@@ -116,6 +117,13 @@ class Panorama:
             for f in self.fichas:
                 if not f.caso_semelhante:
                     f.caso_semelhante = heranca.caso_semelhante(f, itens)
+        # O Gato (a régua de cada ficha no corpus normativo) e o Fogo (o julgamento dominical da competência).
+        corpus = heranca.corpus_do_gato(raiz)
+        if corpus and self.fichas:
+            self.notas.append(heranca.aplicar_gato(self.fichas, corpus).nota())
+        julgamento = heranca.julgamento_da_competencia(raiz, self.competencia)
+        citadas = heranca.aplicar_fogo(self.fichas, julgamento) if julgamento else 0
+        self.notas.append(heranca.nota_do_fogo(julgamento, self.competencia, citadas))
         return self
 
     def do_alvo_configurado(self) -> bool:

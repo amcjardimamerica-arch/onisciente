@@ -1,0 +1,36 @@
+{
+ "data": [
+  {
+   "coUf": "52",
+   "coMunicipio": "520870",
+   "noMunicipio": "GOIÂNIA",
+   "nuCompetencia": "202412",
+   "qtPopulacao": "1494599",
+   "pcCoberturaAps": "71,52"
+  },
+  {
+   "coUf": "52",
+   "coMunicipio": "520870",
+   "noMunicipio": "GOIÂNIA",
+   "nuCompetencia": "202506",
+   "qtPopulacao": "1494599",
+   "pcCoberturaAps": "73,10"
+  },
+  {
+   "coUf": "52",
+   "coMunicipio": "520870",
+   "noMunicipio": "GOIÂNIA",
+   "nuCompetencia": "202512",
+   "qtPopulacao": "1494599",
+   "pcCoberturaAps": "74,05"
+  },
+  {
+   "coUf": "52",
+   "coMunicipio": "520140",
+   "noMunicipio": "APARECIDA DE GOIÂNIA",
+   "nuCompetencia": "202512",
+   "qtPopulacao": "527550",
+   "pcCoberturaAps": "66,40"
+  }
+ ]
+}

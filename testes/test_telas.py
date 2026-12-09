@@ -333,6 +333,49 @@ def test_tela_do_rio_desenha_os_tres_modos(site):
     assert not saida["2026-02|"]["erros"]
 
 
+def test_pontos_omissos_do_selo_conferidos_e_ligados_as_especies_do_rio(tmp_path):
+    """Pedido do titular de 09/12/2026: o ponto omisso marca em vermelho a entrada da receita no fluxo."""
+    from onisciente.rio import municipio
+    from onisciente.telas.dados import pontos_omissos
+    nomes = [e.nome for e in list(municipio.CORRENTES) + list(municipio.CAPITAL)]
+    o = pontos_omissos(nomes)
+    por = {p["criterio"]: p for p in o["lista"]}
+    assert {"3.3", "16.2", "17.2", "17.3", "O.2", "7.1", "11.3"} <= set(por)
+    assert por["7.1"]["cobertura"] == "coberto" and por["O.2"]["cobertura"] == "omisso"
+    fluxo = {p["criterio"]: p for p in o["fluxo"]}
+    assert "7.1" not in fluxo and "11.3" not in fluxo           # coberto não fica vermelho
+    assert fluxo["O.2"]["especies"] == [nomes.index("Outras transferências correntes")]
+    assert nomes.index("IPTU") in fluxo["3.3"]["especies"] and fluxo["3.3"]["motivo"]
+    assert all(p["cobertura"] != "coberto" for p in o["lista"] if p["criterio"] in fluxo)
+    ruim = tmp_path / "p.yml"
+    ruim.write_text("- {criterio: '9.9', titulo: x, cobertura: omisso, especies: [Rio inventado]}\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        pontos_omissos(nomes, ruim)
+
+
+@precisa_node
+def test_fluxo_marca_em_vermelho_a_receita_do_ponto_omisso_sem_mudar_o_valor(site):
+    rio = _dados(site / "origem.html")["d-tela"]
+    assert rio["omissos"]["fluxo"], "os pontos omissos chegam à tela"
+    r = _js("""
+      const g = L.somarRio(D, '2026-02', 'todo', null, {});
+      const sem = JSON.parse(JSON.stringify(D)); sem.omissos = { fluxo: [], lista: [] };
+      const g0 = L.somarRio(sem, '2026-02', 'todo', null, {});
+      const falta = JSON.parse(JSON.stringify(D));
+      falta.meses['2026-02'].fv.push(['9999', 'Fonte de teste', 'vinculada', 50, 0]);
+      return { om: L.omissosNoFluxo(D, g), total: g.total, total0: g0.total,
+               sem: L.fontesSemDespesa(falta, '2026-02'), nenhuma: L.fontesSemDespesa(D, '2026-02') };
+    """, rio)
+    assert "a0" in r["om"] and "3.3" in [p["criterio"] for p in r["om"]["a0"]]   # IPTU, a espécie 0
+    assert r["total"] == pytest.approx(r["total0"])                              # a marca não muda valor
+    assert [x["fonte"] for x in r["sem"]] == ["9999"] and r["sem"][0]["receita"] == pytest.approx(50)
+    assert r["nenhuma"] == []
+    saida = _desenhar(site / "origem.html", "2026-02|")["2026-02|"]
+    assert '<g class="no omisso">' in saida["sankey"] and 'omisso n"' in saida["sankey"]
+    assert "Receita sem a despesa apresentada (ponto omisso)" in saida["sankey"]
+    assert "receita sem a despesa apresentada" in saida["sankey"] and not saida["erros"]
+
+
 # ---------------------------------------------------------------------------------------------
 # Indícios e recortes
 # ---------------------------------------------------------------------------------------------

@@ -1,0 +1,119 @@
+# Pontos que faltaram na auditoria do selo (leitura oficial e restritiva de 08/12/2026), conferidos com o que o
+# Onisciente já coleta. Pedido do titular de 09/12/2026, 10:14Z: "Verifique se alguns destes pontos não estão
+# abrangidos pelo onisciente / Quero que os pontos omissos seja feito uma destaque da entrada da receita em
+# vermelho no fluxo e não tendo a apresentação da respectiva despesa".
+#
+# cobertura:
+#   coberto  o Onisciente já traz o dado por outra fonte pública que ele coleta (diz qual em "onisciente");
+#   parcial  traz uma parte; o resto segue omisso e conta como omisso no fluxo;
+#   omisso   ninguém publica o dado: nem a Prefeitura, nem as fontes que o Onisciente lê.
+# especies: as entradas de receita do fluxo (onisciente/rio/municipio.py) que ficam em vermelho, porque o
+#   dinheiro entra e a aplicação (a despesa) ou a apresentação exigida não aparece. Ponto sem espécie é do
+#   lado da despesa ou da instituição: aparece na lista, sem marca no fluxo.
+# Nada aqui muda valor algum: a marca só colore a entrada e diz por quê (regra P-03).
+- criterio: "3.1"
+  titulo: Receitas com previsão e realização
+  cobertura: coberto
+  onisciente: Receita prevista e realizada por natureza e fonte, mês a mês, pela MSC e pelo RREO do SICONFI.
+- criterio: "3.3"
+  titulo: Lista dos inscritos em dívida ativa com nome e valor
+  cobertura: omisso
+  onisciente: A arrecadação da dívida ativa entra pela MSC (natureza com tipo 3), mas a lista dos inscritos parou em 23/01/2025 no portal e não sai em outra fonte.
+  especies: [IPTU, ISS, Taxas e outros tributos]
+  motivo: a dívida ativa é cobrada e arrecadada, sem a lista dos inscritos desde 23/01/2025
+- criterio: "4.1"
+  titulo: Total das despesas empenhadas
+  cobertura: coberto
+  onisciente: Empenhos de cada mês pela exportação diária da despesa do Portal (despesa_eventos) e pela MSC.
+- criterio: "4.3"
+  titulo: Consulta de empenhos com credor
+  cobertura: coberto
+  onisciente: Cada empenho com credor, documento, liquidação e pagamento pela exportação diária da despesa.
+- criterio: "6.6"
+  titulo: Íntegra dos editais de concursos e seleções
+  cobertura: omisso
+  onisciente: O Diário Oficial é lido todo dia, mas 2025 só traz a declaração de inexistência de concurso.
+- criterio: "6.7"
+  titulo: Demais atos dos concursos
+  cobertura: omisso
+  onisciente: Sem atos de concurso de 2025 no Diário Oficial lido.
+- criterio: "7.1"
+  titulo: Diárias com beneficiário
+  cobertura: coberto
+  onisciente: Os pagamentos de diárias (elemento 3.3.90.14) vêm com o credor na exportação diária da despesa, até 04/12/2026, além do que o portal mostra (24/09/2026).
+- criterio: "8.5"
+  titulo: Íntegra das atas de adesão ao sistema de registro de preços
+  cobertura: omisso
+  onisciente: O PNCP lido não traz as atas de adesão de Goiânia.
+- criterio: "8.6"
+  titulo: Plano de contratações anual
+  cobertura: omisso
+  onisciente: O plano de 2024 não está no portal nem no PNCP lido.
+- criterio: "8.8"
+  titulo: Regulamento interno de licitações e contratos
+  cobertura: omisso
+  onisciente: O decreto municipal da Lei 14.133 não foi achado no Sileg.
+- criterio: "11.3"
+  titulo: Íntegra da decisão do Tribunal de Contas sobre as contas
+  cobertura: coberto
+  onisciente: Os acórdãos de Contas de Governo de Goiânia (exercícios de 2021 e 2022) estão na jurisprudência do TCM-GO coletada.
+- criterio: "11.4"
+  titulo: Resultado do julgamento das contas do Executivo pelo Legislativo
+  cobertura: coberto
+  onisciente: A lista do TCM-GO "Contas de Governo julgadas pelas Câmaras Municipais" (atualizada em 27/08/2026, lida pelo Chrome do titular em 09/12/2026) traz o último julgamento das contas de Goiânia, o do exercício de 2014 (processo 06914/15, julgado em 23/09/2020, aprovado); nenhum exercício posterior foi julgado ou comunicado ao Tribunal.
+- criterio: "14.3"
+  titulo: Carta de serviços ao usuário
+  cobertura: omisso
+  onisciente: Só a carta de 2022.
+- criterio: "15.4"
+  titulo: Dados abertos acessíveis por sistemas externos
+  cobertura: omisso
+  onisciente: A Prefeitura só oferece a API da ouvidoria; o Onisciente publica a sua, mas o critério é do Município.
+- criterio: "16.2"
+  titulo: Valores previstos e realizados da renúncia por tipo de benefício
+  cobertura: omisso
+  onisciente: Nem o portal nem o SICONFI separam a renúncia prevista da realizada por benefício.
+  especies: [IPTU, ISS]
+  motivo: o imposto entra sem o valor renunciado, previsto e realizado, por benefício
+- criterio: "16.3"
+  titulo: Beneficiários das desonerações tributárias
+  cobertura: omisso
+  onisciente: Só os beneficiários de 2025.
+  especies: [IPTU, ISS]
+  motivo: o imposto entra sem os beneficiários das desonerações de 2024 e 2026
+- criterio: "16.4"
+  titulo: Projetos de incentivo à cultura e ao esporte
+  cobertura: omisso
+  onisciente: Só os projetos de 2024.
+  especies: [IPTU, ISS]
+  motivo: o imposto entra sem os projetos de incentivo à cultura e ao esporte de 2025 e 2026
+- criterio: "17.2"
+  titulo: Emendas parlamentares estaduais e municipais
+  cobertura: omisso
+  onisciente: O Onisciente lê as emendas federais (Portal da Transparência e Transferegov); as estaduais e municipais de 2023 a 2025 não são publicadas.
+  especies: [Outras transferências correntes, Transferências de capital do Estado]
+  motivo: a transferência entra sem a lista das emendas estaduais e municipais que a trazem
+- criterio: "17.3"
+  titulo: Execução orçamentária e financeira das emendas
+  cobertura: parcial
+  onisciente: Das emendas federais, as individuais com finalidade definida têm empenho e pagamento; as de bancada, de comissão e de relator vêm sem a execução, e as estaduais e municipais não vêm.
+  especies: [Outras transferências correntes, Transferências de capital da União, Transferências de capital do Estado]
+  motivo: o dinheiro das emendas entra sem a despesa que ele pagou (só 2026 no portal)
+- criterio: "18.6"
+  titulo: Composição e funcionamento do Conselho de Saúde
+  cobertura: omisso
+  onisciente: Sem fonte pública lida.
+- criterio: "19.1"
+  titulo: Plano de educação e relatório dos resultados
+  cobertura: omisso
+  onisciente: O plano publicado é de 2015, sem relatório dos resultados.
+- criterio: "19.4"
+  titulo: Composição e funcionamento do Conselho de Assistência Social
+  cobertura: omisso
+  onisciente: Sem fonte pública lida.
+- criterio: "O.2"
+  titulo: Receita, execução e prestação de contas do FMAS frente aos repasses do Fundo Nacional
+  cobertura: omisso
+  onisciente: Os repasses do FNAS entram (planilhas do FNAS de 2024 e 2025 no banco), mas o FMAS não publica a receita, a execução e a prestação de contas.
+  especies: [Outras transferências correntes]
+  motivo: o repasse do FNAS entra e o Fundo Municipal de Assistência Social não apresenta a despesa

@@ -30,6 +30,8 @@ from .base import (CNPJ, FUNCOES, N, consultar, documento_publico, fim_do_mes, f
 
 ENTRADAS = RAIZ / "relatorios" / "onisciente" / "entradas"
 NOMEACOES = RAIZ / "referencias" / "servidores" / "nomeacoes.json"
+# Pontos da auditoria do selo conferidos com o que o Onisciente coleta (pedido do titular de 09/12/2026).
+PONTOS_OMISSOS = RAIZ / "config" / "pontos_omissos.yml"
 JANELA = 12   # meses de compras e contratos que contam para uma competência (como no parecer)
 
 # As etapas do gasto público, na ordem em que o dinheiro anda. Cada etapa tem um ícone próprio (desenhado
@@ -415,7 +417,36 @@ def rio(ctx: Contexto) -> dict:
         "por_c": por_c,
         "federais": _federais(ctx),
         "federais_origens": (ctx.entradas.get("federais") or {}).get("origens"),
+        "omissos": pontos_omissos([e.nome for e in especies]),
     }
+
+
+def pontos_omissos(nomes_especies: list[str], caminho: Path = PONTOS_OMISSOS) -> dict:
+    """Os pontos da auditoria do selo conferidos com o que o Onisciente coleta, para o fluxo.
+
+    ``fluxo`` traz os omissos (e a parte omissa dos parciais) que têm entrada de receita: o índice de cada
+    espécie no rio, o critério e o motivo. ``lista`` traz todos os pontos com a cobertura. Nada aqui muda
+    valor: o fluxo só colore a entrada e diz por quê."""
+    if not caminho.exists():
+        return {"fluxo": [], "lista": []}
+    import yaml
+
+    pontos = yaml.safe_load(caminho.read_text(encoding="utf-8")) or []
+    indice = {n: i for i, n in enumerate(nomes_especies)}
+    fluxo, lista = [], []
+    for p in pontos:
+        cobertura = p.get("cobertura")
+        if cobertura not in ("coberto", "parcial", "omisso"):
+            raise ValueError(f"ponto {p.get('criterio')}: cobertura desconhecida {cobertura!r}")
+        faltam = [e for e in p.get("especies") or [] if e not in indice]
+        if faltam:
+            raise ValueError(f"ponto {p.get('criterio')}: espécie fora do rio {faltam}")
+        lista.append({"criterio": str(p["criterio"]), "titulo": p["titulo"], "cobertura": cobertura,
+                      "onisciente": p.get("onisciente", "")})
+        if cobertura != "coberto" and p.get("especies"):
+            fluxo.append({"criterio": str(p["criterio"]), "titulo": p["titulo"], "motivo": p.get("motivo", ""),
+                          "especies": [indice[e] for e in p["especies"]]})
+    return {"fluxo": fluxo, "lista": lista}
 
 
 def _federais(ctx: Contexto) -> list[dict] | None:

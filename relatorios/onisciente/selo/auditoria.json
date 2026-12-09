@@ -1,73 +1,58 @@
 {
  "ciclo": 2026,
- "hoje": "2026-11-27",
+ "hoje": "2026-12-08",
  "declarado": {
   "selo": "Diamante",
   "ciclo": 2025,
   "indice": "acima de 95%",
   "fonte": "Jornal Opção, 05/12/2025: Prefeitura de Goiânia recebe selo Diamante por nota máxima em transparência",
   "url": "https://www.jornalopcao.com.br/goiania/goiania-recebe-selo-diamante-por-nota-maxima-em-transparencia-publica-772080/",
-  "ciclo_2026": "O resultado do ciclo 2026 saiu em novembro de 2026 no Radar; uma manchete de 06/08/2026 (Mais Goiás) fala em 98,08% na validação do TCM-GO, mas a página recusou a leitura e o número não foi conferido."
+  "ciclo_2026": "O Radar da Transparência (painel 6, lido no Chrome do usuário em 06/12/2026) dá ao ciclo 2026 da Prefeitura 95,85%, nível Diamante; a manchete de 06/08/2026 (Mais Goiás) falava em 98,08% na validação do TCM-GO, número que o Radar não confirma."
  },
  "veredito": {
-  "oficial": "não confirmado",
+  "oficial": "não se sustenta",
   "restritiva": "cai",
-  "frase": "Pela leitura oficial o Selo Diamante não está confirmado: com as provas lidas o índice é 5,24% (Inicial); o máximo possível com o que falta provar é 100,00%. Pela leitura restritiva o padrão cai para Elevado (essenciais em falta: 3.1, 4.1, 4.3, O.2), mesmo no melhor caso."
+  "frase": "Pela leitura oficial o Selo Diamante não se sustenta: mesmo contando como atendido tudo o que ainda não foi provado, o índice máximo é 92,19% e o nível é Ouro. Pela leitura restritiva o padrão cai para Intermediário (essenciais em falta: 3.1, 4.1, 4.3, O.2), mesmo no melhor caso."
  },
  "notas": {
   "oficial/comprovada": {
    "leitura": "oficial",
    "modo": "comprovada",
-   "indice": 5.24,
-   "essenciais_ok": false,
-   "nivel": "Inicial",
-   "selo": false,
-   "essenciais_em_falta": [
-    "3.1",
-    "3.2",
-    "4.1",
-    "4.2",
-    "4.3",
-    "11.5",
-    "11.6"
-   ]
+   "indice": 92.19,
+   "essenciais_ok": true,
+   "nivel": "Ouro",
+   "selo": true,
+   "essenciais_em_falta": []
   },
   "oficial/teto": {
    "leitura": "oficial",
    "modo": "teto",
-   "indice": 100.0,
+   "indice": 92.19,
    "essenciais_ok": true,
-   "nivel": "Diamante",
+   "nivel": "Ouro",
    "selo": true,
    "essenciais_em_falta": []
   },
   "restritiva/comprovada": {
    "leitura": "restritiva",
    "modo": "comprovada",
-   "indice": 4.62,
+   "indice": 69.36,
    "essenciais_ok": false,
-   "nivel": "Inicial",
+   "nivel": "Intermediário",
    "selo": false,
    "essenciais_em_falta": [
     "3.1",
-    "3.2",
     "4.1",
-    "4.2",
     "4.3",
-    "11.5",
-    "11.6",
-    "11.8",
-    "11.9",
-    "11.10",
     "O.2"
    ]
   },
   "restritiva/teto": {
    "leitura": "restritiva",
    "modo": "teto",
-   "indice": 76.41,
+   "indice": 69.36,
    "essenciais_ok": false,
-   "nivel": "Elevado",
+   "nivel": "Intermediário",
    "selo": false,
    "essenciais_em_falta": [
     "3.1",
@@ -78,10 +63,29 @@
   }
  },
  "radar": {
-  "lido": false,
-  "motivo": "o painel 6 do Radar e os dados abertos do PNTP recusaram a leitura em 27/11/2026; a sondagem e_radar no GitHub lê de novo"
+  "lido": true,
+  "url": "https://radardatransparencia.atricon.org.br/painel-6/",
+  "indice": "95.85",
+  "nivel": "diamante",
+  "quando": "2026-12-06",
+  "ciclo": 2026,
+  "essenciais": "100.00",
+  "historico": {
+   "2022": "80.30",
+   "2023": "86.05",
+   "2024": "80.01",
+   "2025": "95.41",
+   "2026": "95.85"
+  },
+  "lida_por": "Chrome do usuário (o painel 6 responde 403 ao robô e monta a lista por JavaScript)"
  },
- "paginas_lidas": 0,
+ "paginas_lidas": 78,
+ "captura": {
+  "lida_em": "2026-12-08",
+  "lida_por": "navegador remoto e Chrome do titular (leitura por critério no portal)",
+  "arquivo": "portal_goiania_2026-12-08.json",
+  "criterios": 97
+ },
  "criterios": [
   {
    "id": "1.1",
@@ -119,10 +123,10 @@
    ],
    "notas": {
     "oficial": [
-     "fontes e_home ainda não sondadas"
+     "lido no navegador em 08/12/2026: Sítio oficial próprio no ar, com notícias do dia e rodapé © 2026."
     ],
     "restritiva": [
-     "fontes e_home ainda não sondadas"
+     "lido no navegador em 08/12/2026: Sítio oficial próprio no ar, com notícias do dia e rodapé © 2026."
     ]
    }
   },
@@ -162,10 +166,10 @@
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Portal próprio (hub WordPress com 101 itens e 19 categorias, mais busca), com iframes do NucleoGov que mostram 'Atualizado em 07/12/2026'."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Portal próprio (hub WordPress com 101 itens e 19 categorias, mais busca), com iframes do NucleoGov que mostram 'Atualizado em 07/12/2026'."
     ]
    }
   },
@@ -181,23 +185,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home ainda não sondadas"
+     "lido no navegador em 08/12/2026: Link 'Transparência' no menu principal da capa, bloco 'Portal da Transparência' no acesso rápido e outro no rodapé."
     ],
     "restritiva": [
-     "fontes e_home ainda não sondadas"
+     "lido no navegador em 08/12/2026: Link 'Transparência' no menu principal da capa, bloco 'Portal da Transparência' no acesso rápido e outro no rodapé."
     ]
    }
   },
@@ -214,23 +218,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Caixa 'Busca Geral' no cabeçalho de todas as páginas, e busca própria no hub da transparência."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Caixa 'Busca Geral' no cabeçalho de todas as páginas, e busca própria no hub da transparência."
     ]
    }
   },
@@ -247,25 +251,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 30 órgãos com a base jurídica de cada um (LC 335/2021, LC 382/2024, Decreto 40/2025, Lei Orgânica); sem organograma nem data de atualização."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 30 órgãos com a base jurídica de cada um (LC 335/2021, LC 382/2024, Decreto 40/2025, Lei Orgânica); sem organograma nem data de atualização."
     ]
    }
   },
@@ -282,23 +286,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Cada órgão traz o texto legal das competências (ex.: Casa Civil, art. 18 do Decreto 40/2025; SEFAZ, art. 39 da LC 335/2021, por departamento)."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Cada órgão traz o texto legal das competências (ex.: Casa Civil, art. 18 do Decreto 40/2025; SEFAZ, art. 39 da LC 335/2021, por departamento)."
     ]
    }
   },
@@ -315,25 +319,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Nomes e fotos dos titulares, sem data: Prefeito Sandro Mabel, Vice Coronel Cláudia da Silva Lira, Casa Civil Gabriela Machado Silveira Tejota, Saúde Luiz Gaspar Machado Pellizzer, Educação Giselle Pereira Campos Faria, Fazenda Oldair Marinho e demais."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Nomes e fotos dos titulares, sem data: Prefeito Sandro Mabel, Vice Coronel Cláudia da Silva Lira, Casa Civil Gabriela Machado Silveira Tejota, Saúde Luiz Gaspar Machado Pellizzer, Educação Giselle Pereira Campos Faria, Fazenda Oldair Marinho e demais."
     ]
    }
   },
@@ -350,23 +354,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Rodapé: Avenida do Cerrado, nº 999, Park Lozandes, CEP 74884-092; páginas de órgão e serviço com endereço próprio."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Rodapé: Avenida do Cerrado, nº 999, Park Lozandes, CEP 74884-092; páginas de órgão e serviço com endereço próprio."
     ]
    }
   },
@@ -383,23 +387,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Rodapé: Segunda à Sexta de 8h às 17h; órgãos com horário próprio (a SEFAZ mostra 8h às 18h no cabeçalho e 8h às 17h no rodapé, inconsistente)."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Rodapé: Segunda à Sexta de 8h às 17h; órgãos com horário próprio (a SEFAZ mostra 8h às 18h no cabeçalho e 8h às 17h no rodapé, inconsistente)."
     ]
    }
   },
@@ -417,29 +421,29 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "filtro": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "filtro": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: SILEG da Casa Civil: filtros Tipo, Ano e assunto; leis complementares, ordinárias e decretos de 1958 a 2026; portarias, IN e resoluções em /atos-normativos/. No NucleoGov, decretos e portarias dão 'Nenhum resultado' e leis tem 1 registro."
     ],
     "restritiva": [
-     "fontes e_home, e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: SILEG da Casa Civil: filtros Tipo, Ano e assunto; leis complementares, ordinárias e decretos de 1958 a 2026; portarias, IN e resoluções em /atos-normativos/. No NucleoGov, decretos e portarias dão 'Nenhum resultado' e leis tem 1 registro."
     ]
    }
   },
@@ -457,23 +461,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: 8 perguntas e respostas sobre a LAI no NucleoGov e mais 17 em /ouvidoria-e-sic/perguntas-frequentes/."
     ],
     "restritiva": [
-     "fontes e_home, e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: 8 perguntas e respostas sobre a LAI no NucleoGov e mais 17 em /ouvidoria-e-sic/perguntas-frequentes/."
     ]
    }
   },
@@ -489,23 +493,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home ainda não sondadas"
+     "lido no navegador em 08/12/2026: Links para Instagram, Facebook e YouTube no cabeçalho e no rodapé."
     ],
     "restritiva": [
-     "fontes e_home ainda não sondadas"
+     "lido no navegador em 08/12/2026: Links para Instagram, Facebook e YouTube no cabeçalho e no rodapé."
     ]
    }
   },
@@ -522,23 +526,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Botão 'Radar da transparência' em destaque no hub e selo com o mesmo link no rodapé de todas as páginas."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Botão 'Radar da transparência' em destaque no hub e selo com o mesmo link no rodapé de todas as páginas."
     ]
    }
   },
@@ -555,22 +559,22 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     },
     "restritiva": {
-     "disponibilidade": null,
+     "disponibilidade": true,
      "atualidade": false,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
+    "oficial": "atendido",
     "restritiva": "não atendido"
    },
    "provas": [
@@ -579,8 +583,8 @@
      "item": "atualidade",
      "valor": false,
      "leituras": "restritiva",
-     "descricao": "Receita realizada do Fundo por fonte (2026-10) não publicado; deveria estar em Portal da Transparência (responsabilidade fiscal) e SICONFI",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "descricao": "Receita realizada do Fundo por fonte (2026-11) não publicado; deveria estar em Portal da Transparência (responsabilidade fiscal) e SICONFI",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     },
@@ -590,7 +594,7 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Receita realizada mês a mês por fonte (exercício 2026) não publicado; deveria estar em Portal da Transparência (responsabilidade fiscal) e SICONFI",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     },
@@ -599,18 +603,18 @@
      "item": "atualidade",
      "valor": false,
      "leituras": "restritiva",
-     "descricao": "Receita realizada de outubro de 2026 não publicada (2026-10) não publicado; deveria estar em portal da transparência do Município ou SICONFI",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "descricao": "Receita realizada de novembro de 2026 não publicada (2026-11) não publicado; deveria estar em portal da transparência do Município ou SICONFI",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     }
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Receitas Gerais com valor previsto, realizado e acumulado por natureza; filtro de ano de 2016 a 2026."
     ],
     "restritiva": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Receitas Gerais com valor previsto, realizado e acumulado por natureza; filtro de ano de 2016 a 2026."
     ]
    }
   },
@@ -627,31 +631,31 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Código e natureza da receita com categoria, origem, espécie e tipo, filtrável por nível."
     ],
     "restritiva": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Código e natureza da receita com categoria, origem, espécie e tipo, filtrável por nível."
     ]
    }
   },
@@ -668,29 +672,29 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": false,
+     "gravacao": true,
+     "filtro": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": false,
+     "gravacao": true,
+     "filtro": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lista com nome, CPF/CNPJ mascarado pela fonte e total devido; inscrições de 2019 a 2025, a mais recente de 23/01/2025, nada de 2026; o NucleoGov declara inexistência de 2020 a 17/11/2026, em contradição."
     ],
     "restritiva": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lista com nome, CPF/CNPJ mascarado pela fonte e total devido; inscrições de 2019 a 2025, a mais recente de 23/01/2025, nada de 2026; o NucleoGov declara inexistência de 2020 a 17/11/2026, em contradição."
     ]
    }
   },
@@ -707,11 +711,11 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     },
     "restritiva": {
      "disponibilidade": false,
@@ -722,7 +726,7 @@
     }
    },
    "situacao": {
-    "oficial": "não verificável",
+    "oficial": "atendido",
     "restritiva": "não atendido"
    },
    "provas": [
@@ -732,7 +736,7 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Liquidações (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     },
@@ -742,7 +746,7 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Pagamentos (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     },
@@ -752,7 +756,7 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Ordens bancárias (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     },
@@ -762,17 +766,27 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Restos a pagar (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
+     "nivel": "F",
+     "valor_em_jogo": 0.0
+    },
+    {
+     "criterio": "4.1",
+     "item": "disponibilidade",
+     "valor": false,
+     "leituras": "restritiva",
+     "descricao": "Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-10) não publicado; deveria estar em Portal da Transparência de Goiânia, execução da despesa (restos a pagar)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     }
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Despesas Gerais com total empenhado, liquidado e pago (dez/2026: 106.915.225,60 / 39.073.025,41 / 33.756.206,94); filtro de ano de 2015 a 2026."
     ],
     "restritiva": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Despesas Gerais com total empenhado, liquidado e pago (dez/2026: 106.915.225,60 / 39.073.025,41 / 33.756.206,94); filtro de ano de 2015 a 2026."
     ]
    }
   },
@@ -789,31 +803,31 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Filtros por função, subfunção, programa, fonte, órgão, categoria, grupo, modalidade, elemento e natureza."
     ],
     "restritiva": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Filtros por função, subfunção, programa, fonte, órgão, categoria, grupo, modalidade, elemento e natureza."
     ]
    }
   },
@@ -830,11 +844,11 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     },
     "restritiva": {
      "disponibilidade": false,
@@ -845,7 +859,7 @@
     }
    },
    "situacao": {
-    "oficial": "não verificável",
+    "oficial": "atendido",
     "restritiva": "não atendido"
    },
    "provas": [
@@ -855,17 +869,17 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Empenhos (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     }
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Empenhos com beneficiário, número, data, órgão, natureza e valores empenhado, liquidado e pago; filtro por CNPJ ou nome do favorecido."
     ],
     "restritiva": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Empenhos com beneficiário, número, data, órgão, natureza e valores empenhado, liquidado e pago; filtro por CNPJ ou nome do favorecido."
     ]
    }
   },
@@ -882,31 +896,31 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: 29 convênios recebidos de 2013 a 2026, todos federais, a maioria sem valor liberado; há também declaração de inexistência de 01/04/2026 a 17/11/2026; convênios do Estado só pelo portal estadual."
     ],
     "restritiva": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: 29 convênios recebidos de 2013 a 2026, todos federais, a maioria sem valor liberado; há também declaração de inexistência de 01/04/2026 a 17/11/2026; convênios do Estado só pelo portal estadual."
     ]
    }
   },
@@ -923,11 +937,11 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     },
     "restritiva": {
      "disponibilidade": false,
@@ -938,7 +952,7 @@
     }
    },
    "situacao": {
-    "oficial": "não verificável",
+    "oficial": "atendido",
     "restritiva": "não atendido"
    },
    "provas": [
@@ -948,7 +962,7 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Planos de trabalho (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     },
@@ -958,7 +972,7 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Prestações de contas (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     },
@@ -968,17 +982,27 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Editais de chamamento (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
+     "nivel": "F",
+     "valor_em_jogo": 0.0
+    },
+    {
+     "criterio": "5.2",
+     "item": "disponibilidade",
+     "valor": false,
+     "leituras": "restritiva",
+     "descricao": "Termos, planos de trabalho e prestações de contas de 2 parceria(s) com organizações da sociedade civil, 2 delas sem termo citado (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia e plataforma de parcerias (Lei 13.019/2014, art. 10)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     }
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Convênios e transferências realizadas com beneficiário, órgão, número, vigência e valor; o NucleoGov declara inexistência, em contradição."
     ],
     "restritiva": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Convênios e transferências realizadas com beneficiário, órgão, número, vigência e valor; o NucleoGov declara inexistência, em contradição."
     ]
    }
   },
@@ -994,27 +1018,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Parcerias e acordos com contratado, órgão, objeto, vigência e link do instrumento; o NucleoGov declara inexistência, em contradição."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Parcerias e acordos com contratado, órgão, objeto, vigência e link do instrumento; o NucleoGov declara inexistência, em contradição."
     ]
    }
   },
@@ -1031,11 +1055,11 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     },
     "restritiva": {
      "disponibilidade": false,
@@ -1046,7 +1070,7 @@
     }
    },
    "situacao": {
-    "oficial": "não verificável",
+    "oficial": "atendido",
     "restritiva": "não atendido"
    },
    "provas": [
@@ -1056,17 +1080,17 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Quadro com forma de provimento (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, recursos humanos",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     }
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_folha ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lido no Chrome do titular: sistema bsit só abre por http (o https dá erro de certificado, por isso o robô falhou); lista nominal com matrícula, nome, cargo, lotação, tipo de vínculo e carga horária; referências 12/2023, 06/2024, 06/2025 e 11/2026 com dados; filtros por órgão, referência, matrícula, tipo de folha, nome, cargo e admissão; exporta PDF, CSV e XLS"
     ],
     "restritiva": [
-     "fontes e_portal, e_folha ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lido no Chrome do titular: sistema bsit só abre por http (o https dá erro de certificado, por isso o robô falhou); lista nominal com matrícula, nome, cargo, lotação, tipo de vínculo e carga horária; referências 12/2023, 06/2024, 06/2025 e 11/2026 com dados; filtros por órgão, referência, matrícula, tipo de folha, nome, cargo e admissão; exporta PDF, CSV e XLS"
     ]
    }
   },
@@ -1083,11 +1107,11 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     },
     "restritiva": {
      "disponibilidade": false,
@@ -1098,7 +1122,7 @@
     }
    },
    "situacao": {
-    "oficial": "não verificável",
+    "oficial": "atendido",
     "restritiva": "não atendido"
    },
    "provas": [
@@ -1108,17 +1132,27 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Folha de pagamento por competência (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, recursos humanos",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
+     "nivel": "F",
+     "valor_em_jogo": 0.0
+    },
+    {
+     "criterio": "6.2",
+     "item": "disponibilidade",
+     "valor": false,
+     "leituras": "restritiva",
+     "descricao": "Folha de pagamento por competência, com cargo e valor (sem CPF nem matrícula) (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, pessoal (folha de pagamento)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     }
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_folha ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lido no Chrome do titular: mesma consulta bsit traz proventos e vencimento base por servidor e por folha (mensal, décimo terceiro, férias, rescisão), com ficha de detalhes; referência mais nova 11/2026; série 2023 a 2026; exporta PDF, CSV e XLS"
     ],
     "restritiva": [
-     "fontes e_portal, e_folha ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lido no Chrome do titular: mesma consulta bsit traz proventos e vencimento base por servidor e por folha (mensal, décimo terceiro, férias, rescisão), com ficha de detalhes; referência mais nova 11/2026; série 2023 a 2026; exporta PDF, CSV e XLS"
     ]
    }
   },
@@ -1135,25 +1169,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_folha ainda não sondadas"
+     "lido no navegador em 08/12/2026: 1 documento Padrão Remuneratório Vigente publicado e revisado em 08/05/2026; página atualizada em 07/12/2026"
     ],
     "restritiva": [
-     "fontes e_portal, e_folha ainda não sondadas"
+     "lido no navegador em 08/12/2026: 1 documento Padrão Remuneratório Vigente publicado e revisado em 08/05/2026; página atualizada em 07/12/2026"
     ]
    }
   },
@@ -1170,27 +1204,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_folha ainda não sondadas"
+     "lido no navegador em 08/12/2026: 5 documentos com períodos de 2022 até 18/05/2026 a 17/05/2027; filtros busca e período"
     ],
     "restritiva": [
-     "fontes e_portal, e_folha ainda não sondadas"
+     "lido no navegador em 08/12/2026: 5 documentos com períodos de 2022 até 18/05/2026 a 17/05/2027; filtros busca e período"
     ]
    }
   },
@@ -1207,27 +1241,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_folha ainda não sondadas"
+     "lido no navegador em 08/12/2026: Ao menos 11 linhas por ano e empresa; cada uma abre PDF com nome, lotação, função, empresa e CNPJ; mais recente 11/05/2026"
     ],
     "restritiva": [
-     "fontes e_portal, e_folha ainda não sondadas"
+     "lido no navegador em 08/12/2026: Ao menos 11 linhas por ano e empresa; cada uma abre PDF com nome, lotação, função, empresa e CNPJ; mais recente 11/05/2026"
     ]
    }
   },
@@ -1244,25 +1278,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": false
     },
     "restritiva": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_home ainda não sondadas"
+     "lido no navegador em 08/12/2026: Seleções PSS 001/2023, 002/2023, 001/2024 e 001/2026 com editais em PDF; concursos com declarações de inexistência 2021 a 2025 e o Concurso 001/2020 em andamento sem edital anexado"
     ],
     "restritiva": [
-     "fontes e_portal, e_home ainda não sondadas"
+     "lido no navegador em 08/12/2026: Seleções PSS 001/2023, 002/2023, 001/2024 e 001/2026 com editais em PDF; concursos com declarações de inexistência 2021 a 2025 e o Concurso 001/2020 em andamento sem edital anexado"
     ]
    }
   },
@@ -1279,25 +1313,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": false
     },
     "restritiva": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_home ainda não sondadas"
+     "lido no navegador em 08/12/2026: PSS 001/2026 com 20 anexos (convocações, resultado, homologação); 001/2023 com homologação e resultado; Concurso 001/2020 sem atos; 2025 e 2022 com declaração de inexistência"
     ],
     "restritiva": [
-     "fontes e_portal, e_home ainda não sondadas"
+     "lido no navegador em 08/12/2026: PSS 001/2026 com 20 anexos (convocações, resultado, homologação); 001/2023 com homologação e resultado; Concurso 001/2020 sem atos; 2025 e 2022 com declaração de inexistência"
     ]
    }
   },
@@ -1314,11 +1348,11 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": false,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     },
     "restritiva": {
      "disponibilidade": false,
@@ -1329,7 +1363,7 @@
     }
    },
    "situacao": {
-    "oficial": "não verificável",
+    "oficial": "não atendido",
     "restritiva": "não atendido"
    },
    "provas": [
@@ -1339,7 +1373,7 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Relação de diárias (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, recursos humanos",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     },
@@ -1349,17 +1383,37 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Relatórios de viagem (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, recursos humanos",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
+     "nivel": "F",
+     "valor_em_jogo": 0.0
+    },
+    {
+     "criterio": "7.1",
+     "item": "disponibilidade",
+     "valor": false,
+     "leituras": "restritiva",
+     "descricao": "Relação de diárias pagas por beneficiário, cargo, destino, período e valor, com os relatórios de viagem (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia (pessoal, diárias e gestores)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
+     "nivel": "F",
+     "valor_em_jogo": 0.0
+    },
+    {
+     "criterio": "7.1",
+     "item": "disponibilidade",
+     "valor": false,
+     "leituras": "restritiva",
+     "descricao": "Texto oficial: Lei de subsídios do Prefeito, do Vice e dos Secretários (2025-2028), parte de Subsídios, diárias, veículos e telefonia (2026-11) não publicado; deveria estar em Sistema de Legislação de Goiânia (Sileg) e Diário Oficial do Município, em transparência ativa",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     }
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Diárias com servidor, cargo, órgão, datas, destino, motivo e valor; o registro mais recente é de 24/09/2026, nada de outubro a dezembro."
     ],
     "restritiva": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Diárias com servidor, cargo, órgão, datas, destino, motivo e valor; o registro mais recente é de 24/09/2026, nada de outubro a dezembro."
     ]
    }
   },
@@ -1376,8 +1430,8 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
      "disponibilidade": false,
@@ -1385,7 +1439,7 @@
     }
    },
    "situacao": {
-    "oficial": "não verificável",
+    "oficial": "atendido",
     "restritiva": "não atendido"
    },
    "provas": [
@@ -1402,10 +1456,10 @@
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: Tabela de valores de diárias vigente, revisão de 14/04/2026."
     ],
     "restritiva": [
-     "fontes e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: Tabela de valores de diárias vigente, revisão de 14/04/2026."
     ]
    }
   },
@@ -1422,31 +1476,31 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lista SISMP (www10) com número, modalidade, órgão e situação; filtro de ano 2013 a 2029; 2026 com registros e pregões de 2023; 2024 e 2025 não conferidos um a um; NucleoGov licitações mostra Nenhum resultado. Conferido de novo: linhas em 2024 e 2025 (ex.: PE 3/2024, PE 4/2025)."
     ],
     "restritiva": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lista SISMP (www10) com número, modalidade, órgão e situação; filtro de ano 2013 a 2029; 2026 com registros e pregões de 2023; 2024 e 2025 não conferidos um a um; NucleoGov licitações mostra Nenhum resultado. Conferido de novo: linhas em 2024 e 2025 (ex.: PE 3/2024, PE 4/2025)."
     ]
    }
   },
@@ -1462,27 +1516,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Cada licitação abre página de andamentos com o edital em PDF (ex. PE 1/2023 SEMAD); 2024 e 2025 não filtrados um a um. Conferido de novo: edital em PDF no PE 3/2024 e no PE 4/2025."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Cada licitação abre página de andamentos com o edital em PDF (ex. PE 1/2023 SEMAD); 2024 e 2025 não filtrados um a um. Conferido de novo: edital em PDF no PE 3/2024 e no PE 4/2025."
     ]
    }
   },
@@ -1498,27 +1552,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Fase externa completa (edital, ata, resultado, adjudicação, homologação); fase interna (ETP, TR, pesquisa de preços) não vista no pregão aberto, só TR e parecer numa dispensa. Conferido de novo: licitações de 2024 e 2025 abrem o detalhe com documentos anexados."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Fase externa completa (edital, ata, resultado, adjudicação, homologação); fase interna (ETP, TR, pesquisa de preços) não vista no pregão aberto, só TR e parecer numa dispensa. Conferido de novo: licitações de 2024 e 2025 abrem o detalhe com documentos anexados."
     ]
    }
   },
@@ -1534,9 +1588,9 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
      "disponibilidade": false,
@@ -1545,7 +1599,7 @@
     }
    },
    "situacao": {
-    "oficial": "não verificável",
+    "oficial": "atendido",
     "restritiva": "não atendido"
    },
    "provas": [
@@ -1555,17 +1609,17 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Justificativas de dispensa (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     }
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Dispensas e inexigibilidades na lista SISMP; ex. Dispensa GOIANIATUR 3/2026 com termo de referência, orçamento, parecer, empenho, nota fiscal e OP; NucleoGov dispensas mostra Nenhum resultado. Conferido de novo: dispensas 3/2024 e 1/2025 com TR, parecer, empenho, NF e OP em PDF."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Dispensas e inexigibilidades na lista SISMP; ex. Dispensa GOIANIATUR 3/2026 com termo de referência, orçamento, parecer, empenho, nota fiscal e OP; NucleoGov dispensas mostra Nenhum resultado. Conferido de novo: dispensas 3/2024 e 1/2025 com TR, parecer, empenho, NF e OP em PDF."
     ]
    }
   },
@@ -1581,27 +1635,28 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": false
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": false,
+     "atualidade": false,
+     "serie_historica": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Atas de registro de preço mostram Nenhum resultado encontrado; há botão Declaração de Não Adesão SRP na página de licitações; busca no hub só achou notícias"
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Atas de registro de preço mostram Nenhum resultado encontrado; há botão Declaração de Não Adesão SRP na página de licitações; busca no hub só achou notícias",
+     "a página traz o nome do dado, mas não o dado (E08)"
     ]
    }
   },
@@ -1617,27 +1672,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": false
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 2 PCAs: 2026 publicado 13/04/2026 e 2025 publicado 29/05/2025; nada para 2023 e 2024"
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 2 PCAs: 2026 publicado 13/04/2026 e 2025 publicado 29/05/2025; nada para 2023 e 2024"
     ]
    }
   },
@@ -1653,25 +1708,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 2 sancionados com sanção de 2023 a 2033; NucleoGov sanções traz declaração de inexistência 2020 a 17/11/2026, em conflito com o hub"
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 2 sancionados com sanção de 2023 a 2033; NucleoGov sanções traz declaração de inexistência 2020 a 17/11/2026, em conflito com o hub"
     ]
    }
   },
@@ -1688,14 +1743,14 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": false
     },
     "restritiva": {
      "disponibilidade": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
+    "oficial": "não atendido",
     "restritiva": "não atendido"
    },
    "provas": [
@@ -1712,10 +1767,10 @@
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: Regulamento municipal da Lei 14.133 não achado: NucleoGov decretos vazio, Sileg sem decreto regulamentador, busca do hub sem resultado"
     ],
     "restritiva": [
-     "fontes e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: Regulamento municipal da Lei 14.133 não achado: NucleoGov decretos vazio, Sileg sem decreto regulamentador, busca do hub sem resultado"
     ]
    }
   },
@@ -1732,31 +1787,31 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "gravacao": true,
+     "filtro": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lista Sicon com órgão, número, contratado, vigência e objeto, contratos e aditivos; firmatura 2023 com 3412 registros; filtro de período falhou ao testar 2025; NucleoGov contratos vazio. Conferido de novo: contratos de 2024 e de 2025 listados, com empenhos e pagamentos."
     ],
     "restritiva": [
-     "fontes e_portal, e_transweb ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lista Sicon com órgão, número, contratado, vigência e objeto, contratos e aditivos; firmatura 2023 com 3412 registros; filtro de período falhou ao testar 2025; NucleoGov contratos vazio. Conferido de novo: contratos de 2024 e de 2025 listados, com empenhos e pagamentos."
     ]
    }
   },
@@ -1772,27 +1827,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Ficha de cada contrato ou aditivo com Arquivos Anexados e a íntegra em PDF (ex. Contrato 2/2023 AMMA), além de empenhos e pagamentos. Conferido de novo: íntegra em PDF no AMMA 1/2024 e no AMMA 3/2025."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Ficha de cada contrato ou aditivo com Arquivos Anexados e a íntegra em PDF (ex. Contrato 2/2023 AMMA), além de empenhos e pagamentos. Conferido de novo: íntegra em PDF no AMMA 1/2024 e no AMMA 3/2025."
     ]
    }
   },
@@ -1808,27 +1863,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lista de fiscais por mês e ano (filtro 2013 a 2026) com órgão e contratos; novembro 2026 com dezenas de fiscais; a página mostra Atualizado em 29/12/2026, data futura. Conferido de novo: fiscais em novembro de 2023, 2024 e 2025."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lista de fiscais por mês e ano (filtro 2013 a 2026) com órgão e contratos; novembro 2026 com dezenas de fiscais; a página mostra Atualizado em 29/12/2026, data futura. Conferido de novo: fiscais em novembro de 2023, 2024 e 2025."
     ]
    }
   },
@@ -1844,27 +1899,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Ordem cronológica com órgão, fonte, liquidação, pagamento, credor, empenho, OP, valor e coluna Justificativa (vazia nas linhas vistas); pagamentos de 07/12/2026; filtro de ano 2015 a 2026. Conferido de novo: pagamentos em dezembro de 2023, 2024 e 2025; justificativa vazia."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Ordem cronológica com órgão, fonte, liquidação, pagamento, credor, empenho, OP, valor e coluna Justificativa (vazia nas linhas vistas); pagamentos de 07/12/2026; filtro de ano 2015 a 2026. Conferido de novo: pagamentos em dezembro de 2023, 2024 e 2025; justificativa vazia."
     ]
    }
   },
@@ -1880,29 +1935,29 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "filtro": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "filtro": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true,
+     "filtro": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Obras com objeto, início, término, valor, percentual executado e status; filtro de ano 2015 a 2026. Conferido de novo: filtro 2024 traz 13 obras em execução no ano."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Obras com objeto, início, término, valor, percentual executado e status; filtro de ano 2015 a 2026. Conferido de novo: filtro 2024 traz 13 obras em execução no ano."
     ]
    }
   },
@@ -1918,27 +1973,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Ficha da obra com planilha contratada inicial, contrato e aditivos (ex. Programa 500 KM Grupo 02, contrato 070/2023)"
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Ficha da obra com planilha contratada inicial, contrato e aditivos (ex. Programa 500 KM Grupo 02, contrato 070/2023)"
     ]
    }
   },
@@ -1954,27 +2009,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Ficha com valor pago (60.047.134,46), percentual executado, etapas e boletins de medição mensais em PDF desde set 2023"
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Ficha com valor pago (60.047.134,46), percentual executado, etapas e boletins de medição mensais em PDF desde set 2023"
     ]
    }
   },
@@ -1990,25 +2045,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 5 obras paralisadas iniciadas em 2023 com motivo, responsável e data prevista de reinício"
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 5 obras paralisadas iniciadas em 2023 com motivo, responsável e data prevista de reinício"
     ]
    }
   },
@@ -2024,25 +2079,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Iframe www10 com Grupo Balanço Geral e Ano de 2011 a 2025; 2025 com 21 PDFs (sumário, nota explicativa, anexos 01 a 18); 2023 com cerca de 20 PDFs; 2024 no filtro e não aberto; balanços do NucleoGov mostra Nenhum resultado"
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Iframe www10 com Grupo Balanço Geral e Ano de 2011 a 2025; 2025 com 21 PDFs (sumário, nota explicativa, anexos 01 a 18); 2023 com cerca de 20 PDFs; 2024 no filtro e não aberto; balanços do NucleoGov mostra Nenhum resultado"
     ]
    }
   },
@@ -2058,25 +2113,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Relatórios de Gestão de 2020 a 2025 em PDF; o de 2025 enviado em maio de 2026"
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Relatórios de Gestão de 2020 a 2025 em PDF; o de 2025 enviado em maio de 2026"
     ]
    }
   },
@@ -2092,25 +2147,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": false
     },
     "restritiva": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Pareceres prévios do TCM GO em PDF de 2015 a 2022 (o de 2022 enviado em junho de 2025); 2023, 2024 e 2025 aparecem Em Análise no TCM, só com link do processo"
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Pareceres prévios do TCM GO em PDF de 2015 a 2022 (o de 2022 enviado em junho de 2025); 2023, 2024 e 2025 aparecem Em Análise no TCM, só com link do processo"
     ]
    }
   },
@@ -2126,25 +2181,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": false
     },
     "restritiva": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Decretos legislativos de julgamento só das contas de 2013 a 2017; 2018 a 2021 Em análise na Câmara; 2022 a 2025 Em análise no TCM, embora o parecer de 2022 já esteja publicado"
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Decretos legislativos de julgamento só das contas de 2013 a 2017; 2018 a 2021 Em análise na Câmara; 2022 a 2025 Em análise no TCM, embora o parecer de 2022 já esteja publicado"
     ]
    }
   },
@@ -2160,27 +2215,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Iframe www10 com Grupo RGF e Ano de 2010 a 2026; 2026 com 12 PDFs do 1º e 2º quadrimestres, então o último vencido está publicado; RGF do NucleoGov mostra Nenhum resultado"
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Iframe www10 com Grupo RGF e Ano de 2010 a 2026; 2026 com 12 PDFs do 1º e 2º quadrimestres, então o último vencido está publicado; RGF do NucleoGov mostra Nenhum resultado"
     ]
    }
   },
@@ -2196,27 +2251,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Mesmo iframe, Grupo RREO, Ano de 2010 a 2026; 2026 com os bimestres 1 a 5 e seus anexos; o 5º bimestre está publicado"
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Mesmo iframe, Grupo RREO, Ano de 2010 a 2026; 2026 com os bimestres 1 a 5 e seus anexos; o 5º bimestre está publicado"
     ]
    }
   },
@@ -2233,23 +2288,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_home ainda não sondadas"
+     "lido no navegador em 08/12/2026: Plano Estratégico 2026 a 2029 e 2023 a 2025 no iframe NucleoGov; coluna Publicação vazia"
     ],
     "restritiva": [
-     "fontes e_portal, e_home ainda não sondadas"
+     "lido no navegador em 08/12/2026: Plano Estratégico 2026 a 2029 e 2023 a 2025 no iframe NucleoGov; coluna Publicação vazia"
     ]
    }
   },
@@ -2267,16 +2322,16 @@
    "itens": {
     "oficial": {
      "disponibilidade": true,
-     "serie_historica": null
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [
     {
@@ -2292,10 +2347,10 @@
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: PPA 2026 a 2029 (Lei 11.510 de 22/10/2025, anexos I a IV, alteração pela Lei 11.590 de 09/01/2026) e PPA 2022 a 2025 (Lei 10.683 de 30/09/2021, anexos I a VI)"
     ],
     "restritiva": [
-     "fontes e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: PPA 2026 a 2029 (Lei 11.510 de 22/10/2025, anexos I a IV, alteração pela Lei 11.590 de 09/01/2026) e PPA 2022 a 2025 (Lei 10.683 de 30/09/2021, anexos I a VI)"
     ]
    }
   },
@@ -2313,16 +2368,16 @@
    "itens": {
     "oficial": {
      "disponibilidade": true,
-     "serie_historica": null
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [
     {
@@ -2338,10 +2393,10 @@
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: LDO com anos de 2004 a 2027 no filtro; LDO 2026 é a Lei 11.589 de 09/01/2026 com anexos de riscos, metas fiscais e prioridades; 2023 a 2025 e 2027 no filtro e não abertos"
     ],
     "restritiva": [
-     "fontes e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: LDO com anos de 2004 a 2027 no filtro; LDO 2026 é a Lei 11.589 de 09/01/2026 com anexos de riscos, metas fiscais e prioridades; 2023 a 2025 e 2027 no filtro e não abertos"
     ]
    }
   },
@@ -2359,16 +2414,16 @@
    "itens": {
     "oficial": {
      "disponibilidade": true,
-     "serie_historica": null
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [
     {
@@ -2384,10 +2439,10 @@
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: LOA de 2013 a 2026 no filtro; LOA 2026 é a Lei 11.590 de 09/01/2026 com anexos, PL 614/2025 e planilhas xls; LOA 2023 é a Lei 10.892 de 05/01/2023 com anexos e xls"
     ],
     "restritiva": [
-     "fontes e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: LOA de 2013 a 2026 no filtro; LOA 2026 é a Lei 11.590 de 09/01/2026 com anexos, PL 614/2025 e planilhas xls; LOA 2023 é a Lei 10.892 de 05/01/2023 com anexos e xls"
     ]
    }
   },
@@ -2404,23 +2459,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_esic ainda não sondadas"
+     "lido no navegador em 08/12/2026: Página própria do SIC na Ouvidoria Geral, com autoridade responsável e links do relatório e das informações classificadas"
     ],
     "restritiva": [
-     "fontes e_portal, e_esic ainda não sondadas"
+     "lido no navegador em 08/12/2026: Página própria do SIC na Ouvidoria Geral, com autoridade responsável e links do relatório e das informações classificadas"
     ]
    }
   },
@@ -2437,23 +2492,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_esic ainda não sondadas"
+     "lido no navegador em 08/12/2026: SIC físico na Av. do Cerrado 999, Bloco C, Park Lozandes, com telefone e horário de segunda a sexta, 8h às 17h"
     ],
     "restritiva": [
-     "fontes e_portal, e_esic ainda não sondadas"
+     "lido no navegador em 08/12/2026: SIC físico na Av. do Cerrado 999, Bloco C, Park Lozandes, com telefone e horário de segunda a sexta, 8h às 17h"
     ]
    }
   },
@@ -2470,14 +2525,14 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
      "disponibilidade": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
+    "oficial": "atendido",
     "restritiva": "não atendido"
    },
    "provas": [
@@ -2486,7 +2541,7 @@
      "item": "disponibilidade",
      "valor": false,
      "leituras": "restritiva",
-     "descricao": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-11-23",
+     "descricao": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-12-07",
      "fonte": "relatorios/segunda_etapa.json",
      "nivel": "F",
      "valor_em_jogo": 0.0
@@ -2494,10 +2549,10 @@
    ],
    "notas": {
     "oficial": [
-     "fontes e_esic, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Formulário e-SIC do NucleoGov em 3 etapas e página para acompanhar a solicitação; nada foi enviado"
     ],
     "restritiva": [
-     "fontes e_esic, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Formulário e-SIC do NucleoGov em 3 etapas e página para acompanhar a solicitação; nada foi enviado"
     ]
    }
   },
@@ -2513,23 +2568,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "critério sem verificação automática possível; vira pergunta no ofício"
+     "lido no navegador em 08/12/2026: Na etapa 1 só a descrição é obrigatória; a etapa de identificação não foi aberta para nada ser enviado, então os dados pessoais exigidos não foram vistos"
     ],
     "restritiva": [
-     "critério sem verificação automática possível; vira pergunta no ofício"
+     "lido no navegador em 08/12/2026: Na etapa 1 só a descrição é obrigatória; a etapa de identificação não foi aberta para nada ser enviado, então os dados pessoais exigidos não foram vistos"
     ]
    }
   },
@@ -2547,23 +2602,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_esic, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lei Municipal 9.262 de 22/05/2013, com link para o texto no sileg"
     ],
     "restritiva": [
-     "fontes e_portal, e_esic, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lei Municipal 9.262 de 22/05/2013, com link para o texto no sileg"
     ]
    }
   },
@@ -2580,23 +2635,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_esic ainda não sondadas"
+     "lido no navegador em 08/12/2026: Resposta em 20 dias prorrogáveis por 10 e recurso em 10 dias, pela Lei 9.262/2013"
     ],
     "restritiva": [
-     "fontes e_portal, e_esic ainda não sondadas"
+     "lido no navegador em 08/12/2026: Resposta em 20 dias prorrogáveis por 10 e recurso em 10 dias, pela Lei 9.262/2013"
     ]
    }
   },
@@ -2613,27 +2668,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_esic ainda não sondadas"
+     "lido no navegador em 08/12/2026: Relatório gerado em 08/12/2026; em 2026, 1445 solicitações, 72 fora do prazo e 483 indeferidos; anos de 2016 a 2026"
     ],
     "restritiva": [
-     "fontes e_portal, e_esic ainda não sondadas"
+     "lido no navegador em 08/12/2026: Relatório gerado em 08/12/2026; em 2026, 1445 solicitações, 72 fora do prazo e 483 indeferidos; anos de 2016 a 2026"
     ]
    }
   },
@@ -2650,25 +2705,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_esic ainda não sondadas"
+     "lido no navegador em 08/12/2026: Declaração de inexistência de informações classificadas de 01/01/2022 a 08/12/2026"
     ],
     "restritiva": [
-     "fontes e_portal, e_esic ainda não sondadas"
+     "lido no navegador em 08/12/2026: Declaração de inexistência de informações classificadas de 01/01/2022 a 08/12/2026"
     ]
    }
   },
@@ -2685,25 +2740,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_esic ainda não sondadas"
+     "lido no navegador em 08/12/2026: Declaração de inexistência de informações desclassificadas de 01/01/2022 a 08/12/2026"
     ],
     "restritiva": [
-     "fontes e_portal, e_esic ainda não sondadas"
+     "lido no navegador em 08/12/2026: Declaração de inexistência de informações desclassificadas de 01/01/2022 a 08/12/2026"
     ]
    }
   },
@@ -2720,23 +2775,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Botão Acessibilidade com ícone no cabeçalho, ícone no topo do NucleoGov e widget VLibras."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Botão Acessibilidade com ícone no cabeçalho, ícone no topo do NucleoGov e widget VLibras."
     ]
    }
   },
@@ -2752,23 +2807,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Migalhas nas páginas internas (Início > Transparência > item)."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Migalhas nas páginas internas (Início > Transparência > item)."
     ]
    }
   },
@@ -2785,23 +2840,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Alto contraste no menu de acessibilidade e no topo do NucleoGov."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Alto contraste no menu de acessibilidade e no topo do NucleoGov."
     ]
    }
   },
@@ -2818,23 +2873,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Aumentar, padrão e diminuir fonte no menu de acessibilidade e A+, A, A- no NucleoGov."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Aumentar, padrão e diminuir fonte no menu de acessibilidade e A+, A, A- no NucleoGov."
     ]
    }
   },
@@ -2851,23 +2906,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Página Mapa do site ligada pelo menu de acessibilidade da capa."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Página Mapa do site ligada pelo menu de acessibilidade da capa."
     ]
    }
   },
@@ -2884,23 +2939,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Manifestação presencial no Paço Municipal, Bloco C, Avenida do Cerrado 999, seg a sex 8h às 17h, tel. (62) 3524-4072, responsável Bruno Miranda Soares Quinan."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Manifestação presencial no Paço Municipal, Bloco C, Avenida do Cerrado 999, seg a sex 8h às 17h, tel. (62) 3524-4072, responsável Bruno Miranda Soares Quinan."
     ]
    }
   },
@@ -2917,23 +2972,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Formulários online de sugestão, elogio, reclamação e denúncia, acompanhamento por protocolo e relatório estatístico."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Formulários online de sugestão, elogio, reclamação e denúncia, acompanhamento por protocolo e relatório estatístico."
     ]
    }
   },
@@ -2950,25 +3005,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": false
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: A carta publicada é o PDF Carta-de-Servicos-2022-OUT22 (anexo de 2019); não há versão de 2025 ou 2026."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: A carta publicada é o PDF Carta-de-Servicos-2022-OUT22 (anexo de 2019); não há versão de 2025 ou 2026."
     ]
    }
   },
@@ -2985,23 +3040,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Encarregado Bruno Miranda Soares Quinan, tel. (62) 3524-4072, e-mail ouvg@goiania.go.gov.br, com as atribuições do art. 41 da LGPD."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Encarregado Bruno Miranda Soares Quinan, tel. (62) 3524-4072, e-mail ouvg@goiania.go.gov.br, com as atribuições do art. 41 da LGPD."
     ]
    }
   },
@@ -3018,23 +3073,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Política de privacidade completa, versão de 25/08/2021; a do WordPress não tem data nem cita o encarregado."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Política de privacidade completa, versão de 25/08/2021; a do WordPress não tem data nem cita o encarregado."
     ]
    }
   },
@@ -3050,23 +3105,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home ainda não sondadas"
+     "lido no navegador em 08/12/2026: Portal de serviços com filtros e fichas que levam a sistemas online (NFS-e, ISSNet, NF avulsa); o módulo de serviços do NucleoGov está 'em construção'."
     ],
     "restritiva": [
-     "fontes e_home ainda não sondadas"
+     "lido no navegador em 08/12/2026: Portal de serviços com filtros e fichas que levam a sistemas online (NFS-e, ISSNet, NF avulsa); o módulo de serviços do NucleoGov está 'em construção'."
     ]
    }
   },
@@ -3083,27 +3138,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "gravacao": null
+     "disponibilidade": true,
+     "atualidade": false,
+     "gravacao": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "gravacao": null
+     "disponibilidade": true,
+     "atualidade": false,
+     "gravacao": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_dados ainda não sondadas"
+     "lido no navegador em 08/12/2026: A API documentada tem uma só rota (GET /api/ouvidoria, relatório estatístico da ouvidoria em JSON, com header X-NucleoGov-Services); não há API nem catálogo de dados abertos para despesa, receita, contratos, licitações ou pessoal."
     ],
     "restritiva": [
-     "fontes e_portal, e_dados ainda não sondadas"
+     "lido no navegador em 08/12/2026: A API documentada tem uma só rota (GET /api/ouvidoria, relatório estatístico da ouvidoria em JSON, com header X-NucleoGov-Services); não há API nem catálogo de dados abertos para despesa, receita, contratos, licitações ou pessoal."
     ]
    }
   },
@@ -3120,23 +3175,23 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null
+     "disponibilidade": true
     },
     "restritiva": {
-     "disponibilidade": null
+     "disponibilidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: Decreto nº 2.713, de 04/06/2025, que regulamenta a Lei 14.129/2021 no Executivo municipal."
     ],
     "restritiva": [
-     "fontes e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: Decreto nº 2.713, de 04/06/2025, que regulamenta a Lei 14.129/2021 no Executivo municipal."
     ]
    }
   },
@@ -3153,25 +3208,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 9 pesquisas (5 abertas em 2026, 4 encerradas em 2025) com resultado publicado na página (ex.: transparência, 40% muito satisfeito e 60% satisfeito)."
     ],
     "restritiva": [
-     "fontes e_home, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 9 pesquisas (5 abertas em 2026, 4 encerradas em 2025) com resultado publicado na página (ex.: transparência, 40% muito satisfeito e 60% satisfeito)."
     ]
    }
   },
@@ -3187,27 +3242,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 28 registros de 2022 a 2025 com tributo, espécie, valor e fundamento legal (ex.: 2025 isenção IPTU Social 20.421.947,17)."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 28 registros de 2022 a 2025 com tributo, espécie, valor e fundamento legal (ex.: 2025 isenção IPTU Social 20.421.947,17)."
     ]
    }
   },
@@ -3223,29 +3278,29 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null
+     "disponibilidade": false,
+     "atualidade": false,
+     "serie_historica": false,
+     "gravacao": false
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null
+     "disponibilidade": false,
+     "atualidade": false,
+     "serie_historica": false,
+     "gravacao": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Há valor por tipo de benefício, mas numa só coluna, sem separar o previsto do realizado, que é o que o critério pede."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Há valor por tipo de benefício, mas numa só coluna, sem separar o previsto do realizado, que é o que o critério pede."
     ]
    }
   },
@@ -3261,27 +3316,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": false
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 365.021 beneficiários em 2025 com nome, CPF mascarado pela fonte, setor e vigência; 2026 diz que não há."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 365.021 beneficiários em 2025 com nome, CPF mascarado pela fonte, setor e vigência; 2026 diz que não há."
     ]
    }
   },
@@ -3297,27 +3352,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": false
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 570 projetos culturais de 2024; declaração de inexistência para 2025 e 2026; nada sobre incentivo ao esporte."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 570 projetos culturais de 2024; declaração de inexistência para 2025 e 2026; nada sobre incentivo ao esporte."
     ]
    }
   },
@@ -3333,27 +3388,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 31 emendas federais de 2020 a 2025 com autoria, valor previsto e recebido, objeto e status; nenhuma de 2026."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: 31 emendas federais de 2020 a 2025 com autoria, valor previsto e recebido, objeto e status; nenhuma de 2026."
     ]
    }
   },
@@ -3370,27 +3425,27 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": false
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: 57 emendas estaduais (2021 a 2026); municipais de 2026 no painel do hub (1.070 emendas, R$ 207,46 mi); o NucleoGov declara inexistência de municipais, em contradição."
     ],
     "restritiva": [
-     "fontes e_portal, e_legislacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: 57 emendas estaduais (2021 a 2026); municipais de 2026 no painel do hub (1.070 emendas, R$ 207,46 mi); o NucleoGov declara inexistência de municipais, em contradição."
     ]
    }
   },
@@ -3406,29 +3461,29 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": false,
+     "gravacao": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null,
-     "gravacao": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": false,
+     "gravacao": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Painel das emendas de 2026 com total R$ 185,117 mi, pago R$ 51,094 mi (28%), por parlamentar e com número de empenho."
     ],
     "restritiva": [
-     "fontes e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Painel das emendas de 2026 com total R$ 185,117 mi, pago R$ 51,094 mi (28%), por parlamentar e com número de empenho."
     ]
    }
   },
@@ -3445,18 +3500,18 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null,
-     "serie_historica": null
+     "disponibilidade": true,
+     "atualidade": true,
+     "serie_historica": true
     },
     "restritiva": {
-     "disponibilidade": null,
+     "disponibilidade": true,
      "atualidade": false,
-     "serie_historica": null
+     "serie_historica": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
+    "oficial": "atendido",
     "restritiva": "não atendido"
    },
    "provas": [
@@ -3473,10 +3528,10 @@
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_saude ainda não sondadas"
+     "lido no navegador em 08/12/2026: PMS 2026 a 2029 publicado em 03/02/2026, PMS 2022 a 2025 e PMS 2018 a 2021"
     ],
     "restritiva": [
-     "fontes e_portal, e_saude ainda não sondadas"
+     "lido no navegador em 08/12/2026: PMS 2026 a 2029 publicado em 03/02/2026, PMS 2022 a 2025 e PMS 2018 a 2021"
     ]
    }
   },
@@ -3492,25 +3547,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_saude ainda não sondadas"
+     "lido no navegador em 08/12/2026: Escala mensal médica de urgência 2026, competência dezembro, com 14 escalas; a tela do NucleoGov está defasada, só julho de 2023"
     ],
     "restritiva": [
-     "fontes e_saude ainda não sondadas"
+     "lido no navegador em 08/12/2026: Escala mensal médica de urgência 2026, competência dezembro, com 14 escalas; a tela do NucleoGov está defasada, só julho de 2023"
     ]
    }
   },
@@ -3526,25 +3581,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_saude ainda não sondadas"
+     "lido no navegador em 08/12/2026: Fila de exames atualizada em 08/12/2026, 24 filas, com posição, pedido e data, e link de critérios de prioridade; consultas e cirurgias em outra página não aberta; o NucleoGov declara inexistência, em contradição"
     ],
     "restritiva": [
-     "fontes e_saude ainda não sondadas"
+     "lido no navegador em 08/12/2026: Fila de exames atualizada em 08/12/2026, 24 filas, com posição, pedido e data, e link de critérios de prioridade; consultas e cirurgias em outra página não aberta; o NucleoGov declara inexistência, em contradição"
     ]
    }
   },
@@ -3560,25 +3615,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_saude ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lista REMUME com 1 documento publicado em 06/12/2024; sem texto sobre como obter os medicamentos"
     ],
     "restritiva": [
-     "fontes e_saude ainda não sondadas"
+     "lido no navegador em 08/12/2026: Lista REMUME com 1 documento publicado em 06/12/2024; sem texto sobre como obter os medicamentos"
     ]
    }
   },
@@ -3594,25 +3649,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_saude ainda não sondadas"
+     "lido no navegador em 08/12/2026: Leva à consulta em tempo real do Celk; busca por dipirona trouxe 3 itens com saldo 0 e sem saldo por unidade de saúde"
     ],
     "restritiva": [
-     "fontes e_saude ainda não sondadas"
+     "lido no navegador em 08/12/2026: Leva à consulta em tempo real do Celk; busca por dipirona trouxe 3 itens com saldo 0 e sem saldo por unidade de saúde"
     ]
    }
   },
@@ -3629,25 +3684,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": false
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_saude, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Contatos, horário, mais de 30 membros e competências; sem data do mandato; atas até 08/04/2026, última ordinária de 17/12/2025"
     ],
     "restritiva": [
-     "fontes e_saude, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Contatos, horário, mais de 30 membros e competências; sem data do mandato; atas até 08/04/2026, última ordinária de 17/12/2025"
     ]
    }
   },
@@ -3664,25 +3719,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": false
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": false
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "não atendido",
+    "restritiva": "não atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_educacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: Só o PME 2015 a 2025 publicado em 24/06/2015; vigência acabou, sem plano novo nem relatório de resultados recente"
     ],
     "restritiva": [
-     "fontes e_portal, e_educacao ainda não sondadas"
+     "lido no navegador em 08/12/2026: Só o PME 2015 a 2025 publicado em 24/06/2015; vigência acabou, sem plano novo nem relatório de resultados recente"
     ]
    }
   },
@@ -3699,25 +3754,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_educacao, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Critérios pela Portaria SME 549/2023 e PDFs da fila de espera e vagas de 30/11/2026; sem série anterior nem busca"
     ],
     "restritiva": [
-     "fontes e_educacao, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Critérios pela Portaria SME 549/2023 e PDFs da fila de espera e vagas de 30/11/2026; sem série anterior nem busca"
     ]
    }
   },
@@ -3734,25 +3789,25 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     },
     "restritiva": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": true
     }
    },
    "situacao": {
-    "oficial": "não verificável",
-    "restritiva": "não verificável"
+    "oficial": "atendido",
+    "restritiva": "atendido"
    },
    "provas": [],
    "notas": {
     "oficial": [
-     "fontes e_educacao, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Contatos, horário, membros eleitos e indicados de 2023 a 2026, decreto e competências; só 2 atas de 2026 (29/01 e 27/03)"
     ],
     "restritiva": [
-     "fontes e_educacao, e_portal ainda não sondadas"
+     "lido no navegador em 08/12/2026: Contatos, horário, membros eleitos e indicados de 2023 a 2026, decreto e competências; só 2 atas de 2026 (29/01 e 27/03)"
     ]
    }
   },
@@ -3769,8 +3824,8 @@
    ],
    "itens": {
     "oficial": {
-     "disponibilidade": null,
-     "atualidade": null
+     "disponibilidade": true,
+     "atualidade": false
     },
     "restritiva": {
      "disponibilidade": false,
@@ -3778,7 +3833,7 @@
     }
    },
    "situacao": {
-    "oficial": "não verificável",
+    "oficial": "não atendido",
     "restritiva": "não atendido"
    },
    "provas": [
@@ -3788,7 +3843,7 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Resoluções do triênio (exercício 2026) não publicado; deveria estar em sítio oficial do Conselho Municipal de Assistência Social",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     },
@@ -3798,7 +3853,7 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Atas de plenária (exercício 2026) não publicado; deveria estar em sítio oficial do Conselho Municipal de Assistência Social",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     },
@@ -3808,7 +3863,7 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Regimento Interno (exercício 2026) não publicado; deveria estar em sítio oficial do Conselho Municipal de Assistência Social",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     },
@@ -3818,7 +3873,7 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Decreto de nomeação (exercício 2026) não publicado; deveria estar em sítio oficial do Conselho Municipal de Assistência Social",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     },
@@ -3828,7 +3883,7 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Apreciação mensal das contas (exercício 2026) não publicado; deveria estar em sítio oficial do Conselho Municipal de Assistência Social",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     },
@@ -3838,7 +3893,7 @@
      "valor": false,
      "leituras": "restritiva",
      "descricao": "Prestação quadrimestral (exercício 2026) não publicado; deveria estar em sítio oficial do Conselho Municipal de Assistência Social",
-     "fonte": "parecer 2026-10, ausências (relatorios/onisciente/panorama_2026-10.json)",
+     "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
     },
@@ -3855,10 +3910,10 @@
    ],
    "notas": {
     "oficial": [
-     "fontes e_portal, e_cmas ainda não sondadas"
+     "lido no navegador em 08/12/2026: Contatos, horário, membros, Lei 9.009/2010 e regimento; só 2 atas extraordinárias de 2026; sem data do mandato"
     ],
     "restritiva": [
-     "fontes e_portal, e_cmas ainda não sondadas"
+     "lido no navegador em 08/12/2026: Contatos, horário, membros, Lei 9.009/2010 e regimento; só 2 atas extraordinárias de 2026; sem data do mandato"
     ]
    }
   },
@@ -3888,10 +3943,10 @@
      "item": "disponibilidade",
      "valor": false,
      "leituras": "restritiva",
-     "descricao": "26 órgãos do Executivo, com 2033 contratos que somam R$ 11.165.806.980,54, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos",
+     "descricao": "27 órgãos do Executivo, com 2172 contratos que somam R$ 11.233.288.272,84, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos",
      "fonte": "onisciente/conferencias/compras.py, achado nf_ausente",
      "nivel": "F",
-     "valor_em_jogo": 11165806980.54
+     "valor_em_jogo": 11233288272.84
     }
    ],
    "notas": {
@@ -3930,7 +3985,7 @@
      "descricao": "sem publicação comprovada: F1 receita do Fundo publicada: repasses recebidos do Fundo Nacional e do Estado e receita realizada por fonte, mês a mês (em falta); F2 execução da despesa do Fundo publicada: empenhos, liquidações, pagamentos e restos a pagar, com credor e licitação de origem (em falta); F3 contratos, aditivos e notas fiscais do Fundo no PNCP (em falta); F4 parcerias com organizações da sociedade civil: chamamentos, planos de trabalho e prestações de contas no sítio oficial (em falta); F5 fundo sob orientação e controle do Conselho: apreciação das contas e prestação quadrimestral publicadas (em falta)",
      "fonte": "onisciente/selo/fundos.py",
      "nivel": "F",
-     "valor_em_jogo": 17168303.62
+     "valor_em_jogo": 26680069.8
     }
    ],
    "notas": {
@@ -4005,7 +4060,7 @@
      "item": "disponibilidade",
      "valor": true,
      "leituras": "restritiva",
-     "descricao": "os 20 demonstrativos fiscais do período (RREO, RGF e DCA) foram entregues ao SICONFI até o prazo legal",
+     "descricao": "os 27 demonstrativos fiscais do período (RREO, RGF e DCA) foram entregues ao SICONFI até o prazo legal",
      "fonte": "banco, tabela siconfi_periodos",
      "nivel": "B",
      "valor_em_jogo": 0.0
@@ -4089,7 +4144,7 @@
      "item": "disponibilidade",
      "valor": false,
      "leituras": "restritiva",
-     "descricao": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-11-23",
+     "descricao": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-12-07",
      "fonte": "relatorios/segunda_etapa.json",
      "nivel": "F",
      "valor_em_jogo": 0.0
@@ -4111,13 +4166,13 @@
    "estado": "em falta",
    "alerta": true,
    "provas": [
-    "Receita realizada do Fundo por fonte (2026-10): não publicado, segundo o parecer 2026-10",
-    "Receita realizada mês a mês por fonte (exercício 2026): não publicado, segundo o parecer 2026-10",
-    "Extratos da conta especial do Fundo (exercício 2026): não publicado, segundo o parecer 2026-10",
-    "Repasses do Fundo Nacional por competência (exercício 2026): não publicado, segundo o parecer 2026-10",
-    "Receita realizada de outubro de 2026 não publicada (2026-10): não publicado, segundo o parecer 2026-10"
+    "Receita realizada do Fundo por fonte (2026-11): não publicado, segundo o parecer 2026-11",
+    "Receita realizada mês a mês por fonte (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "Extratos da conta especial do Fundo (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "Repasses do Fundo Nacional por competência (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "Receita realizada de novembro de 2026 não publicada (2026-11): não publicado, segundo o parecer 2026-11"
    ],
-   "valor_em_jogo": 17168303.62
+   "valor_em_jogo": 26680069.8
   },
   {
    "id": "F2",
@@ -4128,13 +4183,14 @@
    "estado": "em falta",
    "alerta": true,
    "provas": [
-    "Empenhos (exercício 2026): não publicado, segundo o parecer 2026-10",
-    "Liquidações (exercício 2026): não publicado, segundo o parecer 2026-10",
-    "Pagamentos (exercício 2026): não publicado, segundo o parecer 2026-10",
-    "Ordens bancárias (exercício 2026): não publicado, segundo o parecer 2026-10",
-    "Restos a pagar (exercício 2026): não publicado, segundo o parecer 2026-10"
+    "Empenhos (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "Liquidações (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "Pagamentos (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "Ordens bancárias (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "Restos a pagar (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-10): não publicado, segundo o parecer 2026-11"
    ],
-   "valor_em_jogo": 17168303.62
+   "valor_em_jogo": 26680069.8
   },
   {
    "id": "F3",
@@ -4145,7 +4201,7 @@
    "estado": "em falta",
    "alerta": true,
    "provas": [
-    "26 órgãos do Executivo, com 2033 contratos que somam R$ 11.165.806.980,54, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos"
+    "27 órgãos do Executivo, com 2172 contratos que somam R$ 11.233.288.272,84, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos"
    ],
    "valor_em_jogo": 0.0
   },
@@ -4158,9 +4214,11 @@
    "estado": "em falta",
    "alerta": true,
    "provas": [
-    "Planos de trabalho (exercício 2026): não publicado, segundo o parecer 2026-10",
-    "Prestações de contas (exercício 2026): não publicado, segundo o parecer 2026-10",
-    "Editais de chamamento (exercício 2026): não publicado, segundo o parecer 2026-10"
+    "Planos de trabalho (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "Prestações de contas (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "Editais de chamamento (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "Termos, planos de trabalho e prestações de contas de 2 parceria(s) com organizações da sociedade civil, 2 delas sem termo citado (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "Termos, planos de trabalho e prestações de contas de 2 parceria(s) com organizações da sociedade civil, 2 delas sem termo citado (exercício 2026): não publicado, segundo o parecer 2026-11"
    ],
    "valor_em_jogo": 0.0
   },
@@ -4173,10 +4231,10 @@
    "estado": "em falta",
    "alerta": true,
    "provas": [
-    "Apreciação mensal das contas (exercício 2026): não publicado, segundo o parecer 2026-10",
-    "Prestação quadrimestral (exercício 2026): não publicado, segundo o parecer 2026-10"
+    "Apreciação mensal das contas (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "Prestação quadrimestral (exercício 2026): não publicado, segundo o parecer 2026-11"
    ],
-   "valor_em_jogo": 17168303.62
+   "valor_em_jogo": 26680069.8
   },
   {
    "id": "C1",
@@ -4187,7 +4245,9 @@
    "estado": "em falta",
    "alerta": true,
    "provas": [
-    "Resoluções do triênio (exercício 2026): não publicado, segundo o parecer 2026-10"
+    "Resoluções do triênio (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "publicação vista: https://cmasgyn.com.br/Conselho/Entidades",
+    "publicação vista: https://cmasgyn.com.br/Documentos"
    ],
    "valor_em_jogo": 0.0
   },
@@ -4200,8 +4260,9 @@
    "estado": "em falta",
    "alerta": true,
    "provas": [
-    "Atas de plenária (exercício 2026): não publicado, segundo o parecer 2026-10",
-    "publicação vista: calendário das plenárias guardado no acervo: https://cmasgyn.com.br/Resources/documentos/calendario_cmasgyn_2026.pdf"
+    "Atas de plenária (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "publicação vista: https://cmasgyn.com.br/Conselho/Conselheiros",
+    "publicação vista: https://cmasgyn.com.br/Conselho/Entidades"
    ],
    "valor_em_jogo": 0.0
   },
@@ -4214,7 +4275,9 @@
    "estado": "em falta",
    "alerta": true,
    "provas": [
-    "Decreto de nomeação (exercício 2026): não publicado, segundo o parecer 2026-10"
+    "Decreto de nomeação (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "publicação vista: https://cmasgyn.com.br/Conselho/Conselheiros",
+    "publicação vista: https://cmasgyn.com.br/Conselho/Entidades"
    ],
    "valor_em_jogo": 0.0
   },
@@ -4227,50 +4290,65 @@
    "estado": "em falta",
    "alerta": true,
    "provas": [
-    "Regimento Interno (exercício 2026): não publicado, segundo o parecer 2026-10"
+    "Regimento Interno (exercício 2026): não publicado, segundo o parecer 2026-11",
+    "publicação vista: https://cmasgyn.com.br/Documentos",
+    "publicação vista: https://cmasgyn.com.br/Documentos/Legislacao"
    ],
    "valor_em_jogo": 0.0
   }
  ],
  "repasses_fnas": {
-  "total": 17168303.62,
+  "total": 26680069.8,
   "por_ano": {
-   "2024": 4200191.25,
+   "2024": 13711957.43,
    "2025": 12968112.37
   },
-  "linhas": 330,
+  "linhas": 464,
   "ultima": "2025-12"
  },
  "alertas_cruzados": {
   "licitacoes": {
    "dimensao": "8 Licitações",
-   "achados": 78,
-   "valor": 72497843.15,
+   "achados": 436,
+   "valor": 565849971.31,
    "tipos": {
     "dispensa_acima": 0,
-    "dispensa_no_teto": 30,
-    "fracionamento": 16,
-    "emergencial": 32
+    "dispensa_no_teto": 37,
+    "fracionamento": 21,
+    "emergencial": 46,
+    "sem_licitacao": 152,
+    "licitacao_sem_pncp": 94,
+    "amparo_fora": 1,
+    "amparo_ausente": 0,
+    "calamidade": 3,
+    "deserta_sem_licitacao": 30,
+    "inexigivel_com_concorrencia": 9,
+    "fracionamento_despesa": 19,
+    "modalidade_extinta": 2,
+    "pregao_obra": 0,
+    "indenizacao": 22
    }
   },
   "contratos": {
    "dimensao": "9 Contratos",
-   "achados": 38,
-   "valor": 19163395651.7,
+   "achados": 184,
+   "valor": 20970105827.44,
    "tipos": {
     "aditivo": 0,
-    "concentracao": 11,
-    "nf_ausente": 27,
+    "concentracao": 13,
+    "nf_ausente": 28,
     "nota_acima": 0,
-    "nota_preco": 0
+    "nota_preco": 0,
+    "contrato_sem_pncp": 52,
+    "publicacao_atrasada": 91
    }
   },
   "precos": {
    "dimensao": "4 Despesa (preço pago)",
-   "achados": 411,
-   "valor": 1028444.81,
+   "achados": 661,
+   "valor": 1085670.2,
    "tipos": {
-    "preco": 411
+    "preco": 661
    }
   }
  },
@@ -4279,34 +4357,26 @@
    "tipo": "selo_nao_confirmado",
    "orgao": "PREFEITURA MUNICIPAL DE GOIANIA",
    "chave": "selo-2026",
-   "mes": "2026-11",
-   "descricao": "Pela leitura oficial o Selo Diamante não está confirmado: com as provas lidas o índice é 5,24% (Inicial); o máximo possível com o que falta provar é 100,00%. Pela leitura restritiva o padrão cai para Elevado (essenciais em falta: 3.1, 4.1, 4.3, O.2), mesmo no melhor caso.",
+   "mes": "2026-12",
+   "descricao": "Pela leitura oficial o Selo Diamante não se sustenta: mesmo contando como atendido tudo o que ainda não foi provado, o índice máximo é 92,19% e o nível é Ouro. Pela leitura restritiva o padrão cai para Intermediário (essenciais em falta: 3.1, 4.1, 4.3, O.2), mesmo no melhor caso.",
    "valor": 0.0,
    "dados": {
     "oficial": {
      "oficial/comprovada": {
       "leitura": "oficial",
       "modo": "comprovada",
-      "indice": 5.24,
-      "essenciais_ok": false,
-      "nivel": "Inicial",
-      "selo": false,
-      "essenciais_em_falta": [
-       "3.1",
-       "3.2",
-       "4.1",
-       "4.2",
-       "4.3",
-       "11.5",
-       "11.6"
-      ]
+      "indice": 92.19,
+      "essenciais_ok": true,
+      "nivel": "Ouro",
+      "selo": true,
+      "essenciais_em_falta": []
      },
      "oficial/teto": {
       "leitura": "oficial",
       "modo": "teto",
-      "indice": 100.0,
+      "indice": 92.19,
       "essenciais_ok": true,
-      "nivel": "Diamante",
+      "nivel": "Ouro",
       "selo": true,
       "essenciais_em_falta": []
      }
@@ -4314,9 +4384,9 @@
     "restritiva": {
      "leitura": "restritiva",
      "modo": "teto",
-     "indice": 76.41,
+     "indice": 69.36,
      "essenciais_ok": false,
-     "nivel": "Elevado",
+     "nivel": "Intermediário",
      "selo": false,
      "essenciais_em_falta": [
       "3.1",
@@ -4331,14 +4401,14 @@
    "tipo": "selo_essencial_em_falta",
    "orgao": "PREFEITURA MUNICIPAL DE GOIANIA",
    "chave": "criterio-3.1",
-   "mes": "2026-11",
-   "descricao": "o critério essencial 3.1 (receitas com previsão e realização) não se cumpre na leitura restritiva: Receita realizada do Fundo por fonte (2026-10) não publicado; deveria estar em Portal da Transparência (responsabilidade fiscal) e SICONFI; Receita realizada mês a mês por fonte (exercício 2026) não publicado; deveria estar em Portal da Transparência (responsabilidade fiscal) e SICONFI; Receita realizada de outubro de 2026 não publicada (2026-10) não publicado; deveria estar em portal da transparência do Município ou SICONFI",
+   "mes": "2026-12",
+   "descricao": "o critério essencial 3.1 (receitas com previsão e realização) não se cumpre na leitura restritiva: Receita realizada do Fundo por fonte (2026-11) não publicado; deveria estar em Portal da Transparência (responsabilidade fiscal) e SICONFI; Receita realizada mês a mês por fonte (exercício 2026) não publicado; deveria estar em Portal da Transparência (responsabilidade fiscal) e SICONFI; Receita realizada de novembro de 2026 não publicada (2026-11) não publicado; deveria estar em portal da transparência do Município ou SICONFI",
    "valor": 0.0,
    "dados": {
     "criterio": "3.1",
     "base_legal": "LC 101/2000, arts. 48, § 1º, II, e 48-A, II",
     "situacao": {
-     "oficial": "não verificável",
+     "oficial": "atendido",
      "restritiva": "não atendido"
     }
    }
@@ -4347,14 +4417,14 @@
    "tipo": "selo_essencial_em_falta",
    "orgao": "PREFEITURA MUNICIPAL DE GOIANIA",
    "chave": "criterio-4.1",
-   "mes": "2026-11",
-   "descricao": "o critério essencial 4.1 (total das despesas empenhadas) não se cumpre na leitura restritiva: Liquidações (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Pagamentos (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Ordens bancárias (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Restos a pagar (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
+   "mes": "2026-12",
+   "descricao": "o critério essencial 4.1 (total das despesas empenhadas) não se cumpre na leitura restritiva: Liquidações (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Pagamentos (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Ordens bancárias (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Restos a pagar (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-10) não publicado; de",
    "valor": 0.0,
    "dados": {
     "criterio": "4.1",
     "base_legal": "LC 101/2000, arts. 48, § 1º, II, e 48-A, I; Lei 12.527/2011, art. 8º, § 1º, III",
     "situacao": {
-     "oficial": "não verificável",
+     "oficial": "atendido",
      "restritiva": "não atendido"
     }
    }
@@ -4363,14 +4433,14 @@
    "tipo": "selo_essencial_em_falta",
    "orgao": "PREFEITURA MUNICIPAL DE GOIANIA",
    "chave": "criterio-4.3",
-   "mes": "2026-11",
+   "mes": "2026-12",
    "descricao": "o critério essencial 4.3 (consulta de empenhos com credor) não se cumpre na leitura restritiva: Empenhos (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
    "valor": 0.0,
    "dados": {
     "criterio": "4.3",
     "base_legal": "LC 101/2000, art. 48-A, I; Lei 12.527/2011, art. 8º, § 1º, III e IV",
     "situacao": {
-     "oficial": "não verificável",
+     "oficial": "atendido",
      "restritiva": "não atendido"
     }
    }
@@ -4379,9 +4449,9 @@
    "tipo": "selo_essencial_em_falta",
    "orgao": "PREFEITURA MUNICIPAL DE GOIANIA",
    "chave": "criterio-O.2",
-   "mes": "2026-11",
+   "mes": "2026-12",
    "descricao": "o critério essencial O.2 (receita, execução e prestação de contas do FMAS publicadas frente aos repasses do Fundo Nacional) não se cumpre na leitura restritiva: sem publicação comprovada: F1 receita do Fundo publicada: repasses recebidos do Fundo Nacional e do Estado e receita realizada por fonte, mês a mês (em falta); F2 execução da despesa do Fundo publicada: empenhos, liquidações, pagamentos e restos a pagar, com credor e licitação de origem (em falta); F3 contratos, aditivos e notas fiscais do Fundo no PNCP (em falta); F4 parcerias com organizações da sociedade civil: chamamentos, planos de trabalho e prestações de contas no sítio oficial (em falta); F5 fundo sob orientação e controle do Conselho: apreciação das contas e prestação quadrimestral pu",
-   "valor": 17168303.62,
+   "valor": 26680069.8,
    "dados": {
     "criterio": "O.2",
     "base_legal": "LC 101/2000, art. 48-A; Lei 12.527/2011, art. 8º, § 1º, II e III; Lei 8.742/1993, art. 30",
@@ -4395,9 +4465,9 @@
    "tipo": "fundo_sem_transparencia",
    "orgao": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL-FMAS",
    "chave": "F1",
-   "mes": "2026-11",
-   "descricao": "receita do Fundo publicada: repasses recebidos do Fundo Nacional e do Estado e receita realizada por fonte, mês a mês: em falta. Receita realizada do Fundo por fonte (2026-10): não publicado, segundo o parecer 2026-10 Receita realizada mês a mês por fonte (exercício 2026): não publicado, segundo o parecer 2026-10 Extratos da conta especial do Fundo (exercício 2026): não publicado, segundo o parecer 2026-10 O Fundo Nacional repassou R$ 17.168.303,62 ao FMAS entre 2024 e 2025-12.",
-   "valor": 17168303.62,
+   "mes": "2026-12",
+   "descricao": "receita do Fundo publicada: repasses recebidos do Fundo Nacional e do Estado e receita realizada por fonte, mês a mês: em falta. Receita realizada do Fundo por fonte (2026-11): não publicado, segundo o parecer 2026-11 Receita realizada mês a mês por fonte (exercício 2026): não publicado, segundo o parecer 2026-11 Extratos da conta especial do Fundo (exercício 2026): não publicado, segundo o parecer 2026-11 O Fundo Nacional repassou R$ 26.680.069,80 ao FMAS entre 2024 e 2025-12.",
+   "valor": 26680069.8,
    "dados": {
     "obrigacao": "F1",
     "base": "LC 101/2000, art. 48-A, II; Lei 12.527/2011, art. 8º, § 1º, II",
@@ -4409,9 +4479,9 @@
    "tipo": "fundo_sem_transparencia",
    "orgao": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL-FMAS",
    "chave": "F2",
-   "mes": "2026-11",
-   "descricao": "execução da despesa do Fundo publicada: empenhos, liquidações, pagamentos e restos a pagar, com credor e licitação de origem: em falta. Empenhos (exercício 2026): não publicado, segundo o parecer 2026-10 Liquidações (exercício 2026): não publicado, segundo o parecer 2026-10 Pagamentos (exercício 2026): não publicado, segundo o parecer 2026-10 O Fundo Nacional repassou R$ 17.168.303,62 ao FMAS entre 2024 e 2025-12.",
-   "valor": 17168303.62,
+   "mes": "2026-12",
+   "descricao": "execução da despesa do Fundo publicada: empenhos, liquidações, pagamentos e restos a pagar, com credor e licitação de origem: em falta. Empenhos (exercício 2026): não publicado, segundo o parecer 2026-11 Liquidações (exercício 2026): não publicado, segundo o parecer 2026-11 Pagamentos (exercício 2026): não publicado, segundo o parecer 2026-11 O Fundo Nacional repassou R$ 26.680.069,80 ao FMAS entre 2024 e 2025-12.",
+   "valor": 26680069.8,
    "dados": {
     "obrigacao": "F2",
     "base": "LC 101/2000, art. 48-A, I; Lei 12.527/2011, art. 8º, § 1º, III",
@@ -4423,8 +4493,8 @@
    "tipo": "fundo_sem_transparencia",
    "orgao": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL-FMAS",
    "chave": "F3",
-   "mes": "2026-11",
-   "descricao": "contratos, aditivos e notas fiscais do Fundo no PNCP: em falta. 26 órgãos do Executivo, com 2033 contratos que somam R$ 11.165.806.980,54, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos",
+   "mes": "2026-12",
+   "descricao": "contratos, aditivos e notas fiscais do Fundo no PNCP: em falta. 27 órgãos do Executivo, com 2172 contratos que somam R$ 11.233.288.272,84, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos",
    "valor": 0.0,
    "dados": {
     "obrigacao": "F3",
@@ -4437,8 +4507,8 @@
    "tipo": "fundo_sem_transparencia",
    "orgao": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL-FMAS",
    "chave": "F4",
-   "mes": "2026-11",
-   "descricao": "parcerias com organizações da sociedade civil: chamamentos, planos de trabalho e prestações de contas no sítio oficial: em falta. Planos de trabalho (exercício 2026): não publicado, segundo o parecer 2026-10 Prestações de contas (exercício 2026): não publicado, segundo o parecer 2026-10 Editais de chamamento (exercício 2026): não publicado, segundo o parecer 2026-10",
+   "mes": "2026-12",
+   "descricao": "parcerias com organizações da sociedade civil: chamamentos, planos de trabalho e prestações de contas no sítio oficial: em falta. Planos de trabalho (exercício 2026): não publicado, segundo o parecer 2026-11 Prestações de contas (exercício 2026): não publicado, segundo o parecer 2026-11 Editais de chamamento (exercício 2026): não publicado, segundo o parecer 2026-11",
    "valor": 0.0,
    "dados": {
     "obrigacao": "F4",
@@ -4451,9 +4521,9 @@
    "tipo": "fundo_sem_transparencia",
    "orgao": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL-FMAS",
    "chave": "F5",
-   "mes": "2026-11",
-   "descricao": "fundo sob orientação e controle do Conselho: apreciação das contas e prestação quadrimestral publicadas: em falta. Apreciação mensal das contas (exercício 2026): não publicado, segundo o parecer 2026-10 Prestação quadrimestral (exercício 2026): não publicado, segundo o parecer 2026-10 O Fundo Nacional repassou R$ 17.168.303,62 ao FMAS entre 2024 e 2025-12.",
-   "valor": 17168303.62,
+   "mes": "2026-12",
+   "descricao": "fundo sob orientação e controle do Conselho: apreciação das contas e prestação quadrimestral publicadas: em falta. Apreciação mensal das contas (exercício 2026): não publicado, segundo o parecer 2026-11 Prestação quadrimestral (exercício 2026): não publicado, segundo o parecer 2026-11 O Fundo Nacional repassou R$ 26.680.069,80 ao FMAS entre 2024 e 2025-12.",
+   "valor": 26680069.8,
    "dados": {
     "obrigacao": "F5",
     "base": "Lei 8.742/1993, art. 30, II; Lei municipal 7.531/1995, art. 3º",
@@ -4465,8 +4535,8 @@
    "tipo": "conselho_sem_transparencia",
    "orgao": "CONSELHO MUNICIPAL DE ASSISTENCIA SOCIAL DE GOIANIA - CMASGyn",
    "chave": "C1",
-   "mes": "2026-11",
-   "descricao": "resoluções do Conselho publicadas no Diário Oficial do Município: em falta. Resoluções do triênio (exercício 2026): não publicado, segundo o parecer 2026-10",
+   "mes": "2026-12",
+   "descricao": "resoluções do Conselho publicadas no Diário Oficial do Município: em falta. Resoluções do triênio (exercício 2026): não publicado, segundo o parecer 2026-11 publicação vista: https://cmasgyn.com.br/Conselho/Entidades publicação vista: https://cmasgyn.com.br/Documentos",
    "valor": 0.0,
    "dados": {
     "obrigacao": "C1",
@@ -4479,8 +4549,8 @@
    "tipo": "conselho_sem_transparencia",
    "orgao": "CONSELHO MUNICIPAL DE ASSISTENCIA SOCIAL DE GOIANIA - CMASGyn",
    "chave": "C2",
-   "mes": "2026-11",
-   "descricao": "sessões públicas com cronograma divulgado e atas das plenárias publicadas: em falta. Atas de plenária (exercício 2026): não publicado, segundo o parecer 2026-10 publicação vista: calendário das plenárias guardado no acervo: https://cmasgyn.com.br/Resources/documentos/calendario_cmasgyn_2026.pdf",
+   "mes": "2026-12",
+   "descricao": "sessões públicas com cronograma divulgado e atas das plenárias publicadas: em falta. Atas de plenária (exercício 2026): não publicado, segundo o parecer 2026-11 publicação vista: https://cmasgyn.com.br/Conselho/Conselheiros publicação vista: https://cmasgyn.com.br/Conselho/Entidades",
    "valor": 0.0,
    "dados": {
     "obrigacao": "C2",
@@ -4493,8 +4563,8 @@
    "tipo": "conselho_sem_transparencia",
    "orgao": "CONSELHO MUNICIPAL DE ASSISTENCIA SOCIAL DE GOIANIA - CMASGyn",
    "chave": "C3",
-   "mes": "2026-11",
-   "descricao": "composição paritária com os conselheiros e o decreto de nomeação publicados: em falta. Decreto de nomeação (exercício 2026): não publicado, segundo o parecer 2026-10",
+   "mes": "2026-12",
+   "descricao": "composição paritária com os conselheiros e o decreto de nomeação publicados: em falta. Decreto de nomeação (exercício 2026): não publicado, segundo o parecer 2026-11 publicação vista: https://cmasgyn.com.br/Conselho/Conselheiros publicação vista: https://cmasgyn.com.br/Conselho/Entidades",
    "valor": 0.0,
    "dados": {
     "obrigacao": "C3",
@@ -4507,8 +4577,8 @@
    "tipo": "conselho_sem_transparencia",
    "orgao": "CONSELHO MUNICIPAL DE ASSISTENCIA SOCIAL DE GOIANIA - CMASGyn",
    "chave": "C4",
-   "mes": "2026-11",
-   "descricao": "regimento interno publicado: em falta. Regimento Interno (exercício 2026): não publicado, segundo o parecer 2026-10",
+   "mes": "2026-12",
+   "descricao": "regimento interno publicado: em falta. Regimento Interno (exercício 2026): não publicado, segundo o parecer 2026-11 publicação vista: https://cmasgyn.com.br/Documentos publicação vista: https://cmasgyn.com.br/Documentos/Legislacao",
    "valor": 0.0,
    "dados": {
     "obrigacao": "C4",
@@ -4587,7 +4657,7 @@
    "gravidade": "alta",
    "como_deveria": "O Selo Diamante do PNTP exige índice de 95% ou mais e 100% dos critérios essenciais, cada resposta Sim com o link da evidência (Cartilha PNTP 2026, Atricon).",
    "norma": "Cartilha e matriz do PNTP 2026 (Atricon); LC 101/2000, arts. 48 e 48-A; Lei 12.527/2011, art. 8º",
-   "como_esta": "Pela leitura oficial o Selo Diamante não está confirmado: com as provas lidas o índice é 5,24% (Inicial); o máximo possível com o que falta provar é 100,00%. Pela leitura restritiva o padrão cai para Elevado (essenciais em falta: 3.1, 4.1, 4.3, O.2), mesmo no melhor caso.",
+   "como_esta": "Pela leitura oficial o Selo Diamante não se sustenta: mesmo contando como atendido tudo o que ainda não foi provado, o índice máximo é 92,19% e o nível é Ouro. Pela leitura restritiva o padrão cai para Intermediário (essenciais em falta: 3.1, 4.1, 4.3, O.2), mesmo no melhor caso.",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir ao TCM-GO os papéis de trabalho da validação do PNTP de Goiânia (respostas e links por critério) e à Controladoria a publicação do que falta; rodar a sondagem do selo.",
    "caso_semelhante": "",
@@ -4595,7 +4665,13 @@
    "custodia": [],
    "competencia": null,
    "origem": "onisciente",
-   "observacao": "indício, não acusação"
+   "observacao": "indício, não acusação",
+   "apoio": [],
+   "rastreio": {
+    "hash_achado": "c53553c73d9b967f00d01a986b0eacefc3a45fd9afe572f0cc1502eb5d7575f7",
+    "hash_apoio": "",
+    "apoio": []
+   }
   },
   {
    "codigo": "PCT-SELO02-3.1",
@@ -4604,7 +4680,7 @@
    "gravidade": "alta",
    "como_deveria": "Critério essencial atendido por inteiro: disponível, atualizado, com série histórica, gravável em formato aberto e com filtro.",
    "norma": "LC 101/2000, arts. 48, § 1º, II, e 48-A, II",
-   "como_esta": "O critério essencial 3.1 (receitas com previsão e realização) não se cumpre na leitura restritiva: Receita realizada do Fundo por fonte (2026-10) não publicado; deveria estar em Portal da Transparência (responsabilidade fiscal) e SICONFI; Receita realizada mês a mês por fonte (exercício 2026) não publicado; deveria estar em Portal da Transparência (responsabilidade fiscal) e SICONFI; Receita realizada de outubro de 2026 não publicada (2026-10) não publicado; deveria estar em portal da transparência do Município ou SICONFI.",
+   "como_esta": "O critério essencial 3.1 (receitas com previsão e realização) não se cumpre na leitura restritiva: Receita realizada do Fundo por fonte (2026-11) não publicado; deveria estar em Portal da Transparência (responsabilidade fiscal) e SICONFI; Receita realizada mês a mês por fonte (exercício 2026) não publicado; deveria estar em Portal da Transparência (responsabilidade fiscal) e SICONFI; Receita realizada de novembro de 2026 não publicada (2026-11) não publicado; deveria estar em portal da transparência do Município ou SICONFI.",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir a publicação, para todas as unidades gestoras, inclusive os fundos, em formato aberto.",
    "caso_semelhante": "",
@@ -4612,7 +4688,13 @@
    "custodia": [],
    "competencia": null,
    "origem": "onisciente",
-   "observacao": "leitura restritiva"
+   "observacao": "leitura restritiva",
+   "apoio": [],
+   "rastreio": {
+    "hash_achado": "88cda3e5f68f6a3ab09de635478aea09d8dac4fef98a802123603b725dc59982",
+    "hash_apoio": "",
+    "apoio": []
+   }
   },
   {
    "codigo": "PCT-SELO02-4.1",
@@ -4621,7 +4703,7 @@
    "gravidade": "alta",
    "como_deveria": "Critério essencial atendido por inteiro: disponível, atualizado, com série histórica, gravável em formato aberto e com filtro.",
    "norma": "LC 101/2000, arts. 48, § 1º, II, e 48-A, I; Lei 12.527/2011, art. 8º, § 1º, III",
-   "como_esta": "O critério essencial 4.1 (total das despesas empenhadas) não se cumpre na leitura restritiva: Liquidações (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Pagamentos (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Ordens bancárias (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Restos a pagar (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas.",
+   "como_esta": "O critério essencial 4.1 (total das despesas empenhadas) não se cumpre na leitura restritiva: Liquidações (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Pagamentos (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Ordens bancárias (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Restos a pagar (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-10) não publicado; de.",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir a publicação, para todas as unidades gestoras, inclusive os fundos, em formato aberto.",
    "caso_semelhante": "",
@@ -4629,7 +4711,13 @@
    "custodia": [],
    "competencia": null,
    "origem": "onisciente",
-   "observacao": "leitura restritiva"
+   "observacao": "leitura restritiva",
+   "apoio": [],
+   "rastreio": {
+    "hash_achado": "5e9150189b8c7a36837860b863e1d0085bb0aee3be73ac16ea7c334ab08db4f5",
+    "hash_apoio": "",
+    "apoio": []
+   }
   },
   {
    "codigo": "PCT-SELO02-4.3",
@@ -4646,7 +4734,13 @@
    "custodia": [],
    "competencia": null,
    "origem": "onisciente",
-   "observacao": "leitura restritiva"
+   "observacao": "leitura restritiva",
+   "apoio": [],
+   "rastreio": {
+    "hash_achado": "090a438250c991f364bf60065eecb25817170a4753fbcde83e0866d923a61366",
+    "hash_apoio": "",
+    "apoio": []
+   }
   },
   {
    "codigo": "PCT-SELO02-O.2",
@@ -4663,7 +4757,13 @@
    "custodia": [],
    "competencia": null,
    "origem": "onisciente",
-   "observacao": "leitura restritiva"
+   "observacao": "leitura restritiva",
+   "apoio": [],
+   "rastreio": {
+    "hash_achado": "b477f26af6046269a81a24b85345c834ccca4d2d719e4931fc04b79ef8c289c0",
+    "hash_apoio": "",
+    "apoio": []
+   }
   },
   {
    "codigo": "PCT-FMAS-TF1",
@@ -4672,7 +4772,7 @@
    "gravidade": "alta",
    "como_deveria": "Publicação em transparência ativa (F1).",
    "norma": "LC 101/2000, art. 48-A, II; Lei 12.527/2011, art. 8º, § 1º, II",
-   "como_esta": "Receita do Fundo publicada: repasses recebidos do Fundo Nacional e do Estado e receita realizada por fonte, mês a mês: em falta. Receita realizada do Fundo por fonte (2026-10): não publicado, segundo o parecer 2026-10 Receita realizada mês a mês por fonte (exercício 2026): não publicado, segundo o parecer 2026-10 Extratos da conta especial do Fundo (exercício 2026): não publicado, segundo o parecer 2026-10 O Fundo Nacional repassou R$ 17.168.303,62 ao FMAS entre 2024 e 2025-12.",
+   "como_esta": "Receita do Fundo publicada: repasses recebidos do Fundo Nacional e do Estado e receita realizada por fonte, mês a mês: em falta. Receita realizada do Fundo por fonte (2026-11): não publicado, segundo o parecer 2026-11 Receita realizada mês a mês por fonte (exercício 2026): não publicado, segundo o parecer 2026-11 Extratos da conta especial do Fundo (exercício 2026): não publicado, segundo o parecer 2026-11 O Fundo Nacional repassou R$ 26.680.069,80 ao FMAS entre 2024 e 2025-12.",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir por LAI a publicação e, enquanto isso, o envio dos documentos; ausência de dado é alerta de descumprimento de transparência.",
    "caso_semelhante": "",
@@ -4680,7 +4780,13 @@
    "custodia": [],
    "competencia": null,
    "origem": "onisciente",
-   "observacao": "indício, não acusação"
+   "observacao": "indício, não acusação",
+   "apoio": [],
+   "rastreio": {
+    "hash_achado": "61ba6ee28ead92ff935f9f1b437b5a5c6b04560151388e06270336df53780f11",
+    "hash_apoio": "",
+    "apoio": []
+   }
   },
   {
    "codigo": "PCT-FMAS-TF2",
@@ -4689,7 +4795,7 @@
    "gravidade": "alta",
    "como_deveria": "Publicação em transparência ativa (F2).",
    "norma": "LC 101/2000, art. 48-A, I; Lei 12.527/2011, art. 8º, § 1º, III",
-   "como_esta": "Execução da despesa do Fundo publicada: empenhos, liquidações, pagamentos e restos a pagar, com credor e licitação de origem: em falta. Empenhos (exercício 2026): não publicado, segundo o parecer 2026-10 Liquidações (exercício 2026): não publicado, segundo o parecer 2026-10 Pagamentos (exercício 2026): não publicado, segundo o parecer 2026-10 O Fundo Nacional repassou R$ 17.168.303,62 ao FMAS entre 2024 e 2025-12.",
+   "como_esta": "Execução da despesa do Fundo publicada: empenhos, liquidações, pagamentos e restos a pagar, com credor e licitação de origem: em falta. Empenhos (exercício 2026): não publicado, segundo o parecer 2026-11 Liquidações (exercício 2026): não publicado, segundo o parecer 2026-11 Pagamentos (exercício 2026): não publicado, segundo o parecer 2026-11 O Fundo Nacional repassou R$ 26.680.069,80 ao FMAS entre 2024 e 2025-12.",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir por LAI a publicação e, enquanto isso, o envio dos documentos; ausência de dado é alerta de descumprimento de transparência.",
    "caso_semelhante": "",
@@ -4697,7 +4803,13 @@
    "custodia": [],
    "competencia": null,
    "origem": "onisciente",
-   "observacao": "indício, não acusação"
+   "observacao": "indício, não acusação",
+   "apoio": [],
+   "rastreio": {
+    "hash_achado": "d93a405bbffebfd111b8097fb1686335a8c166d9912ffbfa6a6e8cc63aed0a5c",
+    "hash_apoio": "",
+    "apoio": []
+   }
   },
   {
    "codigo": "PCT-FMAS-TF3",
@@ -4706,7 +4818,7 @@
    "gravidade": "media",
    "como_deveria": "Publicação em transparência ativa (F3).",
    "norma": "Lei 14.133/2021, art. 174, § 2º, V e VI",
-   "como_esta": "Contratos, aditivos e notas fiscais do Fundo no PNCP: em falta. 26 órgãos do Executivo, com 2033 contratos que somam R$ 11.165.806.980,54, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos",
+   "como_esta": "Contratos, aditivos e notas fiscais do Fundo no PNCP: em falta. 27 órgãos do Executivo, com 2172 contratos que somam R$ 11.233.288.272,84, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir por LAI a publicação e, enquanto isso, o envio dos documentos; ausência de dado é alerta de descumprimento de transparência.",
    "caso_semelhante": "",
@@ -4714,7 +4826,13 @@
    "custodia": [],
    "competencia": null,
    "origem": "onisciente",
-   "observacao": "indício, não acusação"
+   "observacao": "indício, não acusação",
+   "apoio": [],
+   "rastreio": {
+    "hash_achado": "de879befb5d5f6872d0568ff2253ed1cc9a507375eedd89052cf447d0f4c01d0",
+    "hash_apoio": "",
+    "apoio": []
+   }
   },
   {
    "codigo": "PCT-FMAS-TF4",
@@ -4723,7 +4841,7 @@
    "gravidade": "media",
    "como_deveria": "Publicação em transparência ativa (F4).",
    "norma": "Lei 13.019/2014, arts. 10 e 11",
-   "como_esta": "Parcerias com organizações da sociedade civil: chamamentos, planos de trabalho e prestações de contas no sítio oficial: em falta. Planos de trabalho (exercício 2026): não publicado, segundo o parecer 2026-10 Prestações de contas (exercício 2026): não publicado, segundo o parecer 2026-10 Editais de chamamento (exercício 2026): não publicado, segundo o parecer 2026-10",
+   "como_esta": "Parcerias com organizações da sociedade civil: chamamentos, planos de trabalho e prestações de contas no sítio oficial: em falta. Planos de trabalho (exercício 2026): não publicado, segundo o parecer 2026-11 Prestações de contas (exercício 2026): não publicado, segundo o parecer 2026-11 Editais de chamamento (exercício 2026): não publicado, segundo o parecer 2026-11",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir por LAI a publicação e, enquanto isso, o envio dos documentos; ausência de dado é alerta de descumprimento de transparência.",
    "caso_semelhante": "",
@@ -4731,7 +4849,13 @@
    "custodia": [],
    "competencia": null,
    "origem": "onisciente",
-   "observacao": "indício, não acusação"
+   "observacao": "indício, não acusação",
+   "apoio": [],
+   "rastreio": {
+    "hash_achado": "ffc81fe24529977e24bdb9352b44969ed3dda331b9e9c58e26ca6add8b83e83e",
+    "hash_apoio": "",
+    "apoio": []
+   }
   },
   {
    "codigo": "PCT-FMAS-TF5",
@@ -4740,7 +4864,7 @@
    "gravidade": "alta",
    "como_deveria": "Publicação em transparência ativa (F5).",
    "norma": "Lei 8.742/1993, art. 30, II; Lei municipal 7.531/1995, art. 3º",
-   "como_esta": "Fundo sob orientação e controle do Conselho: apreciação das contas e prestação quadrimestral publicadas: em falta. Apreciação mensal das contas (exercício 2026): não publicado, segundo o parecer 2026-10 Prestação quadrimestral (exercício 2026): não publicado, segundo o parecer 2026-10 O Fundo Nacional repassou R$ 17.168.303,62 ao FMAS entre 2024 e 2025-12.",
+   "como_esta": "Fundo sob orientação e controle do Conselho: apreciação das contas e prestação quadrimestral publicadas: em falta. Apreciação mensal das contas (exercício 2026): não publicado, segundo o parecer 2026-11 Prestação quadrimestral (exercício 2026): não publicado, segundo o parecer 2026-11 O Fundo Nacional repassou R$ 26.680.069,80 ao FMAS entre 2024 e 2025-12.",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir por LAI a publicação e, enquanto isso, o envio dos documentos; ausência de dado é alerta de descumprimento de transparência.",
    "caso_semelhante": "",
@@ -4748,7 +4872,13 @@
    "custodia": [],
    "competencia": null,
    "origem": "onisciente",
-   "observacao": "indício, não acusação"
+   "observacao": "indício, não acusação",
+   "apoio": [],
+   "rastreio": {
+    "hash_achado": "ba46420d39fb621908129fd0b3cca21e3dd51dd52e2c4cf7bb7bc46c3defbf32",
+    "hash_apoio": "",
+    "apoio": []
+   }
   },
   {
    "codigo": "PCT-CMAS-TC1",
@@ -4757,7 +4887,7 @@
    "gravidade": "media",
    "como_deveria": "Publicação em transparência ativa (C1).",
    "norma": "Lei municipal 9.009/2010, art. 10, § 2º",
-   "como_esta": "Resoluções do Conselho publicadas no Diário Oficial do Município: em falta. Resoluções do triênio (exercício 2026): não publicado, segundo o parecer 2026-10",
+   "como_esta": "Resoluções do Conselho publicadas no Diário Oficial do Município: em falta. Resoluções do triênio (exercício 2026): não publicado, segundo o parecer 2026-11 publicação vista: https://cmasgyn.com.br/Conselho/Entidades publicação vista: https://cmasgyn.com.br/Documentos",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir por LAI a publicação e, enquanto isso, o envio dos documentos; ausência de dado é alerta de descumprimento de transparência.",
    "caso_semelhante": "",
@@ -4765,7 +4895,13 @@
    "custodia": [],
    "competencia": null,
    "origem": "onisciente",
-   "observacao": "indício, não acusação"
+   "observacao": "indício, não acusação",
+   "apoio": [],
+   "rastreio": {
+    "hash_achado": "4f7ed302702ccb018914065e107eeda8a0a07bdf55e3a5229957edd20fe8be8b",
+    "hash_apoio": "",
+    "apoio": []
+   }
   },
   {
    "codigo": "PCT-CMAS-TC2",
@@ -4774,7 +4910,7 @@
    "gravidade": "media",
    "como_deveria": "Publicação em transparência ativa (C2).",
    "norma": "Lei municipal 9.009/2010, art. 10, caput e § 1º; Lei 12.527/2011, art. 8º, caput",
-   "como_esta": "Sessões públicas com cronograma divulgado e atas das plenárias publicadas: em falta. Atas de plenária (exercício 2026): não publicado, segundo o parecer 2026-10 publicação vista: calendário das plenárias guardado no acervo: https://cmasgyn.com.br/Resources/documentos/calendario_cmasgyn_2026.pdf",
+   "como_esta": "Sessões públicas com cronograma divulgado e atas das plenárias publicadas: em falta. Atas de plenária (exercício 2026): não publicado, segundo o parecer 2026-11 publicação vista: https://cmasgyn.com.br/Conselho/Conselheiros publicação vista: https://cmasgyn.com.br/Conselho/Entidades",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir por LAI a publicação e, enquanto isso, o envio dos documentos; ausência de dado é alerta de descumprimento de transparência.",
    "caso_semelhante": "",
@@ -4782,7 +4918,13 @@
    "custodia": [],
    "competencia": null,
    "origem": "onisciente",
-   "observacao": "indício, não acusação"
+   "observacao": "indício, não acusação",
+   "apoio": [],
+   "rastreio": {
+    "hash_achado": "88f5fd7258f1a4b6ef801ed222f52d0db3a676480c4106c0fbfdebb6dc9b4355",
+    "hash_apoio": "",
+    "apoio": []
+   }
   },
   {
    "codigo": "PCT-CMAS-TC3",
@@ -4791,7 +4933,7 @@
    "gravidade": "media",
    "como_deveria": "Publicação em transparência ativa (C3).",
    "norma": "Lei 8.742/1993, art. 30, I; Lei municipal 9.009/2010, art. 3º",
-   "como_esta": "Composição paritária com os conselheiros e o decreto de nomeação publicados: em falta. Decreto de nomeação (exercício 2026): não publicado, segundo o parecer 2026-10",
+   "como_esta": "Composição paritária com os conselheiros e o decreto de nomeação publicados: em falta. Decreto de nomeação (exercício 2026): não publicado, segundo o parecer 2026-11 publicação vista: https://cmasgyn.com.br/Conselho/Conselheiros publicação vista: https://cmasgyn.com.br/Conselho/Entidades",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir por LAI a publicação e, enquanto isso, o envio dos documentos; ausência de dado é alerta de descumprimento de transparência.",
    "caso_semelhante": "",
@@ -4799,7 +4941,13 @@
    "custodia": [],
    "competencia": null,
    "origem": "onisciente",
-   "observacao": "indício, não acusação"
+   "observacao": "indício, não acusação",
+   "apoio": [],
+   "rastreio": {
+    "hash_achado": "85b2df07d5a354a2b1e2df953f37446f611a401f696bf8505ffef6adf4d2aef1",
+    "hash_apoio": "",
+    "apoio": []
+   }
   },
   {
    "codigo": "PCT-CMAS-TC4",
@@ -4808,7 +4956,7 @@
    "gravidade": "media",
    "como_deveria": "Publicação em transparência ativa (C4).",
    "norma": "Lei municipal 9.009/2010 (competência do Conselho de aprovar o seu regimento); Lei 12.527/2011, art. 8º, caput",
-   "como_esta": "Regimento interno publicado: em falta. Regimento Interno (exercício 2026): não publicado, segundo o parecer 2026-10",
+   "como_esta": "Regimento interno publicado: em falta. Regimento Interno (exercício 2026): não publicado, segundo o parecer 2026-11 publicação vista: https://cmasgyn.com.br/Documentos publicação vista: https://cmasgyn.com.br/Documentos/Legislacao",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir por LAI a publicação e, enquanto isso, o envio dos documentos; ausência de dado é alerta de descumprimento de transparência.",
    "caso_semelhante": "",
@@ -4816,7 +4964,13 @@
    "custodia": [],
    "competencia": null,
    "origem": "onisciente",
-   "observacao": "indício, não acusação"
+   "observacao": "indício, não acusação",
+   "apoio": [],
+   "rastreio": {
+    "hash_achado": "35de8aef0ebcdc7867f731037704841cbdb815cb1635495d3bea343944199bf3",
+    "hash_apoio": "",
+    "apoio": []
+   }
   }
  ]
 }

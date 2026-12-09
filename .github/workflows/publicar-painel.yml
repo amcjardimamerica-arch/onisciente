@@ -4,23 +4,28 @@ name: Publicar painel
 # Desde 28/11/2026 (pedido do usuário, 12:28Z) o painel é a página inicial do site,
 # em amcjardimamerica-arch.github.io/onisciente/; o acervo do Cadê o Queijo fica em cmasgyn/.
 # Roda sempre que o painel muda, e pode ser acionado à mão a qualquer momento.
+# Requisito 38: antes de montar o site, baixa as respostas cruas das coletas (os artefatos *-brutos que a
+# agenda e a coleta histórica guardam, os mais recentes de cada um) e monta com --brutos; cada número cuja
+# fonte tem o mesmo sha256 de uma resposta crua leva a cópia dela, e o clique da dica abre a cópia
+# (onisciente/brutos.py). Sem artefato ou sem cópia que bata, o clique abre o endereço lido, como antes.
 
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'onisciente/site.py']
+    paths: ['docs/**', 'onisciente/site.py', 'onisciente/brutos.py']
   workflow_dispatch:
 
 concurrency: {group: painel, cancel-in-progress: false}
 permissions:
   contents: read
+  actions: read       # listar e baixar os artefatos de respostas cruas das outras execuções
   pages: write
   id-token: write
 
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -28,7 +33,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: python -m onisciente.site --saida _site
+      - name: Baixar as respostas cruas das coletas (artefatos *-brutos mais recentes)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: python -m onisciente.brutos baixar --destino "$RUNNER_TEMP/brutos" --repo "$GITHUB_REPOSITORY"
+      - name: Montar o site com as cópias dos originais que batem
+        shell: bash     # -eo pipefail: a falha da montagem não some atrás do tee
+        run: python -m onisciente.site --saida _site --brutos "$RUNNER_TEMP/brutos" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }

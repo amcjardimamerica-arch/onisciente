@@ -75,6 +75,57 @@ def projetar(historico: list[Exercicio], promessa_ppa: Mapping[int, float], anos
     return saida
 
 
+# --- O fogo de domingo contra a série (requisito 122) --------------------------------------
+#
+# O parecer de domingo é o da última competência. Ele compara o mês com a série mensal do escopo, desde
+# o começo dele (2024-01, decisão R-01): o mesmo mês de cada ano anterior do escopo, a média, o menor e o
+# maior mês antes dele, a posição do mês na série inteira e o acumulado do ano até o mês contra o mesmo
+# período de cada ano anterior. Nenhum mês anterior ao começo do escopo entra, mesmo que esteja na série.
+# A comparação é leitura, não ficha: um mês fora da faixa da série é o que o parecer manda olhar.
+
+def _variacao(atual: float | None, anterior: float | None) -> float | None:
+    if atual is None or not anterior:
+        return None
+    return (atual - anterior) / abs(anterior)
+
+
+def comparar_com_serie(serie: Mapping[str, float | None], mes: str, inicio: str) -> dict | None:
+    """O mês ``mes`` (``AAAA-MM``) contra a série mensal ``serie`` (mês -> valor) desde ``inicio``.
+
+    Devolve None quando o mês não está na série. Acumulado de um ano com mês faltando (de janeiro até o mês
+    da comparação) fica None, nunca a soma de parte."""
+    dentro = {m: float(v) for m, v in serie.items() if v is not None and inicio <= m <= mes}
+    if mes not in dentro:
+        return None
+    valor = dentro[mes]
+    antes = {m: v for m, v in dentro.items() if m < mes}
+    ano, mm = mes[:4], mes[5:7]
+
+    def acumulado(a: str) -> float | None:
+        meses_do_ano = [f"{a}-{k:02d}" for k in range(1, int(mm) + 1)]
+        if not all(x in dentro for x in meses_do_ano):
+            return None
+        return round(sum(dentro[x] for x in meses_do_ano), 2)
+
+    anos_antes = sorted({m[:4] for m in antes if m[:4] < ano}, reverse=True)
+    mesmo_mes = [{"mes": f"{a}-{mm}", "valor": dentro.get(f"{a}-{mm}"),
+                  "variacao": _variacao(valor, dentro.get(f"{a}-{mm}"))} for a in anos_antes]
+    acum = acumulado(ano)
+    acumulados = [{"ano": a, "valor": acumulado(a), "variacao": _variacao(acum, acumulado(a))} for a in anos_antes]
+    media = round(sum(antes.values()) / len(antes), 2) if antes else None
+    menor = min(antes.items(), key=lambda x: (x[1], x[0])) if antes else None
+    maior = max(antes.items(), key=lambda x: (x[1], x[0])) if antes else None
+    faixa = ""
+    if maior is not None and valor > maior[1]:
+        faixa = "acima"
+    elif menor is not None and valor < menor[1]:
+        faixa = "abaixo"
+    return {"mes": mes, "valor": round(valor, 2), "inicio": min(dentro), "meses": len(dentro),
+            "mesmo_mes": mesmo_mes, "media": media, "variacao_media": _variacao(valor, media),
+            "menor": menor, "maior": maior, "posicao": 1 + sum(1 for v in dentro.values() if v > valor),
+            "acumulado": acum, "acumulados": acumulados, "fora_da_faixa": faixa}
+
+
 # --- Tempestividade: cada documento contra o seu prazo legal ------------------------------
 #
 # O prazo de cada demonstrativo vem do mapa legal quando ele tem a regra (``PRAZO-RREO``,

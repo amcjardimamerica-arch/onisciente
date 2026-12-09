@@ -107,3 +107,13 @@ escolhas:
     restritiva: Não verificável, e vira pergunta no ofício.
     justificativa: Exigências do formulário do e-SIC só se veem fazendo o pedido.
     codigo: onisciente/selo/avaliador.py (automatico)
+  - id: E17
+    tema: Leitura do portal no navegador
+    oficial: Quando o critério foi conferido no navegador (o dado aparece no iframe do NucleoGov ou dos sistemas www10 depois
+      do JavaScript), a leitura guardada em dados/onisciente/capturas/portal_goiania_<data>.json prevalece sobre a
+      sondagem por termos; os itens saem pelas regras E04 a E08 aplicadas aos fatos lidos.
+    restritiva: A mesma leitura, com as exigências da restritiva (formato aberto, ano corrente, dois filtros, dado de
+      receita e despesa com até 7 dias, página com dado de fato).
+    justificativa: O hub WordPress não traz os termos do dado, que chega por AJAX; procurar termos no HTML cru dava
+      "não atendido" onde o dado existe. O avaliador humano do PNTP lê a página no navegador.
+    codigo: onisciente/selo/captura_portal.py

@@ -1,0 +1,1724 @@
+{
+ "lida_em": "2026-12-08",
+ "lida_por": "navegador remoto e Chrome do titular (leitura por critério no portal)",
+ "criterios": [
+  {
+   "criterio": "1.1",
+   "url": "https://www.goiania.go.gov.br/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-08",
+   "atual": true,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Sítio oficial próprio no ar, com notícias do dia e rodapé © 2026."
+  },
+  {
+   "criterio": "1.2",
+   "url": "https://www.goiania.go.gov.br/transparencia",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [],
+   "formatos": [],
+   "filtros": 20,
+   "obs": "Portal próprio (hub WordPress com 101 itens e 19 categorias, mais busca), com iframes do NucleoGov que mostram 'Atualizado em 07/12/2026'."
+  },
+  {
+   "criterio": "1.3",
+   "url": "https://www.goiania.go.gov.br/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Link 'Transparência' no menu principal da capa, bloco 'Portal da Transparência' no acesso rápido e outro no rodapé."
+  },
+  {
+   "criterio": "1.4",
+   "url": "https://www.goiania.go.gov.br/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": 1,
+   "obs": "Caixa 'Busca Geral' no cabeçalho de todas as páginas, e busca própria no hub da transparência."
+  },
+  {
+   "criterio": "2.1",
+   "url": "https://www.goiania.go.gov.br/estrutura/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [],
+   "formatos": [],
+   "filtros": 5,
+   "obs": "30 órgãos com a base jurídica de cada um (LC 335/2021, LC 382/2024, Decreto 40/2025, Lei Orgânica); sem organograma nem data de atualização."
+  },
+  {
+   "criterio": "2.2",
+   "url": "https://www.goiania.go.gov.br/estrutura/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": 5,
+   "obs": "Cada órgão traz o texto legal das competências (ex.: Casa Civil, art. 18 do Decreto 40/2025; SEFAZ, art. 39 da LC 335/2021, por departamento)."
+  },
+  {
+   "criterio": "2.3",
+   "url": "https://www.goiania.go.gov.br/estrutura/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [],
+   "formatos": [],
+   "filtros": 5,
+   "obs": "Nomes e fotos dos titulares, sem data: Prefeito Sandro Mabel, Vice Coronel Cláudia da Silva Lira, Casa Civil Gabriela Machado Silveira Tejota, Saúde Luiz Gaspar Machado Pellizzer, Educação Giselle Pereira Campos Faria, Fazenda Oldair Marinho e demais."
+  },
+  {
+   "criterio": "2.4",
+   "url": "https://www.goiania.go.gov.br/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Rodapé: Avenida do Cerrado, nº 999, Park Lozandes, CEP 74884-092; páginas de órgão e serviço com endereço próprio."
+  },
+  {
+   "criterio": "2.5",
+   "url": "https://www.goiania.go.gov.br/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Rodapé: Segunda à Sexta de 8h às 17h; órgãos com horário próprio (a SEFAZ mostra 8h às 18h no cabeçalho e 8h às 17h no rodapé, inconsistente)."
+  },
+  {
+   "criterio": "2.6",
+   "url": "https://www.goiania.go.gov.br/casa-civil/legislacao-municipal/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 3,
+   "obs": "SILEG da Casa Civil: filtros Tipo, Ano e assunto; leis complementares, ordinárias e decretos de 1958 a 2026; portarias, IN e resoluções em /atos-normativos/. No NucleoGov, decretos e portarias dão 'Nenhum resultado' e leis tem 1 registro."
+  },
+  {
+   "criterio": "2.7",
+   "url": "https://goiania.nucleogov.com.br/cidadao/ouvidoria/perguntas",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": 2,
+   "obs": "8 perguntas e respostas sobre a LAI no NucleoGov e mais 17 em /ouvidoria-e-sic/perguntas-frequentes/."
+  },
+  {
+   "criterio": "2.8",
+   "url": "https://www.goiania.go.gov.br/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Links para Instagram, Facebook e YouTube no cabeçalho e no rodapé."
+  },
+  {
+   "criterio": "2.9",
+   "url": "https://www.goiania.go.gov.br/transparencia",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Botão 'Radar da transparência' em destaque no hub e selo com o mesmo link no rodapé de todas as páginas."
+  },
+  {
+   "criterio": "13.1",
+   "url": "https://www.goiania.go.gov.br/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Botão Acessibilidade com ícone no cabeçalho, ícone no topo do NucleoGov e widget VLibras."
+  },
+  {
+   "criterio": "13.2",
+   "url": "https://www.goiania.go.gov.br/transparencia",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Migalhas nas páginas internas (Início > Transparência > item)."
+  },
+  {
+   "criterio": "13.3",
+   "url": "https://www.goiania.go.gov.br/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Alto contraste no menu de acessibilidade e no topo do NucleoGov."
+  },
+  {
+   "criterio": "13.4",
+   "url": "https://www.goiania.go.gov.br/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Aumentar, padrão e diminuir fonte no menu de acessibilidade e A+, A, A- no NucleoGov."
+  },
+  {
+   "criterio": "13.5",
+   "url": "https://www.goiania.go.gov.br/mapa-do-site/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Página Mapa do site ligada pelo menu de acessibilidade da capa."
+  },
+  {
+   "criterio": "14.1",
+   "url": "https://goiania.nucleogov.com.br/cidadao/ouvidoria/inicio",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Manifestação presencial no Paço Municipal, Bloco C, Avenida do Cerrado 999, seg a sex 8h às 17h, tel. (62) 3524-4072, responsável Bruno Miranda Soares Quinan."
+  },
+  {
+   "criterio": "14.2",
+   "url": "https://goiania.nucleogov.com.br/cidadao/ouvidoria/inicio",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Formulários online de sugestão, elogio, reclamação e denúncia, acompanhamento por protocolo e relatório estatístico."
+  },
+  {
+   "criterio": "14.3",
+   "url": "https://www.goiania.go.gov.br/sing_servicos/carta-de-servicos-ao-usuario/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2022-10-01",
+   "atual": false,
+   "anos": [
+    2022
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": null,
+   "obs": "A carta publicada é o PDF Carta-de-Servicos-2022-OUT22 (anexo de 2019); não há versão de 2025 ou 2026."
+  },
+  {
+   "criterio": "15.1",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/encarregado_lgpd",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Encarregado Bruno Miranda Soares Quinan, tel. (62) 3524-4072, e-mail ouvg@goiania.go.gov.br, com as atribuições do art. 41 da LGPD."
+  },
+  {
+   "criterio": "15.2",
+   "url": "https://goiania.nucleogov.com.br/cidadao/p/politica_privacidade",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2021-08-25",
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": null,
+   "obs": "Política de privacidade completa, versão de 25/08/2021; a do WordPress não tem data nem cita o encarregado."
+  },
+  {
+   "criterio": "15.3",
+   "url": "https://www.goiania.go.gov.br/servicos/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": 5,
+   "obs": "Portal de serviços com filtros e fichas que levam a sistemas online (NFS-e, ISSNet, NF avulsa); o módulo de serviços do NucleoGov está 'em construção'."
+  },
+  {
+   "criterio": "15.4",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/acesso-aos-dados-abertos/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": false,
+   "anos": [],
+   "formatos": [
+    "json"
+   ],
+   "filtros": 2,
+   "obs": "A API documentada tem uma só rota (GET /api/ouvidoria, relatório estatístico da ouvidoria em JSON, com header X-NucleoGov-Services); não há API nem catálogo de dados abertos para despesa, receita, contratos, licitações ou pessoal."
+  },
+  {
+   "criterio": "15.5",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/regulamentacao-lei-do-governo-digital/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2025-06-04",
+   "atual": true,
+   "anos": [
+    2025
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": null,
+   "obs": "Decreto nº 2.713, de 04/06/2025, que regulamenta a Lei 14.129/2021 no Executivo municipal."
+  },
+  {
+   "criterio": "15.6",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/pesquisas-de-satisfacao/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2025,
+    2026
+   ],
+   "formatos": [],
+   "filtros": 2,
+   "obs": "9 pesquisas (5 abertas em 2026, 4 encerradas em 2025) com resultado publicado na página (ex.: transparência, 40% muito satisfeito e 60% satisfeito)."
+  },
+  {
+   "criterio": "3.1",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/receitas-orcamentarias/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "xls",
+    "csv",
+    "json"
+   ],
+   "filtros": 7,
+   "obs": "Receitas Gerais com valor previsto, realizado e acumulado por natureza; filtro de ano de 2016 a 2026."
+  },
+  {
+   "criterio": "3.2",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/receitas-orcamentarias/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "xls",
+    "csv",
+    "json"
+   ],
+   "filtros": 7,
+   "obs": "Código e natureza da receita com categoria, origem, espécie e tipo, filtrável por nível."
+  },
+  {
+   "criterio": "3.3",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/lista-de-inscritos-em-divida-ativa/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2025-01-23",
+   "atual": null,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "formatos": [
+    "xls",
+    "csv",
+    "json"
+   ],
+   "filtros": 4,
+   "obs": "Lista com nome, CPF/CNPJ mascarado pela fonte e total devido; inscrições de 2019 a 2025, a mais recente de 23/01/2025, nada de 2026; o NucleoGov declara inexistência de 2020 a 17/11/2026, em contradição."
+  },
+  {
+   "criterio": "4.1",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/despesas-gerais/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "xls",
+    "csv",
+    "json"
+   ],
+   "filtros": 15,
+   "obs": "Despesas Gerais com total empenhado, liquidado e pago (dez/2026: 106.915.225,60 / 39.073.025,41 / 33.756.206,94); filtro de ano de 2015 a 2026."
+  },
+  {
+   "criterio": "4.2",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/despesas-gerais/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "xls",
+    "csv",
+    "json"
+   ],
+   "filtros": 15,
+   "obs": "Filtros por função, subfunção, programa, fonte, órgão, categoria, grupo, modalidade, elemento e natureza."
+  },
+  {
+   "criterio": "4.3",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/despesas-gerais/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "xls",
+    "csv",
+    "json"
+   ],
+   "filtros": 15,
+   "obs": "Empenhos com beneficiário, número, data, órgão, natureza e valores empenhado, liquidado e pago; filtro por CNPJ ou nome do favorecido."
+  },
+  {
+   "criterio": "5.1",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/convenios_tr",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "csv",
+    "txt",
+    "xml",
+    "json",
+    "xls"
+   ],
+   "filtros": 5,
+   "obs": "29 convênios recebidos de 2013 a 2026, todos federais, a maioria sem valor liberado; há também declaração de inexistência de 01/04/2026 a 17/11/2026; convênios do Estado só pelo portal estadual."
+  },
+  {
+   "criterio": "5.2",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/recursos-transferidos/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "xls",
+    "csv",
+    "json"
+   ],
+   "filtros": 5,
+   "obs": "Convênios e transferências realizadas com beneficiário, órgão, número, vigência e valor; o NucleoGov declara inexistência, em contradição."
+  },
+  {
+   "criterio": "5.3",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/parcerias-acordos-e-outros-termos/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-05",
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "xls",
+    "csv",
+    "json"
+   ],
+   "filtros": 5,
+   "obs": "Parcerias e acordos com contratado, órgão, objeto, vigência e link do instrumento; o NucleoGov declara inexistência, em contradição."
+  },
+  {
+   "criterio": "7.1",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/diarias-e-passagens-2/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-09-24",
+   "atual": null,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "xls",
+    "csv"
+   ],
+   "filtros": 9,
+   "obs": "Diárias com servidor, cargo, órgão, datas, destino, motivo e valor; o registro mais recente é de 24/09/2026, nada de outubro a dezembro."
+  },
+  {
+   "criterio": "7.2",
+   "url": "https://goiania.nucleogov.com.br/cidadao/transparencia/tabeladiarias",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-04-14",
+   "atual": true,
+   "anos": [
+    2026
+   ],
+   "formatos": [
+    "csv",
+    "txt",
+    "xml",
+    "json",
+    "xls"
+   ],
+   "filtros": 2,
+   "obs": "Tabela de valores de diárias vigente, revisão de 14/04/2026."
+  },
+  {
+   "criterio": "16.1",
+   "url": "https://goiania.nucleogov.com.br/cidadao/resp_fiscal/renunciareceita",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "formatos": [
+    "csv",
+    "txt",
+    "xml",
+    "json",
+    "xls"
+   ],
+   "filtros": 2,
+   "obs": "28 registros de 2022 a 2025 com tributo, espécie, valor e fundamento legal (ex.: 2025 isenção IPTU Social 20.421.947,17)."
+  },
+  {
+   "criterio": "16.2",
+   "url": "https://goiania.nucleogov.com.br/cidadao/resp_fiscal/renunciareceita",
+   "encontrado": false,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": null,
+   "anos": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "formatos": [
+    "csv",
+    "txt",
+    "xml",
+    "json",
+    "xls"
+   ],
+   "filtros": 2,
+   "obs": "Há valor por tipo de benefício, mas numa só coluna, sem separar o previsto do realizado, que é o que o critério pede."
+  },
+  {
+   "criterio": "16.3",
+   "url": "https://goiania.nucleogov.com.br/cidadao/resp_fiscal/renuncias_pormenorizadas",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": null,
+   "anos": [
+    2025
+   ],
+   "formatos": [
+    "csv",
+    "txt",
+    "xml",
+    "json",
+    "xls"
+   ],
+   "filtros": 3,
+   "obs": "365.021 beneficiários em 2025 com nome, CPF mascarado pela fonte, setor e vigência; 2026 diz que não há."
+  },
+  {
+   "criterio": "16.4",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/mp/id=6",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": null,
+   "anos": [
+    2024
+   ],
+   "formatos": [
+    "csv",
+    "txt",
+    "xml",
+    "json",
+    "xls"
+   ],
+   "filtros": 3,
+   "obs": "570 projetos culturais de 2024; declaração de inexistência para 2025 e 2026; nada sobre incentivo ao esporte."
+  },
+  {
+   "criterio": "17.1",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/emendas_federais",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": null,
+   "anos": [
+    2020,
+    2023,
+    2024,
+    2025
+   ],
+   "formatos": [
+    "csv",
+    "txt",
+    "xml",
+    "json",
+    "xls"
+   ],
+   "filtros": 5,
+   "obs": "31 emendas federais de 2020 a 2025 com autoria, valor previsto e recebido, objeto e status; nenhuma de 2026."
+  },
+  {
+   "criterio": "17.2",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/emendas_estaduais",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-08",
+   "atual": true,
+   "anos": [
+    2021,
+    2022,
+    2026
+   ],
+   "formatos": [
+    "csv",
+    "txt",
+    "xml",
+    "json",
+    "xls"
+   ],
+   "filtros": 5,
+   "obs": "57 emendas estaduais (2021 a 2026); municipais de 2026 no painel do hub (1.070 emendas, R$ 207,46 mi); o NucleoGov declara inexistência de municipais, em contradição."
+  },
+  {
+   "criterio": "17.3",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/mp/id=7",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-08",
+   "atual": true,
+   "anos": [
+    2026
+   ],
+   "formatos": [
+    "xlsx",
+    "csv"
+   ],
+   "filtros": 1,
+   "obs": "Painel das emendas de 2026 com total R$ 185,117 mi, pago R$ 51,094 mi (28%), por parlamentar e com número de empenho."
+  },
+  {
+   "criterio": "6.1",
+   "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-11-30",
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf",
+    "csv",
+    "xls"
+   ],
+   "filtros": 7,
+   "obs": "Lido no Chrome do titular: sistema bsit só abre por http (o https dá erro de certificado, por isso o robô falhou); lista nominal com matrícula, nome, cargo, lotação, tipo de vínculo e carga horária; referências 12/2023, 06/2024, 06/2025 e 11/2026 com dados; filtros por órgão, referência, matrícula, tipo de folha, nome, cargo e admissão; exporta PDF, CSV e XLS"
+  },
+  {
+   "criterio": "6.2",
+   "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-11-30",
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf",
+    "csv",
+    "xls"
+   ],
+   "filtros": 7,
+   "obs": "Lido no Chrome do titular: mesma consulta bsit traz proventos e vencimento base por servidor e por folha (mensal, décimo terceiro, férias, rescisão), com ficha de detalhes; referência mais nova 11/2026; série 2023 a 2026; exporta PDF, CSV e XLS"
+  },
+  {
+   "criterio": "6.3",
+   "url": "https://goiania.nucleogov.com.br/cidadao/transparencia/padraoremuneratorio",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2026
+   ],
+   "formatos": [
+    "html",
+    "xls",
+    "csv",
+    "txt",
+    "xml",
+    "json"
+   ],
+   "filtros": 2,
+   "obs": "1 documento Padrão Remuneratório Vigente publicado e revisado em 08/05/2026; página atualizada em 07/12/2026"
+  },
+  {
+   "criterio": "6.4",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/lista_estagiarios",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "html",
+    "xls",
+    "csv",
+    "txt",
+    "xml",
+    "json"
+   ],
+   "filtros": 2,
+   "obs": "5 documentos com períodos de 2022 até 18/05/2026 a 17/05/2027; filtros busca e período"
+  },
+  {
+   "criterio": "6.5",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/mp/id=4",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "html",
+    "xls",
+    "csv",
+    "txt",
+    "xml",
+    "json"
+   ],
+   "filtros": 2,
+   "obs": "Ao menos 11 linhas por ano e empresa; cada uma abre PDF com nome, lotação, função, empresa e CNPJ; mais recente 11/05/2026"
+  },
+  {
+   "criterio": "6.6",
+   "url": "https://goiania.nucleogov.com.br/cidadao/concursos_selecoes/selecoes",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": null,
+   "anos": [
+    2023,
+    2024,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 5,
+   "obs": "Seleções PSS 001/2023, 002/2023, 001/2024 e 001/2026 com editais em PDF; concursos com declarações de inexistência 2021 a 2025 e o Concurso 001/2020 em andamento sem edital anexado"
+  },
+  {
+   "criterio": "6.7",
+   "url": "https://goiania.nucleogov.com.br/cidadao/concursos_selecoes/selecoes",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": null,
+   "anos": [
+    2023,
+    2024,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 5,
+   "obs": "PSS 001/2026 com 20 anexos (convocações, resultado, homologação); 001/2023 com homologação e resultado; Concurso 001/2020 sem atos; 2025 e 2022 com declaração de inexistência"
+  },
+  {
+   "criterio": "8.1",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/licitacoes/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-08",
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "xls",
+    "csv"
+   ],
+   "filtros": 6,
+   "obs": "Lista SISMP (www10) com número, modalidade, órgão e situação; filtro de ano 2013 a 2029; 2026 com registros e pregões de 2023; 2024 e 2025 não conferidos um a um; NucleoGov licitações mostra Nenhum resultado. Conferido de novo: linhas em 2024 e 2025 (ex.: PE 3/2024, PE 4/2025)."
+  },
+  {
+   "criterio": "8.2",
+   "url": "https://www10.goiania.go.gov.br/SISMPWebBlocks/ListaLicitacoesAndamentos.aspx?LicitacaoId=17928",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-08",
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 6,
+   "obs": "Cada licitação abre página de andamentos com o edital em PDF (ex. PE 1/2023 SEMAD); 2024 e 2025 não filtrados um a um. Conferido de novo: edital em PDF no PE 3/2024 e no PE 4/2025."
+  },
+  {
+   "criterio": "8.3",
+   "url": "https://www10.goiania.go.gov.br/SISMPWebBlocks/ListaLicitacoesAndamentos.aspx?LicitacaoId=17928",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-08",
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 6,
+   "obs": "Fase externa completa (edital, ata, resultado, adjudicação, homologação); fase interna (ETP, TR, pesquisa de preços) não vista no pregão aberto, só TR e parecer numa dispensa. Conferido de novo: licitações de 2024 e 2025 abrem o detalhe com documentos anexados."
+  },
+  {
+   "criterio": "8.4",
+   "url": "https://www10.goiania.go.gov.br/SISMPWebBlocks/ListaLicitacoesAndamentos.aspx?LicitacaoId=22014",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-08",
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 6,
+   "obs": "Dispensas e inexigibilidades na lista SISMP; ex. Dispensa GOIANIATUR 3/2026 com termo de referência, orçamento, parecer, empenho, nota fiscal e OP; NucleoGov dispensas mostra Nenhum resultado. Conferido de novo: dispensas 3/2024 e 1/2025 com TR, parecer, empenho, NF e OP em PDF."
+  },
+  {
+   "criterio": "8.5",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/atasregistropreco",
+   "encontrado": true,
+   "tem_dado": false,
+   "atualizado_em": "2026-12-07",
+   "atual": null,
+   "anos": [],
+   "formatos": [
+    "html",
+    "xls",
+    "csv",
+    "txt",
+    "xml",
+    "json"
+   ],
+   "filtros": 4,
+   "obs": "Atas de registro de preço mostram Nenhum resultado encontrado; há botão Declaração de Não Adesão SRP na página de licitações; busca no hub só achou notícias"
+  },
+  {
+   "criterio": "8.6",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/plano_anual_contratacoes",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2025,
+    2026
+   ],
+   "formatos": [
+    "html",
+    "xls",
+    "csv",
+    "txt",
+    "xml",
+    "json"
+   ],
+   "filtros": 1,
+   "obs": "2 PCAs: 2026 publicado 13/04/2026 e 2025 publicado 29/05/2025; nada para 2023 e 2024"
+  },
+  {
+   "criterio": "8.7",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/licitantes-contratados-sancionados-administrativamente/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-08",
+   "atual": true,
+   "anos": [
+    2023
+   ],
+   "formatos": [
+    "xls",
+    "csv"
+   ],
+   "filtros": 5,
+   "obs": "2 sancionados com sanção de 2023 a 2033; NucleoGov sanções traz declaração de inexistência 2020 a 17/11/2026, em conflito com o hub"
+  },
+  {
+   "criterio": "8.8",
+   "url": "https://sileg.goiania.go.gov.br/diario/index3.html?lc=1&lo=1",
+   "encontrado": false,
+   "tem_dado": false,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [],
+   "formatos": [],
+   "filtros": 0,
+   "obs": "Regulamento municipal da Lei 14.133 não achado: NucleoGov decretos vazio, Sileg sem decreto regulamentador, busca do hub sem resultado"
+  },
+  {
+   "criterio": "9.1",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/contratos/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "xls",
+    "csv",
+    "json"
+   ],
+   "filtros": 6,
+   "obs": "Lista Sicon com órgão, número, contratado, vigência e objeto, contratos e aditivos; firmatura 2023 com 3412 registros; filtro de período falhou ao testar 2025; NucleoGov contratos vazio. Conferido de novo: contratos de 2024 e de 2025 listados, com empenhos e pagamentos."
+  },
+  {
+   "criterio": "9.2",
+   "url": "https://www10.goiania.go.gov.br/SiconWebBlocks/ContratosPopUp.aspx?InIdContrato=30398",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 6,
+   "obs": "Ficha de cada contrato ou aditivo com Arquivos Anexados e a íntegra em PDF (ex. Contrato 2/2023 AMMA), além de empenhos e pagamentos. Conferido de novo: íntegra em PDF no AMMA 1/2024 e no AMMA 3/2025."
+  },
+  {
+   "criterio": "9.3",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/lista-de-fiscais-de-contrato/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "xls",
+    "csv",
+    "json"
+   ],
+   "filtros": 4,
+   "obs": "Lista de fiscais por mês e ano (filtro 2013 a 2026) com órgão e contratos; novembro 2026 com dezenas de fiscais; a página mostra Atualizado em 29/12/2026, data futura. Conferido de novo: fiscais em novembro de 2023, 2024 e 2025."
+  },
+  {
+   "criterio": "9.4",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/ordem-cronologica-de-pagamentos/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "xls",
+    "csv",
+    "json"
+   ],
+   "filtros": 5,
+   "obs": "Ordem cronológica com órgão, fonte, liquidação, pagamento, credor, empenho, OP, valor e coluna Justificativa (vazia nas linhas vistas); pagamentos de 07/12/2026; filtro de ano 2015 a 2026. Conferido de novo: pagamentos em dezembro de 2023, 2024 e 2025; justificativa vazia."
+  },
+  {
+   "criterio": "10.1",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/obras",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "html",
+    "csv",
+    "xls",
+    "txt",
+    "json",
+    "xml"
+   ],
+   "filtros": 3,
+   "obs": "Obras com objeto, início, término, valor, percentual executado e status; filtro de ano 2015 a 2026. Conferido de novo: filtro 2024 traz 13 obras em execução no ano."
+  },
+  {
+   "criterio": "10.2",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/obra/id=13",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-08-24",
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 3,
+   "obs": "Ficha da obra com planilha contratada inicial, contrato e aditivos (ex. Programa 500 KM Grupo 02, contrato 070/2023)"
+  },
+  {
+   "criterio": "10.3",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/obra/id=13",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-08-24",
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 3,
+   "obs": "Ficha com valor pago (60.047.134,46), percentual executado, etapas e boletins de medição mensais em PDF desde set 2023"
+  },
+  {
+   "criterio": "10.4",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/obras_paralisadas",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2023
+   ],
+   "formatos": [
+    "html",
+    "csv",
+    "xls",
+    "txt",
+    "json",
+    "xml"
+   ],
+   "filtros": 3,
+   "obs": "5 obras paralisadas iniciadas em 2023 com motivo, responsável e data prevista de reinício"
+  },
+  {
+   "criterio": "11.1",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/prestacao-de-contas-balanco-anual/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 2,
+   "obs": "Iframe www10 com Grupo Balanço Geral e Ano de 2011 a 2025; 2025 com 21 PDFs (sumário, nota explicativa, anexos 01 a 18); 2023 com cerca de 20 PDFs; 2024 no filtro e não aberto; balanços do NucleoGov mostra Nenhum resultado"
+  },
+  {
+   "criterio": "11.2",
+   "url": "https://www.goiania.go.gov.br/pagina-detalhe-transparencia/relatorio-de-gestao/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 2,
+   "obs": "Relatórios de Gestão de 2020 a 2025 em PDF; o de 2025 enviado em maio de 2026"
+  },
+  {
+   "criterio": "11.3",
+   "url": "https://www.goiania.go.gov.br/pagina-detalhe-transparencia/pareceres-previos-tcm/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": null,
+   "anos": [
+    2020,
+    2021,
+    2022
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 0,
+   "obs": "Pareceres prévios do TCM GO em PDF de 2015 a 2022 (o de 2022 enviado em junho de 2025); 2023, 2024 e 2025 aparecem Em Análise no TCM, só com link do processo"
+  },
+  {
+   "criterio": "11.4",
+   "url": "https://www.goiania.go.gov.br/pagina-detalhe-transparencia/apreciacao-das-contas-do-executivo-pelo-legislativo/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": false,
+   "anos": [],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 3,
+   "obs": "Decretos legislativos de julgamento só das contas de 2013 a 2017; 2018 a 2021 Em análise na Câmara; 2022 a 2025 Em análise no TCM, embora o parecer de 2022 já esteja publicado"
+  },
+  {
+   "criterio": "11.5",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/lei-de-responsabilidade-fiscal/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 2,
+   "obs": "Iframe www10 com Grupo RGF e Ano de 2010 a 2026; 2026 com 12 PDFs do 1º e 2º quadrimestres, então o último vencido está publicado; RGF do NucleoGov mostra Nenhum resultado"
+  },
+  {
+   "criterio": "11.6",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/lei-de-responsabilidade-fiscal/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 2,
+   "obs": "Mesmo iframe, Grupo RREO, Ano de 2010 a 2026; 2026 com os bimestres 1 a 5 e seus anexos; o 5º bimestre está publicado"
+  },
+  {
+   "criterio": "11.7",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/plano-estrategico/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 1,
+   "obs": "Plano Estratégico 2026 a 2029 e 2023 a 2025 no iframe NucleoGov; coluna Publicação vazia"
+  },
+  {
+   "criterio": "11.8",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/ppa-plano-plurianual/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-01-09",
+   "atual": true,
+   "anos": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 2,
+   "obs": "PPA 2026 a 2029 (Lei 11.510 de 22/10/2025, anexos I a IV, alteração pela Lei 11.590 de 09/01/2026) e PPA 2022 a 2025 (Lei 10.683 de 30/09/2021, anexos I a VI)"
+  },
+  {
+   "criterio": "11.9",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/ppa-plano-plurianual/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-01-09",
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 2,
+   "obs": "LDO com anos de 2004 a 2027 no filtro; LDO 2026 é a Lei 11.589 de 09/01/2026 com anexos de riscos, metas fiscais e prioridades; 2023 a 2025 e 2027 no filtro e não abertos"
+  },
+  {
+   "criterio": "11.10",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/ppa-plano-plurianual/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-01-09",
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf",
+    "xls"
+   ],
+   "filtros": 2,
+   "obs": "LOA de 2013 a 2026 no filtro; LOA 2026 é a Lei 11.590 de 09/01/2026 com anexos, PL 614/2025 e planilhas xls; LOA 2023 é a Lei 10.892 de 05/01/2023 com anexos e xls"
+  },
+  {
+   "criterio": "12.1",
+   "url": "https://www.goiania.go.gov.br/ouvidoria-e-sic/servico-informacao-cidadao/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [],
+   "formatos": [],
+   "filtros": 0,
+   "obs": "Página própria do SIC na Ouvidoria Geral, com autoridade responsável e links do relatório e das informações classificadas"
+  },
+  {
+   "criterio": "12.2",
+   "url": "https://www.goiania.go.gov.br/ouvidoria-e-sic/servico-informacao-cidadao/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [],
+   "formatos": [],
+   "filtros": 0,
+   "obs": "SIC físico na Av. do Cerrado 999, Bloco C, Park Lozandes, com telefone e horário de segunda a sexta, 8h às 17h"
+  },
+  {
+   "criterio": "12.3",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/solicitar-informacao-sic/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [],
+   "formatos": [],
+   "filtros": 0,
+   "obs": "Formulário e-SIC do NucleoGov em 3 etapas e página para acompanhar a solicitação; nada foi enviado"
+  },
+  {
+   "criterio": "12.4",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/solicitar-informacao-sic/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [],
+   "formatos": [],
+   "filtros": 0,
+   "obs": "Na etapa 1 só a descrição é obrigatória; a etapa de identificação não foi aberta para nada ser enviado, então os dados pessoais exigidos não foram vistos"
+  },
+  {
+   "criterio": "12.5",
+   "url": "https://www.goiania.go.gov.br/ouvidoria-e-sic/servico-informacao-cidadao/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [],
+   "formatos": [
+    "html"
+   ],
+   "filtros": 0,
+   "obs": "Lei Municipal 9.262 de 22/05/2013, com link para o texto no sileg"
+  },
+  {
+   "criterio": "12.6",
+   "url": "https://www.goiania.go.gov.br/ouvidoria-e-sic/servico-informacao-cidadao/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [],
+   "formatos": [],
+   "filtros": 0,
+   "obs": "Resposta em 20 dias prorrogáveis por 10 e recurso em 10 dias, pela Lei 9.262/2013"
+  },
+  {
+   "criterio": "12.7",
+   "url": "https://goiania.nucleogov.com.br/informacao/sic_relatorio",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-08",
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "html",
+    "csv",
+    "xls",
+    "txt",
+    "json",
+    "xml"
+   ],
+   "filtros": 4,
+   "obs": "Relatório gerado em 08/12/2026; em 2026, 1445 solicitações, 72 fora do prazo e 483 indeferidos; anos de 2016 a 2026"
+  },
+  {
+   "criterio": "12.8",
+   "url": "https://goiania.nucleogov.com.br/ouvidoria/infoclassificadas",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [],
+   "filtros": 2,
+   "obs": "Declaração de inexistência de informações classificadas de 01/01/2022 a 08/12/2026"
+  },
+  {
+   "criterio": "12.9",
+   "url": "https://goiania.nucleogov.com.br/ouvidoria/infodesclassificadas",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": true,
+   "anos": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [],
+   "filtros": 2,
+   "obs": "Declaração de inexistência de informações desclassificadas de 01/01/2022 a 08/12/2026"
+  },
+  {
+   "criterio": "18.1",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/plano_municipal_saude",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-02-03",
+   "atual": true,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 2,
+   "obs": "PMS 2026 a 2029 publicado em 03/02/2026, PMS 2022 a 2025 e PMS 2018 a 2021"
+  },
+  {
+   "criterio": "18.2",
+   "url": "https://saude.goiania.go.gov.br/escalas-de-profissional/escala-medica-de-urgencia-4/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": null,
+   "atual": true,
+   "anos": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "formatos": [],
+   "filtros": 1,
+   "obs": "Escala mensal médica de urgência 2026, competência dezembro, com 14 escalas; a tela do NucleoGov está defasada, só julho de 2023"
+  },
+  {
+   "criterio": "18.3",
+   "url": "https://servicos.goiania.go.gov.br/ControleExames/FilaSite",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-08",
+   "atual": true,
+   "anos": [
+    2026
+   ],
+   "formatos": [],
+   "filtros": 2,
+   "obs": "Fila de exames atualizada em 08/12/2026, 24 filas, com posição, pedido e data, e link de critérios de prioridade; consultas e cirurgias em outra página não aberta; o NucleoGov declara inexistência, em contradição"
+  },
+  {
+   "criterio": "18.4",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/lista-de-medicamentos-fornecidos-pelo-sus/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-07",
+   "atual": null,
+   "anos": [
+    2024
+   ],
+   "formatos": [],
+   "filtros": 2,
+   "obs": "Lista REMUME com 1 documento publicado em 06/12/2024; sem texto sobre como obter os medicamentos"
+  },
+  {
+   "criterio": "18.5",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/estoque_medicamentos_farmacias",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-12-08",
+   "atual": true,
+   "anos": [
+    2026
+   ],
+   "formatos": [],
+   "filtros": 3,
+   "obs": "Leva à consulta em tempo real do Celk; busca por dipirona trouxe 3 itens com saldo 0 e sem saldo por unidade de saúde"
+  },
+  {
+   "criterio": "18.6",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/conselho_saude",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-04-08",
+   "atual": null,
+   "anos": [
+    2025,
+    2026
+   ],
+   "formatos": [],
+   "filtros": 4,
+   "obs": "Contatos, horário, mais de 30 membros e competências; sem data do mandato; atas até 08/04/2026, última ordinária de 17/12/2025"
+  },
+  {
+   "criterio": "19.1",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/plano_municipal_educacao",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2015-06-24",
+   "atual": false,
+   "anos": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "formatos": [],
+   "filtros": 2,
+   "obs": "Só o PME 2015 a 2025 publicado em 24/06/2015; vigência acabou, sem plano novo nem relatório de resultados recente"
+  },
+  {
+   "criterio": "19.2",
+   "url": "https://www.goiania.go.gov.br/lista-de-espera-em-creches/",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-11-30",
+   "atual": true,
+   "anos": [
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 0,
+   "obs": "Critérios pela Portaria SME 549/2023 e PDFs da fila de espera e vagas de 30/11/2026; sem série anterior nem busca"
+  },
+  {
+   "criterio": "19.3",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/conselho_fundeb",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-03-27",
+   "atual": true,
+   "anos": [
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 4,
+   "obs": "Contatos, horário, membros eleitos e indicados de 2023 a 2026, decreto e competências; só 2 atas de 2026 (29/01 e 27/03)"
+  },
+  {
+   "criterio": "19.4",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/conselho_assistencia_social",
+   "encontrado": true,
+   "tem_dado": true,
+   "atualizado_em": "2026-03-26",
+   "atual": null,
+   "anos": [
+    2026
+   ],
+   "formatos": [
+    "pdf"
+   ],
+   "filtros": 4,
+   "obs": "Contatos, horário, membros, Lei 9.009/2010 e regimento; só 2 atas extraordinárias de 2026; sem data do mandato"
+  }
+ ]
+}
