@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-07T13:01:51+00:00",
+ "rodada": "2026-12-08T13:06:17+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -83,7 +83,7 @@
    "falhas": 0,
    "tentativas": 355,
    "http_429": 0,
-   "segundos": 405.6,
+   "segundos": 385.1,
    "erros": {}
   },
   {
@@ -188,70 +188,64 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 1904,
-   "ok": 1904,
+   "chamadas": 2022,
+   "ok": 2022,
    "falhas": 0,
-   "tentativas": 1993,
+   "tentativas": 2124,
    "http_429": 0,
-   "segundos": 42871.8,
+   "segundos": 47359.3,
    "erros": {}
   },
   {
    "motor": "pncp_arquivos",
    "nome": "Documentos dos contratos no PNCP (quem assina pela contratada)",
-   "chamadas": 3433,
-   "ok": 3380,
-   "falhas": 53,
-   "tentativas": 3433,
+   "chamadas": 4044,
+   "ok": 4044,
+   "falhas": 0,
+   "tentativas": 4044,
    "http_429": 0,
-   "segundos": 5125.5,
-   "erros": {
-    "HTTP 403": 44,
-    "RemoteDisconnected: Remote end closed connection without response": 9
-   }
+   "segundos": 6465.9,
+   "erros": {}
   },
   {
    "motor": "pncp_compras_arquivos",
    "nome": "Documentos das contratações no PNCP (edital, termo de referência, estudo técnico)",
-   "chamadas": 4102,
-   "ok": 3975,
-   "falhas": 127,
-   "tentativas": 4102,
+   "chamadas": 6197,
+   "ok": 6197,
+   "falhas": 0,
+   "tentativas": 6197,
    "http_429": 0,
-   "segundos": 3964.1,
-   "erros": {
-    "HTTP 403": 114,
-    "RemoteDisconnected: Remote end closed connection without response": 13
-   }
+   "segundos": 6411.6,
+   "erros": {}
   },
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 16508,
-   "ok": 16444,
+   "chamadas": 16829,
+   "ok": 16765,
    "falhas": 64,
-   "tentativas": 16599,
+   "tentativas": 16920,
    "http_429": 0,
-   "segundos": 86979.9,
+   "segundos": 87145.7,
    "erros": {
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-03T12:20:11.521105423-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-03T12:20:11.398984165-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-03T12:20:46.324802717-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-03T12:20:49.575875598-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-03T12:21:21.692846645-03:00\",\"status\":\"40": 1
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-08T11:23:42.291315317-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-08T11:23:44.346365556-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-08T11:24:15.667720881-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-08T11:24:09.179791609-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-08T11:24:38.427562617-03:00\",\"status\":\"40": 1
    }
   },
   {
    "motor": "qd",
    "nome": "Diário Oficial pelo Querido Diário",
-   "chamadas": 198,
-   "ok": 0,
-   "falhas": 198,
-   "tentativas": 36,
+   "chamadas": 190,
+   "ok": 4,
+   "falhas": 186,
+   "tentativas": 40,
    "http_429": 0,
-   "segundos": 734.9,
+   "segundos": 742.7,
    "erros": {
-    "não tentado: tempo do motor nesta rodada esgotado": 186,
+    "não tentado: tempo do motor nesta rodada esgotado": 174,
     "HTTP 503": 10,
     "TimeoutError: The read operation timed out": 1,
     "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 1
@@ -265,7 +259,7 @@
    "falhas": 0,
    "tentativas": 6,
    "http_429": 0,
-   "segundos": 2.3,
+   "segundos": 2.0,
    "erros": {}
   },
   {
@@ -300,7 +294,7 @@
    "falhas": 0,
    "tentativas": 72,
    "http_429": 0,
-   "segundos": 25.6,
+   "segundos": 25.4,
    "erros": {}
   },
   {
@@ -416,7 +410,7 @@
    "entregue": 27
   },
   "edicoes_diario": {
-   "querido_diario": 0,
+   "querido_diario": 23,
    "sileg": 730
   },
   "repasses_fnas": [
@@ -424,10 +418,10 @@
    26680069.8
   ],
   "repasses_fnas_arquivo": 0,
-  "contratacoes_pncp": 2772,
+  "contratacoes_pncp": 2774,
   "contratos_pncp": [
-   2272,
-   61
+   2273,
+   62
   ],
   "fontes": [
    25,
@@ -750,13 +744,13 @@
   },
   "2026-11": {
    "sileg": "✓",
-   "querido_diario": "✗",
+   "querido_diario": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-12": {
    "sileg": "·",
-   "querido_diario": "✗",
+   "querido_diario": "✓",
    "fnas": "·",
    "pncp": "✓"
   }
@@ -786,8 +780,8 @@
   {
    "tipo": "falha",
    "motor": "querido_diario",
-   "titulo": "O Querido Diário não respondeu em 36 de 36 meses",
-   "detalhe": "Meses: 2024-01 a 2026-12. Erro: HTTP 503.",
+   "titulo": "O Querido Diário não respondeu em 34 de 36 meses",
+   "detalhe": "Meses: 2024-01 a 2026-10. Erro: HTTP 503.",
    "proposta": "Conferir o endereço da API e manter a outra via como reserva."
   },
   {
@@ -800,7 +794,7 @@
   {
    "tipo": "melhoria",
    "motor": "qd",
-   "titulo": "As duas vias do Diário Oficial contam edições diferentes em 35 meses",
+   "titulo": "As duas vias do Diário Oficial contam edições diferentes em 36 meses",
    "detalhe": "Querido Diário × SILEG: 2024-01 (0 × 25); 2024-02 (0 × 20); 2024-03 (0 × 21); 2024-04 (0 × 25); 2024-05 (0 × 21); 2024-06 (0 × 21); 2024-07 (0 × 27); 2024-08 (0 × 22); 2024-09 (0 × 22); 2024-10 (0 × 22); 2024-11 (0 × 20); 2024-12 (0 × 20)…",
    "proposta": "Conferir edição a edição: a que falta numa via é lida pela outra, e a diferença persistente vira alerta de publicação incompleta."
   },

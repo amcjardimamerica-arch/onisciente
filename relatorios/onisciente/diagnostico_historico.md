@@ -1,6 +1,6 @@
 # Diagnóstico da coleta histórica (2024-01 a 2026-12)
 
-Rodada de 2026-12-07T13:01:51+00:00. Banco: `dados/onisciente/historico.db`.
+Rodada de 2026-12-08T13:06:17+00:00. Banco: `dados/onisciente/historico.db`.
 
 Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (ela respondeu e o dado não estava lá). As duas nunca se misturam.
 
@@ -11,7 +11,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Cadastro das empresas na Receita Federal (CNPJ e QSA) | 1355 | 1353 | 2 | 0 | 547.0 |
 | Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 3.0 |
 | Cota-parte do Estado (Secretaria da Economia de Goiás) | 6 | 6 | 0 | 0 | 41.6 |
-| Execução item a item no portal de Goiânia (TransWeb) | 355 | 355 | 0 | 0 | 405.6 |
+| Execução item a item no portal de Goiânia (TransWeb) | 355 | 355 | 0 | 0 | 385.1 |
 | Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 130.7 |
 | FNDE (liberações da educação) | 1231 | 1231 | 0 | 0 | 1027.2 |
 | Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 106.8 |
@@ -20,15 +20,15 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Impedimentos (CEPIM e inidôneos do TCU) | 5 | 2 | 3 | 0 | 4.1 |
 | ipca | 2 | 2 | 0 | 0 | 0.7 |
 | Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.5 |
-| Contratações (PNCP) | 1904 | 1904 | 0 | 0 | 42871.8 |
-| Documentos dos contratos no PNCP (quem assina pela contratada) | 3433 | 3380 | 53 | 0 | 5125.5 |
-| Documentos das contratações no PNCP (edital, termo de referência, estudo técnico) | 4102 | 3975 | 127 | 0 | 3964.1 |
-| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 16508 | 16444 | 64 | 0 | 86979.9 |
-| Diário Oficial pelo Querido Diário | 198 | 0 | 198 | 0 | 734.9 |
-| Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 2.3 |
+| Contratações (PNCP) | 2022 | 2022 | 0 | 0 | 47359.3 |
+| Documentos dos contratos no PNCP (quem assina pela contratada) | 4044 | 4044 | 0 | 0 | 6465.9 |
+| Documentos das contratações no PNCP (edital, termo de referência, estudo técnico) | 6197 | 6197 | 0 | 0 | 6411.6 |
+| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 16829 | 16765 | 64 | 0 | 87145.7 |
+| Diário Oficial pelo Querido Diário | 190 | 4 | 186 | 0 | 742.7 |
+| Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 2.0 |
 | SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 25.7 |
 | SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 1.1 |
-| Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 25.6 |
+| Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 25.4 |
 | Leis de Goiânia baixadas do SILEG | 47 | 47 | 0 | 0 | 30.7 |
 | Procura das leis não localizadas no SILEG | 15 | 15 | 0 | 0 | 9.4 |
 | Demonstrativo da educação (SIOPE) | 17 | 16 | 1 | 0 | 74.1 |
@@ -42,15 +42,15 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 ## O que entrou no banco
 
 - **SICONFI:** 41628 itens; períodos por situação: {"entregue": 27}.
-- **Diário Oficial:** edições somadas por via: {"querido_diario": 0, "sileg": 730}.
+- **Diário Oficial:** edições somadas por via: {"querido_diario": 23, "sileg": 730}.
 - **Repasses do FNAS:** 464 linhas, R$ 26.680.069,80.
-- **PNCP:** 2772 contratações e 2272 contratos de órgãos do Município (61 da pasta da assistência).
+- **PNCP:** 2774 contratações e 2273 contratos de órgãos do Município (62 da pasta da assistência).
 - **Endereços configurados:** 20 de 25 abriram.
 
 ## Onde o sistema falha
 
 1. **Repasses federais (FNAS): 1 de 4 chamadas falharam.** Erro mais comum: planilha do ano não publicada na página do FNAS (1 vezes). *Proposta:* Ver a tabela coletas do banco para os endereços exatos.
-2. **O Querido Diário não respondeu em 36 de 36 meses.** Meses: 2024-01 a 2026-12. Erro: HTTP 503. *Proposta:* Conferir o endereço da API e manter a outra via como reserva.
+2. **O Querido Diário não respondeu em 34 de 36 meses.** Meses: 2024-01 a 2026-10. Erro: HTTP 503. *Proposta:* Conferir o endereço da API e manter a outra via como reserva.
 3. **3 de 25 endereços configurados não abriram.** Painel de preenchimento de prestação de contas (HTTP 404); CNAS — Resoluções (Participa + Brasil) (TimeoutError: The read operation timed out); MDS — Índice de Gestão Descentralizada (HTTP 404) *Proposta:* Marcar cada um como morto em config/portais.yml com o substituto, ou corrigir o endereço.
 4. **O coletor antigo do PNCP consulta o Brasil inteiro.** cadeoqueijo/coleta_pncp.py tira os CNPJs do Município de dados/destinatarios_2026.json, que não tem nenhum; sem CNPJ, pede todos os contratos do país e filtra por “GOIANIA” só nas 20 primeiras páginas. Por isso recebeu 429 e achou zero contratos. *Proposta:* Usar os órgãos descobertos pela coleta histórica (código IBGE) e consultar por CNPJ, mês a mês.
 
@@ -65,7 +65,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 1. **O domínio educacao procura o anexo “RREO-Anexo 8”, que não veio do SICONFI.** Nenhum período coletado traz um anexo com esse número; a consulta volta vazia e a segunda via do piso fica sem dado. Provavelmente porque esse anexo nasce no SIOPE (educação, FNDE) e não chega à base de dados abertos do SICONFI (a conferir). *Proposta:* Ler o piso direto do SIOPE (educação, FNDE) e manter o SICONFI como conferência.
 2. **O domínio saude procura o anexo “RREO-Anexo 12”, que não veio do SICONFI.** Nenhum período coletado traz um anexo com esse número; a consulta volta vazia e a segunda via do piso fica sem dado. Provavelmente porque esse anexo nasce no SIOPS (saúde, Ministério da Saúde) e não chega à base de dados abertos do SICONFI (a conferir). *Proposta:* Ler o piso direto do SIOPS (saúde, Ministério da Saúde) e manter o SICONFI como conferência.
 3. **O índice do SILEG não tem edição em 1 meses.** Meses sem nenhuma edição: 2026-12. *Proposta:* Completar esses meses pela outra via do Diário Oficial.
-4. **As duas vias do Diário Oficial contam edições diferentes em 35 meses.** Querido Diário × SILEG: 2024-01 (0 × 25); 2024-02 (0 × 20); 2024-03 (0 × 21); 2024-04 (0 × 25); 2024-05 (0 × 21); 2024-06 (0 × 21); 2024-07 (0 × 27); 2024-08 (0 × 22); 2024-09 (0 × 22); 2024-10 (0 × 22); 2024-11 (0 × 20); 2024-12 (0 × 20)… *Proposta:* Conferir edição a edição: a que falta numa via é lida pela outra, e a diferença persistente vira alerta de publicação incompleta.
+4. **As duas vias do Diário Oficial contam edições diferentes em 36 meses.** Querido Diário × SILEG: 2024-01 (0 × 25); 2024-02 (0 × 20); 2024-03 (0 × 21); 2024-04 (0 × 25); 2024-05 (0 × 21); 2024-06 (0 × 21); 2024-07 (0 × 27); 2024-08 (0 × 22); 2024-09 (0 × 22); 2024-10 (0 × 22); 2024-11 (0 × 20); 2024-12 (0 × 20)… *Proposta:* Conferir edição a edição: a que falta numa via é lida pela outra, e a diferença persistente vira alerta de publicação incompleta.
 5. **Sem repasse federal registrado em 12 meses.** Meses sem nenhuma linha de repasse para o município: 2026-01 a 2026-12. *Proposta:* Para os meses do ano corrente, usar o Portal da Transparência da União (transferências) como segunda via enquanto a planilha anual não sai.
 6. **Matriz de saldos contábeis ainda não enviada: 2026-11.** O prazo (último dia do mês seguinte) ainda corre. *Proposta:* A coleta mensal confere de novo; passado o prazo, vira lacuna.
 7. **O Tesouro ainda não publicou 2026-11 a 2026-12.** A planilha mensal das transferências constitucionais sai depois do mês. *Proposta:* A coleta mensal confere de novo.
@@ -113,5 +113,5 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | 2026-08 | ✗ | ✓ | ✓ | ✓ |  | · | ✓ |
 | 2026-09 | ✗ | ✓ | ✓ |  |  | · | ✓ |
 | 2026-10 | ✗ | ✓ | ✓ |  |  | · | ✓ |
-| 2026-11 | ✗ | ✓ |  |  |  | · | ✓ |
-| 2026-12 | ✗ | · |  |  |  | · | ✓ |
+| 2026-11 | ✓ | ✓ |  |  |  | · | ✓ |
+| 2026-12 | ✓ | · |  |  |  | · | ✓ |
