@@ -11,6 +11,9 @@ regras = ["PISO-EDUCACAO", "FUNDEB-PROFISSIONAIS", "FUNDEB-SALDO"]
 recorte = ["12"]
 orgaos = ["EDUCACAO", "MANUTENCAO E DESENVOLVIMENTO DO ENSINO"]
 origem = "FNDE (salário-educação, alimentação e transporte escolar)"
+# O fundo federal que paga essa origem, lido na própria fonte (requisito 164): as liberações do FNDE às entidades
+# do próprio Município (liberacoes_fnde; o PDDE dos conselhos escolares e o que vai ao Estado ficam de fora).
+origem_na_fonte = "fnde"
 
 [siconfi]
 demonstrativo = "rreo"
@@ -28,3 +31,24 @@ captura = "dados/onisciente/capturas/ideb_goiania_*.json"
 rede = "Municipal"
 pendente = "vagas em creche"
 fonte_pendente = "Censo Escolar, INEP"
+
+# Requisito 106: as matrículas em creche da rede municipal, escola a escola, nos microdados do Censo Escolar (o Censo
+# publica matrícula, não vaga: é a medida pública mais perto das "vagas em creche" do plano). Coleta na agenda mensal
+# (onisciente-agenda-mensal.yml, motor indicadores). O mesmo servidor do INEP derrubou o robô na sondagem h_ideb de
+# 03/12/2026; se a coleta do GitHub cair de novo, o arquivo vem pelo Chrome da titular (captura).
+[[qualidade.coleta]]
+id = "creche_censo_escolar"
+indicador = "matrículas em creche na rede municipal"
+fonte = "Censo Escolar da Educação Básica, microdados (INEP)"
+cobre = "vagas em creche"
+unidade = "matrículas"
+enderecos = ["https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_{ano}.zip"]
+membro = 'microdados_ed_basica_\d{4}\.csv$'
+municipio = "CO_MUNICIPIO"
+chave = "CO_ENTIDADE"
+colunas = ["NO_ENTIDADE", "TP_DEPENDENCIA", "TP_SITUACAO_FUNCIONAMENTO"]
+valor = "QT_MAT_INF_CRE"
+filtro = { TP_DEPENDENCIA = "3" }      # 3 = rede municipal (dicionário de dados dos microdados)
+agregar = "soma"
+bloqueio = "o servidor do INEP derruba a conexão do robô e tem a cadeia de certificado incompleta"
+captura = "dados/onisciente/capturas/creche_goiania_*.json"

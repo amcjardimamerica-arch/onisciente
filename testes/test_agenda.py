@@ -479,3 +479,55 @@ def test_sqlite_atende_o_tamanho_e_a_consulta_de_referencia():
     assert len(linhas) > 1000
     assert segundos < 2.0, segundos
     assert "requisito 156" in (RAIZ / "docs" / "onisciente" / "decisoes.md").read_text(encoding="utf-8")
+
+
+# --- Requisito 122: o fogo de domingo compara com a série desde 2024-01 (09/12/2026) -------------------------
+
+def test_comparacao_com_a_serie_usa_so_o_escopo_e_nao_soma_ano_incompleto():
+    from onisciente import tempo
+    serie = {"2023-10": 9_999.0, "2023-12": 1.0}                                 # antes do escopo: não entra
+    serie.update({f"2024-{m:02d}": 100.0 for m in range(1, 13)})
+    serie.update({f"2025-{m:02d}": 120.0 for m in range(1, 13) if m != 3})      # 2025-03 não entregue
+    serie.update({"2026-01": 130.0, "2026-02": 130.0, "2026-03": 200.0})
+    c = tempo.comparar_com_serie(serie, "2026-03", "2024-01")
+    assert c["inicio"] == "2024-01" and c["meses"] == 26                         # 12 + 11 + 3, nada de 2023
+    assert [(x["mes"], x["valor"]) for x in c["mesmo_mes"]] == [("2025-03", None), ("2024-03", 100.0)]
+    assert c["mesmo_mes"][1]["variacao"] == pytest.approx(1.0)
+    assert c["maior"] == ("2026-02", 130.0) and c["menor"] == ("2024-01", 100.0) and c["fora_da_faixa"] == "acima"
+    assert c["posicao"] == 1 and c["acumulado"] == 460.0
+    assert [(x["ano"], x["valor"]) for x in c["acumulados"]] == [("2025", None), ("2024", 300.0)]   # 2025 sem março
+    assert tempo.comparar_com_serie(serie, "2023-10", "2024-01") is None
+
+
+@pytest.mark.skipif(not BANCO_REAL.exists(), reason="banco histórico ausente")
+def test_parecer_de_domingo_compara_a_competencia_com_a_serie_desde_2024():
+    """No banco real (matriz de saldos de 2024-01 a 2026-10): o parecer de outubro de 2026 traz o mês contra
+    outubro de 2025 e de 2024, a média, a faixa e a posição na série de 34 meses e os acumulados de janeiro a
+    outubro; o de novembro (matriz ainda no prazo) compara outubro e diz por quê."""
+    from onisciente.conferencias import banco, serie
+    from onisciente.fiscal import Leitor
+    from onisciente.legal.mapa import carregar
+    from onisciente.parecer import html
+    mapa = carregar()
+    lt = Leitor(BANCO_REAL)
+    try:
+        q = serie.comparar_com_a_serie(banco.Base(lt, date(2026, 10, 31), mapa))
+        de_novembro = serie.comparar_com_a_serie(banco.Base(lt, date(2026, 11, 30), mapa))
+        parte = serie.conferir(banco.Base(lt, date(2026, 10, 31), mapa))
+    finally:
+        lt.fechar()
+    assert q.secao == 4 and q.titulo == "Fogo de domingo: out/2026 contra a série desde jan/2024"
+    assert q.colunas[1:4] == ["out/2026", "out/2025", "out/2024"] and "Posição na série" in q.colunas
+    assert not any("2023" in c for c in q.colunas)
+    pago = next(x for x in q.linhas if x.rotulo == "Pago")
+    celula = dict(zip(q.colunas[1:], pago.valores))                  # a primeira coluna é o rótulo da linha
+    assert pago.valores[:3] == ["R$ 856.621.737,79", "R$ 743.470.321,34 (+15,2%)", "R$ 745.218.152,92 (+14,9%)"]
+    assert celula["Posição na série"] == "4º de 34"
+    assert celula["Acumulado jan a out/2026"] == "R$ 8.187.552.885,50"
+    assert celula["Acumulado jan a out/2025"] == "R$ 6.931.723.319,26 (+18,1%)"
+    assert pago.original and pago.original.sha256 and "me_referencia=10" in pago.original.url
+    assert de_novembro.titulo.startswith("Fogo de domingo: out/2026") and any(
+        "nov/2026 ainda não está no banco como entregue" in n for n in de_novembro.notas)
+    # A Máquina do tempo continua sendo o primeiro quadro; o fogo de domingo vem logo depois, no parecer.
+    assert [x.titulo[:17] for x in parte.quadros] == ["Máquina do tempo:", "Fogo de domingo: "]
+    assert "Fogo de domingo: out/2026" in html._quadro(q) and "R$ 856.621.737,79" in html._quadro(q)

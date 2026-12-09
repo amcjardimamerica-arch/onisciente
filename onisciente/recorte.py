@@ -138,6 +138,9 @@ REGRAS: tuple[Regra, ...] = (
           "emenda, favorecido ou plano de exercício anterior, sem pagamento que possa ter caído no escopo"),
     Regra("transferegov_planos_especiais", "ano < {ano}", "plano de ação de emenda especial de ano anterior"),
     Regra("transferegov_registros", "ano < {ano}", "registro do Transferegov de ano anterior"),
+    # Requisito 106: os indicadores de resultado dos planos (o motor já só guarda período de 2024 em diante).
+    Regra("indicadores_linhas", "ano < {ano}", "linha de indicador de resultado de plano de período anterior"),
+    Regra("indicadores_arquivos", "ano > 0 AND ano < {ano}", "arquivo de indicador de resultado de ano anterior"),
 )
 
 # O que fica, de propósito, com o porquê (a trava confere que toda tabela do banco está numa das listas).

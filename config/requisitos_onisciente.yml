@@ -68,13 +68,20 @@
 - id: 10
   bloco: Herança do Cadê o Queijo
   requisito: Trilhas Queijo, Rato, Gato, Mato e Fogo
-  situacao: parcial
-  evidencia: conferencias/heranca.py liga o Rato (alertas viram fichas VIN-RATO por coincidência de nome, nunca confirmadas)
+  situacao: cumprido
+  evidencia: 'conferencias/heranca.py liga o Rato (alertas viram fichas VIN-RATO por coincidência de nome, nunca confirmadas)
     e o Mato (precedentes por tema, como caso semelhante que inspira e não fundamenta) às fichas do panorama; quando o alerta
     A1 do Rato e o cruzamento sócio e servidor da conferência de empresas apontam a mesma pessoa, fica um único alerta citando
-    as duas fontes
-  falta: O arquivo de alertas do Rato está vazio no repositório (0 alertas); o Gato e o Fogo seguem como no Cadê o Queijo
-  trava: testes/test_conferencias_banco.py::test_alerta_a1_do_rato_e_cruzamento_de_empresas_viram_um_so
+    as duas fontes Em 09/12/2026 o Rato passou a rodar no banco da coleta (conferencias/heranca.rato_do_banco): quadro de
+    sócios da Receita das empresas contratadas pelo Município (PNCP), cruzado com a folha por servidor de Goiânia e com o
+    CEIS, o CNEP e o CEPIM; com os dados de 30/11/2026, 161 alertas (32 A1 mesmo nome, 82 A2 sobrenome raro em comum, 47 A3
+    mesma pessoa em várias empresas, 3 deles com empresa sancionada), em fichas VIN-RATO por coincidência de nome, nunca confirmadas,
+    com o original do quadro de sócios e da página da folha. O Gato confere a norma de cada ficha no corpus normativo (a lei
+    e o artigo no texto publicado, com o sha256 do texto; em 2026-11, 1.200 de 1.221 fichas), e a norma fora do corpus vira
+    nota. O Fogo liga o julgamento dominical da competência às fichas que ele cita (06/12/2026, 12 fichas, pendente de modelo).
+    O Mato dá o caso semelhante e o Queijo são as conferências do panorama.'
+  falta: ''
+  trava: testes/test_heranca_trilhas.py::test_rato_no_banco_gera_os_tres_alertas_por_coincidencia_de_nome
 - id: 11
   bloco: Herança do Cadê o Queijo
   requisito: Custódia por sha256
@@ -308,10 +315,14 @@
   bloco: Selos
   requisito: Dica mostra a fonte e o clique abre o original
   situacao: parcial
-  evidencia: Todo número das telas é {v, f}; a dica mostra a fonte, a data da leitura e a impressão digital; o clique abre
+  evidencia: 'Todo número das telas é {v, f}; a dica mostra a fonte, a data da leitura e a impressão digital; o clique abre
     o endereço lido ou diz que o original não está guardado no banco; a cópia vai junto só quando a impressão digital bate
-  falta: As cópias dos originais só são publicadas com --brutos apontando para o artefato das respostas brutas da coleta,
-    que não foi lido nesta frente
+    Em 09/12/2026 o fluxo de publicação do painel passou a baixar os artefatos de respostas cruas mais recentes das agendas
+    e da coleta histórica (onisciente/brutos.py) e a montar o site com --brutos: a cópia da resposta vai junto, em originais/<sha256>,
+    só quando o sha256 dela bate com a impressão digital da fonte, e o clique abre a cópia, com o endereço lido guardado na
+    fonte (trava test_copia_do_original_vai_junto_so_quando_o_sha256_bate).'
+  falta: 'Falta a primeira publicação do painel com o novo fluxo: só ela mostra quantas fontes ganham a cópia guardada (o
+    download com o token do fluxo, a retenção de 14 dias dos artefatos e o limite de 600 MB por artefato decidem isso).'
   trava: testes/test_telas.py::test_todo_numero_tem_fonte_e_a_fonte_diz_onde_esta_o_original
 - id: 39
   bloco: Selos
@@ -862,10 +873,17 @@
   situacao: parcial
   evidencia: 'Qualidade do plano de cada pasta no último exercício fechado: aderência (1 menos a parte da dotação inicial
     refeita por créditos) e execução (liquidado sobre autorizado), nota de 0 a 100; o plano, a norma, o indicador setorial
-    e a fonte ficam no [qualidade] de cada dominios/*.toml.'
-  falta: O IDEB da rede municipal já entra no plano de Educação (6,6 nos anos iniciais e 5,4 nos finais em 2025, planilha
-    do INEP lida pelo Chrome da titular em 06/12/2026). Faltam os indicadores das outras pastas (cobertura da atenção
-    primária no e-Gestor, famílias do PAIF no RMA, SNIS) e as vagas em creche do Censo Escolar.
+    e a fonte ficam no [qualidade] de cada dominios/*.toml. Em 09/12/2026 os indicadores das outras pastas ganharam coleta
+    própria (motor indicadores na agenda mensal, [[qualidade.coleta]] de cada dominios/*.toml): matrículas em creche da rede
+    municipal nos microdados do Censo Escolar (TP_DEPENDENCIA 3), cobertura da atenção primária (relatórios públicos da APS
+    e e-Gestor AB), famílias em acompanhamento pelo PAIF no RMA do CRAS (campo A.1) e despesa do manejo de resíduos por habitante
+    no SINISA. Cada linha do Município fica como a fonte publicou (indicadores_linhas) e cada arquivo tentado com tamanho,
+    sha256 e nota (indicadores_arquivos); a captura do Chrome da titular entra no mesmo formato, e o parecer de uma data só
+    usa o que se leu até ela (trava test_motor_indicadores_grava_e_a_qualidade_le_so_o_que_se_leu_ate_a_data).'
+  falta: 'Nenhum valor desses indicadores coletado ainda: a primeira agenda mensal com o motor indicadores e a sondagem h_qualidade
+    mostram os formatos reais. O servidor do INEP derrubou o robô na sondagem h_ideb (a creche pode precisar do Chrome da
+    titular); a cobertura da APS sai em páginas de aplicação, sem arquivo conhecido; o endereço do RMA e o cabeçalho da planilha
+    do SINISA ainda não foram confirmados.'
   trava: testes/test_dominios.py::test_qualidade_do_plano_por_secretaria
 - id: 107
   bloco: Secretarias
@@ -992,10 +1010,15 @@
 - id: 122
   bloco: Máquina do tempo
   requisito: Fogo de domingo compara com a série
-  situacao: parcial
-  evidencia: A série do escopo está no banco desde 2024-01 (rodada serie e recorte); nada anterior a 2024 entra.
-  falta: A comparação da série no parecer de domingo é da Frente C ou do parecer; aqui só a coleta e o escopo.
-  trava: testes/test_agenda.py::test_serie_estende_para_tras_so_ate_o_comeco_do_escopo
+  situacao: cumprido
+  evidencia: 'A série do escopo está no banco desde 2024-01 (rodada serie e recorte); nada anterior a 2024 entra. Em 09/12/2026
+    o parecer de domingo ganhou na seção 4 o quadro ''Fogo de domingo: <mês> contra a série desde jan/2024'' (conferencias/serie.comparar_com_a_serie
+    e tempo.comparar_com_serie): empenhado, liquidado e pago do mês pela matriz de saldos contra o mesmo mês de cada ano anterior
+    do escopo, a média, a faixa e a posição na série, e o acumulado do ano contra o mesmo período (ano com mês faltando fica
+    sem valor). Nada anterior a 2024-01 entra. No banco real, out/2026 pago R$ 856.621.737,79: +15,2% sobre out/2025, +14,9%
+    sobre out/2024, 4º de 34 meses; acumulado de jan a out +18,1% sobre 2025.'
+  falta: ''
+  trava: testes/test_agenda.py::test_parecer_de_domingo_compara_a_competencia_com_a_serie_desde_2024
 - id: 123
   bloco: Ofícios e escada
   requisito: Ofício LAI com 2 pedidos e aviso do art. 32
@@ -1071,11 +1094,14 @@
     portal e pela matriz sempre; o parecer/html.py da Frente C já chama parecer_dominio.secao_execucao. Décima terceira rodada,
     banco real de 28/11/2026 (despesa_eventos com 155.879 eventos de 04/11/2024 a 26/11/2026; 24.101 empenhos, 62.207 liquidações,
     62.129 pagamentos, 7.442 anulações; 2.118 contratos do PNCP): as seis pastas têm as nove contas com credor, empenho, liquidação,
-    pagamento e as datas de cada evento.'
-  falta: 'A exportação do portal publica cada pagamento com o número da ordem, mas não o ato da ordem de pagamento em separado
-    (0 eventos de ordem em 155.879): a estação ordem de pagamento fica sem valor, nunca zero, e o parecer diz isso abaixo
-    da tabela. Fecha quando a ordem vier com valor e data próprios (o popup de pagamento tem a coluna da ordem; falta lê-la
-    como evento).'
+    pagamento e as datas de cada evento. Em 09/12/2026 a ordem de pagamento passou a ser lida como ato próprio no popup de
+    pagamento (goiania_transweb.ordens_do_popup e motor_ordens, consulta <consulta>:ordens), com o número, a data (Data OP)
+    e o valor (Valor OP) que o portal publica. Nas páginas reais do empenho 20262150000230001, 60 ordens somando R$ 568.623.082,36:
+    59 iguais aos pagamentos da exportação em número, data e valor, e uma de 27/05/2026 (R$ 303.082,36) paga por guia. A estação
+    só tem valor quando todo pagamento da saída tem a sua ordem lida; lida em parte, fica sem valor e o parecer diz quantas
+    foram lidas (trava test_ordem_de_pagamento_lida_do_popup_real_com_valor_e_data_vira_estacao).'
+  falta: 'A leitura das ordens no banco real depende da rodada com rede (onisciente-agenda-diaria.yml, motor execucao_goiania,
+    até 300 popups por rodada): até ela, o banco tem 0 ordens e a estação segue sem valor.'
   trava: testes/test_execucao.py::test_contas_uma_a_uma_com_credor_data_e_a_ordem_sem_valor
 - id: 133
   bloco: Parecer
@@ -1480,7 +1506,7 @@
 - id: 164
   bloco: Roteiro e portões
   requisito: 'Fase 4: integridade de Saúde e Educação medida'
-  situacao: parcial
+  situacao: cumprido
   evidencia: 'O FNDE está lido no formato real (id 147). O FNS lê as entidades reais de Goiânia (191 em 2025, 197 em 2024)
     e o valor pago ao Fundo Municipal de Saúde pelas respostas reais: as 40 ações de 2025 fecham com o total geral declarado,
     e as ordens trazem a ação, o mês do pagamento e o documento do SIAFI (id 146). O repasse do dia real também é lido. Na
@@ -1488,9 +1514,16 @@
     61659 fecham com o total dela ao sair a ordem rejeitada (2025OB016558, motivoRejeicao de cancelamento parcial), que fica
     fora do pago e de repasses_fns. Na sondagem 079a72d a página de 1000 veio inteira e as 40 ações de 2025 fecham uma a uma
     com as suas ordens (id 146, cumprido). Na coleta real 6c474b1, 2024, 2025 e 2026 fecharam pela consulta detalhada (526,
-    480 e 472 ordens fundo a fundo).'
-  falta: A ativação dos domínios pela Frente D2.; FNS e FNDE na origem (Frente D1).
-  trava: testes/test_coletores_federais_setima.py::test_fns_acoes_reais_do_fundo_fecham_com_o_total_geral
+    480 e 472 ordens fundo a fundo). Em 09/12/2026 Saúde e Educação, ativas desde a fase 4, passaram a medir a integridade
+    com a origem do dinheiro lida na fonte do fundo federal (origem_na_fonte fns e fnde; rio/secretarias.origem_da_secretaria):
+    o que o FNS pagou ao Fundo Municipal de Saúde e o que o FNDE liberou às entidades do Município, ao lado do SIAFI e da
+    matriz, bimestre a bimestre, na coerência do índice e em ficha ORIGEM no parecer. No banco de 09/12/2026, 2025: as 480
+    ordens do FNS somam R$ 904.049.064,80 líquidos contra R$ 942.569.174,96 na matriz (fontes 1600, 1601, 1604 e 1605) e R$
+    891.795.985,99 no SIAFI, os 6 bimestres em azul (o piso da enfermagem, R$ 42.359.368,31, fecha centavo a centavo com a
+    fonte 1605); as 68 liberações do FNDE à Prefeitura somam R$ 77.224.595,71, iguais à matriz, e o SIAFI não traz o FNDE
+    de dezembro, 4 de 6 bimestres verdes. A coerência de Educação em 2025 vai de 1,0 a 22/24 e a de Saúde a 18/24.'
+  falta: ''
+  trava: testes/test_dominios.py::test_origem_fns_e_fnde_medida_na_integridade_de_saude_e_educacao
 - id: 165
   bloco: Roteiro e portões
   requisito: 'Fase 5: cada contrato com item de catálogo comparado à mediana'

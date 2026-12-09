@@ -319,6 +319,10 @@ def execucao(con: sqlite3.Connection) -> dict:
     orgaos = orgaos_do_pncp(con)
     contratos = _contratos_por_credor(con)
     cnpj_de: dict[str, str] = {}
+    # A ordem de pagamento conta como o pagamento só no empenho que não tem pagamento lido; ao lado do
+    # pagamento (a ordem lida do popup de pagamento, requisito 132) ela é estação própria e não soma ao pago.
+    com_pagamento = {str(e or "").strip() for (e,) in con.execute(
+        "SELECT DISTINCT empenho FROM despesa_eventos WHERE tipo = 'pagamento'")}
     for ev in _linhas(con, "SELECT * FROM despesa_eventos ORDER BY data, empenho"):
         num = (ev.get("empenho") or "").strip()
         if not num:
@@ -336,6 +340,8 @@ def execucao(con: sqlite3.Connection) -> dict:
             "natureza": ev.get("elemento") or "", "valor": 0.0, "contrato": "", "eventos": [],
             "url": ev.get("url") or "", "lido_em": ev.get("coletado_em") or ""})
         estacao = _ESTACAO.get(ev.get("tipo") or "", ev.get("tipo") or "")
+        if ev.get("tipo") == "ordem_pagamento" and num in com_pagamento:
+            estacao = "ordem_pagamento"
         valor = float(ev.get("valor") or 0)
         if estacao == "empenho":
             e["valor"] += valor

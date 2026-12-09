@@ -22,3 +22,24 @@ plano = "Plano Municipal de Assistência Social"
 norma_do_plano = "Lei 8.742/1993, art. 30, III"
 indicador = "famílias acompanhadas pelo PAIF"
 fonte = "Registro Mensal de Atendimentos (RMA) do SUAS"
+
+# Requisito 106: a coleta do indicador (agenda mensal, onisciente-agenda-mensal.yml, motor indicadores). O RMA do
+# CRAS publica, por CRAS e mês, o total de famílias em acompanhamento pelo PAIF (campo A.1) e as famílias novas no
+# mês (A.2); o valor do ano é a soma dos CRAS do Município no último mês publicado. A coleta lê a página de download
+# da Vigilância Socioassistencial e os arquivos do RMA do CRAS que ela lista; as colunas se ajustam aqui quando a
+# sondagem h_qualidade mostrar o formato real. Sem a coleta, a tabela vem pelo Chrome da titular (captura).
+[[qualidade.coleta]]
+id = "paif_rma"
+indicador = "famílias em acompanhamento pelo PAIF"
+fonte = "Registro Mensal de Atendimentos (RMA) do SUAS, CRAS"
+principal = true
+unidade = "famílias"
+paginas = ["https://aplicacoes.mds.gov.br/snas/vigilancia/index2.php"]
+links = '(?i)rma.*cras.*\.(csv|xlsx|zip)(\?|$)'
+municipio = '(ibge.*|cod.*ibge.*|co_?ibge|municipio_?ibge)'
+chave = '(id_?cras|cod.*cras.*|nu_?cras|cras_?id|id)'
+periodo = '(mes.?ano|ano.?mes|anomes|mes_?referencia|competencia|referencia|mes)'
+colunas = ['(nome.*cras|cras_?nome|no_?cras)', "a2"]
+valor = "a1"
+agregar = "soma"
+captura = "dados/onisciente/capturas/paif_goiania_*.json"

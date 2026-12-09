@@ -2023,3 +2023,109 @@ def test_releitura_completa_rele_os_25_meses_e_depois_volta_ao_normal():
     # Cada mês com leitura inteira depois da marca: a rodada seguinte volta a reler só os recentes.
     assert len(G.meses_a_ler(con, LISTA.id, meses, releitura=12, faltantes_primeiro=True,
                              desde=G.releitura_completa_desde(con))) == 12
+
+
+# --- Requisito 132: a ordem de pagamento como ato próprio, com valor e data (09/12/2026) ---------------------
+# A exportação publica cada pagamento com o número da ordem, mas não o valor nem a data da ordem; o popup de
+# pagamento publica as duas colunas ("Data OP" e "Valor OP"). Com as páginas 1 e 2 reais do popup do empenho
+# 20262150000230001 e as linhas reais da exportação desse empenho: 60 ordens, 59 delas com o pagamento da
+# exportação (mesmo número, mesma data, mesmo valor) e uma ordem de 27/05/2026 (R$ 303.082,36) paga por guia,
+# sem valor pago, que a exportação não traz.
+
+def _banco_com_a_exportacao_real():
+    from onisciente import historico
+    con = sqlite3.connect(":memory:")
+    con.executescript(historico.ESQUEMA)
+    G.criar_tabelas(con)
+    G.gravar(con, [{**e, "consulta": LISTA.id} for e in _exportacao_real()], coletado_em="2026-11-28")
+    con.commit()
+    return con
+
+
+def test_ordem_de_pagamento_lida_do_popup_real_com_valor_e_data_vira_estacao():
+    from onisciente.rio import parecer_dominio as PD
+    from onisciente.telas import entradas as E
+    cfg = LISTA.popups["pagamento"]
+    # O popup real de novembro (empenho EMP1): cada linha dá a ordem com o número, a data e o valor da ordem.
+    ordens = G.ordens_do_popup(_f("pagamento_popup_real.html"), "pagamento", cfg["colunas"], {"empenho": EMP1})
+    assert [(e["tipo"], e["ordem"], e["data"], e["valor"]) for e in ordens] == [
+        ("ordem_pagamento", "202611010023100110001", "2026-11-24", 735_537.30),
+        ("ordem_pagamento", "202611010023100110002", "2026-11-24", 435_339.76)]
+    # O motor lê as ordens dos empenhos pagos que o banco ainda não tem como ato próprio (as duas páginas reais).
+    con = _banco_com_a_exportacao_real()
+    assert [d["empenho"] for d in G.empenhos_sem_ordem(con, LISTA.id)] == [_EMP_REAL]
+    ctx = _Ctx(_Banco(con), ["2026-11"], date(2026, 11, 28), LeitorDosPopupsReais())
+    assert G.motor_ordens(ctx, PORTAL) == {"empenhos": 1, "ordens": 60, "em_parte": 0, "falhas": 0}
+    gravadas = con.execute("select ordem, data, valor, consulta from despesa_eventos where tipo = 'ordem_pagamento' "
+                           "order by ordem").fetchall()
+    assert len(gravadas) == 60 and {c for *_x, c in gravadas} == {"despesas_favorecido:ordens"}
+    assert gravadas[0][:3] == ("202621500002300010001", "2026-01-28", 1_775_733.58)
+    assert ("202621500002300010020", "2026-05-27", 303_082.36) in [g[:3] for g in gravadas]   # paga por guia
+    assert round(sum(v for _o, _d, v, _c in gravadas), 2) == 568_623_082.36
+    pagos = dict(con.execute("select ordem, data from despesa_eventos where tipo = 'pagamento'").fetchall())
+    assert all(pagos[o] == d for o, d, _v, _c in gravadas if o in pagos) and len(pagos) == 59
+    assert con.execute("select situacao, linhas, paginas from despesa_consultas where consulta = ?",
+                       ("despesas_favorecido:ordens",)).fetchall() == [("ordens", 60, 1)]
+    # Lida, a ordem não é pedida de novo; a releitura da exportação do mês não apaga as ordens.
+    ctx.ler_falso = LeitorDosPopupsReais()
+    assert G.motor_ordens(ctx, PORTAL)["empenhos"] == 0 and ctx.ler_falso.pedidos == []
+    G.substituir_empenhos(con, [{**e, "consulta": LISTA.id} for e in _exportacao_real()], LISTA.id)
+    assert con.execute("select count(*) from despesa_eventos where tipo = 'ordem_pagamento'").fetchone()[0] == 60
+    # A estação "ordem de pagamento" das contas uma a uma tem valor, e cada ordem tem a data na cronologia.
+    [linha] = X.contas_item_a_item(X.ler_eventos(con))
+    assert linha["estacoes"]["ordem_pagamento"] == 568_623_082.36
+    assert linha["estacoes"]["pagamento"] == 568_320_000.00
+    assert linha["ordens"] == {"lidas": 60, "pagamentos": 59, "cobertos": 59, "valor_lido": 568_623_082.36,
+                               "completa": True}
+    passos = [(c["data"], c["estacao"], c["valor"]) for c in linha["cronologia"]]
+    assert ("2026-01-28", "ordem_pagamento", 1_775_733.58) in passos and ("2026-05-27", "ordem_pagamento",
+                                                                          303_082.36) in passos
+
+    class Ex:
+        rotulo = "Pasta"
+        inicial = None
+        origem = None
+        notas = []
+        por_fonte = []
+        valores = {k: type("V", (), {"certificacao": type("C", (), {"vias": [], "divergencia": False})(),
+                                     "selo": None})() for k in ("autorizado", "empenhado", "liquidado", "pago")}
+    html = PD.secao_execucao(Ex, {"item_a_item": [linha], "matriz": [], "falta": ""}, None)
+    assert "R$ 568.623.082,36" in html and "não o ato da ordem de pagamento em separado" not in html
+    # Na tela do empenho a ordem lida ao lado do pagamento é estação própria: o pago não conta duas vezes.
+    [emp] = E.execucao(con)["empenhos"]
+    soma = lambda st: round(sum(x["valor"] for x in emp["eventos"] if x["estacao"] == st), 2)   # noqa: E731
+    assert soma("pagamento") == 568_320_000.00 and soma("ordem_pagamento") == 568_623_082.36
+
+
+def test_ordem_lida_em_parte_nao_vira_valor_da_estacao_e_o_parecer_diz_quanto_leu():
+    """A página 2 do popup não abriu: as 50 ordens da página 1 ficam gravadas, a estação fica sem valor (a soma de
+    parte pareceria a ordem inteira), o parecer diz quantas foram lidas e o empenho volta na rodada seguinte."""
+    from onisciente.rio import parecer_dominio as PD
+
+    class SoAPrimeira(LeitorDosPopupsReais):
+        def __call__(self, url, formulario=None, cabecalhos=None):
+            if formulario is not None:
+                self.pedidos.append((url, formulario, cabecalhos))
+                return Leitura(False, url, b"", erro="HTTP 500", http=500)
+            return super().__call__(url, formulario, cabecalhos)
+
+    con = _banco_com_a_exportacao_real()
+    ctx = _Ctx(_Banco(con), ["2026-11"], date(2026, 11, 28), SoAPrimeira())
+    assert G.motor_ordens(ctx, PORTAL) == {"empenhos": 1, "ordens": 50, "em_parte": 1, "falhas": 0}
+    [(situacao, nota)] = con.execute("select situacao, erro from despesa_consultas").fetchall()
+    assert situacao == "ordens_em_parte" and "página 2 do popup: HTTP 500" in nota
+    [linha] = X.contas_item_a_item(X.ler_eventos(con))
+    assert linha["estacoes"]["ordem_pagamento"] is None
+    assert linha["ordens"]["lidas"] == 50 and linha["ordens"]["cobertos"] == 49 and not linha["ordens"]["completa"]
+    assert [d["empenho"] for d in G.empenhos_sem_ordem(con, LISTA.id)] == [_EMP_REAL]
+
+    class Ex:
+        rotulo = "Pasta"
+        inicial = None
+        origem = None
+        notas = []
+        por_fonte = []
+        valores = {k: type("V", (), {"certificacao": type("C", (), {"vias": [], "divergencia": False})(),
+                                     "selo": None})() for k in ("autorizado", "empenhado", "liquidado", "pago")}
+    html = PD.secao_execucao(Ex, {"item_a_item": [linha], "matriz": [], "falta": ""}, None)
+    assert "para 49 de 59 pagamento(s)" in html and "sem valor" in html

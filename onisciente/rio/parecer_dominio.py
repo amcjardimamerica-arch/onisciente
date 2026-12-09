@@ -108,6 +108,9 @@ def secao_execucao(ex: S.ExecucaoSecretaria, contas: dict, q: S.QualidadeDoPlano
                      f'<td class="num">{_moeda(f["empenhado"])}</td><td class="num">{_moeda(f["pago"])}</td></tr>'
                      for f in ex.por_fonte[:12]) + "</table></div>")
 
+    if getattr(ex, "origem", None) is not None:
+        s.append(secao_origem(ex.origem))
+
     s.append("<h3>As nove maiores saídas, com as quatro estações legais</h3>")
     item = contas.get("item_a_item") or []
     saidas = item or contas.get("matriz") or []
@@ -129,6 +132,15 @@ def secao_execucao(ex: S.ExecucaoSecretaria, contas: dict, q: S.QualidadeDoPlano
         elif any(x["estacoes"].get("ordem_pagamento") is None for x in item):
             s.append('<p class="omitido">A exportação do portal publica cada pagamento com o número da ordem, '
                      "mas não o ato da ordem de pagamento em separado: a coluna fica sem valor, não zero.</p>")
+            # A ordem com valor e data próprios vem do popup de pagamento; lida para parte dos pagamentos da
+            # saída, a soma de parte não vai à coluna, e a linha diz quanto foi lido.
+            for x in item:
+                o = x.get("ordens") or {}
+                if x["estacoes"].get("ordem_pagamento") is None and o.get("lidas"):
+                    s.append(f'<p class="omitido">{escape(str(x["saida"]))}: ordem de pagamento lida no popup '
+                             f"de pagamento para {o.get('cobertos', 0)} de {o.get('pagamentos', 0)} pagamento(s) "
+                             f"({_moeda(o.get('valor_lido'))} em ordens lidas, com a data de cada uma na "
+                             "cronologia); a coluna fica sem valor até a leitura cobrir todos.</p>")
         s.append("<h3>A cronologia</h3>")
         for x in saidas:
             if item:
@@ -161,8 +173,37 @@ def secao_execucao(ex: S.ExecucaoSecretaria, contas: dict, q: S.QualidadeDoPlano
                 for etapa, v in q.serie_indicador.items())
             s.append(f'<p class="sub">{escape(q.indicador)} · {escape(q.fonte_indicador)}</p>')
             s.append(f'<div class="tabela"><table><tr><th>Etapa</th>{cab}</tr>{linhas}</table></div>')
+        for c in q.coletados:              # requisito 106: os indicadores coletados além do principal
+            if c["indicador"] == q.indicador or not c["serie"]:
+                continue
+            anos = sorted({a for v in c["serie"].values() for a in v}, key=int)
+            cab = "".join(f"<th>{escape(a)}</th>" for a in anos)
+            linhas = "".join(f"<tr><td>{escape(nome[:1].upper() + nome[1:])}</td>"
+                             + "".join(f'<td class="num">{escape(str(v.get(a, "-")))}</td>' for a in anos) + "</tr>"
+                             for nome, v in c["serie"].items())
+            s.append(f'<p class="sub">{escape(c["indicador"])} ({escape(c["unidade"])}) · {escape(c["fonte"])}</p>')
+            s.append(f'<div class="tabela"><table><tr><th>Indicador</th>{cab}</tr>{linhas}</table></div>')
         if q.motivo_indicador:
             s.append(f'<p class="omitido">{escape(q.motivo_indicador[:1].upper() + q.motivo_indicador[1:])}.</p>')
+    return "\n".join(s)
+
+
+def secao_origem(o: S.OrigemDaSecretaria) -> str:
+    """Requisito 164: a origem do dinheiro da pasta, nas três vias, e os meses que não fecham."""
+    s = [f"<h3>A origem do dinheiro da pasta: {escape(o.nome)}</h3>",
+         f'<p class="sub">{escape(o.norma)} · {escape(o.meses[0])} a {escape(o.meses[-1])} · {o.linhas} linhas do '
+         f"{escape(o.fundo)} lidas na fonte</p>"]
+    linhas = "".join(f'<tr><td>{escape(v.fonte)}</td><td class="num">{_moeda(v.valor)}</td></tr>'
+                     for v in o.certificacao.vias)
+    resultado = "divergem" if o.certificacao.divergencia else "iguais" if len(o.certificacao.vias) >= 2 else "uma via"
+    s.append(f'<div class="tabela"><table><tr><th>{_selo(o.selo)}Via</th><th>No período</th></tr>{linhas}'
+             f"<tr><td>Resultado</td><td>{resultado}</td></tr></table></div>")
+    if o.bimestres:
+        verdes = sum(1 for b in o.bimestres if b["selo"] == Selo.VERDE.value)
+        s.append(f'<p class="sub">{verdes} de {len(o.bimestres)} bimestres acumulados com as vias iguais: entram na '
+                 "coerência da integridade da pasta.</p>")
+    for d in o.detalhe[:12]:
+        s.append(f'<p class="omitido">{escape(d)}</p>')
     return "\n".join(s)
 
 
@@ -200,6 +241,28 @@ def _fichas_de_vias(ex: S.ExecucaoSecretaria, competencia: str) -> list[Ficha]:
     return out
 
 
+def _fichas_da_origem(ex: S.ExecucaoSecretaria, competencia: str) -> list[Ficha]:
+    """Requisito 164: a origem do dinheiro da pasta que não fecha entre o fundo federal, o SIAFI e a matriz."""
+    o = ex.origem
+    if o is None or not o.certificacao.divergencia:
+        return []
+    vias = "; ".join(f"{x.fonte}: {_moeda(x.valor)}" for x in o.certificacao.vias)
+    meses = " ".join(o.detalhe[:6])
+    return [emitir(
+        codigo=f"ORIGEM-{ex.dominio.id.upper()}-{competencia}", familia=Familia.RIO,
+        titulo=f"{ex.dominio.nome}: a origem do dinheiro ({o.fundo}) não fecha com o registro do Município",
+        gravidade="alta",
+        como_deveria=(f"O que o {o.fundo} pagou ao Município, o que o SIAFI mostra e o que o Município registrou nas "
+                      "fontes que vinculam o recurso dizem o mesmo valor no exercício."),
+        norma=o.norma,
+        como_esta=(f"Indício, não acusação. {o.nome}, {o.meses[0]} a {o.meses[-1]} ({len(o.meses)} meses, "
+                   f"{o.linhas} linhas do {o.fundo}). {vias}." + (f" Meses que não fecham: {meses}" if meses else "")),
+        niveis=[Nivel.B, Nivel.B],
+        providencia=(f"Pedir ao Município a conciliação, mês a mês, entre o extrato da conta que recebe o {o.fundo} e "
+                     "a receita registrada na matriz de saldos contábeis."),
+        competencia=competencia)]
+
+
 def montar(alvo: Alvo, dominio: Dominio, banco: Path | str, ate: date, *, mapa=None,
            conferencias=None, fiscal=None) -> ParecerDominio | None:
     """O parecer da pasta no último bimestre entregue até ``ate``; None sem RREO entregue."""
@@ -220,8 +283,10 @@ def montar(alvo: Alvo, dominio: Dominio, banco: Path | str, ate: date, *, mapa=N
         eventos = ler_eventos(con)
         cobertura, vinculo = S.trilha_da_secretaria(conf.percursos, eventos, dominio, exercicio=exercicio,
                                                      ate_mes=2 * bimestre)
+        # Requisito 164: a origem do dinheiro da pasta (FNS ou FNDE) lida na fonte do fundo entra na coerência.
+        ex.origem = S.origem_da_secretaria(con, dominio, exercicio, bimestre)
         integ = S.integridade_da_secretaria(con, dominio, exercicio, bimestre, ate,
-                                            cobertura=cobertura, vinculo=vinculo)
+                                            cobertura=cobertura, vinculo=vinculo, origem=ex.origem)
         contas = S.contas_uma_a_uma(con, dominio, exercicio, 2 * bimestre)
         qualidade = S.qualidade_do_plano(con, dominio, ate)
         ex.pago_com_vinculo = None if vinculo is None or ex.v("pago") is None else vinculo * ex.v("pago")
@@ -235,6 +300,7 @@ def montar(alvo: Alvo, dominio: Dominio, banco: Path | str, ate: date, *, mapa=N
     for m in medidas:
         fichas += fichas_da_medida(m, competencia=competencia, ente=f"{alvo.nome}, {dominio.nome}")
     fichas += _fichas_de_vias(ex, competencia)
+    fichas += _fichas_da_origem(ex, competencia)
     fichas += [ficha_execucao(a, competencia) for a in conf.da_competencia(competencia)
                if S.achado_da_secretaria(a, dominio)]
     notas = [f"Secretaria recortada no orçamento por {', '.join(_recorte_legivel(dominio))}."]

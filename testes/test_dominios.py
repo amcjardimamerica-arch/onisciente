@@ -427,3 +427,256 @@ def test_panorama_da_pasta_leva_execucao_e_banco(fixture_anapolis):
     assert p.panorama.contas == p.contas and p.panorama.qualidade is p.qualidade
     html = p.html(hoje=date(2026, 3, 1))
     assert html.count("A execução da pasta") == 1 and P.AVISO_DA_SECAO_4 not in html
+
+
+# --- A origem do dinheiro de Saúde e Educação na fonte do fundo federal (164) ------------------------
+
+def test_entidade_do_municipio_no_fnde():
+    """Só o próprio Município entra na origem da Educação: a Prefeitura e a secretaria municipal, nunca o conselho
+    escolar (PDDE, que não passa pelo orçamento) nem a secretaria do Estado com sede na capital."""
+    assert S.entidade_do_municipio("PREF MUN DE GOIANIA")
+    assert S.entidade_do_municipio("SECRETARIA MUNICIPAL DE EDUCAÇÃO DE GOIÂNIA")
+    assert not S.entidade_do_municipio("SECRETARIA DE ESTADO DA EDUCACAO")
+    assert not S.entidade_do_municipio("CONSELHO ESCOLAR DA ESCOLA MUNICIPAL JARDIM CURITIBA")
+    assert not S.entidade_do_municipio("CONS ESCOLAR DA ESC MUNICIPAL ANA DAS NEVES DE FREITAS")
+    assert not S.entidade_do_municipio("CONSELO ESCOLAR OS PIONEIROS DA ESCOLA MUNICIPAL MARIA DA TE")
+
+
+@real
+def test_origem_fns_e_fnde_medida_na_integridade_de_saude_e_educacao():
+    """Requisito 164 (fase 4): Saúde e Educação medem a origem do dinheiro nas linhas reais do FNS (repasses_fns) e do
+    FNDE (liberacoes_fnde), ao lado do SIAFI e da matriz, e a origem entra na coerência da integridade da pasta.
+
+    Banco de 09/12/2026, exercício de 2025 fechado: as 480 ordens do FNS ao Fundo Municipal de Saúde somam
+    R$ 904.049.064,80 líquidos, e a matriz registra R$ 942.569.174,96 nas fontes 1600, 1601, 1604 e 1605; as 68
+    liberações do FNDE à Prefeitura somam R$ 77.224.595,71, o mesmo centavo da matriz, mas o SIAFI não traz o FNDE de
+    dezembro (R$ 72.616.751,18)."""
+    alvo = carregar_alvo()
+    con = S.abrir(BANCO)
+    try:
+        saude = S.origem_da_secretaria(con, alvo.dominios["saude"], 2025, 6)
+        assert saude.fundo == "FNS" and saude.nome == "SUS fundo a fundo" and saude.linhas == 480
+        vias = {v.fonte.split(",")[0]: v.valor for v in saude.certificacao.vias}
+        assert vias["FNS"] == 904_049_064.80 and vias["Matriz de saldos contábeis (o que o Município registrou em SUS "
+                                                       "fundo a fundo)"] == 942_569_174.96
+        assert saude.certificacao.divergencia and saude.selo is Selo.AZUL and len(saude.bimestres) == 6
+        assert saude.detalhe and all("Município" in d for d in saude.detalhe)
+
+        edu = S.origem_da_secretaria(con, alvo.dominios["educacao"], 2025, 6)
+        assert edu.fundo == "FNDE" and edu.linhas == 68
+        valores = [v.valor for v in edu.certificacao.vias]
+        assert valores == [77_224_595.71, 72_616_751.18, 77_224_595.71]
+        assert edu.certificacao.divergencia
+        assert edu.bimestres[0]["selo"] == Selo.VERDE.value           # jan e fev: FNDE, SIAFI e matriz iguais
+        assert sum(b["selo"] == Selo.VERDE.value for b in edu.bimestres) == 4
+
+        assert S.origem_da_secretaria(con, alvo.dominios["assistencia"], 2025, 6) is None   # sem origem_na_fonte
+        assert S.origem_da_secretaria(con, alvo.dominios["administracao"], 2025, 6) is None
+
+        # A origem entra na coerência: 18 valores do RREO e da matriz mais os 6 bimestres da origem.
+        sem = S.integridade_da_secretaria(con, alvo.dominios["educacao"], 2025, 6, HOJE)
+        com = S.integridade_da_secretaria(con, alvo.dominios["educacao"], 2025, 6, HOJE, origem=edu)
+        assert sem.coerencia == 1.0 and com.coerencia == pytest.approx(22 / 24)
+        assert "origem do dinheiro" in com.motivos["coerencia"] and "4 de 6 bimestres" in com.motivos["coerencia"]
+        com_s = S.integridade_da_secretaria(con, alvo.dominios["saude"], 2025, 6, HOJE, origem=saude)
+        assert com_s.coerencia == pytest.approx(18 / 24) and com_s.nota < sem.nota
+    finally:
+        con.close()
+
+
+@real
+def test_origem_vai_ao_parecer_da_pasta_com_ficha_de_indicio():
+    alvo = carregar_alvo()
+    con = S.abrir(BANCO)
+    try:
+        ex = S.execucao(con, alvo.dominios["saude"], 2025, 6)
+        ex.origem = S.origem_da_secretaria(con, alvo.dominios["saude"], 2025, 6)
+    finally:
+        con.close()
+    html = P.secao_execucao(ex, {}, None)
+    assert "A origem do dinheiro da pasta: SUS fundo a fundo" in html and "480 linhas do FNS" in html
+    assert ex.como_dict()["origem"]["fundo"] == "FNS"
+    [ficha] = P._fichas_da_origem(ex, "2025-12")
+    assert ficha.codigo == "ORIGEM-SAUDE-2025-12" and ficha.como_esta.startswith("Indício, não acusação.")
+
+
+# --- Os indicadores de resultado dos planos coletados (106) ------------------------------------------
+
+DADOS_IND = RAIZ / "testes" / "dados" / "indicadores"
+
+
+def _coletas():
+    from onisciente.coletores import indicadores as I
+    return {c["id"]: c for c in I.coletas_do_alvo(carregar_alvo())}
+
+
+def _zip_do_censo() -> bytes:
+    """O zip no leiaute dos microdados do Censo Escolar (pasta dados/, CSV em latin-1 com ;), com o recorte de
+    testes/dados/indicadores (leiaute real das colunas, escolas e números inventados)."""
+    import io
+    import zipfile
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("microdados_censo_escolar_2024/leia-me/dicionario.txt", b"dicionario")
+        z.writestr("microdados_censo_escolar_2024/dados/microdados_ed_basica_2024.csv",
+                   (DADOS_IND / "microdados_ed_basica_2024_recorte.csv").read_bytes())
+    return buf.getvalue()
+
+
+def test_cada_pasta_com_indicador_tem_coleta_na_fonte_oficial():
+    """Requisito 106: Saúde (APS), Assistência (PAIF no RMA), Comurg (SINISA) e Educação (creche no Censo Escolar)
+    dizem no toml onde o motor indicadores lê, e cada coleta tem indicador, fonte e a coluna do valor."""
+    c = _coletas()
+    assert set(c) == {"aps_cobertura", "paif_rma", "creche_censo_escolar", "residuos_sinisa"}
+    assert {c[k]["dominio"] for k in c} == {"saude", "assistencia", "educacao", "comurg"}
+    for spec in c.values():
+        assert spec["indicador"] and spec["fonte"] and spec["valor"] and spec["municipio"], spec["id"]
+        assert spec.get("enderecos") or spec.get("paginas"), spec["id"]
+        assert spec.get("captura", "").startswith("dados/onisciente/capturas/"), spec["id"]
+    assert c["creche_censo_escolar"]["cobre"] == carregar_alvo().dominios["educacao"].qualidade["pendente"]
+    assert "download.inep.gov.br/dados_abertos/microdados_censo_escolar_{ano}.zip" in \
+        c["creche_censo_escolar"]["enderecos"][0]
+
+
+def test_creche_do_censo_escolar_soma_so_a_rede_municipal_de_goiania():
+    from onisciente.coletores import indicadores as I
+    spec = _coletas()["creche_censo_escolar"]
+    tipo, cab, linhas, nota = I.ler_tabela(_zip_do_censo(), spec, 5208707)
+    assert tipo.startswith("zip (") and "microdados_ed_basica_2024.csv" in tipo and not nota
+    assert len(linhas) == 5                                   # Aparecida de Goiânia fica fora
+    guardadas = I.linhas_do_banco(spec, cab, linhas, 2024, "2026-12-09", "url", 2024)
+    assert {g["coluna"] for g in guardadas} == {"CO_ENTIDADE", "NO_ENTIDADE", "TP_DEPENDENCIA",
+                                                "TP_SITUACAO_FUNCIONAMENTO", "QT_MAT_INF_CRE"}
+    # O texto fica como a fonte publicou (latin-1 lido, acento inteiro).
+    assert any(g["valor"] == "CENTRO MUNICIPAL DE EDUCAÇÃO INFANTIL JARDIM AMÉRICA" for g in guardadas)
+    # A leitura do sistema: só a rede municipal (TP_DEPENDENCIA 3), sem a escola privada nem a estadual.
+    assert S.valores_por_ano(spec, guardadas) == {2024: ("2024", 225.0, 2)}
+
+
+def test_paif_do_rma_soma_os_cras_no_ultimo_mes_do_ano():
+    from onisciente.coletores import indicadores as I
+    spec = _coletas()["paif_rma"]
+    tipo, cab, linhas, _nota = I.ler_tabela((DADOS_IND / "rma_cras_2025_recorte.csv").read_bytes(), spec, 5208707)
+    assert tipo == "csv" and len(linhas) == 5                 # o código de 6 dígitos do SUAS casa com Goiânia
+    guardadas = I.linhas_do_banco(spec, cab, linhas, None, "2026-12-09", "url", 2024)
+    assert {g["periodo"] for g in guardadas} == {"2025-11", "2025-12"}      # dezembro de 2023 fica fora do escopo
+    assert {g["valor"] for g in guardadas if g["coluna"] == "a1"} >= {"1.210", "975"}
+    assert S.valores_por_ano(spec, guardadas) == {2025: ("2025-12", 2185.0, 2)}
+
+
+def test_cobertura_da_aps_em_json_e_residuos_do_sinisa_em_planilha(tmp_path):
+    import io
+    from openpyxl import Workbook
+    from onisciente.coletores import indicadores as I
+    c = _coletas()
+    aps = c["aps_cobertura"]
+    tipo, cab, linhas, _ = I.ler_tabela((DADOS_IND / "aps_cobertura_recorte.json").read_bytes(), aps, 5208707)
+    assert tipo == "json" and len(linhas) == 3
+    g = I.linhas_do_banco(aps, cab, linhas, None, "2026-12-09", "url", 2024)
+    assert S.valores_por_ano(aps, g) == {2024: ("2024-12", 71.52, 1), 2025: ("2025-12", 74.05, 1)}
+
+    livro = Workbook()
+    aba = livro.active
+    aba.append(["SINISA 2025 - Resíduos sólidos - indicadores (ano de referência 2024)"])
+    aba.append([])
+    aba.append(["Código do IBGE", "Município", "UF", "Ano de referência",
+                "Despesa per capita com manejo de RSU em relação à população urbana (R$/hab)"])
+    aba.append([5208707, "Goiânia", "GO", 2024, 210.37])
+    aba.append([5201405, "Aparecida de Goiânia", "GO", 2024, 150.0])
+    buf = io.BytesIO()
+    livro.save(buf)
+    res = c["residuos_sinisa"]
+    tipo, cab, linhas, _ = I.ler_tabela(buf.getvalue(), res, 5208707)
+    assert tipo == "xlsx" and len(linhas) == 1
+    g = I.linhas_do_banco(res, cab, linhas, 2025, "2026-12-09", "url", 2024)
+    assert S.valores_por_ano(res, g) == {2024: ("2024", 210.37, 1)}       # o ano de referência, não o da página
+    assert I.formato(b"<!DOCTYPE html><html>") == "html"
+    assert I.ler_tabela(b"<html><body>app</body></html>", res, 5208707)[3] == "a resposta é uma página, não a tabela"
+    pagina = ('<a href="/cidades/arquivos/SINISA_2025_Residuos_Solidos_Indicadores.xlsx">RSU</a>'
+              '<a href="/cidades/arquivos/SINISA_2025_Agua.xlsx">Água</a>')
+    assert I.links_da_pagina(pagina, "https://www.gov.br/cidades/x", res["links"]) == [
+        "https://www.gov.br/cidades/arquivos/SINISA_2025_Residuos_Solidos_Indicadores.xlsx"]
+
+
+class _CtxFalso:
+    """O contexto do motor sem rede: cada endereço devolve o recorte de testes/dados/indicadores ou HTTP 404."""
+
+    def __init__(self, banco, hoje, respostas):
+        self.banco, self.hoje, self.respostas, self.lidas = banco, hoje, respostas, []
+
+    def ler(self, motor, alvo, url, **kw):
+        from onisciente.coletores.base import Leitura, Original
+        self.lidas.append(url)
+        if url in self.respostas:
+            return Leitura(True, url, self.respostas[url], original=Original(url=url, coletado_em="2026-12-09",
+                                                                              sha256="abc", fonte=alvo), http=200)
+        return Leitura(False, url, erro="HTTP 404", http=404)
+
+
+def test_motor_indicadores_grava_e_a_qualidade_le_so_o_que_se_leu_ate_a_data(tmp_path):
+    """O motor da agenda mensal guarda as linhas e os arquivos; a qualidade do plano lê só o que se leu até a data do
+    parecer (o de 27/11/2026, antes da primeira coleta, continua dizendo que a coleta ainda não roda)."""
+    from onisciente.coletores import indicadores as I
+    from onisciente.historico import Banco
+    alvo = carregar_alvo()
+    url = "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip"
+    pagina_rma = "https://aplicacoes.mds.gov.br/snas/vigilancia/index2.php"
+    rma = "https://aplicacoes.mds.gov.br/snas/vigilancia/arquivos/RMA_CRAS_2025.csv"
+    banco = Banco(tmp_path / "h.db")
+    ctx = _CtxFalso(banco, date(2026, 12, 9), {
+        url: _zip_do_censo(), pagina_rma: f'<a href="{rma}">RMA CRAS 2025</a>'.encode(),
+        rma: (DADOS_IND / "rma_cras_2025_recorte.csv").read_bytes()})
+    resumo = I.motor(ctx, alvo)
+    assert resumo["creche_censo_escolar"] == {"arquivos": 1, "linhas": 5, "falhas": 2}     # 2025 e 2026: 404
+    assert resumo["paif_rma"]["linhas"] == 5 and rma in ctx.lidas
+    assert resumo["aps_cobertura"]["linhas"] == 0                     # as páginas não listam arquivo
+    con = banco.con
+    assert con.execute("select ok, linhas, formato from indicadores_arquivos where url = ?", (url,)).fetchone()[:2] \
+        == (1, 5)
+    nota = con.execute("select nota from indicadores_arquivos where indicador = 'creche_censo_escolar' and ano = 2025"
+                       ).fetchone()[0]
+    assert nota == "HTTP 404"
+    banco.con.commit()
+
+    edu = alvo.dominios["educacao"].qualidade
+    spec = _coletas()["creche_censo_escolar"]
+    lido = S.indicador_coletado(con, spec, 2025, date(2026, 12, 10), raiz=tmp_path)
+    assert (lido["valor"], lido["ano"], lido["serie"]) == (225.0, 2024,
+                                                           {"matrículas em creche na rede municipal": {"2024": "225"}})
+    antes = S.indicador_coletado(con, spec, 2025, date(2026, 11, 27), raiz=tmp_path)
+    assert antes["valor"] is None and not antes["tentada"] and "ainda não roda" in antes["motivo"]
+    paif = S.indicador_coletado(con, _coletas()["paif_rma"], 2025, date(2026, 12, 10), raiz=tmp_path)
+    assert (paif["valor"], paif["periodo"]) == (2185.0, "2025-12")
+    aps = S.indicador_coletado(con, _coletas()["aps_cobertura"], 2025, date(2026, 12, 10), raiz=tmp_path)
+    assert aps["valor"] is None and aps["tentada"] and "não veio na coleta" in aps["motivo"]
+    assert edu["pendente"] == "vagas em creche"
+    banco.fechar()
+
+
+def test_captura_do_chrome_entra_pelo_mesmo_formato_de_linha(tmp_path):
+    import json
+    spec = {**_coletas()["aps_cobertura"], "captura": "capturas/aps_goiania_*.json"}
+    (tmp_path / "capturas").mkdir()
+    (tmp_path / "capturas" / "aps_goiania_2026-12-12.json").write_text(json.dumps({
+        "fonte": "relatórios públicos da APS", "lida_em": "2026-12-12", "lida_por": "Chrome da titular",
+        "linhas": [{"periodo": "202512", "chave": "520870", "pcCoberturaAps": "74,05"}]}), encoding="utf-8")
+    con = S.abrir(BANCO) if BANCO.exists() else None
+    import sqlite3
+    con = con or sqlite3.connect(":memory:")
+    try:
+        assert S.indicador_coletado(con, spec, 2025, date(2026, 12, 12), raiz=tmp_path)["valor"] == 74.05
+        assert S.indicador_coletado(con, spec, 2025, date(2026, 12, 11), raiz=tmp_path)["valor"] is None
+    finally:
+        con.close()
+
+
+def test_agenda_mensal_liga_o_motor_dos_indicadores():
+    """O motor indicadores roda na agenda mensal (onisciente-agenda-mensal.yml), que instala o openpyxl."""
+    from onisciente import agenda, historico, recorte
+    assert "indicadores" in historico.MOTORES
+    grupos = [g for g in agenda.RODADAS["mensal"].grupos if "indicadores" in g.motores]
+    assert grupos and grupos[0].modo == "janela"
+    assert agenda.RODADAS["mensal"].fluxo == "onisciente-agenda-mensal.yml"
+    fluxo = (RAIZ / ".github" / "workflows" / "onisciente-agenda-mensal.yml").read_text(encoding="utf-8")
+    assert "openpyxl" in fluxo and "python -m onisciente.agenda mensal" in fluxo
+    assert {"indicadores_linhas", "indicadores_arquivos"} <= recorte.classificadas()

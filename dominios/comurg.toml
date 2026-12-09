@@ -17,3 +17,21 @@ plano = "Plano Municipal de Gestão Integrada de Resíduos Sólidos"
 norma_do_plano = "Lei 12.305/2010, art. 19; Lei 14.026/2020"
 indicador = "custo da limpeza urbana por habitante"
 fonte = "SNIS / SINISA, Ministério das Cidades"
+
+# Requisito 106: a coleta do indicador (agenda mensal, onisciente-agenda-mensal.yml, motor indicadores). O SNIS deu
+# lugar ao SINISA (o SNIS publicou até o ano de referência 2022, fora do escopo); a coleta lê a página de resultados
+# do SINISA e as planilhas de resíduos sólidos que ela lista, e guarda a linha de Goiânia com a despesa por
+# habitante. O cabeçalho exato se ajusta aqui quando a sondagem h_qualidade mostrar a planilha real.
+[[qualidade.coleta]]
+id = "residuos_sinisa"
+indicador = "despesa com o manejo de resíduos sólidos urbanos por habitante"
+fonte = "SINISA (antigo SNIS), Ministério das Cidades"
+principal = true
+unidade = "R$ por habitante"
+paginas = ["https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa"]
+links = '(?i)res[ií]duos.*\.(csv|xlsx|zip)(\?|$)'
+municipio = '(cod.*(ibge|munic).*|ibge.*|co_?municipio)'
+periodo = '(ano.*refer.*|ano.*base|ano)'
+valor = '(.*despesa.*(per capita|por habitante).*)'
+agregar = "unico"
+captura = "dados/onisciente/capturas/residuos_goiania_*.json"

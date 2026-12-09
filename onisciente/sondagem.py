@@ -736,6 +736,18 @@ CANDIDATOS: dict[str, list[str]] = {
         "https://api.transferegov.gestao.gov.br/ted/plano_acao?limit=2",
         "https://api.transferegov.gestao.gov.br/ted/termo_execucao?limit=2",
     ],
+    # Requisito 106 (09/12/2026): as fontes dos indicadores de resultado dos planos que o motor ``indicadores`` lê
+    # pelo [[qualidade.coleta]] dos domínios. A sondagem mostra o formato real para o toml se ajustar: o zip do Censo
+    # Escolar (só o começo fica guardado), as páginas da cobertura da APS, a página de download do RMA da Vigilância
+    # Socioassistencial, a Matriz de Informação Social (Solr do MDS) e a página de resultados do SINISA.
+    "h_qualidade": [
+        "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip",
+        "https://relatorioaps.saude.gov.br/cobertura/aps",
+        "https://egestorab.saude.gov.br/paginas/acessoPublico/relatorios/relHistoricoCoberturaAB.xhtml",
+        "https://aplicacoes.mds.gov.br/snas/vigilancia/index2.php",
+        "https://aplicacoes.mds.gov.br/sagi/servicos/misocial?q=*:*&fq=codigo_ibge:520870&rows=2&wt=json",
+        "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa",
+    ],
 }
 
 
