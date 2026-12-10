@@ -364,12 +364,16 @@ def test_fluxo_marca_em_vermelho_a_receita_do_ponto_omisso_sem_mudar_o_valor(sit
       const falta = JSON.parse(JSON.stringify(D));
       falta.meses['2026-02'].fv.push(['9999', 'Fonte de teste', 'vinculada', 50, 0]);
       return { om: L.omissosNoFluxo(D, g), total: g.total, total0: g0.total,
-               sem: L.fontesSemDespesa(falta, '2026-02'), nenhuma: L.fontesSemDespesa(D, '2026-02') };
+               sem: L.fontesSemDespesa(falta, '2026-02'), nenhuma: L.fontesSemDespesa(D, '2026-02'),
+               livre: L.fontesSemDespesa(falta, '2026-02', 'livre'),
+               vinculada: L.fontesSemDespesa(falta, '2026-02', 'vinculada') };
     """, rio)
     assert "a0" in r["om"] and "3.3" in [p["criterio"] for p in r["om"]["a0"]]   # IPTU, a espécie 0
     assert r["total"] == pytest.approx(r["total0"])                              # a marca não muda valor
     assert [x["fonte"] for x in r["sem"]] == ["9999"] and r["sem"][0]["receita"] == pytest.approx(50)
     assert r["nenhuma"] == []
+    # com o filtro de recurso livre, a fonte vinculada sem despesa sai da lista, como sai do fluxo
+    assert r["livre"] == [] and [x["fonte"] for x in r["vinculada"]] == ["9999"]
     saida = _desenhar(site / "origem.html", "2026-02|")["2026-02|"]
     assert '<g class="no omisso">' in saida["sankey"] and 'omisso n"' in saida["sankey"]
     assert "Receita sem a despesa apresentada (ponto omisso)" in saida["sankey"]

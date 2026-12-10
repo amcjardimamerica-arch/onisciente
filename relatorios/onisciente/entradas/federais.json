@@ -1,11 +1,11 @@
 {
- "gerado_em": "2026-12-07",
+ "gerado_em": "2026-12-10",
  "situacao": "dado",
  "motivo": "",
  "origens": {
   "FNS": {
    "situacao": "dado",
-   "linhas": 1484,
+   "linhas": 1494,
    "motivo": ""
   },
   "FNDE": {
@@ -47028,7 +47028,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 300000.0,
+   "valor": 1000000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47037,7 +47037,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 1000000.0,
+   "valor": 300000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47217,7 +47217,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 500000.0,
+   "valor": 250000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47226,7 +47226,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 250000.0,
+   "valor": 500000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47244,7 +47244,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 210000.0,
+   "valor": 200000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47253,7 +47253,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 200000.0,
+   "valor": 210000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -58664,8 +58664,35 @@
   {
    "origem": "FNS",
    "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde AGENTES COMUNITÁRIOS DE SAÚDE",
+   "valor": 2930768.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde ASSISTÊNCIA FINANCEIRA COMPLEMENTAR AOS ESTADOS, DF E MUNICÍPIOS P/ O PAG DO PISO SALARIAL DOS PROFISSIONAIS DA ENFERMAGEM",
+   "valor": 2829429.2,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde CUSTEIO DO PROGRAMA AGORA TEM ESPECIALISTAS MAC - COMPONENTE AMBULATORIAL",
    "valor": 491722.73,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde CUSTEIO DO PROGRAMA AGORA TEM ESPECIALISTAS MAC - COMPONENTE CIRÚRGICO",
+   "valor": 8978591.74,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -58682,8 +58709,71 @@
   {
    "origem": "FNS",
    "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - ALTA COMPLEXIDADE EM CARDIOLOGIA",
+   "valor": 1370027.56,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - DIAGNÓSTICO DE TROMBOFILIA EM GESTANTE",
+   "valor": 430.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - DIAGNÓSTICO/TRATAMENTO EM ONCOLOGIA",
+   "valor": 1080411.5,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - HEMODINÂMICA EM ATENDIMENTO DE URGÊNCIA",
+   "valor": 97426.3,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - NEFROLOGIA",
    "valor": 4244256.6,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - RADIOTERAPIA",
+   "valor": 1484473.9,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - TRANSPLANTES DE ORGÃOS, TECIDOS E CELULAS",
+   "valor": 295758.75,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - TRATAMENTO DE DOENÇA MACULAR",
+   "valor": 66184.88,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -70101,16 +70191,6 @@
   },
   {
    "tipo": "contratada_sancionada",
-   "chave": "17497764000137-2-000014/2025-CEIS-404604",
-   "mes": "2025-10",
-   "descricao": "o contrato 17497764000137-2-000014/2025 (DISJUNTOR TERMOMAGNETICO TRIPOLAR 125 A / 425 V / ICC - 25 KA, DISJUNTOR TERMOMAGNETICO TRIPOLAR 125 A / 425 V / ICC - 2), de R$ 45.080,00, com SOMA-SOLUCAO EM MANUTENCAO, COMERCIO E SERVICOS LTDA (CNPJ 30454545000139), vigente de 20/10/2025 a 20/10/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por EES - S…",
-   "gravidade": "media",
-   "valor": 45080.0,
-   "limite": 0.0,
-   "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA"
-  },
-  {
-   "tipo": "contratada_sancionada",
    "chave": "17497764000137-2-000016/2025-CEIS-393523",
    "mes": "2025-10",
    "descricao": "o contrato 17497764000137-2-000016/2025 (ELETRODUTO DE PVC RÍGIDO ROSCAVEL DE 2\", SEM LUVA, ELETRODUTO DE PVC, RÍGIDO, CLASSE B, DE 50 MM (1 1/2´´), ELETRODUTO D), de R$ 6.208,80, com RALTEC MATERIAIS ELETRICOS LTDA (CNPJ 19357379000110), vigente de 20/10/2025 a 20/10/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO DA AERONAUTICA (FEDER…",
@@ -73958,16 +74038,6 @@
    "valor": 0.0,
    "limite": 0.0,
    "orgao": "TCU"
-  },
-  {
-   "tipo": "contratada_sancionada",
-   "chave": "04973965000111-2-000011/2026-CEIS-311862",
-   "mes": "2026-06",
-   "descricao": "o contrato 04973965000111-2-000011/2026 (O presente contrato tem por objeto a prestação de serviços continuados de manutenção preventiva e corretiva, com forneci), de R$ 486.650,00, com GMS GOIAS MERCANTIL E SOLUCOES LTDA (CNPJ 31537116000198), vigente de 15/05/2026 a 14/05/2027, cruza a sanção do CEIS \"Suspensão\" aplicada por Prefeitura Municipal de Goianira (GO) (MUNICIPAL/GO), vigente de 05/06…",
-   "gravidade": "media",
-   "valor": 486650.0,
-   "limite": 0.0,
-   "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO"
   },
   {
    "tipo": "contratada_sancionada",
@@ -78411,6 +78481,16 @@
   },
   {
    "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7175-2026",
+   "mes": "2026-10",
+   "descricao": "TCM-GO, Acórdão 7175/2026, processo 02152/26: Ato de pessoal. Concessão de aposentadoria por incapacidade permanente com proventos proporcionais pela média, no regime próprio do Município de Goiânia. O Instituto de Previdência submeteu ao Tribunal ato concessório formalizado por portaria em favor de servidor efetivo. A análise identificou tempestividade do envio, presença dos documentos essenciai…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
    "chave": "TCM-GO-TCMGO-acordao-7177-2026",
    "mes": "2026-10",
    "descricao": "TCM-GO, Acórdão 7177/2026, processo 01349/26: Contas de Gestão (atos de pessoal). Concessão de aposentadoria voluntária com proventos proporcionais pela média, para fins de registro. Ato concessório emitido por instituto de previdência municipal em favor de servidora aposentada no cargo de agente de apoio educacional. Verificação do atendimento dos requisitos constitucionais de idade e tempo de s…",
@@ -78761,6 +78841,126 @@
   },
   {
    "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7734-2026",
+   "mes": "2026-10",
+   "descricao": "TCM-GO, Acórdão 7734/2026, processo 04926/26: Aposentadoria (ato de pessoal) para fins de registro. Concessão de aposentadoria voluntária do magistério no Município de Goiânia, com integralidade e paridade, baseada em regra de transição constitucional. A instrução apontou tempestividade do envio, completude dos documentos essenciais, atendimento aos requisitos de idade, tempo de contribuição e ef…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7735-2026",
+   "mes": "2026-10",
+   "descricao": "TCM-GO, Acórdão 7735/2026, processo 04925/26: Aposentadoria. Ato de concessão de aposentadoria voluntária integral com paridade no Município de Goiânia. O ato concessório funda-se em regra de transição constitucional e envolve verificação de requisitos de idade, tempo de contribuição e tempo de serviço público, além da conferência da composição dos proventos. O colegiado reconhece o cumprimento d…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7736-2026",
+   "mes": "2026-10",
+   "descricao": "TCM-GO, Acórdão 7736/2026, processo 04922/26: Contas de Gestão. Atos de pessoal. Aposentadoria voluntária integral. Concessão de benefício previdenciário a servidora do Município de Goiânia, com integralidade e paridade, fundada em regra de transição constitucional. O ato atende aos requisitos de ingresso no serviço público, idade mínima e tempo de contribuição exigidos para a modalidade aplicada…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7737-2026",
+   "mes": "2026-10",
+   "descricao": "TCM-GO, Acórdão 7737/2026, processo 04921/26: Ato de pessoal. Concessão de aposentadoria voluntária com integralidade e paridade no Município de Goiânia. Submissão do ato concessório à apreciação do Tribunal para fins de registro. Verificação do enquadramento na regra de transição aplicável a servidor com ingresso no serviço público antes do marco temporal previsto e preenchimento dos requisitos…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7739-2026",
+   "mes": "2026-10",
+   "descricao": "TCM-GO, Acórdão 7739/2026, processo 02266/26: Ato de pessoal. Aposentadoria por incapacidade permanente/invalidez no Instituto de Previdência dos Servidores do Município de Goiânia. Concessão do benefício com integralidade e paridade a servidora ocupante de cargo do magistério municipal, formalizada por portaria do regime próprio. Verificação de tempestividade do envio, presença de documentação e…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7740-2026",
+   "mes": "2026-10",
+   "descricao": "TCM-GO, Acórdão 7740/2026, processo 03166/26: Ato de pessoal. Aposentadoria. Concessão de aposentadoria voluntária integral para servidora do Instituto de Previdência dos Servidores do Município de Goiânia. Exame do atendimento aos requisitos constitucionais da regra de transição, com verificação do tempo de contribuição, idade e tempos mínimos no serviço público, na carreira e no cargo. Cálculo…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7741-2026",
+   "mes": "2026-10",
+   "descricao": "TCM-GO, Acórdão 7741/2026, processo 03138/26: Ato de pessoal. Aposentadoria voluntária com proventos proporcionais calculados pela média, sem paridade, no Instituto de Previdência dos Servidores do Município de Goiânia. Concessão do benefício formalizada por portaria do regime próprio e submetida à apreciação do Tribunal para fins de registro. Verificação de tempestividade e apresentação dos docu…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7742-2026",
+   "mes": "2026-10",
+   "descricao": "TCM-GO, Acórdão 7742/2026, processo 03160/26: Aposentadoria. Concessão de aposentadoria voluntária com integralidade no Instituto de Previdência dos Servidores do Município de Goiânia, referente a servidora do quadro do Município, com ato concessório formalizado por portaria. O exame do processo confirma o atendimento dos requisitos da regra de transição para integralidade e paridade, com documen…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7743-2026",
+   "mes": "2026-10",
+   "descricao": "TCM-GO, Acórdão 7743/2026, processo 03133/26: Aposentadoria. Apreciação para fins de registro de concessão de aposentadoria voluntária com proventos integrais calculados pela média, sem paridade, no âmbito do Instituto de Previdência dos Servidores do Município de Goiânia. O ato concessório observa a tempestividade de envio, apresenta a documentação essencial e demonstra o preenchimento dos requi…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7744-2026",
+   "mes": "2026-10",
+   "descricao": "TCM-GO, Acórdão 7744/2026, processo 02231/26: Aposentadoria. Ato de concessão de aposentadoria por incapacidade permanente, com proventos proporcionais, no regime próprio de previdência do Município de Goiânia. Concessão fundada em regra de transição constitucional e em norma municipal do regime previdenciário. Protocolo do ato ocorreu fora do prazo previsto em norma interna do Tribunal, sem demo…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7745-2026",
+   "mes": "2026-10",
+   "descricao": "TCM-GO, Acórdão 7745/2026, processo 02164/26: Ato de pessoal. Aposentadoria por incapacidade permanente com proventos proporcionais pela média no Instituto de Previdência dos Servidores do Município de Goiânia. Concessão de benefício no exercício de 2026 a servidora no cargo de Profissional de Educação. Ato concessório fundamentado na regra constitucional aplicável e instruído com a documentação…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7796-2026",
+   "mes": "2026-10",
+   "descricao": "TCM-GO, Acórdão 7796/2026, processo 12510/25: Contas de Gestão (atos de pessoal). Concessão de aposentadoria. Apreciação, para fins de registro, de aposentadoria voluntária com integralidade a servidor do Município de Goiânia, concedida mediante decisão judicial. O ato observa os requisitos constitucionais e as regras de transição aplicáveis ao magistério, com documentação apresentada tempestivam…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
    "chave": "TCU-ACORDAO-COMPLETO-2780062",
    "mes": "2026-10",
    "descricao": "TCU, ACÓRDÃO 5242/2026 ATA 37/2026 - SEGUNDA CÂMARA, processo TC 029.032/2024-5: TOMADA DE CONTAS ESPECIAL. TERMO DE COMPROMISSO. NÃO COMPROVAÇÃO DA REGULAR APLICAÇÃO DOS RECURSOS FEDERAIS. CITAÇÃO. REVELIA DE UM RESPONSÁVEL. INOCORRÊNCIA DE PRESCRIÇÃO. ACOLHIMENTO DAS ALEGAÇÕES DE DEFESA. CONTAS REGULARES COM RESSALVA. QUITAÇÃO. DILIGÊNCIA. COMUNICAÇÕES. Trechos: ...1. Cuidam os autos de Tomada…",
@@ -78961,6 +79161,1036 @@
   },
   {
    "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7855-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7855/2026, processo 04650/26: Representação sobre contratação pretendida para implantação de barreiras automatizadas e equipamentos de controle de tráfego em áreas sujeitas a alagamento no Município de Goiânia. A apuração concentrou-se na possível contratação direta e na instalação experimental dos equipamentos em vias públicas. O processo administrativo não culminou em contrato,…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7860-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7860/2026, processo 03571/25: Representação. Emendas parlamentares impositivas no orçamento municipal e diretrizes de fiscalização previstas em ato normativo do Tribunal. Pedido de acompanhamento para verificar a destinação e a execução de emendas inicialmente direcionadas a entidades do terceiro setor no exercício de 2025. Redirecionamento superveniente das emendas para outras en…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7868-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7868/2026, processo 09341/24: Recurso. Embargos de declaração com efeitos modificativos em representação do Ministério Público de Contas sobre contratação de material paradidático por adesão a ata de registro de preços no Município de Goiânia. A controvérsia envolve a manutenção de cautelar de suspensão de pagamentos, a apuração de sobrepreço/superfaturamento e a regularidade do p…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7882-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7882/2026, processo 03709/23: Recurso. Cumprimento de acórdão em denúncia sobre contratações precárias na saúde municipal e exigência de apresentação de plano de ação para convocação de aprovados em concurso público. Discussão sobre a suficiência de providências administrativas alegadas para demonstrar o cumprimento da determinação e sobre a manutenção de multa e de encaminhamento…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7883-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7883/2026, processo 04191/25: Recurso (embargos de declaração) em representação sobre contratação por dispensa de licitação para serviços de perícias médicas no Município de Goiânia. Embargante aponta supostas omissões quanto ao pedido de suspensão dos efeitos do julgamento por existência de ações judiciais e quanto à consideração de termo aditivo posterior do contrato. O Colegiad…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7898-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7898/2026, processo 03859/26: Aposentadoria. Ato de concessão de aposentadoria voluntária com integralidade e paridade no Instituto de Previdência dos Servidores do Município de Goiânia, referente ao exercício de 2026. A concessão se baseia em regra de transição aplicável a servidor com ingresso anterior ao marco constitucional e exige requisitos de idade, tempo de contribuição e…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7899-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7899/2026, processo 03207/26: Aposentadoria. Ato de pessoal. Concessão de aposentadoria por incapacidade permanente com proventos proporcionais a servidora do Instituto de Previdência dos Servidores do Município de Goiânia (GOIÂNIAPREV), com base em portaria do regime próprio municipal. O processo apresenta documentação essencial tempestiva e parecer jurídico favorável. O enquadra…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7900-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7900/2026, processo 03177/26: Aposentadoria (ato de pessoal). Concessão de aposentadoria voluntária com integralidade para servidor do magistério vinculada ao Instituto de Previdência dos Servidores do Município de Goiânia. O ato concessório aplica regra de transição constitucional com exigência de tempo de contribuição, idade mínima reduzida para magistério, tempo de serviço públ…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7901-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7901/2026, processo 04890/26: Aposentadoria. Concessão de aposentadoria por invalidez com proventos proporcionais para servidora do Instituto de Previdência dos Servidores do Município de Goiânia, no exercício de 2026, em dois vínculos no cargo do magistério municipal. O ato concessório é submetido à apreciação do Tribunal para fins de registro. Verificação de tempestividade e de…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7902-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7902/2026, processo 04892/26: Aposentadoria. Apreciação para fins de registro de ato de concessão de aposentadoria voluntária integral, com regra de transição, no Instituto de Previdência dos Servidores do Município de Goiânia. O ato concessório adota a regra de integralidade e paridade aplicável a servidor que ingressou no serviço público antes do marco temporal previsto na norma…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7903-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7903/2026, processo 03206/26: Ato de pessoal. Concessão de aposentadoria. Apreciação, para fins de registro, de aposentadoria voluntária com proventos integrais concedida pelo Instituto de Previdência dos Servidores do Município de Goiânia a servidora do cargo de agente de apoio educacional, no exercício de 2026. O ato observa a regra de transição aplicável a servidor ingressado n…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7904-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7904/2026, processo 03892/26: Aposentadoria. Concessão de aposentadoria voluntária com integralidade no Instituto de Previdência dos Servidores do Município de Goiânia. Ato concessório submetido à apreciação para fins de registro no exercício de 2026. Verificação do cumprimento dos requisitos da regra de transição do art. 6º da Emenda Constitucional nº 41/2003 e da fixação dos pro…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7905-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7905/2026, processo 03891/26: Aposentadoria. Apreciação de ato de concessão de aposentadoria voluntária com integralidade no Instituto de Previdência dos Servidores do Município de Goiânia. O ato concessório adota regra de transição para integralidade e paridade, com verificação de requisitos de idade, tempo de contribuição e tempos mínimos no serviço público, carreira e cargo. O…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7906-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7906/2026, processo 03888/26: Aposentadoria. Apreciação para fins de registro de concessão de aposentadoria voluntária com integralidade e paridade a servidora do magistério do Instituto de Previdência dos Servidores do Município de Goiânia. O ato concessório se baseia em regra de transição constitucional aplicável a quem ingressou no serviço público até o fim de 2003, com verific…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7907-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7907/2026, processo 03204/26: Aposentadoria. Apreciação para fins de registro de ato de aposentadoria por incapacidade permanente, com proventos proporcionais, concedida pelo Instituto de Previdência dos Servidores do Município de Goiânia a servidor ocupante de cargo efetivo do magistério municipal. O processo contém documentação essencial e foi apresentado no prazo regulamentar.…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7908-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7908/2026, processo 03183/26: Ato de pessoal. Concessão de aposentadoria. Aposentadoria voluntária com proventos proporcionais concedida por instituto de previdência municipal a servidora do Município de Goiânia, com posterior remessa para apreciação do Tribunal para fins de registro. A documentação essencial apresenta-se completa e o envio do ato ocorre tempestivamente. O enquadr…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7909-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7909/2026, processo 03193/26: Ato de pessoal. Concessão de aposentadoria voluntária. Apreciação, para fins de registro, de aposentadoria concedida pelo Instituto de Previdência dos Servidores do Município de Goiânia a servidora do Município de Goiânia, no exercício de 2026. Ato encaminhado tempestivamente e instruído com a documentação exigida. Cumprimento dos requisitos constituc…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7910-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7910/2026, processo 03196/26: Ato de pessoal. Concessão de aposentadoria. Aposentadoria voluntária com proventos integrais no regime próprio de previdência de Goiânia. Concessão de benefício a servidora do magistério com base em regra de transição constitucional. Verificação de tempestividade da remessa e da completude documental. Atendimento dos requisitos de idade, tempo de cont…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7911-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7911/2026, processo 03180/26: Ato de pessoal. Concessão de aposentadoria. Aposentadoria voluntária com proventos proporcionais, pela média, no âmbito do Instituto de Previdência dos Servidores do Município de Goiânia (GoiâniaPrev). A concessão decorre de portaria expedida em 2026 para servidora aposentada no cargo efetivo do magistério de apoio/área educacional. A análise verifica…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7912-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7912/2026, processo 03181/26: Ato de pessoal. Concessão de aposentadoria por incapacidade permanente (invalidez), com proventos proporcionais, no regime próprio do Município de Goiânia. Benefício concedido com base na regra constitucional de aposentadoria por invalidez com proventos proporcionais, sem enquadramento em hipótese de proventos integrais. Documentação essencial apresen…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7916-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7916/2026, processo 12530/25: Atos de pessoal. Aposentadoria voluntária com proventos integrais no regime próprio do Município de Goiânia (GoiâniaPrev) e análise integrada do registro de admissão. Concessão do benefício com fundamento em regra de transição constitucional, com comprovação de ingresso no serviço público antes do marco temporal, tempo de contribuição e idade exigidos…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7917-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7917/2026, processo 12513/25: Ato de pessoal. Aposentadoria voluntária com proventos integrais de servidora do magistério do Município de Goiânia (GoiâniaPREV) e verificação integrada do registro de admissão vinculada ao mesmo vínculo funcional. O processo demonstra o atendimento aos requisitos de idade, tempo de contribuição e efetivo exercício em funções de magistério previstos…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-7926-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 7926/2026, processo 03439/24: Contas de Gestão do Poder Legislativo do Município de Goiânia. Exercício de 2023. Prestação de contas apresentada por gestor responsável durante todo o exercício. O Tribunal examina pontos de controle sobre tempestividade, controles internos, disponibilidade de caixa, depósitos e consignações, contribuição patronal, restos a pagar e limites constituci…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8020-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8020/2026, processo 08273/24: Atos de pessoal. Admissão por prazo indeterminado e aposentadoria voluntária integral de servidora do Município de Goiânia, no âmbito do GOIANIAPREV, submetidas à apreciação para fins de registro. A análise integrada da admissão ocorre porque o ato não constava previamente registrado no Tribunal, com verificação da origem em concurso público e vincula…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8051-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8051/2026, processo 05193/26: Denúncia. Prestação de contas de termo de colaboração emergencial para gestão de hospital municipal. Notícia de pagamentos sem comprovação suficiente, indícios de ausência de recolhimento de tributos, falhas de fiscalização pela Secretaria Municipal de Saúde e possível subcontratação irregular de equipe médica. Aplicação do procedimento de seletividad…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8054-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8054/2026, processo 02574/24: Recurso ordinário. Contas de gestão do Fundo Municipal de Manutenção e Desenvolvimento do Ensino do Município de Goiânia. Exercício de 2023. O recurso questiona julgamento anterior que considerou irregulares as contas e aplicou multas por valores descontados da folha de pagamento dos servidores e não repassados no exercício. A análise reconhece compro…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8060-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8060/2026, processo 06321/24: Representação com pedido de medida cautelar convertida em Tomada de Contas Especial e reconvertida em denúncia. Contratação direta por inexigibilidade de licitação para fornecimento de plataforma web educacional e de comunicação no Município de Goiânia, no exercício de 2024. A instrução identifica inadequação do enquadramento da inexigibilidade por au…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8098-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8098/2026, processo 03182/26: Ato de pessoal. Concessão de aposentadoria voluntária com proventos integrais. Apreciação para fins de registro de benefício previdenciário concedido pelo instituto previdenciário municipal, com enquadramento em regra de transição constitucional. O processo indica tempestividade do envio, apresentação dos documentos essenciais e cumprimento dos requis…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8099-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8099/2026, processo 03135/26: Aposentadoria. Ato de pessoal para registro. Concessão de aposentadoria voluntária com proventos integrais para servidora do Município de Goiânia, vinculada ao instituto de previdência municipal, com enquadramento na regra de transição aplicável ao magistério. O exame verifica tempestividade do envio, presença dos documentos essenciais, atendimento do…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8100-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8100/2026, processo 03188/26: Aposentadoria. Apreciação para fins de registro de aposentadoria voluntária com proventos integrais no âmbito de regime próprio de previdência municipal. Concessão do benefício a servidor do Município de Goiânia por ato administrativo do instituto previdenciário. Verificação do preenchimento dos requisitos da regra de transição para integralidade e pa…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8101-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8101/2026, processo 04967/26: Contas de Gestão. Ato de pessoal. Concessão de aposentadoria voluntária com proventos proporcionais pela média, sem paridade, no Município de Goiânia. O processo examina o preenchimento dos requisitos constitucionais de idade e tempo de serviço e a conformidade do cálculo dos proventos com a regra de média e proporcionalidade. A unidade técnica verifi…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8102-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8102/2026, processo 04969/26: Aposentadoria (atos de pessoal). Concessão de aposentadoria voluntária de magistério no Município de Goiânia, com integralidade e paridade, baseada em regra de transição. Ato submetido ao controle externo para fins de registro. O ato atende aos requisitos de ingresso anterior ao marco temporal da regra, idade mínima e tempos mínimos de contribuição, s…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8103-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8103/2026, processo 04971/26: Contas de Gestão. Atos de pessoal. Aposentadoria voluntária integral com paridade no Município de Goiânia. Concessão do benefício a servidor do cargo de assistente administrativo, com fundamento em regra de transição constitucional. Verificação do atendimento dos requisitos de idade, tempo de contribuição e tempos mínimos no serviço público, na carrei…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8104-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8104/2026, processo 04972/26: Aposentadoria. Concessão de aposentadoria voluntária com integralidade e paridade no Município de Goiânia. Apreciação, para fins de registro, de ato concessório formalizado por portaria do órgão previdenciário municipal. O processo indica tempestividade do envio, apresentação dos documentos essenciais e atendimento dos requisitos constitucionais da re…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8105-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8105/2026, processo 04973/26: Ato de pessoal. Concessão de aposentadoria por incapacidade permanente com integralidade e paridade. Apreciação para fins de registro de portaria municipal que concedeu benefício previdenciário a servidora do Município de Goiânia. Ato instruído com a documentação exigida e protocolado no prazo. Requisitos constitucionais e legais para a regra de integ…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8106-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8106/2026, processo 04975/26: Aposentadoria. Apreciação de ato de concessão de aposentadoria voluntária com integralidade a servidora do Município de Goiânia, para fins de registro. O exame verifica a tempestividade do envio, a presença dos documentos essenciais, o atendimento dos requisitos constitucionais da regra de transição e a correção do cálculo dos proventos com integralid…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8107-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8107/2026, processo 04948/26: Aposentadoria. Apreciação de ato para fins de registro no regime próprio de previdência de Goiânia. Concessão de aposentadoria voluntária com proventos integrais, com base em regra de transição constitucional, formalizada por portaria do instituto previdenciário municipal. Verificação do cumprimento dos requisitos de idade, tempo de contribuição e dem…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8108-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8108/2026, processo 04920/26: Aposentadoria. Ato de concessão de aposentadoria voluntária com proventos integrais no âmbito do regime próprio de previdência municipal de Goiânia. O ato concessório aplica regra de transição para integralidade e paridade, com verificação de idade, tempo de contribuição e tempos mínimos no serviço público, na carreira e no cargo. A instrução indica p…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8109-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8109/2026, processo 04945/26: Aposentadoria. Ato de concessão de aposentadoria voluntária com proventos integrais no âmbito do Instituto de Previdência dos Servidores do Município de Goiânia. Concessão baseada em regra de transição constitucional para servidores ingressos no serviço público até data-limite, com comprovação de idade e tempos mínimos de contribuição, serviço público…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8110-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8110/2026, processo 04904/26: Aposentadoria. Apreciação, para fins de registro, de ato de aposentadoria voluntária com proventos integrais no Instituto de Previdência dos Servidores do Município de Goiânia (GOIÂNIAPREV), com base em portaria concessória de 2026. O ato observa o prazo de encaminhamento e apresenta a documentação essencial exigida. O enquadramento do benefício ocorr…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8111-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8111/2026, processo 04965/26: Aposentadoria. Ato de concessão de aposentadoria voluntária com proventos integrais no âmbito de regime próprio de previdência municipal, submetido ao registro do Tribunal. O exame verifica a tempestividade do envio, a presença da documentação essencial e o cumprimento dos requisitos constitucionais da regra de transição para integralidade e paridade,…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8112-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8112/2026, processo 04947/26: Aposentadoria (ato de pessoal) para fins de registro. Concessão de aposentadoria voluntária integral no âmbito do instituto municipal de previdência de Goiânia. O ato concessório apresenta documentação essencial e foi protocolado tempestivamente. O beneficiário cumpre os requisitos constitucionais de idade, tempo de contribuição, tempo no serviço públ…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8113-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8113/2026, processo 03098/26: Contas de Gestão. Atos de pessoal. Concessão de aposentadoria por incapacidade permanente/invalidez, com proventos proporcionais, no regime próprio do Município de Goiânia. Ato concessório emitido pelo instituto municipal de previdência para servidora do magistério, com dois vínculos, com apuração dos requisitos de ingresso, invalidez e critérios de c…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8114-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8114/2026, processo 04937/26: Aposentadoria. Ato de concessão de aposentadoria voluntária com proventos proporcionais calculados pela média, sem paridade, no âmbito do Instituto de Previdência dos Servidores do Município de Goiânia. A beneficiária reúne os requisitos constitucionais de idade e tempo de serviço, e o cálculo dos proventos observa os parâmetros da média contributiva…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8115-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8115/2026, processo 04944/26: Aposentadoria. Concessão de aposentadoria voluntária com integralidade e paridade no Município de Goiânia. Ato submetido à apreciação para fins de registro, com enquadramento em regra de transição constitucional e conferência de requisitos de ingresso no serviço público, tempo de contribuição, idade mínima e tempo de exercício. O Tribunal verifica a t…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8116-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8116/2026, processo 04935/26: Ato de pessoal. Concessão de aposentadoria voluntária com integralidade e paridade no Município de Goiânia. A administração municipal encaminha ao Tribunal ato concessório para registro, com base em regra de transição constitucional. O processo demonstra o cumprimento dos requisitos de idade, tempo de contribuição e tempo de serviço público exigidos p…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8117-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8117/2026, processo 04943/26: Ato de pessoal. Concessão de aposentadoria voluntária com integralidade. Apreciação, para fins de registro, de aposentadoria concedida pelo Instituto de Previdência dos Servidores do Município de Goiânia a servidor do magistério municipal. Verificação do enquadramento na regra de transição do art. 6º da Emenda Constitucional 41/2003, com integralidade…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8118-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8118/2026, processo 04952/26: Aposentadoria (atos de pessoal). Concessão de aposentadoria voluntária com integralidade e paridade para magistério no Município de Goiânia. O exame do ato concessório verifica o enquadramento na regra de transição constitucional, o cumprimento dos requisitos de idade, tempo de contribuição, tempo de serviço público e tempo de efetivo exercício em fun…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8119-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8119/2026, processo 04930/26: Contas de Gestão. Aposentadoria (ato de pessoal) no Município de Goiânia. Concessão de aposentadoria voluntária de magistério com integralidade e paridade, analisada para fins de registro. Verificação do atendimento aos requisitos da regra de transição aplicável e da conformidade do cálculo dos proventos com a última remuneração, com observância da pa…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8120-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8120/2026, processo 04956/26: Ato de pessoal. Concessão de aposentadoria. Aposentadoria voluntária com integralidade e paridade no Município de Goiânia, formalizada por portaria do instituto previdenciário municipal. O Tribunal verifica a tempestividade do envio, a presença dos documentos essenciais e o atendimento dos requisitos constitucionais e de regra de transição indicados n…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8121-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8121/2026, processo 04927/26: Ato de pessoal. Concessão de aposentadoria voluntária com integralidade e paridade no Município de Goiânia. Apreciação do ato concessório para fins de registro, com verificação de tempestividade e de documentação essencial. O exame técnico e o parecer do Ministério Público de Contas indicam o atendimento dos requisitos constitucionais da regra de tran…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8122-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8122/2026, processo 04932/26: Ato de pessoal. Concessão de aposentadoria voluntária de professor. Apreciação, para fins de registro, de ato do Município de Goiânia que concede aposentadoria com integralidade e paridade a servidora do magistério, com base em regra de transição constitucional. Verificação do cumprimento dos requisitos de idade, tempo de contribuição e efetivo exercí…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8123-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8123/2026, processo 04933/26: Ato de pessoal. Concessão de aposentadoria por incapacidade permanente/invalidez com integralidade e paridade no Município de Goiânia. Apreciação para fins de registro de portaria concessória de benefício previdenciário de servidora do Poder Executivo. Verificação do preenchimento dos requisitos constitucionais e legais para integralidade e paridade,…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8124-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8124/2026, processo 04938/26: Ato de pessoal. Aposentadoria por incapacidade permanente/invalidez no Município de Goiânia. Concessão de benefício com proventos integrais calculados pela média, sem paridade, formalizada por portaria do órgão previdenciário municipal. A instrução apontou envio tempestivo do ato, apresentação dos documentos essenciais, enquadramento da enfermidade em…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8125-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8125/2026, processo 04936/26: Contas de Gestão (ato de pessoal). Aposentadoria. Concessão de aposentadoria voluntária com proventos integrais pela média, sem paridade, no âmbito do Município de Goiânia. O ato concessório indica fundamento constitucional e apresenta comprovação de idade, tempo de contribuição e permanência no serviço público e no cargo. A instrução aponta documenta…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8126-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8126/2026, processo 04902/26: Aposentadoria. Ato de pessoal. Concessão de aposentadoria voluntária com proventos integrais a servidora vinculada ao Instituto de Previdência dos Servidores do Município de Goiânia (GOIÂNIAPREV). O caso examina a concessão com base em regra de transição constitucional, com redução de requisitos aplicável ao magistério e fixação dos proventos com inte…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8127-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8127/2026, processo 04900/26: Ato de pessoal. Aposentadoria voluntária com proventos proporcionais no regime próprio de previdência municipal. Concessão de benefício a servidora vinculada ao instituto de previdência do Município de Goiânia, com base em regra constitucional de aposentadoria proporcional e sem paridade. O ato é instruído com documentação essencial e apresentado temp…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8128-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8128/2026, processo 04901/26: Aposentadoria (atos de pessoal). Registro de aposentadoria por incapacidade permanente com proventos proporcionais no regime próprio do Município de Goiânia. O processo examina ato concessório emitido pelo instituto de previdência municipal em favor de servidor do magistério. Verificação de tempestividade do envio, presença dos documentos essenciais e…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8129-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8129/2026, processo 04896/26: Aposentadoria. Ato de concessão de aposentadoria voluntária com proventos integrais no âmbito de regime próprio municipal, com pedido de registro pelo Tribunal. O exame verifica a tempestividade do envio, a completude da documentação essencial, o enquadramento na regra constitucional de transição, o cumprimento dos requisitos de idade e tempo de contr…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8130-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8130/2026, processo 04897/26: Concessão de aposentadoria. Aposentadoria voluntária com proventos integrais no regime próprio do Município de Goiânia. Apreciação, para fins de registro, de ato concessório expedido pelo instituto de previdência municipal. O ato aplica regra de transição com integralidade e paridade para servidor do magistério e a análise confirma o cumprimento dos r…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8131-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8131/2026, processo 04894/26: Ato de pessoal. Aposentadoria por incapacidade permanente com proventos integrais no regime próprio do Município de Goiânia. Concessão do benefício a servidora ocupante de cargo efetivo, com expedição de portaria e retificação do ato concessório. Verificação de tempestividade do envio, presença dos documentos essenciais, atendimento dos requisitos de…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8171-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8171/2026, processo 06831/25: Ato de pessoal. Aposentadoria especial no regime próprio do Município de Goiânia. Concessão de benefício com critérios diferenciados por exposição do servidor a agentes nocivos, com fixação de proventos em integralidade e paridade, e análise integrada do ato de admissão vinculado ao mesmo interessado. Aplicação, no que couber, das regras do Regime Ger…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8259-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8259/2026, processo 07357/24: Acompanhamento. Serviços de urgência e emergência do SAMU municipal. Monitoramento do cumprimento de determinações anteriores dirigidas à Secretaria Municipal de Saúde para regularização do Núcleo de Educação Permanente de Urgências. Verificação de retomada das atividades de capacitação e de funcionamento do núcleo, conforme diretrizes do Ministério d…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8260-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8260/2026, processo 04759/26: Representação. Cumprimento de decisão em fase de monitoramento. Verificação do atendimento de determinação para anular pregão eletrônico do Município de Goiânia voltado à contratação de serviços de recebimento e destinação final de rejeitos em aterros privados. A instrução apontou divergência inicial entre revogação e anulação e necessidade de confirm…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8264-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8264/2026, processo 04261/23: Representação. Fase de cumprimento (monitoramento) de deliberação anterior. Verificação do atendimento, pelo Município de Goiânia, de determinação para comprovar a conclusão de processo administrativo sobre ocupação irregular de área pública municipal contígua a unidade de educação infantil. Cumprimento reconhecido fora do prazo fixado. Adoção de prov…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8291-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8291/2026, processo 07829/26: Denúncia sobre provimento e utilização de cargos em comissão na Secretaria Municipal de Gestão de Negócios e Parcerias do Município de Goiânia. Notícia de possível desvio de função e incompatibilidade entre as atribuições efetivamente desempenhadas e as competências legais dos cargos comissionados, além de dúvidas sobre controle de jornada e frequênci…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8292-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8292/2026, processo 04758/26: Denúncia. Educação infantil municipal. Notícia de supostas irregularidades na gestão de centro municipal de educação infantil da rede de Goiânia, envolvendo organização de horários de turmas de tempo integral, substituição de direção e pagamento de gratificação a agente em função de gestão. A denúncia não atinge a pontuação mínima do procedimento de s…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8293-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8293/2026, processo 00820/26: Denúncia. Município de Goiânia. Gestão de pessoal e regime constitucional de acumulação remunerada de cargos. Notícia de manutenção simultânea de três vínculos públicos por servidor, com questionamentos sobre compatibilidade de jornadas e efetiva prestação do serviço. Indícios de tríplice acumulação vedada pela Constituição e ausência de comprovação d…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8294-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8294/2026, processo 04172/26: Representação com pedido de medida cautelar. Contratação pública municipal para aquisição de estações de disseminação de inseticida e insumos destinados ao combate à dengue, no âmbito de política pública de controle vetorial. Discussão sobre pesquisa de preços e possível sobrepreço, suposto direcionamento do objeto e restrição à competitividade, adequ…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8296-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8296/2026, processo 08277/26: Denúncia com pedido de medida cautelar sobre chamamento público para seleção de projetos culturais no Município de Goiânia, financiado por repasses federais da Política Nacional Aldir Blanc. A matéria denunciada envolve a aplicação de recursos de origem federal vinculados a política pública nacional, com controvérsias sobre regras do edital, classific…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8297-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8297/2026, processo 07857/26: Denúncia com pedido de medida cautelar em contratações públicas na saúde municipal. Notícia de supostas falhas de participação e controle social na contratação de serviços técnicos especializados pela Secretaria Municipal de Saúde de Goiânia, com questionamentos sobre apreciação pelo Conselho Municipal de Saúde e acesso a informações para fiscalização…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8298-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8298/2026, processo 07096/26: Representação com pedido de medida cautelar. Procedimento licitatório municipal para obras de requalificação viária e implantação de pontos de parada de ônibus. Alegações de falhas na delimitação do trecho, na fundamentação técnica, nos quantitativos do orçamento, no histórico de intervenções e na publicidade do certame. Verificação de custeio integra…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8302-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8302/2026, processo 02267/26: Ato de pessoal. Revisão de aposentadoria no Instituto de Previdência dos Servidores Municipais de Goiânia. Retificação de portaria de aposentadoria para ajustar componentes dos proventos, sem modificação do fundamento do ato concessório original. Inexistência de necessidade de novo registro do ato revisional. Extinção do processo sem julgamento do mér…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8304-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8304/2026, processo 00498/26: Contas de Gestão. Ato de pessoal. Concessão de aposentadoria voluntária integral com paridade, no Fundo de Previdência Social dos Servidores de Goiânia, com análise integrada do registro de admissão. O caso examina a concessão do benefício com base na regra de transição da Emenda Constitucional 47/2005 e a verificação da existência de concurso público…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8305-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8305/2026, processo 03894/26: Aposentadoria. Concessão de aposentadoria voluntária integral pela média no Instituto de Previdência dos Servidores do Município de Goiânia. Ato submetido a apreciação para fins de registro, com proventos calculados pela média contributiva. O exame verifica a tempestividade do envio, a completude documental e o cumprimento dos requisitos constituciona…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8306-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8306/2026, processo 03901/26: Contas de Gestão (atos de pessoal). Aposentadoria. Apreciação, para fins de registro, de aposentadoria voluntária com integralidade e paridade concedida por instituto de previdência municipal a servidora do Município de Goiânia. Ato protocolizado tempestivamente e instruído com a documentação exigida. Verificação do preenchimento dos requisitos para a…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8307-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8307/2026, processo 03900/26: Aposentadoria. Concessão de aposentadoria voluntária de magistério, para fins de registro, no âmbito do Município de Goiânia, com integralidade e paridade. O caso examina ato concessório fundamentado em regra de transição constitucional para servidor que ingressou no serviço público até o marco temporal previsto, com verificação de idade, tempo de con…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8308-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8308/2026, processo 03140/26: Ato de pessoal. Concessão de aposentadoria voluntária integral. Apreciação, para fins de registro, de aposentadoria concedida a servidora do Município de Goiânia com base em regra de transição. O processo apresenta documentação essencial completa e protocolização tempestiva. O ato concessório enquadra a servidora na regra do art. 6º da Emenda Constitu…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8309-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8309/2026, processo 03127/26: Contas de Gestão. Atos de pessoal. Aposentadoria voluntária integral. Concessão de benefício previdenciário a servidora do Poder Executivo do Município de Goiânia, com proventos integrais e paridade, com base em regra de transição constitucional. O processo indica cumprimento dos requisitos de ingresso no serviço público, tempo de contribuição, tempo…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8310-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8310/2026, processo 03143/26: Contas de Gestão. Ato de pessoal. Concessão de aposentadoria por incapacidade permanente/invalidez, com proventos proporcionais calculados pela média e sem paridade, no âmbito do Instituto de Previdência dos Servidores do Município de Goiânia. A concessão observa os requisitos constitucionais e a regra de cálculo aplicável à média contributiva e à pro…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8311-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8311/2026, processo 03148/26: Contas de Gestão (atos de pessoal). Concessão de aposentadoria voluntária do magistério para fins de registro. Concessão de benefício previdenciário a servidora do Município de Goiânia, com integralidade e paridade, com base em regra de transição constitucional. O processo demonstra tempestividade de envio, presença da documentação essencial e atendim…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8312-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8312/2026, processo 03896/26: Contas de Gestão. Ato de pessoal. Concessão de aposentadoria voluntária integral no Município de Goiânia. Concessão do benefício com fundamento em regra de transição constitucional e fixação de proventos com integralidade e paridade. Verificação de tempestividade, apresentação de documentos essenciais e atendimento cumulativo dos requisitos de idade,…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8313-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8313/2026, processo 03115/26: Contas de Gestão (atos de pessoal). Aposentadoria voluntária especial de magistério no Município de Goiânia. Concessão de benefício previdenciário com integralidade e paridade, com fundamento em regra de transição constitucional, submetida a apreciação para fins de registro. Verificação de tempestividade do envio, presença de documentos essenciais, at…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8315-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8315/2026, processo 03905/26: Aposentadoria. Ato de concessão de aposentadoria voluntária com proventos integrais no âmbito do instituto de previdência municipal de Goiânia. Concessão baseada em regra de transição para servidor do magistério, com integralidade e paridade. Verificação de tempestividade do envio do ato ao Tribunal e apresentação dos documentos essenciais. Comprovaçã…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8316-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8316/2026, processo 03123/26: Contas de Gestão. Atos de pessoal. Concessão de aposentadoria voluntária com integralidade no Município de Goiânia. Ato concessório submetido a registro com fundamento em regra de transição constitucional. Verificação de tempestividade do envio, completude documental e atendimento dos requisitos de idade, tempo de contribuição e tempo de serviço para…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8317-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8317/2026, processo 03124/26: Contas de Gestão. Atos de pessoal. Concessão de aposentadoria voluntária de magistério no Município de Goiânia, com integralidade e paridade, submetida à apreciação para fins de registro. O ato observa a regra de transição aplicável a servidor que ingressou no serviço público até 31/12/2003 e comprova o preenchimento dos requisitos de idade, tempo de…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8318-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8318/2026, processo 03906/26: Ato de pessoal. Aposentadoria. Concessão de aposentadoria voluntária com proventos integrais (pela média), no âmbito do Instituto de Previdência dos Servidores do Município de Goiânia, formalizada por portaria de 2026. O processo examina o atendimento aos requisitos constitucionais de idade, tempo de contribuição e permanência no serviço público e no…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8319-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8319/2026, processo 02232/26: Aposentadoria (ato de pessoal) e admissão integrada para fins de registro no Município de Goiânia. Concessão de aposentadoria voluntária com integralidade e paridade, com base em regra de transição constitucional, e autuação de processo de admissão apenas para vinculação do registro. Verificação do cumprimento dos requisitos de tempo de contribuição,…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8320-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8320/2026, processo 01310/26: Ato de pessoal. Aposentadoria voluntária integral com regra de transição. Benefício concedido no Município de Goiânia e submetido a registro, com análise integrada da admissão por inexistência de registro anterior. O exame verifica o atendimento dos requisitos constitucionais da regra de transição e a conformidade do cálculo dos proventos com integral…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8322-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8322/2026, processo 01329/26: Ato de pessoal. Aposentadoria voluntária integral e análise integrada de admissão para fins de registro. Concessão de benefício previdenciário no Município de Goiânia com fundamento em regra de transição constitucional. Verificação do atendimento dos requisitos de tempo de serviço e contribuição, idade mínima e forma de cálculo com integralidade e par…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8323-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8323/2026, processo 00485/26: Aposentadoria (ato de pessoal) e admissão integrada para fins de registro. Concessão de aposentadoria voluntária do magistério, com integralidade e paridade, com base em regra de transição. O exame verifica a tempestividade do envio, a presença dos documentos essenciais e o atendimento dos requisitos constitucionais e da regra de transição, além da re…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8324-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8324/2026, processo 03903/26: Aposentadoria. Apreciação, para fins de registro, de concessão de aposentadoria voluntária com proventos integrais no regime próprio do Município de Goiânia. O ato concessório aplica regra de transição para integralidade e paridade e exige o preenchimento de requisitos de idade, tempo de contribuição, tempo no serviço público, carreira e cargo, além d…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8325-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8325/2026, processo 03885/26: Aposentadoria. Concessão de aposentadoria voluntária com proventos integrais no regime próprio de previdência de Goiânia. Ato concessório editado pelo instituto previdenciário municipal e submetido ao controle externo para fins de registro. Verificação do preenchimento dos requisitos da regra de transição prevista na Emenda Constitucional nº 47/2005,…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8326-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8326/2026, processo 03843/26: Ato de pessoal. Concessão de aposentadoria. Aposentadoria voluntária com proventos integrais no Instituto de Previdência dos Servidores do Município de Goiânia (GOIÂNIAPREV), formalizada por portaria do regime próprio de previdência. O exame verifica o atendimento dos requisitos constitucionais e das regras de transição aplicáveis, bem como a correção…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8327-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8327/2026, processo 03208/26: Aposentadoria. Ato de concessão de aposentadoria voluntária com proventos integrais no âmbito do Instituto de Previdência dos Servidores do Município de Goiânia. Exame do atendimento dos requisitos para a regra de transição de integralidade e paridade e da conformidade do cálculo dos proventos com a última remuneração. O ato concessório observa os pre…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8328-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8328/2026, processo 03842/26: Ato de pessoal. Aposentadoria por incapacidade permanente com proventos integrais e paridade no regime próprio do Município de Goiânia. Concessão do benefício a servidora do magistério municipal, com análise para fins de registro. O ato observa os requisitos constitucionais para integralidade na invalidez, com ingresso no serviço público antes do marc…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8329-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8329/2026, processo 04977/26: Ato de pessoal. Concessão de aposentadoria. Aposentadoria voluntária com proventos proporcionais pela média, sem paridade, concedida pelo Município de Goiânia a servidor ocupante do cargo de auxiliar de serviços e obras públicas. A análise verifica a tempestividade do envio do ato, a completude da documentação exigida, o atendimento dos requisitos de…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8330-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8330/2026, processo 04981/26: Contas de Gestão. Atos de pessoal. Aposentadoria voluntária com integralidade no Município de Goiânia. Concessão do benefício a servidora ocupante de cargo efetivo de médico, com fundamento em regra de transição constitucional. Verificação do preenchimento dos requisitos de idade, tempo de contribuição e tempo no serviço público, na carreira e no carg…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8331-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8331/2026, processo 04988/26: Ato de pessoal. Concessão de aposentadoria voluntária. Apreciação, para fins de registro, de aposentadoria voluntária com proventos proporcionais calculados pela média, sem paridade, concedida no âmbito do Poder Executivo do Município de Goiânia. O processo indica envio tempestivo e apresentação dos documentos essenciais. A análise confirma o cumprime…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8332-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8332/2026, processo 04980/26: Ato de pessoal. Aposentadoria voluntária com integralidade e paridade no Município de Goiânia. Concessão de benefício previdenciário a servidora municipal, com base em regra de transição constitucional. O Tribunal verifica a tempestividade do envio do ato, a presença dos documentos essenciais, o cumprimento dos requisitos de idade e tempo de contribui…",
+   "gravidade": "media",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8333-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8333/2026, processo 04978/26: Aposentadoria. Concessão de aposentadoria voluntária com integralidade e paridade no Município de Goiânia, para servidor do magistério municipal. O ato concessório adota regra de transição para servidores ingressos até 31/12/2003. A análise verifica o cumprimento dos requisitos de idade, tempo de contribuição e tempos mínimos no serviço público, na ca…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8337-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8337/2026, processo 12512/25: Contas de Gestão. Ato de pessoal. Aposentadoria voluntária integral no regime próprio do Município de Goiânia. Concessão de benefício com base em regra de transição constitucional e fixação de proventos pela última remuneração. Verificação de cumprimento dos requisitos de idade, tempo de contribuição, tempo de serviço público, carreira e permanência n…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
+   "chave": "TCM-GO-TCMGO-acordao-8338-2026",
+   "mes": "2026-11",
+   "descricao": "TCM-GO, Acórdão 8338/2026, processo 12535/25: Ato de pessoal. Aposentadoria voluntária com integralidade e paridade no regime próprio de previdência do Município de Goiânia. Concessão do benefício a servidor em cargo efetivo, com análise para fins de registro. Protocolo tempestivo e instrução completa do processo. Enquadramento de nomenclatura do cargo por reclassificação administrativa, sem alte…",
+   "gravidade": "alta",
+   "valor": 0.0,
+   "limite": 0.0,
+   "orgao": "TCM-GO"
+  },
+  {
+   "tipo": "decisao_controle",
    "chave": "TCU-ACORDAO-COMPLETO-2783093",
    "mes": "2026-11",
    "descricao": "TCU, ACÓRDÃO 3019/2026 ATA 44/2026 - PLENÁRIO, processo TC 016.497/2026-0: REPRESENTAÇÃO. DEPARTAMENTO NACIONAL DE INFRAESTRUTURA DE TRANSPORTES. CONCORRÊNCIA ELETRÔNICA. CONTRATAÇÃO INTEGRADA DE PROJETOS E OBRAS DO CONTORNO SUDESTE/NORDESTE DE GOIÂNIA/GO (BR-153/GO). OBRA INTEGRANTE DAS OBRIGAÇÕES DE CONTRATO DE CONCESSÃO RODOVIÁRIA OBJETO DE SOLUÇÃO CONSENSUAL APROVADA PELO TCU. VEDAÇÃO À APLIC…",
@@ -79021,6 +80251,6 @@
   }
  ],
  "problemas": {
-  "transferegov": "ted: falha (14 de 14 consultas falharam; última: HTTP 400)"
+  "transferegov": "transferenciasespeciais: formato (nenhum CNPJ do Município para consultar); fundoafundo: formato (nenhum CNPJ do Município para consultar); ted: formato (nenhum CNPJ do Município para consultar)"
  }
 }

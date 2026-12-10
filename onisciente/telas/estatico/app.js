@@ -151,10 +151,12 @@
     return out;
   };
   // Fontes com receita no ano e nenhum empenho apresentado nos mesmos meses: a receita sem a respectiva despesa.
-  L.fontesSemDespesa = function (dados, c) {
+  // Com o filtro de recurso (livre ou vinculado), só as fontes dessa classe, como no fluxo desenhado acima.
+  L.fontesSemDespesa = function (dados, c, modo) {
     var r = {}, e = {}, nome = {};
+    modo = modo || 'todo';
     L.mesesDoAno(dados.meses, c).forEach(function (m) {
-      (dados.meses[m].fv || []).forEach(function (x) { r[x[0]] = (r[x[0]] || 0) + x[3]; e[x[0]] = (e[x[0]] || 0) + x[4]; nome[x[0]] = x[1]; });
+      (dados.meses[m].fv || []).forEach(function (x) { if (modo !== 'todo' && x[2] !== modo) return; r[x[0]] = (r[x[0]] || 0) + x[3]; e[x[0]] = (e[x[0]] || 0) + x[4]; nome[x[0]] = x[1]; });
     });
     return Object.keys(r).filter(function (f) { return r[f] > 0.005 && !(e[f] > 0.005); })
       .map(function (f) { return { fonte: f, nome: nome[f], receita: r[f] }; })
@@ -740,7 +742,7 @@
     var fa = (D.por_c[S.c] || {}).fonte;
     if (!g2.links.length) { area.innerHTML = vazio('Sem receita neste recorte', 'Nenhuma receita ou empenho deste tipo no período.'); return; }
     var W = 1000, H = Math.max(380, Object.keys(g2.nos).length * 22), lay = L.layoutSankey(g2, W, H);
-    var om = L.omissosNoFluxo(D, g2), semDespesa = L.fontesSemDespesa(D, S.c);
+    var om = L.omissosNoFluxo(D, g2), semDespesa = L.fontesSemDespesa(D, S.c, modoRio);
     var out = '<div class="rola"><svg class="sankey" viewBox="-4 -26 ' + (W + 8) + ' ' + (lay.alto + 34) + '" role="img" aria-label="Receita, fonte e empenho: ' + esc(L.brl(g2.total)) + ' de receita">';
     out += '<text class="col" x="' + (lay.cols[0][0] ? 210 : 0) + '" y="-10" text-anchor="end">Receita por espécie</text><text class="col" x="' + (W / 2) + '" y="-10" text-anchor="middle">Fonte</text><text class="col" x="' + (W - 250) + '" y="-10">Empenho por função</text>';
     lay.links.forEach(function (l) {
