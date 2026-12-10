@@ -40,7 +40,7 @@ TEMPO_LEITURA = 300           # segundos por arquivo
 
 ESQUEMA = """
 CREATE TABLE IF NOT EXISTS indicadores_linhas (indicador TEXT, ano INTEGER, periodo TEXT, chave TEXT, coluna TEXT,
-    valor TEXT, lida_em TEXT, origem TEXT, PRIMARY KEY (indicador, periodo, chave, coluna));
+    valor TEXT, lida_em TEXT, origem TEXT, PRIMARY KEY (indicador, periodo, chave, coluna, lida_em));
 CREATE TABLE IF NOT EXISTS indicadores_arquivos (indicador TEXT, ano INTEGER, url TEXT, ok INTEGER, http INTEGER,
     bytes INTEGER, sha256 TEXT, formato TEXT, linhas INTEGER, nota TEXT, lida_em TEXT,
     PRIMARY KEY (indicador, ano, url));
@@ -342,6 +342,12 @@ def coletar(ctx, spec: dict, ibge: int) -> dict:
         if lida.ok:
             tipo, cab, linhas, nota = ler_tabela(lida.conteudo, spec, ibge)
             guardadas = linhas_do_banco(spec, cab, linhas, ano, hoje, url, piso)
+            # Cada leitura é uma versão do período (a chave tem a data da leitura): o parecer de uma data usa a
+            # última versão lida até ela, e a releitura do mesmo dia troca o período inteiro, sem sobrar a escola
+            # ou o CRAS que a fonte tirou.
+            for per in sorted({g["periodo"] for g in guardadas}):
+                ctx.banco.con.execute("delete from indicadores_linhas where indicador = ? and periodo = ? "
+                                      "and lida_em = ?", (spec["id"], per, hoje))
             for g in guardadas:
                 ctx.banco.inserir("indicadores_linhas", g)
             registro.update(formato=tipo, linhas=len(linhas), ok=int(bool(linhas)),

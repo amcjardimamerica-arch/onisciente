@@ -376,6 +376,18 @@ def test_fluxo_marca_em_vermelho_a_receita_do_ponto_omisso_sem_mudar_o_valor(sit
     assert "receita sem a despesa apresentada" in saida["sankey"] and not saida["erros"]
 
 
+@precisa_node
+def test_ponto_omisso_so_vai_a_demais_receitas_quando_a_especie_foi_juntada_nela(site):
+    """A espécie sem receita no recorte não pinta "Demais receitas"; só a que o rio juntou ali (revisão do PR 21)."""
+    rio = _dados(site / "origem.html")["d-tela"]
+    r = _js("""
+      const g = { nos: { aoutras: {} }, juntadas: ['5'] };
+      const d = { omissos: { fluxo: [{ criterio: 'x', especies: [3] }, { criterio: 'y', especies: [5] }] } };
+      return L.omissosNoFluxo(d, g);
+    """, rio)
+    assert [p["criterio"] for p in r["aoutras"]] == ["y"]
+
+
 # ---------------------------------------------------------------------------------------------
 # Indícios e recortes
 # ---------------------------------------------------------------------------------------------

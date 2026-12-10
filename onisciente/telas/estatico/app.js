@@ -140,7 +140,9 @@
     var out = {}, pontos = ((dados.omissos || {}).fluxo) || [];
     pontos.forEach(function (p) {
       p.especies.forEach(function (i) {
-        var id = g.nos['a' + i] ? 'a' + i : (g.nos.aoutras ? 'aoutras' : null);
+        // só a espécie que o fluxo juntou em "Demais receitas" passa a marca a esse nó; a que não tem receita no
+        // recorte (ou no modo escolhido) não marca nada.
+        var id = g.nos['a' + i] ? 'a' + i : (g.nos.aoutras && (g.juntadas || []).indexOf(String(i)) >= 0 ? 'aoutras' : null);
         if (!id) return;
         if (!out[id]) out[id] = [];
         if (out[id].indexOf(p) < 0) out[id].push(p);
@@ -219,7 +221,8 @@
       n.especial = (r === 'parada' || r === 'demais' || r === 'outras' || r === 'anteriores');
     });
     var total = 0; links.forEach(function (l) { if (l.de[0] === 'a') total += l.v; });
-    return { nos: nos, links: links, meses: ms, total: total, entra: entra, sai: sai };
+    var juntadas = ordemAf.filter(function (i) { return !manterAf[i]; });
+    return { nos: nos, links: links, meses: ms, total: total, entra: entra, sai: sai, juntadas: juntadas };
   };
   L.layoutSankey = function (grafo, W, H) {
     var cols = [[], [], []], pad = 10, nw = 14;

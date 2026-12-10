@@ -318,6 +318,26 @@ class Banco:
             for coluna, tipo in colunas.items():
                 if coluna not in existentes:
                     self.con.execute(f"ALTER TABLE {tabela} ADD COLUMN {coluna} {tipo}")
+        self._versionar_indicadores()
+
+    def _versionar_indicadores(self) -> None:
+        """Requisito 106 (revisão do PR 22): ``indicadores_linhas`` passou a ter a data da leitura na chave, para
+        cada leitura ser uma versão do período. A tabela criada com a chave antiga é refeita com a nova, com as
+        mesmas linhas, sem mudar nenhuma; os gatilhos do rastreio voltam no ``preparar`` que vem logo depois."""
+        linha = self.con.execute("SELECT sql FROM main.sqlite_master WHERE type = 'table' "
+                                 "AND name = 'indicadores_linhas'").fetchone()
+        if not linha or "coluna, lida_em)" in linha[0].replace("\n", " "):
+            return
+        from .coletores import indicadores as _ind
+        novo = next(c for c in _ind.ESQUEMA.split(";") if "indicadores_linhas" in c)
+        novo = novo.replace("IF NOT EXISTS indicadores_linhas", "indicadores_linhas_v").strip()
+        self.con.execute("DROP TABLE IF EXISTS main.indicadores_linhas_v")
+        self.con.execute(novo)
+        self.con.execute("INSERT INTO main.indicadores_linhas_v SELECT indicador, ano, periodo, chave, coluna, valor, "
+                         "lida_em, origem FROM main.indicadores_linhas")
+        self.con.execute("DROP TABLE main.indicadores_linhas")
+        self.con.execute("ALTER TABLE main.indicadores_linhas_v RENAME TO indicadores_linhas")
+        self.con.commit()
 
     def apagar_motor(self, motor: str) -> None:
         """Tira do banco tudo o que um motor gravou, para ele coletar de novo."""
