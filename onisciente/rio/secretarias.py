@@ -639,7 +639,17 @@ def _linhas_do_indicador(con: sqlite3.Connection, spec: dict, ate: date, raiz: P
             f"select {', '.join(cols)} from indicadores_linhas where indicador = ? and lida_em <= ?",
             (spec["id"], ate.isoformat()))]
     linhas += [l for l in ind.linhas_da_captura(spec, raiz) if l["lida_em"] and l["lida_em"] <= ate.isoformat()]
-    return linhas
+    return ultima_leitura(linhas)
+
+
+def ultima_leitura(linhas: list[dict]) -> list[dict]:
+    """De cada período, só as linhas da última leitura: a releitura que tirou uma escola ou um CRAS não soma a
+    célula velha, e a versão de uma leitura antiga continua valendo para o parecer de antes dela."""
+    ultima: dict[str, str] = {}
+    for l in linhas:
+        if l["lida_em"] and l["lida_em"] > ultima.get(l["periodo"], ""):
+            ultima[l["periodo"]] = l["lida_em"]
+    return [l for l in linhas if l["lida_em"] == ultima.get(l["periodo"])]
 
 
 def valores_por_ano(spec: dict, linhas: list[dict]) -> dict[int, tuple[str, float | None, int]]:
