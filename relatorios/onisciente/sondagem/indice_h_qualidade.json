@@ -1,0 +1,71 @@
+{
+ "quando": "2026-12-10T16:55:41+00:00",
+ "leituras": [
+  {
+   "fonte": "h_qualidade",
+   "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip",
+   "post": null,
+   "ok": false,
+   "http": null,
+   "erro": "URLError: [Errno 104] Connection reset by peer",
+   "bytes": 0,
+   "arquivo": "h_qualidade__download-inep-gov-br-dados-abertos-microdados-censo-escolar-2024-zip-3fb0e779.txt",
+   "segundos": 1.1
+  },
+  {
+   "fonte": "h_qualidade",
+   "url": "https://relatorioaps.saude.gov.br/cobertura/aps",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 46321,
+   "arquivo": "h_qualidade__relatorioaps-saude-gov-br-cobertura-aps-bc72e443.txt",
+   "segundos": 1.2
+  },
+  {
+   "fonte": "h_qualidade",
+   "url": "https://egestorab.saude.gov.br/paginas/acessoPublico/relatorios/relHistoricoCoberturaAB.xhtml",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 46321,
+   "arquivo": "h_qualidade__egestorab-saude-gov-br-paginas-acessopublico-relatorios-relhistoricoco-49a30503.txt",
+   "segundos": 2.5
+  },
+  {
+   "fonte": "h_qualidade",
+   "url": "https://aplicacoes.mds.gov.br/snas/vigilancia/index2.php",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 212171,
+   "arquivo": "h_qualidade__aplicacoes-mds-gov-br-snas-vigilancia-index2-php-8f8e5ded.txt",
+   "segundos": 3.3
+  },
+  {
+   "fonte": "h_qualidade",
+   "url": "https://aplicacoes.mds.gov.br/sagi/servicos/misocial?q=*:*&fq=codigo_ibge:520870&rows=2&wt=json",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 212171,
+   "arquivo": "h_qualidade__aplicacoes-mds-gov-br-sagi-servicos-misocial-q-fq-codigo-ibge-520870-r-d59890ff.txt",
+   "segundos": 2.8
+  },
+  {
+   "fonte": "h_qualidade",
+   "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 164467,
+   "arquivo": "h_qualidade__www-gov-br-cidades-pt-br-acesso-a-informacao-acoes-e-programas-saneame-eb289113.txt",
+   "segundos": 1.5
+  }
+ ]
+}
