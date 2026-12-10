@@ -1,19 +1,19 @@
 {
- "gerado_em": "2026-12-07",
+ "gerado_em": "2026-12-10",
  "situacao": "dado",
  "motivo": "",
  "cobertura": {
-  "contratos": 2272,
-  "contratos_pessoa_juridica": 1347,
-  "contratos_pessoa_fisica": 925,
-  "cnpjs": 930,
-  "cnpjs_com_cadastro": 848,
-  "cnpjs_com_qsa": 790,
+  "contratos": 2274,
+  "contratos_pessoa_juridica": 1348,
+  "contratos_pessoa_fisica": 926,
+  "cnpjs": 931,
+  "cnpjs_com_cadastro": 849,
+  "cnpjs_com_qsa": 791,
   "cnpjs_nao_encontrados": 0,
   "folha": 87473,
   "sancoes_nao_conferidas": {},
   "lacunas": [
-   "82 de 930 CNPJs contratados sem o cadastro da Receita no banco"
+   "82 de 931 CNPJs contratados sem o cadastro da Receita no banco"
   ],
   "cadastro_coletado": true
  },
@@ -21,12 +21,12 @@
   "situacao_irregular": 7,
   "pouco_tempo": 59,
   "perto_da_licitacao": 84,
-  "sem_experiencia": 1075,
-  "cnae_incompativel": 162,
+  "sem_experiencia": 1077,
+  "cnae_incompativel": 164,
   "cnae_recente": 0,
   "capital_baixo": 230,
   "porte_acima": 57,
-  "sancionada": 228,
+  "sancionada": 226,
   "socio_sancionado": 0,
   "socio_servidor": 60,
   "folha_ausente": 0,
@@ -9959,18 +9959,6 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada RENNOVA COMERCIAL LTDA (04597880000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, BASE ADMINISTRATIVA DA BDA DE OP.ESPECIAIS; de 10/09/2026 a 10/09/2027) durante a vigência do contrato do contrato 17497764000137-2-000039/2025, assinado em 23/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "17497764000137-2-000039/2025"
-     ],
-     "orgao": "17497764000137",
-     "valor": 624.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
      "texto": "a contratada RENNOVA COMERCIAL LTDA (04597880000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, UNIVERSIDADE FEDERAL DE GOIAS; de 21/09/2026 a 17/12/2026) durante a vigência do contrato do contrato 17497764000137-2-000039/2025, assinado em 23/10/2025",
      "mes": "2025-10",
      "contratos": [
@@ -10008,6 +9996,18 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
      "texto": "a contratada RENNOVA COMERCIAL LTDA (04597880000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Ministério Público do Estado de Goiás (MPGO); de 16/07/2026 a 16/01/2027) durante a vigência do contrato do contrato 17497764000137-2-000039/2025, assinado em 23/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "17497764000137-2-000039/2025"
+     ],
+     "orgao": "17497764000137",
+     "valor": 624.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada RENNOVA COMERCIAL LTDA (04597880000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, BASE ADMINISTRATIVA DA BDA DE OP.ESPECIAIS; de 10/09/2026 a 10/09/2027) durante a vigência do contrato do contrato 17497764000137-2-000039/2025, assinado em 23/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000039/2025"
@@ -13439,7 +13439,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada VARGAS COMERCIO DE FERRAMENTAS LTDA (07514710000189) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, UNIVERSIDADE FEDERAL DE GOIAS; de 21/09/2026 a 17/12/2026) durante a vigência do contrato do contrato 17577524000142-2-000061/2026, assinado em 27/08/2026",
+     "texto": "a contratada VARGAS COMERCIO DE FERRAMENTAS LTDA (07514710000189) consta no CEIS (Suspensão, EDF-SECRETARIA DE ADMINISTRAÇÃO PENITENCIÁRIA; de 08/09/2026 a 08/09/2027) durante a vigência do contrato do contrato 17577524000142-2-000061/2026, assinado em 27/08/2026",
      "mes": "2026-09",
      "contratos": [
       "17577524000142-2-000061/2026"
@@ -13451,7 +13451,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada VARGAS COMERCIO DE FERRAMENTAS LTDA (07514710000189) consta no CEIS (Suspensão, EDF-SECRETARIA DE ADMINISTRAÇÃO PENITENCIÁRIA; de 08/09/2026 a 08/09/2027) durante a vigência do contrato do contrato 17577524000142-2-000061/2026, assinado em 27/08/2026",
+     "texto": "a contratada VARGAS COMERCIO DE FERRAMENTAS LTDA (07514710000189) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, UNIVERSIDADE FEDERAL DE GOIAS; de 21/09/2026 a 17/12/2026) durante a vigência do contrato do contrato 17577524000142-2-000061/2026, assinado em 27/08/2026",
      "mes": "2026-09",
      "contratos": [
       "17577524000142-2-000061/2026"
@@ -13953,6 +13953,18 @@
      ],
      "orgao": "17577524000142",
      "valor": 344250.0
+    },
+    {
+     "tipo": "cnae_incompativel",
+     "titulo": "Atividade (CNAE) da contratada incompatível com o objeto",
+     "gravidade": "alta",
+     "texto": "o objeto do contrato 04973965000111-2-000028/2026 (Constitui objeto do presente contrato a disponibilização, pela CONTRATADA, de 02 (duas) licenças anuais de acesso à plataforma eletrônica denominada “Banco de P) é do ramo capacitação, e nenhuma das 3 atividades da contratada NP TECNOLOGIA E GESTAO DE DADOS LTDA (CNPJ 07797967000195) corresponde a ele: 6203100, 6201501, 6204000",
+     "mes": "2026-08",
+     "contratos": [
+      "04973965000111-2-000028/2026"
+     ],
+     "orgao": "04973965000111",
+     "valor": 25500.0
     },
     {
      "tipo": "capital_baixo",
@@ -17630,6 +17642,18 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
+     "texto": "a contratada QUANTICA DISTRIBUIDORA E SOLUCOES EM TECNOLOGIA LTDA (10939454000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 23/07/2026 a 23/07/2027) durante a vigência do contrato do contrato 40489303000134-2-000002/2026, assinado em 05/03/2026",
+     "mes": "2026-05",
+     "contratos": [
+      "40489303000134-2-000002/2026"
+     ],
+     "orgao": "40489303000134",
+     "valor": 30600.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
      "texto": "a contratada QUANTICA DISTRIBUIDORA E SOLUCOES EM TECNOLOGIA LTDA (10939454000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE CANDÓI - PR; de 10/08/2026 a 10/08/2028) durante a vigência do contrato do contrato 40489303000134-2-000002/2026, assinado em 05/03/2026",
      "mes": "2026-05",
      "contratos": [
@@ -17643,18 +17667,6 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
      "texto": "a contratada QUANTICA DISTRIBUIDORA E SOLUCOES EM TECNOLOGIA LTDA (10939454000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, TRIBUNAL DE CONTAS DA UNIAO; de 16/10/2026 a 15/12/2026) durante a vigência do contrato do contrato 40489303000134-2-000002/2026, assinado em 05/03/2026",
-     "mes": "2026-05",
-     "contratos": [
-      "40489303000134-2-000002/2026"
-     ],
-     "orgao": "40489303000134",
-     "valor": 30600.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada QUANTICA DISTRIBUIDORA E SOLUCOES EM TECNOLOGIA LTDA (10939454000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 23/07/2026 a 23/07/2027) durante a vigência do contrato do contrato 40489303000134-2-000002/2026, assinado em 05/03/2026",
      "mes": "2026-05",
      "contratos": [
       "40489303000134-2-000002/2026"
@@ -20482,31 +20494,19 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE BELO JARDIM - PE; de 24/08/2026 a 24/08/2029) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "17497764000137-2-000010/2025"
-     ],
-     "orgao": "17497764000137",
-     "valor": 1158.15
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 25/08/2026 a 25/08/2027) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "17497764000137-2-000010/2025"
-     ],
-     "orgao": "17497764000137",
-     "valor": 1158.15
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
      "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE LIMOEIRO - PE; de 03/08/2026 a 02/08/2027) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "17497764000137-2-000010/2025"
+     ],
+     "orgao": "17497764000137",
+     "valor": 1158.15
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE BELO JARDIM - PE; de 24/08/2026 a 24/08/2029) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000010/2025"
@@ -20542,6 +20542,18 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
+     "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 25/08/2026 a 25/08/2027) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "17497764000137-2-000010/2025"
+     ],
+     "orgao": "17497764000137",
+     "valor": 1158.15
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
      "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Prefeitura Municipal de Itapetininga (SP); de 22/05/2026 a 22/05/2029) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
      "mes": "2025-10",
      "contratos": [
@@ -20554,31 +20566,19 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE BELO JARDIM - PE; de 24/08/2026 a 24/08/2029) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "17497764000137-2-000032/2025"
-     ],
-     "orgao": "17497764000137",
-     "valor": 764.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 25/08/2026 a 25/08/2027) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "17497764000137-2-000032/2025"
-     ],
-     "orgao": "17497764000137",
-     "valor": 764.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
      "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE LIMOEIRO - PE; de 03/08/2026 a 02/08/2027) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "17497764000137-2-000032/2025"
+     ],
+     "orgao": "17497764000137",
+     "valor": 764.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE BELO JARDIM - PE; de 24/08/2026 a 24/08/2029) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000032/2025"
@@ -20603,6 +20603,18 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
      "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Suspensão, COMPANHIA DE SANEAMENTO MUNICIPAL JUIZ FORA; de 02/03/2026 a 02/09/2027) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "17497764000137-2-000032/2025"
+     ],
+     "orgao": "17497764000137",
+     "valor": 764.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 25/08/2026 a 25/08/2027) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000032/2025"
@@ -21481,6 +21493,30 @@
      "titulo": "Capital social incompatível com o valor do contrato",
      "gravidade": "media",
      "texto": "a contratada NUCLEOGOV ASSESSORIA E TECNOLOGIA LTDA (CNPJ 14580442000169) tem capital social de R$ 10.000,00, 4.8% do contrato 08948407000157-2-000006/2025 (R$ 210.000,00), abaixo de 10%",
+     "mes": "2025-07",
+     "contratos": [
+      "08948407000157-2-000006/2025"
+     ],
+     "orgao": "08948407000157",
+     "valor": 210000.0
+    },
+    {
+     "tipo": "cnae_incompativel",
+     "titulo": "Atividade (CNAE) da contratada incompatível com o objeto",
+     "gravidade": "alta",
+     "texto": "o objeto do contrato 08948407000157-2-000006/2025 (O objeto do presente CONTRATO é a prestação de serviços de assessoria e consultoria técnica especializada em transparência municipal, conforme especificações co) é do ramo alimentação, e nenhuma das 11 atividades da contratada NUCLEOGOV ASSESSORIA E TECNOLOGIA LTDA (CNPJ 14580442000169) corresponde a ele: 6201501, 6190699, 6201502, 6204000, 6209100, 6311900",
+     "mes": "2025-07",
+     "contratos": [
+      "08948407000157-2-000006/2025"
+     ],
+     "orgao": "08948407000157",
+     "valor": 210000.0
+    },
+    {
+     "tipo": "sem_experiencia",
+     "titulo": "Contratada sem experiência registrada no objeto",
+     "gravidade": "media",
+     "texto": "a contratada NUCLEOGOV ASSESSORIA E TECNOLOGIA LTDA (14580442000169) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 25/06/2025 no ramo alimentação; contrato 08948407000157-2-000006/2025, de R$ 210.000,00",
      "mes": "2025-07",
      "contratos": [
       "08948407000157-2-000006/2025"
@@ -22794,18 +22830,6 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada TEIXEIRA IMPRESSAO DIGITAL E SOLUCOES GRAFICAS LTDA (17615848000128) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, SUPERINTENDÊNCIA DA ZONA FRANCA DE MANAUS; de 21/01/2026 a 20/01/2028) durante a vigência do contrato do contrato 00001727000193-2-000003/2025, assinado em 11/02/2025",
-     "mes": "2025-02",
-     "contratos": [
-      "00001727000193-2-000003/2025"
-     ],
-     "orgao": "00001727000193",
-     "valor": 217500.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
      "texto": "a contratada TEIXEIRA IMPRESSAO DIGITAL E SOLUCOES GRAFICAS LTDA (17615848000128) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CAETITE - BA; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 00001727000193-2-000003/2025, assinado em 11/02/2025",
      "mes": "2025-02",
      "contratos": [
@@ -22831,6 +22855,18 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
      "texto": "a contratada TEIXEIRA IMPRESSAO DIGITAL E SOLUCOES GRAFICAS LTDA (17615848000128) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Município de Matupá/MT; de 22/07/2025 a 22/07/2028) durante a vigência do contrato do contrato 00001727000193-2-000003/2025, assinado em 11/02/2025",
+     "mes": "2025-02",
+     "contratos": [
+      "00001727000193-2-000003/2025"
+     ],
+     "orgao": "00001727000193",
+     "valor": 217500.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada TEIXEIRA IMPRESSAO DIGITAL E SOLUCOES GRAFICAS LTDA (17615848000128) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, SUPERINTENDÊNCIA DA ZONA FRANCA DE MANAUS; de 21/01/2026 a 20/01/2028) durante a vigência do contrato do contrato 00001727000193-2-000003/2025, assinado em 11/02/2025",
      "mes": "2025-02",
      "contratos": [
       "00001727000193-2-000003/2025"
@@ -24626,7 +24662,7 @@
      "tipo": "sem_experiencia",
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
-     "texto": "a contratada INSTITUTO FUCAPE DE TECNOLOGIAS SOCIAIS (20317623000108) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 01/09/2026 no ramo do objeto; contrato 08763363000190-2-000002/2026, de R$ 21.857.800,00",
+     "texto": "a contratada INSTITUTO FUCAPE DE TECNOLOGIAS SOCIAIS (20317623000108) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 02/09/2026 no ramo do objeto; contrato 08763363000190-2-000002/2026, de R$ 21.857.800,00",
      "mes": "2026-09",
      "contratos": [
       "08763363000190-2-000002/2026"
@@ -25987,18 +26023,6 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada CENTURION COMERCIO E SERVICOS DE INFORMATICA LTDA (22115618000130) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, INST.FED.DE EDUC.,CIENC.E TEC.DO CEARÁ; de 06/07/2026 a 06/03/2027) durante a vigência do contrato do contrato 17577524000142-2-000017/2025, assinado em 21/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "17577524000142-2-000017/2025"
-     ],
-     "orgao": "17577524000142",
-     "valor": 1117.36
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
      "texto": "a contratada CENTURION COMERCIO E SERVICOS DE INFORMATICA LTDA (22115618000130) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, UNIVERSIDADE FEDERAL DO RIO DE JANEIRO; de 01/04/2026 a 01/04/2028) durante a vigência do contrato do contrato 17577524000142-2-000017/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
@@ -26012,6 +26036,18 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
      "texto": "a contratada CENTURION COMERCIO E SERVICOS DE INFORMATICA LTDA (22115618000130) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, UNIVERSIDADE FEDERAL DE CAMPINA GRANDE; de 06/08/2026 a 06/02/2027) durante a vigência do contrato do contrato 17577524000142-2-000017/2025, assinado em 21/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "17577524000142-2-000017/2025"
+     ],
+     "orgao": "17577524000142",
+     "valor": 1117.36
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada CENTURION COMERCIO E SERVICOS DE INFORMATICA LTDA (22115618000130) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, INST.FED.DE EDUC.,CIENC.E TEC.DO CEARÁ; de 06/07/2026 a 06/03/2027) durante a vigência do contrato do contrato 17577524000142-2-000017/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000017/2025"
@@ -31836,7 +31872,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 17/09/2026 a 17/11/2028) durante a vigência do contrato do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
+     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 17/09/2026 a 17/12/2026) durante a vigência do contrato do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000059/2026"
@@ -31860,7 +31896,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 17/09/2026 a 17/12/2026) durante a vigência do contrato do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
+     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 17/09/2026 a 17/11/2028) durante a vigência do contrato do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000059/2026"
@@ -31871,8 +31907,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSELHO REGIONAL DE MEDICINA/RN; de 16/07/2026 a 16/07/2029) na data da assinatura do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
+     "gravidade": "alta",
+     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Maripá (PR); de 28/10/2026 a 28/10/2028) durante a vigência do contrato do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000059/2026"
@@ -31895,8 +31931,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Maripá (PR); de 28/10/2026 a 28/10/2028) durante a vigência do contrato do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
+     "gravidade": "critica",
+     "texto": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSELHO REGIONAL DE MEDICINA/RN; de 16/07/2026 a 16/07/2029) na data da assinatura do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000059/2026"
@@ -32949,18 +32985,6 @@
    "cadastro": true,
    "alertas": [
     {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada SOMA-SOLUCAO EM MANUTENCAO, COMERCIO E SERVICOS LTDA (30454545000139) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EES - SECRET. EST. AGR. ABAST. AQUIC. E PESCA; de 07/10/2026 a 05/12/2026) durante a vigência do contrato do contrato 17497764000137-2-000014/2025, assinado em 20/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "17497764000137-2-000014/2025"
-     ],
-     "orgao": "17497764000137",
-     "valor": 45080.0
-    },
-    {
      "tipo": "sem_experiencia",
      "titulo": "Contratada sem experiência registrada no objeto",
      "gravidade": "media",
@@ -33487,18 +33511,6 @@
      "titulo": "Contratada sediada em endereço residencial ou virtual",
      "gravidade": "media",
      "texto": "a sede da contratada GMS GOIAS MERCANTIL E SOLUCOES LTDA (CNPJ 31537116000198) tem indício de endereço residencial (RUA 33 E, SN, QUADRA116 LOTE 03 CASA 01, GARAVELO RESIDENCIAL PARK, 74932540, APARECIDA DE GOIANIA, GO); contrato 04973965000111-2-000011/2026, de R$ 486.650,00",
-     "mes": "2026-06",
-     "contratos": [
-      "04973965000111-2-000011/2026"
-     ],
-     "orgao": "04973965000111",
-     "valor": 486650.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada GMS GOIAS MERCANTIL E SOLUCOES LTDA (31537116000198) consta no CEIS (Suspensão, Prefeitura Municipal de Goianira (GO); de 05/06/2024 a 05/06/2026) na data da assinatura do contrato 04973965000111-2-000011/2026, assinado em 15/05/2026",
      "mes": "2026-06",
      "contratos": [
       "04973965000111-2-000011/2026"
@@ -39699,6 +39711,18 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
+     "texto": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Bauru - SP; de 06/01/2026 a 29/12/2027) na data da assinatura do contrato 25141524000123-2-001029/2026, assinado em 04/11/2026",
+     "mes": "2026-11",
+     "contratos": [
+      "25141524000123-2-001029/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 123930.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "critica",
      "texto": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPB-SECRETARIA ESTADO D ADMINISTRAÇÃO PARAIBA; de 17/09/2026 a 15/01/2027) na data da assinatura do contrato 25141524000123-2-001029/2026, assinado em 04/11/2026",
      "mes": "2026-11",
      "contratos": [
@@ -39712,18 +39736,6 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
      "texto": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, SECRETARIA DE ESTADO DA ADMINISTRAÇÃO; de 17/09/2026 a 16/01/2027) na data da assinatura do contrato 25141524000123-2-001029/2026, assinado em 04/11/2026",
-     "mes": "2026-11",
-     "contratos": [
-      "25141524000123-2-001029/2026"
-     ],
-     "orgao": "25141524000123",
-     "valor": 123930.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Bauru - SP; de 06/01/2026 a 29/12/2027) na data da assinatura do contrato 25141524000123-2-001029/2026, assinado em 04/11/2026",
      "mes": "2026-11",
      "contratos": [
       "25141524000123-2-001029/2026"
@@ -41740,18 +41752,6 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 17577524000142-2-000010/2025, assinado em 21/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "17577524000142-2-000010/2025"
-     ],
-     "orgao": "17577524000142",
-     "valor": 83160.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
      "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) durante a vigência do contrato do contrato 17577524000142-2-000010/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
@@ -41764,7 +41764,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, MINISTÉRIO PÚBLICO DO ESTADO DA PARAÍBA; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 17577524000142-2-000010/2025, assinado em 21/10/2025",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 17577524000142-2-000010/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000010/2025"
@@ -41777,6 +41777,18 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
      "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Ministério Público do Estado da Paraíba; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 17577524000142-2-000010/2025, assinado em 21/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "17577524000142-2-000010/2025"
+     ],
+     "orgao": "17577524000142",
+     "valor": 83160.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, MINISTÉRIO PÚBLICO DO ESTADO DA PARAÍBA; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 17577524000142-2-000010/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000010/2025"
@@ -41799,18 +41811,6 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 40475427000160-2-000008/2025, assinado em 12/11/2025",
-     "mes": "2025-11",
-     "contratos": [
-      "40475427000160-2-000008/2025"
-     ],
-     "orgao": "40475427000160",
-     "valor": 11550.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
      "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) na data da assinatura do contrato 40475427000160-2-000008/2025, assinado em 12/11/2025",
      "mes": "2025-11",
@@ -41824,7 +41824,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, MINISTÉRIO PÚBLICO DO ESTADO DA PARAÍBA; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 40475427000160-2-000008/2025, assinado em 12/11/2025",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 40475427000160-2-000008/2025, assinado em 12/11/2025",
      "mes": "2025-11",
      "contratos": [
       "40475427000160-2-000008/2025"
@@ -41837,6 +41837,18 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
      "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Ministério Público do Estado da Paraíba; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 40475427000160-2-000008/2025, assinado em 12/11/2025",
+     "mes": "2025-11",
+     "contratos": [
+      "40475427000160-2-000008/2025"
+     ],
+     "orgao": "40475427000160",
+     "valor": 11550.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, MINISTÉRIO PÚBLICO DO ESTADO DA PARAÍBA; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 40475427000160-2-000008/2025, assinado em 12/11/2025",
      "mes": "2025-11",
      "contratos": [
       "40475427000160-2-000008/2025"
@@ -41860,18 +41872,6 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 01393989000103-2-000003/2026, assinado em 26/03/2026",
-     "mes": "2026-04",
-     "contratos": [
-      "01393989000103-2-000003/2026"
-     ],
-     "orgao": "01393989000103",
-     "valor": 46200.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
      "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) na data da assinatura do contrato 01393989000103-2-000003/2026, assinado em 26/03/2026",
      "mes": "2026-04",
      "contratos": [
@@ -41883,8 +41883,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, MINISTÉRIO PÚBLICO DO ESTADO DA PARAÍBA; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 01393989000103-2-000003/2026, assinado em 26/03/2026",
+     "gravidade": "critica",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 01393989000103-2-000003/2026, assinado em 26/03/2026",
      "mes": "2026-04",
      "contratos": [
       "01393989000103-2-000003/2026"
@@ -41907,14 +41907,14 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 04973965000111-2-000009/2026, assinado em 27/04/2026",
+     "gravidade": "alta",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, MINISTÉRIO PÚBLICO DO ESTADO DA PARAÍBA; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 01393989000103-2-000003/2026, assinado em 26/03/2026",
      "mes": "2026-04",
      "contratos": [
-      "04973965000111-2-000009/2026"
+      "01393989000103-2-000003/2026"
      ],
-     "orgao": "04973965000111",
-     "valor": 115500.0
+     "orgao": "01393989000103",
+     "valor": 46200.0
     },
     {
      "tipo": "sancionada",
@@ -41931,8 +41931,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, MINISTÉRIO PÚBLICO DO ESTADO DA PARAÍBA; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 04973965000111-2-000009/2026, assinado em 27/04/2026",
+     "gravidade": "critica",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 04973965000111-2-000009/2026, assinado em 27/04/2026",
      "mes": "2026-04",
      "contratos": [
       "04973965000111-2-000009/2026"
@@ -41945,6 +41945,18 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
      "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Ministério Público do Estado da Paraíba; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 04973965000111-2-000009/2026, assinado em 27/04/2026",
+     "mes": "2026-04",
+     "contratos": [
+      "04973965000111-2-000009/2026"
+     ],
+     "orgao": "04973965000111",
+     "valor": 115500.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, MINISTÉRIO PÚBLICO DO ESTADO DA PARAÍBA; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 04973965000111-2-000009/2026, assinado em 27/04/2026",
      "mes": "2026-04",
      "contratos": [
       "04973965000111-2-000009/2026"
@@ -41968,18 +41980,6 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 08931821000153-2-000025/2026, assinado em 28/11/2025",
-     "mes": "2026-09",
-     "contratos": [
-      "08931821000153-2-000025/2026"
-     ],
-     "orgao": "08931821000153",
-     "valor": 33264.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
      "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) na data da assinatura do contrato 08931821000153-2-000025/2026, assinado em 28/11/2025",
      "mes": "2026-09",
      "contratos": [
@@ -41991,8 +41991,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, MINISTÉRIO PÚBLICO DO ESTADO DA PARAÍBA; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 08931821000153-2-000025/2026, assinado em 28/11/2025",
+     "gravidade": "critica",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 08931821000153-2-000025/2026, assinado em 28/11/2025",
      "mes": "2026-09",
      "contratos": [
       "08931821000153-2-000025/2026"
@@ -42005,6 +42005,18 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
      "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Ministério Público do Estado da Paraíba; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 08931821000153-2-000025/2026, assinado em 28/11/2025",
+     "mes": "2026-09",
+     "contratos": [
+      "08931821000153-2-000025/2026"
+     ],
+     "orgao": "08931821000153",
+     "valor": 33264.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, MINISTÉRIO PÚBLICO DO ESTADO DA PARAÍBA; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 08931821000153-2-000025/2026, assinado em 28/11/2025",
      "mes": "2026-09",
      "contratos": [
       "08931821000153-2-000025/2026"
@@ -42554,8 +42566,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada GCM COMERCIAL LTDA (43471316000174) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Urbanizadora Municipal S/A - URBAM; de 18/03/2026 a 18/09/2026) durante a vigência do contrato do contrato 17497764000137-2-000042/2025, assinado em 23/10/2025",
+     "gravidade": "critica",
+     "texto": "a contratada GCM COMERCIAL LTDA (43471316000174) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE TERRA RICA - PR; de 02/07/2025 a 02/01/2027) na data da assinatura do contrato 17497764000137-2-000042/2025, assinado em 23/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000042/2025"
@@ -42578,8 +42590,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada GCM COMERCIAL LTDA (43471316000174) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE TERRA RICA - PR; de 02/07/2025 a 02/01/2027) na data da assinatura do contrato 17497764000137-2-000042/2025, assinado em 23/10/2025",
+     "gravidade": "alta",
+     "texto": "a contratada GCM COMERCIAL LTDA (43471316000174) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Urbanizadora Municipal S/A - URBAM; de 18/03/2026 a 18/09/2026) durante a vigência do contrato do contrato 17497764000137-2-000042/2025, assinado em 23/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000042/2025"
@@ -42911,6 +42923,18 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
+     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/12/2025 a 30/12/2026) na data da assinatura do contrato 04973965000111-2-000056/2026, assinado em 04/09/2026",
+     "mes": "2026-09",
+     "contratos": [
+      "04973965000111-2-000056/2026"
+     ],
+     "orgao": "04973965000111",
+     "valor": 66300.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "critica",
      "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DA AERONAUTICA; de 09/07/2026 a 09/07/2028) na data da assinatura do contrato 04973965000111-2-000056/2026, assinado em 04/09/2026",
      "mes": "2026-09",
      "contratos": [
@@ -42924,18 +42948,6 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
      "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PRESIDENCIA DA REPUBLICA; de 31/07/2026 a 31/07/2028) na data da assinatura do contrato 04973965000111-2-000056/2026, assinado em 04/09/2026",
-     "mes": "2026-09",
-     "contratos": [
-      "04973965000111-2-000056/2026"
-     ],
-     "orgao": "04973965000111",
-     "valor": 66300.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/12/2025 a 30/12/2026) na data da assinatura do contrato 04973965000111-2-000056/2026, assinado em 04/09/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000056/2026"
@@ -42971,6 +42983,18 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
+     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/12/2025 a 30/12/2026) na data da assinatura do contrato 17577524000142-2-000049/2026, assinado em 04/09/2026",
+     "mes": "2026-09",
+     "contratos": [
+      "17577524000142-2-000049/2026"
+     ],
+     "orgao": "17577524000142",
+     "valor": 31292.16
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "critica",
      "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DA AERONAUTICA; de 09/07/2026 a 09/07/2028) na data da assinatura do contrato 17577524000142-2-000049/2026, assinado em 04/09/2026",
      "mes": "2026-09",
      "contratos": [
@@ -42984,18 +43008,6 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
      "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PRESIDENCIA DA REPUBLICA; de 31/07/2026 a 31/07/2028) na data da assinatura do contrato 17577524000142-2-000049/2026, assinado em 04/09/2026",
-     "mes": "2026-09",
-     "contratos": [
-      "17577524000142-2-000049/2026"
-     ],
-     "orgao": "17577524000142",
-     "valor": 31292.16
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/12/2025 a 30/12/2026) na data da assinatura do contrato 17577524000142-2-000049/2026, assinado em 04/09/2026",
      "mes": "2026-09",
      "contratos": [
       "17577524000142-2-000049/2026"
@@ -43042,6 +43054,18 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "critica",
+     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/12/2025 a 30/12/2026) na data da assinatura do contrato 08931821000153-2-000029/2026, assinado em 18/03/2026",
+     "mes": "2026-10",
+     "contratos": [
+      "08931821000153-2-000029/2026"
+     ],
+     "orgao": "08931821000153",
+     "valor": 103470.35
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
      "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DA AERONAUTICA; de 09/07/2026 a 09/07/2028) durante a vigência do contrato do contrato 08931821000153-2-000029/2026, assinado em 18/03/2026",
      "mes": "2026-10",
@@ -43056,18 +43080,6 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
      "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PRESIDENCIA DA REPUBLICA; de 31/07/2026 a 31/07/2028) durante a vigência do contrato do contrato 08931821000153-2-000029/2026, assinado em 18/03/2026",
-     "mes": "2026-10",
-     "contratos": [
-      "08931821000153-2-000029/2026"
-     ],
-     "orgao": "08931821000153",
-     "valor": 103470.35
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/12/2025 a 30/12/2026) na data da assinatura do contrato 08931821000153-2-000029/2026, assinado em 18/03/2026",
      "mes": "2026-10",
      "contratos": [
       "08931821000153-2-000029/2026"
@@ -43572,9 +43584,22 @@
     }
    ],
    "sancoes": [],
-   "contratos": 0,
+   "contratos": 1,
    "cadastro": true,
-   "alertas": [],
+   "alertas": [
+    {
+     "tipo": "sem_experiencia",
+     "titulo": "Contratada sem experiência registrada no objeto",
+     "gravidade": "media",
+     "texto": "a contratada DISTRIBUIDORA AGUA BOA LTDA (44223526000106) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 04/12/2026 no ramo material médico-hospitalar; contrato 25141524000123-2-001084/2026, de R$ 107.931,20",
+     "mes": "2026-12",
+     "contratos": [
+      "25141524000123-2-001084/2026"
+     ],
+     "orgao": "25141524000123",
+     "valor": 107931.2
+    }
+   ],
    "url": "",
    "lido_em": "2026-11-28",
    "fonte_cadastro": "BrasilAPI (espelho dos dados abertos do CNPJ da Receita Federal)"
@@ -43669,8 +43694,32 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "critica",
+     "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA DA SEGURANCA PUBLICA; de 19/08/2025 a 20/08/2028) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "25141524000123-2-000078/2025"
+     ],
+     "orgao": "25141524000123",
+     "valor": 1380.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
      "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, TRIBUNAL REGIONAL ELEITORAL/MT; de 12/03/2026 a 12/09/2027) durante a vigência do contrato do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "25141524000123-2-000078/2025"
+     ],
+     "orgao": "25141524000123",
+     "valor": 1380.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "critica",
+     "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Suspensão, TRIBUNAL REGIONAL FEDERAL - 3A REGIAO; de 19/02/2025 a 18/02/2027) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "25141524000123-2-000078/2025"
@@ -43694,43 +43743,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Suspensão, TRIBUNAL REGIONAL FEDERAL - 3A REGIAO; de 19/02/2025 a 18/02/2027) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "25141524000123-2-000078/2025"
-     ],
-     "orgao": "25141524000123",
-     "valor": 1380.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
      "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Controladoria Geral do Estado de São Paulo; de 19/08/2025 a 20/08/2028) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "25141524000123-2-000078/2025"
-     ],
-     "orgao": "25141524000123",
-     "valor": 1380.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Araucária (PR); de 19/01/2026 a 19/01/2028) durante a vigência do contrato do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "25141524000123-2-000078/2025"
-     ],
-     "orgao": "25141524000123",
-     "valor": 1380.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA DA SEGURANCA PUBLICA; de 19/08/2025 a 20/08/2028) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "25141524000123-2-000078/2025"
@@ -43743,6 +43756,18 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
      "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Tribunal Regional Federal da 3ª Região (TRF-3); de 19/02/2025 a 18/02/2027) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "25141524000123-2-000078/2025"
+     ],
+     "orgao": "25141524000123",
+     "valor": 1380.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Araucária (PR); de 19/01/2026 a 19/01/2028) durante a vigência do contrato do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "25141524000123-2-000078/2025"
@@ -45336,7 +45361,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 19/05/2026 a 18/05/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EES-POLÍCIA CIENTÍFICA E.DO ESPÍRITO SANTO; de 19/06/2026 a 18/06/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000029/2025"
@@ -45348,7 +45373,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSELHO REGION. DE ENGENHARIA E AGRONOMIA/PR; de 12/09/2025 a 11/09/2027) na data da assinatura do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE PRUDENTÓPOLIS - PR; de 19/02/2025 a 19/02/2028) na data da assinatura do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000029/2025"
@@ -45372,7 +45397,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE PRUDENTÓPOLIS - PR; de 19/02/2025 a 19/02/2028) na data da assinatura do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSELHO REGION. DE ENGENHARIA E AGRONOMIA/PR; de 12/09/2025 a 11/09/2027) na data da assinatura do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000029/2025"
@@ -45384,19 +45409,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Tribunal de Contas do Estado do Rio de Janeiro - TCE-RJ; de 31/07/2026 a 31/07/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "17497764000137-2-000029/2025"
-     ],
-     "orgao": "17497764000137",
-     "valor": 91569.2
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Sobral (CE); de 24/09/2026 a 24/09/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 19/05/2026 a 18/05/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000029/2025"
@@ -45420,7 +45433,19 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EES-POLÍCIA CIENTÍFICA E.DO ESPÍRITO SANTO; de 19/06/2026 a 18/06/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Sobral (CE); de 24/09/2026 a 24/09/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "17497764000137-2-000029/2025"
+     ],
+     "orgao": "17497764000137",
+     "valor": 91569.2
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Tribunal de Contas do Estado do Rio de Janeiro - TCE-RJ; de 31/07/2026 a 31/07/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000029/2025"
@@ -45444,7 +45469,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 19/05/2026 a 18/05/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EES-POLÍCIA CIENTÍFICA E.DO ESPÍRITO SANTO; de 19/06/2026 a 18/06/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
      "mes": "2026-11",
      "contratos": [
       "17577524000142-2-000117/2026"
@@ -45456,7 +45481,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSELHO REGION. DE ENGENHARIA E AGRONOMIA/PR; de 12/09/2025 a 11/09/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE PRUDENTÓPOLIS - PR; de 19/02/2025 a 19/02/2028) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
      "mes": "2026-11",
      "contratos": [
       "17577524000142-2-000117/2026"
@@ -45480,7 +45505,19 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE PRUDENTÓPOLIS - PR; de 19/02/2025 a 19/02/2028) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSELHO REGION. DE ENGENHARIA E AGRONOMIA/PR; de 12/09/2025 a 11/09/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
+     "mes": "2026-11",
+     "contratos": [
+      "17577524000142-2-000117/2026"
+     ],
+     "orgao": "17577524000142",
+     "valor": 91569.2
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "critica",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 19/05/2026 a 18/05/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
      "mes": "2026-11",
      "contratos": [
       "17577524000142-2-000117/2026"
@@ -45492,7 +45529,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Tribunal de Contas do Estado do Rio de Janeiro - TCE-RJ; de 31/07/2026 a 31/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, TRIBUNAL DE CONTAS DO ESTADO DO R. DE JANEIRO; de 31/07/2026 a 31/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
      "mes": "2026-11",
      "contratos": [
       "17577524000142-2-000117/2026"
@@ -45516,19 +45553,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, TRIBUNAL DE CONTAS DO ESTADO DO R. DE JANEIRO; de 31/07/2026 a 31/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
-     "mes": "2026-11",
-     "contratos": [
-      "17577524000142-2-000117/2026"
-     ],
-     "orgao": "17577524000142",
-     "valor": 91569.2
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EES-POLÍCIA CIENTÍFICA E.DO ESPÍRITO SANTO; de 19/06/2026 a 18/06/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
+     "texto": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Tribunal de Contas do Estado do Rio de Janeiro - TCE-RJ; de 31/07/2026 a 31/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
      "mes": "2026-11",
      "contratos": [
       "17577524000142-2-000117/2026"
@@ -47891,7 +47916,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada SOLUCAO MATERIAIS E SERVICOS LTDA (48920400000141) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Secretaria de Estado de Justiça e Cidadania do DF; de 25/08/2025 a 24/08/2028) na data da assinatura do contrato 17577524000142-2-000019/2025, assinado em 21/10/2025",
+     "texto": "a contratada SOLUCAO MATERIAIS E SERVICOS LTDA (48920400000141) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, FUNDACAO OSWALDO CRUZ; de 23/09/2025 a 23/09/2028) na data da assinatura do contrato 17577524000142-2-000019/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000019/2025"
@@ -47903,7 +47928,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada SOLUCAO MATERIAIS E SERVICOS LTDA (48920400000141) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, FUNDACAO OSWALDO CRUZ; de 23/09/2025 a 23/09/2028) na data da assinatura do contrato 17577524000142-2-000019/2025, assinado em 21/10/2025",
+     "texto": "a contratada SOLUCAO MATERIAIS E SERVICOS LTDA (48920400000141) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Secretaria de Estado de Justiça e Cidadania do DF; de 25/08/2025 a 24/08/2028) na data da assinatura do contrato 17577524000142-2-000019/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000019/2025"
@@ -49784,7 +49809,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 03/09/2026 a 03/03/2027) durante a vigência do contrato do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
+     "texto": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 24/11/2026 a 24/03/2027) durante a vigência do contrato do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
      "mes": "2026-07",
      "contratos": [
       "25141524000123-2-000094/2026"
@@ -49807,8 +49832,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 24/11/2026 a 24/03/2027) durante a vigência do contrato do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
+     "gravidade": "critica",
+     "texto": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, FUNDO CONSTITUCIONAL DO DISTRITO FEDERAL; de 30/04/2026 a 30/04/2028) na data da assinatura do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
      "mes": "2026-07",
      "contratos": [
       "25141524000123-2-000094/2026"
@@ -49831,8 +49856,8 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "critica",
-     "texto": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, FUNDO CONSTITUCIONAL DO DISTRITO FEDERAL; de 30/04/2026 a 30/04/2028) na data da assinatura do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
+     "gravidade": "alta",
+     "texto": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 03/09/2026 a 03/03/2027) durante a vigência do contrato do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
      "mes": "2026-07",
      "contratos": [
       "25141524000123-2-000094/2026"
@@ -51507,7 +51532,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada LEGACY DISTRIBUIDORA DE INFORMATICA E ELETROELETRONICOS LTDA (52504817000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSÓRCIO INTERMUN.DE SAÚDE DE PATO BRANCO-PR; de 21/05/2025 a 21/05/2027) durante a vigência do contrato do contrato 04973965000111-2-000048/2024, assinado em 12/11/2024",
+     "texto": "a contratada LEGACY DISTRIBUIDORA DE INFORMATICA E ELETROELETRONICOS LTDA (52504817000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Município de Matupá/MT; de 17/10/2025 a 17/10/2028) durante a vigência do contrato do contrato 04973965000111-2-000048/2024, assinado em 12/11/2024",
      "mes": "2024-11",
      "contratos": [
       "04973965000111-2-000048/2024"
@@ -51519,7 +51544,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada LEGACY DISTRIBUIDORA DE INFORMATICA E ELETROELETRONICOS LTDA (52504817000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Município de Matupá/MT; de 17/10/2025 a 17/10/2028) durante a vigência do contrato do contrato 04973965000111-2-000048/2024, assinado em 12/11/2024",
+     "texto": "a contratada LEGACY DISTRIBUIDORA DE INFORMATICA E ELETROELETRONICOS LTDA (52504817000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSÓRCIO INTERMUN.DE SAÚDE DE PATO BRANCO-PR; de 21/05/2025 a 21/05/2027) durante a vigência do contrato do contrato 04973965000111-2-000048/2024, assinado em 12/11/2024",
      "mes": "2024-11",
      "contratos": [
       "04973965000111-2-000048/2024"
@@ -52191,7 +52216,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada E3F ENGENHARIA E COMERCIO LTDA (53385909000171) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DA AERONAUTICA; de 27/10/2026 a 27/04/2027) durante a vigência do contrato do contrato 17497764000137-2-000033/2025, assinado em 29/10/2025",
+     "texto": "a contratada E3F ENGENHARIA E COMERCIO LTDA (53385909000171) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 21/07/2026 a 20/07/2029) durante a vigência do contrato do contrato 17497764000137-2-000033/2025, assinado em 29/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000033/2025"
@@ -52203,7 +52228,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada E3F ENGENHARIA E COMERCIO LTDA (53385909000171) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 21/07/2026 a 20/07/2029) durante a vigência do contrato do contrato 17497764000137-2-000033/2025, assinado em 29/10/2025",
+     "texto": "a contratada E3F ENGENHARIA E COMERCIO LTDA (53385909000171) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DA AERONAUTICA; de 27/10/2026 a 27/04/2027) durante a vigência do contrato do contrato 17497764000137-2-000033/2025, assinado em 29/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17497764000137-2-000033/2025"
@@ -52488,7 +52513,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DA AERONÁUTICA; de 04/08/2026 a 03/08/2027) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
+     "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE FERNANDOPOLIS - SP; de 11/05/2026 a 11/05/2027) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000048/2026"
@@ -52511,8 +52536,20 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CONCORDIA - SC; de 08/09/2026 a 08/09/2028) durante a vigência do contrato do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
+     "mes": "2026-09",
+     "contratos": [
+      "04973965000111-2-000048/2026"
+     ],
+     "orgao": "04973965000111",
+     "valor": 21714.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
-     "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE FERNANDOPOLIS - SP; de 11/05/2026 a 11/05/2027) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
+     "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DA AERONÁUTICA; de 04/08/2026 a 03/08/2027) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000048/2026"
@@ -52537,18 +52574,6 @@
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
      "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de João Pessoa (PB); de 17/07/2026 a 17/07/2027) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
-     "mes": "2026-09",
-     "contratos": [
-      "04973965000111-2-000048/2026"
-     ],
-     "orgao": "04973965000111",
-     "valor": 21714.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CONCORDIA - SC; de 08/09/2026 a 08/09/2028) durante a vigência do contrato do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
      "mes": "2026-09",
      "contratos": [
       "04973965000111-2-000048/2026"
@@ -56743,30 +56768,6 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA FEDERAL; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "17577524000142-2-000013/2025"
-     ],
-     "orgao": "17577524000142",
-     "valor": 7085.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE UBIRATA - PR; de 28/01/2026 a 28/01/2029) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "17577524000142-2-000013/2025"
-     ],
-     "orgao": "17577524000142",
-     "valor": 7085.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
      "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 23/09/2025 a 23/09/2027) na data da assinatura do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
      "mes": "2025-10",
@@ -56791,8 +56792,32 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE ENTRE RIOS DO OESTE; de 02/04/2026 a 02/04/2028) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "17577524000142-2-000013/2025"
+     ],
+     "orgao": "17577524000142",
+     "valor": 7085.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
      "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, UNIVERSIDADE FEDERAL DE MINAS GERAIS; de 19/09/2025 a 19/09/2027) na data da assinatura do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "17577524000142-2-000013/2025"
+     ],
+     "orgao": "17577524000142",
+     "valor": 7085.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA FEDERAL; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000013/2025"
@@ -56816,7 +56841,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Justiça Federal da Bahia; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE UBIRATA - PR; de 28/01/2026 a 28/01/2029) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000013/2025"
@@ -56840,37 +56865,13 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE ENTRE RIOS DO OESTE; de 02/04/2026 a 02/04/2028) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Justiça Federal da Bahia; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "17577524000142-2-000013/2025"
      ],
      "orgao": "17577524000142",
      "valor": 7085.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA FEDERAL; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "25141524000123-2-000080/2025"
-     ],
-     "orgao": "25141524000123",
-     "valor": 5280.0
-    },
-    {
-     "tipo": "sancionada",
-     "titulo": "Contratada impedida ou sancionada na data do contrato",
-     "gravidade": "alta",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE UBIRATA - PR; de 28/01/2026 a 28/01/2029) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
-     "mes": "2025-10",
-     "contratos": [
-      "25141524000123-2-000080/2025"
-     ],
-     "orgao": "25141524000123",
-     "valor": 5280.0
     },
     {
      "tipo": "sancionada",
@@ -56899,8 +56900,32 @@
     {
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE ENTRE RIOS DO OESTE; de 02/04/2026 a 02/04/2028) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "25141524000123-2-000080/2025"
+     ],
+     "orgao": "25141524000123",
+     "valor": 5280.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "critica",
      "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, UNIVERSIDADE FEDERAL DE MINAS GERAIS; de 19/09/2025 a 19/09/2027) na data da assinatura do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
+     "mes": "2025-10",
+     "contratos": [
+      "25141524000123-2-000080/2025"
+     ],
+     "orgao": "25141524000123",
+     "valor": 5280.0
+    },
+    {
+     "tipo": "sancionada",
+     "titulo": "Contratada impedida ou sancionada na data do contrato",
+     "gravidade": "alta",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA FEDERAL; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "25141524000123-2-000080/2025"
@@ -56924,7 +56949,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Justiça Federal da Bahia; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE UBIRATA - PR; de 28/01/2026 a 28/01/2029) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "25141524000123-2-000080/2025"
@@ -56948,7 +56973,7 @@
      "tipo": "sancionada",
      "titulo": "Contratada impedida ou sancionada na data do contrato",
      "gravidade": "alta",
-     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE ENTRE RIOS DO OESTE; de 02/04/2026 a 02/04/2028) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
+     "texto": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Justiça Federal da Bahia; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
      "mes": "2025-10",
      "contratos": [
       "25141524000123-2-000080/2025"

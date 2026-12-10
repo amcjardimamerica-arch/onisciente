@@ -133,6 +133,33 @@
     return Object.keys(meses).filter(function (m) { return m.slice(0, 4) === c.slice(0, 4) && m <= c; }).sort();
   };
   var CLASSES = { vinculada: 'Vinculada', livre: 'Livre', sem_catalogo: 'Sem catálogo' };
+  // Pontos omissos da auditoria do selo no fluxo (config/pontos_omissos.yml): devolve, por nó de receita do
+  // desenho, os pontos que deixam aquela entrada sem a despesa (ou a apresentação) exigida. A espécie pequena
+  // que o desenho juntou em "Demais receitas" leva a marca para esse nó. Só marca; nenhum valor muda.
+  L.omissosNoFluxo = function (dados, g) {
+    var out = {}, pontos = ((dados.omissos || {}).fluxo) || [];
+    pontos.forEach(function (p) {
+      p.especies.forEach(function (i) {
+        // só a espécie que o fluxo juntou em "Demais receitas" passa a marca a esse nó; a que não tem receita no
+        // recorte (ou no modo escolhido) não marca nada.
+        var id = g.nos['a' + i] ? 'a' + i : (g.nos.aoutras && (g.juntadas || []).indexOf(String(i)) >= 0 ? 'aoutras' : null);
+        if (!id) return;
+        if (!out[id]) out[id] = [];
+        if (out[id].indexOf(p) < 0) out[id].push(p);
+      });
+    });
+    return out;
+  };
+  // Fontes com receita no ano e nenhum empenho apresentado nos mesmos meses: a receita sem a respectiva despesa.
+  L.fontesSemDespesa = function (dados, c) {
+    var r = {}, e = {}, nome = {};
+    L.mesesDoAno(dados.meses, c).forEach(function (m) {
+      (dados.meses[m].fv || []).forEach(function (x) { r[x[0]] = (r[x[0]] || 0) + x[3]; e[x[0]] = (e[x[0]] || 0) + x[4]; nome[x[0]] = x[1]; });
+    });
+    return Object.keys(r).filter(function (f) { return r[f] > 0.005 && !(e[f] > 0.005); })
+      .map(function (f) { return { fonte: f, nome: nome[f], receita: r[f] }; })
+      .sort(function (a, b) { return b.receita - a.receita; });
+  };
   L.somarRio = function (dados, c, modo, funcao, nomesFuncao) {
     modo = modo || 'todo';
     var ms = L.mesesDoAno(dados.meses, c), ai = {}, bf = {};
@@ -194,7 +221,8 @@
       n.especial = (r === 'parada' || r === 'demais' || r === 'outras' || r === 'anteriores');
     });
     var total = 0; links.forEach(function (l) { if (l.de[0] === 'a') total += l.v; });
-    return { nos: nos, links: links, meses: ms, total: total, entra: entra, sai: sai };
+    var juntadas = ordemAf.filter(function (i) { return !manterAf[i]; });
+    return { nos: nos, links: links, meses: ms, total: total, entra: entra, sai: sai, juntadas: juntadas };
   };
   L.layoutSankey = function (grafo, W, H) {
     var cols = [[], [], []], pad = 10, nw = 14;
@@ -712,18 +740,20 @@
     var fa = (D.por_c[S.c] || {}).fonte;
     if (!g2.links.length) { area.innerHTML = vazio('Sem receita neste recorte', 'Nenhuma receita ou empenho deste tipo no período.'); return; }
     var W = 1000, H = Math.max(380, Object.keys(g2.nos).length * 22), lay = L.layoutSankey(g2, W, H);
+    var om = L.omissosNoFluxo(D, g2), semDespesa = L.fontesSemDespesa(D, S.c);
     var out = '<div class="rola"><svg class="sankey" viewBox="-4 -26 ' + (W + 8) + ' ' + (lay.alto + 34) + '" role="img" aria-label="Receita, fonte e empenho: ' + esc(L.brl(g2.total)) + ' de receita">';
     out += '<text class="col" x="' + (lay.cols[0][0] ? 210 : 0) + '" y="-10" text-anchor="end">Receita por espécie</text><text class="col" x="' + (W / 2) + '" y="-10" text-anchor="middle">Fonte</text><text class="col" x="' + (W - 250) + '" y="-10">Empenho por função</text>';
     lay.links.forEach(function (l) {
       var a = g2.nos[l.de], b = g2.nos[l.para], x0 = a.x + a.w, x1 = b.x, xm = (x0 + x1) / 2;
-      out += '<path class="' + l.cl + ' n" data-f="' + esc(fa) + '" data-v="' + l.v + '" tabindex="-1" d="M' + x0 + ',' + l.y0.toFixed(1) + ' C' + xm + ',' + l.y0.toFixed(1) + ' ' + xm + ',' + l.y1.toFixed(1) + ' ' + x1 + ',' + l.y1.toFixed(1) +
-        '" stroke-width="' + l.w.toFixed(1) + '"><title>' + esc(a.nome + ' para ' + b.nome + ': ' + L.brl(l.v)) + '</title></path>';
+      out += '<path class="' + l.cl + (om[l.de] ? ' omisso' : '') + ' n" data-f="' + esc(fa) + '" data-v="' + l.v + '" tabindex="-1" d="M' + x0 + ',' + l.y0.toFixed(1) + ' C' + xm + ',' + l.y0.toFixed(1) + ' ' + xm + ',' + l.y1.toFixed(1) + ' ' + x1 + ',' + l.y1.toFixed(1) +
+        '" stroke-width="' + l.w.toFixed(1) + '"><title>' + esc(a.nome + ' para ' + b.nome + ': ' + L.brl(l.v) + (om[l.de] ? ' (ponto omisso: ' + om[l.de].map(function (p) { return p.criterio; }).join(', ') + ')' : '')) + '</title></path>';
     });
     lay.cols.forEach(function (col, i) {
       col.forEach(function (n) {
         var cor = n.id[0] === 'l' ? (n.id === 'lvinculada' ? 'var(--vinc)' : n.id === 'llivre' ? 'var(--livre)' : 'var(--semcat)') :
           n.id === 'fparada' ? 'var(--parado)' : n.esfera ? 'var(--' + n.esfera + ')' : 'var(--ink-3)';
-        out += '<g class="no"><rect x="' + n.x + '" y="' + n.y.toFixed(1) + '" width="' + n.w + '" height="' + n.h.toFixed(1) + '" fill="' + cor + '"/>';
+        out += '<g class="no' + (om[n.id] ? ' omisso' : '') + '">' + (om[n.id] ? '<title>' + esc(n.nome + ': receita sem a despesa apresentada. ' + om[n.id].map(function (p) { return p.criterio + ' ' + p.titulo + ' (' + p.motivo + ')'; }).join('; ')) + '</title>' : '') +
+          '<rect x="' + n.x + '" y="' + n.y.toFixed(1) + '" width="' + n.w + '" height="' + n.h.toFixed(1) + '" fill="' + cor + '"/>';
         var tx = i === 0 ? n.x - 6 : n.x + n.w + 6, anc = i === 0 ? 'end' : 'start', ty = n.y + n.h / 2;
         if (n.h > 9 || i === 1) {
           out += '<text x="' + tx + '" y="' + (ty - 1).toFixed(1) + '" text-anchor="' + anc + '">' + esc(n.nome.length > 34 ? n.nome.slice(0, 33) + '…' : n.nome) + '</text>' +
@@ -735,7 +765,15 @@
     out += '</svg></div>';
     out += '<p class="legenda"><span><i style="background:var(--vinc)"></i>Recurso vinculado</span><span><i style="background:var(--livre)"></i>Recurso livre</span>' +
       '<span><i style="background:var(--semcat)"></i>Fonte sem catálogo</span><span><i style="background:var(--parado)"></i>Arrecadado e não empenhado</span>' +
-      '<span><i style="background:var(--federal)"></i>Federal</span><span><i style="background:var(--estadual)"></i>Estadual</span><span><i style="background:var(--municipal)"></i>Municipal</span></p>';
+      '<span><i style="background:var(--federal)"></i>Federal</span><span><i style="background:var(--estadual)"></i>Estadual</span><span><i style="background:var(--municipal)"></i>Municipal</span>' +
+      '<span><i style="background:var(--critico)"></i>Receita sem a despesa apresentada (ponto omisso)</span></p>';
+    var marcados = Object.keys(om);
+    if (marcados.length || semDespesa.length) {
+      out += '<p class="nota">Em vermelho, a entrada da receita que chega sem a despesa (ou a apresentação) que a lei pede. O valor é o da fonte; só a cor muda.</p><ul class="omissos-lista">' +
+        marcados.map(function (id) { return '<li><b>' + esc(g2.nos[id].nome) + '</b>: ' + om[id].map(function (p) { return esc(p.criterio + ' ' + p.titulo) + ' (' + esc(p.motivo) + ')'; }).join('; ') + '</li>'; }).join('') +
+        semDespesa.slice(0, 8).map(function (x) { return '<li><b>Fonte ' + esc(x.fonte) + '</b> ' + esc(x.nome || '') + ': ' + num({ v: x.receita, f: fa }) + ' de receita e nenhum empenho apresentado no período</li>'; }).join('') +
+        (semDespesa.length > 8 ? '<li>Mais ' + (semDespesa.length - 8) + ' fonte(s) com receita e sem empenho no período (na tabela).</li>' : '') + '</ul>';
+    }
     if (funcaoDoRecorte()) out += '<p class="nota">Com ' + esc(nomeSec(S.s)) + ' no recorte, o empenho destaca a função ' + esc(nomeFuncao(funcaoDoRecorte())) + ' e junta as demais; a receita é a do Município inteiro, porque a receita não tem secretaria.</p>';
     var linhasTab = Object.keys(g2.nos).map(function (id) { return g2.nos[id]; }).sort(function (a, b) { return a.col - b.col || b.v - a.v; });
     out += '<details style="margin-top:8px"><summary>Em tabela (' + g2.meses.length + ' mês(es), ' + (modoRio === 'todo' ? 'todas as fontes' : 'recurso ' + (modoRio === 'vinculada' ? 'vinculado' : 'livre')) + ')</summary><table class="t"><thead><tr><th>Coluna</th><th>Item</th><th class="num">Valor</th></tr></thead><tbody>' +

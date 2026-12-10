@@ -314,15 +314,8 @@
 - id: 38
   bloco: Selos
   requisito: Dica mostra a fonte e o clique abre o original
-  situacao: parcial
-  evidencia: 'Todo número das telas é {v, f}; a dica mostra a fonte, a data da leitura e a impressão digital; o clique abre
-    o endereço lido ou diz que o original não está guardado no banco; a cópia vai junto só quando a impressão digital bate
-    Em 09/12/2026 o fluxo de publicação do painel passou a baixar os artefatos de respostas cruas mais recentes das agendas
-    e da coleta histórica (onisciente/brutos.py) e a montar o site com --brutos: a cópia da resposta vai junto, em originais/<sha256>,
-    só quando o sha256 dela bate com a impressão digital da fonte, e o clique abre a cópia, com o endereço lido guardado na
-    fonte (trava test_copia_do_original_vai_junto_so_quando_o_sha256_bate).'
-  falta: 'Falta a primeira publicação do painel com o novo fluxo: só ela mostra quantas fontes ganham a cópia guardada (o
-    download com o token do fluxo, a retenção de 14 dias dos artefatos e o limite de 600 MB por artefato decidem isso).'
+  situacao: cumprido
+  evidencia: 'Todo número das telas é {v, f}; a dica mostra a fonte, a data da leitura e a impressão digital; o clique abre o endereço lido ou diz que o original não está guardado no banco; a cópia vai junto só quando a impressão digital bate Em 09/12/2026 o fluxo de publicação do painel passou a baixar os artefatos de respostas cruas mais recentes das agendas e da coleta histórica (onisciente/brutos.py) e a montar o site com --brutos: a cópia da resposta vai junto, em originais/<sha256>, só quando o sha256 dela bate com a impressão digital da fonte, e o clique abre a cópia, com o endereço lido guardado na fonte (trava test_copia_do_original_vai_junto_so_quando_o_sha256_bate). Em 10/12/2026 a primeira publicação com o novo fluxo (Publicar painel, execução 48605010049) baixou 19 artefatos de respostas cruas (7.557 arquivos) e publicou 72 cópias de 4.420 respostas cruas cujo sha256 bate, em 787 fontes de 14 páginas.'
   trava: testes/test_telas.py::test_todo_numero_tem_fonte_e_a_fonte_diz_onde_esta_o_original
 - id: 39
   bloco: Selos
@@ -871,19 +864,8 @@
   bloco: Secretarias
   requisito: Indicador de qualidade dos planos municipais
   situacao: parcial
-  evidencia: 'Qualidade do plano de cada pasta no último exercício fechado: aderência (1 menos a parte da dotação inicial
-    refeita por créditos) e execução (liquidado sobre autorizado), nota de 0 a 100; o plano, a norma, o indicador setorial
-    e a fonte ficam no [qualidade] de cada dominios/*.toml. Em 09/12/2026 os indicadores das outras pastas ganharam coleta
-    própria (motor indicadores na agenda mensal, [[qualidade.coleta]] de cada dominios/*.toml): matrículas em creche da rede
-    municipal nos microdados do Censo Escolar (TP_DEPENDENCIA 3), cobertura da atenção primária (relatórios públicos da APS
-    e e-Gestor AB), famílias em acompanhamento pelo PAIF no RMA do CRAS (campo A.1) e despesa do manejo de resíduos por habitante
-    no SINISA. Cada linha do Município fica como a fonte publicou (indicadores_linhas) e cada arquivo tentado com tamanho,
-    sha256 e nota (indicadores_arquivos); a captura do Chrome da titular entra no mesmo formato, e o parecer de uma data só
-    usa o que se leu até ela (trava test_motor_indicadores_grava_e_a_qualidade_le_so_o_que_se_leu_ate_a_data).'
-  falta: 'Nenhum valor desses indicadores coletado ainda: a primeira agenda mensal com o motor indicadores e a sondagem h_qualidade
-    mostram os formatos reais. O servidor do INEP derrubou o robô na sondagem h_ideb (a creche pode precisar do Chrome da
-    titular); a cobertura da APS sai em páginas de aplicação, sem arquivo conhecido; o endereço do RMA e o cabeçalho da planilha
-    do SINISA ainda não foram confirmados.'
+  evidencia: 'Qualidade do plano de cada pasta no último exercício fechado: aderência (1 menos a parte da dotação inicial refeita por créditos) e execução (liquidado sobre autorizado), nota de 0 a 100; o plano, a norma, o indicador setorial e a fonte ficam no [qualidade] de cada dominios/*.toml. Em 09/12/2026 os indicadores das outras pastas ganharam coleta própria (motor indicadores na agenda mensal, [[qualidade.coleta]] de cada dominios/*.toml): matrículas em creche da rede municipal nos microdados do Censo Escolar (TP_DEPENDENCIA 3), cobertura da atenção primária (relatórios públicos da APS e e-Gestor AB), famílias em acompanhamento pelo PAIF no RMA do CRAS (campo A.1) e despesa do manejo de resíduos por habitante no SINISA. Cada linha do Município fica como a fonte publicou (indicadores_linhas) e cada arquivo tentado com tamanho, sha256 e nota (indicadores_arquivos); a captura do Chrome da titular entra no mesmo formato, e o parecer de uma data só usa o que se leu até ela (trava test_motor_indicadores_grava_e_a_qualidade_le_so_o_que_se_leu_ate_a_data). Em 10/12/2026 a cobertura da atenção primária de Goiânia foi lida no Chrome da titular no relatório público Cobertura Potencial da APS (e-Gestor AB), de JAN/2024 a SET/2026, e entrou como captura (dados/onisciente/capturas/aps_goiania_2026-12-10.json): 55,10% em DEZ/2024, 53,70% em DEZ/2025 e 51,97% em SET/2026.'
+  falta: 'Faltam a creche (microdados do INEP), o PAIF no RMA e o SINISA: o INEP derruba o robô e o MDS e o SINISA ainda não foram lidos no Chrome da titular.'
   trava: testes/test_dominios.py::test_qualidade_do_plano_por_secretaria
 - id: 107
   bloco: Secretarias
