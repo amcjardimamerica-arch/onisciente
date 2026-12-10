@@ -1,0 +1,7 @@
+URL: https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip
+POST: {}
+OK: False
+HTTP: None
+ERRO: URLError: [Errno 104] Connection reset by peer
+BYTES: 0
+
