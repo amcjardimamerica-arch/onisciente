@@ -696,3 +696,25 @@ def test_releitura_do_indicador_troca_o_periodo_e_guarda_a_versao_do_parecer_ant
     assert S.indicador_coletado(con, spec, 2025, date(2026, 12, 31), raiz=tmp_path)["valor"] == 300.0
     assert S.indicador_coletado(con, spec, 2025, date(2027, 1, 10), raiz=tmp_path)["valor"] == 110.0
     con.close()
+
+
+def test_banco_com_a_chave_antiga_dos_indicadores_e_refeito_com_as_mesmas_linhas(tmp_path):
+    """O banco criado antes da versão por leitura (chave sem lida_em) ganha a chave nova ao abrir, sem perder linha
+    (revisão do PR 22)."""
+    import shutil, sqlite3
+    from onisciente.historico import Banco
+    origem = Banco(tmp_path / "h.db")
+    origem.fechar()
+    con = sqlite3.connect(tmp_path / "h.db")
+    con.execute("DROP TABLE indicadores_linhas")
+    con.execute("CREATE TABLE indicadores_linhas (indicador TEXT, ano INTEGER, periodo TEXT, chave TEXT, coluna TEXT, "
+                "valor TEXT, lida_em TEXT, origem TEXT, PRIMARY KEY (indicador, periodo, chave, coluna))")
+    con.execute("INSERT INTO indicadores_linhas VALUES ('t', 2024, '2024', 'A', 'QT', '100', '2026-12-01', 'u')")
+    con.commit(); con.close()
+    b = Banco.abrir(tmp_path / "h.db")
+    sql = b.con.execute("select sql from sqlite_master where name = 'indicadores_linhas'").fetchone()[0]
+    assert "coluna, lida_em)" in sql
+    assert b.con.execute("select valor, lida_em from indicadores_linhas").fetchall() == [("100", "2026-12-01")]
+    b.con.execute("INSERT INTO indicadores_linhas VALUES ('t', 2024, '2024', 'A', 'QT', '110', '2027-01-05', 'u')")
+    assert b.con.execute("select count(*) from indicadores_linhas").fetchone()[0] == 2
+    b.fechar()
