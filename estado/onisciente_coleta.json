@@ -55,6 +55,13 @@
       "ciclo_dias": 7,
       "ultimo_sucesso": "2026-12-10T02:25:29+00:00",
       "sha256": null
+    },
+    "agenda-serie": {
+      "ultima_tentativa": "2026-12-11T07:58:12+00:00",
+      "url": "agenda:serie",
+      "ciclo_dias": 31,
+      "ultimo_sucesso": "2026-12-11T07:58:12+00:00",
+      "sha256": null
     }
   }
 }
