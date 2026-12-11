@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-10T16:52:50+00:00",
+ "rodada": "2026-12-11T18:00:57+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -81,9 +81,9 @@
    "chamadas": 656,
    "ok": 656,
    "falhas": 0,
-   "tentativas": 657,
+   "tentativas": 656,
    "http_429": 0,
-   "segundos": 636.0,
+   "segundos": 483.6,
    "erros": {}
   },
   {
@@ -188,16 +188,13 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 2270,
-   "ok": 2268,
-   "falhas": 2,
-   "tentativas": 2405,
+   "chamadas": 2407,
+   "ok": 2407,
+   "falhas": 0,
+   "tentativas": 2552,
    "http_429": 0,
-   "segundos": 56198.7,
-   "erros": {
-    "RemoteDisconnected: Remote end closed connection without response": 1,
-    "não tentado: tempo do motor nesta rodada esgotado": 1
-   }
+   "segundos": 57980.0,
+   "erros": {}
   },
   {
    "motor": "pncp_arquivos",
@@ -213,45 +210,45 @@
   {
    "motor": "pncp_compras_arquivos",
    "nome": "Documentos das contratações no PNCP (edital, termo de referência, estudo técnico)",
-   "chamadas": 6890,
-   "ok": 6890,
+   "chamadas": 6898,
+   "ok": 6898,
    "falhas": 0,
-   "tentativas": 6890,
+   "tentativas": 6898,
    "http_429": 0,
-   "segundos": 7283.5,
+   "segundos": 7294.3,
    "erros": {}
   },
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 17504,
-   "ok": 17438,
-   "falhas": 66,
-   "tentativas": 17605,
+   "chamadas": 17578,
+   "ok": 17514,
+   "falhas": 64,
+   "tentativas": 17679,
    "http_429": 0,
-   "segundos": 88256.5,
+   "segundos": 87262.2,
    "erros": {
-    "RemoteDisconnected: Remote end closed connection without response": 2,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-10T15:09:01.483689435-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-10T15:09:02.493899064-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-10T15:09:32.945044536-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-10T15:09:29.282652784-03:00\",\"status\":\"40": 1
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-11T15:33:09.240405294-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-11T15:33:10.792506481-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-11T15:33:13.272657540-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-11T15:33:14.390722256-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-11T15:33:15.597264195-03:00\",\"status\":\"40": 1
    }
   },
   {
    "motor": "qd",
    "nome": "Diário Oficial pelo Querido Diário",
-   "chamadas": 192,
+   "chamadas": 190,
    "ok": 4,
-   "falhas": 188,
-   "tentativas": 47,
+   "falhas": 186,
+   "tentativas": 40,
    "http_429": 0,
-   "segundos": 1122.9,
+   "segundos": 766.0,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 174,
     "HTTP 503": 10,
-    "TimeoutError: The read operation timed out": 2,
-    "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 2
+    "TimeoutError: The read operation timed out": 1,
+    "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 1
    }
   },
   {
@@ -262,7 +259,7 @@
    "falhas": 0,
    "tentativas": 6,
    "http_429": 0,
-   "segundos": 3.6,
+   "segundos": 2.7,
    "erros": {}
   },
   {
@@ -297,7 +294,7 @@
    "falhas": 0,
    "tentativas": 72,
    "http_429": 0,
-   "segundos": 26.1,
+   "segundos": 25.5,
    "erros": {}
   },
   {
@@ -410,7 +407,7 @@
    "entregue": 27
   },
   "edicoes_diario": {
-   "querido_diario": 25,
+   "querido_diario": 27,
    "sileg": 730
   },
   "repasses_fnas": [
@@ -418,7 +415,7 @@
    26680069.8
   ],
   "repasses_fnas_arquivo": 0,
-  "contratacoes_pncp": 2779,
+  "contratacoes_pncp": 2782,
   "contratos_pncp": [
    2277,
    62
@@ -764,13 +761,6 @@
    "proposta": "Ver a tabela coletas do banco para os endereços exatos."
   },
   {
-   "tipo": "falha",
-   "motor": "pncp",
-   "titulo": "Contratações (PNCP): 2 de 2270 chamadas falharam",
-   "detalhe": "Erro mais comum: RemoteDisconnected: Remote end closed connection without response (1 vezes).",
-   "proposta": "Ver a tabela coletas do banco para os endereços exatos."
-  },
-  {
    "tipo": "melhoria",
    "motor": "siconfi",
    "titulo": "O domínio educacao procura o anexo “RREO-Anexo 8”, que não veio do SICONFI",
@@ -839,13 +829,6 @@
    "titulo": "O Tesouro ainda não publicou 2026-11 a 2026-12",
    "detalhe": "A planilha mensal das transferências constitucionais sai depois do mês.",
    "proposta": "A coleta mensal confere de novo."
-  },
-  {
-   "tipo": "falha",
-   "motor": "pncp",
-   "titulo": "Contratos do PNCP não lidos por inteiro em 1 meses",
-   "detalhe": "Meses sem todos os órgãos lidos: 2026-12. Órgãos sem nenhum mês lido: 0 de 32.",
-   "proposta": "A API do PNCP leva cerca de 20 segundos por chamada: rodar de novo só o motor pncp, que continua dos órgãos já conhecidos."
   },
   {
    "tipo": "lacuna",
