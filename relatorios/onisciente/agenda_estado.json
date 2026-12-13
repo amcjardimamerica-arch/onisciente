@@ -15,8 +15,8 @@
    "ultimo_sucesso": "2026-12-11T07:58:12+00:00"
   },
   "diaria": {
-   "ultima_tentativa": "2026-12-12T17:19:42+00:00",
-   "inicio": "2026-12-12T16:47:27+00:00",
+   "ultima_tentativa": "2026-12-13T16:16:48+00:00",
+   "inicio": "2026-12-13T15:50:07+00:00",
    "ok": true,
    "erro": null,
    "resumo": {
@@ -31,7 +31,7 @@
       ],
       "modo": "janela",
       "janela": "2026-11 a 2026-12",
-      "rastreio": "28bb34375f97a576b43b51d24d5b9e2aa7170d9021ea5ae10555b0fceb381ffc",
+      "rastreio": "d38809b756c2f88c2098bae45e1104f5dd8d11b10f989eb477ee2b77e37fa440",
       "quebrados": {}
      },
      {
@@ -56,7 +56,7 @@
       ],
       "modo": "janela",
       "janela": "2026-12 a 2026-12",
-      "rastreio": "5d24e6cebfd7475be93f63913d99c5be548207edb3a48cc0fdcb6c4ef3254929",
+      "rastreio": "ee2704485e08cb279516c2c34278817b1e8704fe3cfda4ca327e8104d3a11c98",
       "quebrados": {}
      },
      {
@@ -65,12 +65,12 @@
       ],
       "modo": "janela",
       "janela": "2026-11 a 2026-12",
-      "rastreio": "70cc705d3238000d2da440dc81a338a85c56feba1bc8b2a627f5debf7a0818a3",
+      "rastreio": "03b8cac4593af65d90ffc6c4a75db27878c09c2776d804a63a8b5dc0f0d011a6",
       "quebrados": {}
      }
     ]
    },
-   "ultimo_sucesso": "2026-12-12T17:19:42+00:00"
+   "ultimo_sucesso": "2026-12-13T16:16:48+00:00"
   },
   "parecer": {
    "ultima_tentativa": "2026-12-07T02:05:57+00:00",

@@ -1,6 +1,6 @@
 # Diagnóstico da coleta histórica (2024-01 a 2026-12)
 
-Rodada de 2026-12-12T16:51:42+00:00. Banco: `dados/onisciente/historico.db`.
+Rodada de 2026-12-13T15:53:44+00:00. Banco: `dados/onisciente/historico.db`.
 
 Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (ela respondeu e o dado não estava lá). As duas nunca se misturam.
 
@@ -11,7 +11,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Cadastro das empresas na Receita Federal (CNPJ e QSA) | 1355 | 1353 | 2 | 0 | 547.0 |
 | Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 3.0 |
 | Cota-parte do Estado (Secretaria da Economia de Goiás) | 6 | 6 | 0 | 0 | 41.6 |
-| Execução item a item no portal de Goiânia (TransWeb) | 656 | 656 | 0 | 0 | 678.8 |
+| Execução item a item no portal de Goiânia (TransWeb) | 656 | 656 | 0 | 0 | 493.8 |
 | Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 130.7 |
 | FNDE (liberações da educação) | 1231 | 1231 | 0 | 0 | 872.4 |
 | Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 115.5 |
@@ -20,15 +20,15 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Impedimentos (CEPIM e inidôneos do TCU) | 5 | 2 | 3 | 0 | 4.1 |
 | ipca | 2 | 2 | 0 | 0 | 0.7 |
 | Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.5 |
-| Contratações (PNCP) | 2512 | 2512 | 0 | 0 | 58388.2 |
+| Contratações (PNCP) | 2617 | 2617 | 0 | 0 | 58744.3 |
 | Documentos dos contratos no PNCP (quem assina pela contratada) | 4051 | 4051 | 0 | 0 | 6515.5 |
 | Documentos das contratações no PNCP (edital, termo de referência, estudo técnico) | 6898 | 6898 | 0 | 0 | 7294.3 |
-| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 17647 | 17583 | 64 | 0 | 87309.9 |
-| Diário Oficial pelo Querido Diário | 190 | 4 | 186 | 0 | 752.0 |
-| Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 3.3 |
+| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 17716 | 17652 | 64 | 0 | 87486.3 |
+| Diário Oficial pelo Querido Diário | 190 | 4 | 186 | 0 | 763.6 |
+| Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 3.2 |
 | SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 25.7 |
 | SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 1.1 |
-| Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 25.1 |
+| Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 26.1 |
 | Leis de Goiânia baixadas do SILEG | 47 | 47 | 0 | 0 | 30.7 |
 | Procura das leis não localizadas no SILEG | 15 | 15 | 0 | 0 | 9.4 |
 | Demonstrativo da educação (SIOPE) | 17 | 16 | 1 | 0 | 74.1 |
