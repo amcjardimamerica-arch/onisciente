@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-14T17:17:42+00:00",
+ "rodada": "2026-12-15T21:34:46+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -83,7 +83,7 @@
    "falhas": 0,
    "tentativas": 656,
    "http_429": 0,
-   "segundos": 525.3,
+   "segundos": 479.9,
    "erros": {}
   },
   {
@@ -188,12 +188,12 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 2722,
-   "ok": 2722,
+   "chamadas": 2828,
+   "ok": 2828,
    "falhas": 0,
-   "tentativas": 2889,
+   "tentativas": 2999,
    "http_429": 0,
-   "segundos": 59137.4,
+   "segundos": 59528.6,
    "erros": {}
   },
   {
@@ -210,43 +210,43 @@
   {
    "motor": "pncp_compras_arquivos",
    "nome": "Documentos das contratações no PNCP (edital, termo de referência, estudo técnico)",
-   "chamadas": 6903,
-   "ok": 6903,
+   "chamadas": 6911,
+   "ok": 6911,
    "falhas": 0,
-   "tentativas": 6903,
+   "tentativas": 6911,
    "http_429": 0,
-   "segundos": 7317.1,
+   "segundos": 7329.1,
    "erros": {}
   },
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 17788,
-   "ok": 17724,
+   "chamadas": 17862,
+   "ok": 17798,
    "falhas": 64,
-   "tentativas": 17889,
+   "tentativas": 17963,
    "http_429": 0,
-   "segundos": 87719.6,
+   "segundos": 88137.6,
    "erros": {
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-14T14:26:02.969349339-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-14T14:26:04.077224750-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-14T14:26:05.205115337-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-14T14:26:06.006651968-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-14T14:26:07.779419238-03:00\",\"status\":\"40": 1
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-15T18:43:05.429774748-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-15T18:43:06.296999822-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-15T18:43:07.321196073-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-15T18:43:08.534875380-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-15T18:43:09.689681458-03:00\",\"status\":\"40": 1
    }
   },
   {
    "motor": "qd",
    "nome": "Diário Oficial pelo Querido Diário",
    "chamadas": 190,
-   "ok": 0,
-   "falhas": 190,
-   "tentativas": 48,
+   "ok": 4,
+   "falhas": 186,
+   "tentativas": 41,
    "http_429": 0,
-   "segundos": 969.8,
+   "segundos": 810.9,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 174,
-    "HTTP 503": 14,
+    "HTTP 503": 10,
     "TimeoutError: The read operation timed out": 1,
     "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 1
    }
@@ -294,7 +294,7 @@
    "falhas": 0,
    "tentativas": 72,
    "http_429": 0,
-   "segundos": 26.6,
+   "segundos": 26.3,
    "erros": {}
   },
   {
@@ -415,7 +415,7 @@
    26680069.8
   ],
   "repasses_fnas_arquivo": 0,
-  "contratacoes_pncp": 2783,
+  "contratacoes_pncp": 2786,
   "contratos_pncp": [
    2277,
    62
@@ -740,14 +740,14 @@
    "pncp": "✓"
   },
   "2026-11": {
-   "querido_diario": "✓",
    "sileg": "✓",
+   "querido_diario": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-12": {
-   "querido_diario": "✓",
    "sileg": "·",
+   "querido_diario": "✓",
    "fnas": "·",
    "pncp": "✓"
   }
