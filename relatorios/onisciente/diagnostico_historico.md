@@ -9,7 +9,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Motor | Chamadas | Certas | Falhas | 429 | Tempo (s) |
 |---|---:|---:|---:|---:|---:|
 | Cadastro das empresas na Receita Federal (CNPJ e QSA) | 1355 | 1353 | 2 | 0 | 547.0 |
-| Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 3.0 |
+| Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 3.7 |
 | Cota-parte do Estado (Secretaria da Economia de Goiás) | 6 | 6 | 0 | 0 | 41.6 |
 | Execução item a item no portal de Goiânia (TransWeb) | 656 | 656 | 0 | 0 | 525.3 |
 | Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 130.7 |
@@ -17,7 +17,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 115.5 |
 | folha_goiania | 1723 | 1722 | 1 | 0 | 6213.6 |
 | Portais e endereços configurados | 25 | 20 | 5 | 0 | 243.8 |
-| Impedimentos (CEPIM e inidôneos do TCU) | 5 | 2 | 3 | 0 | 4.1 |
+| Impedimentos (CEPIM e inidôneos do TCU) | 6 | 2 | 4 | 0 | 4.5 |
 | ipca | 2 | 2 | 0 | 0 | 0.7 |
 | Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.5 |
 | Contratações (PNCP) | 2722 | 2722 | 0 | 0 | 59137.4 |
@@ -29,12 +29,12 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 25.7 |
 | SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 1.1 |
 | Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 26.6 |
-| Leis de Goiânia baixadas do SILEG | 47 | 47 | 0 | 0 | 30.7 |
-| Procura das leis não localizadas no SILEG | 15 | 15 | 0 | 0 | 9.4 |
+| Leis de Goiânia baixadas do SILEG | 47 | 47 | 0 | 0 | 23.7 |
+| Procura das leis não localizadas no SILEG | 15 | 15 | 0 | 0 | 5.5 |
 | Demonstrativo da educação (SIOPE) | 17 | 16 | 1 | 0 | 74.1 |
 | Demonstrativo da saúde (SIOPS) | 18 | 18 | 0 | 0 | 25.8 |
-| Decisões do TCM-GO | 12 | 6 | 6 | 0 | 24.6 |
-| Decisões do TCU | 7 | 7 | 0 | 0 | 129.0 |
+| Decisões do TCM-GO | 12 | 6 | 6 | 0 | 23.2 |
+| Decisões do TCU | 9 | 9 | 0 | 0 | 104.3 |
 | Transferências constitucionais (Tesouro) | 2 | 2 | 0 | 0 | 13.9 |
 | Transferegov (transferências especiais e convênios) | 1 | 1 | 0 | 0 | 4.3 |
 | Transferências federais (Portal da Transparência) | 35 | 35 | 0 | 0 | 36.9 |

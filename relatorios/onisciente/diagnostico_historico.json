@@ -61,7 +61,7 @@
    "falhas": 0,
    "tentativas": 21,
    "http_429": 0,
-   "segundos": 3.0,
+   "segundos": 3.7,
    "erros": {}
   },
   {
@@ -153,14 +153,14 @@
   {
    "motor": "impedimentos",
    "nome": "Impedimentos (CEPIM e inidôneos do TCU)",
-   "chamadas": 5,
+   "chamadas": 6,
    "ok": 2,
-   "falhas": 3,
-   "tentativas": 5,
+   "falhas": 4,
+   "tentativas": 6,
    "http_429": 0,
-   "segundos": 4.1,
+   "segundos": 4.5,
    "erros": {
-    "HTTP 403: <?xml version=\"1.0\" encoding=\"UTF-8\"?> <Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>": 3
+    "HTTP 403: <?xml version=\"1.0\" encoding=\"UTF-8\"?> <Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>": 4
    }
   },
   {
@@ -305,7 +305,7 @@
    "falhas": 0,
    "tentativas": 47,
    "http_429": 0,
-   "segundos": 30.7,
+   "segundos": 23.7,
    "erros": {}
   },
   {
@@ -316,7 +316,7 @@
    "falhas": 0,
    "tentativas": 15,
    "http_429": 0,
-   "segundos": 9.4,
+   "segundos": 5.5,
    "erros": {}
   },
   {
@@ -351,7 +351,7 @@
    "falhas": 6,
    "tentativas": 12,
    "http_429": 0,
-   "segundos": 24.6,
+   "segundos": 23.2,
    "erros": {
     "HTTP 403: <html>\r <head><title>403 Forbidden</title></head>\r <body>\r <center><h1>403 Forbidden</h1></center>\r </body>\r </html>": 6
    }
@@ -359,12 +359,12 @@
   {
    "motor": "tcu",
    "nome": "Decisões do TCU",
-   "chamadas": 7,
-   "ok": 7,
+   "chamadas": 9,
+   "ok": 9,
    "falhas": 0,
-   "tentativas": 12,
+   "tentativas": 13,
    "http_429": 0,
-   "segundos": 129.0,
+   "segundos": 104.3,
    "erros": {}
   },
   {
