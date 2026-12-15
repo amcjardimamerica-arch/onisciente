@@ -1,6 +1,6 @@
 # Consulta — vigilância do CMASGyn
 
-Gerado em 07/12/2026 às 22:30 UTC. Documento destilado para
+Gerado em 15/12/2026 às 06:09 UTC. Documento destilado para
 leitura em conversa. Os dados completos estão nos arquivos indicados ao final.
 
 ## Números
