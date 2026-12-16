@@ -182,14 +182,14 @@
    "ultimo_sucesso": "2026-12-03T11:22:58+00:00"
   },
   "precos": {
-   "ultima_tentativa": "2026-12-10T02:25:29+00:00",
-   "inicio": "2026-12-10T02:08:08+00:00",
+   "ultima_tentativa": "2026-12-16T21:05:08+00:00",
+   "inicio": "2026-12-16T20:41:04+00:00",
    "ok": true,
    "erro": null,
    "resumo": {
     "rodada": "precos",
     "quebrados": {},
-    "recorte": 4549,
+    "recorte": 4553,
     "grupos": [
      {
       "motores": [
@@ -197,7 +197,7 @@
       ],
       "modo": "continuar",
       "janela": "2026-12 a 2026-12",
-      "precos_reabertos": 515,
+      "precos_reabertos": 518,
       "intervalo_do_banco": "2024-01 a 2026-12",
       "quebrados": {}
      },
@@ -209,12 +209,12 @@
       ],
       "modo": "janela",
       "janela": "2026-10 a 2026-12",
-      "rastreio": "dcc2f8e4cc97b62c51bb7908e08a2117647f551fe313ee729877e4026eb1f063",
+      "rastreio": "63684c005814f38e9de69f01c7f34b84c498ce44f2cf4f381d7590578cd396d9",
       "quebrados": {}
      }
     ]
    },
-   "ultimo_sucesso": "2026-12-10T02:25:29+00:00"
+   "ultimo_sucesso": "2026-12-16T21:05:08+00:00"
   }
  }
 }
