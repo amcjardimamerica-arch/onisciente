@@ -1,6 +1,6 @@
 # Diagnóstico da coleta histórica (2024-01 a 2026-12)
 
-Rodada de 2026-12-15T21:34:46+00:00. Banco: `dados/onisciente/historico.db`.
+Rodada de 2026-12-16T13:25:41+00:00. Banco: `dados/onisciente/historico.db`.
 
 Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (ela respondeu e o dado não estava lá). As duas nunca se misturam.
 
@@ -11,7 +11,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Cadastro das empresas na Receita Federal (CNPJ e QSA) | 1355 | 1353 | 2 | 0 | 547.0 |
 | Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 3.7 |
 | Cota-parte do Estado (Secretaria da Economia de Goiás) | 6 | 6 | 0 | 0 | 41.6 |
-| Execução item a item no portal de Goiânia (TransWeb) | 656 | 656 | 0 | 0 | 479.9 |
+| Execução item a item no portal de Goiânia (TransWeb) | 656 | 656 | 0 | 0 | 505.6 |
 | Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 130.7 |
 | FNDE (liberações da educação) | 1231 | 1231 | 0 | 0 | 872.4 |
 | Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 115.5 |
@@ -20,15 +20,15 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Impedimentos (CEPIM e inidôneos do TCU) | 6 | 2 | 4 | 0 | 4.5 |
 | ipca | 2 | 2 | 0 | 0 | 0.7 |
 | Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.5 |
-| Contratações (PNCP) | 2828 | 2828 | 0 | 0 | 59528.6 |
+| Contratações (PNCP) | 2934 | 2934 | 0 | 0 | 59993.8 |
 | Documentos dos contratos no PNCP (quem assina pela contratada) | 4051 | 4051 | 0 | 0 | 6515.5 |
-| Documentos das contratações no PNCP (edital, termo de referência, estudo técnico) | 6911 | 6911 | 0 | 0 | 7329.1 |
-| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 17862 | 17798 | 64 | 0 | 88137.6 |
-| Diário Oficial pelo Querido Diário | 190 | 4 | 186 | 0 | 810.9 |
-| Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 5.9 |
+| Documentos das contratações no PNCP (edital, termo de referência, estudo técnico) | 6913 | 6913 | 0 | 0 | 7334.0 |
+| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 17932 | 17868 | 64 | 0 | 88571.5 |
+| Diário Oficial pelo Querido Diário | 190 | 4 | 186 | 0 | 740.4 |
+| Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 1.9 |
 | SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 25.7 |
 | SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 1.1 |
-| Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 26.3 |
+| Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 25.4 |
 | Leis de Goiânia baixadas do SILEG | 47 | 47 | 0 | 0 | 23.7 |
 | Procura das leis não localizadas no SILEG | 15 | 15 | 0 | 0 | 5.5 |
 | Demonstrativo da educação (SIOPE) | 17 | 16 | 1 | 0 | 74.1 |
@@ -42,9 +42,9 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 ## O que entrou no banco
 
 - **SICONFI:** 41628 itens; períodos por situação: {"entregue": 27}.
-- **Diário Oficial:** edições somadas por via: {"querido_diario": 28, "sileg": 730}.
+- **Diário Oficial:** edições somadas por via: {"querido_diario": 30, "sileg": 730}.
 - **Repasses do FNAS:** 464 linhas, R$ 26.680.069,80.
-- **PNCP:** 2786 contratações e 2277 contratos de órgãos do Município (62 da pasta da assistência).
+- **PNCP:** 2787 contratações e 2277 contratos de órgãos do Município (62 da pasta da assistência).
 - **Endereços configurados:** 20 de 25 abriram.
 
 ## Onde o sistema falha

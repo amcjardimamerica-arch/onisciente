@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-15T21:34:46+00:00",
+ "rodada": "2026-12-16T13:25:41+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -83,7 +83,7 @@
    "falhas": 0,
    "tentativas": 656,
    "http_429": 0,
-   "segundos": 479.9,
+   "segundos": 505.6,
    "erros": {}
   },
   {
@@ -188,12 +188,12 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 2828,
-   "ok": 2828,
+   "chamadas": 2934,
+   "ok": 2934,
    "falhas": 0,
-   "tentativas": 2999,
+   "tentativas": 3113,
    "http_429": 0,
-   "segundos": 59528.6,
+   "segundos": 59993.8,
    "erros": {}
   },
   {
@@ -210,29 +210,29 @@
   {
    "motor": "pncp_compras_arquivos",
    "nome": "Documentos das contratações no PNCP (edital, termo de referência, estudo técnico)",
-   "chamadas": 6911,
-   "ok": 6911,
+   "chamadas": 6913,
+   "ok": 6913,
    "falhas": 0,
-   "tentativas": 6911,
+   "tentativas": 6913,
    "http_429": 0,
-   "segundos": 7329.1,
+   "segundos": 7334.0,
    "erros": {}
   },
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 17862,
-   "ok": 17798,
+   "chamadas": 17932,
+   "ok": 17868,
    "falhas": 64,
-   "tentativas": 17963,
+   "tentativas": 18033,
    "http_429": 0,
-   "segundos": 88137.6,
+   "segundos": 88571.5,
    "erros": {
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-15T18:43:05.429774748-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-15T18:43:06.296999822-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-15T18:43:07.321196073-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-15T18:43:08.534875380-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-15T18:43:09.689681458-03:00\",\"status\":\"40": 1
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-16T10:35:16.455083658-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-16T10:35:17.150796106-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-16T10:35:17.871751611-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-16T10:35:18.566562898-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-16T10:35:19.379390998-03:00\",\"status\":\"40": 1
    }
   },
   {
@@ -241,9 +241,9 @@
    "chamadas": 190,
    "ok": 4,
    "falhas": 186,
-   "tentativas": 41,
+   "tentativas": 40,
    "http_429": 0,
-   "segundos": 810.9,
+   "segundos": 740.4,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 174,
     "HTTP 503": 10,
@@ -259,7 +259,7 @@
    "falhas": 0,
    "tentativas": 6,
    "http_429": 0,
-   "segundos": 5.9,
+   "segundos": 1.9,
    "erros": {}
   },
   {
@@ -294,7 +294,7 @@
    "falhas": 0,
    "tentativas": 72,
    "http_429": 0,
-   "segundos": 26.3,
+   "segundos": 25.4,
    "erros": {}
   },
   {
@@ -407,7 +407,7 @@
    "entregue": 27
   },
   "edicoes_diario": {
-   "querido_diario": 28,
+   "querido_diario": 30,
    "sileg": 730
   },
   "repasses_fnas": [
@@ -415,7 +415,7 @@
    26680069.8
   ],
   "repasses_fnas_arquivo": 0,
-  "contratacoes_pncp": 2786,
+  "contratacoes_pncp": 2787,
   "contratos_pncp": [
    2277,
    62
