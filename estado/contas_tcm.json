@@ -1,4 +1,23 @@
 {
- "_leia": "Datas das contas de cada exercício, informadas pelo Tribunal de Contas dos Municípios e pela Câmara: exercicio, unidade (Município ou o nome da unidade como no parecer), entregue_em, parecer_em e julgada_em (AAAA-MM-DD). Sem a data, a falta vira ofício.",
- "contas": []
+ "_leia": "Datas das contas de cada exercício, informadas pelo Tribunal de Contas dos Municípios e pela Câmara: exercicio, unidade (Município ou o nome da unidade como no parecer), entregue_em, parecer_em e julgada_em (AAAA-MM-DD). Sem a data, a falta vira ofício. lido_em (AAAA-MM-DD) é o dia da leitura: o parecer de uma data anterior não usa o registro.",
+ "contas": [
+  {
+   "exercicio": 2024,
+   "unidade": "Município",
+   "entregue_em": "2025-04-22",
+   "parecer_em": null,
+   "julgada_em": null,
+   "fonte": "TCM-GO, processo 5069/2025 (Balanço Geral de 2024): data de autuação 22/04/2025; sem julgamento e sem parecer prévio na leitura de 17/12/2026 (Chrome do titular)",
+   "lido_em": "2026-12-17"
+  },
+  {
+   "exercicio": 2025,
+   "unidade": "Município",
+   "entregue_em": "2026-05-07",
+   "parecer_em": null,
+   "julgada_em": null,
+   "fonte": "TCM-GO, processo eletrônico 00043286.2026.015.1.08707.1225 (contas de governo de 2025): data do protocolo 07/05/2026, marcado pelo Tribunal como protocolo fora de prazo; em andamento, sem parecer prévio na leitura de 17/12/2026 (Chrome do titular)",
+   "lido_em": "2026-12-17"
+  }
+ ]
 }

@@ -24,7 +24,7 @@ periodo = 6
 plano = "Plano Municipal de Educação"
 norma_do_plano = "Lei 13.005/2014, art. 8º"
 # O IDEB da rede municipal (anos iniciais e finais) vem da planilha do INEP, lida pelo Chrome da titular em
-# 06/12/2026 (o servidor do INEP derruba o robô); as vagas em creche (Censo Escolar) ainda não são coletadas.
+# 06/12/2026 (o servidor do INEP derruba o robô); as vagas em creche vêm da coleta creche_censo_escolar abaixo.
 indicador = "IDEB da rede municipal"
 fonte = "INEP, resultados do IDEB por município"
 captura = "dados/onisciente/capturas/ideb_goiania_*.json"
@@ -42,8 +42,11 @@ indicador = "matrículas em creche na rede municipal"
 fonte = "Censo Escolar da Educação Básica, microdados (INEP)"
 cobre = "vagas em creche"
 unidade = "matrículas"
+# O Censo de 2025 mudou o formato: a matrícula vem na Tabela_Matricula (a situação de funcionamento fica na
+# Tabela_Escola, que o motor não une) e o zip de 2025 saiu como microdados_censo_escolar_2025_.zip, com um sublinhado
+# no fim, que o endereço abaixo não alcança; a captura de 17/12/2026 do Chrome do titular traz 2024 e 2025.
 enderecos = ["https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_{ano}.zip"]
-membro = 'microdados_ed_basica_\d{4}\.csv$'
+membro = '(microdados_ed_basica_\d{4}|Tabela_Matricula_\d{4}(_V\d+)?)\.csv$'
 municipio = "CO_MUNICIPIO"
 chave = "CO_ENTIDADE"
 colunas = ["NO_ENTIDADE", "TP_DEPENDENCIA", "TP_SITUACAO_FUNCIONAMENTO"]
