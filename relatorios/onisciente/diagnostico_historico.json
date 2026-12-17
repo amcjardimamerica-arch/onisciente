@@ -67,12 +67,12 @@
   {
    "motor": "economia_go",
    "nome": "Cota-parte do Estado (Secretaria da Economia de Goiás)",
-   "chamadas": 6,
-   "ok": 6,
+   "chamadas": 7,
+   "ok": 7,
    "falhas": 0,
-   "tentativas": 6,
+   "tentativas": 7,
    "http_429": 0,
-   "segundos": 41.6,
+   "segundos": 58.0,
    "erros": {}
   },
   {
@@ -94,7 +94,7 @@
    "falhas": 1,
    "tentativas": 3,
    "http_429": 0,
-   "segundos": 130.7,
+   "segundos": 131.0,
    "erros": {
     "planilha do ano não publicada na página do FNAS": 1
    }
@@ -129,7 +129,7 @@
    "falhas": 1,
    "tentativas": 1722,
    "http_429": 0,
-   "segundos": 6213.6,
+   "segundos": 6190.5,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 1
    }
@@ -138,14 +138,15 @@
    "motor": "fontes",
    "nome": "Portais e endereços configurados",
    "chamadas": 25,
-   "ok": 20,
-   "falhas": 5,
-   "tentativas": 28,
+   "ok": 19,
+   "falhas": 6,
+   "tentativas": 27,
    "http_429": 0,
-   "segundos": 243.8,
+   "segundos": 241.0,
    "erros": {
     "TimeoutError: The read operation timed out": 2,
     "HTTP 404: The requested resource cannot be found.": 1,
+    "HTTP 404: <?xml version=\"1.0\" encoding=\"UTF-8\"?> <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"   \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"": 1,
     "HTTP 404: <html><head><title>JBoss Web/7.2.0.Final-redhat-1 - JBWEB000064: Error report</title><style><!--H1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} H2 {font-f": 1,
     "HTTP 404: {\"error_type\": \"NotFound\"}": 1
    }
@@ -164,6 +165,19 @@
    }
   },
   {
+   "motor": "indicadores",
+   "nome": "indicadores",
+   "chamadas": 9,
+   "ok": 6,
+   "falhas": 3,
+   "tentativas": 15,
+   "http_429": 0,
+   "segundos": 269.7,
+   "erros": {
+    "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)": 3
+   }
+  },
+  {
    "motor": "ipca",
    "nome": "ipca",
    "chamadas": 2,
@@ -171,7 +185,7 @@
    "falhas": 0,
    "tentativas": 2,
    "http_429": 0,
-   "segundos": 0.7,
+   "segundos": 1.6,
    "erros": {}
   },
   {
@@ -182,7 +196,7 @@
    "falhas": 0,
    "tentativas": 35,
    "http_429": 0,
-   "segundos": 58.5,
+   "segundos": 58.9,
    "erros": {}
   },
   {
@@ -264,7 +278,7 @@
    "falhas": 0,
    "tentativas": 29,
    "http_429": 0,
-   "segundos": 25.7,
+   "segundos": 28.4,
    "erros": {}
   },
   {
@@ -275,7 +289,7 @@
    "falhas": 2,
    "tentativas": 2,
    "http_429": 0,
-   "segundos": 1.1,
+   "segundos": 1.4,
    "erros": {
     "HTTP 404: <!DOCTYPE html> <html> <head>     <title>Azure Container App - Unavailable</title>     <style type=\"text/css\">         html {             height: 100%;             width: 100%;         }          #fea": 2
    }
@@ -317,14 +331,12 @@
    "motor": "siope",
    "nome": "Demonstrativo da educação (SIOPE)",
    "chamadas": 17,
-   "ok": 16,
-   "falhas": 1,
-   "tentativas": 19,
+   "ok": 17,
+   "falhas": 0,
+   "tentativas": 17,
    "http_429": 0,
-   "segundos": 74.1,
-   "erros": {
-    "URLError: <urlopen error ftp error: error_perm('550 Failed to change directory.')>": 1
-   }
+   "segundos": 38.2,
+   "erros": {}
   },
   {
    "motor": "siops",
@@ -334,7 +346,7 @@
    "falhas": 0,
    "tentativas": 18,
    "http_429": 0,
-   "segundos": 25.8,
+   "segundos": 27.9,
    "erros": {}
   },
   {
@@ -369,7 +381,7 @@
    "falhas": 0,
    "tentativas": 2,
    "http_429": 0,
-   "segundos": 13.9,
+   "segundos": 21.1,
    "erros": {}
   },
   {
@@ -391,7 +403,7 @@
    "falhas": 0,
    "tentativas": 35,
    "http_429": 0,
-   "segundos": 36.9,
+   "segundos": 39.4,
    "erros": {}
   }
  ],
@@ -416,18 +428,17 @@
   ],
   "fontes": [
    25,
-   20
+   19
   ],
   "siops_bimestres": {
    "homologado": 17
   },
   "siope_bimestres": {
-   "homologado": 16,
-   "nao_entregue": 1
+   "homologado": 17
   },
   "transferencias_federais": [
    35,
-   5795101345.91
+   5795198163.13
   ],
   "msc_meses": [
    34,
@@ -804,13 +815,6 @@
    "proposta": "Para os meses do ano corrente, usar o Portal da Transparência da União (transferências) como segunda via enquanto a planilha anual não sai."
   },
   {
-   "tipo": "lacuna",
-   "motor": "siope",
-   "titulo": "Educação: 5º bimestre de 2026 sem demonstrativo no SIOPE",
-   "detalhe": "O FNDE não tem o PDF do bimestre: o Município não transmitiu ou o FNDE ainda não publicou.",
-   "proposta": "Os pisos da educação e do FUNDEB do bimestre ficam com uma via só."
-  },
-  {
    "tipo": "melhoria",
    "motor": "msc",
    "titulo": "Matriz de saldos contábeis ainda não enviada: 2026-11",
@@ -837,13 +841,6 @@
    "titulo": "3 de 25 endereços configurados não abriram",
    "detalhe": "Painel de preenchimento de prestação de contas (HTTP 404); CNAS — Resoluções (Participa + Brasil) (TimeoutError: The read operation timed out); MDS — Índice de Gestão Descentralizada (HTTP 404)",
    "proposta": "Marcar cada um como morto em config/portais.yml com o substituto, ou corrigir o endereço."
-  },
-  {
-   "tipo": "melhoria",
-   "motor": "fontes",
-   "titulo": "1 endereços dados como mortos voltaram a responder",
-   "detalhe": "https://aplicacoes.mds.gov.br/sagi/FV/parcelas.php",
-   "proposta": "Reavaliar se voltam a ser fonte."
   },
   {
    "tipo": "melhoria",

@@ -10,34 +10,35 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 |---|---:|---:|---:|---:|---:|
 | Cadastro das empresas na Receita Federal (CNPJ e QSA) | 1355 | 1353 | 2 | 0 | 547.0 |
 | Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 3.7 |
-| Cota-parte do Estado (Secretaria da Economia de Goiás) | 6 | 6 | 0 | 0 | 41.6 |
+| Cota-parte do Estado (Secretaria da Economia de Goiás) | 7 | 7 | 0 | 0 | 58.0 |
 | Execução item a item no portal de Goiânia (TransWeb) | 656 | 656 | 0 | 0 | 505.6 |
-| Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 130.7 |
+| Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 131.0 |
 | FNDE (liberações da educação) | 1231 | 1231 | 0 | 0 | 963.6 |
 | Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 190.0 |
-| folha_goiania | 1723 | 1722 | 1 | 0 | 6213.6 |
-| Portais e endereços configurados | 25 | 20 | 5 | 0 | 243.8 |
+| folha_goiania | 1723 | 1722 | 1 | 0 | 6190.5 |
+| Portais e endereços configurados | 25 | 19 | 6 | 0 | 241.0 |
 | Impedimentos (CEPIM e inidôneos do TCU) | 6 | 2 | 4 | 0 | 4.5 |
-| ipca | 2 | 2 | 0 | 0 | 0.7 |
-| Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.5 |
+| indicadores | 9 | 6 | 3 | 0 | 269.7 |
+| ipca | 2 | 2 | 0 | 0 | 1.6 |
+| Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.9 |
 | Contratações (PNCP) | 2934 | 2934 | 0 | 0 | 59993.8 |
 | Documentos dos contratos no PNCP (quem assina pela contratada) | 4051 | 4051 | 0 | 0 | 6515.5 |
 | Documentos das contratações no PNCP (edital, termo de referência, estudo técnico) | 6913 | 6913 | 0 | 0 | 7334.0 |
 | Detalhe das compras e contratos (PNCP e Compras.gov.br) | 18391 | 18391 | 0 | 0 | 89523.4 |
 | Diário Oficial pelo Querido Diário | 190 | 4 | 186 | 0 | 740.4 |
 | Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 1.9 |
-| SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 25.7 |
-| SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 1.1 |
+| SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 28.4 |
+| SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 1.4 |
 | Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 25.4 |
 | Leis de Goiânia baixadas do SILEG | 47 | 47 | 0 | 0 | 23.7 |
 | Procura das leis não localizadas no SILEG | 15 | 15 | 0 | 0 | 5.5 |
-| Demonstrativo da educação (SIOPE) | 17 | 16 | 1 | 0 | 74.1 |
-| Demonstrativo da saúde (SIOPS) | 18 | 18 | 0 | 0 | 25.8 |
+| Demonstrativo da educação (SIOPE) | 17 | 17 | 0 | 0 | 38.2 |
+| Demonstrativo da saúde (SIOPS) | 18 | 18 | 0 | 0 | 27.9 |
 | Decisões do TCM-GO | 12 | 6 | 6 | 0 | 23.2 |
 | Decisões do TCU | 9 | 9 | 0 | 0 | 104.3 |
-| Transferências constitucionais (Tesouro) | 2 | 2 | 0 | 0 | 13.9 |
+| Transferências constitucionais (Tesouro) | 2 | 2 | 0 | 0 | 21.1 |
 | Transferegov (transferências especiais e convênios) | 1 | 1 | 0 | 0 | 5.0 |
-| Transferências federais (Portal da Transparência) | 35 | 35 | 0 | 0 | 36.9 |
+| Transferências federais (Portal da Transparência) | 35 | 35 | 0 | 0 | 39.4 |
 
 ## O que entrou no banco
 
@@ -45,7 +46,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 - **Diário Oficial:** edições somadas por via: {"querido_diario": 30, "sileg": 730}.
 - **Repasses do FNAS:** 464 linhas, R$ 26.680.069,80.
 - **PNCP:** 2787 contratações e 2277 contratos de órgãos do Município (62 da pasta da assistência).
-- **Endereços configurados:** 20 de 25 abriram.
+- **Endereços configurados:** 19 de 25 abriram.
 
 ## Onde o sistema falha
 
@@ -57,8 +58,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 ## Onde a fonte respondeu sem o dado
 
 1. **O FNAS ainda não publicou a planilha 2026.** A página de extração de repasses não tem a planilha do ano. *Proposta:* Os repasses do ano ficam sem a via federal até a publicação; a coleta mensal confere de novo.
-2. **Educação: 5º bimestre de 2026 sem demonstrativo no SIOPE.** O FNDE não tem o PDF do bimestre: o Município não transmitiu ou o FNDE ainda não publicou. *Proposta:* Os pisos da educação e do FUNDEB do bimestre ficam com uma via só.
-3. **Nenhum contrato do Município no PNCP em 3 meses.** Meses: 2024-01 a 2024-03. Órgãos procurados: 32. *Proposta:* A Lei 14.133/2021 (art. 94) manda divulgar o contrato no PNCP; confirmar no portal municipal antes de tratar como ausência.
+2. **Nenhum contrato do Município no PNCP em 3 meses.** Meses: 2024-01 a 2024-03. Órgãos procurados: 32. *Proposta:* A Lei 14.133/2021 (art. 94) manda divulgar o contrato no PNCP; confirmar no portal municipal antes de tratar como ausência.
 
 ## Onde o sistema pode melhorar
 
@@ -69,9 +69,8 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 5. **Sem repasse federal registrado em 12 meses.** Meses sem nenhuma linha de repasse para o município: 2026-01 a 2026-12. *Proposta:* Para os meses do ano corrente, usar o Portal da Transparência da União (transferências) como segunda via enquanto a planilha anual não sai.
 6. **Matriz de saldos contábeis ainda não enviada: 2026-11.** O prazo (último dia do mês seguinte) ainda corre. *Proposta:* A coleta mensal confere de novo; passado o prazo, vira lacuna.
 7. **O Tesouro ainda não publicou 2026-11 a 2026-12.** A planilha mensal das transferências constitucionais sai depois do mês. *Proposta:* A coleta mensal confere de novo.
-8. **1 endereços dados como mortos voltaram a responder.** https://aplicacoes.mds.gov.br/sagi/FV/parcelas.php *Proposta:* Reavaliar se voltam a ser fonte.
-9. **Não há verificação mensal em 25 dos 36 meses.** Meses sem verificação do Cadê o Queijo: 2024-01 a 2025-12, 2026-12. *Proposta:* Com o banco histórico, refazer as verificações retroativas desses meses (o motor antigo só roda o exercício corrente).
-10. **O coletor antigo do FNAS só conhece as planilhas até 2025.** cadeoqueijo/coleta_federal.py tem os endereços escritos à mão e roda com anos=(2024, 2025) fixos. *Proposta:* Achar as planilhas na própria página do FNAS, como faz a coleta histórica.
+8. **Não há verificação mensal em 25 dos 36 meses.** Meses sem verificação do Cadê o Queijo: 2024-01 a 2025-12, 2026-12. *Proposta:* Com o banco histórico, refazer as verificações retroativas desses meses (o motor antigo só roda o exercício corrente).
+9. **O coletor antigo do FNAS só conhece as planilhas até 2025.** cadeoqueijo/coleta_federal.py tem os endereços escritos à mão e roda com anos=(2024, 2025) fixos. *Proposta:* Achar as planilhas na própria página do FNAS, como faz a coleta histórica.
 
 ## Cobertura mês a mês
 
