@@ -34,7 +34,9 @@ indicador = "famílias em acompanhamento pelo PAIF"
 fonte = "Registro Mensal de Atendimentos (RMA) do SUAS, CRAS"
 principal = true
 unidade = "famílias"
-paginas = ["https://aplicacoes.mds.gov.br/snas/vigilancia/index2.php"]
+# A página da Vigilância Socioassistencial fica em /sagi/ (17/12/2026): o endereço antigo sem /sagi/ cai no portal do
+# MDS e não lista o RMA. Ela lista um xlsx do RMA CRAS por ano (2024 e 2025 publicados em 17/12/2026).
+paginas = ["https://aplicacoes.mds.gov.br/sagi/snas/vigilancia/index2.php"]
 links = '(?i)rma.*cras.*\.(csv|xlsx|zip)(\?|$)'
 municipio = '(ibge.*|cod.*ibge.*|co_?ibge|municipio_?ibge)'
 chave = '(id_?cras|cod.*cras.*|nu_?cras|cras_?id|id)'

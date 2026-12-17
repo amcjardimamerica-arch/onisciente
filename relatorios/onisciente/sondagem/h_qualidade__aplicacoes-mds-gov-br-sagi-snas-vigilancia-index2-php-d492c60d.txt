@@ -1,0 +1,430 @@
+URL: https://aplicacoes.mds.gov.br/sagi/snas/vigilancia/index2.php
+POST: {}
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 54181
+
+<!DOCTYPE html>
+<html lang="pt"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<title> Vigilância Socioassistencial - Secretaria Nacional de Assistência Social - Ministério da Cidadania </title>
+<!-- Estilos CSS-->
+ <link rel="stylesheet" href="css/960_24_col.css"> <!-- Monta esquema de grids -->
+<link id="css" rel="stylesheet" href="./css/geral.css" type="text/css" media="screen">   <!--  puxa css --> 	
+<!-- Fim Estilos CSS-->
+<noscript>Your browser does not support JavaScript!</noscript>
+</head>
+<body id="paginaTotal">
+	<style>
+* {	margin: 0;	padding: 0;	list-style: none;	border: 0;	text-decoration: none;outline:0;}
+#barra-brasil { position:relative;overflow:hidden; min-width:1000px; height:25px;background: #004B82 url(img/barra-brasil-v3-bgx.png) center bottom no-repeat;}
+#barra-brasil .barra { display: block; width: 960px; height:25px; margin: 0 auto; background: url(img/barra-brasil-v3-bgx.gif) 0 bottom repeat-x;}
+#barra-brasil .barra ul { float:right; width: 319px;list-style:none;  display:inline;}
+#barra-brasil .barra ul li {float: left;padding-left: 25px;}
+#barra-brasil .ai { display: block;width: 161px;height: 24px;vertical-align:top;text-indent: -1000px;background:  #004B82 url(img/ai.png) no-repeat;background-position:top;margin-top:1px;}
+#barra-brasil .brasilgov { display: block;  width: 108px;  height: 28px; text-indent: -1000px;  background:  #004B82 url(img/brasil.png) no-repeat ;background-position:top;margin-top:1px;}
+</style>
+<div id="barra-brasil">
+    <div class="barra">
+        <ul>
+            <li><a href="http://www.acessoainformacao.gov.br/" class="ai" title="Acesso à informação"></a></li>
+            <li><a href="http://www.brasil.gov.br/" class="brasilgov" title="Portal de Estado do Brasil"></a></li>
+        </ul>
+    </div>
+</div> 
+  <!-- end .grid_12 -->
+  
+             
+<div class="container_24">
+  <div class="clear"></div>
+  
+  
+  <div class="grid_6">
+  <div id="marca">  <a href="http://www.mds.gov.br/assistenciasocial"><img id="logo" src="img/snas.png"  alt="SNAS - Secretaria Nacional de Assistência Social" border="0"></a></div>
+ 
+  </div>
+
+  <div class="grid_18">
+<h1>Vigilância Socioassistencial</h1>
+<h2>Ministério da Cidadania</h2>
+  </div>
+  <!-- end .grid_12 -->
+  <div class="clear"></div>
+  <!-- end .grid_12 -->
+ <div class="clear"></div>
+  <div class="grid_24">
+﻿<div class='padrao'><p><span style="font-family:arial,helvetica,sans-serif; font-size:26px"><strong>Censo SUAS &#8211;&nbsp;</strong></span><span style="font-family:arial,helvetica,sans-serif; font-size:26px"><strong>Bases e Resultados</strong></span></p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-size:22px"><strong>Censo SUAS 2025&nbsp;</strong></span></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2025/1_CRAS.zip"><span style="font-size:18px"><strong>CRAS</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2025/2_CREAS.zip"><span style="font-size:18px"><strong>CREAS</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2025/3_CENTRO_POP.zip"><span style="font-size:18px"><strong>CENTRO POP</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2025/4_UNIDADE_DE_ACOLHIMENTO.zip"><span style="font-size:18px"><strong>UNIDADE DE ACOLHIMENTO</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2025/5_CENTRO_DE_CONVIV%c3%8aNCIA.zip"><span style="font-size:18px"><strong>CENTRO DE CONVIVENCIA</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2025/6_CENTRO_DIA.zip"><span style="font-size:18px"><strong>CENTRO DIA</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2025/7_FAM%c3%8dLIA_ACOLHEDORA.zip"><span style="font-size:18px"><strong>FAMILIA ACOLHEDORA</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2025/8_POSTO_DE_CADASTRAMENTO.zip"><span style="font-size:18px"><strong>POSTO DE CADASTRAMENTO</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2025/9_GEST%c3%83O_MUNICIPAL.zip"><span style="font-size:18px"><strong>GEST&#195;O MUNICIPAL</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2025/10_GEST%c3%83O_ESTADUAL.zip"><span style="font-size:18px"><strong>GEST&#195;O ESTADUAL</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2025/11_FUNDO_MUNICIPAL.zip"><span style="font-size:18px"><strong>FUNDO MUNICIPAL</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2025/12_FUNDO_ESTADUAL.zip"><span style="font-size:18px"><strong>FUNDO ESTADUAL</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2025/13_CONSELHO_MUNICIPAL.zip"><span style="font-size:18px"><strong>CONSELHO MUNICIPAL</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2025/14%20_CONSELHO_ESTADUAL.zip"><span style="font-size:18px"><strong>CONSELHO ESTADUAL</strong></span></a></p>
+
+<p><br>
+&nbsp;</p>
+
+<p><span style="font-size:22px"><strong>Censo SUAS 2024&nbsp;</strong></span></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2024/1_CRAS(3)(1).rar"><span style="font-size:18px"><strong>CRAS</strong></span></a></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2024/2_CREAS(1).rar">CREAS</a><span style="font-family:arial,helvetica,sans-serif">&nbsp;</span></strong></span><span style="font-size:12px"><span style="font-family:arial,helvetica,sans-serif"><sup><strong><span style="color:rgb(255, 0, 0)">(atualizado q13_15_0&nbsp;da planilha&nbsp;dados gerais&nbsp;em 29/04/2026)</span></strong></sup></span></span></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2024/3_CENTRO%20POP(5).rar"><span style="font-size:18px"><strong>CENTRO POP</strong></span></a>&nbsp;<span style="font-size:12px"><span style="font-family:arial,helvetica,sans-serif"><sup><strong><span style="color:rgb(255, 0, 0)">(atualizada&nbsp;planilha&nbsp;dados gerais&nbsp;em 29/04/2026)</span></strong></sup></span></span></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2024/4%20-%20UNIDADE%20DE%20ACOLHIMENTO(5).rar"><span style="font-size:18px"><strong>UNIDADE DE ACOLHIMENTO</strong></span></a>&nbsp;<sup>&nbsp;</sup></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2024/5%20-%20CENTRO%20DE%20CONVIVENCIA(4).rar"><span style="font-size:18px"><strong>CENTRO DE CONVIVENCIA</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2024/6_CENTRO%20DIA(1).rar"><span style="font-size:18px"><strong>CENTRO DIA</strong></span><span style="font-size:9px">&nbsp;</span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2024/7_FAM%c3%8dLIA%20ACOLHEDORA(1).rar"><span style="font-size:18px"><strong>FAMILIA ACOLHEDORA</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2024/8_POSTO%20DE%20CADASTRAMENTO(4).rar"><span style="font-size:18px"><strong>POSTO DE CADASTRAMENTO</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2024/9_GEST%c3%83O%20MUNICIPAL(2).rar"><span style="font-size:18px"><strong>GEST&#195;O MUNICIPAL</strong></span></a><span style="color:#FF0000">&nbsp;</span><span style="font-family:arial,helvetica,sans-serif"><sup><span style="font-size:10px"><strong><span style="color:rgb(255, 0, 0)">(atualizado q4_1 da planilha&nbsp;dados gerais&nbsp;em 20/01/2026)</span></strong></span></sup></span></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2024/10_GEST%c3%83O%20ESTADUAL(2).rar"><span style="font-size:18px"><strong>GEST&#195;O ESTADUAL</strong></span></a>&nbsp;<sup><span style="font-size:10px"><span style="font-family:arial,helvetica,sans-serif"><strong><span style="color:rgb(255, 0, 0)">(atualizado q41_15 da planilha RH&nbsp;em 20/01/2026)</span></strong></span></span></sup></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2024/11_FUNDO%20MUNICIPAL(1).rar"><span style="font-size:18px"><strong>FUNDO MUNICIPAL&nbsp;</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2024/12_FUNDO%20ESTADUAL(1).rar"><span style="font-size:18px"><strong>FUNDO ESTADUAL</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2024/13_CONSELHO%20MUNICIPAL(1).rar"><span style="font-size:18px"><strong>CONSELHO MUNICIPAL</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2024/14_CONSELHO%20ESTADUAL(1).rar"><span style="font-size:18px"><strong>CONSELHO ESTADUAL</strong></span></a></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-size:22px"><strong>Censo SUAS 2023</strong></span></p><a href="https://redesuas.mds.gov.br/censosuas/2023/1%20-%20CRAS(4).rar"><span style="font-size:18px"><strong>CRAS</strong></span></a><sup>(atualizado enunciado q33 tabela em&nbsp;19/04/2024)</sup><a href="https://redesuas.mds.gov.br/censosuas/2023/2%20-%20CREAS(5).rar"><span style="font-size:18px"><strong>CREAS&nbsp;</strong></span></a><sup>(atualizado&nbsp;em 12/05/2026)</sup><a href="https://redesuas.mds.gov.br/censosuas/2023/3%20-%20CENTRO%20POP(1).rar"><span style="font-size:18px"><strong>CENTRO POP</strong></span></a><sup>&nbsp;(atualizados os dados de identifica&#231;&#227;o&nbsp;em 08/11/2024)</sup><a href="https://redesuas.mds.gov.br/censosuas/2023/4-UNIDADE-DE-ACOLHIMENTO.zip"><span style="font-size:18px"><strong>UNIDADE DE ACOLHIMENTO</strong></span></a><sup>&nbsp;(atualizados os dados de identifica&#231;&#227;o&nbsp;em 08/11/2024)</sup><a href="https://redesuas.mds.gov.br/censosuas/2023/5%20-%20CENTRO%20DE%20CONVIVENCIA(2).rar"><span style="font-size:18px"><strong>CENTRO DE CONVIVENCIA</strong></span></a><a href="https://redesuas.mds.gov.br/censosuas/2023/6%20-%20CENTRO%20DIA(4).rar"><span style="font-size:18px"><strong>CENTRO DIA</strong></span></a><a href="https://redesuas.mds.gov.br/censosuas/2023/7%20-%20FAMILIA%20ACOLHEDORA(1).rar"><span style="font-size:18px"><strong>FAMILIA ACOLHEDORA</strong></span></a><a href="https://redesuas.mds.gov.br/censosuas/2023/8%20-%20POSTO%20DE%20CADASTRAMENTO(1).rar"><span style="font-size:18px"><strong>POSTO DE CADASTRAMENTO</strong></span></a><a href="https://redesuas.mds.gov.br/censosuas/2023/9%20-%20GEST%c3%83O%20MUNICIPAL(1).rar"><span style="font-size:18px"><strong>GEST&#195;O MUNICIPAL</strong></span></a><a href="https://redesuas.mds.gov.br/censosuas/2023/10%20-%20GESTAO%20ESTADUAL(3).rar"><span style="font-size:18px"><strong>GEST&#195;O ESTADUAL</strong></span></a><a href="https://redesuas.mds.gov.br/censosuas/2023/11%20-%20FUNDO%20MUNICIPAL(1).rar">FUNDO MUNICIPAL</a><a href="https://redesuas.mds.gov.br/censosuas/2023/12%20-%20FUNDO%20ESTADUAL(1).rar"><span style="font-size:18px"><strong>FUNDO ESTADUAL</strong></span></a><a href="https://redesuas.mds.gov.br/censosuas/2023/13%20-%20CONSELHO%20MUNICIPAL(1).rar"><span style="font-size:18px"><strong>CONSELHO MUNICIPAL</strong></span></a><a href="https://redesuas.mds.gov.br/censosuas/2023/14%20-%20CONSELHO%20ESTADUAL(1).rar"><span style="font-size:18px"><strong>CONSELHO ESTADUAL</strong></span></a><strong>Censo SUAS 2022<a href="https://redesuas.mds.gov.br/censosuas/2022/1_CRAS.rar">CRAS</a><sup>(atualizado em 26/06/2023)</sup><a href="https://redesuas.mds.gov.br/censosuas/2022/2%20-%20CREAS.rar">CREAS</a><sup>(atualizado em 26/06/2023)</sup><a href="https://redesuas.mds.gov.br/censosuas/2022/3%20-%20CENTRO%20POP.rar">CENTRO POP</a><sup>(atualizado em 26/06/2023)</sup><a href="https://redesuas.mds.gov.br/censosuas/2022/4%20-%20UNIDADE%20DE%20ACOLHIMENTO(1).rar">UNIDADE DE ACOLHIMENTO</a><sup>(atualizado em 26/06/2023)</sup><a href="https://redesuas.mds.gov.br/censosuas/2022/5%20-%20CENTRO%20DE%20CONVIVENCIA.rar">CENTRO DE CONVIVENCIA</a><sup>(atualizado em 26/06/2023)</sup><a href="https://redesuas.mds.gov.br/censosuas/2022/6%20-%20CENTRO%20DIA(1).rar">CENTRO DIA</a><sup>(atualizado em 26/06/2023)</sup><a href="https://redesuas.mds.gov.br/censosuas/2022/7%20-%20FAMILIA%20ACOLHEDORA.rar">FAMILIA ACOLHEDORA</a><sup>&nbsp;</sup><a href="https://redesuas.mds.gov.br/censosuas/2022/8%20-%20POSTO%20DE%20CADASTRAMENTO.rar">POSTO DE CADASTRAMENTO</a><sup>(atualizado em 26/06/2023)</sup><a href="https://redesuas.mds.gov.br/censosuas/2022/9%20-%20GEST%c3%83O%20MUNICIPAL.rar">GEST&#195;O MUNICIPAL</a><sup>(atualizado em 26/06/2023)</sup><a href="https://redesuas.mds.gov.br/censosuas/2022/10%20-%20GESTAO%20ESTADUAL(1).rar">GEST&#195;O ESTADUAL</a><sup>(atualizado em 26/06/2023)</sup><a href="https://redesuas.mds.gov.br/censosuas/2022/11%20-%20FUNDO%20MUNICIPAL.rar"><span style="font-size:18px"><strong>FUNDO MUNICIPAL&nbsp;</strong></span></a><sup>(atualizado em 26/06/2023)</sup><a href="https://redesuas.mds.gov.br/censosuas/2022/12%20-%20FUNDO%20ESTADUAL.rar">FUNDO ESTADUAL</a><sup>(atualizado em 26/06/2023)</sup><a href="https://redesuas.mds.gov.br/censosuas/2022/13%20-%20CONSELHO%20MUNICIPAL.rar">CONSELHO MUNICIPAL</a><sup>(atualizado em 26/06/2023)</sup><a href="https://redesuas.mds.gov.br/censosuas/2022/14%20-%20CONSELHO%20ESTADUAL.rar">CONSELHO ESTADUAL</a><sup>(atualizado em 26/06/2023)</sup>Censo SUAS 2021<a href="https://redesuas.mds.gov.br/censosuas/2021/1%20-%20CRAS(1).zip">CRAS</a><sup>( atualizado em 30</sup><a href="https://redesuas.mds.gov.br/censosuas/2021/2%20-%20CREAS(1).zip">CREAS</a><sup>(atualizado&nbsp;em 19/08/22)</sup><a href="https://redesuas.mds.gov.br/censosuas/2021/3%20-%20CENTRO%20POP.zip">CENTRO POP</a><sup>(03/08/22)</sup><a href="https://redesuas.mds.gov.br/censosuas/2021/4%20-%20UNIDADE%20DE%20ACOLHIMENTO(3).zip"><span style="font-size:18px"><strong>UNIDADE DE ACOLHIMENTO &nbsp;</strong></span></a><sup>(atualizado em 24/10/22)</sup><a href="https://redesuas.mds.gov.br/censosuas/2021/5%20-%20CENTRO%20DE%20CONVIVENCIA(2).zip">CENTRO DE CONVIVENCIA</a><sup>(atualizado em 30/08/22)</sup><a href="https://redesuas.mds.gov.br/censosuas/2021/6%20-%20CENTRO%20DIA(1).zip">CENTRO DIA</a><sup>(03/08/22)</sup><a href="https://redesuas.mds.gov.br/censosuas/2021/7%20-%20FAMILIA%20ACOLHEDORA.zip">FAMILIA ACOLHEDORA</a><sup>(03/08/22)</sup><a href="https://redesuas.mds.gov.br/censosuas/2021/8%20-%20POSTO%20DE%20CADASTRAMENTO.zip">POSTO DE CADASTRAMENTO</a><sup>(03/08/22)</sup><a href="https://redesuas.mds.gov.br/censosuas/2021/9%20-%20GESTAO%20MUNICIPAL.zip">GEST&#195;O MUNICIPAL</a><sup>(03/08/22)</sup><a href="https://redesuas.mds.gov.br/censosuas/2021/10%20-%20GESTAO%20ESTADUAL.zip">GEST&#195;O ESTADUAL</a><sup>(03/08/22)</sup><a href="https://redesuas.mds.gov.br/censosuas/2021/11%20-%20FUNDO%20MUNICIPAL.zip">FUNDO MUNICIPAL</a><sup>(03/08/22)</sup><a href="https://redesuas.mds.gov.br/censosuas/2021/12%20-%20FUNDO%20ESTADUAL.zip">FUNDO ESTADUAL</a><sup>(03/08/22)</sup><a href="https://redesuas.mds.gov.br/censosuas/2021/13%20-%20CONSELHO%20MUNICIPAL.zip">CONSELHO MUNICIPAL</a><sup>(03/08/22)</sup><a href="https://redesuas.mds.gov.br/censosuas/2021/14%20-%20CONSELHO%20ESTADUAL.zip">CONSELHO ESTADUAL</a><sup>(03/08/22)</sup>Censo SUAS 2020&nbsp;</strong><p></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2020/1_CRAS_2020.zip"><span style="font-size:18px"><strong>CRAS&nbsp;</strong></span></a><sup><strong><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(29/04/21)</span></span></strong></sup></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2020/Censo_SUAS_CREAS_2020_Divulga%c3%a7%c3%a3o_revisado_Dados_Gerais.zip">CREAS </a>&nbsp;</strong></span></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2020/3_CENTRO_POP_2020.zip"><strong><span style="font-size:18px">Centro POP </span></strong></a>&nbsp;<strong><sup><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(20/12/21)</span></span></sup><span style="font-size:18px">&nbsp;</span></strong></p>
+
+<p><strong><a href="https://redesuas.mds.gov.br/censosuas/2020/6_CENTRO_DIA.rar"><span style="font-size:18px">Centro Dia</span></a>&nbsp;<sup><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(17/08/21 - atualizado excel)</span></span></sup></strong></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2020/9_GESTAO_MUNICIPAL(1).rar">Gest&#227;o Municipal</a>&nbsp;</strong></span><sup><span style="font-size:11px"><strong><span style="color:rgb(255, 0, 0)">(05/12/23)</span></strong></span></sup></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2020/GESTAO_ESTADUAL.zip">Gest&#227;o Estadual</a>&nbsp; &nbsp;</strong></span><sup><strong><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(04/05/21)</span></span></strong></sup></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2020/CONSELHO%20MUNICIPAL.zip">Conselho&nbsp;Municipal</a><a href="https://aplicacoes.mds.gov.br/sagi/dicivip_datain/ckfinder/userfiles/files/Gest%C3%A3o%20Estadual(1).zip">&nbsp;</a>&nbsp;&nbsp;</strong></span><sup><strong><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(04/05/21)</span></span></strong></sup></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2020/CONSELHO%20ESTADUAL.zip">Conselho&nbsp;Estadual</a><a href="https://aplicacoes.mds.gov.br/sagi/dicivip_datain/ckfinder/userfiles/files/Gest%C3%A3o%20Estadual(1).zip">&nbsp;</a>&nbsp;&nbsp;</strong></span><sup><strong><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(04/05/21)</span></span></strong></sup></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2020/7_FAMILIA_ACOLHEDORA(2).rar"><span style="font-size:18px"><strong>Fam&#237;lia Acolhedora&nbsp;&nbsp;</strong></span></a>&nbsp;<strong><span style="font-size:16px"><sup><span style="color:rgb(255, 0, 0)">(atualizado 24/05/24)</span></sup></span></strong></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2020/Censo_SUAS_2020_Unidade_de_Acolhimento.zip"><span style="font-size:18px"><strong>Unidade de Acolhimento&nbsp;</strong></span></a>&nbsp;&nbsp;<span style="font-size:14px"><strong><sup><span style="color:rgb(255, 0, 0)">(20/07/21)</span></sup></strong></span></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2020/11_FUNDO_MUNICIPAL.rar">Fundo Municipal</a>&nbsp;<span style="font-size:14px"><sup><span style="color:#FF0000">(20/07/21)</span></sup></span></strong></span></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2020/12_FUNDO_ESTADUAL.rar">Fundo Estadual</a>&nbsp;</strong></span><span style="font-size:18px"><strong>&nbsp;</strong></span><span style="font-size:14px"><strong><sup><span style="color:rgb(255, 0, 0)">(20/07/21)</span></sup></strong></span></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2020/CENTRO_CONVIVENCIA.zip">Centro de Conviv&#234;ncia</a>&nbsp;</strong></span><span style="font-size:14px"><sup><strong><a href="https://redesuas.mds.gov.br/censosuas/2019/Censo_SUAS_2019_Gest%c3%a3o_Municipal_divulgacao.zip"><span style="color:rgb(255, 0, 0)">(</span></a><span style="color:rgb(255, 0, 0)">29/04/21</span></strong><strong><span style="color:rgb(255, 0, 0)">)</span></strong></sup></span></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2020/8_POSTO_CADASTRAMENTO.rar">Postos&nbsp;de Cadastramento</a><span style="font-size:14px">&nbsp;&nbsp;</span></strong></span><span style="font-size:14px"><strong><sup><span style="color:rgb(255, 0, 0)">(20/07/21)</span></sup></strong></span></p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-size:22px"><strong>Censo SUAS 2019&nbsp;</strong></span></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2019/CRAS(5).zip" style="font-size: 18px;">CRAS</a>&nbsp;</strong></span><sup><strong><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(alterado RH - atualizado em 03/06/20)</span></span></strong></sup></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2019/CREAS(2).zip">CREAS</a>&nbsp;</strong></span><sup><strong><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(alterado RH - atualizado em 18/08/20)</span></span></strong></sup></p>
+
+<p><strong><span style="font-size:18px"><a href="https://redesuas.mds.gov.br/censosuas/2019/Centro%20POP(2).zip">Centro POP</a></span>&nbsp;<span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(alterado RH - atualizado em 17/08/20)</span></span></strong></p>
+
+<p><strong><span style="font-size:18px"><a href="https://redesuas.mds.gov.br/censosuas/2019/Centro%20Dia.zip">Centro DIA</a></span>&nbsp;<span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(16/06/20)</span></span></strong></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2019/Censo_SUAS_2019_Gest%c3%a3o_Municipal_divulgacao.zip">Gest&#227;o Municipal</a>&nbsp;</strong></span><strong><span style="font-size:14px"><a href="https://redesuas.mds.gov.br/censosuas/2019/Censo_SUAS_2019_Gest%c3%a3o_Municipal_divulgacao.zip"><span style="color:#FF0000">(</span></a><span style="color:#FF0000">n</span></span><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">ovo)</span></span></strong></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2019/Gest%c3%a3o%20Estadual(2).zip"><span style="font-size:18px"><strong>Gest&#227;o Estadual&nbsp; &nbsp;</strong></span></a><sup><strong><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(03/06/20)</span></span></strong></sup></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2019/Conselho%20Municipal(5).zip">Conselho&nbsp;Municipal</a><a href="https://aplicacoes.mds.gov.br/sagi/dicivip_datain/ckfinder/userfiles/files/Gest%C3%A3o%20Estadual(1).zip">&nbsp;</a>&nbsp;&nbsp;</strong></span><sup><strong><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(03/06/20)</span></span></strong></sup></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2019/Conselho%20Estadual(4).zip">Conselho&nbsp;Estadual</a><a href="https://aplicacoes.mds.gov.br/sagi/dicivip_datain/ckfinder/userfiles/files/Gest%C3%A3o%20Estadual(1).zip">&nbsp;</a>&nbsp;&nbsp;</strong></span><sup><strong><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(03/06/20)</span></span></strong></sup></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2019/Familia_Acolhedora.zip">Fam&#237;lia Acolhedora</a><a href="https://aplicacoes.mds.gov.br/sagi/dicivip_datain/ckfinder/userfiles/files/Gest%C3%A3o%20Estadual(1).zip">&nbsp;</a>&nbsp;&nbsp;</strong></span><sup><strong><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(03/06/20)</span></span></strong></sup></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2019/Acolhimento.zip">Unidade de Acolhimento</a><a href="https://aplicacoes.mds.gov.br/sagi/dicivip_datain/ckfinder/userfiles/files/Gest%C3%A3o%20Estadual(1).zip">&nbsp;</a>&nbsp;&nbsp;</strong></span><sup><strong><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">(25/06/20)</span></span></strong></sup></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2019/Fundo%20Municipal(1).zip">Fundo Municipal</a>&nbsp;</strong></span><strong><span style="font-size:14px"><a href="https://redesuas.mds.gov.br/censosuas/2019/Censo_SUAS_2019_Gest%c3%a3o_Municipal_divulgacao.zip"><span style="color:#FF0000">(</span></a></span><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">alterado RH - atualizado em 18/08/20</span></span><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">)</span></span></strong></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2019/Censo_SUAS_2019_Fundo_estadual.zip">Fundo Estadual</a>&nbsp;</strong></span><strong><span style="font-size:14px"><a href="https://redesuas.mds.gov.br/censosuas/2019/Censo_SUAS_2019_Gest%c3%a3o_Municipal_divulgacao.zip"><span style="color:#FF0000">(</span></a><span style="color:#FF0000">23/07/2020</span></span><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">)</span></span></strong></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2019/Centro_Convivencia_Divulga%c3%a7%c3%a3o_2019(1).zip"><span style="font-size:18px"><strong>Centro de Conviv&#234;ncia&nbsp;</strong></span></a><strong><span style="font-size:14px"><a href="https://redesuas.mds.gov.br/censosuas/2019/Censo_SUAS_2019_Gest%c3%a3o_Municipal_divulgacao.zip"><span style="color:#FF0000">(</span></a><span style="color:rgb(255, 0, 0)">30/07/2020</span></span><span style="color:rgb(255, 0, 0)"><span style="font-size:14px">)</span></span></strong></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-size:22px"><strong>Censo SUAS 2018</strong></span></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2018/Centro%20dia(2).zip"><span style="font-size:18px"><strong>Centro DIA</strong></span></a><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[atualizado em 17/06/19]</sup></span></span></strong></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2018/4_Centro%20POP.zip">Centro POP</a>&nbsp;</strong></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[atualizado RH em 25/11/19]</sup></span></span></strong></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2018/2_Centro%20de%20Conviv%c3%aancia.zip"><span style="font-size:18px"><strong>Centro de Conviv&#234;ncia</strong></span></a><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[atualizado em 30/10/19]</sup></span></span></strong></p>
+
+<p><span style="font-size:18px"><a href="https://redesuas.mds.gov.br/censosuas/2018/Conselho%20Estadual(3).zip"><strong>Conselho Estadual</strong></a></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[atualizado em 17/06/19]</sup></span></span></strong></p>
+
+<p><span style="font-size:18px"><a href="https://redesuas.mds.gov.br/censosuas/2018/Conselho%20Municipal(4).zip"><strong>Conselho Municipal</strong></a></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[atualizado em 17/06/19]</sup></span></span></strong></p>
+
+<p><span style="font-size:18px"><a href="https://redesuas.mds.gov.br/censosuas/2018/CRAS(3).zip"><strong>CRAS</strong></a></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[atualizado em 17/06/19]</sup></span></span></strong></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2018/CREAS.zip"><span style="font-size:18px"><strong>CREAS</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2018/7_Familia%20Acolhedora.zip"><span style="font-size:18px"><strong>Fam&#237;lia Acolhedora</strong></span></a><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[atualizado em 27</sup></span></span></strong><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>/11/19]</sup></span></span></strong></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2018/Fundo%20Estadual.zip"><span style="font-size:18px"><strong>Fundo Estadual</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2018/12_Fundo%20Municipal.zip"><span style="font-size:18px"><strong>Fundo Municipal</strong></span></a><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[atualizado RH em 25/11/19]</sup></span></span></strong></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2018/Gest%c3%a3o%20Estadual.zip"><span style="font-size:18px"><strong>Gest&#227;o Estadual</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2018/Gest%c3%a3o%20Municipal(1).zip"><span style="font-size:18px"><strong>Gest&#227;o Municipal</strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2018/6_Unidade%20de%20Acolhimento(1).rar"><span style="font-size:18px"><strong>Unidades de Acolhimento</strong></span></a><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[atualizado em <span style="background-color:#FFFF00">20/01/2020</span><span style="background-color:#FFD700">]</span></sup></span></span></strong></p>
+
+<p><span style="font-size:18px"><strong>&nbsp;</strong></span></p>
+
+<p><strong>Caso encontre alguma inconsist&#234;ncia nas bases de dados, por favor, nos reporte atrav&#233;s do e-mail: vigilanciasocial@cidadania.gov.br.&nbsp;</strong></p>
+
+<p>_______________________________________________________________________________________________</p>
+
+<p><span style="font-size:22px"><strong>Censo SUAS 2017</strong></span></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2017/Censo_SUAS_2017_Gest%c3%a3o_Municipal.zip"><span style="font-size:18px"><strong>Gest&#227;o Municipal</strong></span></a></p>
+
+<p><span style="font-size:18px"><a href="https://redesuas.mds.gov.br/censosuas/2017/Censo_SUAS_2017_Gest%c3%a3o_Estadual.zip"><strong>Gest&#227;o Estadual</strong></a></span></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2017/Censo_SUAS_2017_CRAS.zip">CRAS</a></strong></span></p>
+
+<p><span style="font-size:18px"><a href="https://redesuas.mds.gov.br/censosuas/2017/Censo_SUAS_2017_CREAS.zip"><strong>CREAS</strong></a></span></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2017/Censo_SUAS_2017_Centro_POP.zip">Centro POP</a>&nbsp;</strong></span></p>
+
+<p><span style="font-size:18px"><a href="https://redesuas.mds.gov.br/censosuas/2017/Censo_SUAS_2017_Unidades_Acolhimento.zip"><strong>Unidades de Acolhimento</strong></a></span></p>
+
+<p><strong><span style="font-size:20px"><a href="https://redesuas.mds.gov.br/censosuas/2017/Censo_SUAS_2017_Centro_Convivencia.zip"><span style="font-size:18px">Centro de Conviv&#234;ncia</span></a>&nbsp;</span><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[sem tabelas]</sup></span></span></strong></p>
+
+<p><span style="font-size:18px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2017/Censo_SUAS_2017_Centro_DIA.zip">Centro DIA</a>&nbsp;</strong></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[sem tabelas]</sup></span></span></strong></p>
+
+<p><span style="font-size:18px"><a href="https://redesuas.mds.gov.br/censosuas/2017/Censo%20SUAS%202017%20Fam%c3%adlia%20Acolhedora(1).zip"><strong>Fam&#237;lia Acolhedora</strong></a></span><strong><span style="font-size:20px">&nbsp;</span><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[banco Fam&#237;lias Acolhedoras -&nbsp; atualizado em 10/07/2020]</sup></span></span></strong></p>
+
+<p><span style="font-size:18px"><a href="https://redesuas.mds.gov.br/censosuas/2017/Censo_SUAS_2017_Conselho_Estadual.zip"><strong>Conselho Estadual</strong></a></span></p>
+
+<p><span style="font-size:18px"><a href="https://redesuas.mds.gov.br/censosuas/2017/Censo_SUAS_2017_Conselho_Municipal.zip"><strong>Conselho Municipal</strong></a></span></p>
+
+<p><strong>Caso encontre alguma inconsist&#234;ncia nas bases de dados, por favor, nos reporte atrav&#233;s do e-mail: vigilanciasocial@cidadania.gov.br.&nbsp;</strong></p>
+
+<p>________________________________________________________________________________________________</p>
+
+<h2 style="text-align:justify"><span style="font-size:26px"><strong>Pesquisa de Medida Socioeducativa em Meio Aberto 2018</strong></span></h2>
+
+<pre>&nbsp;</pre>
+
+<p><strong><span style="font-size:20px"><a href="https://www.mds.gov.br/webarquivos/publicacao/assistencia_social/relatorios/Medidas_Socioeducativas_em_Meio_Aberto.pdf">Pesquisa MSE</a>&nbsp;</span></strong></p>
+
+<p><strong>Caso encontre alguma inconsist&#234;ncia nas bases de dados, por favor, nos reporte atrav&#233;s do e-mail: vigilanciasocial@cidadania.gov.br.</strong></p>
+
+<p>________________________________________________________________________________________________</p>
+
+<div>
+<p><span style="font-size:26px"><strong>Registro Mensal de Atendimentos &#8211;&nbsp;RMA&nbsp;</strong></span><span style="font-size:20px"><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[novo criterio de limpeza dos dados</sup></span></span></strong></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>]</sup></span></span></strong></p>
+
+<p><span style="font-size:20px"><strong>RMA 2025&nbsp;</strong></span><a href="https://redesuas.mds.gov.br/censosuas/2025/RMA-novo/RMA_CRAS_Criterios_2025_divulgacao_150526.xlsx">CRAS</a>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2025/RMA-novo/RMA_CREAS_criterios_2025_divulga%c3%a7ao_150526.xlsx">CREAS</a>&nbsp;&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2025/RMA-novo/RMA_Centro_POP_Criterios_2025_divulgacao_150526.xlsx">CENTRO POP</a></p>
+
+<p><span style="font-size:20px"><strong>RMA 2024&nbsp;</strong></span><a href="https://redesuas.mds.gov.br/censosuas/2024/RMA-novo/RMA_CRAS_Criterios_2024_divulga%c3%a7%c3%a3o_100325(1).xlsx">CRAS</a>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2024/RMA-novo/RMA_CREAS_criterios_2024_divulga%c3%a7%c3%a3o100325.xlsx">CREAS</a>&nbsp;&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2024/RMA-novo/RMA_Centro_POP_Criterios_2024_divulga%c3%a7%c3%a3o_100325(1).xlsx">CENTRO POP</a></p>
+
+<p><span style="font-size:20px"><strong>RMA 2023&nbsp;<span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[</sup></span></span></strong></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>atualizado CRAS&nbsp; itaubal&nbsp;10/04/2025]</sup></span></span></strong>&nbsp;<a href="https://aplicacoes.mds.gov.br/sagi/dicivip_datain/ckfinder/userfiles/files/RMA_CRAS_Criterios_2023_divulga%C3%A7%C3%A3o_100425_ajustada%20itaubal(3).xlsx">&nbsp;</a><a href="https://redesuas.mds.gov.br/censosuas/2023/RMA-novo/RMA_CRAS_Criterios_2023_divulga%c3%a7%c3%a3o_100425_ajustada%20itaubal(1).xlsx">CRAS</a><a href="https://aplicacoes.mds.gov.br/sagi/dicivip_datain/ckfinder/userfiles/files/RMA_CRAS_Criterios_2023_divulga%C3%A7%C3%A3o_100425_ajustada%20itaubal(2).xlsx">&nbsp;</a>&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2023/RMA-novo/RMA_CREAS_criterios_2023_divulga%c3%a7%c3%a3o160424.xlsx">CREAS</a>&nbsp;&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2023/RMA-novo/RMA_Centro_POP_Criterios_2023_divulga%c3%a7%c3%a3o_130324(2).xlsx">CENTRO POP</a></p>
+
+<p><span style="font-size:20px"><strong>RMA 2022&nbsp;<span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[</sup></span></span></strong></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>atualizado formato data 18/03/2024</sup></span></span></strong><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>]</sup></span></span></strong>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2022/RMA-novo/RMA_CRAS_Criterios_2022_divulga%c3%a7%c3%a3o_27_03_23(2).xlsx">CRAS</a>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2022/RMA-novo/RMA_CREAS_criterios_2022_divulga%c3%a7%c3%a3o_24_03_23(3).xlsx">CREAS</a>&nbsp;&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2022/RMA-novo/RMA_Centro_POP_Criterios_2022_divulga%c3%a7%c3%a3o_24_03_23(2).xlsx">CENTRO POP</a></p>
+
+<p><span style="font-size:20px"><strong>RMA 2021&nbsp;<span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[</sup></span></span></strong></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>atualizado formato data 18/03/2024</sup></span></span></strong><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>]</sup></span></span></strong>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2021/RMA-novo/RMA_CRAS_Criterios_2021_divulga%c3%a7%c3%a3o(1).xlsx">CRAS</a>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2021/RMA-novo/RMA_CREAS_criterios_2021_divulga%c3%a7%c3%a3o.xlsx">CREAS</a>&nbsp;&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2021/RMA-novo/RMA_Centro_POP_Criterios_2021_divulga%c3%a7%c3%a3o(1).xlsx">CENTRO POP</a></p>
+
+<p><span style="font-size:20px"><strong>RMA&nbsp;2020&nbsp;<span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[</sup></span></span></strong></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>atualizado formato data 18/03/2024</sup></span></span></strong><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>]</sup></span></span></strong>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2020/RMA-novo/RMA_CRAS_Criterios_2020_divulga%c3%a7%c3%a3o(1).xlsx">CRAS</a>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2020/RMA-novo/RMA_CREAS_criterios_2020_divulga%c3%a7%c3%a3o.xlsx">CREAS</a>&nbsp;&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2020/RMA-novo/RMA_Centro_POP_Criterios_2020_divulga%c3%a7%c3%a3o(1).xlsx">CENTRO POP</a></p>
+
+<p><span style="font-size:20px"><strong>RMA&nbsp;2019&nbsp;<span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[</sup></span></span></strong></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>atualizado formato data 18/03/2024</sup></span></span></strong><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>]</sup></span></span></strong>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2019/RMA-novo/RMA_CRAS_Criterios_2019_divulga%c3%a7%c3%a3o(1).xlsx">CRAS</a>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2019/RMA-novo/RMA_CREAS_criterios_2019_divulga%c3%a7%c3%a3o.xlsx">CREAS</a>&nbsp;&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2019/RMA-novo/RMA_Centro_POP_Criterios_2019_divulga%c3%a7%c3%a3o(1).xlsx">CENTRO POP</a></p>
+
+<p><span style="font-size:20px"><strong>RMA&nbsp;2018&nbsp;<span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[</sup></span></span></strong></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>atualizado formato data 18/03/2024</sup></span></span></strong><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>]</sup></span></span></strong>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2018/RMA-novo/RMA_CRAS_Criterios_2018_divulga%c3%a7%c3%a3o(1).xlsx">CRAS</a>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2018/RMA-novo/RMA_CREAS_criterios_2018_divulga%c3%a7%c3%a3o.xlsx">CREAS</a>&nbsp;&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2018/RMA-novo/RMA_Centro_POP_Criterios_2018_divulga%c3%a7%c3%a3o(1).xlsx">CENTRO POP</a></p>
+
+<p><span style="font-size:20px"><strong>RMA&nbsp;2017&nbsp;<span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[atualizado formato data 18/03/2024</sup></span></span></strong></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>]</sup></span></span></strong>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2017/RMA-novo/RMA_CRAS_Criterios_2017_divulga%c3%a7%c3%a3o(2).xlsx">CRAS</a>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2017/RMA-novo/RMA_CREAS_criterios_2017_divulga%c3%a7%c3%a3o.xlsx">CREAS</a>&nbsp;&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2017/RMA-novo/RMA_Centro_POP_Criterios_2017_divulga%c3%a7%c3%a3o(1).xlsx">CENTRO POP</a></p>
+
+<p>&nbsp;</p>
+
+<p>________________________________________________________</p>
+
+<p><span style="font-size:26px"><strong>Registro Mensal de Atendimentos &#8211;&nbsp;RMA</strong></span></p>
+
+<p><span style="font-size:20px"><strong>RMA 2022&nbsp;<span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[jan&nbsp;11/04/2022</sup></span></span></strong></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>]</sup></span></span></strong>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2022/RMA-antigo/RMA_CRAS_Criterios_2022_divulga%c3%a7%c3%a3o_11_04_22.zip">CRAS</a>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2022/RMA-antigo/RMA_CREAS_criterios_2022_divulga%c3%a7%c3%a3o_11_04_22.zip">CREAS</a><a href="https://aplicacoes.mds.gov.br/sagi/dicivip_datain/ckfinder/userfiles/files/RMA_CREAS_criterios_2019_divulga%C3%A7%C3%A3o_16_01_20.zip">&nbsp;</a>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2022/RMA-antigo/RMA_Centro_POP_Criterios_2022_divulga%c3%a7%c3%a3o_11_04_22.zip">CENTRO POP</a></p>
+
+<p><span style="font-size:20px"><strong>RMA 2021&nbsp;<span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[jan-dez 07/03/2022</sup></span></span></strong></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>]</sup></span></span></strong>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2021/RMA-antigo/RMA_CRAS_Criterios_2021_divulga%c3%a7%c3%a3o_07_03_22.zip">CRAS</a>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2021/RMA-antigo/RMA_CREAS_criterios_2021_divulga%c3%a7%c3%a3o_07_03_22.zip">CREAS</a><a href="https://aplicacoes.mds.gov.br/sagi/dicivip_datain/ckfinder/userfiles/files/RMA_CREAS_criterios_2019_divulga%C3%A7%C3%A3o_16_01_20.zip">&nbsp;</a>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2021/RMA-antigo/RMA_Centro_POP_Criterios_2021_divulga%c3%a7%c3%a3o_07_03_22(1).zip">CENTRO POP</a></p>
+
+<p><span style="font-size:20px"><strong>RMA 2020&nbsp;<span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[atualizado em 07/05/2021</sup></span></span></strong></span><span style="font-size:20px"><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>]</sup></span></span></strong></span>&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2020/RMA-antigo/RMA_CRAS_Criterios_2020_divulga%c3%a7%c3%a3o.zip">CRAS</a>&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2020/RMA-antigo/RMA_CREAS_criterios_2020_divulga%c3%a7%c3%a3o(1).zip">CREAS</a><a href="https://aplicacoes.mds.gov.br/sagi/dicivip_datain/ckfinder/userfiles/files/RMA_CREAS_criterios_2019_divulga%C3%A7%C3%A3o_16_01_20.zip">&nbsp;</a>&nbsp;&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2020/RMA-antigo/RMA_Centro_POP_Criterios_2020_divulga%c3%a7%c3%a3o.zip">CENTRO POP</a></p>
+
+<p><span style="font-size:20px"><strong>RMA 2019&nbsp;<span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>[</sup></span></span></strong></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>atualizado em 09/04/2020</sup></span></span></strong><span style="font-size:20px"><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>]</sup></span></span></strong></span>&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2019/RMA-antigo/RMA_CRAS_Criterios_2019_divulga%c3%a7%c3%a3o_08_04_2020.zip">CRAS</a>&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2019/RMA-antigo/RMA_CREAS_criterios_2019_divulga%c3%a7%c3%a3o_08_04_20.zip">CREAS</a><a href="https://aplicacoes.mds.gov.br/sagi/dicivip_datain/ckfinder/userfiles/files/RMA_CREAS_criterios_2019_divulga%C3%A7%C3%A3o_16_01_20.zip">&nbsp;</a><a href="https://redesuas.mds.gov.br/censosuas/2019/RMA-antigo/RMA_Centro_POP_Criterios_2019_divulga%c3%a7%c3%a3o_08_04_2020.zip">CENTRO POP</a></p>
+
+<p><span style="font-size:20px"><strong>RMA 2018&nbsp;<span style="font-size:14px"><span style="color:#FF0000"><sup>[</sup></span></span></strong></span><strong><span style="font-size:14px"><span style="color:rgb(255, 0, 0)"><sup>atualizado em 10/07/2019_CRAS_d8</sup></span></span></strong><span style="font-size:20px"><strong><span style="font-size:14px"><span style="color:#FF0000"><sup>]</sup></span></span></strong></span>&nbsp;<a href="https://redesuas.mds.gov.br/censosuas/2018/RMA-antigo/RMA_CRAS_criterios%202018_divulga%c3%a7%c3%a3o_10_07_19.zip">CRAS</a> <a href="https://redesuas.mds.gov.br/censosuas/2018/RMA-antigo/RMA_CREAS_criterios%202018_divulga%c3%a7%c3%a3o_11_03_19(2).zip">CREAS</a> <a href="https://redesuas.mds.gov.br/censosuas/2018/RMA-antigo/RMA_CentroPOP_criterios%202018_divulga%c3%a7%c3%a3o_11_03_19.zip">CENTRO POP</a></p>
+
+<p><span style="font-size:20px"><strong>RMA 2017&nbsp;<span style="font-size:14px"><span style="color:#FF0000"><sup>[atualizado em 10/07/2019_CRAS_d8]&nbsp;</sup></span></span></strong></span><a href="https://redesuas.mds.gov.br/censosuas/2017/RMA-antigo/Criterios%20CRAS%202017_Divulga%c3%a7%c3%a3o_julho_2019.zip">CRAS</a> <a href="https://redesuas.mds.gov.br/censosuas/2017/RMA-antigo/RMA_CREAS_criterios%202017_divulga%c3%a7%c3%a3o(2).zip">CREAS</a> <a href="https://redesuas.mds.gov.br/censosuas/2017/RMA-antigo/RMA_CentroPOP_criterios%202017_divulga%c3%a7%c3%a3o.zip">CENTRO POP</a>&nbsp;&nbsp;</p>
+
+<p><strong><span style="font-size:20px"><a href="https://redesuas.mds.gov.br/censosuas/2016/RMA-antigo/RMA2016.zip" target="_blank">RMA 2016</a>&nbsp;</span><sup><span style="font-size:14px">[<a href="https://redesuas.mds.gov.br/censosuas/2016/RMA-antigo/RMA_CRAS_CREAS_CentroPOP_2016.pdf" target="_blank">Apresenta&#231;&#227;o</a>]</span></sup></strong></p>
+
+<p><span style="font-size:26px"><strong><span style="font-size:20px"><a href="https://redesuas.mds.gov.br/censosuas/2015/RMA-antigo/RMA_2015.zip" target="_blank">RMA 2015</a></span></strong></span></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2014/RMA-antigo/RMA_2014.zip"><span style="font-size:26px"><strong><span style="font-size:20px">RMA 2014</span></strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2013/RMA-antigo/RMA_2013.zip" style="line-height: 1.6em;"><span style="font-size:26px"><strong><span style="font-size:20px">RMA 2013</span></strong></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2012/RMA-antigo/RMA_2012.zip"><span style="font-size:20px"><strong>RMA 2012</strong></span></a></p>
+
+<p><strong>Caso encontre alguma inconsist&#234;ncia nas bases de dados, por favor, nos reporte atrav&#233;s do e-mail: vigilanciasocial@cidadania.gov.br.&nbsp;</strong></p>
+
+<p>_______________________________________________________________________________________________</p>
+</div>
+
+<div>
+<div><span style="font-size:24px"><strong>Censo SUAS &#8211;&nbsp;Anos anteriores</strong></span></div>
+
+<div>
+<p><strong><span style="font-size:20px"><a href="https://redesuas.mds.gov.br/censosuas/2016/Censo%20SUAS%202016.zip" target="_blank">Censo SUAS 2016</a></span></strong></p>
+
+<div><span style="font-family:arial,helvetica,sans-serif"><span style="font-size:16px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2016/CensoSUAS2016_GestaoMunicipal.zip" target="_blank">Gest&#227;o Municipal</a></strong></span></span></div>
+
+<div><a href="https://redesuas.mds.gov.br/censosuas/2016/CensoSUAS2016_GestaoEstadual.zip" target="_blank"><span style="font-family:arial,helvetica,sans-serif"><span style="font-size:16px"><strong>Gest&#227;o Estadual</strong></span></span></a></div>
+
+<div><span style="font-family:arial,helvetica,sans-serif"><span style="font-size:16px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2016/CensoSUAS2016_CRAS.zip" target="_blank">CRAS</a></strong></span></span></div>
+
+<div><span style="font-family:arial,helvetica,sans-serif"><span style="font-size:16px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2016/CensoSUAS2016_CREAS.zip" target="_blank">CREAS</a></strong></span></span></div>
+
+<div><a href="https://redesuas.mds.gov.br/censosuas/2016/CensoSUAS2016_CentroPOP.zip" target="_blank"><span style="font-family:arial,helvetica,sans-serif"><span style="font-size:16px"><strong>Centro POP</strong></span></span></a></div>
+
+<div><span style="font-family:arial,helvetica,sans-serif"><span style="font-size:16px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2016/CensoSUAS2016_Conselhos.zip" target="_blank">Conselhos</a></strong></span></span></div>
+
+<div><span style="font-family:arial,helvetica,sans-serif"><span style="font-size:16px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2016/CensoSUAS2016_Acolhimento.zip" target="_blank">Unidades de Acolhimento</a></strong></span></span></div>
+
+<div><a href="https://redesuas.mds.gov.br/censosuas/2016/CensoSUAS2016_Convivencia.zip" target="_blank"><span style="font-family:arial,helvetica,sans-serif"><span style="font-size:16px"><strong>Centro de Conviv&#234;ncia</strong></span></span></a></div>
+
+<div><span style="font-family:arial,helvetica,sans-serif"><span style="font-size:16px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2016/CensoSUAS2016_CentroDIA.zip" target="_blank">Centro DIA</a></strong></span></span></div>
+
+<p>________________________________________________________________________________________________</p>
+</div>
+
+<div>&nbsp;</div>
+
+<div>&nbsp;</div>
+
+<div><span style="font-size:20px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2015/Censo%20SUAS%202015.zip" target="_blank">Censo SUAS 2015</a></strong></span></div>
+
+<div>&nbsp;</div>
+
+<div><span style="font-family:arial,helvetica,sans-serif"><span style="font-size:16px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2015/CensoSUAS2015_GestaoMunicipal.zip" target="_blank">Gest&#227;o Municipal</a>&nbsp;</strong></span></span><strong><sup><span style="font-size:11px">[sem tabelas]</span></sup></strong></div>
+
+<div><a href="https://redesuas.mds.gov.br/censosuas/2015/CensoSUAS2015_GestaoEstadual.zip" target="_blank"><span style="font-family:arial,helvetica,sans-serif"><span style="font-size:16px"><strong>Gest&#227;o Estadual</strong></span></span></a></div>
+
+<div><span style="font-size:16px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2015/CensoSUAS2015_CRAS.zip" target="_blank">CRAS</a></strong></span></div>
+
+<div><span style="font-size:16px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2015/CensoSUAS2015_CREAS.zip" target="_blank">CREAS</a></strong></span></div>
+
+<div><span style="font-size:16px"><a href="https://redesuas.mds.gov.br/censosuas/2015/CensoSUAS2015_CentroPOP.zip" target="_blank"><span style="font-family:arial,helvetica,sans-serif"><strong>Centro POP</strong></span></a></span></div>
+
+<div><span style="font-size:16px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2015/CensoSUAS2015_Acolhimento.zip" target="_blank">Unidades de Acolhimento</a></strong></span></div>
+
+<div><span style="font-size:16px"><a href="https://redesuas.mds.gov.br/censosuas/2015/CensoSUAS2015_ConselhoMunicipal.zip" target="_blank"><span style="font-family:arial,helvetica,sans-serif"><strong>Conselho Municipal</strong></span></a></span></div>
+
+<div><span style="font-size:16px"><a href="https://redesuas.mds.gov.br/censosuas/2015/CensoSUAS2015_ConselhoEstadual.zip" target="_blank"><span style="font-family:arial,helvetica,sans-serif"><strong>Conselho Estadual</strong></span></a></span></div>
+
+<div><span style="font-size:16px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2015/CensoSUAS2015_CentroConvivencia.zip" target="_blank">Centro de Conviv&#234;ncia</a></strong></span></div>
+
+<div><span style="font-size:16px"><strong><a href="https://redesuas.mds.gov.br/censosuas/2015/CensoSUAS2015_CentroDIA.zip" target="_blank">Centro DIA</a></strong></span></div>
+
+<div>
+<p>________________________________________________________________________________________________</p>
+</div>
+
+<p>&nbsp;</p>
+
+<p><span style="font-size:20px"><u><span style="font-family:arial,helvetica,sans-serif"><strong><a href="https://redesuas.mds.gov.br/censosuas/2014/Censo%20SUAS%202014.zip" target="_blank">Censo SUAS 2014</a></strong></span></u></span></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2013/Censo%20SUAS%202013.zip" target="_blank"><span style="font-size:20px"><u><span style="font-family:arial,helvetica,sans-serif"><strong>Censo SUAS 2013</strong></span></u></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2012/Censo%20SUAS%202012.zip" target="_blank"><span style="font-size:20px"><u><span style="font-family:arial,helvetica,sans-serif"><strong>Censo SUAS 2012</strong></span></u></span></a></p>
+
+<p><a href="https://redesuas.mds.gov.br/censosuas/2011/CENSO%202011_DIVULGA%c3%87%c3%83O%20EXTERNA.zip"><span style="font-size:20px"><u><span style="font-family:arial,helvetica,sans-serif"><strong>Censo SUAS 2011</strong></span></u></span></a></p>
+
+<div>
+<div><a href="https://redesuas.mds.gov.br/censosuas/2010/Censo%20SUAS%202010.zip" target="_blank" title="Clique aqui para baixar as bases de dados do Censo SUAS 2010"><span style="font-size:20px"><u><span style="font-family:arial,helvetica,sans-serif"><strong>Censo SUAS 2010</strong></span></u></span></a></div>
+
+<div>&nbsp;</div>
+
+<div><a href="https://redesuas.mds.gov.br/censosuas/2007-2009/CENSO%20SUAS%202007-2009.zip"><span style="font-size:20px"><u><span style="font-family:arial,helvetica,sans-serif"><strong>Censo SUAS 2007&#8211;2009</strong></span></u></span></a></div>
+
+<div>&nbsp;</div>
+
+<div>&nbsp;</div>
+</div>
+</div>
+
+<div>&nbsp;</div>
+
+<table align="left" border="1" cellpadding="2" cellspacing="1" style="height:25px; width:105px">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(204, 204, 204); border-color:rgb(0, 0, 0); text-align:center; vertical-align:middle"><a href="http://aplicacoes.mds.gov.br/sagi/atendimento" title="Retornar ao Registro Mensal de Atendimentos"><strong>Voltar ao RMA</strong></a></td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><strong>Censo SUAS 2022&nbsp;</strong></p>
+
+<p>&nbsp;</p>
+</div><div class='padrao'></div>
+ </div>
+    <div class="clear"></div>
+<script type="text/javascript">
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-17852265-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })(); 
+</script></body></html>

@@ -620,8 +620,8 @@ def test_motor_indicadores_grava_e_a_qualidade_le_so_o_que_se_leu_ate_a_data(tmp
     from onisciente.historico import Banco
     alvo = carregar_alvo()
     url = "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip"
-    pagina_rma = "https://aplicacoes.mds.gov.br/snas/vigilancia/index2.php"
-    rma = "https://aplicacoes.mds.gov.br/snas/vigilancia/arquivos/RMA_CRAS_2025.csv"
+    pagina_rma = _coletas()["paif_rma"]["paginas"][0]
+    rma = "https://redesuas.mds.gov.br/censosuas/2025/RMA-novo/RMA_CRAS_2025.csv"
     banco = Banco(tmp_path / "h.db")
     ctx = _CtxFalso(banco, date(2026, 12, 9), {
         url: _zip_do_censo(), pagina_rma: f'<a href="{rma}">RMA CRAS 2025</a>'.encode(),

@@ -744,7 +744,7 @@ CANDIDATOS: dict[str, list[str]] = {
         "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip",
         "https://relatorioaps.saude.gov.br/cobertura/aps",
         "https://egestorab.saude.gov.br/paginas/acessoPublico/relatorios/relHistoricoCoberturaAB.xhtml",
-        "https://aplicacoes.mds.gov.br/snas/vigilancia/index2.php",
+        "https://aplicacoes.mds.gov.br/sagi/snas/vigilancia/index2.php",
         "https://aplicacoes.mds.gov.br/sagi/servicos/misocial?q=*:*&fq=codigo_ibge:520870&rows=2&wt=json",
         "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa",
     ],

@@ -94,7 +94,9 @@ def ler_sileg(url: str, *, ler_url=ler) -> dict:
 
 SILEG_SOLR = "https://sileg.goiania.go.gov.br/solr-4.1.0/select"
 SILEG_PDF = "http://sileg.goiania.go.gov.br/geral/"
-HOSTS_MUNICIPAIS = ("goiania.go.gov.br",)
+# A Câmara Municipal publica a Lei Orgânica compilada com todas as emendas (requisito 87, 17/12/2026): o
+# portal de transparência da Câmara entra como endereço oficial do Município.
+HOSTS_MUNICIPAIS = ("goiania.go.gov.br", "camaragyn.go.gov.br")
 
 TABELAS = (
     """CREATE TABLE IF NOT EXISTS normas_municipais (norma_id TEXT, norma TEXT, nome TEXT, url TEXT,
