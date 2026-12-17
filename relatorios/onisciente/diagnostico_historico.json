@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-16T20:42:12+00:00",
+ "rodada": "2026-12-17T08:24:00+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -83,7 +83,7 @@
    "falhas": 0,
    "tentativas": 656,
    "http_429": 0,
-   "segundos": 505.6,
+   "segundos": 459.2,
    "erros": {}
   },
   {
@@ -202,46 +202,52 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 2934,
-   "ok": 2934,
+   "chamadas": 3040,
+   "ok": 3040,
    "falhas": 0,
-   "tentativas": 3113,
+   "tentativas": 3229,
    "http_429": 0,
-   "segundos": 59993.8,
+   "segundos": 60463.1,
    "erros": {}
   },
   {
    "motor": "pncp_arquivos",
    "nome": "Documentos dos contratos no PNCP (quem assina pela contratada)",
-   "chamadas": 4051,
-   "ok": 4051,
+   "chamadas": 4055,
+   "ok": 4055,
    "falhas": 0,
-   "tentativas": 4051,
+   "tentativas": 4055,
    "http_429": 0,
-   "segundos": 6515.5,
+   "segundos": 6518.8,
    "erros": {}
   },
   {
    "motor": "pncp_compras_arquivos",
    "nome": "Documentos das contratações no PNCP (edital, termo de referência, estudo técnico)",
-   "chamadas": 6913,
-   "ok": 6913,
+   "chamadas": 6914,
+   "ok": 6914,
    "falhas": 0,
-   "tentativas": 6913,
+   "tentativas": 6914,
    "http_429": 0,
-   "segundos": 7334.0,
+   "segundos": 7334.5,
    "erros": {}
   },
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 18391,
-   "ok": 18391,
-   "falhas": 0,
-   "tentativas": 18504,
+   "chamadas": 18529,
+   "ok": 18465,
+   "falhas": 64,
+   "tentativas": 18642,
    "http_429": 0,
-   "segundos": 89523.4,
-   "erros": {}
+   "segundos": 89981.9,
+   "erros": {
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-17T05:33:38.695553720-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-17T05:33:39.387590003-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-17T05:33:40.616321700-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-17T05:33:41.314347063-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-17T05:33:42.157696818-03:00\",\"status\":\"40": 1
+   }
   },
   {
    "motor": "qd",
@@ -249,9 +255,9 @@
    "chamadas": 190,
    "ok": 4,
    "falhas": 186,
-   "tentativas": 40,
+   "tentativas": 42,
    "http_429": 0,
-   "segundos": 740.4,
+   "segundos": 863.0,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 174,
     "HTTP 503": 10,
@@ -267,7 +273,7 @@
    "falhas": 0,
    "tentativas": 6,
    "http_429": 0,
-   "segundos": 1.9,
+   "segundos": 2.1,
    "erros": {}
   },
   {
@@ -302,7 +308,7 @@
    "falhas": 0,
    "tentativas": 72,
    "http_429": 0,
-   "segundos": 25.4,
+   "segundos": 25.1,
    "erros": {}
   },
   {
@@ -421,9 +427,9 @@
    26680069.8
   ],
   "repasses_fnas_arquivo": 0,
-  "contratacoes_pncp": 2787,
+  "contratacoes_pncp": 2788,
   "contratos_pncp": [
-   2277,
+   2279,
    62
   ],
   "fontes": [
