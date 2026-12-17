@@ -1,0 +1,104 @@
+{
+ "quando": "2026-12-17T03:12:37+00:00",
+ "leituras": [
+  {
+   "fonte": "h_lom",
+   "url": "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:%22do_19900404_000000929.pdf%22&fl=id,attr_content&wt=json",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 310292,
+   "arquivo": "h_lom__sileg-goiania-go-gov-br-solr-4-1-0-select-q-id-22do-19900404-000000929-111b7881.txt",
+   "segundos": 1.5
+  },
+  {
+   "fonte": "h_lom",
+   "url": "https://sileg.goiania.go.gov.br/solr-4.1.0/select?q=id:%22do_19900430_000000930.pdf%22&fl=id,attr_content&wt=json",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 352113,
+   "arquivo": "h_lom__sileg-goiania-go-gov-br-solr-4-1-0-select-q-id-22do-19900430-000000930-e344b97c.txt",
+   "segundos": 0.3
+  },
+  {
+   "fonte": "h_lom",
+   "url": "http://sileg.goiania.go.gov.br/geral/do_19900404_000000929.pdf",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 3009707,
+   "arquivo": "h_lom__sileg-goiania-go-gov-br-geral-do-19900404-000000929-pdf-6449605c.txt",
+   "segundos": 1.8
+  },
+  {
+   "fonte": "h_qualidade",
+   "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip",
+   "post": null,
+   "ok": false,
+   "http": null,
+   "erro": "URLError: [Errno 104] Connection reset by peer",
+   "bytes": 0,
+   "arquivo": "h_qualidade__download-inep-gov-br-dados-abertos-microdados-censo-escolar-2024-zip-3fb0e779.txt",
+   "segundos": 0.7
+  },
+  {
+   "fonte": "h_qualidade",
+   "url": "https://relatorioaps.saude.gov.br/cobertura/aps",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 46321,
+   "arquivo": "h_qualidade__relatorioaps-saude-gov-br-cobertura-aps-bc72e443.txt",
+   "segundos": 1.2
+  },
+  {
+   "fonte": "h_qualidade",
+   "url": "https://egestorab.saude.gov.br/paginas/acessoPublico/relatorios/relHistoricoCoberturaAB.xhtml",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 46321,
+   "arquivo": "h_qualidade__egestorab-saude-gov-br-paginas-acessopublico-relatorios-relhistoricoco-49a30503.txt",
+   "segundos": 1.9
+  },
+  {
+   "fonte": "h_qualidade",
+   "url": "https://aplicacoes.mds.gov.br/sagi/snas/vigilancia/index2.php",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 54181,
+   "arquivo": "h_qualidade__aplicacoes-mds-gov-br-sagi-snas-vigilancia-index2-php-d492c60d.txt",
+   "segundos": 1.5
+  },
+  {
+   "fonte": "h_qualidade",
+   "url": "https://aplicacoes.mds.gov.br/sagi/servicos/misocial?q=*:*&fq=codigo_ibge:520870&rows=2&wt=json",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 15711,
+   "arquivo": "h_qualidade__aplicacoes-mds-gov-br-sagi-servicos-misocial-q-fq-codigo-ibge-520870-r-d59890ff.txt",
+   "segundos": 0.9
+  },
+  {
+   "fonte": "h_qualidade",
+   "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 164435,
+   "arquivo": "h_qualidade__www-gov-br-cidades-pt-br-acesso-a-informacao-acoes-e-programas-saneame-eb289113.txt",
+   "segundos": 1.4
+  }
+ ]
+}
