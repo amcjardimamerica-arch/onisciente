@@ -716,9 +716,14 @@
   bloco: Mapa legal
   requisito: Lei Orgânica art. 28 (quinquênio)
   situacao: parcial
-  evidencia: Regra QUINQUENIO e quadro da Lei Orgânica de Goiânia (art. 28) no parecer; a falta das tabelas vira pedido à
-    secretaria que guarda a folha
-  falta: O texto da Lei Orgânica e as folhas por servidor não estão no banco; falta coletá-los
+  evidencia: 'Regra QUINQUENIO e quadro da Lei Orgânica de Goiânia (art. 28) no parecer; a falta das tabelas vira pedido à
+    secretaria que guarda a folha. O texto da Lei Orgânica entra por duas vias a cada rodada da régua legal: o arquivo
+    do ctresb/leis (tabela normas, compilado até a Emenda 88) e, desde 17/12/2026, a compilação da Câmara Municipal
+    com todas as emendas (até a Emenda 90, de 03/12/2026) como endereço oficial do Município (tabela normas_municipais,
+    trava testes/test_leis.py::test_lei_organica_compilada_da_camara_entra_como_norma_municipal). A folha por
+    servidor de 2024 a 2026 está no banco, com a data de admissão.'
+  falta: A folha publicada traz o salário, os proventos e os descontos somados, sem a verba do adicional por tempo de
+    serviço; a conferência do quinquênio precisa do contracheque por verba, que não é publicado (pedido ao órgão).
   trava: testes/test_conferencias_banco.py::test_lei_organica_quinquenio_e_controle_interno
 - id: 88
   bloco: Mapa legal

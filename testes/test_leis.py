@@ -82,6 +82,17 @@ def test_normas_municipais_da_lista_sao_baixadas_do_sileg(rodada_de_normas):
     assert ("lei-8-902-2010", 0) in {(n, ok) for n, ok, *_ in linhas}
 
 
+def test_lei_organica_compilada_da_camara_entra_como_norma_municipal(rodada_de_normas):
+    """Requisito 87 (17/12/2026): a Lei Orgânica compilada pela Câmara Municipal, com as emendas, é lida a cada
+    rodada como endereço oficial do Município, ao lado do arquivo do ctresb/leis."""
+    camara = "https://transparencia.camaragyn.go.gov.br/files/Legislacao-compilada/Lei-Organica-do-Municipio-de-Goiania.htm"
+    assert leis.e_municipal(camara) and not leis.e_municipal("https://camaragyn.go.gov.br.exemplo.com/x.htm")
+    norma = next(n for n in leis.normas_municipais() if n["url"] == camara)
+    assert norma["norma_id"] == "lei-organica-art-28-vi-e-2o"
+    _, fonte = rodada_de_normas
+    assert camara in fonte.lidas
+
+
 def test_norma_nao_localizada_e_procurada_no_indice_do_sileg(rodada_de_normas):
     caminho, _ = rodada_de_normas
     banco = historico.Banco.abrir(caminho)

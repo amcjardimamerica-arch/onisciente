@@ -1427,6 +1427,9 @@ normas:
   revogada: false
   ctresb:
   - municipais/GO/goiania/lei-organica/1990/lei-organica-goiania-1990.md
+  oficial:
+  - nome: Câmara Municipal de Goiânia (Lei Orgânica compilada com as emendas)
+    url: https://transparencia.camaragyn.go.gov.br/files/Legislacao-compilada/Lei-Organica-do-Municipio-de-Goiania.htm
 - id: lei-organica-art-29
   area: Município de Goiânia
   norma: Lei Orgânica, art. 29
