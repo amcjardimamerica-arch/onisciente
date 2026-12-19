@@ -564,6 +564,20 @@ def test_paif_do_rma_soma_os_cras_no_ultimo_mes_do_ano():
     assert S.valores_por_ano(spec, guardadas) == {2025: ("2025-12", 2185.0, 2)}
 
 
+def test_rma_sem_coluna_do_cras_soma_cada_linha_e_nao_so_a_ultima():
+    """A planilha do RMA de 2024 e 2025 lida em 17/12/2026 não trouxe coluna que case com o CRAS: com a chave do
+    Município sozinha, os CRAS de um mês viravam uma célula e a soma ficava com o último (28 famílias em 2025)."""
+    from onisciente.coletores import indicadores as I
+    spec = _coletas()["paif_rma"]
+    csv = ("ibge;mes_referencia;mes;a1;a2\n520870;01-12-2025;12;1.210;3\n520870;01-12-2025;12;975;1\n"
+           "520870;01-12-2025;12;28;0\n").encode()
+    tipo, cab, linhas, _nota = I.ler_tabela(csv, spec, 5208707)
+    assert tipo == "csv" and len(linhas) == 3
+    guardadas = I.linhas_do_banco(spec, cab, linhas, None, "2026-12-17", "url", 2024)
+    assert len({g["chave"] for g in guardadas}) == 3
+    assert S.valores_por_ano(spec, guardadas) == {2025: ("2025-12", 2213.0, 3)}
+
+
 def test_cobertura_da_aps_em_json_e_residuos_do_sinisa_em_planilha(tmp_path):
     import io
     from openpyxl import Workbook
