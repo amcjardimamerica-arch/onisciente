@@ -6,11 +6,11 @@
   },
   {
    "arquivo": "pncp_contratos.json",
-   "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20260101&dataFinal=20261231&pagina=8&"
+   "url": "https://pncp.gov.br/api/consulta/v1/contratos"
   },
   {
    "arquivo": "pncp_contratos.json",
-   "url": "https://pncp.gov.br/api/consulta/v1/contratos"
+   "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20260101&dataFinal=20261231&pagina=16"
   },
   {
    "arquivo": "siconfi.json",
@@ -21,6 +21,6 @@
    "url": "https://w"
   }
  ],
- "precedentes_marcados": 0,
+ "precedentes_marcados": 23,
  "criterio": "Precedente jornalístico direciona pesquisa e exige confirmação na fonte oficial antes de qualquer uso; dado de parecer só nasce de domínio oficial."
 }
