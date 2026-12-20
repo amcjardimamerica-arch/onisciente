@@ -1,6 +1,6 @@
 # Diagnóstico da coleta histórica (2024-01 a 2026-12)
 
-Rodada de 2026-12-19T07:46:05+00:00. Banco: `dados/onisciente/historico.db`.
+Rodada de 2026-12-20T08:00:22+00:00. Banco: `dados/onisciente/historico.db`.
 
 Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (ela respondeu e o dado não estava lá). As duas nunca se misturam.
 
@@ -11,7 +11,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Cadastro das empresas na Receita Federal (CNPJ e QSA) | 1355 | 1353 | 2 | 0 | 547.0 |
 | Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 3.7 |
 | Cota-parte do Estado (Secretaria da Economia de Goiás) | 7 | 7 | 0 | 0 | 58.0 |
-| Execução item a item no portal de Goiânia (TransWeb) | 656 | 656 | 0 | 0 | 482.8 |
+| Execução item a item no portal de Goiânia (TransWeb) | 656 | 656 | 0 | 0 | 450.0 |
 | Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 131.0 |
 | FNDE (liberações da educação) | 1231 | 1231 | 0 | 0 | 963.6 |
 | Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 190.0 |
@@ -21,12 +21,12 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | indicadores | 9 | 6 | 3 | 0 | 269.7 |
 | ipca | 2 | 2 | 0 | 0 | 1.6 |
 | Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.9 |
-| Contratações (PNCP) | 3238 | 3146 | 92 | 0 | 61170.2 |
+| Contratações (PNCP) | 3238 | 3146 | 92 | 0 | 61171.4 |
 | Documentos dos contratos no PNCP (quem assina pela contratada) | 4071 | 4071 | 0 | 0 | 6559.2 |
 | Documentos das contratações no PNCP (edital, termo de referência, estudo técnico) | 6926 | 6926 | 0 | 0 | 7347.6 |
-| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 18757 | 18629 | 128 | 0 | 90957.5 |
-| Diário Oficial pelo Querido Diário | 190 | 4 | 186 | 0 | 788.0 |
-| Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 1.7 |
+| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 18837 | 18709 | 128 | 0 | 92192.8 |
+| Diário Oficial pelo Querido Diário | 190 | 0 | 190 | 0 | 1060.4 |
+| Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 2.9 |
 | SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 28.4 |
 | SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 1.4 |
 | Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 25.0 |

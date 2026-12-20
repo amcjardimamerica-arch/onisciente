@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-19T07:46:05+00:00",
+ "rodada": "2026-12-20T08:00:22+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -83,7 +83,7 @@
    "falhas": 0,
    "tentativas": 656,
    "http_429": 0,
-   "segundos": 482.8,
+   "segundos": 450.0,
    "erros": {}
   },
   {
@@ -207,10 +207,10 @@
    "falhas": 92,
    "tentativas": 3361,
    "http_429": 0,
-   "segundos": 61170.2,
+   "segundos": 61171.4,
    "erros": {
     "não tentado: 6 falhas de rede seguidas nesta fonte": 86,
-    "HTTP 503": 6
+    "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'pncp.gov.br'. (_ssl.c:1011)": 6
    }
   },
   {
@@ -238,12 +238,12 @@
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 18757,
-   "ok": 18629,
+   "chamadas": 18837,
+   "ok": 18709,
    "falhas": 128,
-   "tentativas": 18742,
+   "tentativas": 18822,
    "http_429": 0,
-   "segundos": 90957.5,
+   "segundos": 92192.8,
    "erros": {
     "não tentado: 6 falhas de rede seguidas nesta fonte": 128
    }
@@ -252,16 +252,17 @@
    "motor": "qd",
    "nome": "Diário Oficial pelo Querido Diário",
    "chamadas": 190,
-   "ok": 4,
-   "falhas": 186,
-   "tentativas": 40,
+   "ok": 0,
+   "falhas": 190,
+   "tentativas": 48,
    "http_429": 0,
-   "segundos": 788.0,
+   "segundos": 1060.4,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 174,
-    "HTTP 503": 10,
+    "HTTP 503": 13,
     "TimeoutError: The read operation timed out": 1,
-    "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 1
+    "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 1,
+    "HTTP 520": 1
    }
   },
   {
@@ -272,7 +273,7 @@
    "falhas": 0,
    "tentativas": 6,
    "http_429": 0,
-   "segundos": 1.7,
+   "segundos": 2.9,
    "erros": {}
   },
   {
@@ -750,14 +751,14 @@
    "pncp": "✓"
   },
   "2026-11": {
-   "sileg": "✓",
    "querido_diario": "✓",
+   "sileg": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-12": {
-   "sileg": "·",
    "querido_diario": "✓",
+   "sileg": "·",
    "fnas": "·",
    "pncp": "✓"
   }
