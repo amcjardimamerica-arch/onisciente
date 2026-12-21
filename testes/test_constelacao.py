@@ -1,0 +1,108 @@
+"""Travas da tela Constelação e Mosaico (pedido da titular de 21/12/2026: implantar o modelo de layout e, ao
+selecionar um órgão, o mosaico da direita mostrar todos os contratos daquele órgão por volume financeiro)."""
+
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+from pathlib import Path
+
+from onisciente.linguagem import METAFORA
+from onisciente.telas import constelacao as C
+
+ESTATICO = C.ESTATICO
+
+
+def _paginas():
+    comum = {"competencias": ["2026-01", "2026-02"], "gerado_em": "2026-12-21",
+             "secretarias": [{"id": "11111111000111", "nome": "Secretaria Municipal de Saude", "funcao": "10",
+                              "pasta": False}],
+             "funcoes": {"10": "Saúde"}}
+    contratos = [
+        ["C1", "2026-01", "11111111000111", "EMPRESA PEQUENA LTDA", "22222222000122", "Objeto pequeno",
+         {"v": 10.5, "f": "x"}, "", 0, "", "", "K1"],
+        ["C2", "2026-02", "11111111000111", "EMPRESA GRANDE LTDA", "33333333000133", "Objeto grande",
+         {"v": 1000.25, "f": "x"}, "", 0, "", "", "K2"],
+        ["C3", "2026-02", "11111111000111", "EMPRESA MEDIA LTDA", "44444444000144", "Objeto médio",
+         {"v": 300.0, "f": "x"}, "", 0, "", "", "K3"],
+    ]
+    paginas = {"precos": {"contratos": contratos},
+               "origem": {"especies": [{"nome": "ISS", "esfera": "municipal"}],
+                          "meses": {"2026-01": {"a": [[0, "livre", 5.0]], "b": [["livre", "10", 4.0]],
+                                                "fv": [["1500", "Livres", "livre", 5.0, 4.0]]}}},
+               "secretarias": {"execucao": {"10": {"2026-01": {"emp": {"v": 4.0}, "liq": {"v": 3.0},
+                                                               "pago": {"v": 2.0}}}}},
+               "grupos": {"grupos": []}, "pisos": {"por_c": {}}, "leis": {"regras": [], "normas": []}}
+    fichas = [{"codigo": "F1", "familia": "PRC", "titulo": "Preço acima, CNPJ 33.333.333/0001-33",
+               "gravidade": "alta", "como_esta": "Na fonte 1500.", "secretarias": ["11111111000111"],
+               "cs": ["2026-02"], "tema": "precos", "etapa": "contratacao", "condicao": "alerta"},
+              {"codigo": "S1", "familia": "SYS", "titulo": "Falha de leitura", "gravidade": "media",
+               "tema": "sistema", "etapa": "", "condicao": "sem_dado", "cs": []}]
+    return comum, paginas, fichas
+
+
+def _banco():
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE contratacoes_pncp (pncp_id TEXT, modalidade TEXT, objeto TEXT)")
+    con.execute("CREATE TABLE pncp_contratos_detalhe (contrato_id TEXT, compra_id TEXT)")
+    con.executemany("INSERT INTO contratacoes_pncp VALUES (?,?,?)",
+                    [("K1", "Dispensa", "x"), ("K2", "Pregão - Eletrônico", "x"), ("K3", "Leilão - Eletrônico", "x")])
+    con.executemany("INSERT INTO pncp_contratos_detalhe VALUES (?,?)", [("C1", "K1"), ("C2", "K2"), ("C3", "K3")])
+    return con
+
+
+def test_contratos_vao_com_o_valor_da_fonte_e_a_modalidade_publicada_no_pncp():
+    comum, paginas, fichas = _paginas()
+    d = C.dados(comum, paginas, fichas, _banco())
+    por_id = {c[7]: c for c in d["cont"]}
+    assert set(por_id) == {"C1", "C2", "C3"}
+    assert por_id["C2"][4] == 1000.25 and por_id["C1"][4] == 10.5      # o valor como a fonte publicou
+    assert d["mods"][por_id["C1"][6]] == "Dispensa"
+    assert d["mods"][por_id["C2"][6]] == "Pregão eletrônico"
+    assert d["mods"][por_id["C3"][6]] == "Leilão eletrônico"            # fora da lista do modelo: entra no fim
+    assert len(d["mods"]) == len(d["modc"]) == len(C.MODALIDADES) + 1
+    assert d["orgs"] == ["Secretaria Municipal de Saude"] and d["omap"] == [0]
+    assert d["meses"] == ["2026-01", "2026-02"]
+
+
+def test_contrato_sem_contratacao_de_origem_fica_sem_modalidade_no_pncp():
+    comum, paginas, fichas = _paginas()
+    d = C.dados(comum, paginas, fichas, None)
+    assert {d["mods"][c[6]] for c in d["cont"]} == {"Sem modalidade no PNCP"}
+
+
+def test_fichas_levam_etapa_gravidade_meses_cnpj_e_fonte_e_deixam_de_fora_as_falhas_do_sistema():
+    comum, paginas, fichas = _paginas()
+    d = C.dados(comum, paginas, fichas, _banco())
+    assert len(d["fichas"]) == 1
+    f = d["fichas"][0]
+    assert f[0] == C.ETAPAS.index("contratacao") and f[2] == 1 and f[3] == "precos"
+    assert f[4] == [0] and f[5] == [1] and f[8] == ["33333333000133"] and f[9] == ["1500"] and f[11] == "F1"
+
+
+def test_ao_selecionar_um_orgao_o_mosaico_mostra_todos_os_contratos_por_volume_financeiro():
+    js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
+    org = js[js.index(" org:(oi)=>{"):js.index(" emp:(cn)=>{")]
+    assert "o.ct.slice().sort((x,y)=>y[4]-x[4])" in org          # do maior para o menor valor
+    assert "children:ct.map(" in org and "contratos:ct" in org     # um bloco por contrato e a lista inteira
+    assert "o.ct.push(c)" in js                                    # cada órgão guarda todos os seus contratos
+    assert "function tabelaContratos(" in js and "ct.map((c,i)=>" in js
+
+
+def test_a_pagina_leva_os_dados_e_nao_tem_travessao_nem_metafora():
+    comum, paginas, fichas = _paginas()
+    texto = C.html(C.dados(comum, paginas, fichas, _banco()))
+    m = re.search(r"const D=(\{.*?\});\n</script>", texto, re.S)
+    assert m and json.loads(m.group(1).replace("<\\/", "</"))["cont"]
+    sem_d3 = texto.replace((ESTATICO / "d3.v7.min.js").read_text(encoding="utf-8"), "")
+    assert "—" not in sem_d3
+    for parte in ("corpo.html", "constelacao.js", "constelacao.css"):
+        assert not METAFORA.search((ESTATICO / parte).read_text(encoding="utf-8")), parte
+
+
+def test_todas_as_telas_ligam_a_constelacao():
+    pagina = (Path(C.__file__).parent / "pagina.py").read_text(encoding="utf-8")
+    assert 'href="constelacao.html"' in pagina
+    corpo = (ESTATICO / "corpo.html").read_text(encoding="utf-8")
+    assert 'href="index.html"' in corpo and 'src="escudo.webp"' in corpo
