@@ -116,3 +116,20 @@ def test_a_selecao_fora_da_constelacao_e_refeita_com_o_periodo_novo():
     refaz = js[js.index("const REFAZ={"):js.index("};", js.index("const REFAZ={"))]
     for tipo in ("esp", "cat", "fonte", "fun", "org", "emp", "grupo", "tema", "etapa", "sec", "piso", "norma", "area"):
         assert f"{tipo}:n=>NO." in refaz, tipo
+
+
+def test_texto_das_fontes_entra_escapado_no_html():
+    """Revisão de 21/12/2026: empresa, objeto, ficha e norma vêm das fontes e nunca entram como HTML."""
+    js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
+    assert "const E=s=>String(s??'').replace(/[&<>\"']/g" in js
+    for trecho in ("<b>${E(tt(c[2]))}</b>", "${E(c[5])}", "<div>${E(f.tit)}<small>", "${E(f.txt)}",
+                   "<b>${E(n.nome)}</b>", "<b>${E(d.data.nome)}</b>", "<h3>${E(n?n.nome:a.nome)}</h3>"):
+        assert trecho in js, trecho
+    for cru in ("${f.tit}", "${f.txt}", "<b>${n.nome}</b>", "<b>${d.data.nome}</b>", "${c[5]}"):
+        assert cru not in js, cru
+
+
+def test_escolher_outro_ponto_limpa_a_lista_do_bloco_e_o_filtro_fica_na_entrada_do_mosaico():
+    js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
+    assert "function selecionar(n,centra){S.sel=n;S.pilha=[];S.lista=null;" in js
+    assert "g.attr('data-o',apaga?.25:1);" in js and "attr('data-o')||1" in js

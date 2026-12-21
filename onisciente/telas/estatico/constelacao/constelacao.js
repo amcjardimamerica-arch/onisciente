@@ -6,6 +6,8 @@ function showTip(e,h){tip.innerHTML=h;tip.style.display='block';const x=Math.min
 function hideTip(){tip.style.display='none'}
 const R=v=>{const a=Math.abs(v),s=v<0?'−':'';if(a>=1e9)return s+'R$ '+(a/1e9).toFixed(2).replace('.',',')+' bi';if(a>=1e6)return s+'R$ '+(a/1e6).toFixed(1).replace('.',',')+' mi';if(a>=1e3)return s+'R$ '+Math.round(a/1e3).toLocaleString('pt-BR')+' mil';return s+'R$ '+Math.round(a)};
 const N=v=>Math.round(v).toLocaleString('pt-BR');
+// O texto das fontes (empresa, objeto, ficha, norma) entra no HTML sempre escapado (revisão de 21/12/2026).
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const P=v=>isFinite(v)?(v*100).toFixed(1).replace('.',',')+'%':'sem dado';
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const LAST=D.meses.length-1;
@@ -256,10 +258,10 @@ function desenhar(){
 function achar(px,py){const[x,y]=tr.invert([px,py]);let b=null,bd=1e9;for(const n of nodes){const d=Math.hypot(n.x-x,n.y-y);if(d<n.r+5/tr.k&&d<bd){bd=d;b=n}}return b}
 const zoom=d3.zoom().scaleExtent([.4,8]).on('zoom',e=>{tr=e.transform;desenhar()});
 function centrar(n){if(!n||n.x==null)return;const k=Math.max(tr.k,1.4);d3.select(cv).transition().duration(650).call(zoom.transform,d3.zoomIdentity.translate(W/2+(W>900?140:0),H/2).scale(k).translate(-n.x,-n.y))}
-function tipNo(n){const c=conta(n.fi);let h=`<b>${n.nome}</b><br><small>${n.sub||''}</small>`;
+function tipNo(n){const c=conta(n.fi);let h=`<b>${E(n.nome)}</b><br><small>${E(n.sub)}</small>`;
  if(n.tipo==='fun')h+=`<br>empenhado <span class=n>${R(n.exe[0])}</span><br>liquidado <span class=n>${R(n.exe[1])}</span> · pago <span class=n>${R(n.exe[2])}</span>`;
  else if(n.tipo==='fonte'){const x=A.fv.get(n.id.slice(2));h+=`<br>recebeu <span class=n>${R(x.r)}</span> · empenhou <span class=n>${R(x.e)}</span>${n.exc?'<br><span style="color:#FF6B5E">empenhou mais do que recebeu</span>':''}`}
- else if(n.tipo==='piso')h+=`<br>apurado <span class=n>${n.p[1]==null?'sem dado':String(n.p[1]).replace('.',',')+'%'}</span> · ${n.p[4]}`;
+ else if(n.tipo==='piso')h+=`<br>apurado <span class=n>${n.p[1]==null?'sem dado':String(n.p[1]).replace('.',',')+'%'}</span> · ${E(n.p[4])}`;
  else if(!n.alertas&&n.tipo!=='area')h+=`<br><span class=n>${R(n.v)}</span>`;
  if(c.n)h+=`<br><span style="color:${corG(c.g)}">● ${N(c.n)} ficha(s) no filtro</span>`;return h}
 cv.addEventListener('mousemove',e=>{const n=achar(e.offsetX,e.offsetY);cv.style.cursor=n?'pointer':'grab';if(n)showTip(e,tipNo(n));else hideTip()});
@@ -277,7 +279,7 @@ function cartao(){const a=ABA(S.aba);const el=$('#cartao');
  el.innerHTML=`<div class="et">${a.et!=null?'Etapa '+(a.et+1)+' da trilha':a.ferr?'Ferramenta':'Panorama'} · ${ml(S.a)} a ${ml(S.b)}</div><h2>${a.nome}</h2><p>${a.desc}</p>
  <input class="busca" id="busca" placeholder="Buscar ponto: empresa, CNPJ, secretaria, fonte…" aria-label="Buscar ponto na constelação">
  ${a.id==='contratacao'?'<div class="qt">Mostrar '+[[260,'260 maiores'],[800,'800'],[0,'todas']].map(([q,t])=>`<button class="chip ${(S.qt??260)===q?'on':''}" data-q="${q}" style="padding:1px 8px">${t}</button>`).join('')+'</div>':''}`;
- $('#leg').innerHTML='<b style="color:#F5B82E">Legenda ▴</b>'+leg.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')+'<span><i style="background:none;border:2px solid #E07B00"></i>anel = fichas no filtro (cor da gravidade)</span>';
+ $('#leg').innerHTML='<b style="color:#F5B82E">Legenda ▴</b>'+leg.map(([c,t])=>`<span><i style="background:${E(c)}"></i>${E(t)}</span>`).join('')+'<span><i style="background:none;border:2px solid #E07B00"></i>anel = fichas no filtro (cor da gravidade)</span>';
  el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{S.qt=+b.dataset.q;montarConst()});
  const bu=$('#busca');bu.onkeydown=e=>{if(e.key!=='Enter')return;const q=norm(bu.value.trim());if(!q)return;const rx=new RegExp('\\b'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));let n=nodes.find(n=>rx.test(norm(n.nome))||(n.cn&&n.cn.includes(q)))||nodes.find(n=>norm(n.nome).includes(q));
   if(!n&&S.aba==='contratacao'){const e2=[...A.emps.values()].find(e=>norm(e.nome).includes(q)||e.cnpj.includes(q));if(e2){S.qt=0;montarConst(false);n=byId.get('e'+e2.cnpj)}}
@@ -285,7 +287,7 @@ function cartao(){const a=ABA(S.aba);const el=$('#cartao');
 
 /* =================== MOSAICO =================== */
 const msvg=d3.select('#msvg');
-function selecionar(n,centra){S.sel=n;S.pilha=[];S.lim=60;if(n&&$('#mos').classList.contains('fechado'))abrirMos(true);$('#dica').style.opacity=0;desenhar();mosaico();if(centra)centrar(byId.get(n&&n.id))}
+function selecionar(n,centra){S.sel=n;S.pilha=[];S.lista=null;S.lim=60;if(n&&$('#mos').classList.contains('fechado'))abrirMos(true);$('#dica').style.opacity=0;desenhar();mosaico();if(centra)centrar(byId.get(n&&n.id))}
 function abrirMos(on){$('#mos').classList.toggle('fechado',!on);$('#divisor').style.display=on?'':'none';$('#abreMos').style.display=on?'none':'block';setTimeout(()=>{tamanho();desenhar();if(on)mosaico()},30)}
 $('#abreMos').onclick=()=>abrirMos(true);
 function fichasFoco(){const a=ABA(S.aba);let base;if(S.sel)base=S.sel.fi||[];else if(a.et!=null)base=fEt.get(a.et)||[];else if(a.id==='normas'||a.id==='cruzamento'){base=a.id==='cruzamento'?uniq(...D.grupos.map((g,gi)=>NO.grupo(gi).fi)):F.map(f=>f.i)}else base=F.map(f=>f.i);return base.filter(passa)}
@@ -300,10 +302,10 @@ function mosaico(){
  // cabeçalho
  const c=conta(n?n.fi:fs.map(i=>i)),porT=d3.rollups(fs,v=>v.length,i=>F[i].tema).sort((x,y)=>y[1]-x[1]),tot=d3.sum(porT,d=>d[1])||1;
  $('#moscab').innerHTML=`<button class="fecha-mos" title="Fechar o mosaico">×</button>
-  <div class="mig"><button data-m="aba">${a.nome}</button>${n?`<span>›</span><button data-m="sel">${cut(n.nome,40)}</button>`:''}${S.pilha.map((p,i)=>`<span>›</span><button data-m="${i}">${cut(p.data.nome,30)}</button>`).join('')}</div>
-  <h3>${n?n.nome:a.nome}</h3><div class="sub">${n?n.sub||'':'Panorama da aba · '+ml(S.a)+' a '+ml(S.b)}</div>
-  ${M.kpis&&M.kpis.length?`<div class="kpis">${M.kpis.map(([t,v,q])=>`<div class="${q?'q':''}"><span>${t}</span><b>${v}</b></div>`).join('')}<div class="${fs.length?'q':''}" style="${fs.length?'background:#7A0F08':''}"><span>Fichas no filtro</span><b>${N(fs.length)}</b></div></div>`:''}
-  ${M.aviso?`<div style="margin-top:7px;background:#FFF1E8;border:1px solid #F3C9A6;border-radius:8px;padding:6px 9px;font-size:12.5px">${M.aviso}</div>`:''}
+  <div class="mig"><button data-m="aba">${a.nome}</button>${n?`<span>›</span><button data-m="sel">${E(cut(n.nome,40))}</button>`:''}${S.pilha.map((p,i)=>`<span>›</span><button data-m="${i}">${E(cut(p.data.nome,30))}</button>`).join('')}</div>
+  <h3>${E(n?n.nome:a.nome)}</h3><div class="sub">${n?E(n.sub):'Panorama da aba · '+ml(S.a)+' a '+ml(S.b)}</div>
+  ${M.kpis&&M.kpis.length?`<div class="kpis">${M.kpis.map(([t,v,q])=>`<div class="${q?'q':''}"><span>${E(t)}</span><b>${E(v)}</b></div>`).join('')}<div class="${fs.length?'q':''}" style="${fs.length?'background:#7A0F08':''}"><span>Fichas no filtro</span><b>${N(fs.length)}</b></div></div>`:''}
+  ${M.aviso?`<div style="margin-top:7px;background:#FFF1E8;border:1px solid #F3C9A6;border-radius:8px;padding:6px 9px;font-size:12.5px">${E(M.aviso)}</div>`:''}
   ${fs.length?`<div class="faixa-al">${porT.map(([t,v])=>`<i style="width:${v/tot*100}%;background:${ETC[TEMA_ET[t]]}" data-t="${t}" title="${TEMA[t]}: ${v}"></i>`).join('')}</div><div class="faixa-leg">${porT.slice(0,8).map(([t,v])=>`<span data-t="${t}"><b style="color:${ETC[TEMA_ET[t]]}">■</b> ${TEMA[t]||t} <b class="n">${v}</b></span>`).join('')}</div>`:''}`;
  $('#moscab').querySelector('.fecha-mos').onclick=()=>abrirMos(false);
  $$('#moscab [data-t]').forEach(x=>x.onclick=()=>{const t=x.dataset.t;if(S.temas.has(t))S.temas.delete(t);else S.temas.add(t);tudo(false)});
@@ -313,7 +315,7 @@ function mosaico(){
   <span class="nota">${medida==='alertas'?'bloco = fichas por etapa, tipo e gravidade':'bloco = valor · '+(M.corNota||'contorno colorido = fichas no filtro')}</span>`;
  $$('#med [data-m]').forEach(b=>b.onclick=()=>{S.medida=b.dataset.m;S.pilha=[];mosaico()});
  // medidores de pisos
- $('#extra').innerHTML=(M.pisos?D.pisos.map((p,k)=>{const ok=p[4]==='cumpre';const fr=p[1]==null?0:p[1]/Math.max(p[2]*1.5,p[1]);return`<div class="gauge" data-p="${k}"><span>${cut(p[0],30)}</span><b style="color:${ok?'#15803D':'#B86400'}">${p[1]==null?'sem dado':String(p[1]).replace('.',',')}%</b><div class="bar"><i style="width:${fr*100}%;background:${ok?'#15803D':'#E07B00'}"></i><u style="left:${p[2]/Math.max(p[2]*1.5,p[1]||0)*100}%"></u></div><span>${p[3]==='minimo'?'mínimo':'máximo'} ${String(p[2]).replace('.',',')}% · ${p[4]}</span></div>`}).join(''):'');
+ $('#extra').innerHTML=(M.pisos?D.pisos.map((p,k)=>{const ok=p[4]==='cumpre';const fr=p[1]==null?0:p[1]/Math.max(p[2]*1.5,p[1]);return`<div class="gauge" data-p="${k}"><span>${E(cut(p[0],30))}</span><b style="color:${ok?'#15803D':'#B86400'}">${p[1]==null?'sem dado':String(p[1]).replace('.',',')}%</b><div class="bar"><i style="width:${fr*100}%;background:${ok?'#15803D':'#E07B00'}"></i><u style="left:${p[2]/Math.max(p[2]*1.5,p[1]||0)*100}%"></u></div><span>${p[3]==='minimo'?'mínimo':'máximo'} ${String(p[2]).replace('.',',')}% · ${E(p[4])}</span></div>`}).join(''):'');
  if(M.contratos)$('#extra').innerHTML=tabelaContratos(M.contratos);
  $$('#extra [data-cn]').forEach(r=>r.onclick=()=>{const no=NO.emp(r.dataset.cn);const ex=byId.get(no.id);selecionar(ex||no,!!ex)});
  $$('#extra [data-p]').forEach(g=>g.onclick=()=>{const no=byId.get('p'+g.dataset.p)||NO.piso(+g.dataset.p);selecionar(no,!!byId.get(no.id))});
@@ -327,7 +329,7 @@ function mosaico(){
  desenhaMapa(h,Wm,Hm,medida);lista(fs);
 }
 function tabelaContratos(ct){const tot=d3.sum(ct,c=>c[4])||1;
- return`<details class="contratos" open><summary>Todos os contratos do órgão no período, do maior para o menor <b class="n">${N(ct.length)}</b></summary><div class="ct-rol"><table><thead><tr><th>#</th><th>Empresa e objeto</th><th>Modalidade</th><th>Mês</th><th class="num">Valor</th><th class="num">%</th></tr></thead><tbody>${ct.map((c,i)=>`<tr data-cn="${c[3]}" title="${c[7]}"><td class="n">${i+1}</td><td><b>${tt(c[2])}</b><small>${c[3]} · ${c[5]}</small></td><td><i style="background:${MODC[c[6]]}"></i>${MODS[c[6]]}</td><td class="n">${ml(c[0])}</td><td class="num n">${R(c[4])}</td><td class="num n">${P(c[4]/tot)}</td></tr>`).join('')}</tbody></table></div></details>`}
+ return`<details class="contratos" open><summary>Todos os contratos do órgão no período, do maior para o menor <b class="n">${N(ct.length)}</b></summary><div class="ct-rol"><table><thead><tr><th>#</th><th>Empresa e objeto</th><th>Modalidade</th><th>Mês</th><th class="num">Valor</th><th class="num">%</th></tr></thead><tbody>${ct.map((c,i)=>`<tr data-cn="${E(c[3])}" title="${E(c[7])}"><td class="n">${i+1}</td><td><b>${E(tt(c[2]))}</b><small>${E(c[3])} · ${E(c[5])}</small></td><td><i style="background:${E(MODC[c[6]])}"></i>${E(MODS[c[6]])}</td><td class="n">${ml(c[0])}</td><td class="num n">${R(c[4])}</td><td class="num n">${P(c[4]/tot)}</td></tr>`).join('')}</tbody></table></div></details>`}
 function rotulo(g,d,w,h,claro,valorTxt){if(w<46||h<22)return;const fs=Math.max(10,Math.min(19,Math.sqrt(w*h)/9));
  g.append('text').attr('x',5).attr('y',fs+2).attr('fill',claro?'#0E1C52':'#fff').style('font',`600 ${fs}px "IBM Plex Sans Condensed"`).text(cut(d.data.nome,Math.floor((w-10)/(fs*.48))));
  if(h>fs*2+8)g.append('text').attr('x',5).attr('y',fs*2+6).attr('fill',claro?'#0E1C52':'#fff').attr('opacity',.85).style('font',`500 ${fs*.78}px "IBM Plex Mono"`).text(valorTxt)}
@@ -341,16 +343,16 @@ function desenhaMapa(h,Wm,Hm,medida){
   if(w>40)gg.append('text').attr('x',6).attr('y',13).attr('fill','#fff').style('font','600 11.5px "IBM Plex Sans Condensed"').text(cut(g.data.nome+' · '+(medida==='alertas'?N(g.value)+' fichas':(g.leaves()[0].data.u?N(g.value)+' '+g.leaves()[0].data.u:R(g.value))),Math.floor((w-(cg.n?50:12))/5.6)));
   if(cg.n&&w>60)gg.append('text').attr('x',w-6).attr('y',13).attr('text-anchor','end').attr('fill',cg.g===3?'#D4B0FF':'#FF9A8A').style('font','600 11px "IBM Plex Mono"').text('● '+cg.n);
   gg.on('click',()=>{S.pilha.push({data:g.data,depth:g.depth+(S.pilha.length?S.pilha[S.pilha.length-1].depth:0)});const no=g.data.no&&g.data.no();if(no&&byId.get(no.id)){S.sel=byId.get(no.id);S.pilha=[];desenhar()}mosaico()})
-   .on('mousemove',e=>showTip(e,`<b>${g.data.nome}</b><br>${medida==='alertas'?N(g.value)+' fichas':R(g.value)}<br><small>clique para abrir</small>`)).on('mouseleave',hideTip)});
+   .on('mousemove',e=>showTip(e,`<b>${E(g.data.nome)}</b><br>${medida==='alertas'?N(g.value)+' fichas':R(g.value)}<br><small>clique para abrir</small>`)).on('mouseleave',hideTip)});
  const folhas=h.leaves().filter(d=>d.x1-d.x0>.5&&d.y1-d.y0>.5);
  const lv=msvg.append('g').selectAll('g').data(folhas).join('g').attr('transform',d=>`translate(${d.x0},${d.y0})`).style('cursor','pointer');
  lv.each(function(d){const w=d.x1-d.x0,hh=d.y1-d.y0,g=d3.select(this);const cor=d.data.cor||'#7C879F';const cc=d.data.cont?{n:0}:conta(d.data.fi);const apaga=fa&&!d.data.cont&&d.data.fi!==undefined&&!cc.n;
-  g.attr('opacity',apaga?.25:1).transition().duration(450).attr('opacity',apaga?.25:1);
+  g.attr('data-o',apaga?.25:1);
   g.append('rect').attr('width',w).attr('height',hh).attr('rx',3).attr('fill',cor).attr('stroke',cc.n?corG(cc.g):(d.data.borda?'#F5B82E':'none')).attr('stroke-width',cc.n?Math.min(4,1.5+Math.log2(1+cc.n)*.5):2);
   if(d.data.hach)g.append('rect').attr('width',w).attr('height',hh).attr('fill','url(#hach)').attr('rx',3);
   rotulo(g,d,w,hh,claroCor(cor),medida==='alertas'?N(d.value)+' fichas':d.data.u?N(d.data.v)+' '+d.data.u:R(d.data.v)+(d.data.nota?' · '+d.data.nota:''));
   if(cc.n&&w>48&&hh>30){const t=`● ${cc.n}`;g.append('rect').attr('x',w-8-t.length*6.4).attr('y',hh-19).attr('width',t.length*6.4+4).attr('height',15).attr('rx',7).attr('fill',corG(cc.g));g.append('text').attr('x',w-6-t.length*6.4+2).attr('y',hh-8).attr('fill','#fff').style('font','600 10.5px "IBM Plex Mono"').text(t)}});
- lv.on('mousemove',(e,d)=>{const cc=d.data.cont?{n:d.value,g:-1}:conta(d.data.fi);showTip(e,`<b>${d.data.nome}</b>${d.parent&&d.parent.data.nome?'<br><small>'+d.parent.data.nome+'</small>':''}<br>${medida==='alertas'?N(d.value)+' ficha(s)':'<span class=n>'+R(d.data.v)+'</span>'}${!d.data.cont&&cc.n?`<br><span style="color:${corG(cc.g)}">● ${cc.n} ficha(s) no filtro</span>`:''}${d.data.no?'<br><small>clique: abre este ponto nos dois painéis</small>':''}`)}).on('mouseleave',hideTip)
+ lv.on('mousemove',(e,d)=>{const cc=d.data.cont?{n:d.value,g:-1}:conta(d.data.fi);showTip(e,`<b>${E(d.data.nome)}</b>${d.parent&&d.parent.data.nome?'<br><small>'+E(d.parent.data.nome)+'</small>':''}<br>${medida==='alertas'?N(d.value)+' ficha(s)':'<span class=n>'+R(d.data.v)+'</span>'}${!d.data.cont&&cc.n?`<br><span style="color:${corG(cc.g)}">● ${cc.n} ficha(s) no filtro</span>`:''}${d.data.no?'<br><small>clique: abre este ponto nos dois painéis</small>':''}`)}).on('mouseleave',hideTip)
   .on('click',(e,d)=>{hideTip();if(d.data.cont){S.lista=d.data.fi;lista(null);return}const no=d.data.no&&d.data.no();if(no){const ex=byId.get(no.id);selecionar(ex||no,!!ex)}});
  // entrada suave
  lv.attr('opacity',0).transition().duration(420).delay((d,i)=>Math.min(i,60)*4).attr('opacity',function(){return d3.select(this).attr('data-o')||1});
@@ -369,12 +371,12 @@ function bandas(B,Wm,Hm){const n=B.length,gap=6,bw=(Wm-gap*(n-1))/n;
    gg.append('rect').attr('width',w).attr('height',hh).attr('rx',3).attr('fill',d.data.cor).attr('fill-opacity',.92).attr('stroke',cc.n?corG(cc.g):'none').attr('stroke-width',cc.n?3:0);
    if(w>40&&hh>18)gg.append('text').attr('x',4).attr('y',13).attr('fill',claroCor(d.data.cor)?'#0E1C52':'#fff').style('font','600 11px "IBM Plex Sans Condensed"').text(cut(d.data.nome,Math.floor(w/5.6)));
    if(w>40&&hh>32)gg.append('text').attr('x',4).attr('y',26).attr('fill',claroCor(d.data.cor)?'#0E1C52':'#fff').attr('opacity',.85).style('font','500 10px "IBM Plex Mono"').text(b.fichas?N(d.value):R(d.value))});
-  lv.on('mousemove',(e,d)=>{const cc=conta(d.data.fi);showTip(e,`<b>${d.data.nome}</b><br>${b.t}: ${b.fichas?N(d.value)+' fichas':'<span class=n>'+R(d.value)+'</span>'}${cc.n?`<br><span style="color:${corG(cc.g)}">● ${cc.n} ficha(s) no filtro</span>`:''}<br><small>clique: abre este ponto</small>`)}).on('mouseleave',hideTip)
+  lv.on('mousemove',(e,d)=>{const cc=conta(d.data.fi);showTip(e,`<b>${E(d.data.nome)}</b><br>${E(b.t)}: ${b.fichas?N(d.value)+' fichas':'<span class=n>'+R(d.value)+'</span>'}${cc.n?`<br><span style="color:${corG(cc.g)}">● ${cc.n} ficha(s) no filtro</span>`:''}<br><small>clique: abre este ponto</small>`)}).on('mouseleave',hideTip)
    .on('click',(e,d)=>{hideTip();const no=d.data.no&&d.data.no();if(no){const ex=byId.get(no.id);selecionar(ex||no,!!ex)}})});
 }
 function lista(fs){const el=$('#lista');const l=(S.lista||fs||fichasFoco()).filter(passa).sort((a,b)=>F[a].cd-F[b].cd||F[a].gr-F[b].gr);const min=el.classList.contains('min');
  el.innerHTML=`<h4><span>Trilha de alertas ${S.lista?'<small style="font:500 12px var(--f-b);color:#47557F">· bloco escolhido <button class="mais" id="tudoL" style="display:inline;margin:0 0 0 6px;padding:1px 8px">ver todas</button></small>':''}</span><span><span class="n" style="font-size:13px">${N(l.length)} fichas</span> ${min?'▴':'▾'}</span></h4>`+
-  l.slice(0,S.lim).map(i=>{const f=F[i];const c=f.cd?SDC:GC[f.gr];return`<div class="ficha"><i style="background:${c}"></i><div>${f.tit}<small><b style="color:${c}">${f.cd?'sem dado':GN[f.gr]}</b> · ${ETN[f.et]} · ${TEMA[f.tema]||f.tema} · ${f.secs.length?f.secs.slice(0,2).map(secNome).join(', ')+(f.secs.length>2?' e outras':''):'Município inteiro'} · ${f.ms.length?(f.ms.length>2?ml(f.ms[0])+' a '+ml(f.ms[f.ms.length-1]):f.ms.map(ml).join(', ')):'exercício'}</small><div class="det"><b>Como está:</b> ${f.txt}${f.txt.length>=259?'…':''}<br><span class="n" style="font-size:11px;color:#47557F">${f.cod}</span></div></div></div>`}).join('')+(l.length>S.lim?`<button class="mais" id="maisL">Mostrar mais ${Math.min(60,l.length-S.lim)}</button>`:'');
+  l.slice(0,S.lim).map(i=>{const f=F[i];const c=f.cd?SDC:GC[f.gr];return`<div class="ficha"><i style="background:${c}"></i><div>${E(f.tit)}<small><b style="color:${c}">${f.cd?'sem dado':GN[f.gr]}</b> · ${ETN[f.et]} · ${E(TEMA[f.tema]||f.tema)} · ${f.secs.length?E(f.secs.slice(0,2).map(secNome).join(', '))+(f.secs.length>2?' e outras':''):'Município inteiro'} · ${f.ms.length?(f.ms.length>2?ml(f.ms[0])+' a '+ml(f.ms[f.ms.length-1]):f.ms.map(ml).join(', ')):'exercício'}</small><div class="det"><b>Como está:</b> ${E(f.txt)}<br><span class="n" style="font-size:11px;color:#47557F">${E(f.cod)}</span></div></div></div>`}).join('')+(l.length>S.lim?`<button class="mais" id="maisL">Mostrar mais ${Math.min(60,l.length-S.lim)}</button>`:'');
  el.querySelector('h4').onclick=e=>{if(e.target.id==='tudoL'){S.lista=null;lista(fs);return}el.classList.toggle('min');lista(fs)};
  el.querySelectorAll('.ficha').forEach(x=>x.onclick=()=>x.classList.toggle('on'));const m=$('#maisL');if(m)m.onclick=()=>{S.lim+=60;lista(fs)}}
 
