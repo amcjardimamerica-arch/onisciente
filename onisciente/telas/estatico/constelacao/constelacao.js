@@ -12,6 +12,8 @@ const P=v=>isFinite(v)?(v*100).toFixed(1).replace('.',',')+'%':'sem dado';
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const LAST=D.meses.length-1;
 const ml=i=>{const[y,m]=D.meses[i].split('-');return MES[+m-1]+'/'+y.slice(2)};
+// Os pisos e tetos são os da competência mais recente apurada; o rótulo diz qual (revisão de 21/12/2026).
+const PISOS_EM=D.pisos_ref?(([y,m])=>MES[+m-1]+'/'+y.slice(2))(D.pisos_ref.split('-')):'';
 const LOW=new Set(['de','da','do','das','dos','e','em','a','o','no','na']);
 const tt=s=>s.toLowerCase().split(/\s+/).map((w,i)=>i&&LOW.has(w)?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
 const curto=s=>tt(s).replace(/^Secretaria Municipal (de |da |do |dos )?/,'').replace(/^Fundo Municipal (de |da |do |dos )?/,'Fundo de ').replace(/ de Goiania$/,'').replace(/^Goiania Camara Municipal.*/,'Câmara Municipal');
@@ -103,7 +105,7 @@ const NO={
  tema:(t)=>({id:'t'+t,tipo:'tema',nome:TEMA[t]||t,v:(fTema.get(t)||[]).length,cor:ETC[TEMA_ET[t]],fi:fTema.get(t)||[],sub:'Tipo de alerta · '+ETN[TEMA_ET[t]],alertas:1}),
  etapa:(e)=>({id:'et'+e,tipo:'etapa',nome:ETN[e],v:(fEt.get(e)||[]).length,cor:ETC[e],fi:fEt.get(e)||[],sub:'Etapa '+(e+1)+' do gasto',alertas:1}),
  sec:(s)=>({id:'s'+s,tipo:'sec',nome:secNome(s),v:(fSec.get(s)||[]).length,cor:HUB,hub:1,fi:fSec.get(s)||[],sub:'Secretaria',alertas:1}),
- piso:(k)=>{const p=D.pisos[k];const ok=p[4]==='cumpre';return{id:'p'+k,tipo:'piso',nome:p[0],v:1,p,cor:ok?'#22C55E':'#F5B82E',fi:(fTema.get('pisos')||[]).filter(i=>norm(F[i].tit).includes(norm(p[0]).split(' ').slice(-1)[0])),sub:(p[3]==='minimo'?'Piso mínimo ':'Teto máximo ')+N(p[2])+'% · '+p[6],
+ piso:(k)=>{const p=D.pisos[k];const ok=p[4]==='cumpre';return{id:'p'+k,tipo:'piso',nome:p[0],v:1,p,cor:ok?'#22C55E':'#F5B82E',fi:(fTema.get('pisos')||[]).filter(i=>norm(F[i].tit).includes(norm(p[0]).split(' ').slice(-1)[0])),sub:(p[3]==='minimo'?'Piso mínimo ':'Teto máximo ')+N(p[2])+'% · '+p[6]+(PISOS_EM?' · apurado em '+PISOS_EM:''),
   mos:()=>({kpis:[['Apurado pelo Onisciente',p[1]==null?'sem dado':String(p[1]).replace('.',',')+'%'],[p[3]==='minimo'?'Mínimo':'Máximo',String(p[2]).replace('.',',')+'%'],['Situação',p[4],!ok]],raiz:null})}},
  norma:(k)=>{const n=D.normas[k];const ts=temasDaNorma(n);return{id:'n'+k,tipo:'norma',nome:n[2],v:1+n[5].length,cor:n[6]?'#C9D2F0':'#E01B0E',fi:uniq(...ts.map(t=>fTema.get(t)||[])),sub:n[1]+(n[6]?'':' · texto não localizado'),ts,alertas:1}},
  area:(a)=>({id:'a'+a,tipo:'area',nome:a,v:1,cor:HUB,hub:1,fi:uniq(...D.normas.map((n,k)=>n[1]===a?NO.norma(k).fi:[])),sub:'Área do direito',alertas:1}),
@@ -315,7 +317,7 @@ function mosaico(){
   <span class="nota">${medida==='alertas'?'bloco = fichas por etapa, tipo e gravidade':'bloco = valor · '+(M.corNota||'contorno colorido = fichas no filtro')}</span>`;
  $$('#med [data-m]').forEach(b=>b.onclick=()=>{S.medida=b.dataset.m;S.pilha=[];mosaico()});
  // medidores de pisos
- $('#extra').innerHTML=(M.pisos?D.pisos.map((p,k)=>{const ok=p[4]==='cumpre';const fr=p[1]==null?0:p[1]/Math.max(p[2]*1.5,p[1]);return`<div class="gauge" data-p="${k}"><span>${E(cut(p[0],30))}</span><b style="color:${ok?'#15803D':'#B86400'}">${p[1]==null?'sem dado':String(p[1]).replace('.',',')}%</b><div class="bar"><i style="width:${fr*100}%;background:${ok?'#15803D':'#E07B00'}"></i><u style="left:${p[2]/Math.max(p[2]*1.5,p[1]||0)*100}%"></u></div><span>${p[3]==='minimo'?'mínimo':'máximo'} ${String(p[2]).replace('.',',')}% · ${E(p[4])}</span></div>`}).join(''):'');
+ $('#extra').innerHTML=(M.pisos&&PISOS_EM?`<p class="pisos-ref">Pisos e tetos apurados em ${E(PISOS_EM)}, a competência mais recente; não mudam com o período escolhido.</p>`:'')+(M.pisos?D.pisos.map((p,k)=>{const ok=p[4]==='cumpre';const fr=p[1]==null?0:p[1]/Math.max(p[2]*1.5,p[1]);return`<div class="gauge" data-p="${k}"><span>${E(cut(p[0],30))}</span><b style="color:${ok?'#15803D':'#B86400'}">${p[1]==null?'sem dado':String(p[1]).replace('.',',')}%</b><div class="bar"><i style="width:${fr*100}%;background:${ok?'#15803D':'#E07B00'}"></i><u style="left:${p[2]/Math.max(p[2]*1.5,p[1]||0)*100}%"></u></div><span>${p[3]==='minimo'?'mínimo':'máximo'} ${String(p[2]).replace('.',',')}% · ${E(p[4])}</span></div>`}).join(''):'');
  if(M.contratos)$('#extra').innerHTML=tabelaContratos(M.contratos);
  $$('#extra [data-cn]').forEach(r=>r.onclick=()=>{const no=NO.emp(r.dataset.cn);const ex=byId.get(no.id);selecionar(ex||no,!!ex)});
  $$('#extra [data-p]').forEach(g=>g.onclick=()=>{const no=byId.get('p'+g.dataset.p)||NO.piso(+g.dataset.p);selecionar(no,!!byId.get(no.id))});
@@ -342,7 +344,7 @@ function desenhaMapa(h,Wm,Hm,medida){
   const cg=g.data.fi?conta(g.data.fi):{n:0};
   if(w>40)gg.append('text').attr('x',6).attr('y',13).attr('fill','#fff').style('font','600 11.5px "IBM Plex Sans Condensed"').text(cut(g.data.nome+' · '+(medida==='alertas'?N(g.value)+' fichas':(g.leaves()[0].data.u?N(g.value)+' '+g.leaves()[0].data.u:R(g.value))),Math.floor((w-(cg.n?50:12))/5.6)));
   if(cg.n&&w>60)gg.append('text').attr('x',w-6).attr('y',13).attr('text-anchor','end').attr('fill',cg.g===3?'#D4B0FF':'#FF9A8A').style('font','600 11px "IBM Plex Mono"').text('● '+cg.n);
-  gg.on('click',()=>{S.pilha.push({data:g.data,depth:g.depth+(S.pilha.length?S.pilha[S.pilha.length-1].depth:0)});const no=g.data.no&&g.data.no();if(no&&byId.get(no.id)){S.sel=byId.get(no.id);S.pilha=[];desenhar()}mosaico()})
+  gg.on('click',()=>{S.pilha.push({data:g.data,depth:g.depth});const no=g.data.no&&g.data.no();if(no&&byId.get(no.id)){S.sel=byId.get(no.id);S.pilha=[];desenhar()}mosaico()})
    .on('mousemove',e=>showTip(e,`<b>${E(g.data.nome)}</b><br>${medida==='alertas'?N(g.value)+' fichas':R(g.value)}<br><small>clique para abrir</small>`)).on('mouseleave',hideTip)});
  const folhas=h.leaves().filter(d=>d.x1-d.x0>.5&&d.y1-d.y0>.5);
  const lv=msvg.append('g').selectAll('g').data(folhas).join('g').attr('transform',d=>`translate(${d.x0},${d.y0})`).style('cursor','pointer');

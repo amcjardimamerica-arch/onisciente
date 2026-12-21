@@ -133,3 +133,18 @@ def test_escolher_outro_ponto_limpa_a_lista_do_bloco_e_o_filtro_fica_na_entrada_
     js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
     assert "function selecionar(n,centra){S.sel=n;S.pilha=[];S.lista=null;" in js
     assert "g.attr('data-o',apaga?.25:1);" in js and "attr('data-o')||1" in js
+
+
+def test_mosaico_abre_dois_niveis_seguidos_e_os_pisos_dizem_o_mes_de_referencia():
+    """Revisão de 21/12/2026: a pilha do mosaico guarda a profundidade relativa ao recorte já aberto, e os
+    medidores dos pisos, que são da competência mais recente, dizem que mês é esse."""
+    js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
+    assert "S.pilha.push({data:g.data,depth:g.depth});" in js
+    assert "S.pilha[S.pilha.length-1].depth" not in js
+    assert "const PISOS_EM=D.pisos_ref?" in js and "Pisos e tetos apurados em ${E(PISOS_EM)}" in js
+    comum, paginas, fichas = _paginas()
+    paginas["pisos"] = {"por_c": {"2026-01": {"medidas": [{"titulo": "Saúde", "percentual": {"v": 18.1}, "limite": 15,
+                                                            "tipo": "minimo", "situacao": "cumpre"}]},
+                                  "2026-02": {"medidas": []}}}
+    d = C.dados(comum, paginas, fichas, None)
+    assert d["pisos_ref"] == "2026-01" and d["pisos"][0][1] == 18.1

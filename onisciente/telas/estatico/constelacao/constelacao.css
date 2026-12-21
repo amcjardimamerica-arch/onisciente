@@ -134,3 +134,4 @@ button,input{font:inherit;color:inherit}
 .ct-rol td small{display:block;color:var(--ink2);font-size:11px}.ct-rol td i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
 .ct-rol .num{text-align:right;white-space:nowrap}
 .topo a.bt-esc{text-decoration:none}
+.pisos-ref{flex-basis:100%;margin:0 0 4px;font-size:12px;color:var(--ink2)}
