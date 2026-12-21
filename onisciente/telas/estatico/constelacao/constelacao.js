@@ -60,10 +60,11 @@ function soma(){const a=S.a,b=S.b;const inP=i=>i>=a&&i<=b;
  for(const[k,rows]of Object.entries(D.emp)){if(!inP(+k))continue;rows.forEach(([c,fn,v])=>{const r=emp.get(fn)||[0,0,0];r[c]+=v;emp.set(fn,r)})}
  for(const[k,rows]of Object.entries(D.fv)){if(!inP(+k))continue;rows.forEach(([cd,nm,c,r,e])=>{const x=fv.get(cd)||{cd,nm,c,r:0,e:0};x.r+=r;x.e+=e;fv.set(cd,x)})}
  for(const[fn,mm]of Object.entries(D.X)){const t=[0,0,0];for(const[k,v]of Object.entries(mm))if(inP(+k)){t[0]+=v[0];t[1]+=v[1];t[2]+=v[2]}if(t[0]||t[1]||t[2])X.set(fn,t)}
+ // A chave da empresa é o documento publicado ou, sem documento, o nome (c[8]; revisão de 21/12/2026).
  for(const c of D.cont){if(!inP(c[0]))continue;
   let o=orgs.get(c[1]);if(!o){o={oi:c[1],v:0,q:0,mods:Array(MODS.length).fill(0),emps:new Map(),ct:[]};orgs.set(c[1],o)}
-  let e=emps.get(c[3]);if(!e){e={cnpj:c[3],nome:tt(c[2]),v:0,q:0,mods:Array(MODS.length).fill(0),orgs:new Map(),ct:[]};emps.set(c[3],e)}
-  o.v+=c[4];o.q++;o.mods[c[6]]+=c[4];o.ct.push(c);o.emps.set(c[3],(o.emps.get(c[3])||0)+c[4]);e.v+=c[4];e.q++;e.mods[c[6]]+=c[4];e.orgs.set(c[1],(e.orgs.get(c[1])||0)+c[4]);e.ct.push(c)}
+  let e=emps.get(c[8]);if(!e){e={cnpj:c[8],doc:c[3],nome:tt(c[2]),v:0,q:0,mods:Array(MODS.length).fill(0),orgs:new Map(),ct:[]};emps.set(c[8],e)}
+  o.v+=c[4];o.q++;o.mods[c[6]]+=c[4];o.ct.push(c);o.emps.set(c[8],(o.emps.get(c[8])||0)+c[4]);e.v+=c[4];e.q++;e.mods[c[6]]+=c[4];e.orgs.set(c[1],(e.orgs.get(c[1])||0)+c[4]);e.ct.push(c)}
  return{rec,cat,emp,fv,X,orgs,emps}}
 let A=soma();
 
@@ -93,15 +94,15 @@ const NO={
   mos:()=>{const sd=(o.mods[0]+o.mods[1])/(o.v||1);const ct=o.ct.slice().sort((x,y)=>y[4]-x[4]);
    return{kpis:[['Contratado',R(o.v)],['Contratos',N(o.q)],['Empresas',N(o.emps.size)],['Sem disputa',P(sd),sd>.5]],contratos:ct,
     corNota:'cor do bloco: modalidade',
-    raiz:{nome:orgNome(oi),children:ct.map(c=>({nome:tt(c[2])+' · '+c[5],v:c[4],cor:MODC[c[6]],fi:fCn.get(c[3]),no:()=>NO.emp(c[3]),borda:raizG.has(String(c[3]).slice(0,8)),nota:MODS[c[6]]+' · '+ml(c[0])}))}}}}},
+    raiz:{nome:orgNome(oi),children:ct.map(c=>({nome:tt(c[2])+' · '+c[5],v:c[4],cor:MODC[c[6]],fi:fCn.get(c[3]),no:()=>NO.emp(c[8]),borda:!!c[3]&&raizG.has(String(c[3]).slice(0,8)),nota:MODS[c[6]]+' · '+ml(c[0])}))}}}}},
  emp:(cn)=>{const e=A.emps.get(cn)||{nome:cn,v:0,q:0,mods:Array(MODS.length).fill(0),orgs:new Map(),ct:[]};const g=raizG.get(cn.slice(0,8));const mem=g!=null?D.grupos[g].m.find(m=>m[0]===cn.slice(0,8)):null;
-  return{id:'e'+cn,tipo:'emp',nome:e.nome,v:e.v,cor:MODC[d3.maxIndex(e.mods)],fi:fCn.get(cn)||[],g,cn,e,sub:(cn.length===14?'CNPJ '+cn:'documento '+cn)+(g!=null?' · grupo econômico':''),
+  return{id:'e'+cn,tipo:'emp',nome:e.nome,v:e.v,cor:MODC[d3.maxIndex(e.mods)],fi:fCn.get(cn)||[],g,cn,e,sub:(cn.startsWith('nome:')?'documento não publicado':cn.length===14?'CNPJ '+cn:'documento '+cn)+(g!=null?' · grupo econômico':''),
   mos:()=>({kpis:[['Contratado',R(e.v)],['Contratos',N(e.q)],...(mem&&mem[3]?[['Capital social',R(mem[3])],['Capital ÷ contrato',P(mem[3]/(e.v||1)),mem[3]/(e.v||1)<.1]]:[]),...(mem?[['Aberta em',mem[2].split('-').reverse().join('/')]]:[])],
    aviso:g!=null?`Faz parte de um grupo de ${D.grupos[g].m.length} empresas ligadas por ${[...new Set(D.grupos[g].l.map(l=>({pessoa:'mesma pessoa no quadro',socio_pj:'sócio pessoa jurídica',endereco:'mesmo endereço',telefone:'mesmo telefone',email:'mesmo correio eletrônico'})[l[0]]||l[0]))].join(', ')}.`:'',
    raiz:{nome:e.nome,children:[...e.orgs].map(([oi,v])=>({nome:orgNome(oi),no:()=>NO.org(oi),children:e.ct.filter(c=>c[1]===oi).map(c=>({nome:ml(c[0])+' · '+c[5],v:c[4],cor:MODC[c[6]]}))}))}})}},
  grupo:(gi)=>{const g=D.grupos[gi];const fi=uniq(...g.m.map(m=>m[6].flatMap(c=>fCn.get(c)||[])));
-  return{id:'g'+gi,tipo:'grupo',nome:tt(g.nome),v:g.vol,cor:d3.schemeTableau10[gi%10],fi,sub:'Grupo econômico de '+g.m.length+' empresas',
-  mos:()=>({kpis:[['Volume',R(g.vol)],['Pago',R(g.pago)],['Empresas',N(g.m.length)]],raiz:{nome:g.nome,children:[{nome:'Empresas do grupo (contratado)',children:g.m.map(m=>({nome:tt(m[1]),v:m[4]||m[5]||1,cor:d3.schemeTableau10[gi%10],fi:m[6].flatMap(c=>fCn.get(c)||[]),no:()=>{const c=m[6].find(c=>A.emps.has(c));return c?NO.emp(c):null}}))},{nome:'Quem pagou',children:g.pag.map(p=>({nome:curto(p[0]),v:p[1],cor:'#0E1C52'}))}]}})}},
+  return{id:'g'+gi,tipo:'grupo',nome:tt(g.nome),v:g.vol,cor:d3.schemeTableau10[gi%10],fi,sub:'Grupo econômico de '+g.m.length+' empresas · valores de todo o período coletado',
+  mos:()=>({kpis:[['Volume',R(g.vol)],['Pago',R(g.pago)],['Empresas',N(g.m.length)]],aviso:'O volume e o pago do grupo somam todo o período coletado (2024 a 2026) e não mudam com o período escolhido na linha do tempo.',raiz:{nome:g.nome,children:[{nome:'Empresas do grupo (contratado)',children:g.m.map(m=>({nome:tt(m[1]),v:m[4]||m[5]||1,cor:d3.schemeTableau10[gi%10],fi:m[6].flatMap(c=>fCn.get(c)||[]),no:()=>{const c=m[6].find(c=>A.emps.has(c));return c?NO.emp(c):null}}))},{nome:'Quem pagou',children:g.pag.map(p=>({nome:curto(p[0]),v:p[1],cor:'#0E1C52'}))}]}})}},
  tema:(t)=>({id:'t'+t,tipo:'tema',nome:TEMA[t]||t,v:(fTema.get(t)||[]).length,cor:ETC[TEMA_ET[t]],fi:fTema.get(t)||[],sub:'Tipo de alerta · '+ETN[TEMA_ET[t]],alertas:1}),
  etapa:(e)=>({id:'et'+e,tipo:'etapa',nome:ETN[e],v:(fEt.get(e)||[]).length,cor:ETC[e],fi:fEt.get(e)||[],sub:'Etapa '+(e+1)+' do gasto',alertas:1}),
  sec:(s)=>({id:'s'+s,tipo:'sec',nome:secNome(s),v:(fSec.get(s)||[]).length,cor:HUB,hub:1,fi:fSec.get(s)||[],sub:'Secretaria',alertas:1}),
@@ -168,7 +169,7 @@ const ABAS=[
  {id:'cruzamento',ferr:1,nome:'Cruzamento',desc:'Os grupos econômicos: empresas ligadas pelo mesmo sócio, endereço ou telefone (linha tracejada), e as secretarias que pagaram cada uma. Cada cor é um grupo.',
   const(){const em=[];D.grupos.forEach((g,gi)=>g.m.forEach(m=>{const c=m[6].find(c=>A.emps.has(c))||m[6][0];const n=A.emps.has(c)?NO.emp(c):{id:'e'+c,tipo:'emp',nome:tt(m[1]),v:m[4]||m[5]||1,cn:c,e:{orgs:new Map()},fi:fCn.get(c)||[],sub:'grupo econômico',mos:()=>({kpis:[['Contratado',R(m[4])],['Pago',R(m[5])]],raiz:null})};n.g=gi;n.cor=d3.schemeTableau10[gi%10];em.push(n)}));
    const ids=new Set();em.forEach(e=>e.e.orgs.forEach((v,oi)=>ids.add(oi)));const os=[...ids].map(NO.org);const L=[];ligaOrgEmp(os,em,L);ligaGrupos(em,L);return{tipo:'anel',camadas:[os,em],L}},
-  mosGeral(){return{kpis:[['Grupos',N(D.grupos.length)],['Empresas',N(d3.sum(D.grupos,g=>g.m.length))],['Volume',R(d3.sum(D.grupos,g=>g.vol))]],
+  mosGeral(){return{kpis:[['Grupos',N(D.grupos.length)],['Empresas',N(d3.sum(D.grupos,g=>g.m.length))],['Volume',R(d3.sum(D.grupos,g=>g.vol))]],aviso:'O volume dos grupos soma todo o período coletado (2024 a 2026) e não muda com o período escolhido na linha do tempo.',
    raiz:{nome:'Grupos',children:D.grupos.map((g,gi)=>({nome:tt(g.nome),no:()=>NO.grupo(gi),fi:NO.grupo(gi).fi,children:g.m.map(m=>({nome:tt(m[1]),v:Math.max(m[4],m[5],1),cor:d3.schemeTableau10[gi%10],fi:m[6].flatMap(c=>fCn.get(c)||[])}))}))}}}},
  {id:'desconf',ferr:1,nome:'Desconformidades',desc:'Todas as fichas pela trilha: cada etapa liga aos tipos de alerta que confere, e cada tipo às secretarias onde ele aparece. O tamanho é o número de fichas no recorte.',
   const(){const es=[0,1,2,3,4,5].map(NO.etapa),ts=Object.keys(TEMA).filter(t=>fTema.has(t)).map(NO.tema);const sc=new Map();ts.forEach(t=>t.fi.forEach(i=>F[i].secs.forEach(s=>{const k=t.id+'|'+s;sc.set(k,(sc.get(k)||0)+1)})));
@@ -331,7 +332,7 @@ function mosaico(){
  desenhaMapa(h,Wm,Hm,medida);lista(fs);
 }
 function tabelaContratos(ct){const tot=d3.sum(ct,c=>c[4])||1;
- return`<details class="contratos" open><summary>Todos os contratos do órgão no período, do maior para o menor <b class="n">${N(ct.length)}</b></summary><div class="ct-rol"><table><thead><tr><th>#</th><th>Empresa e objeto</th><th>Modalidade</th><th>Mês</th><th class="num">Valor</th><th class="num">%</th></tr></thead><tbody>${ct.map((c,i)=>`<tr data-cn="${E(c[3])}" title="${E(c[7])}"><td class="n">${i+1}</td><td><b>${E(tt(c[2]))}</b><small>${E(c[3])} · ${E(c[5])}</small></td><td><i style="background:${E(MODC[c[6]])}"></i>${E(MODS[c[6]])}</td><td class="n">${ml(c[0])}</td><td class="num n">${R(c[4])}</td><td class="num n">${P(c[4]/tot)}</td></tr>`).join('')}</tbody></table></div></details>`}
+ return`<details class="contratos" open><summary>Todos os contratos do órgão no período, do maior para o menor <b class="n">${N(ct.length)}</b></summary><div class="ct-rol"><table><thead><tr><th>#</th><th>Empresa e objeto</th><th>Modalidade</th><th>Mês</th><th class="num">Valor</th><th class="num">%</th></tr></thead><tbody>${ct.map((c,i)=>`<tr data-cn="${E(c[8])}" title="${E(c[7])}"><td class="n">${i+1}</td><td><b>${E(tt(c[2]))}</b><small>${E(c[3]||'documento não publicado')} · ${E(c[5])}</small></td><td><i style="background:${E(MODC[c[6]])}"></i>${E(MODS[c[6]])}</td><td class="n">${ml(c[0])}</td><td class="num n">${R(c[4])}</td><td class="num n">${P(c[4]/tot)}</td></tr>`).join('')}</tbody></table></div></details>`}
 function rotulo(g,d,w,h,claro,valorTxt){if(w<46||h<22)return;const fs=Math.max(10,Math.min(19,Math.sqrt(w*h)/9));
  g.append('text').attr('x',5).attr('y',fs+2).attr('fill',claro?'#0E1C52':'#fff').style('font',`600 ${fs}px "IBM Plex Sans Condensed"`).text(cut(d.data.nome,Math.floor((w-10)/(fs*.48))));
  if(h>fs*2+8)g.append('text').attr('x',5).attr('y',fs*2+6).attr('fill',claro?'#0E1C52':'#fff').attr('opacity',.85).style('font',`500 ${fs*.78}px "IBM Plex Mono"`).text(valorTxt)}

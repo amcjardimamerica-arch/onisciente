@@ -124,7 +124,7 @@ def dados(comum: dict, paginas: dict, fichas: list[dict], con=None) -> dict:
                    [si[s] for s in f.get("secretarias") or [] if s in si], ms, f.get("titulo") or "",
                    f.get("familia") or "", cnpjs, fontes, f.get("como_esta") or "", f.get("codigo") or ""])
 
-    # Contratos: [mês, órgão, fornecedor, documento, valor, objeto, modalidade, contrato, mês da assinatura]
+    # Contratos: [mês, órgão, fornecedor, documento, valor, objeto, modalidade, contrato, chave da empresa]
     mods = [m for m, _ in MODALIDADES]
     cores = [c for _, c in MODALIDADES]
     modalidade = _modalidade_do_contrato(con)
@@ -142,7 +142,8 @@ def dados(comum: dict, paginas: dict, fichas: list[dict], con=None) -> dict:
         if nome_mod not in mods:
             mods.append(nome_mod)
             cores.append(_EXTRAS[(len(mods) - len(MODALIDADES) - 1) % len(_EXTRAS)])
-        cont.append([mi[mes], oi[orgao], forn, ni, _v(valor), objeto, mods.index(nome_mod), pid])
+        # A chave da empresa: o documento publicado ou, sem documento, o nome (o documento fica como a fonte publicou).
+        cont.append([mi[mes], oi[orgao], forn, ni, _v(valor), objeto, mods.index(nome_mod), pid, ni or f"nome:{forn}"])
 
     # Receita por espécie e natureza, empenho por natureza e função, e as fontes de recurso, mês a mês.
     rec, emp, fv = {}, {}, {}

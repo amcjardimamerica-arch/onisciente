@@ -148,3 +148,20 @@ def test_mosaico_abre_dois_niveis_seguidos_e_os_pisos_dizem_o_mes_de_referencia(
                                   "2026-02": {"medidas": []}}}
     d = C.dados(comum, paginas, fichas, None)
     assert d["pisos_ref"] == "2026-01" and d["pisos"][0][1] == 18.1
+
+
+def test_fornecedor_sem_documento_tem_chave_propria_e_os_grupos_dizem_que_valem_todo_o_periodo():
+    """Revisão de 21/12/2026: dois fornecedores sem documento publicado não se fundem, e o volume dos grupos,
+    que soma 2024 a 2026, diz que não muda com o período escolhido."""
+    comum, paginas, fichas = _paginas()
+    paginas["precos"]["contratos"][0][4] = ""
+    paginas["precos"]["contratos"][2][4] = ""
+    d = C.dados(comum, paginas, fichas, None)
+    por_id = {c[7]: c for c in d["cont"]}
+    assert por_id["C1"][3] == "" and por_id["C3"][3] == ""                  # o documento como a fonte publicou
+    assert por_id["C1"][8] == "nome:EMPRESA PEQUENA LTDA" and por_id["C3"][8] == "nome:EMPRESA MEDIA LTDA"
+    assert por_id["C2"][8] == "33333333000133"
+    js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
+    assert "let e=emps.get(c[8]);" in js and "o.emps.set(c[8]," in js and "no:()=>NO.emp(c[8])" in js
+    assert "emps.get(c[3])" not in js
+    assert js.count("todo o período coletado (2024 a 2026)") == 2
