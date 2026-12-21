@@ -106,3 +106,13 @@ def test_todas_as_telas_ligam_a_constelacao():
     assert 'href="constelacao.html"' in pagina
     corpo = (ESTATICO / "corpo.html").read_text(encoding="utf-8")
     assert 'href="index.html"' in corpo and 'src="escudo.webp"' in corpo
+
+
+def test_a_selecao_fora_da_constelacao_e_refeita_com_o_periodo_novo():
+    """Revisão de 21/12/2026: o órgão escolhido que some do período não pode ficar com os contratos do anterior."""
+    js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
+    assert "S.sel=n||S.sel" not in js
+    assert "S.sel=n||(f?f(S.sel):null)" in js
+    refaz = js[js.index("const REFAZ={"):js.index("};", js.index("const REFAZ={"))]
+    for tipo in ("esp", "cat", "fonte", "fun", "org", "emp", "grupo", "tema", "etapa", "sec", "piso", "norma", "area"):
+        assert f"{tipo}:n=>NO." in refaz, tipo

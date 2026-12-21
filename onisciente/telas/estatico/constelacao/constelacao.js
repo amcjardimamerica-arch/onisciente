@@ -182,6 +182,9 @@ const ABAS=[
    raiz:{nome:'Normas',children:[...g].map(([a,ns])=>({nome:a,no:()=>NO.area(a),children:ns.map(([n,k])=>{const no=NO.norma(k);const c=no.fi.length;return{nome:n[2],v:1+n[5].length,u:'conferência(s)',cor:!n[6]?'#E01B0E':c?d3.interpolateRgb('#F5D27A','#E2580F')(Math.min(1,c/400)):'#C9D2F0',fi:no.fi,no:()=>NO.norma(k)}})}))}}}},
 ];
 const ABA=id=>ABAS.find(a=>a.id===id);
+const REFAZ={esp:n=>NO.esp(+n.id.slice(3)),cat:n=>NO.cat(+n.id.slice(3)),fonte:n=>NO.fonte(n.id.slice(2)),fun:n=>NO.fun(n.id.slice(2)),
+ org:n=>NO.org(+n.id.slice(1)),emp:n=>NO.emp(n.cn),grupo:n=>NO.grupo(+n.id.slice(1)),tema:n=>NO.tema(n.id.slice(1)),etapa:n=>NO.etapa(+n.id.slice(2)),
+ sec:n=>NO.sec(+n.id.slice(1)),piso:n=>NO.piso(+n.id.slice(1)),norma:n=>NO.norma(+n.id.slice(1)),area:n=>NO.area(n.id.slice(1))};
 
 /* =================== CONSTELAÇÃO =================== */
 const cv=$('#cv'),ctx=cv.getContext('2d');let W=0,H=0,dpr=1,tr=d3.zoomIdentity,sim=null,nodes=[],links=[],byId=new Map(),modelo=null;const TL=96;
@@ -211,7 +214,9 @@ function montarConst(reaquece=true){
    .force('charge',d3.forceManyBody().strength(n=>n.L===0?-260:-5-n.r*2).distanceMax(300)).force('collide',d3.forceCollide(n=>n.r+1.2).iterations(2))
    .force('x',d3.forceX(cx).strength(.012)).force('y',d3.forceY(cy).strength(.012));}
  sim.on('tick',desenhar);if(!reaquece)sim.alpha(.35);
- if(S.sel){const n=byId.get(S.sel.id);S.sel=n||S.sel}
+ // A seleção acompanha o período: o ponto fora da constelação é refeito com os agregados do período novo
+ // (revisão de 21/12/2026), para o mosaico nunca mostrar os contratos e os totais do período anterior.
+ if(S.sel){const n=byId.get(S.sel.id),f=REFAZ[S.sel.tipo];S.sel=n||(f?f(S.sel):null)}
  cartao();
 }
 function vizinhos(n){const s=new Set([n.id]);links.forEach(l=>{if(l.source===n)s.add(l.target.id);if(l.target===n)s.add(l.source.id)});return s}
