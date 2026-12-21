@@ -9,7 +9,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Motor | Chamadas | Certas | Falhas | 429 | Tempo (s) |
 |---|---:|---:|---:|---:|---:|
 | Cadastro das empresas na Receita Federal (CNPJ e QSA) | 1355 | 1353 | 2 | 0 | 547.0 |
-| Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 3.7 |
+| Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 3.3 |
 | Cota-parte do Estado (Secretaria da Economia de Goiás) | 7 | 7 | 0 | 0 | 58.0 |
 | Execução item a item no portal de Goiânia (TransWeb) | 656 | 656 | 0 | 0 | 468.5 |
 | Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 131.0 |
@@ -17,7 +17,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 190.0 |
 | folha_goiania | 1723 | 1722 | 1 | 0 | 6190.5 |
 | Portais e endereços configurados | 25 | 19 | 6 | 0 | 241.0 |
-| Impedimentos (CEPIM e inidôneos do TCU) | 6 | 2 | 4 | 0 | 4.5 |
+| Impedimentos (CEPIM e inidôneos do TCU) | 5 | 2 | 3 | 0 | 4.4 |
 | indicadores | 9 | 6 | 3 | 0 | 269.7 |
 | ipca | 2 | 2 | 0 | 0 | 1.6 |
 | Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.9 |
@@ -30,12 +30,12 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 28.4 |
 | SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 1.4 |
 | Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 25.6 |
-| Leis de Goiânia baixadas do SILEG | 47 | 47 | 0 | 0 | 23.7 |
-| Procura das leis não localizadas no SILEG | 15 | 15 | 0 | 0 | 5.5 |
+| Leis de Goiânia baixadas do SILEG | 48 | 47 | 1 | 0 | 94.3 |
+| Procura das leis não localizadas no SILEG | 15 | 15 | 0 | 0 | 20.3 |
 | Demonstrativo da educação (SIOPE) | 17 | 17 | 0 | 0 | 38.2 |
 | Demonstrativo da saúde (SIOPS) | 18 | 18 | 0 | 0 | 27.9 |
-| Decisões do TCM-GO | 12 | 6 | 6 | 0 | 23.2 |
-| Decisões do TCU | 9 | 9 | 0 | 0 | 104.3 |
+| Decisões do TCM-GO | 12 | 4 | 8 | 0 | 126.5 |
+| Decisões do TCU | 9 | 9 | 0 | 0 | 26.0 |
 | Transferências constitucionais (Tesouro) | 2 | 2 | 0 | 0 | 21.1 |
 | Transferegov (transferências especiais e convênios) | 1 | 1 | 0 | 0 | 5.0 |
 | Transferências federais (Portal da Transparência) | 35 | 35 | 0 | 0 | 39.4 |
