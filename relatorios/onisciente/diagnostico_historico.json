@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-21T08:48:27+00:00",
+ "rodada": "2026-12-22T08:52:08+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -83,7 +83,7 @@
    "falhas": 0,
    "tentativas": 656,
    "http_429": 0,
-   "segundos": 468.5,
+   "segundos": 470.9,
    "erros": {}
   },
   {
@@ -207,7 +207,7 @@
    "falhas": 92,
    "tentativas": 3361,
    "http_429": 0,
-   "segundos": 62244.8,
+   "segundos": 62245.1,
    "erros": {
     "não tentado: 6 falhas de rede seguidas nesta fonte": 86,
     "URLError: timed out": 6
@@ -238,12 +238,12 @@
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 18906,
-   "ok": 18778,
+   "chamadas": 18975,
+   "ok": 18847,
    "falhas": 128,
-   "tentativas": 18891,
+   "tentativas": 18960,
    "http_429": 0,
-   "segundos": 92529.8,
+   "segundos": 92811.6,
    "erros": {
     "não tentado: 6 falhas de rede seguidas nesta fonte": 128
    }
@@ -251,17 +251,17 @@
   {
    "motor": "qd",
    "nome": "Diário Oficial pelo Querido Diário",
-   "chamadas": 190,
-   "ok": 4,
-   "falhas": 186,
-   "tentativas": 42,
+   "chamadas": 192,
+   "ok": 3,
+   "falhas": 189,
+   "tentativas": 48,
    "http_429": 0,
-   "segundos": 888.5,
+   "segundos": 1123.1,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 174,
-    "HTTP 503": 10,
-    "TimeoutError: The read operation timed out": 1,
-    "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 1
+    "HTTP 503": 11,
+    "TimeoutError: The read operation timed out": 2,
+    "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 2
    }
   },
   {
@@ -272,7 +272,7 @@
    "falhas": 0,
    "tentativas": 6,
    "http_429": 0,
-   "segundos": 3.4,
+   "segundos": 4.5,
    "erros": {}
   },
   {
@@ -307,7 +307,7 @@
    "falhas": 0,
    "tentativas": 72,
    "http_429": 0,
-   "segundos": 25.6,
+   "segundos": 25.1,
    "erros": {}
   },
   {
@@ -422,7 +422,7 @@
   },
   "edicoes_diario": {
    "querido_diario": 33,
-   "sileg": 730
+   "sileg": 750
   },
   "repasses_fnas": [
    464,
@@ -753,13 +753,13 @@
    "pncp": "✓"
   },
   "2026-11": {
-   "sileg": "✓",
    "querido_diario": "✓",
+   "sileg": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
   "2026-12": {
-   "sileg": "·",
+   "sileg": "✓",
    "querido_diario": "✓",
    "fnas": "·",
    "pncp": "✓"
@@ -800,13 +800,6 @@
    "titulo": "O Querido Diário não respondeu em 34 de 36 meses",
    "detalhe": "Meses: 2024-01 a 2026-10. Erro: HTTP 503.",
    "proposta": "Conferir o endereço da API e manter a outra via como reserva."
-  },
-  {
-   "tipo": "melhoria",
-   "motor": "sileg",
-   "titulo": "O índice do SILEG não tem edição em 1 meses",
-   "detalhe": "Meses sem nenhuma edição: 2026-12.",
-   "proposta": "Completar esses meses pela outra via do Diário Oficial."
   },
   {
    "tipo": "melhoria",
