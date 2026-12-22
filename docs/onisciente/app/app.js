@@ -1072,7 +1072,7 @@
     var ps = cont.prest.ausente ? 'falta' : cont.prest.conferido ? 'ok' : 'espera';
     var v = [[220, 40, 'Preço', pr, (cont.preco.indicio || 0) + ' com indício'], [60, 300, 'Entrega', en, (cont.entrega.ausente || 0) + ' sem nota'], [380, 300, 'Prestação', ps, ps === 'espera' ? 'aguardando a execução' : (cont.prest.ausente || 0) + ' sem prestação']];
     var out = '<svg viewBox="0 0 440 360" role="img" aria-label="Triângulo preço, entrega e prestação de ' + total + ' contratos">' +
-      '<polygon points="220,40 60,300 380,300" fill="var(--agua)" stroke="var(--line)" stroke-width="3"/>' +
+      '<polygon points="220,40 60,300 380,300" fill="var(--surface-2)" stroke="var(--line)" stroke-width="3"/>' +
       '<text x="220" y="215" text-anchor="middle" style="font:700 34px var(--f-mono)">' + total + '</text><text x="220" y="238" text-anchor="middle" class="vt">contratos no recorte</text>';
     v.forEach(function (p) {
       out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="22" fill="' + cor(p[3]) + '"' + (p[3] === 'espera' ? ' fill-opacity=".25" stroke="var(--neutro)" stroke-dasharray="4 3" stroke-width="2"' : '') + '/>' +
