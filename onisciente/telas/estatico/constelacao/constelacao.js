@@ -147,7 +147,7 @@ const ABAS=[
   mosGeral(){const fs=topFun(40);return{kpis:[['Empenhado',R(d3.sum(fs,f=>f.exe[0]))],['Liquidado',R(d3.sum(fs,f=>f.exe[1]))],['Pago',R(d3.sum(fs,f=>f.exe[2]))]],pisos:1,
    raiz:{nome:'Funções',children:fs.map(f=>({nome:f.nome,v:f.exe[0],cor:d3.interpolateRgb('#E2580F','#15803D')(f.exe[0]?f.exe[1]/f.exe[0]:0),fi:f.fi,no:()=>NO.fun(f.id.slice(2)),nota:'liquidado '+P(f.exe[1]/(f.exe[0]||1))}))}}}},
  {id:'contratacao',et:2,nome:'Contratação',desc:'Quem contratou quem. Estrelas douradas são secretarias; pontos são empresas, com a cor da modalidade. Contorno dourado e linha tracejada: empresas do mesmo grupo econômico.',
-  const(){const os=topOrg(),em=topEmp(S.qt||260);const L=[];ligaOrgEmp(os,em,L);ligaGrupos(em,L);return{tipo:'anel',camadas:[os,em],L}},
+  const(){const os=topOrg(),em=topEmp((S.qt??260)||Infinity);const L=[];ligaOrgEmp(os,em,L);ligaGrupos(em,L);return{tipo:'anel',camadas:[os,em],L}},
   mosGeral(){const os=topOrg();const v=d3.sum(os,o=>o.v),sd=d3.sum(os,o=>o.o.mods[0]+o.o.mods[1]);
    return{kpis:[['Contratado',R(v)],['Contratos',N(d3.sum(os,o=>o.o.q))],['Empresas',N(A.emps.size)],['Sem disputa',P(sd/(v||1)),1]],
    raiz:{nome:'Município',children:os.map(o=>({nome:o.nome,no:()=>NO.org(o.o.oi),fi:o.fi,children:[...o.o.emps].map(([cn,v])=>{const e=A.emps.get(cn);return{nome:e.nome,v,cor:MODC[d3.maxIndex(e.mods)],fi:fCn.get(cn),no:()=>NO.emp(cn),borda:raizG.has(cn.slice(0,8))}})}))}}}},
