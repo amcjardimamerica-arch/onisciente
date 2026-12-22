@@ -126,6 +126,8 @@ def test_a_constelacao_e_a_entrada_e_toda_tela_leva_a_ela(tmp_path):
     assert [t[0] for t in d["telas"]["contratacao"]] == ["licitacao", "empresas", "precos"]
     assert [t[0] for t in d["telas"]["cruzamento"]] == ["grupos", "juceg"]
     assert "Procurar por hash" in entrada and "Pareceres mensais" in entrada and "Rastreio por hash" in entrada
+    for h in ('href="../index.html"', 'href="../banco/index.html"', 'href="../ux/estudo_ux.md"'):
+        assert h in entrada, h                       # como no rodapé das telas; site.py troca no site publicado
     antigo = (tmp_path / "constelacao.html").read_text(encoding="utf-8")
     assert 'url=index.html' in antigo and 'location.replace("index.html"+location.search+location.hash)' in antigo
     js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")

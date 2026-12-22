@@ -228,10 +228,12 @@ def _telas_das_abas(paginas: list[dict]) -> dict[str, list]:
 
 
 def _consulta(comum: dict | None) -> str:
-    """As consultas e documentos que o rodapé das telas antigas trazia, e o topo da cadeia do rastreio."""
+    """As consultas e documentos que o rodapé das telas antigas trazia, e o topo da cadeia do rastreio. Os
+    caminhos são os da pasta do painel (docs/onisciente/app), como no rodapé das telas; onisciente/site.py os
+    troca pelos do site publicado (revisão do PR 27)."""
     from .pagina import rodape_rastreio
-    itens = (("indicios.html#busca-hash", "Procurar por hash"), ("pareceres.html", "Pareceres mensais"),
-             ("banco/index.html", "O banco de dados"), ("ux/estudo_ux.md", "Estudo de UX"),
+    itens = (("indicios.html#busca-hash", "Procurar por hash"), ("../index.html", "Pareceres mensais"),
+             ("../banco/index.html", "O banco de dados"), ("../ux/estudo_ux.md", "Estudo de UX"),
              ("https://github.com/ctresb/leis", "Acervo de leis"))
     lista = "".join(f'<li><a href="{h}"{" rel=\"noopener\"" if h.startswith("http") else ""}>{n}</a></li>'
                     for h, n in itens)
