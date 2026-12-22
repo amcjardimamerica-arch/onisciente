@@ -1,11 +1,11 @@
 {
- "gerado_em": "2026-12-10",
+ "gerado_em": "2026-12-22",
  "situacao": "dado",
  "motivo": "",
  "origens": {
   "FNS": {
    "situacao": "dado",
-   "linhas": 1494,
+   "linhas": 1512,
    "motivo": ""
   },
   "FNDE": {
@@ -42618,7 +42618,7 @@
    "origem": "FNS",
    "mes": "2026-03",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
-   "valor": 81030.97,
+   "valor": 15786.25,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -42627,7 +42627,7 @@
    "origem": "FNS",
    "mes": "2026-03",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
-   "valor": 15786.25,
+   "valor": 81030.97,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47010,6 +47010,15 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
+   "valor": 327000.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-05",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
    "valor": 200000.0,
    "fonte_destino": "1600",
    "url": "",
@@ -47019,7 +47028,25 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 327000.0,
+   "valor": 300000.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-05",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
+   "valor": 300000.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-05",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
+   "valor": 300000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47037,33 +47064,6 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 300000.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2026-05",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 300000.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2026-05",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 300000.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2026-05",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
    "valor": 1674993.0,
    "fonte_destino": "1600",
    "url": "",
@@ -47073,7 +47073,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 250000.0,
+   "valor": 1000000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47136,7 +47136,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 1000000.0,
+   "valor": 250000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47181,7 +47181,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 250000.0,
+   "valor": 90000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47199,7 +47199,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 90000.0,
+   "valor": 250000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47235,7 +47235,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 100000.0,
+   "valor": 210000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47253,7 +47253,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 210000.0,
+   "valor": 100000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47703,7 +47703,7 @@
    "origem": "FNS",
    "mes": "2026-06",
    "programa": "Estruturação da Rede de Serviços Públicos de Saúde EMENDA - ESTRUTURAÇÃO DE UNIDADES DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
-   "valor": 473703.0,
+   "valor": 190893.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47712,7 +47712,7 @@
    "origem": "FNS",
    "mes": "2026-06",
    "programa": "Estruturação da Rede de Serviços Públicos de Saúde EMENDA - ESTRUTURAÇÃO DE UNIDADES DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
-   "valor": 190893.0,
+   "valor": 473703.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47757,7 +47757,7 @@
    "origem": "FNS",
    "mes": "2026-06",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
-   "valor": 0.0,
+   "valor": 42619720.8,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47766,7 +47766,7 @@
    "origem": "FNS",
    "mes": "2026-06",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
-   "valor": 42619720.8,
+   "valor": 0.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -48666,7 +48666,7 @@
    "origem": "FNS",
    "mes": "2026-07",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
-   "valor": 15786.25,
+   "valor": 81030.97,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -48675,7 +48675,7 @@
    "origem": "FNS",
    "mes": "2026-07",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
-   "valor": 81030.97,
+   "valor": 15786.25,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -49206,34 +49206,34 @@
    "origem": "FNS",
    "mes": "2026-08",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
-   "valor": 540000.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2026-08",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
-   "valor": 540000.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2026-08",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
-   "valor": 540000.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2026-08",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
    "valor": 1080000.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-08",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
+   "valor": 540000.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-08",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
+   "valor": 540000.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-08",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
+   "valor": 540000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -58673,8 +58673,53 @@
   {
    "origem": "FNS",
    "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde AGENTES COMUNITÁRIOS DE SAÚDE",
+   "valor": 2930768.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde ASSISTÊNCIA FINANCEIRA COMPLEMENTAR AOS ESTADOS, DF E MUNICÍPIOS P/ O PAG DO PISO SALARIAL DOS PROFISSIONAIS DA ENFERMAGEM",
    "valor": 2829429.2,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde ASSISTÊNCIA FINANCEIRA COMPLEMENTAR AOS ESTADOS, DF E MUNICÍPIOS P/ O PAG DO PISO SALARIAL DOS PROFISSIONAIS DA ENFERMAGEM",
+   "valor": 2829429.2,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
+   "valor": 41140369.35,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
+   "valor": 0.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
+   "valor": 0.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -58774,6 +58819,123 @@
    "mes": "2026-12",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - TRATAMENTO DE DOENÇA MACULAR",
    "valor": 66184.88,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO AOS ESTADOS, DISTRITO FEDERAL E MUNICÍPIOS EXECUÇÃO AÇÕES VIGILÂNCIA SANITÁRIA",
+   "valor": 77782.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO AOS ESTADOS, DISTRITO FEDERAL E MUNICÍPIOS PARA A VIGILÂNCIA EM SAÚDE - DESPESAS DIVERSAS",
+   "valor": 639561.33,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO DA APS - ATENCAO A SAUDE BUCAL",
+   "valor": 406150.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO DA APS - ATENCAO A SAUDE BUCAL",
+   "valor": 141881.05,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO DA APS - COMPONENTE PER CAPITA DE BASE POPULACIONAL",
+   "valor": 745364.43,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO DA APS - EQUIPES DE SAÚDE DA FAMÍLIA/ESF E EQUIPES DE ATENÇÃO PRIMÁRIA/EAP",
+   "valor": 4823350.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
+   "valor": 15786.25,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
+   "valor": 81030.97,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde SAMU 192",
+   "valor": 430430.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde TRANSFERÊNCIA AOS ENTES FEDERATIVOS PARA O PAGAMENTO DOS VENCIMENTOS DOS AGENTES DE COMBATE ÀS ENDEMIAS",
+   "valor": 126113.8,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde TRANSFERÊNCIA AOS ENTES FEDERATIVOS PARA O PAGAMENTO DOS VENCIMENTOS DOS AGENTES DE COMBATE ÀS ENDEMIAS",
+   "valor": 126113.8,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde TRANSFERÊNCIA AOS ENTES FEDERATIVOS PARA O PAGAMENTO DOS VENCIMENTOS DOS AGENTES DE COMBATE ÀS ENDEMIAS",
+   "valor": 2396162.2,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde TRANSFERÊNCIA AOS ENTES FEDERATIVOS PARA O PAGAMENTO DOS VENCIMENTOS DOS AGENTES DE COMBATE ÀS ENDEMIAS",
+   "valor": 2396162.2,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -59274,12 +59436,12 @@
    "titulo": "Cota-parte do IPI-exportação de 2026",
    "referencia": "2026-01 a 2026-10; o Estado publica o líquido da retenção do FUNDEB, dividido por 0,8",
    "norma": "CF, arts. 158, III e IV, e 162",
-   "selo": "azul",
-   "divergencia": true,
+   "selo": "verde",
+   "divergencia": false,
    "vias": [
     {
      "fonte": "Estado de Goiás (Secretaria da Economia)",
-     "valor": 6561663.69
+     "valor": 6498979.49
     },
     {
      "fonte": "Matriz de saldos contábeis (o que o Município registrou)",
@@ -64698,16 +64860,6 @@
    "valor": 60820043.26,
    "limite": 0.0,
    "orgao": "Fundo Municipal de Saúde"
-  },
-  {
-   "tipo": "contratada_sancionada",
-   "chave": "00001727000193-2-000021/2024-CEIS-382430",
-   "mes": "2025-01",
-   "descricao": "o contrato 00001727000193-2-000021/2024 (Aquisição de equipamentos fotográficos, lote 02, nas condições estabelecidas no Termo de Referência, constante no Edital), de R$ 996,00, com ELETRO NOW COMERCIO DE ELETRONICOS LTDA (CNPJ 36395041000171), vigente de 31/12/2024 a 30/12/2025, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de…",
-   "gravidade": "media",
-   "valor": 996.0,
-   "limite": 0.0,
-   "orgao": "GOIANIA CAMARA MUNICIPAL DE GOIANIA"
   },
   {
    "tipo": "decisao_controle",
@@ -70421,36 +70573,6 @@
   },
   {
    "tipo": "contratada_sancionada",
-   "chave": "17497764000137-2-000039/2025-CEIS-407077",
-   "mes": "2025-10",
-   "descricao": "o contrato 17497764000137-2-000039/2025 (INTERRUPTOR BIPOLAR 10A, 250V, CONJUNTO MONTADO PARA EMBUTIR 4\" X 2\" (PLACA + SUPORTE + MODULO), CORES BRANCO, CINZA OU ), de R$ 624,00, com RENNOVA COMERCIAL LTDA (CNPJ 04597880000186), vigente de 23/10/2025 a 23/10/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por UNIVERSIDADE FEDERAL DE GOIAS (FEDERAL/G…",
-   "gravidade": "media",
-   "valor": 624.0,
-   "limite": 0.0,
-   "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA"
-  },
-  {
-   "tipo": "contratada_sancionada",
-   "chave": "17497764000137-2-000039/2025-CEIS-407087",
-   "mes": "2025-10",
-   "descricao": "o contrato 17497764000137-2-000039/2025 (INTERRUPTOR BIPOLAR 10A, 250V, CONJUNTO MONTADO PARA EMBUTIR 4\" X 2\" (PLACA + SUPORTE + MODULO), CORES BRANCO, CINZA OU ), de R$ 624,00, com RENNOVA COMERCIAL LTDA (CNPJ 04597880000186), vigente de 23/10/2025 a 23/10/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por UNIVERSIDADE FEDERAL DE GOIAS (FEDERAL/G…",
-   "gravidade": "media",
-   "valor": 624.0,
-   "limite": 0.0,
-   "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA"
-  },
-  {
-   "tipo": "contratada_sancionada",
-   "chave": "17497764000137-2-000039/2025-CEIS-407090",
-   "mes": "2025-10",
-   "descricao": "o contrato 17497764000137-2-000039/2025 (INTERRUPTOR BIPOLAR 10A, 250V, CONJUNTO MONTADO PARA EMBUTIR 4\" X 2\" (PLACA + SUPORTE + MODULO), CORES BRANCO, CINZA OU ), de R$ 624,00, com RENNOVA COMERCIAL LTDA (CNPJ 04597880000186), vigente de 23/10/2025 a 23/10/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por UNIVERSIDADE FEDERAL DE GOIAS (FEDERAL/G…",
-   "gravidade": "media",
-   "valor": 624.0,
-   "limite": 0.0,
-   "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA"
-  },
-  {
-   "tipo": "contratada_sancionada",
    "chave": "17497764000137-2-000042/2025-CEIS-362982",
    "mes": "2025-10",
    "descricao": "o contrato 17497764000137-2-000042/2025 (DISJUNTOR TIPO DIN/IEC, TRIPOLAR, CORRENTE NOMINAL 50 A, TENSÃO 240/415VCA, TERMOPLÁSTICO. ), de R$ 1.300,80, com GCM COMERCIAL LTDA (CNPJ 43471316000174), vigente de 23/10/2025 a 23/10/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por PREFEITURA MUNICIPAL DE TERRA RICA - PR (MUNICIPAL/PR), vigente de 02/0…",
@@ -70564,16 +70686,6 @@
    "chave": "17577524000142-2-000013/2025-CEIS-363669",
    "mes": "2025-10",
    "descricao": "o contrato 17577524000142-2-000013/2025 (Aquisição de material elétrico para execução de serviço de manutenção corretiva e preventiva nas instalações elétricas d), de R$ 7.085,00, com 57.842.708 MARIELE BEZERRA MARTINS (CNPJ 57842708000107), vigente de 28/10/2025 a 28/10/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por ESP-SECRETARIA ADMINISTRAC…",
-   "gravidade": "media",
-   "valor": 7085.0,
-   "limite": 0.0,
-   "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO"
-  },
-  {
-   "tipo": "contratada_sancionada",
-   "chave": "17577524000142-2-000013/2025-CEIS-371350",
-   "mes": "2025-10",
-   "descricao": "o contrato 17577524000142-2-000013/2025 (Aquisição de material elétrico para execução de serviço de manutenção corretiva e preventiva nas instalações elétricas d), de R$ 7.085,00, com 57.842.708 MARIELE BEZERRA MARTINS (CNPJ 57842708000107), vigente de 28/10/2025 a 28/10/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por UNIVERSIDADE FEDERAL DE MI…",
    "gravidade": "media",
    "valor": 7085.0,
    "limite": 0.0,
@@ -70804,16 +70916,6 @@
    "chave": "25141524000123-2-000080/2025-CEIS-363669",
    "mes": "2025-10",
    "descricao": "o contrato 25141524000123-2-000080/2025 (Aquisição de Materiais de Pintura e Elétrico, por meio da modalidade DISPENSA ELETRÔNICA DE LICITAÇÃO com fulcro no Arti), de R$ 5.280,00, com 57.842.708 MARIELE BEZERRA MARTINS (CNPJ 57842708000107), vigente de 21/10/2025 a 20/10/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por ESP-SECRETARIA ADMINISTRAC…",
-   "gravidade": "media",
-   "valor": 5280.0,
-   "limite": 0.0,
-   "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
-  },
-  {
-   "tipo": "contratada_sancionada",
-   "chave": "25141524000123-2-000080/2025-CEIS-371350",
-   "mes": "2025-10",
-   "descricao": "o contrato 25141524000123-2-000080/2025 (Aquisição de Materiais de Pintura e Elétrico, por meio da modalidade DISPENSA ELETRÔNICA DE LICITAÇÃO com fulcro no Arti), de R$ 5.280,00, com 57.842.708 MARIELE BEZERRA MARTINS (CNPJ 57842708000107), vigente de 21/10/2025 a 20/10/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por UNIVERSIDADE FEDERAL DE MI…",
    "gravidade": "media",
    "valor": 5280.0,
    "limite": 0.0,
@@ -71111,16 +71213,6 @@
   },
   {
    "tipo": "contratada_sancionada",
-   "chave": "00001727000193-2-000051/2025-CEIS-383177",
-   "mes": "2025-11",
-   "descricao": "o contrato 00001727000193-2-000051/2025 (Contratação de serviço de seguro para a frota de veículos automotores pertencentes à Câmara Municipal de Goiânia, de aco), de R$ 17.305,04, com SEGUROS SURA S.A. (CNPJ 33065699000127), vigente de 27/11/2025 a 26/11/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por SECRETARIA MUNICIPAL DE SAUDE DE CARUARU -…",
-   "gravidade": "media",
-   "valor": 17305.04,
-   "limite": 0.0,
-   "orgao": "GOIANIA CAMARA MUNICIPAL DE GOIANIA"
-  },
-  {
-   "tipo": "contratada_sancionada",
    "chave": "25141524000123-2-000088/2025-CEIS-367169",
    "mes": "2025-11",
    "descricao": "o contrato 25141524000123-2-000088/2025 (Aquisição de brinquedos, jogos pedagógicos, mobiliários e eletrodomésticos, a fim de atender às necessidades das unidade), de R$ 13.950,48, com GO VENDAS ELETRONICAS LTDA (CNPJ 36521392000181), vigente de 05/11/2025 a 05/11/2025, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de Lajedo (P…",
@@ -71403,7 +71495,7 @@
    "tipo": "contratada_sancionada",
    "chave": "17577524000142-2-000022/2025-CEIS-381812",
    "mes": "2025-12",
-   "descricao": "o contrato 17577524000142-2-000022/2025 (A contratação de empresa especializada na prestação de serviços continuados de gerenciamento e controle de fornecimento ), de R$ 60.758.342,26, com NEO CONSULTORIA E ADMINISTRACAO DE BENEFICIOS LTDA (CNPJ 25165749000110), vigente de 18/12/2025 a 18/12/2027, cruza a sanção do CEIS \"Suspensão\" aplicada por Empresa Brasileira de Correios e Telégrafos (FEDERAL…",
+   "descricao": "o contrato 17577524000142-2-000022/2025 (A contratação de empresa especializada na prestação de serviços continuados de gerenciamento e controle de fornecimento ), de R$ 60.758.342,26, com NEO CONSULTORIA E ADMINISTRACAO DE BENEFICIOS LTDA (CNPJ 25165749000110), vigente de 18/12/2025 a 18/12/2027, cruza a sanção do CEIS \"Suspensão\" aplicada por Empresa Brasileira de Correios e Telégrafos - DF (FE…",
    "gravidade": "media",
    "valor": 60758342.26,
    "limite": 0.0,
@@ -73621,16 +73713,6 @@
   },
   {
    "tipo": "contratada_sancionada",
-   "chave": "40489303000134-2-000002/2026-CEIS-406287",
-   "mes": "2026-05",
-   "descricao": "o contrato 40489303000134-2-000002/2026 (A contratação é imprescindível para a modernização e aprimoramento da gestão e segurança do acesso aos dois importantes ), de R$ 30.600,00, com QUANTICA DISTRIBUIDORA E SOLUCOES EM TECNOLOGIA LTDA (CNPJ 10939454000186), vigente de 12/03/2026 a 11/03/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por TRIBUNA…",
-   "gravidade": "media",
-   "valor": 30600.0,
-   "limite": 0.0,
-   "orgao": "ESCRITORIO DE PRIORIDADES ESTRATEGICAS"
-  },
-  {
-   "tipo": "contratada_sancionada",
    "chave": "40489303000134-2-000004/2026-CEIS-385614",
    "mes": "2026-05",
    "descricao": "o contrato 40489303000134-2-000004/2026 (A aquisição de Mine Trator (Tratorito) com Roçadeira Frontal, Cortadores de Grama e insumos de manutenção (Óleo, Fio de ), de R$ 56.511,77, com FM PECAS E MAQUINAS LTDA (CNPJ 14233242000130), vigente de 09/04/2026 a 08/04/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de Santa Cruz…",
@@ -74048,16 +74130,6 @@
    "valor": 3073.5,
    "limite": 0.0,
    "orgao": "AGENCIA MUNICIPAL DE MEIO AMBIENTE - AMMA"
-  },
-  {
-   "tipo": "contratada_sancionada",
-   "chave": "17497764000137-2-000005/2026-CEIS-408237",
-   "mes": "2026-06",
-   "descricao": "o contrato 17497764000137-2-000005/2026 (Bombas submersa para poços tubulares profundos diâmetro de 4 polegadas, elétrica, trifásica, potência 1,97 HP, 20 estági), de R$ 17.999,94, com EDINEIDE DE F. VASQUES BRITO COMERCIO E SERVICOS (CNPJ 31261184000177), vigente de 29/06/2026 a 29/06/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por JUSTICA FED…",
-   "gravidade": "media",
-   "valor": 17999.94,
-   "limite": 0.0,
-   "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA"
   },
   {
    "tipo": "contratada_sancionada",
@@ -74743,19 +74815,9 @@
    "tipo": "contratada_sancionada",
    "chave": "01414440000158-2-000017/2026-CEIS-389085",
    "mes": "2026-07",
-   "descricao": "o contrato 01414440000158-2-000017/2026 (Aquisição de ferramentas manuais e elétricas, materiais de manutenção predial, elétrica, hidráulica e rede lógica, desti), de R$ 1.048,05, com ROSA CAFE IMPORTS LTDA (CNPJ 51053659000147), vigente de 08/08/2026 a 31/12/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por ESP-ESTADO DE SÃO PAULO (ESTADUAL/SP),…",
+   "descricao": "o contrato 01414440000158-2-000017/2026 (Aquisição de ferramentas manuais e elétricas, materiais de manutenção predial, elétrica, hidráulica e rede lógica, desti), de R$ 1.048,05, com ROSA CAFE IMPORTS LTDA (CNPJ 51053659000147), vigente de 08/08/2026 a 31/12/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por MSP-CÂMARA MUNICIPAL DE ITUPEVA (MUNIC…",
    "gravidade": "media",
    "valor": 1048.05,
-   "limite": 0.0,
-   "orgao": "PROCURADORIA GERAL DO MUNICIPIO"
-  },
-  {
-   "tipo": "contratada_sancionada",
-   "chave": "01414440000158-2-000018/2026-CEIS-402099",
-   "mes": "2026-07",
-   "descricao": "o contrato 01414440000158-2-000018/2026 (Aquisição de ferramentas manuais e elétricas, materiais de manutenção predial, elétrica, hidráulica e rede lógica, desti), de R$ 276,40, com MARCELO SOUSA GONCALVES (CNPJ 44883034000147), vigente de 08/07/2026 a 31/12/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO DO EXERCITO (FEDERAL/RS), vigen…",
-   "gravidade": "media",
-   "valor": 276.4,
    "limite": 0.0,
    "orgao": "PROCURADORIA GERAL DO MUNICIPIO"
   },
@@ -74784,16 +74846,6 @@
    "chave": "04973965000111-2-000024/2026-CEIS-402456",
    "mes": "2026-07",
    "descricao": "o contrato 04973965000111-2-000024/2026 (O objeto consiste na aquisição de equipamentos audiovisuais profissionais destinados à Assessoria de Comunicação (ASSCOM), de R$ 3.050,00, com KASA KOMPLETA COMERCIO E SERVICOS LTDA (CNPJ 04932770000123), vigente de 14/07/2026 a 13/07/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por PREFEITURA MUNICIPAL D…",
-   "gravidade": "media",
-   "valor": 3050.0,
-   "limite": 0.0,
-   "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO"
-  },
-  {
-   "tipo": "contratada_sancionada",
-   "chave": "04973965000111-2-000024/2026-CEIS-402665",
-   "mes": "2026-07",
-   "descricao": "o contrato 04973965000111-2-000024/2026 (O objeto consiste na aquisição de equipamentos audiovisuais profissionais destinados à Assessoria de Comunicação (ASSCOM), de R$ 3.050,00, com KASA KOMPLETA COMERCIO E SERVICOS LTDA (CNPJ 04932770000123), vigente de 14/07/2026 a 13/07/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Governo do Estado do R…",
    "gravidade": "media",
    "valor": 3050.0,
    "limite": 0.0,
@@ -74861,6 +74913,16 @@
   },
   {
    "tipo": "contratada_sancionada",
+   "chave": "25141524000123-2-000094/2026-CEIS-412561",
+   "mes": "2026-07",
+   "descricao": "o contrato 25141524000123-2-000094/2026 (Contratação de empresa especializada na prestação de serviços gráficos e de comunicação visual, a fim de atender às dema), de R$ 313.087,40, com LIDER BANDEIRAS E UNIFORMES LTDA (CNPJ 50615423000194), vigente de 08/07/2026 a 08/07/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de Pi…",
+   "gravidade": "media",
+   "valor": 313087.4,
+   "limite": 0.0,
+   "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
+  },
+  {
+   "tipo": "contratada_sancionada",
    "chave": "25141524000123-2-000098/2026-CEIS-402271",
    "mes": "2026-07",
    "descricao": "o contrato 25141524000123-2-000098/2026 (CONTRATAÇÃO EM CARÁTER EMERGENCIAL com fundamento no art. 75, inciso VIII da Lei Federal nº 14.133/2021, para aquisição ), de R$ 106.859,00, com IMEDIATA DISTRIBUIDORA DE PRODUTOS PARA A SAUDE LTDA (CNPJ 36590911000163), vigente de 03/07/2026 a 03/01/2027, cruza a sanção do CEIS \"Suspensão\" aplicada por GRUPO HOSPITALAR CONCEICAO (FEDERAL/-), vigente de 15…",
@@ -74891,29 +74953,9 @@
   },
   {
    "tipo": "contratada_sancionada",
-   "chave": "25141524000123-2-000099/2026-CEIS-404451",
-   "mes": "2026-07",
-   "descricao": "o contrato 25141524000123-2-000099/2026 (CONTRATAÇÃO EM CARÁTER EMERGENCIAL com fundamento no art. 75, inciso VIII da Lei Federal nº 14.133/2021, para aquisição ), de R$ 102.422,00, com G.O MEDICAL LTDA (CNPJ 56795674000184), vigente de 03/07/2026 a 03/01/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO DO EXERCITO (FEDERAL/RJ), vigente…",
-   "gravidade": "media",
-   "valor": 102422.0,
-   "limite": 0.0,
-   "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
-  },
-  {
-   "tipo": "contratada_sancionada",
    "chave": "25141524000123-2-000109/2026-CEIS-404178",
    "mes": "2026-07",
    "descricao": "o contrato 25141524000123-2-000109/2026 ( 5° Pedido “Filho” para aquisição de medicamentos, homologados no Pregão Eletrônico n° 90001/2025, Processo SEI nº 25.29), de R$ 19.767,00, com G.O MEDICAL LTDA (CNPJ 56795674000184), vigente de 10/07/2026 a 10/10/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de Chapadão do Céu (GO…",
-   "gravidade": "media",
-   "valor": 19767.0,
-   "limite": 0.0,
-   "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
-  },
-  {
-   "tipo": "contratada_sancionada",
-   "chave": "25141524000123-2-000109/2026-CEIS-404451",
-   "mes": "2026-07",
-   "descricao": "o contrato 25141524000123-2-000109/2026 ( 5° Pedido “Filho” para aquisição de medicamentos, homologados no Pregão Eletrônico n° 90001/2025, Processo SEI nº 25.29), de R$ 19.767,00, com G.O MEDICAL LTDA (CNPJ 56795674000184), vigente de 10/07/2026 a 10/10/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO DO EXERCITO (FEDERAL/RJ), vigente d…",
    "gravidade": "media",
    "valor": 19767.0,
    "limite": 0.0,
@@ -76691,6 +76733,26 @@
   },
   {
    "tipo": "contratada_sancionada",
+   "chave": "04973965000111-2-000056/2026-CEIS-412890",
+   "mes": "2026-09",
+   "descricao": "o contrato 04973965000111-2-000056/2026 (Contratação de empresa para aquisição de equipamentos de refrigeração e cozinha - climatizadores, com o intuito de conte), de R$ 66.300,00, com UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (CNPJ 43881723000150), vigente de 08/09/2026 a 08/09/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO D…",
+   "gravidade": "media",
+   "valor": 66300.0,
+   "limite": 0.0,
+   "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO"
+  },
+  {
+   "tipo": "contratada_sancionada",
+   "chave": "04973965000111-2-000057/2026-CEIS-412610",
+   "mes": "2026-09",
+   "descricao": "o contrato 04973965000111-2-000057/2026 (Contratação de empresa para fornecimento de equipamentos audiovisuais, com o intuito de contemplar as demandas do Progra), de R$ 5.776,60, com UPA CONSTRUCOES E REFORMAS LTDA (CNPJ 32303542000120), vigente de 09/09/2026 a 09/09/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por MINISTERIO PUBLICO DA UNIAO (…",
+   "gravidade": "media",
+   "valor": 5776.6,
+   "limite": 0.0,
+   "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO"
+  },
+  {
+   "tipo": "contratada_sancionada",
    "chave": "04973965000111-2-000059/2026-CEIS-377740",
    "mes": "2026-09",
    "descricao": "o contrato 04973965000111-2-000059/2026 (Contratação de empresa para o fornecimento de brindes personalizados destinados aos profissionais da Educação da Rede Mu), de R$ 22.320,00, com ROGER ANDRE BRAUN (CNPJ 29253577000197), vigente de 15/09/2026 a 14/09/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por CAMARA MUNICIPAL DE PIRACICABA - SP (MUNIC…",
@@ -76731,9 +76793,9 @@
   },
   {
    "tipo": "contratada_sancionada",
-   "chave": "04973965000111-2-000059/2026-CEIS-404419",
+   "chave": "04973965000111-2-000059/2026-CEIS-407050",
    "mes": "2026-09",
-   "descricao": "o contrato 04973965000111-2-000059/2026 (Contratação de empresa para o fornecimento de brindes personalizados destinados aos profissionais da Educação da Rede Mu), de R$ 22.320,00, com ROGER ANDRE BRAUN (CNPJ 29253577000197), vigente de 15/09/2026 a 14/09/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO DO EXERCITO (FEDERAL/RO), vigente…",
+   "descricao": "o contrato 04973965000111-2-000059/2026 (Contratação de empresa para o fornecimento de brindes personalizados destinados aos profissionais da Educação da Rede Mu), de R$ 22.320,00, com ROGER ANDRE BRAUN (CNPJ 29253577000197), vigente de 15/09/2026 a 14/09/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de Maripá (PR) (MUNIC…",
    "gravidade": "media",
    "valor": 22320.0,
    "limite": 0.0,
@@ -76741,9 +76803,9 @@
   },
   {
    "tipo": "contratada_sancionada",
-   "chave": "04973965000111-2-000059/2026-CEIS-407050",
+   "chave": "04973965000111-2-000059/2026-CEIS-412328",
    "mes": "2026-09",
-   "descricao": "o contrato 04973965000111-2-000059/2026 (Contratação de empresa para o fornecimento de brindes personalizados destinados aos profissionais da Educação da Rede Mu), de R$ 22.320,00, com ROGER ANDRE BRAUN (CNPJ 29253577000197), vigente de 15/09/2026 a 14/09/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de Maripá (PR) (MUNIC…",
+   "descricao": "o contrato 04973965000111-2-000059/2026 (Contratação de empresa para o fornecimento de brindes personalizados destinados aos profissionais da Educação da Rede Mu), de R$ 22.320,00, com ROGER ANDRE BRAUN (CNPJ 29253577000197), vigente de 15/09/2026 a 14/09/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO DO EXERCITO (FEDERAL/RS), vigente…",
    "gravidade": "media",
    "valor": 22320.0,
    "limite": 0.0,
@@ -76861,19 +76923,19 @@
   },
   {
    "tipo": "contratada_sancionada",
-   "chave": "17577524000142-2-000061/2026-CEIS-401455",
+   "chave": "17577524000142-2-000049/2026-CEIS-412890",
    "mes": "2026-09",
-   "descricao": "o contrato 17577524000142-2-000061/2026 (Item 71 - Cadeado Simples, corpo em latão macico, com largura de 50 mm e altura de aproximadamente 40 mm, haste cementad), de R$ 1.320,00, com VARGAS COMERCIO DE FERRAMENTAS LTDA (CNPJ 07514710000189), vigente de 27/08/2026 a 09/04/2027, cruza a sanção do CEIS \"Suspensão\" aplicada por EDF-SECRETARIA DE ADMINISTRAÇÃO PENITENCIÁRIA (ESTADUAL/DF), vigente de…",
+   "descricao": "o contrato 17577524000142-2-000049/2026 ( Contratação de empresa para fornecimento de materiais de construção, conforme condições e especificações estabelecidas ), de R$ 31.292,16, com UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (CNPJ 43881723000150), vigente de 08/09/2026 a 08/09/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO D…",
    "gravidade": "media",
-   "valor": 1320.0,
+   "valor": 31292.16,
    "limite": 0.0,
    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO"
   },
   {
    "tipo": "contratada_sancionada",
-   "chave": "17577524000142-2-000061/2026-CEIS-407075",
+   "chave": "17577524000142-2-000061/2026-CEIS-401455",
    "mes": "2026-09",
-   "descricao": "o contrato 17577524000142-2-000061/2026 (Item 71 - Cadeado Simples, corpo em latão macico, com largura de 50 mm e altura de aproximadamente 40 mm, haste cementad), de R$ 1.320,00, com VARGAS COMERCIO DE FERRAMENTAS LTDA (CNPJ 07514710000189), vigente de 27/08/2026 a 09/04/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por UNIVERSIDADE FEDERAL DE G…",
+   "descricao": "o contrato 17577524000142-2-000061/2026 (Item 71 - Cadeado Simples, corpo em latão macico, com largura de 50 mm e altura de aproximadamente 40 mm, haste cementad), de R$ 1.320,00, com VARGAS COMERCIO DE FERRAMENTAS LTDA (CNPJ 07514710000189), vigente de 27/08/2026 a 09/04/2027, cruza a sanção do CEIS \"Suspensão\" aplicada por EDF-SECRETARIA DE ADMINISTRAÇÃO PENITENCIÁRIA (ESTADUAL/DF), vigente de…",
    "gravidade": "media",
    "valor": 1320.0,
    "limite": 0.0,
@@ -76906,6 +76968,16 @@
    "descricao": "o contrato 17577524000142-2-000082/2026 (FORNECIMENTO DE MATERIAL DE HIGIENE E LIMPEZA PARA ATENDEDEMANDAS DO GOIANIAPREV. ), de R$ 503,50, com ATLANTICO SOLUCOES E SERVICOS LTDA (CNPJ 54886990000136), vigente de 24/08/2026 a 24/09/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de Inhumas - GO (MUNICIPAL/GO), vigente de 24…",
    "gravidade": "media",
    "valor": 503.5,
+   "limite": 0.0,
+   "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO"
+  },
+  {
+   "tipo": "contratada_sancionada",
+   "chave": "17577524000142-2-000092/2026-CEIS-413087",
+   "mes": "2026-09",
+   "descricao": "o contrato 17577524000142-2-000092/2026 (Fornecimento de materiais de construção (Martelete), conforme condições e especificações estabelecidas neste instrumento), de R$ 2.186,16, com JR2 COMERCIO DE VARIEDADES LTDA (CNPJ 39236457000135), vigente de 16/09/2026 a 17/09/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por MINISTERIO DA EDUCACAO (FEDER…",
+   "gravidade": "media",
+   "valor": 2186.16,
    "limite": 0.0,
    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO"
   },
@@ -78071,6 +78143,16 @@
   },
   {
    "tipo": "contratada_sancionada",
+   "chave": "01393989000103-2-000034/2026-CEIS-412781",
+   "mes": "2026-10",
+   "descricao": "o contrato 01393989000103-2-000034/2026 (Aquisição de jogos de lençol, compostos por lençol e fronha, e travesseiros, destinados à composição e à reposição do en), de R$ 55.750,50, com GUERRA COMERCIO E SERVICOS LTDA (CNPJ 58600411000106), vigente de 22/10/2026 a 22/01/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por ESP-SECRETARIA ADMINISTRACAO…",
+   "gravidade": "media",
+   "valor": 55750.5,
+   "limite": 0.0,
+   "orgao": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL-FMAS"
+  },
+  {
+   "tipo": "contratada_sancionada",
    "chave": "08931821000153-2-000029/2026-CEIS-377962",
    "mes": "2026-10",
    "descricao": "o contrato 08931821000153-2-000029/2026 ( A presente Ata tem por objeto O REGISTRO DE PREÇOS de material de construção, conforme condições e especificações estab), de R$ 103.470,35, com UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (CNPJ 43881723000150), vigente de 21/10/2026 a 21/04/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO…",
@@ -78111,6 +78193,16 @@
   },
   {
    "tipo": "contratada_sancionada",
+   "chave": "08931821000153-2-000029/2026-CEIS-412890",
+   "mes": "2026-10",
+   "descricao": "o contrato 08931821000153-2-000029/2026 ( A presente Ata tem por objeto O REGISTRO DE PREÇOS de material de construção, conforme condições e especificações estab), de R$ 103.470,35, com UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (CNPJ 43881723000150), vigente de 21/10/2026 a 21/04/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO…",
+   "gravidade": "media",
+   "valor": 103470.35,
+   "limite": 0.0,
+   "orgao": "AGENCIA MUNICIPAL DE MEIO AMBIENTE - AMMA"
+  },
+  {
+   "tipo": "contratada_sancionada",
    "chave": "08932623000104-2-000005/2026-CEIS-385274",
    "mes": "2026-10",
    "descricao": "o contrato 08932623000104-2-000005/2026 (Contratação de empresa para o fornecimento de Cestas Básicas de Alimentos, com entrega sob demanda, pelo período de 12 (), de R$ 11.234.250,00, com PRIME DISTRIBUICAO LTDA (CNPJ 45071356000154), vigente de 29/01/2026 a 29/01/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de Goianira…",
@@ -78141,16 +78233,6 @@
   },
   {
    "tipo": "contratada_sancionada",
-   "chave": "25141524000123-2-001006/2026-CEIS-302963",
-   "mes": "2026-10",
-   "descricao": "o contrato 25141524000123-2-001006/2026 (Aquisição de equipamentos e mobiliário, na modalidade PREGÃO ELETRÔNICO, com entrega em PARCELA ÚNICA, a fim de atender ), de R$ 26.915,79, com CASA MIX LTDA (CNPJ 37429301000145), vigente de 17/09/2026 a 17/09/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por SERVIÇO AUT.DE ÁGUA ESG.DE VARGEM GRANDE SUL (…",
-   "gravidade": "media",
-   "valor": 26915.79,
-   "limite": 0.0,
-   "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
-  },
-  {
-   "tipo": "contratada_sancionada",
    "chave": "25141524000123-2-001007/2026-CEIS-367169",
    "mes": "2026-10",
    "descricao": "o contrato 25141524000123-2-001007/2026 (Aquisição de equipamentos e mobiliário, na modalidade PREGÃO ELETRÔNICO, com entrega em PARCELA ÚNICA, a fim de atender ), de R$ 545,73, com GO VENDAS ELETRONICAS LTDA (CNPJ 36521392000262), vigente de 21/09/2026 a 21/09/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de Lajedo (PE)…",
@@ -78168,16 +78250,6 @@
    "valor": 545.73,
    "limite": 0.0,
    "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
-  },
-  {
-   "tipo": "cota_estadual_divergencia",
-   "chave": "IPI-2026",
-   "mes": "2026-10",
-   "descricao": "IPI-exportação de 2026-01 a 2026-10; o Estado publica o líquido da retenção do FUNDEB, dividido por 0,8: o Estado declara R$ 6.561.663,69 e o Município registrou R$ 6.498.979,41 (diferença R$ 62.684,28). 2026-08: Estado R$ 749.584,21, Município R$ 686.900,05 (diferença R$ 62.684,16).",
-   "gravidade": "alta",
-   "valor": 62684.28,
-   "limite": 0.0,
-   "orgao": "Secretaria Municipal de Finanças"
   },
   {
    "tipo": "cota_estadual_divergencia",
