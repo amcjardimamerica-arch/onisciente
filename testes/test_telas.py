@@ -36,7 +36,7 @@ precisa_node = pytest.mark.skipif(NODE is None, reason="Node não está instalad
 FMAS = "01393989000103"
 OUTRO = "00000000000191"
 SHA_MSC = hashlib.sha256(b"matriz de janeiro").hexdigest()
-PAGINAS = ("index", "origem", "leis", "trilha", "secretarias", "pisos", "pessoal", "precos", "empresas", "contas",  # decisão do usuário de 28/11/2026: sem a metáfora do rio
+PAGINAS = ("panorama", "origem", "leis", "trilha", "secretarias", "pisos", "pessoal", "precos", "empresas", "contas",  # decisão do usuário de 28/11/2026: sem a metáfora do rio
            "licitacao",  # 03/12/2026: a tela da licitação e da modalidade, pedida pela titular em 01/12/2026
            "grupos",  # 03/12/2026: a tela dos grupos empresariais e do parentesco, pedida pela titular em 28/11 e 01/12/2026
            "juceg",  # 03/12/2026: a etapa do cruzamento com a JUCEG e o CPF das empresas, pedida pela titular em 03/12/2026
@@ -225,17 +225,19 @@ def _desenhar(pagina: Path, *recortes: str) -> dict:
 # ---------------------------------------------------------------------------------------------
 
 def test_gera_as_treze_telas_com_seletores_e_regua(site):
+    # Decisão L-02 da titular (22/12/2026): a régua antiga (class="regua") deu lugar à trilha das abas do modelo
+    # (class="trilha" id="fluxo") e à faixa da aba; os seletores, os dados e as ligações entre telas continuam.
     for p in PAGINAS:
         html = (site / f"{p}.html").read_text(encoding="utf-8")
         for ident in ('id="sel-alvo"', 'id="sel-periodo"', 'id="sel-secretaria"', 'id="bt-apresentar"',
-                      'class="regua"', 'id="d-comum"', 'id="d-fontes"', 'id="d-tela"', 'id="d-indice"'):
+                      'class="trilha" id="fluxo"', 'id="faixa-aba"', 'id="d-comum"', 'id="d-fontes"', 'id="d-tela"', 'id="d-indice"'):
             assert ident in html, (p, ident)
         for outra in PAGINAS:
             assert f'href="{outra}.html"' in html, (p, outra)
         assert "—" not in html, f"travessão na página {p}"
     for estatico in ("app.css", "app.js", "escudo.webp"):
         assert (site / estatico).exists()
-    comum = _dados(site / "index.html")["d-comum"]
+    comum = _dados(site / "panorama.html")["d-comum"]
     assert comum["competencias"] == ["2026-01", "2026-02"] and comum["padrao"] == "2026-02"
     ids = {s["id"]: s for s in comum["secretarias"]}
     assert ids[FMAS]["pasta"] is True and ids[OUTRO]["funcao"] == "10"
@@ -454,7 +456,7 @@ def test_seletores_de_periodo_e_secretaria_recortam_as_telas(site):
     r = _js("""
       return { tudo: L.contar(D.indice, '2026-02', ''), pasta: L.contar(D.indice, '2026-02', '%s'),
                jan: L.contar(D.indice, '2026-01', '') };
-    """ % FMAS, {"indice": _dados(site / "index.html")["d-indice"]})
+    """ % FMAS, {"indice": _dados(site / "panorama.html")["d-indice"]})
     assert r["tudo"]["pessoal"]["n"] == 1 and r["tudo"]["cosip"]["n"] == 1
     assert "cosip" not in r["pasta"] and r["pasta"]["pessoal"]["critica"] == 1
     assert "pessoal" not in r["jan"]
@@ -835,13 +837,13 @@ def _etapas_da_inicial(tela: str) -> dict[str, dict]:
 
 @precisa_node
 def test_inicio_tem_o_diagrama_das_etapas_e_toda_ficha_a_dois_cliques(site):
-    comum = _dados(site / "index.html")["d-comum"]
+    comum = _dados(site / "panorama.html")["d-comum"]
     ids = [e["id"] for e in comum["etapas"]]
     assert ids == ["origem", "orcamento", "contratacao", "liquidacao", "pagamento", "prestacao"]
     todas = {f["codigo"] for f in _dados(site / "indicios.html")["d-tela"]["fichas"]}
     for c, s in (("2026-02", ""), ("2026-02", FMAS), ("2026-01", "")):
         rec = f"{c}|{s}"
-        tela = _desenhar(site / "index.html", rec)[rec]["tela"]
+        tela = _desenhar(site / "panorama.html", rec)[rec]["tela"]
         etapas = _etapas_da_inicial(tela)
         assert list(etapas) == ids, rec                                  # as seis, na ordem do gasto
         sistema = re.search(r'<p class="etapa-sistema"><a href="([^"]+)">.*?<b>(\d+)</b>', tela, re.S)
@@ -896,7 +898,7 @@ def test_selos_e_fichas_usam_o_icone_da_condicao(site):
     for cor, icone in (("verde", "conforme"), ("cinza", "semdado"), ("indicio", "alerta"), ("roxo", "semdado")):
         for m in re.finditer(rf'<span class="selo {cor}">(<svg.*?</svg>)', origem):
             assert f'href="#i-{icone}"' in m.group(1), (cor, m.group(1))
-    inicio = _desenhar(site / "index.html", "2026-02|")["2026-02|"]["tela"]
+    inicio = _desenhar(site / "panorama.html", "2026-02|")["2026-02|"]["tela"]
     for cd, icone in (("conforme", "conforme"), ("alerta", "alerta"), ("sem_dado", "semdado")):
         assert re.search(rf'<svg class="ic cond {cd}[^"]*"[^>]*><use href="#i-{icone}"/>', inicio), cd
 
@@ -1067,31 +1069,48 @@ def test_icone_de_verificado_por_hash_e_proprio_e_igual_em_todas_as_paginas(site
 
 
 # ---------------------------------------------------------------------------------------------
-# O fluxo das etapas (pedido da titular de 03/12/2026): fluxograma sem rolagem lateral, em todas as telas,
-# cada etapa com o total de alertas, e as etapas de cruzamento com o CPF das empresas e com a JUCEG.
+# O fluxo das etapas (pedido da titular de 03/12/2026): em todas as telas, sem rolagem lateral, cada etapa com o
+# total de alertas, e o cruzamento com o CPF das empresas e com a JUCEG. Desde a decisão L-02 da titular
+# (22/12/2026, "Não quero o design antigo / Faça apenas com o novo"), o fluxo é a trilha das abas do modelo
+# Constelação e Mosaico: as seis etapas numeradas e as quatro ferramentas (o Cruzamento entre elas), cada aba com o
+# total do recorte, e a faixa com as telas de detalhe da aba. Revoga o desenho do fluxograma em cartões (.regua,
+# .fluxo-nos, .no, .trilho), não o que ele cumpria.
 # ---------------------------------------------------------------------------------------------
 
 def test_o_fluxo_das_etapas_esta_em_todas_as_telas_com_o_cruzamento(site):
     import re as _re
-    etapas = ["inicio", "origem", "orcamento", "contratacao", "cruzamento", "pagamento", "prestacao"]
+    abas = ["inicio", "origem", "orcamento", "contratacao", "liquidacao", "pagamento", "prestacao",
+            "cruzamento", "desconf", "secretarias", "normas"]
     for p in PAGINAS:
         html = (site / f"{p}.html").read_text(encoding="utf-8")
-        nos = _re.findall(r'<li class="no[^"]*" data-etapa="([a-z]+)"', html)
-        assert nos == etapas, (p, nos)
-        for e in etapas:
-            assert f'data-total="{e}"' in html, (p, e)
-        cruz = html.split('data-etapa="cruzamento"', 1)[1].split("</ul>", 1)[0]
-        assert 'href="grupos.html"' in cruz and 'href="juceg.html"' in cruz, p
-        assert 'id="trilho"' in html and 'class="fluxo-pe"' in html, p
-        assert html.count('aria-current="step"') == 2 or p in ("indicios", "secretarias", "leis", "sem_publicacao"), p  # as telas da Consulta ficam fora do fluxo
+        trilha = html.split('class="trilha" id="fluxo"', 1)[1].split("</nav>", 1)[0]
+        achadas = _re.findall(r'<a href="index.html#([a-z]+)" data-aba="\1"', trilha)
+        assert achadas == abas, (p, achadas)
+        for e in abas:
+            assert f'data-total="{e}"' in trilha, (p, e)
+        assert _re.findall(r'<span class="num">(\d)</span>', trilha) == list("123456"), p
+        cruz = trilha.split('data-aba="cruzamento"', 1)[1].split(">", 1)[0]
+        assert 'data-telas="grupos juceg"' in cruz, p
+        assert trilha.count('aria-current="step"') == 1, p                # a aba da tela, marcada
+        # os Dados sem Publicação, ao lado de Desconformidades, Secretarias e Normas (decisão L-01)
+        assert trilha.index('data-aba="normas"') < trilha.index('href="sem_publicacao.html" data-aba="sempub"'), p
+        faixa = html.split('id="faixa-aba"', 1)[1].split("</nav>", 1)[0]
+        assert f'href="{p}.html" data-pagina="{p}" aria-current="page"' in faixa, p
+        assert 'class="menu-telas"' in html and 'class="regua"' not in html and 'id="trilho"' not in html, p
 
 
 def test_o_fluxo_nao_tem_rolagem_lateral():
     css = (APP_JS.parent / "app.css").read_text(encoding="utf-8")
-    regras = [r for r in css.split("}") if any(k in r for k in (".regua", ".fluxo", ".no", ".trilho"))]
-    assert regras
+    regras = [r for r in css.split("}") if any(k in r for k in (".topo{", ".trilha{", ".trilha a{", ".faixa-aba{", ".telas-aba{"))]
+    assert len(regras) >= 5
     for r in regras:
         assert "overflow-x" not in r and "nowrap;overflow" not in r, r
+    for r in regras:
+        if ".trilha{" in r or ".faixa-aba{" in r or ".telas-aba{" in r or ".topo{" in r:
+            assert "flex-wrap:wrap" in r, r                              # quebra de linha, não rolagem
+    const = (APP_JS.parent / "constelacao" / "constelacao.css").read_text(encoding="utf-8")
+    trilha = const.split(".trilha{", 1)[1].split("}", 1)[0]
+    assert "flex-wrap:wrap" in trilha and "overflow-x" not in trilha
 
 
 def test_a_juceg_leva_so_a_empresa_e_o_motivo_nunca_o_nome_da_pessoa():

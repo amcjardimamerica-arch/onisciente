@@ -250,3 +250,46 @@ decisoes:
       - testes/test_folha_conferencias.py::test_jeton_da_jari_e_do_cadep_no_teto_todo_mes_e_acima_do_teto
       - testes/test_folha_conferencias.py::test_folha_real_de_2024_a_2026_conferida_com_os_nomes
       - testes/test_empresas.py::test_socio_servidor_pela_folha_por_servidor_com_o_nome
+
+  - id: L-02
+    data: "2026-12-22T21:02Z"
+    texto_do_usuario: >-
+      (21/12/2026, 18:55Z, com o arquivo do modelo "Onisciente - Constelacao e Mosaico.html") Use este modelo de
+      layout / Estude ele e faça implantar com todas configurações e informações apresentadas. / Quando selecionar
+      um orgão a apresentação em mosaico a direita deve aparesentar todos contratos daquele orgao por volume
+      financeiro. (22/12/2026, 21:01Z) Por qual motivo o onisciente não está com novo layout? (22/12/2026, 21:02Z)
+      Não quero o design antigo / Faça apenas com o novo / Veja as funcionalidades do antigo e implemente todas no
+      novo sistema
+    regra: >-
+      O painel do Onisciente tem um só desenho, o do modelo Constelação e Mosaico. A entrada do site (index.html) é
+      a Constelação e Mosaico; o endereço antigo constelacao.html leva a ela. Toda tela de detalhe usa o topo do
+      modelo (a marca, a trilha das abas com as seis etapas numeradas e as ferramentas, cada aba com o total de
+      alertas do recorte) e a faixa da aba (as telas de detalhe da aba e o recorte por alvo, período e secretaria),
+      sem rolagem lateral. Nenhuma função das telas antigas sai: cada uma fica numa aba do sistema novo, a um clique
+      pelo cabeçalho do mosaico ou pelo menu Telas. O panorama do mês, que era a entrada antiga, é a tela de detalhe
+      da aba Início (panorama.html). Banco, coletas e regras sobre os dados não mudam.
+    revoga:
+      - o_que: >-
+          O fluxograma das etapas em cartões no alto de todas as telas (.regua, .fluxo-nos, .no, .trilho e a
+          gaveta do celular), do pedido de 03/12/2026; o que ele cumpria (as etapas em todas as telas, o total de
+          cada uma, o cruzamento entre elas, sem rolagem lateral) passa para a trilha das abas.
+      - o_que: O topo branco antigo com a marca grande e o recorte ao lado.
+      - o_que: >-
+          A tela Início antiga como entrada do site, e a Constelação e Mosaico como mais uma tela no rodapé da
+          Consulta (ligação de 21/12/2026).
+    cumprida_em:
+      - onisciente/telas/pagina.py (ABAS, regua, menu_telas e a casca de cada tela)
+      - onisciente/telas/estatico/app.css (o topo, a trilha, a faixa da aba e o rodapé no desenho do modelo)
+      - onisciente/telas/estatico/app.js (o total de cada aba do recorte)
+      - onisciente/telas/constelacao.py e onisciente/telas/estatico/constelacao/ (a entrada, as telas de detalhe
+        de cada aba, a aba pelo endereço, o menu Telas, as consultas e o rastreio no Guia)
+      - onisciente/telas/dados.py (o panorama do mês como tela de detalhe da aba Início)
+    travas:
+      - testes/test_constelacao.py
+      - testes/test_telas.py
+    travas_detalhe:
+      - testes/test_constelacao.py::test_decisao_l02_registrada
+      - testes/test_constelacao.py::test_a_constelacao_e_a_entrada_e_toda_tela_leva_a_ela
+      - testes/test_telas.py::test_o_fluxo_das_etapas_esta_em_todas_as_telas_com_o_cruzamento
+      - testes/test_telas.py::test_o_fluxo_nao_tem_rolagem_lateral
+      - testes/test_telas.py::test_gera_as_treze_telas_com_seletores_e_regua

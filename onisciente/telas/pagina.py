@@ -121,62 +121,87 @@ def icone(nome: str, classe: str = "") -> str:
             f'focusable="false"><use href="#i-{nome}"/></svg>')
 
 
+# As abas do painel (o modelo de layout da titular de 21/12/2026; decisão L-02 de 22/12/2026: o painel só com o
+# desenho novo). São as mesmas da Constelação e Mosaico, que é a entrada (index.html): as seis etapas do gasto e as
+# quatro ferramentas. Cada aba leva às telas de detalhe dela, que trazem tudo o que as telas antigas mostravam.
+# (id da aba, nome, passo da etapa ou None, ícone, telas de detalhe)
+ABAS = (
+    ("inicio", "Início", None, "inicio", ("panorama",)),
+    ("origem", "Origem", 1, "origem", ("origem",)),
+    ("orcamento", "Orçamento", 2, "orcamento", ("pisos", "tempo")),
+    ("contratacao", "Contratação", 3, "contratacao", ("licitacao", "empresas", "precos")),
+    ("liquidacao", "Liquidação", 4, "liquidacao", ("trilha",)),
+    ("pagamento", "Pagamento", 5, "pagamento", ("trilha", "pessoal")),
+    ("prestacao", "Prestação", 6, "prestacao", ("contas", "transparencia")),
+    ("cruzamento", "Cruzamento", None, "cruzamento", ("grupos", "juceg")),
+    ("desconf", "Desconformidades", None, "alerta", ("indicios",)),
+    ("secretarias", "Secretarias", None, "secretarias", ("secretarias",)),
+    ("normas", "Normas", None, "normas", ("leis",)),
+    # A aba dos Dados sem Publicação fica ao lado de Desconformidades, Secretarias e Normas (decisão L-01 de
+    # 06/12/2026); ela não é uma lente da Constelação, e leva direto à tela dos pedidos e dos ofícios.
+    ("sempub", "Dados sem Publicação", None, "oficio", ("sem_publicacao",)),
+)
+NOME_LONGO = {"inicio": "Início", "origem": "Origem do dinheiro", "orcamento": "Orçamento",
+              "contratacao": "Contratação", "liquidacao": "Liquidação", "pagamento": "Pagamento",
+              "prestacao": "Prestação de contas", "cruzamento": "Cruzamento de dados",
+              "desconf": "Desconformidades", "secretarias": "Secretarias", "normas": "Normas",
+              "sempub": "Dados sem Publicação"}
+
+
+def aba_da_tela(pid: str) -> str:
+    """A aba de uma tela de detalhe (a primeira que a lista, na ordem do gasto)."""
+    return next((a[0] for a in ABAS if pid in a[4]), "inicio")
+
+
+def menu_telas(paginas: list[dict], atual: str = "") -> str:
+    """O menu Telas do topo: todas as telas de detalhe, por aba, a um clique (o que o fluxo antigo dava)."""
+    tit = {p["id"]: p["titulo"] for p in paginas}
+    vistas, blocos = set(), []
+    for aid, _n, _p, _i, telas in ABAS:
+        itens = []
+        for t in telas:
+            if t not in tit or (aid == "pagamento" and t == "trilha"):
+                continue
+            vistas.add(t)
+            itens.append(f'<a href="{t}.html" data-pagina="{t}"{" aria-current=\"page\"" if t == atual else ""}>'
+                         f'{escape(tit[t])}</a>')
+        if itens:
+            blocos.append(f'<div><b>{escape(NOME_LONGO[aid])}</b>{"".join(itens)}</div>')
+    resto = [p for p in paginas if p["id"] not in vistas]
+    if resto:
+        blocos.append('<div><b>Outras</b>' + "".join(f'<a href="{p["id"]}.html" data-pagina="{p["id"]}">'
+                                                    f'{escape(p["titulo"])}</a>' for p in resto) + '</div>')
+    return (f'<details class="menu-telas" id="menu-telas"><summary>Telas</summary>'
+            f'<nav aria-label="Todas as telas de detalhe">{"".join(blocos)}</nav></details>')
+
+
 def regua(paginas: list[dict], atual: str) -> str:
-    """O fluxo das etapas, em todas as telas: um fluxograma do gasto público, do dinheiro que entra às contas
-    prestadas, com o cruzamento de dados entre a contratação e o pagamento. Cada etapa é um cartão com o seu
-    ícone, o número do passo, o total de indícios do recorte (a cor diz a pior condição) e as telas dela; a
-    Consulta fica ao pé. Sem rolagem lateral: em tela larga as sete etapas cabem numa linha, em tela média
-    quebram em duas, no celular viram ladrilhos de ícone com as telas da etapa aberta logo abaixo. Ao rolar a
-    página, um trilho fino com os ícones e os totais fica preso no alto (app.js)."""
-    por_grupo: dict[str, list[dict]] = {}
-    for p in paginas:
-        por_grupo.setdefault(p["grupo"], []).append(p)
-    grupo_atual = next((p["grupo"] for p in paginas if p["id"] == atual), "")
-    nos, mini = [], []
-    for passo, (grupo, diz) in enumerate(FLUXO):
-        telas = por_grupo.get(grupo) or []
-        if not telas:
-            continue
-        etapa = _ICONE_DO_GRUPO[grupo]
-        e_atual = grupo == grupo_atual
-        primeira = telas[0]["id"]
-        itens = "".join(
-            f'<li><a href="{p["id"]}.html" data-pagina="{p["id"]}"'
-            f'{" aria-current=\"page\"" if p["id"] == atual else ""}>'
-            f'<span class="tela-nome">{escape(p["titulo"])}</span>'
-            f'<span class="cont" data-cont="{p["id"]}"></span></a></li>' for p in telas)
-        nos.append(
-            f'<li class="no{" atual" if e_atual else ""}" data-etapa="{etapa}"{" aria-current=\"step\"" if e_atual else ""}>'
-            f'<a class="no-cab" href="{primeira}.html" data-pagina="{primeira}" data-abre="{etapa}">'
-            f'<span class="no-topo">{icone(etapa, "no-ic")}'
-            + (f'<span class="no-passo" aria-hidden="true">{passo}</span>' if passo else "") +
-            f'<span class="no-total" data-total="{etapa}"></span></span>'
-            f'<span class="no-nome">{escape(grupo)}</span><span class="no-diz">{escape(diz)}</span></a>'
-            f'<ul class="no-telas">{itens}</ul></li>')
-        mini.append(
-            f'<li><a href="{primeira}.html" data-pagina="{primeira}" data-etapa="{etapa}"'
-            f'{" aria-current=\"step\"" if e_atual else ""} title="{escape(grupo)}">{icone(etapa)}'
-            f'<span class="sr">{escape(grupo)}</span><span class="no-total" data-total="{etapa}"></span></a></li>')
-    consulta = por_grupo.get("Consulta") or []
-    pe = "".join(
-        f'<a href="{p["id"]}.html" data-pagina="{p["id"]}"{" aria-current=\"page\"" if p["id"] == atual else ""}>'
-        f'{icone(_ICONE_DA_CONSULTA.get(p["id"], "consulta"))}<span class="tela-nome">{escape(p["titulo"])}</span>'
-        f'<span class="cont" data-cont="{p["id"]}"></span></a>' for p in consulta)
-    # 21/12/2026: a tela Constelação e Mosaico (modelo de layout da titular), a trilha inteira em dois painéis.
-    pe += (f'<a href="constelacao.html">{icone("consulta")}<span class="tela-nome">Constelação e Mosaico</span>'
-           f'<span class="cont"></span></a>')
-    legenda = ('<span class="legenda" aria-label="Legenda das cores">'
-               '<span><i class="l critica"></i>crítico</span><span><i class="l alerta"></i>alerta</span>'
-               '<span><i class="l ok"></i>conforme</span><span><i class="l semdado"></i>a confirmar</span></span>')
-    return (f'<nav class="regua" id="fluxo" aria-label="Fluxo da fiscalização: as etapas do gasto público e os '
-            f'cruzamentos de dados"><div class="wrap">'
-            f'<ol class="fluxo-nos">{"".join(nos)}</ol>'
-            f'<div class="fluxo-gaveta" id="fluxo-gaveta" aria-live="polite"></div>'
-            f'<div class="fluxo-pe"><span class="pe-rot">{icone("consulta")}Consulta</span>'
-            f'<span class="pe-links">{pe}</span>{legenda}</div></div></nav>'
-            f'<nav class="trilho" id="trilho" aria-label="Atalho das etapas" data-visivel="false">'
-            f'<div class="wrap"><ol>{"".join(mini)}</ol>'
-            f'<a class="trilho-mapa" href="#fluxo">{icone("consulta")}<span>Ver o fluxo</span></a></div></nav>')
+    """O topo de cada tela de detalhe, no desenho novo: a marca (que leva à Constelação e Mosaico), a trilha das
+    abas com o total de alertas do recorte em cada uma (app.js), o menu de todas as telas e, logo abaixo, a faixa
+    da aba com as telas de detalhe dela e o recorte."""
+    aba = aba_da_tela(atual)
+    tit = {p["id"]: p for p in paginas}
+    partes = []
+    for aid, nome, passo, _ic, telas in ABAS:
+        if aid == "cruzamento":
+            partes.append('<span class="sep" aria-hidden="true"></span>')
+        num = f'<span class="num">{passo}</span>' if passo else ""
+        corrente = ' aria-current="step"' if aid == aba else ""
+        destino = "sem_publicacao.html" if aid == "sempub" else f"index.html#{aid}"
+        partes.append(f'<a href="{destino}" data-aba="{aid}" data-telas="{" ".join(t for t in telas if t in tit)}"'
+                      f'{corrente} title="{escape(NOME_LONGO[aid])}">{num}{escape(nome)}'
+                      f'<span class="cnt" data-total="{aid}"></span></a>')
+        if aid == "inicio":
+            partes.append('<span class="sep" aria-hidden="true"></span>')
+        elif passo and passo < 6:
+            partes.append('<span class="seta" aria-hidden="true">›</span>')
+    _a, _n, _p, ic, telas = next(a for a in ABAS if a[0] == aba)
+    chips = "".join(
+        f'<a href="{t}.html" data-pagina="{t}"{" aria-current=\"page\"" if t == atual else ""}>'
+        f'<span class="tela-nome">{escape(tit[t]["titulo"])}</span><span class="cont" data-cont="{t}"></span></a>'
+        for t in telas if t in tit)
+    return (f'<nav class="trilha" id="fluxo" aria-label="Trilha do dinheiro e ferramentas">{"".join(partes)}</nav>'
+            f'{menu_telas(paginas, atual)}', aba, ic, chips)
 
 
 _ICONE_DA_CONSULTA = {"indicios": "alerta", "secretarias": "secretarias", "leis": "normas", "sem_publicacao": "oficio"}
@@ -185,7 +210,8 @@ _ICONE_DA_CONSULTA = {"indicios": "alerta", "secretarias": "secretarias", "leis"
 def html(pagina: dict, comum: dict, dados: dict, fontes: dict, indice: list, *, versao_estatico: str) -> str:
     """Uma página completa. ``pagina`` é a entrada de ``comum['paginas']``."""
     pid = pagina["id"]
-    titulo = f"{pagina['titulo']} · Onisciente" if pid != "index" else "Onisciente · Núcleo de Fiscalização"
+    titulo = f"{pagina['titulo']} · Onisciente"
+    topo, aba, ic_aba, chips = regua(comum["paginas"], pid)
     alvo = comum["alvo"]
     descricao = f"{pagina['pergunta']}. {alvo['nome']}."
     return f"""<!doctype html>
@@ -206,26 +232,26 @@ def html(pagina: dict, comum: dict, dados: dict, fontes: dict, indice: list, *, 
 {simbolos()}
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
-  <div class="wrap">
-    <a class="marca" href="index.html" aria-label="Onisciente, página inicial">
-      <img src="escudo.webp" alt="" width="44" height="50">
-      <span><b class="nome">Onisci<span>ente</span></b><small>Núcleo de Fiscalização · A.M.C. Jardim América</small></span>
-    </a>
-    <form class="recorte" id="recorte" data-aberto="false" aria-label="Recorte dos dados" onsubmit="return false">
-      <p class="resumo-recorte" id="resumo-recorte" aria-live="polite"></p>
-      <label>Alvo<select id="sel-alvo" name="alvo"></select></label>
-      <label>Período<select id="sel-periodo" name="c"></select></label>
-      <label>Secretaria<select id="sel-secretaria" name="s"></select></label>
-      <div class="botoes">
-        <button type="button" class="bt" id="bt-recorte" aria-expanded="false" hidden>Recorte</button>
-        <button type="button" class="bt primario" id="bt-apresentar" title="Modo apresentação (tecla P)">▶ <span class="longo">Apresentar</span></button>
-        <button type="button" class="bt" id="bt-tema" aria-label="Alternar tema claro e escuro">◐</button>
-      </div>
-    </form>
-  </div>
-  <div class="ouro" aria-hidden="true"></div>
+  <a class="marca" href="index.html" aria-label="Onisciente: a Constelação e Mosaico, entrada do painel">
+    <img src="escudo.webp" alt="" width="30" height="34"><span class="nm">Onisci<span>ente</span></span>
+  </a>
+  {topo}
 </header>
-{regua(comum["paginas"], pid)}
+<div class="faixa-aba" id="faixa-aba" aria-label="Telas da aba e recorte dos dados">
+  <span class="rot">{icone(ic_aba)}{escape(NOME_LONGO[aba])}</span>
+  <nav class="telas-aba" aria-label="Telas de detalhe da aba">{chips}</nav>
+  <form class="recorte" id="recorte" data-aberto="false" aria-label="Recorte dos dados" onsubmit="return false">
+    <p class="resumo-recorte" id="resumo-recorte" aria-live="polite"></p>
+    <label>Alvo<select id="sel-alvo" name="alvo"></select></label>
+    <label>Período<select id="sel-periodo" name="c"></select></label>
+    <label>Secretaria<select id="sel-secretaria" name="s"></select></label>
+    <div class="botoes">
+      <button type="button" class="bt" id="bt-recorte" aria-expanded="false" hidden>Recorte</button>
+      <button type="button" class="bt primario" id="bt-apresentar" title="Modo apresentação (tecla P)">▶ <span class="longo">Apresentar</span></button>
+      <button type="button" class="bt" id="bt-tema" aria-label="Alternar tema claro e escuro">◐</button>
+    </div>
+  </form>
+</div>
 <main id="conteudo" class="wrap" tabindex="-1">
   <header class="cabeca">
     <div>
@@ -249,6 +275,7 @@ def html(pagina: dict, comum: dict, dados: dict, fontes: dict, indice: list, *, 
       {rodape_rastreio(comum.get("rastreio"))}
     </div>
     <ul id="links-rodape">
+      <li><a href="index.html">Constelação e Mosaico</a></li>
       <li><a href="../index.html">Pareceres mensais</a></li>
       <li><a href="../banco/index.html">O banco de dados</a></li>
       <li><a href="indicios.html#busca-hash">Procurar por hash</a></li>
