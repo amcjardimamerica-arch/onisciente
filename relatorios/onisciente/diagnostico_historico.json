@@ -72,7 +72,7 @@
    "falhas": 0,
    "tentativas": 7,
    "http_429": 0,
-   "segundos": 58.0,
+   "segundos": 58.1,
    "erros": {}
   },
   {
@@ -94,7 +94,7 @@
    "falhas": 1,
    "tentativas": 3,
    "http_429": 0,
-   "segundos": 131.0,
+   "segundos": 130.9,
    "erros": {
     "planilha do ano não publicada na página do FNAS": 1
    }
@@ -129,7 +129,7 @@
    "falhas": 1,
    "tentativas": 1722,
    "http_429": 0,
-   "segundos": 6190.5,
+   "segundos": 6218.0,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 1
    }
@@ -138,17 +138,17 @@
    "motor": "fontes",
    "nome": "Portais e endereços configurados",
    "chamadas": 25,
-   "ok": 19,
-   "falhas": 6,
-   "tentativas": 27,
+   "ok": 17,
+   "falhas": 8,
+   "tentativas": 30,
    "http_429": 0,
-   "segundos": 241.0,
+   "segundos": 277.8,
    "erros": {
     "TimeoutError: The read operation timed out": 2,
+    "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)": 2,
     "HTTP 404: The requested resource cannot be found.": 1,
     "HTTP 404: <?xml version=\"1.0\" encoding=\"UTF-8\"?> <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"   \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"": 1,
-    "HTTP 404: <html><head><title>JBoss Web/7.2.0.Final-redhat-1 - JBWEB000064: Error report</title><style><!--H1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} H2 {font-f": 1,
-    "HTTP 404: {\"error_type\": \"NotFound\"}": 1
+    "HTTP 404: <html><head><title>JBoss Web/7.2.0.Final-redhat-1 - JBWEB000064: Error report</title><style><!--H1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} H2 {font-f": 1
    }
   },
   {
@@ -168,13 +168,13 @@
    "motor": "indicadores",
    "nome": "indicadores",
    "chamadas": 9,
-   "ok": 6,
-   "falhas": 3,
-   "tentativas": 15,
+   "ok": 7,
+   "falhas": 2,
+   "tentativas": 10,
    "http_429": 0,
-   "segundos": 269.7,
+   "segundos": 173.7,
    "erros": {
-    "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)": 3
+    "HTTP 404: <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r \r <html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"pt-br\" lang=\"pt-br\"><h": 2
    }
   },
   {
@@ -185,7 +185,7 @@
    "falhas": 0,
    "tentativas": 2,
    "http_429": 0,
-   "segundos": 1.6,
+   "segundos": 2.4,
    "erros": {}
   },
   {
@@ -196,7 +196,7 @@
    "falhas": 0,
    "tentativas": 35,
    "http_429": 0,
-   "segundos": 58.9,
+   "segundos": 59.1,
    "erros": {}
   },
   {
@@ -283,7 +283,7 @@
    "falhas": 0,
    "tentativas": 29,
    "http_429": 0,
-   "segundos": 28.4,
+   "segundos": 26.2,
    "erros": {}
   },
   {
@@ -294,7 +294,7 @@
    "falhas": 2,
    "tentativas": 2,
    "http_429": 0,
-   "segundos": 1.4,
+   "segundos": 1.1,
    "erros": {
     "HTTP 404: <!DOCTYPE html> <html> <head>     <title>Azure Container App - Unavailable</title>     <style type=\"text/css\">         html {             height: 100%;             width: 100%;         }          #fea": 2
    }
@@ -342,7 +342,7 @@
    "falhas": 0,
    "tentativas": 17,
    "http_429": 0,
-   "segundos": 38.2,
+   "segundos": 35.5,
    "erros": {}
   },
   {
@@ -353,7 +353,7 @@
    "falhas": 0,
    "tentativas": 18,
    "http_429": 0,
-   "segundos": 27.9,
+   "segundos": 28.4,
    "erros": {}
   },
   {
@@ -389,7 +389,7 @@
    "falhas": 0,
    "tentativas": 2,
    "http_429": 0,
-   "segundos": 21.1,
+   "segundos": 15.1,
    "erros": {}
   },
   {
@@ -411,7 +411,7 @@
    "falhas": 0,
    "tentativas": 35,
    "http_429": 0,
-   "segundos": 39.4,
+   "segundos": 36.5,
    "erros": {}
   }
  ],
@@ -436,7 +436,7 @@
   ],
   "fontes": [
    25,
-   19
+   17
   ],
   "siops_bimestres": {
    "homologado": 17
@@ -446,11 +446,11 @@
   },
   "transferencias_federais": [
    35,
-   5795198163.13
+   5797488649.27
   ],
   "msc_meses": [
-   34,
-   85861
+   35,
+   88338
   ],
   "transferencias_tesouro": [
    22,
@@ -824,13 +824,6 @@
   },
   {
    "tipo": "melhoria",
-   "motor": "msc",
-   "titulo": "Matriz de saldos contábeis ainda não enviada: 2026-11",
-   "detalhe": "O prazo (último dia do mês seguinte) ainda corre.",
-   "proposta": "A coleta mensal confere de novo; passado o prazo, vira lacuna."
-  },
-  {
-   "tipo": "melhoria",
    "motor": "tesouro",
    "titulo": "O Tesouro ainda não publicou 2026-11 a 2026-12",
    "detalhe": "A planilha mensal das transferências constitucionais sai depois do mês.",
@@ -853,8 +846,8 @@
   {
    "tipo": "falha",
    "motor": "fontes",
-   "titulo": "3 de 25 endereços configurados não abriram",
-   "detalhe": "Painel de preenchimento de prestação de contas (HTTP 404); CNAS — Resoluções (Participa + Brasil) (TimeoutError: The read operation timed out); MDS — Índice de Gestão Descentralizada (HTTP 404)",
+   "titulo": "5 de 25 endereços configurados não abriram",
+   "detalhe": "Painel de preenchimento de prestação de contas (HTTP 404); Tribunal de Contas dos Municípios do Estado de Goiás (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); TCM-GO — Diário Oficial de Contas (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); CNAS — Resoluções (Participa + Brasil) (TimeoutError: The read operation timed out); MDS — Índice de Gestão Descentralizada (HTTP 404)",
    "proposta": "Marcar cada um como morto em config/portais.yml com o substituto, ou corrigir o endereço."
   },
   {

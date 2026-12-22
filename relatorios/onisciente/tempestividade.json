@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-17",
- "indice": 0.6808510638297872,
+ "gerado_em": "2026-12-22",
+ "indice": 0.6875,
  "documentos": [
   {
    "documento": "DCA",
@@ -502,10 +502,10 @@
    "rotulo": "MSC 2026-11",
    "prazo": "2026-12-31",
    "norma": "Portaria STN 642/2019, art. 5º",
-   "entregue_em": null,
-   "dias_de_atraso": null,
+   "entregue_em": "2026-12-21",
+   "dias_de_atraso": 0,
    "ressalva": "a data é a do envio vigente no extrato; um reenvio posterior a substitui",
-   "situacao": "ainda no prazo"
+   "situacao": "no prazo"
   },
   {
    "documento": "RGF",
@@ -1302,16 +1302,16 @@
   },
   {
    "mes": "2026-11",
-   "dias_com_edicao": 12,
+   "dias_com_edicao": 19,
    "dias_uteis": 21,
-   "razao": 0.5714,
+   "razao": 0.9048,
    "fonte": "índice do SILEG (onisciente/historico.py, motor sileg)"
   },
   {
    "mes": "2026-12",
-   "dias_com_edicao": null,
+   "dias_com_edicao": 13,
    "dias_uteis": 23,
-   "razao": null,
+   "razao": 0.5652,
    "fonte": "índice do SILEG (onisciente/historico.py, motor sileg)"
   }
  ]
