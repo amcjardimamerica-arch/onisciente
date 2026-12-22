@@ -650,3 +650,16 @@
   falta: Procuração fora do QSA só aparece na Junta Comercial, no cartório ou nos documentos do contrato (os signatários dos
     PDFs do PNCP são de outra frente, que pode usar papeis_da_pessoa). Parentesco declarado precisa do registro civil.
   trava: testes/test_grupos.py::test_real_grupos_sem_homonimos_e_com_hash
+- id: 316
+  bloco: 'T: tela Constelação e Mosaico, 21/12/2026'
+  requisito: Implantar o modelo de layout "Onisciente · Constelação e Mosaico" no painel, com as configurações e informações
+    dele (as seis etapas e as quatro ferramentas como abas, a constelação das ligações, o mosaico da composição, a faixa de
+    alertas, a linha do tempo e o guia), com os dados do banco; ao selecionar um órgão, o mosaico da direita mostra todos
+    os contratos daquele órgão por volume financeiro.
+  situacao: cumprido
+  evidencia: onisciente/telas/constelacao.py (dados das outras telas no formato do modelo; modalidade como o PNCP publica),
+    onisciente/telas/estatico/constelacao/ (desenho do modelo, D3 v7), telas/__init__.py (gera constelacao.html com as
+    outras telas) e pagina.py (ligação em todas as telas). O órgão abre um bloco por contrato, do maior para o menor valor,
+    e a lista de todos os contratos do órgão no período.
+  falta: ''
+  trava: testes/test_constelacao.py::test_ao_selecionar_um_orgao_o_mosaico_mostra_todos_os_contratos_por_volume_financeiro

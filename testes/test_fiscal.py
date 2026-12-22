@@ -247,12 +247,18 @@ def test_nenhuma_parte_da_nota_e_zero_fixo(panorama):
     saude = [c for c in fiscal_.conferencias if "saúde" in c.titulo]
     assert len(saude) == 2 and all(c in proprias for c in saude)      # SIOPS e RREO do mesmo bimestre
     divergentes = [c.titulo for c in fiscal_.conferencias if c.certificacao.divergencia]
-    assert divergentes == ["Percentual do FUNDEB nos profissionais (4º bimestre de 2026)"]
+    # Trava revista em 22/12/2026 por decisão da titular ("Atualizar a trava", 22/12/2026, 14h11): o SIOPE do 5º
+    # bimestre de 2026 renumerou as linhas do FUNDEB (12 e 15 viraram 12.1/12.2 e 15.1/15.2, tempo integral) e a
+    # leitura passou a seguir a linha 12.1 e a 15.1 (commit e1b1fd7). Com isso o SIOPE e o RREO Anexo 14 dão os
+    # mesmos 85,93% e a divergência do 4º bimestre, que esta trava fixava como retrato dos dados, deixou de existir.
+    # Revoga o "== ['Percentual do FUNDEB nos profissionais (4º bimestre de 2026)']" de 03/12/2026.
+    assert divergentes == []
     assert [c.titulo for c in do_rio if c.certificacao.divergencia] == [
         "FNDE (salário-educação, alimentação e transporte escolar)", "FNAS (assistência social)"]
     total = len(proprias) + len(do_rio)
-    assert ind.coerencia == pytest.approx((total - 3) / total) and "RGF e no RREO" in ind.motivos["coerencia"]
-    assert ind.motivos["coerencia"].startswith(f"{total - 3} de {total} valores")
+    # 22/12/2026, mesma decisão da titular acima: sem a divergência do FUNDEB ficam as duas da origem (FNDE e FNAS).
+    assert ind.coerencia == pytest.approx((total - 2) / total) and "RGF e no RREO" in ind.motivos["coerencia"]
+    assert ind.motivos["coerencia"].startswith(f"{total - 2} de {total} valores")
     assert "na matriz de saldos" in ind.motivos["coerencia"]
     assert "liquidados na Assistência Social" in ind.motivos["cobertura"]
 

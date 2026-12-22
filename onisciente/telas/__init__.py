@@ -22,6 +22,7 @@ from .. import RAIZ
 from ..config import carregar_alvo
 from ..legal.mapa import carregar as carregar_mapa
 from . import dados as D
+from . import constelacao as C
 from . import originais as og
 from .grupos import dados as grupos_da_tela
 from . import juceg as J
@@ -152,6 +153,8 @@ def gerar(destino: Path = DESTINO, *, banco: Path = BANCO, alvo: str = "goiania"
                          hoje=hoje or date.today(),
                          alvos=[{"id": alvo, "nome": a.nome, "url": "index.html"}])
         comum, paginas, indice = montar(ctx)
+        # 21/12/2026: a tela Constelação e Mosaico (modelo de layout da titular), com os mesmos dados das telas.
+        constelacao = C.dados(comum, paginas, (paginas.get("indicios") or {}).get("fichas") or [], con)
     finally:
         con.close()
     escritos = []
@@ -169,4 +172,5 @@ def gerar(destino: Path = DESTINO, *, banco: Path = BANCO, alvo: str = "goiania"
         arq = destino / f"{p['id']}.html"
         arq.write_text(html(p, pronto_para_tela(comum), dados, fontes, indice, versao_estatico=versao), encoding="utf-8")
         escritos.append(arq)
+    escritos.append(C.escrever(destino, constelacao))
     return escritos

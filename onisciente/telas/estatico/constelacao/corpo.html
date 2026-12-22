@@ -1,0 +1,47 @@
+<header class="topo">
+ <img src="escudo.webp" alt="Escudo do Núcleo de Fiscalização">
+ <div class="nm">Onis<span>ciente</span></div>
+ <nav class="trilha" id="abas" role="tablist" aria-label="Trilha do dinheiro e ferramentas"></nav>
+ <a class="bt-esc" href="index.html">Painel completo</a>
+ <button class="bt-esc" id="abreCons">Guia</button>
+</header>
+<div class="alertas" id="alertas" aria-label="Filtro da trilha de alertas"></div>
+<main class="palco" id="palco">
+ <section class="const" id="const" aria-label="Constelação">
+  <canvas id="cv"></canvas>
+  <div class="cartao" id="cartao"></div><div class="leg" id="leg"></div>
+  <div class="dica" id="dica">Clique em qualquer ponto: o mosaico ao lado mostra a composição dele</div>
+  <div class="tempo"><div class="play"><button id="play" aria-label="Reproduzir a linha do tempo">▶</button><small id="per"></small></div><svg id="tl"></svg></div>
+ </section>
+ <div class="divisor" id="divisor" role="separator" aria-label="Ajustar a largura dos painéis" tabindex="0"></div>
+ <section class="mos" id="mos" aria-label="Mosaico">
+  <div class="mos-cab" id="moscab"></div>
+  <div class="mos-ctl" id="mosctl"></div>
+  <div class="extra" id="extra"></div>
+  <div class="mos-mapa" id="mosmapa"><svg id="msvg"></svg></div>
+  <div class="lista" id="lista"></div>
+ </section>
+ <button class="abre-mos" id="abreMos">◧ Abrir o mosaico</button>
+</main>
+
+<aside class="gaveta" id="gav" aria-label="Guia das duas apresentações">
+ <button class="fechar" id="fechaCons">Fechar</button>
+ <h2>Como as duas apresentações trabalham juntas</h2>
+ <p><b>A trilha é o menu.</b> As abas do topo são as seis etapas do gasto (Origem, Orçamento, Contratação, Liquidação, Pagamento, Prestação de contas) e as quatro ferramentas (Cruzamento, Desconformidades, Secretarias, Normas). Cada aba muda o que os dois painéis mostram.</p>
+ <p><b>Constelação, à esquerda, mostra as ligações:</b> de onde o dinheiro veio, por onde passou e para quem foi. <b>Mosaico, à direita, mostra a composição</b> do que foi clicado: quanto é cada parte e onde estão os alertas.</p>
+ <p><b>A trilha de alertas</b> (faixa abaixo das abas) filtra por tipo, gravidade e condição nos dois painéis ao mesmo tempo: o que não tem alerta do tipo escolhido apaga, o que tem ganha um anel com a cor da gravidade.</p>
+ <table><tr><th>Aba</th><th>Constelação</th><th>Mosaico</th></tr>
+ <tr><td>Início</td><td>a trilha inteira em cinco camadas: receita, natureza, função, secretaria, empresa</td><td>as seis etapas lado a lado, cada uma em blocos</td></tr>
+ <tr><td>1 Origem</td><td>espécies de receita, natureza (livre, vinculada), fontes e funções</td><td>receita por esfera e espécie</td></tr>
+ <tr><td>2 Orçamento</td><td>natureza, funções e os pisos e tetos (medidores)</td><td>funções pelo empenhado, cor pelo liquidado, medidores dos pisos</td></tr>
+ <tr><td>3 Contratação</td><td>secretarias e empresas, grupos econômicos</td><td>secretaria e empresa; ao escolher um órgão, todos os contratos dele do maior para o menor valor</td></tr>
+ <tr><td>4 Liquidação</td><td>funções com o anel do liquidado</td><td>empenhado dividido em liquidado e a liquidar</td></tr>
+ <tr><td>5 Pagamento</td><td>funções com o anel do pago</td><td>liquidado dividido em pago e não pago</td></tr>
+ <tr><td>6 Prestação</td><td>temas de prestação de contas e secretarias</td><td>fichas por tema e secretaria</td></tr>
+ <tr><td>Cruzamento</td><td>grupos econômicos e quem os pagou</td><td>grupos e empresas pelo contratado</td></tr>
+ <tr><td>Desconformidades</td><td>etapa, tema e secretaria pelas fichas</td><td>etapa, tema e gravidade</td></tr>
+ <tr><td>Secretarias</td><td>funções e secretarias</td><td>secretarias pelo contratado, cor pelas fichas</td></tr>
+ <tr><td>Normas</td><td>áreas, normas e temas que elas conferem</td><td>normas por área, cor pelas fichas</td></tr></table>
+</aside>
+
+<div class="tip" id="tip"></div>

@@ -724,10 +724,12 @@ def _medir_educacao(lt: Leitor, ate: date, mapa: MapaLegal, fiscal: Fiscal) -> N
     receitas = v(r"^6-", 1)
     vaar = v(r"^6\.4-", 1)
     base70 = receitas - vaar if None not in (receitas, vaar) else None
-    profissionais = v(r"^12-", col)
-    declarado70 = v(r"^15-", 3)
+    # O Anexo 8 do 5º bimestre de 2026 em diante abriu as linhas 12 e 15 em 12.1/12.2 e 15.1/15.2 (a 12.2 e a 15.2
+    # são a criação de matrículas em tempo integral, 4%): os profissionais e os 70% ficam na 12.1 e na 15.1.
+    profissionais = v(r"^12(\.1)?-", col)
+    declarado70 = v(r"^15(\.1)?-", 3)
     m70 = medir("FUNDEB-PROFISSIONAIS", profissionais, base70, declarado=declarado70, mapa=mapa)
-    m70, ritmo70 = _ritmo(m70, lt, "SIOPE", d, r"^15-", 3, 3)
+    m70, ritmo70 = _ritmo(m70, lt, "SIOPE", d, r"^15(\.1)?-", 3, 3)
     fiscal.medidas.append(m70)
     fiscal.conferencias.append(ConferenciaDeVias(
         f"Percentual do FUNDEB nos profissionais ({d.periodo}º bimestre de {d.exercicio})",

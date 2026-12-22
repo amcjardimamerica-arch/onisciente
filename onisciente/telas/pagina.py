@@ -162,6 +162,9 @@ def regua(paginas: list[dict], atual: str) -> str:
         f'<a href="{p["id"]}.html" data-pagina="{p["id"]}"{" aria-current=\"page\"" if p["id"] == atual else ""}>'
         f'{icone(_ICONE_DA_CONSULTA.get(p["id"], "consulta"))}<span class="tela-nome">{escape(p["titulo"])}</span>'
         f'<span class="cont" data-cont="{p["id"]}"></span></a>' for p in consulta)
+    # 21/12/2026: a tela Constelação e Mosaico (modelo de layout da titular), a trilha inteira em dois painéis.
+    pe += (f'<a href="constelacao.html">{icone("consulta")}<span class="tela-nome">Constelação e Mosaico</span>'
+           f'<span class="cont"></span></a>')
     legenda = ('<span class="legenda" aria-label="Legenda das cores">'
                '<span><i class="l critica"></i>crítico</span><span><i class="l alerta"></i>alerta</span>'
                '<span><i class="l ok"></i>conforme</span><span><i class="l semdado"></i>a confirmar</span></span>')

@@ -273,7 +273,11 @@ def colunas_guardadas(spec: dict, cab: list[str]) -> list[str]:
 def linhas_do_banco(spec: dict, cab: list[str], linhas: list[dict], ano_padrao: int | None, lida_em: str,
                     origem: str, piso: int) -> list[dict]:
     """Cada célula guardada vira uma linha de ``indicadores_linhas``, com o texto como a fonte publicou."""
-    col_chave = coluna(cab, spec.get("chave")) or coluna(cab, spec.get("municipio"))
+    col_chave = coluna(cab, spec.get("chave"))
+    # Sem a coluna da chave que o toml pede (o CRAS, a escola), cada linha da fonte fica com a sua chave: a do
+    # Município sozinha juntaria os CRAS de um mês numa célula só, e a soma ficaria com o último deles.
+    por_linha = bool(spec.get("chave")) and col_chave is None
+    col_chave = col_chave or coluna(cab, spec.get("municipio"))
     col_per = coluna(cab, spec.get("periodo"))
     guardar = colunas_guardadas(spec, cab)
     saida = []
@@ -282,7 +286,7 @@ def linhas_do_banco(spec: dict, cab: list[str], linhas: list[dict], ano_padrao: 
         if not per or int(per[:4]) < piso:
             continue
         chave = str(l.get(col_chave) or "").strip() if col_chave else ""
-        chave = chave or f"linha {n + 1}"
+        chave = f"{chave} linha {n + 1}".strip() if por_linha else (chave or f"linha {n + 1}")
         for c in guardar:
             saida.append({"indicador": spec["id"], "ano": int(per[:4]), "periodo": per, "chave": chave,
                           "coluna": c, "valor": l.get(c), "lida_em": lida_em, "origem": origem})
@@ -350,6 +354,8 @@ def coletar(ctx, spec: dict, ibge: int) -> dict:
                                       "and lida_em = ?", (spec["id"], per, hoje))
             for g in guardadas:
                 ctx.banco.inserir("indicadores_linhas", g)
+            if linhas and spec.get("chave") and coluna(cab, spec.get("chave")) is None and not nota:
+                nota = f"nenhuma coluna casa com a chave do toml; cada linha ficou com a sua; cabeçalho: {cab[:40]}"
             registro.update(formato=tipo, linhas=len(linhas), ok=int(bool(linhas)),
                             nota=nota or (None if linhas else
                                           f"nenhuma linha do Município (código {ibge}); cabeçalho: {cab[:12]}"))

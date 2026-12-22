@@ -73,7 +73,10 @@ def _registro_tcm(base: Base) -> dict[tuple[int, str], dict]:
         dados = json.loads(caminho.read_text(encoding="utf-8"))
     except (FileNotFoundError, ValueError):
         return {}
-    return {(int(c["exercicio"]), c["unidade"]): c for c in dados.get("contas", [])}
+    # Como nas outras fontes, o parecer de uma data só usa o que se leu até ela: o registro com ``lido_em`` depois
+    # da data do parecer fica de fora (sem ``lido_em``, vale sempre).
+    return {(int(c["exercicio"]), c["unidade"]): c for c in dados.get("contas", [])
+            if not c.get("lido_em") or _data(c["lido_em"]) <= base.ate}
 
 
 def _data(t: str | None) -> date | None:
