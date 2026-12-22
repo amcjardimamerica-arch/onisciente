@@ -126,6 +126,8 @@ def test_a_constelacao_e_a_entrada_e_toda_tela_leva_a_ela(tmp_path):
     assert [t[0] for t in d["telas"]["contratacao"]] == ["licitacao", "empresas", "precos"]
     assert [t[0] for t in d["telas"]["cruzamento"]] == ["grupos", "juceg"]
     assert "Procurar por hash" in entrada and "Pareceres mensais" in entrada and "Rastreio por hash" in entrada
+    for h in ('href="../index.html"', 'href="../banco/index.html"', 'href="../ux/estudo_ux.md"'):
+        assert h in entrada, h                       # como no rodapé das telas; site.py troca no site publicado
     antigo = (tmp_path / "constelacao.html").read_text(encoding="utf-8")
     assert 'url=index.html' in antigo and 'location.replace("index.html"+location.search+location.hash)' in antigo
     js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
@@ -254,3 +256,15 @@ def test_o_recorte_vai_e_volta_entre_as_telas_e_as_abas():
     moldura = app[app.index("function atualizarMoldura()"):app.index("function desenhar()")]
     assert "L.contarEtapas(IND, S.c, S.s, C.etapas || [], null)" in moldura
     assert "'index.html' + qs() + '#' + a.dataset.aba" in moldura
+
+
+def test_toda_variavel_de_cor_usada_nas_telas_existe():
+    """Conferência no site publicado de 22/12/2026: o triângulo de Preço e entrega saía preto porque pedia uma
+    variável de cor que não existe mais (--agua, do tempo da metáfora do rio); e o botão Recorte, escondido no
+    computador, aparecia porque .bt passava por cima do hidden."""
+    est = Path(C.__file__).parent / "estatico"
+    css, js = (est / "app.css").read_text(encoding="utf-8"), (est / "app.js").read_text(encoding="utf-8")
+    definidas = set(re.findall(r"(--[a-z0-9-]+)\s*:", css)) | {"--alto-topo"}      # --alto-topo vem do app.js
+    usadas = set(re.findall(r"var\((--[a-z0-9-]+)", css + js))
+    assert usadas <= definidas, usadas - definidas
+    assert ".bt[hidden]{display:none}" in css
