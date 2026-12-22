@@ -187,3 +187,9 @@ def test_contrato_mais_novo_que_a_ultima_competencia_entra_no_painel():
     d = C.dados(comum, paginas, fichas, None)
     assert d["meses"][-1] == "2026-12"                    # gerado em 21/12/2026: nada depois de dezembro
     assert "C4" in {c[7] for c in d["cont"]} and "C5" not in {c[7] for c in d["cont"]}
+
+
+def test_banda_vazia_do_inicio_mostra_aviso_e_nao_quebra_o_mosaico():
+    """Revisão de 22/12/2026: mês com contratos e sem execução deixa uma banda vazia no Início."""
+    js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
+    assert ".data(h.value?h.leaves():[])" in js and "Nada neste período" in js

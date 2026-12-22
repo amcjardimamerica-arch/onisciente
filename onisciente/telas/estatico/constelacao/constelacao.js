@@ -369,7 +369,9 @@ function bandas(B,Wm,Hm){const n=B.length,gap=6,bw=(Wm-gap*(n-1))/n;
   cab.append('text').attr('x',8).attr('y',32).attr('fill','#fff').attr('opacity',.9).style('font','500 11px "IBM Plex Mono"').text(b.fichas?N(h.value)+' fichas':R(h.value));
   if(i<n-1)g.append('text').attr('x',bw+gap/2).attr('y',24).attr('text-anchor','middle').attr('fill','#B57C05').style('font','700 12px sans-serif').text('›');
   const fa=filtroAtivo();
-  const lv=g.append('g').attr('transform','translate(0,46)').selectAll('g').data(h.leaves()).join('g').attr('transform',d=>`translate(${d.x0},${d.y0})`).style('cursor','pointer');
+  // Banda sem nada no período: aviso no lugar dos blocos (revisão de 22/12/2026; h.leaves() devolveria a raiz sem nome).
+  if(!h.value){g.append('text').attr('x',8).attr('y',66).attr('fill','#47557F').style('font','500 11.5px "IBM Plex Sans"').text('Nada neste período')}
+  const lv=g.append('g').attr('transform','translate(0,46)').selectAll('g').data(h.value?h.leaves():[]).join('g').attr('transform',d=>`translate(${d.x0},${d.y0})`).style('cursor','pointer');
   lv.each(function(d){const w=d.x1-d.x0,hh=d.y1-d.y0,gg=d3.select(this);const cc=conta(d.data.fi);const ap=fa&&d.data.fi&&!cc.n;gg.attr('opacity',ap?.25:1);
    gg.append('rect').attr('width',w).attr('height',hh).attr('rx',3).attr('fill',d.data.cor).attr('fill-opacity',.92).attr('stroke',cc.n?corG(cc.g):'none').attr('stroke-width',cc.n?3:0);
    if(w>40&&hh>18)gg.append('text').attr('x',4).attr('y',13).attr('fill',claroCor(d.data.cor)?'#0E1C52':'#fff').style('font','600 11px "IBM Plex Sans Condensed"').text(cut(d.data.nome,Math.floor(w/5.6)));
