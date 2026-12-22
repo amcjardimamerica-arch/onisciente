@@ -175,3 +175,15 @@ def test_sem_mes_no_banco_a_tela_avisa_em_vez_de_quebrar():
     assert "if(!D.meses.length){$('#palco').innerHTML=" in js
     assert "else{tamanho();$('#per').textContent=" in js
     assert "addEventListener('resize',()=>{if(!D.meses.length)return;" in js
+
+
+def test_contrato_mais_novo_que_a_ultima_competencia_entra_no_painel():
+    """Revisão de 22/12/2026: o contrato do PNCP de um mês sem competência fiscal ainda entra, até o mês da geração."""
+    comum, paginas, fichas = _paginas()
+    paginas["precos"]["contratos"].append(["C4", "2026-12", "11111111000111", "EMPRESA NOVA LTDA", "55555555000155",
+                                           "Objeto novo", {"v": 7.0, "f": "x"}, "", 0, "", "", "K4"])
+    paginas["precos"]["contratos"].append(["C5", "2027-01", "11111111000111", "EMPRESA FUTURA LTDA", "66666666000166",
+                                           "Objeto futuro", {"v": 9.0, "f": "x"}, "", 0, "", "", "K5"])
+    d = C.dados(comum, paginas, fichas, None)
+    assert d["meses"][-1] == "2026-12"                    # gerado em 21/12/2026: nada depois de dezembro
+    assert "C4" in {c[7] for c in d["cont"]} and "C5" not in {c[7] for c in d["cont"]}

@@ -96,8 +96,10 @@ def dados(comum: dict, paginas: dict, fichas: list[dict], con=None) -> dict:
     contratos = precos.get("contratos") or []
     meses = _meses(origem.get("meses", {}).keys(), [m for fn in execucao.values() for m in fn],
                    [c[1] for c in contratos], comum.get("competencias") or [])
-    ultima = max(comum.get("competencias") or meses or [""])
-    meses = [m for m in meses if m <= ultima] if ultima else meses
+    # Todos os meses que alguma fonte já trouxe (o contrato do PNCP pode ser mais novo que a última competência
+    # fiscal; revisão de 22/12/2026), nunca depois do mês em que o site foi gerado.
+    hoje = str(comum.get("gerado_em") or "")[:7]
+    meses = [m for m in meses if m <= hoje] if hoje else meses
     mi = {m: i for i, m in enumerate(meses)}
 
     # Secretarias (com a função de governo de cada uma) e os órgãos que contrataram no PNCP.
