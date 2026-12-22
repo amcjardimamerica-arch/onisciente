@@ -1762,8 +1762,12 @@
     });
     // As abas do topo (desenho novo, decisão L-02 de 22/12/2026): o total de cada aba soma as telas dela; o
     // Início e as Desconformidades contam todas as fichas do recorte.
-    var etapas = {};
+    // As seis etapas contam pelos temas da etapa (L.contarEtapas), como a Constelação: uma tela de detalhe pode
+    // trazer temas de outra etapa (a Execução mostra a liquidação e o pagamento). Revisão do PR 27.
+    var etapas = {}, porEtapa = L.contarEtapas(IND, S.c, S.s, C.etapas || [], null);
     document.querySelectorAll('[data-telas]').forEach(function (a) {
+      var x = porEtapa[a.dataset.aba];
+      if (x) { etapas[a.dataset.aba] = L.estadoEtapa([{ n: x.n, critica: x.critica, semdado: x.sem_dado }]); return; }
       var telas = (a.dataset.aba === 'inicio' || a.dataset.aba === 'desconf') ? ['indicios'] : a.dataset.telas.split(' ').filter(Boolean);
       etapas[a.dataset.aba] = L.estadoEtapa(telas.map(function (t) { return porTela[t] || { n: 0, critica: 0, semdado: 0 }; }));
     });
@@ -1776,6 +1780,10 @@
       el.title = t.n + ' no recorte; ' + NOME_ESTADO[t.estado] + (t.critica ? ' (' + t.critica + ' crítico(s))' : '');
     });
     document.querySelectorAll('a[data-pagina]').forEach(function (a) { a.href = link(a.dataset.pagina); });
+    // As abas levam à Constelação com o mesmo recorte (o mês fecha o período dela); a dos Dados sem Publicação é tela.
+    document.querySelectorAll('a[data-aba]').forEach(function (a) {
+      a.href = a.dataset.aba === 'sempub' ? link('sem_publicacao') : 'index.html' + qs() + '#' + a.dataset.aba;
+    });
     var resumo = L.mes(S.c) + ' · ' + (S.s ? nomeSec(S.s) : 'Município inteiro');
     document.getElementById('onde').textContent = 'Recorte: ' + resumo + '. ' + C.alvo.nome + '.';
     document.getElementById('resumo-recorte').textContent = resumo;

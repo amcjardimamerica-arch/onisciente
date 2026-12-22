@@ -274,6 +274,9 @@ const secNome=i=>i<0?'Município inteiro':curto(D.secs[i][0]);
 
 /* ---------- estado global ---------- */
 const S={aba:(ABA_INICIAL=>['inicio','origem','orcamento','contratacao','liquidacao','pagamento','prestacao','cruzamento','desconf','secretarias','normas'].includes(ABA_INICIAL)?ABA_INICIAL:'inicio')(decodeURIComponent(location.hash.slice(1))),a:0,b:LAST,temas:new Set(),grav:new Set([0,1,2]),cond:new Set([0,1]),sel:null,medida:'dinheiro',pilha:[],lim:60};
+// O mês que vem de uma tela de detalhe (?c=AAAA-MM) fecha o período, e a secretaria (?s=) volta com os links
+// de detalhe: ir de uma tela a outra pelas abas não troca o recorte (revisão do PR 27).
+const Q=new URLSearchParams(location.search),QS=Q.get('s')||'';if(D.meses.indexOf(Q.get('c'))>=0)S.b=D.meses.indexOf(Q.get('c'));
 const filtroAtivo=()=>S.temas.size>0||S.grav.size<3||S.cond.size<2;
 function passa(i){const f=F[i];if(S.temas.size&&!S.temas.has(f.tema))return false;if(!S.grav.has(f.gr))return false;if(!S.cond.has(f.cd))return false;if(f.ms.length&&!f.ms.some(m=>m>=S.a&&m<=S.b))return false;return true}
 const conta=fi=>{if(!fi)return{n:0,g:-1};let n=0,g=9,sd=0;for(const i of fi)if(passa(i)){n++;if(F[i].cd)sd++;else g=Math.min(g,F[i].gr)}return{n,g:g===9?(sd?3:-1):g}};
@@ -525,7 +528,7 @@ function hierAlertas(fs){const g=d3.group(fs.map(i=>F[i]),f=>f.et,f=>f.tema,f=>f
  return{nome:'Fichas',children:[...g].map(([et,ts])=>({nome:ETN[et],children:[...ts].map(([t,gs])=>({nome:TEMA[t]||t,no:()=>NO.tema(t),children:[...gs].map(([gr,l])=>({nome:(TEMA[t]||t)+' · '+(gr===3?'sem dado':GN[gr]),v:l.length,cor:corG(gr),fi:l.map(f=>f.i),cont:1}))}))}))}}
 // As telas de detalhe da aba (decisão L-02 da titular, 22/12/2026: o painel só com o desenho novo; tudo o que as
 // telas antigas mostravam fica a um clique da aba, no mês final do período escolhido).
-function telasDet(id){const l=(D.telas||{})[id]||[];if(!l.length)return'';const c=D.meses[S.b]?'?c='+encodeURIComponent(D.meses[S.b]):'';
+function telasDet(id){const l=(D.telas||{})[id]||[];if(!l.length)return'';const c=D.meses[S.b]?'?c='+encodeURIComponent(D.meses[S.b])+(QS?'&s='+encodeURIComponent(QS):''):'';
  return`<div class="telas-det"><span>Em detalhe:</span>${l.map(([t,nome,q])=>`<a href="${E(t)}.html${c}" title="${E(q)}">${E(nome)}</a>`).join('')}</div>`}
 function mosaico(){
  const a=ABA(S.aba),n=S.sel;let M;

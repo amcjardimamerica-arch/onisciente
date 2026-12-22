@@ -239,3 +239,18 @@ def test_decisao_l02_registrada():
     for trava in d["travas_detalhe"]:
         arq, nome = trava.split("::")
         assert f"def {nome}(" in (raiz / arq).read_text(encoding="utf-8"), trava
+
+
+def test_o_recorte_vai_e_volta_entre_as_telas_e_as_abas():
+    """Revisão do PR 27: o mês e a secretaria escolhidos numa tela de detalhe seguem pelas abas até a Constelação
+    (o mês fecha o período dela) e voltam nos links de detalhe; as abas das etapas contam pelos temas da etapa,
+    como a Constelação, e não pela soma das telas (a Execução traz temas da liquidação e do pagamento)."""
+    js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
+    assert "const Q=new URLSearchParams(location.search),QS=Q.get('s')||''" in js
+    assert "if(D.meses.indexOf(Q.get('c'))>=0)S.b=D.meses.indexOf(Q.get('c'))" in js
+    assert js.index("S.b=D.meses.indexOf(Q.get('c'))") < js.index("let A=soma()")      # antes de somar o período
+    assert "(QS?'&s='+encodeURIComponent(QS):'')" in js
+    app = (Path(C.__file__).parent / "estatico" / "app.js").read_text(encoding="utf-8")
+    moldura = app[app.index("function atualizarMoldura()"):app.index("function desenhar()")]
+    assert "L.contarEtapas(IND, S.c, S.s, C.etapas || [], null)" in moldura
+    assert "'index.html' + qs() + '#' + a.dataset.aba" in moldura
