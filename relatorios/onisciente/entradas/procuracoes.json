@@ -1,17 +1,17 @@
 {
- "gerado_em": "2026-12-10",
+ "gerado_em": "2026-12-22",
  "situacao": "dado",
  "motivo": "",
  "cobertura": {
-  "contratos": 2259,
-  "listados": 2259,
-  "documentos_lidos": 753,
+  "contratos": 2273,
+  "listados": 2273,
+  "documentos_lidos": 758,
   "assinantes_sem_lado": 20,
-  "contratos_com_representante": 337,
-  "sem_documento_lido": 665,
-  "falhas_de_leitura": 108
+  "contratos_com_representante": 338,
+  "sem_documento_lido": 675,
+  "falhas_de_leitura": 115
  },
- "falhas": 108,
+ "falhas": 115,
  "titulos": {
   "assinante_fora_do_qsa": "Representante da contratada fora do quadro de sócios e administradores",
   "cita_procuracao": "Contrato cita procuração ou procurador da contratada",
@@ -21,736 +21,12 @@
  },
  "por_tipo": {
   "assinante_fora_do_qsa": 204,
-  "cita_procuracao": 47,
+  "cita_procuracao": 48,
   "mesmo_representante": 8,
-  "sem_representante": 45,
+  "sem_representante": 46,
   "sem_documento": 5
  },
  "indicios": [
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "07847837000110",
-   "razao": "CIENTIFICA MEDICA HOSPITAL LTDA EM RECUPERACAO JUDICIAL",
-   "texto": "o contrato 25141524000123-2-000009/2025 da contratada CIENTIFICA MEDICA HOSPITAL LTDA EM RECUPERACAO JUDICIAL (CNPJ 07847837000110) fala em procuração ou procurador: \"9-A; Lote 06;, Vila Brasilia - Aparecida De Goiania GO, CEP: 74.911- 360, Fone: : (62) 3088-9700, e-mail: contato@cientificahospitalar.com.br, representada por procuração, pelo Sr. LEANDRO FERNANDES DE JESUS PEREIRA, brasileiro, portador do RG N° 4599955 DGPC/GO e do CPF/MF nº 013.556.261-96, dorava\"",
-   "mes": "2025-02",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000009/2025"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/9/arquivos/1",
-     "sha256": "5062c2113c7b4dd8cab75b425fb44b4b145e0a35d5686b6a7287d93181c71a6b",
-     "registro": "00bd03e6b7291d3e3d4b425b90733bc2e7bc39bbdb7f3ccbb5c348b641834faf",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "182bb27a3b0444dae302bd0bb10754c5edc3eb31e998b9e3fadd9bec16babd15",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "08774906000175",
-   "razao": "HOSPDROGAS COMERCIAL LTDA",
-   "texto": "o contrato 25141524000123-2-000021/2025 da contratada HOSPDROGAS COMERCIAL LTDA (CNPJ 08774906000175) fala em procuração ou procurador: \"o B, Bairro Expansul, Aparecida de Goiânia, Goiás, CEP: 74.986-710, Fone: : (62) 4012 -1199 ramal 2008, e-maillicitacao@hospdrogas.com.br, representada por seu Procurador LUIS ALFREDO LIMA SILVA, brasileiro, portador do RG N° 2008050283-5 SSP/CE e do CPF/MF n° 064.528.653-23, doravante denominada CO\"",
-   "mes": "2025-04",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000021/2025"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/21/arquivos/1",
-     "sha256": "a60248f1f8e34c87e215cf638f6fe2c6828218c01c0f421439d94cf68afeff59",
-     "registro": "bc73e5741fa3a7c9fe877f56c983bdf0be1d80a2d011b82b37c96f5f5a7bc799",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "4c54d16e3b4c044861a9c381c8f8314b83cdbb3415f5ab16ff1fb566364fb99a",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "81706251000198",
-   "razao": "PROMEFARMA MEDICAMENTOS E PRODUTOS HOSPITALARES LTDA",
-   "texto": "o contrato 25141524000123-2-000023/2025 da contratada PROMEFARMA MEDICAMENTOS E PRODUTOS HOSPITALARES LTDA (CNPJ 81706251000198) fala em procuração ou procurador: \"ua João Amaral de Almeida, 100 - Cidade Industrial, Curitiba - PR - CEP: 81170-520, Fone: (41) 3165-7900, e-mail: empenhosl@promefarma.com.br, representada por procuração, pelo Sr. JEFERSON CAMPOS MASTALER, brasileiro, portador do RG n° 88828933 SSP/PR e do CPF/MF n° 037.193.609-89, doravante denomi\"",
-   "mes": "2025-04",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000023/2025"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/23/arquivos/1",
-     "sha256": "cb095b85effa8fb48e4350c52e2dac57de53eaa193763cf7f1540ed5e2a95436",
-     "registro": "20b4e5ac1971c9f1981a7f008c43d17594c4a991c1f07fb65779281824a95ec2",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "653154cb58c6cc6e38f73c0c608ec7e1c229527e86c27cb1175c0829efcaaf5f",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "07847837000110",
-   "razao": "CIENTIFICA MEDICA HOSPITAL LTDA EM RECUPERACAO JUDICIAL",
-   "texto": "o contrato 25141524000123-2-000024/2025 da contratada CIENTIFICA MEDICA HOSPITAL LTDA EM RECUPERACAO JUDICIAL (CNPJ 07847837000110) fala em procuração ou procurador: \"-A, Lt. 06, Vila Brasília, CEP: 74.911-360, em Aparecida de Goiânia/GO, Fone: (62) 3088-9700, e-mail: licitacao17@cientificahospitalar.com.br, representada por procuração, pelo Sr. LEANDRO FERNANDES DE JESUS PEREIRA, brasileiro, portador do RG n° 4599955 DGPC-GO e do CPF/MF nº 013.556.261-96, dorava\"",
-   "mes": "2025-04",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000024/2025"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/24/arquivos/1",
-     "sha256": "9a0270ce8f7fda507de80a0a7db6486fe4cdb3d620aff3a168d10f5a6080eb8e",
-     "registro": "79f14440bf8848edf6f92b50e2ad7428998bbdd5691c3df51b3d573aa0eb7fc4",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "6af7b9d3ecc3f73507b322706989712bd0c46f963e8bb297d1204fa0fd6bf9ba",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "14115388000180",
-   "razao": "ELLO DISTRIBUICAO LTDA",
-   "texto": "o contrato 25141524000123-2-000031/2025 da contratada ELLO DISTRIBUICAO LTDA (CNPJ 14115388000180) fala em procuração ou procurador: \"ápolis Lote 2 - Fazenda Planície Petrópolis Goiânia, GO, CEP: 74780-562, Telefone: (62) 4009-2100, E-mail: licitacao@ellodistribuicao.com.br, representada por procuração, pela Sra. RAQUEL SALLES CAIXETA BORGES, brasileira, portadora do RG n° 1848360 DGPC/GO e do CPF/MF nº 587.101.831-91, doravante \"",
-   "mes": "2025-04",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000031/2025"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/31/arquivos/1",
-     "sha256": "7b192945e448660f2ead595b58a7abcc8d2223fa2d42ceb21856495c1d03533f",
-     "registro": "65784430bc891d7c714596c3879fc2302a329c91404f5b5dd0ff2ed7f6e70cbf",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "4fbe14c1b6bb31a29c8b361c094ae899c6fdeb58e6c36b9d8996ecb9625488ca",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "sem_representante",
-   "titulo": "Contrato sem o nome do representante da contratada",
-   "gravidade": "media",
-   "cnpj": "10280768000110",
-   "razao": "RESIDUO ZERO AMBIENTAL S.A",
-   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000064/2025, da contratada RESIDUO ZERO AMBIENTAL S.A (CNPJ 10280768000110), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
-   "mes": "2025-09",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000064/2025"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/64/arquivos/1",
-     "sha256": "5a740341ddd31de2c9d03808a87d387eb9bf8847fe5e1753cb5e01ade89baf04",
-     "registro": "e0b8aefe6e3f7f3085349f7d13d7c51c4b5a19e617c5319036fad0a6f68dd714",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "ac1b792df9ce89612d9e4eb6101acc6ac5f2ec33538a8a97b325a43feeeaf047",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "sem_representante",
-   "titulo": "Contrato sem o nome do representante da contratada",
-   "gravidade": "media",
-   "cnpj": "54647123000148",
-   "razao": "JT COMERCIO DE PRODUTOS MEDICOS LTDA",
-   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000068/2025, da contratada JT COMERCIO DE PRODUTOS MEDICOS LTDA (CNPJ 54647123000148), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
-   "mes": "2025-10",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000068/2025"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/68/arquivos/1",
-     "sha256": "948406cc51acd18381746bac565bdbdf6883f03afc1750c2bab308e604314ebd",
-     "registro": "780d74762cc1839090d12329e4c94cb13defaef45a7033633e3cd2e4a77de896",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "e11e9a9cd7aa29635d372bae9869ebef8ecc41d16c7041bc4d0d6df9b867ba43",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "sem_representante",
-   "titulo": "Contrato sem o nome do representante da contratada",
-   "gravidade": "media",
-   "cnpj": "12532358000144",
-   "razao": "A & G SERVICOS MEDICOS LTDA",
-   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000097/2025, da contratada A & G SERVICOS MEDICOS LTDA (CNPJ 12532358000144), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
-   "mes": "2025-11",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000097/2025"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/97/arquivos/1",
-     "sha256": "d286ada9af5fc3a3b581be664be34b02cbecd7b758e98bb185ba4e427265d935",
-     "registro": "55e0209ed0a2e1ae1e313b14223f43d957bf5634f152d6bc5edde42db3ffec03",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "c351fa1ba286d57457ca7fdeef07990a6d75fea42f7a8419cf22e5118e0fa45a",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "sem_representante",
-   "titulo": "Contrato sem o nome do representante da contratada",
-   "gravidade": "media",
-   "cnpj": "04369147000104",
-   "razao": "ABA MED S.A.",
-   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000042/2026, da contratada ABA MED S.A. (CNPJ 04369147000104), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
-   "mes": "2026-04",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000042/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/42/arquivos/1",
-     "sha256": "3ad5d7385a86c6a61b16b49eba6c828d2308699de4ecea7a6206e25a727a45cf",
-     "registro": "63fa58dfce456b25337c31dd5fb68834fa7f08add20f81aacce53fa766f44629",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "b0fb26724ede84316952b401fc097860cc67d7f74910e7ffcda7837ca3e1a51d",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "sem_representante",
-   "titulo": "Contrato sem o nome do representante da contratada",
-   "gravidade": "media",
-   "cnpj": "03225411000173",
-   "razao": "MISSNER & MISSNER LTDA.",
-   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000044/2026, da contratada MISSNER & MISSNER LTDA. (CNPJ 03225411000173), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
-   "mes": "2026-04",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000044/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/44/arquivos/1",
-     "sha256": "cde18530b9d17047d649b7dc6423aa8291e575aa15bfe6284afbc3fa41b2fb72",
-     "registro": "5af028d5b82f531fabb900f421616bda355b51adc64542402d294e8dec4f9068",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "d5b16a3e288237c5bf10694dd08702c5785bd8d913ab8f06eff25ed9c6abcd2a",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "sem_representante",
-   "titulo": "Contrato sem o nome do representante da contratada",
-   "gravidade": "media",
-   "cnpj": "28387424000170",
-   "razao": "M MED COMERCIAL DE MEDICAMENTOS E PRODUTOS HOSPITALARES LTDA",
-   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000047/2026, da contratada M MED COMERCIAL DE MEDICAMENTOS E PRODUTOS HOSPITALARES LTDA (CNPJ 28387424000170), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
-   "mes": "2026-04",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000047/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/47/arquivos/1",
-     "sha256": "9bee9ee0129f2ab210aace58c7b07f85e029141485319224fac7896c9f426259",
-     "registro": "f7d10f7ad36dfcc73315800b5066e9516689d06e60e132433be7cd43d4de9d47",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "859a7af3eca2a743bf706ef3fa2947cd293db4bb82407b40eefc24a14e8d64dc",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "sem_representante",
-   "titulo": "Contrato sem o nome do representante da contratada",
-   "gravidade": "media",
-   "cnpj": "10446719000104",
-   "razao": "BIOTEC BIOLOGICA INDUSTRIA FARMACEUTICA LTDA",
-   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000089/2026, da contratada BIOTEC BIOLOGICA INDUSTRIA FARMACEUTICA LTDA (CNPJ 10446719000104), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
-   "mes": "2026-07",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000089/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/89/arquivos/1",
-     "sha256": "b5ee93ac8dce2fcd4003580f295fd36e5aef1062783bf786c421c5e88385e72a",
-     "registro": "f3d1ed5f4af6635a696144859bd005fbc53dedc82c767e78f5dab573f5f886c2",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "e401fdc8d67031592dd1de17171902c122933f4bf7fcc50cb524189859a0ad1a",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "sem_representante",
-   "titulo": "Contrato sem o nome do representante da contratada",
-   "gravidade": "media",
-   "cnpj": "26889274000177",
-   "razao": "S.M GUIMARAES DISTRIBUIDORA IMPORTADORA E EXPORTADORA LTDA",
-   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000101/2026, da contratada S.M GUIMARAES DISTRIBUIDORA IMPORTADORA E EXPORTADORA LTDA (CNPJ 26889274000177), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
-   "mes": "2026-07",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000101/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/101/arquivos/1",
-     "sha256": "ed7dad1c8ecfcbfd41dfa566f628474c55d220b0cea47aa15a3d39806c686a1c",
-     "registro": "4188c459bb837131b1c6692d5e628819f1ded53a2c4adf343b60eb9a92e87911",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "f8fc4e981f500059b6264b69d14946459d333dd33511fc4847d9ecd72ea47361",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "11255156000130",
-   "razao": "BKM COMERCIO E LOCACAO DE EQUIPAMENTOS LTDA",
-   "texto": "o contrato 25141524000123-2-000158/2026 da contratada BKM COMERCIO E LOCACAO DE EQUIPAMENTOS LTDA (CNPJ 11255156000130) fala em procuração ou procurador: \"iada na Avenida Pires Fernandes, n° 556, Qd.59, Setor Aeroporto - Goidnia-GO, inscrita no CNPJ/MF sob o n° 11.255.156/0001-30, neste ato representada, mediante procuração pela Sra. DANIELLA RODRIGUES CARVALHO, brasileira, portador da Cédula de Identidade n°3825230 2 via PC/G0 e inscrita no CPF/MF so\"",
-   "mes": "2026-08",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000158/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/158/arquivos/1",
-     "sha256": "0e9ed4b617d208507d9150e8e63f156fb54ab1a79f49e8ba4f7c708722518abc",
-     "registro": "a16eef91d4c5116248da54156e143a661347880bc193c35ba9b59d78d1902c33",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "fdea914147335f2492a5c56b23c8275157cf99c94691b9302be5fe6ba5616114",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "sem_representante",
-   "titulo": "Contrato sem o nome do representante da contratada",
-   "gravidade": "media",
-   "cnpj": "01587609001496",
-   "razao": "SOCIEDADE GOIANA DE CULTURA",
-   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000528/2026, da contratada SOCIEDADE GOIANA DE CULTURA (CNPJ 01587609001496), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
-   "mes": "2026-09",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000528/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/528/arquivos/1",
-     "sha256": "6a4dde12bdc73042934793eda72cbad94ecefd10faea5ad78445ce753b5896ad",
-     "registro": "df38048fc5a3a12197efd150527db535c59a550cc4f356f835e8808c27766d9b",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "4da23988fde5b903faab94d38ee3134360dd96b70769edd4f53c56d7a0c4c91a",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "sem_representante",
-   "titulo": "Contrato sem o nome do representante da contratada",
-   "gravidade": "media",
-   "cnpj": "01437318000105",
-   "razao": "NOVACLINICA LIMITADA",
-   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000791/2026, da contratada NOVACLINICA LIMITADA (CNPJ 01437318000105), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
-   "mes": "2026-09",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-000791/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/791/arquivos/1",
-     "sha256": "160069d797e542d6fbdc75ae7b1a66170ca4bbe806bfbf4a1518566f33072b00",
-     "registro": "bc291d806ba64a20902fe837e4eb06613625f13f733691c1cae7be48033dde16",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "b5705b31e2d0e48a1161dc75fe34020b49c1166c99f6c083586476f843c1a3c7",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "33372251006278",
-   "razao": "IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA",
-   "texto": "o contrato 40475427000160-2-000006/2024 da contratada IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA (CNPJ 33372251006278) fala em procuração ou procurador: \"reito privado, Cnpj nº 33.372.251/0062-78 (FILIAL), com sede no Rio de Janeiro, RJ, à Avenida Pasteur, 138/146, CEP 22296- 900, representada legalmente por sua Procuradora, conforme procuração e documentos em anexo, doravante denominada Ibm ou Contratada\"",
-   "mes": "2025-05",
-   "orgao": "40475427000160",
-   "contratos": [
-    "40475427000160-2-000006/2024"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2024/6/arquivos/2",
-     "sha256": "91414166a3b1101e3af0e988baa5619c22c714b0f822509c08949398b5cd73c7",
-     "registro": "2e27b41151595280708294dc519abc2df56892d61f2de2f437b09bf378c4253b",
-     "quando": "2026-12-08",
-     "rotulo": "Outros Documentos 2"
-    }
-   ],
-   "hash": "ae6dc0ffb341a3221fa19b29b78aee82b32dac9179eebed840d5a6b31f2f5b65",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "33372251006278",
-   "razao": "IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA",
-   "texto": "o contrato 40475427000160-2-000003/2025 da contratada IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA (CNPJ 33372251006278) fala em procuração ou procurador: \"mos efeitos de direito. Goiânia, data da última assinatura eletrônica (ano 2025). Contratante: Fábio Christino Secretário Contratada: Guilherme Cançado Salazar Procurador Testemunhas: 1: ____________________________________________________ 2: ____________________________________________________ Cont\"",
-   "mes": "2025-05",
-   "orgao": "40475427000160",
-   "contratos": [
-    "40475427000160-2-000003/2025"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2025/3/arquivos/1",
-     "sha256": "13e804c472d2d3cf4fd6506a7f8233c3c3924cc5bba16beef2bacd5691375b68",
-     "registro": "ca1639a475669fb9e8827b07cc34e2d3db9902728ba523933e016da72ddf0652",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "a0731c4996c1b8f5bade65937a9b57017b2aeaa032684a33cdacb20cb8cf7ca1",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "sem_representante",
-   "titulo": "Contrato sem o nome do representante da contratada",
-   "gravidade": "media",
-   "cnpj": "33372251006278",
-   "razao": "IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA",
-   "texto": "em o trecho que qualifica a contratada do contrato 40475427000160-2-000003/2025, da contratada IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA (CNPJ 33372251006278), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
-   "mes": "2025-05",
-   "orgao": "40475427000160",
-   "contratos": [
-    "40475427000160-2-000003/2025"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2025/3/arquivos/1",
-     "sha256": "13e804c472d2d3cf4fd6506a7f8233c3c3924cc5bba16beef2bacd5691375b68",
-     "registro": "ca1639a475669fb9e8827b07cc34e2d3db9902728ba523933e016da72ddf0652",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "4635d0fcb0cc9758577a62c0e656922d1de832a8af029b3da5fa07759c1af916",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "07594862000139",
-   "razao": "SOFTWARE AG BRASIL INFORMATICA E SERVICOS LTDA.",
-   "texto": "o contrato 40475427000160-2-000006/2025 da contratada SOFTWARE AG BRASIL INFORMATICA E SERVICOS LTDA. (CNPJ 07594862000139) fala em procuração ou procurador: \"rivados. Não há transferência ou cessão por parte da fornecedora de qualquer direito de titularidade e a CONTRATADA reserva todos os direitos não expressamente outorgados sob este Contrato. 5. CLÁUSULA QUINTA, CONFIDENCIALIDADE 5.1. Informações Conﬁdenciais: Cada Parte terá acesso a informações con\"",
-   "mes": "2025-09",
-   "orgao": "40475427000160",
-   "contratos": [
-    "40475427000160-2-000006/2025"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2025/6/arquivos/1",
-     "sha256": "6255d2b7a9e0606d0157f885279f8d9afe1c3c3581ce370af624da35de7b4612",
-     "registro": "df43144fec99f51cdc5830141a09c31ed1d6eb30161975be20fbd0a24544303e",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "1fc12a10d7233bca87955d23ccd8392f1a747ae3ea28231339acfc2c3e59ad98",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "03647755000170",
-   "razao": "VASCONCELOS ALIMENTOS S.A.",
-   "texto": "o contrato 40475427000160-2-000007/2025 da contratada VASCONCELOS ALIMENTOS S.A. (CNPJ 03647755000170) fala em procuração ou procurador: \"à Rodovia BR 050, s/nº, Km 43, Distrito Industrial, Araguari, MG, CEP: 38446-232, inscrita no CNPJ/MF sob o nº 03.647.755/0001-70, neste ato representada, pelo PROCURADOR, Sr. RAFAEL MARQUES ALVES, brasileiro, solteiro, vendedor, portador da Carteira de IdenDdade nº 18.450.814 (SSP/MG), inscrito no \"",
-   "mes": "2025-11",
-   "orgao": "40475427000160",
-   "contratos": [
-    "40475427000160-2-000007/2025"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2025/7/arquivos/1",
-     "sha256": "f7d0f50ce5b6478e9e2447c6efd3855da1d32b7950b05687ac58cc4d310ac1e6",
-     "registro": "cae957ae4c0e6df895056982b2a9d852dba63db5fd108403ad764822be14e9b0",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    },
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2025/7/arquivos/2",
-     "sha256": "7f7633856dbb14b3c4d53b29c32e0a8c3c5e2796617aedf79d442990e311cccb",
-     "registro": "07aed531a0248bb030170300df1c18e58b22952e59af66d2a9978fc40c0e69cb",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 2"
-    }
-   ],
-   "hash": "bec06ffd47fdaea8bd350909dc3f98eec4f9d4613bdd51902ef0f67dfa8aa7d1",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "07157915000154",
-   "razao": "ACC BRASIL INDUSTRIA E COMERCIO DE COMPUTADORES LTDA",
-   "texto": "o contrato 40475427000160-2-000001/2026 da contratada ACC BRASIL INDUSTRIA E COMERCIO DE COMPUTADORES LTDA (CNPJ 07157915000154) fala em procuração ou procurador: \"3239-7794, e-mail: andamento@posiIvo.com.br / contratosgov@posiIvo.com.br, neste ato representada pelo DIRETOR PRESIDENTE, Sr. SILVIO FERRAZ DE CAMPOS, e pela PROCURADORA LEGAL, Sra. MARIA ELIANE RABEL CHEVONICA, conforme atos consItuIvos da empresa e documentos apresentados nos autos, doravante den\"",
-   "mes": "2026-03",
-   "orgao": "40475427000160",
-   "contratos": [
-    "40475427000160-2-000001/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/1/arquivos/1",
-     "sha256": "30d1cafc6ec6b050038eaaf0830d176fac2515ca84a7e26a44c5c0823ca62c97",
-     "registro": "1fa69a34c4b6f537358040b508f2a15cf8b06dc4168328af4a8cb46d31dd4ba1",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    },
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/1/arquivos/1",
-     "sha256": "30d1cafc6ec6b050038eaaf0830d176fac2515ca84a7e26a44c5c0823ca62c97",
-     "registro": "1fa69a34c4b6f537358040b508f2a15cf8b06dc4168328af4a8cb46d31dd4ba1",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    },
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/1/arquivos/2",
-     "sha256": "c6e82657aad269297065244aac67e99f42ec24a9841eeb6ade883931433655e6",
-     "registro": "87fda90448970ffd0cca5f17a02b6ee03472f808959438bad7c32df34d13d082",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 2"
-    }
-   ],
-   "hash": "aaad1d37aed20f202db76d55823260f4b5eea749c4134403bf1eea8fe8d623e0",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "30088923000370",
-   "razao": "CLEAR TECNOLOGIA DA INFORMACAO S.A.",
-   "texto": "o contrato 40475427000160-2-000002/2026 da contratada CLEAR TECNOLOGIA DA INFORMACAO S.A. (CNPJ 30088923000370) fala em procuração ou procurador: \"RICARDO CÉSAR DIAS, qualificado como procurador\"",
-   "mes": "2026-04",
-   "orgao": "40475427000160",
-   "contratos": [
-    "40475427000160-2-000002/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/2/arquivos/1",
-     "sha256": "8abd253d62250019449ed0540450284ca7027495464cbd9206f072583e03573c",
-     "registro": "433857e1f990a0b6eb43ae99ee7d5c065f78c187959a11c69461714ddcd8aa69",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    },
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/2/arquivos/1",
-     "sha256": "8abd253d62250019449ed0540450284ca7027495464cbd9206f072583e03573c",
-     "registro": "433857e1f990a0b6eb43ae99ee7d5c065f78c187959a11c69461714ddcd8aa69",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    },
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/2/arquivos/1",
-     "sha256": "8abd253d62250019449ed0540450284ca7027495464cbd9206f072583e03573c",
-     "registro": "433857e1f990a0b6eb43ae99ee7d5c065f78c187959a11c69461714ddcd8aa69",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "fdff9c24f6889176b42d84a6e77fcc564f0e5f1aa0f80ad2d28ba4a9c2f8b286",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "30088923000108",
-   "razao": "CLEAR TECNOLOGIA DA INFORMACAO S.A.",
-   "texto": "o contrato 40475427000160-2-000003/2026 da contratada CLEAR TECNOLOGIA DA INFORMACAO S.A. (CNPJ 30088923000108) fala em procuração ou procurador: \"RICARDO CÉSAR DIAS, qualificado como procurador\"",
-   "mes": "2026-04",
-   "orgao": "40475427000160",
-   "contratos": [
-    "40475427000160-2-000003/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/3/arquivos/1",
-     "sha256": "33353c5f76919c66a460a9cab5d6e4356f004e326ddd275fc524a58b0e1d0e4d",
-     "registro": "e74c809303ac55571af1fc5eeef382340b278767c794415e219bf1f2e3b389a9",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    },
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/3/arquivos/1",
-     "sha256": "33353c5f76919c66a460a9cab5d6e4356f004e326ddd275fc524a58b0e1d0e4d",
-     "registro": "e74c809303ac55571af1fc5eeef382340b278767c794415e219bf1f2e3b389a9",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "6ddeb0f67f84634e6de2855c2ea969306d52df31863113b8c7694bd850e9a95f",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "10452500000207",
-   "razao": "ACCERTE TECNOLOGIA DA INFORMACAO LTDA",
-   "texto": "o contrato 40475427000160-2-000004/2026 da contratada ACCERTE TECNOLOGIA DA INFORMACAO LTDA (CNPJ 10452500000207) fala em procuração ou procurador: \"elo SÓCIO ADMINISTRADOR, SR. CARLOS RODRIGO MARQUEZ CASTRO E SILVA, CPF/MF nº 889.634.621-53, RG nº 3667189 - SSP/GO, conforme atos constitutivos da empresa ou procuração apresentada nos autos, doravante denominado CONTRATADO\"",
-   "mes": "2026-04",
-   "orgao": "40475427000160",
-   "contratos": [
-    "40475427000160-2-000004/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/4/arquivos/1",
-     "sha256": "ec5973568b7c448634da27df869401e31c71206511fa3abd662f703841962fd7",
-     "registro": "176b857bed3c44edb244aecea4eeb5e3ef266a0acadbfea07231f360321e301e",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "8fd8b2324ff3d4388392f9b4f8fdcd7ac0db545a26cd29eb7df1294ad52561d0",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "11255156000130",
-   "razao": "BKM COMERCIO E LOCACAO DE EQUIPAMENTOS LTDA",
-   "texto": "o contrato 40475427000160-2-000005/2026 da contratada BKM COMERCIO E LOCACAO DE EQUIPAMENTOS LTDA (CNPJ 11255156000130) fala em procuração ou procurador: \"DANIELLA RODRIGUES CARVALHO, qualificado como procuradora\"",
-   "mes": "2026-06",
-   "orgao": "40475427000160",
-   "contratos": [
-    "40475427000160-2-000005/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/5/arquivos/1",
-     "sha256": "b4116eb634d0036c3e0c086f688c2e6fd39c83dfde85732f683f92dbc29b2c80",
-     "registro": "435b07a29d43bad3f04fcd6def6c7ed40f65438b23e2313e90fc5b2069e0a4cd",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    },
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/5/arquivos/1",
-     "sha256": "b4116eb634d0036c3e0c086f688c2e6fd39c83dfde85732f683f92dbc29b2c80",
-     "registro": "435b07a29d43bad3f04fcd6def6c7ed40f65438b23e2313e90fc5b2069e0a4cd",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "d8aaf7ae07c95ab83860e619b023ed9f3adaa82e9958de2f411bc36aea6e2a4e",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "sem_representante",
-   "titulo": "Contrato sem o nome do representante da contratada",
-   "gravidade": "media",
-   "cnpj": "36521392000262",
-   "razao": "GO VENDAS ELETRONICAS LTDA",
-   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-001007/2026, da contratada GO VENDAS ELETRONICAS LTDA (CNPJ 36521392000262), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
-   "mes": "2026-10",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-001007/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/1007/arquivos/1",
-     "sha256": "b830e5e4e15bd94c2d97e1dd8bfc1cb0ab2c9d719133bfa88fbbe1490f3fab11",
-     "registro": "f80173192572e3746eb3d8a00b03d47e67a0b4bbc9d5673f9b77c1c371b0c785",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "c25f560c19672bd92df2f1c489a9c5f24084e36dfe2abb1e75bbb5e22a37b4bd",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
   {
    "tipo": "cita_procuracao",
    "titulo": "Contrato cita procuração ou procurador da contratada",
@@ -1836,163 +1112,6 @@
    "tipo": "cita_procuracao",
    "titulo": "Contrato cita procuração ou procurador da contratada",
    "gravidade": "alta",
-   "cnpj": "44315919000140",
-   "razao": "FUNDACAO INSTITUTO DE ADMINISTRACAO",
-   "texto": "o contrato 01414465000151-2-000004/2026 da contratada FUNDACAO INSTITUTO DE ADMINISTRACAO (CNPJ 44315919000140) fala em procuração ou procurador: \", com sede na Avenida Doutora Ruth Cardoso, nº 7.221, Pinheiros, São Paulo/SP, CEP 05425-902, neste ato representada, na forma de seu Estatuto Social, por seus procuradores, Sr. EDUARDO SAVARESE NETO, inscrito no CPF/MF sob nº ***.***.978-24, e Sr. FABIO OGAWA HASHIMOTO, inscrito no CPF/MF sob o nº \"",
-   "mes": "2026-11",
-   "orgao": "01414465000151",
-   "contratos": [
-    "01414465000151-2-000004/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/01414465000151/contratos/2026/4/arquivos/1",
-     "sha256": "7db411444a9794cac2dd0707a4925e111fa67594fc36919348ec0a21c9ecada6",
-     "registro": "7fc95c0a2e6c2fb8f306d85e977067b8fb54b73ee955673138a979f2b0dc62ad",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "6bec98e49a94229d8243b4f4f7219c1c2461ed979e36c6f30ff6658ff8bfc9a7",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "66798507000140",
-   "razao": "INSTITUTO ZAQUEU LTDA",
-   "texto": "o contrato 01414465000151-2-000005/2026 da contratada INSTITUTO ZAQUEU LTDA (CNPJ 66798507000140) fala em procuração ou procurador: \"MENTO 17.1. É terminantemente vedado à CONTRATADA, seus sócios, administradores ou empregados atuar, direta ou indiretamente, como representantes, consultores, procuradores ou assessores de contribuintes, fornecedores ou prestadores de serviço que mantenham relação contratual ou liZgio com o Municíp\"",
-   "mes": "2026-11",
-   "orgao": "01414465000151",
-   "contratos": [
-    "01414465000151-2-000005/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/01414465000151/contratos/2026/5/arquivos/1",
-     "sha256": "276769666df54d4ed301afd33a7caf51ddd65d7bf0474da155a6cfaa50059ef5",
-     "registro": "668ab4d6fea8069fadb6d8cecc62db87fafaf80aaba9eff3980f382614c25ec1",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "88cb54dd6c658eee47fe78fea003837166e733ddeed707fb283facbe53518dfd",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "sem_representante",
-   "titulo": "Contrato sem o nome do representante da contratada",
-   "gravidade": "media",
-   "cnpj": "26176174000101",
-   "razao": "COOPERATIVA MISTA DA AGRICULTURA FAMILIAR DE TRINDADE GO CONTIGO",
-   "texto": "em o texto lido (a qualificação da contratada não foi localizada pelo CNPJ nem pela razão social) do contrato 04973965000111-2-000075/2026, da contratada COOPERATIVA MISTA DA AGRICULTURA FAMILIAR DE TRINDADE GO CONTIGO (CNPJ 26176174000101), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
-   "mes": "2026-11",
-   "orgao": "04973965000111",
-   "contratos": [
-    "04973965000111-2-000075/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/04973965000111/contratos/2026/75/arquivos/1",
-     "sha256": "8fd448cbdcc7e5059bcba8e0b20be31dd1439e135221f7bee4879d0b7f96bf34",
-     "registro": "44dcee4ba0339a96e9cd48f99bfda0ae4a89fa1f622c3ca6db1141d0664fcfe7",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "562336b1a90ff7100c4add94e90d97a01bdd353e762e313341f256dcd74e533c",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "31444094000111",
-   "razao": "SOCIEDADE BRASILEIRA DE CARDIOLOGIA",
-   "texto": "o contrato 25141524000123-2-001037/2026 da contratada SOCIEDADE BRASILEIRA DE CARDIOLOGIA (CNPJ 31444094000111) fala em procuração ou procurador: \"com sede na Avenida Marechal Câmara, nº 160, 3º andar, Centro, Rio de Janeiro, RJ, inscrita no CNPJ sob nº 31.444.094/0001-11, neste ato representada por seu procurador DANIEL DOPPLER GALELLI, brasileiro, casado, administrador, portador da Cédula de Iden2dade RG nº 30.380.916-4, expedido pelo Detra\"",
-   "mes": "2026-11",
-   "orgao": "25141524000123",
-   "contratos": [
-    "25141524000123-2-001037/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/1037/arquivos/1",
-     "sha256": "a4fc0b9e69cd46a93c1f6201bde3ba5e161c97947e8c7a9a359c0f0b41d83421",
-     "registro": "0b79726725c4c7a51ff99d7c255408af603409f8d305739cf5c855c301814ab0",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "18a28784c4069655b1fdc49d342ff25ad9ea18b7bdbe7100b788c9c1bcefa659",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
-   "cnpj": "33372251006278",
-   "razao": "IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA",
-   "texto": "o contrato 40475427000160-2-000006/2026 da contratada IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA (CNPJ 33372251006278) fala em procuração ou procurador: \"GUILHERME CANÇADO SALAZAR, qualificado como procurador\"",
-   "mes": "2026-11",
-   "orgao": "40475427000160",
-   "contratos": [
-    "40475427000160-2-000006/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/6/arquivos/1",
-     "sha256": "e6ae15b736cd5ffd05f9058b3eeafa2f1d60e51f00dca5fe9d8b13ab019a8609",
-     "registro": "dc6d325bb7332d0d3c8beb1b36a31b1ef9b9f1731a3b11d22c9d5aa9a51b8617",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    },
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/6/arquivos/1",
-     "sha256": "e6ae15b736cd5ffd05f9058b3eeafa2f1d60e51f00dca5fe9d8b13ab019a8609",
-     "registro": "dc6d325bb7332d0d3c8beb1b36a31b1ef9b9f1731a3b11d22c9d5aa9a51b8617",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "7fd4ce4b1c627f15948e9af373b9290cb65a6f9f3b8704008a9ca19495809f8a",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "sem_representante",
-   "titulo": "Contrato sem o nome do representante da contratada",
-   "gravidade": "media",
-   "cnpj": "07797967000195",
-   "razao": "NP TECNOLOGIA E GESTAO DE DADOS LTDA",
-   "texto": "em o trecho que qualifica a contratada do contrato 40478566000148-2-000001/2026, da contratada NP TECNOLOGIA E GESTAO DE DADOS LTDA (CNPJ 07797967000195), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
-   "mes": "2026-11",
-   "orgao": "40478566000148",
-   "contratos": [
-    "40478566000148-2-000001/2026"
-   ],
-   "por_nome": false,
-   "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40478566000148/contratos/2026/1/arquivos/1",
-     "sha256": "c2498a63b51e0549c1e6093b1daa43a1ebbc5668d1b8292e969a2cd237f5f98e",
-     "registro": "4d519aaad6baedc1a7ede15ffb196d9e820250cc750d0a5d9c076f1cd0ff1b9e",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    }
-   ],
-   "hash": "e04257e0c1f49955ea46fb0c8d023a7d3c020ef001dfac5267acc99a888fbbf9",
-   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
-  },
-  {
-   "tipo": "cita_procuracao",
-   "titulo": "Contrato cita procuração ou procurador da contratada",
-   "gravidade": "alta",
    "cnpj": "01536754000123",
    "razao": "J. CAMARA & IRMAOS LTDA",
    "texto": "o contrato 08948407000157-2-000017/2025 da contratada J. CAMARA & IRMAOS LTDA (CNPJ 01536754000123) fala em procuração ou procurador: \"Breno Machado, qualificado como procuradores\"",
@@ -2493,6 +1612,937 @@
     }
    ],
    "hash": "7dc07f6b5b4d42d7a20500d89c4f029e82d191e66a60baa8d64c368f0a38c003",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "07847837000110",
+   "razao": "CIENTIFICA MEDICA HOSPITAL LTDA EM RECUPERACAO JUDICIAL",
+   "texto": "o contrato 25141524000123-2-000009/2025 da contratada CIENTIFICA MEDICA HOSPITAL LTDA EM RECUPERACAO JUDICIAL (CNPJ 07847837000110) fala em procuração ou procurador: \"9-A; Lote 06;, Vila Brasilia - Aparecida De Goiania GO, CEP: 74.911- 360, Fone: : (62) 3088-9700, e-mail: contato@cientificahospitalar.com.br, representada por procuração, pelo Sr. LEANDRO FERNANDES DE JESUS PEREIRA, brasileiro, portador do RG N° 4599955 DGPC/GO e do CPF/MF nº 013.556.261-96, dorava\"",
+   "mes": "2025-02",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000009/2025"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/9/arquivos/1",
+     "sha256": "5062c2113c7b4dd8cab75b425fb44b4b145e0a35d5686b6a7287d93181c71a6b",
+     "registro": "00bd03e6b7291d3e3d4b425b90733bc2e7bc39bbdb7f3ccbb5c348b641834faf",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "182bb27a3b0444dae302bd0bb10754c5edc3eb31e998b9e3fadd9bec16babd15",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "08774906000175",
+   "razao": "HOSPDROGAS COMERCIAL LTDA",
+   "texto": "o contrato 25141524000123-2-000021/2025 da contratada HOSPDROGAS COMERCIAL LTDA (CNPJ 08774906000175) fala em procuração ou procurador: \"o B, Bairro Expansul, Aparecida de Goiânia, Goiás, CEP: 74.986-710, Fone: : (62) 4012 -1199 ramal 2008, e-maillicitacao@hospdrogas.com.br, representada por seu Procurador LUIS ALFREDO LIMA SILVA, brasileiro, portador do RG N° 2008050283-5 SSP/CE e do CPF/MF n° 064.528.653-23, doravante denominada CO\"",
+   "mes": "2025-04",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000021/2025"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/21/arquivos/1",
+     "sha256": "a60248f1f8e34c87e215cf638f6fe2c6828218c01c0f421439d94cf68afeff59",
+     "registro": "bc73e5741fa3a7c9fe877f56c983bdf0be1d80a2d011b82b37c96f5f5a7bc799",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "4c54d16e3b4c044861a9c381c8f8314b83cdbb3415f5ab16ff1fb566364fb99a",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "81706251000198",
+   "razao": "PROMEFARMA MEDICAMENTOS E PRODUTOS HOSPITALARES LTDA",
+   "texto": "o contrato 25141524000123-2-000023/2025 da contratada PROMEFARMA MEDICAMENTOS E PRODUTOS HOSPITALARES LTDA (CNPJ 81706251000198) fala em procuração ou procurador: \"ua João Amaral de Almeida, 100 - Cidade Industrial, Curitiba - PR - CEP: 81170-520, Fone: (41) 3165-7900, e-mail: empenhosl@promefarma.com.br, representada por procuração, pelo Sr. JEFERSON CAMPOS MASTALER, brasileiro, portador do RG n° 88828933 SSP/PR e do CPF/MF n° 037.193.609-89, doravante denomi\"",
+   "mes": "2025-04",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000023/2025"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/23/arquivos/1",
+     "sha256": "cb095b85effa8fb48e4350c52e2dac57de53eaa193763cf7f1540ed5e2a95436",
+     "registro": "20b4e5ac1971c9f1981a7f008c43d17594c4a991c1f07fb65779281824a95ec2",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "653154cb58c6cc6e38f73c0c608ec7e1c229527e86c27cb1175c0829efcaaf5f",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "07847837000110",
+   "razao": "CIENTIFICA MEDICA HOSPITAL LTDA EM RECUPERACAO JUDICIAL",
+   "texto": "o contrato 25141524000123-2-000024/2025 da contratada CIENTIFICA MEDICA HOSPITAL LTDA EM RECUPERACAO JUDICIAL (CNPJ 07847837000110) fala em procuração ou procurador: \"-A, Lt. 06, Vila Brasília, CEP: 74.911-360, em Aparecida de Goiânia/GO, Fone: (62) 3088-9700, e-mail: licitacao17@cientificahospitalar.com.br, representada por procuração, pelo Sr. LEANDRO FERNANDES DE JESUS PEREIRA, brasileiro, portador do RG n° 4599955 DGPC-GO e do CPF/MF nº 013.556.261-96, dorava\"",
+   "mes": "2025-04",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000024/2025"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/24/arquivos/1",
+     "sha256": "9a0270ce8f7fda507de80a0a7db6486fe4cdb3d620aff3a168d10f5a6080eb8e",
+     "registro": "79f14440bf8848edf6f92b50e2ad7428998bbdd5691c3df51b3d573aa0eb7fc4",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "6af7b9d3ecc3f73507b322706989712bd0c46f963e8bb297d1204fa0fd6bf9ba",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "14115388000180",
+   "razao": "ELLO DISTRIBUICAO LTDA",
+   "texto": "o contrato 25141524000123-2-000031/2025 da contratada ELLO DISTRIBUICAO LTDA (CNPJ 14115388000180) fala em procuração ou procurador: \"ápolis Lote 2 - Fazenda Planície Petrópolis Goiânia, GO, CEP: 74780-562, Telefone: (62) 4009-2100, E-mail: licitacao@ellodistribuicao.com.br, representada por procuração, pela Sra. RAQUEL SALLES CAIXETA BORGES, brasileira, portadora do RG n° 1848360 DGPC/GO e do CPF/MF nº 587.101.831-91, doravante \"",
+   "mes": "2025-04",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000031/2025"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/31/arquivos/1",
+     "sha256": "7b192945e448660f2ead595b58a7abcc8d2223fa2d42ceb21856495c1d03533f",
+     "registro": "65784430bc891d7c714596c3879fc2302a329c91404f5b5dd0ff2ed7f6e70cbf",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "4fbe14c1b6bb31a29c8b361c094ae899c6fdeb58e6c36b9d8996ecb9625488ca",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "10280768000110",
+   "razao": "RESIDUO ZERO AMBIENTAL S.A",
+   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000064/2025, da contratada RESIDUO ZERO AMBIENTAL S.A (CNPJ 10280768000110), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2025-09",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000064/2025"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/64/arquivos/1",
+     "sha256": "5a740341ddd31de2c9d03808a87d387eb9bf8847fe5e1753cb5e01ade89baf04",
+     "registro": "e0b8aefe6e3f7f3085349f7d13d7c51c4b5a19e617c5319036fad0a6f68dd714",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "ac1b792df9ce89612d9e4eb6101acc6ac5f2ec33538a8a97b325a43feeeaf047",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "54647123000148",
+   "razao": "JT COMERCIO DE PRODUTOS MEDICOS LTDA",
+   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000068/2025, da contratada JT COMERCIO DE PRODUTOS MEDICOS LTDA (CNPJ 54647123000148), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2025-10",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000068/2025"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/68/arquivos/1",
+     "sha256": "948406cc51acd18381746bac565bdbdf6883f03afc1750c2bab308e604314ebd",
+     "registro": "780d74762cc1839090d12329e4c94cb13defaef45a7033633e3cd2e4a77de896",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "e11e9a9cd7aa29635d372bae9869ebef8ecc41d16c7041bc4d0d6df9b867ba43",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "12532358000144",
+   "razao": "A & G SERVICOS MEDICOS LTDA",
+   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000097/2025, da contratada A & G SERVICOS MEDICOS LTDA (CNPJ 12532358000144), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2025-11",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000097/2025"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2025/97/arquivos/1",
+     "sha256": "d286ada9af5fc3a3b581be664be34b02cbecd7b758e98bb185ba4e427265d935",
+     "registro": "55e0209ed0a2e1ae1e313b14223f43d957bf5634f152d6bc5edde42db3ffec03",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "c351fa1ba286d57457ca7fdeef07990a6d75fea42f7a8419cf22e5118e0fa45a",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "04369147000104",
+   "razao": "ABA MED S.A.",
+   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000042/2026, da contratada ABA MED S.A. (CNPJ 04369147000104), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2026-04",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000042/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/42/arquivos/1",
+     "sha256": "3ad5d7385a86c6a61b16b49eba6c828d2308699de4ecea7a6206e25a727a45cf",
+     "registro": "63fa58dfce456b25337c31dd5fb68834fa7f08add20f81aacce53fa766f44629",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "b0fb26724ede84316952b401fc097860cc67d7f74910e7ffcda7837ca3e1a51d",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "03225411000173",
+   "razao": "MISSNER & MISSNER LTDA.",
+   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000044/2026, da contratada MISSNER & MISSNER LTDA. (CNPJ 03225411000173), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2026-04",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000044/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/44/arquivos/1",
+     "sha256": "cde18530b9d17047d649b7dc6423aa8291e575aa15bfe6284afbc3fa41b2fb72",
+     "registro": "5af028d5b82f531fabb900f421616bda355b51adc64542402d294e8dec4f9068",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "d5b16a3e288237c5bf10694dd08702c5785bd8d913ab8f06eff25ed9c6abcd2a",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "28387424000170",
+   "razao": "M MED COMERCIAL DE MEDICAMENTOS E PRODUTOS HOSPITALARES LTDA",
+   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000047/2026, da contratada M MED COMERCIAL DE MEDICAMENTOS E PRODUTOS HOSPITALARES LTDA (CNPJ 28387424000170), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2026-04",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000047/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/47/arquivos/1",
+     "sha256": "9bee9ee0129f2ab210aace58c7b07f85e029141485319224fac7896c9f426259",
+     "registro": "f7d10f7ad36dfcc73315800b5066e9516689d06e60e132433be7cd43d4de9d47",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "859a7af3eca2a743bf706ef3fa2947cd293db4bb82407b40eefc24a14e8d64dc",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "10446719000104",
+   "razao": "BIOTEC BIOLOGICA INDUSTRIA FARMACEUTICA LTDA",
+   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000089/2026, da contratada BIOTEC BIOLOGICA INDUSTRIA FARMACEUTICA LTDA (CNPJ 10446719000104), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2026-07",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000089/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/89/arquivos/1",
+     "sha256": "b5ee93ac8dce2fcd4003580f295fd36e5aef1062783bf786c421c5e88385e72a",
+     "registro": "f3d1ed5f4af6635a696144859bd005fbc53dedc82c767e78f5dab573f5f886c2",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "e401fdc8d67031592dd1de17171902c122933f4bf7fcc50cb524189859a0ad1a",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "26889274000177",
+   "razao": "S.M GUIMARAES DISTRIBUIDORA IMPORTADORA E EXPORTADORA LTDA",
+   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000101/2026, da contratada S.M GUIMARAES DISTRIBUIDORA IMPORTADORA E EXPORTADORA LTDA (CNPJ 26889274000177), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2026-07",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000101/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/101/arquivos/1",
+     "sha256": "ed7dad1c8ecfcbfd41dfa566f628474c55d220b0cea47aa15a3d39806c686a1c",
+     "registro": "4188c459bb837131b1c6692d5e628819f1ded53a2c4adf343b60eb9a92e87911",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "f8fc4e981f500059b6264b69d14946459d333dd33511fc4847d9ecd72ea47361",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "11255156000130",
+   "razao": "BKM COMERCIO E LOCACAO DE EQUIPAMENTOS LTDA",
+   "texto": "o contrato 25141524000123-2-000158/2026 da contratada BKM COMERCIO E LOCACAO DE EQUIPAMENTOS LTDA (CNPJ 11255156000130) fala em procuração ou procurador: \"iada na Avenida Pires Fernandes, n° 556, Qd.59, Setor Aeroporto - Goidnia-GO, inscrita no CNPJ/MF sob o n° 11.255.156/0001-30, neste ato representada, mediante procuração pela Sra. DANIELLA RODRIGUES CARVALHO, brasileira, portador da Cédula de Identidade n°3825230 2 via PC/G0 e inscrita no CPF/MF so\"",
+   "mes": "2026-08",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000158/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/158/arquivos/1",
+     "sha256": "0e9ed4b617d208507d9150e8e63f156fb54ab1a79f49e8ba4f7c708722518abc",
+     "registro": "a16eef91d4c5116248da54156e143a661347880bc193c35ba9b59d78d1902c33",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "fdea914147335f2492a5c56b23c8275157cf99c94691b9302be5fe6ba5616114",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "01587609001496",
+   "razao": "SOCIEDADE GOIANA DE CULTURA",
+   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000528/2026, da contratada SOCIEDADE GOIANA DE CULTURA (CNPJ 01587609001496), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2026-09",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000528/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/528/arquivos/1",
+     "sha256": "6a4dde12bdc73042934793eda72cbad94ecefd10faea5ad78445ce753b5896ad",
+     "registro": "df38048fc5a3a12197efd150527db535c59a550cc4f356f835e8808c27766d9b",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "4da23988fde5b903faab94d38ee3134360dd96b70769edd4f53c56d7a0c4c91a",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "01437318000105",
+   "razao": "NOVACLINICA LIMITADA",
+   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-000791/2026, da contratada NOVACLINICA LIMITADA (CNPJ 01437318000105), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2026-09",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-000791/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/791/arquivos/1",
+     "sha256": "160069d797e542d6fbdc75ae7b1a66170ca4bbe806bfbf4a1518566f33072b00",
+     "registro": "bc291d806ba64a20902fe837e4eb06613625f13f733691c1cae7be48033dde16",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "b5705b31e2d0e48a1161dc75fe34020b49c1166c99f6c083586476f843c1a3c7",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "36521392000262",
+   "razao": "GO VENDAS ELETRONICAS LTDA",
+   "texto": "em o trecho que qualifica a contratada do contrato 25141524000123-2-001007/2026, da contratada GO VENDAS ELETRONICAS LTDA (CNPJ 36521392000262), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2026-10",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-001007/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/1007/arquivos/1",
+     "sha256": "b830e5e4e15bd94c2d97e1dd8bfc1cb0ab2c9d719133bfa88fbbe1490f3fab11",
+     "registro": "f80173192572e3746eb3d8a00b03d47e67a0b4bbc9d5673f9b77c1c371b0c785",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "c25f560c19672bd92df2f1c489a9c5f24084e36dfe2abb1e75bbb5e22a37b4bd",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "33372251006278",
+   "razao": "IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA",
+   "texto": "o contrato 40475427000160-2-000006/2024 da contratada IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA (CNPJ 33372251006278) fala em procuração ou procurador: \"reito privado, Cnpj nº 33.372.251/0062-78 (FILIAL), com sede no Rio de Janeiro, RJ, à Avenida Pasteur, 138/146, CEP 22296- 900, representada legalmente por sua Procuradora, conforme procuração e documentos em anexo, doravante denominada Ibm ou Contratada\"",
+   "mes": "2025-05",
+   "orgao": "40475427000160",
+   "contratos": [
+    "40475427000160-2-000006/2024"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2024/6/arquivos/2",
+     "sha256": "91414166a3b1101e3af0e988baa5619c22c714b0f822509c08949398b5cd73c7",
+     "registro": "2e27b41151595280708294dc519abc2df56892d61f2de2f437b09bf378c4253b",
+     "quando": "2026-12-08",
+     "rotulo": "Outros Documentos 2"
+    }
+   ],
+   "hash": "ae6dc0ffb341a3221fa19b29b78aee82b32dac9179eebed840d5a6b31f2f5b65",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "33372251006278",
+   "razao": "IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA",
+   "texto": "o contrato 40475427000160-2-000003/2025 da contratada IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA (CNPJ 33372251006278) fala em procuração ou procurador: \"mos efeitos de direito. Goiânia, data da última assinatura eletrônica (ano 2025). Contratante: Fábio Christino Secretário Contratada: Guilherme Cançado Salazar Procurador Testemunhas: 1: ____________________________________________________ 2: ____________________________________________________ Cont\"",
+   "mes": "2025-05",
+   "orgao": "40475427000160",
+   "contratos": [
+    "40475427000160-2-000003/2025"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2025/3/arquivos/1",
+     "sha256": "13e804c472d2d3cf4fd6506a7f8233c3c3924cc5bba16beef2bacd5691375b68",
+     "registro": "ca1639a475669fb9e8827b07cc34e2d3db9902728ba523933e016da72ddf0652",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "a0731c4996c1b8f5bade65937a9b57017b2aeaa032684a33cdacb20cb8cf7ca1",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "33372251006278",
+   "razao": "IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA",
+   "texto": "em o trecho que qualifica a contratada do contrato 40475427000160-2-000003/2025, da contratada IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA (CNPJ 33372251006278), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2025-05",
+   "orgao": "40475427000160",
+   "contratos": [
+    "40475427000160-2-000003/2025"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2025/3/arquivos/1",
+     "sha256": "13e804c472d2d3cf4fd6506a7f8233c3c3924cc5bba16beef2bacd5691375b68",
+     "registro": "ca1639a475669fb9e8827b07cc34e2d3db9902728ba523933e016da72ddf0652",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "4635d0fcb0cc9758577a62c0e656922d1de832a8af029b3da5fa07759c1af916",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "07594862000139",
+   "razao": "SOFTWARE AG BRASIL INFORMATICA E SERVICOS LTDA.",
+   "texto": "o contrato 40475427000160-2-000006/2025 da contratada SOFTWARE AG BRASIL INFORMATICA E SERVICOS LTDA. (CNPJ 07594862000139) fala em procuração ou procurador: \"rivados. Não há transferência ou cessão por parte da fornecedora de qualquer direito de titularidade e a CONTRATADA reserva todos os direitos não expressamente outorgados sob este Contrato. 5. CLÁUSULA QUINTA, CONFIDENCIALIDADE 5.1. Informações Conﬁdenciais: Cada Parte terá acesso a informações con\"",
+   "mes": "2025-09",
+   "orgao": "40475427000160",
+   "contratos": [
+    "40475427000160-2-000006/2025"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2025/6/arquivos/1",
+     "sha256": "6255d2b7a9e0606d0157f885279f8d9afe1c3c3581ce370af624da35de7b4612",
+     "registro": "df43144fec99f51cdc5830141a09c31ed1d6eb30161975be20fbd0a24544303e",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "1fc12a10d7233bca87955d23ccd8392f1a747ae3ea28231339acfc2c3e59ad98",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "03647755000170",
+   "razao": "VASCONCELOS ALIMENTOS S.A.",
+   "texto": "o contrato 40475427000160-2-000007/2025 da contratada VASCONCELOS ALIMENTOS S.A. (CNPJ 03647755000170) fala em procuração ou procurador: \"à Rodovia BR 050, s/nº, Km 43, Distrito Industrial, Araguari, MG, CEP: 38446-232, inscrita no CNPJ/MF sob o nº 03.647.755/0001-70, neste ato representada, pelo PROCURADOR, Sr. RAFAEL MARQUES ALVES, brasileiro, solteiro, vendedor, portador da Carteira de IdenDdade nº 18.450.814 (SSP/MG), inscrito no \"",
+   "mes": "2025-11",
+   "orgao": "40475427000160",
+   "contratos": [
+    "40475427000160-2-000007/2025"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2025/7/arquivos/1",
+     "sha256": "f7d0f50ce5b6478e9e2447c6efd3855da1d32b7950b05687ac58cc4d310ac1e6",
+     "registro": "cae957ae4c0e6df895056982b2a9d852dba63db5fd108403ad764822be14e9b0",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
+    },
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2025/7/arquivos/2",
+     "sha256": "7f7633856dbb14b3c4d53b29c32e0a8c3c5e2796617aedf79d442990e311cccb",
+     "registro": "07aed531a0248bb030170300df1c18e58b22952e59af66d2a9978fc40c0e69cb",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 2"
+    }
+   ],
+   "hash": "bec06ffd47fdaea8bd350909dc3f98eec4f9d4613bdd51902ef0f67dfa8aa7d1",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "07157915000154",
+   "razao": "ACC BRASIL INDUSTRIA E COMERCIO DE COMPUTADORES LTDA",
+   "texto": "o contrato 40475427000160-2-000001/2026 da contratada ACC BRASIL INDUSTRIA E COMERCIO DE COMPUTADORES LTDA (CNPJ 07157915000154) fala em procuração ou procurador: \"3239-7794, e-mail: andamento@posiIvo.com.br / contratosgov@posiIvo.com.br, neste ato representada pelo DIRETOR PRESIDENTE, Sr. SILVIO FERRAZ DE CAMPOS, e pela PROCURADORA LEGAL, Sra. MARIA ELIANE RABEL CHEVONICA, conforme atos consItuIvos da empresa e documentos apresentados nos autos, doravante den\"",
+   "mes": "2026-03",
+   "orgao": "40475427000160",
+   "contratos": [
+    "40475427000160-2-000001/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/1/arquivos/1",
+     "sha256": "30d1cafc6ec6b050038eaaf0830d176fac2515ca84a7e26a44c5c0823ca62c97",
+     "registro": "1fa69a34c4b6f537358040b508f2a15cf8b06dc4168328af4a8cb46d31dd4ba1",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    },
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/1/arquivos/1",
+     "sha256": "30d1cafc6ec6b050038eaaf0830d176fac2515ca84a7e26a44c5c0823ca62c97",
+     "registro": "1fa69a34c4b6f537358040b508f2a15cf8b06dc4168328af4a8cb46d31dd4ba1",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    },
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/1/arquivos/2",
+     "sha256": "c6e82657aad269297065244aac67e99f42ec24a9841eeb6ade883931433655e6",
+     "registro": "87fda90448970ffd0cca5f17a02b6ee03472f808959438bad7c32df34d13d082",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 2"
+    }
+   ],
+   "hash": "aaad1d37aed20f202db76d55823260f4b5eea749c4134403bf1eea8fe8d623e0",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "30088923000370",
+   "razao": "CLEAR TECNOLOGIA DA INFORMACAO S.A.",
+   "texto": "o contrato 40475427000160-2-000002/2026 da contratada CLEAR TECNOLOGIA DA INFORMACAO S.A. (CNPJ 30088923000370) fala em procuração ou procurador: \"RICARDO CÉSAR DIAS, qualificado como procurador\"",
+   "mes": "2026-04",
+   "orgao": "40475427000160",
+   "contratos": [
+    "40475427000160-2-000002/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/2/arquivos/1",
+     "sha256": "8abd253d62250019449ed0540450284ca7027495464cbd9206f072583e03573c",
+     "registro": "433857e1f990a0b6eb43ae99ee7d5c065f78c187959a11c69461714ddcd8aa69",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    },
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/2/arquivos/1",
+     "sha256": "8abd253d62250019449ed0540450284ca7027495464cbd9206f072583e03573c",
+     "registro": "433857e1f990a0b6eb43ae99ee7d5c065f78c187959a11c69461714ddcd8aa69",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    },
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/2/arquivos/1",
+     "sha256": "8abd253d62250019449ed0540450284ca7027495464cbd9206f072583e03573c",
+     "registro": "433857e1f990a0b6eb43ae99ee7d5c065f78c187959a11c69461714ddcd8aa69",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "fdff9c24f6889176b42d84a6e77fcc564f0e5f1aa0f80ad2d28ba4a9c2f8b286",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "30088923000108",
+   "razao": "CLEAR TECNOLOGIA DA INFORMACAO S.A.",
+   "texto": "o contrato 40475427000160-2-000003/2026 da contratada CLEAR TECNOLOGIA DA INFORMACAO S.A. (CNPJ 30088923000108) fala em procuração ou procurador: \"RICARDO CÉSAR DIAS, qualificado como procurador\"",
+   "mes": "2026-04",
+   "orgao": "40475427000160",
+   "contratos": [
+    "40475427000160-2-000003/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/3/arquivos/1",
+     "sha256": "33353c5f76919c66a460a9cab5d6e4356f004e326ddd275fc524a58b0e1d0e4d",
+     "registro": "e74c809303ac55571af1fc5eeef382340b278767c794415e219bf1f2e3b389a9",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    },
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/3/arquivos/1",
+     "sha256": "33353c5f76919c66a460a9cab5d6e4356f004e326ddd275fc524a58b0e1d0e4d",
+     "registro": "e74c809303ac55571af1fc5eeef382340b278767c794415e219bf1f2e3b389a9",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "6ddeb0f67f84634e6de2855c2ea969306d52df31863113b8c7694bd850e9a95f",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "10452500000207",
+   "razao": "ACCERTE TECNOLOGIA DA INFORMACAO LTDA",
+   "texto": "o contrato 40475427000160-2-000004/2026 da contratada ACCERTE TECNOLOGIA DA INFORMACAO LTDA (CNPJ 10452500000207) fala em procuração ou procurador: \"elo SÓCIO ADMINISTRADOR, SR. CARLOS RODRIGO MARQUEZ CASTRO E SILVA, CPF/MF nº 889.634.621-53, RG nº 3667189 - SSP/GO, conforme atos constitutivos da empresa ou procuração apresentada nos autos, doravante denominado CONTRATADO\"",
+   "mes": "2026-04",
+   "orgao": "40475427000160",
+   "contratos": [
+    "40475427000160-2-000004/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/4/arquivos/1",
+     "sha256": "ec5973568b7c448634da27df869401e31c71206511fa3abd662f703841962fd7",
+     "registro": "176b857bed3c44edb244aecea4eeb5e3ef266a0acadbfea07231f360321e301e",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "8fd8b2324ff3d4388392f9b4f8fdcd7ac0db545a26cd29eb7df1294ad52561d0",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "11255156000130",
+   "razao": "BKM COMERCIO E LOCACAO DE EQUIPAMENTOS LTDA",
+   "texto": "o contrato 40475427000160-2-000005/2026 da contratada BKM COMERCIO E LOCACAO DE EQUIPAMENTOS LTDA (CNPJ 11255156000130) fala em procuração ou procurador: \"DANIELLA RODRIGUES CARVALHO, qualificado como procuradora\"",
+   "mes": "2026-06",
+   "orgao": "40475427000160",
+   "contratos": [
+    "40475427000160-2-000005/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/5/arquivos/1",
+     "sha256": "b4116eb634d0036c3e0c086f688c2e6fd39c83dfde85732f683f92dbc29b2c80",
+     "registro": "435b07a29d43bad3f04fcd6def6c7ed40f65438b23e2313e90fc5b2069e0a4cd",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    },
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/5/arquivos/1",
+     "sha256": "b4116eb634d0036c3e0c086f688c2e6fd39c83dfde85732f683f92dbc29b2c80",
+     "registro": "435b07a29d43bad3f04fcd6def6c7ed40f65438b23e2313e90fc5b2069e0a4cd",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "d8aaf7ae07c95ab83860e619b023ed9f3adaa82e9958de2f411bc36aea6e2a4e",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "26660289000169",
+   "razao": "ASSOCIACAO DOS PROCURADORES DE GOIANIA - APROG",
+   "texto": "o contrato 00001727000193-2-000029/2026 da contratada ASSOCIACAO DOS PROCURADORES DE GOIANIA - APROG (CNPJ 26660289000169) fala em procuração ou procurador: \"----------------------------------------------------------------+-------------------------------+ | Beneficiario ou Recolhedor | CPF ou CNPJ | | ASSOCIACAO DOS PROCURADORES DE GOIANIA - APROG | 26660289/0001-69 |ASSOCIACAO DOS PROCURADORES DE GOIANIA - APROG 26660289/0001-69 +-----------------------\"",
+   "mes": "2026-12",
+   "orgao": "00001727000193",
+   "contratos": [
+    "00001727000193-2-000029/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/00001727000193/contratos/2026/29/arquivos/1",
+     "sha256": "3898702f87af6130a90a4fa3843a447900ca980661d93da6e835afe41bfffb7e",
+     "registro": "56e40d0459a2bd2cb9c5ec40c786ae83bd615a3f595ce6892843bdc55c20e7f4",
+     "quando": "2026-12-18",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "d1a5a6ca4e68ce3d528601839cf2d95c9cd11dc92a60677ea0223109949800ac",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "26660289000169",
+   "razao": "ASSOCIACAO DOS PROCURADORES DE GOIANIA - APROG",
+   "texto": "em o trecho que qualifica a contratada do contrato 00001727000193-2-000029/2026, da contratada ASSOCIACAO DOS PROCURADORES DE GOIANIA - APROG (CNPJ 26660289000169), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2026-12",
+   "orgao": "00001727000193",
+   "contratos": [
+    "00001727000193-2-000029/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/00001727000193/contratos/2026/29/arquivos/1",
+     "sha256": "3898702f87af6130a90a4fa3843a447900ca980661d93da6e835afe41bfffb7e",
+     "registro": "56e40d0459a2bd2cb9c5ec40c786ae83bd615a3f595ce6892843bdc55c20e7f4",
+     "quando": "2026-12-18",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "37d4bfb01664789dd5dc9cd30603a3d963823d9a101df2d825d6aa8015e68131",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "44315919000140",
+   "razao": "FUNDACAO INSTITUTO DE ADMINISTRACAO",
+   "texto": "o contrato 01414465000151-2-000004/2026 da contratada FUNDACAO INSTITUTO DE ADMINISTRACAO (CNPJ 44315919000140) fala em procuração ou procurador: \", com sede na Avenida Doutora Ruth Cardoso, nº 7.221, Pinheiros, São Paulo/SP, CEP 05425-902, neste ato representada, na forma de seu Estatuto Social, por seus procuradores, Sr. EDUARDO SAVARESE NETO, inscrito no CPF/MF sob nº ***.***.978-24, e Sr. FABIO OGAWA HASHIMOTO, inscrito no CPF/MF sob o nº \"",
+   "mes": "2026-11",
+   "orgao": "01414465000151",
+   "contratos": [
+    "01414465000151-2-000004/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/01414465000151/contratos/2026/4/arquivos/1",
+     "sha256": "7db411444a9794cac2dd0707a4925e111fa67594fc36919348ec0a21c9ecada6",
+     "registro": "7fc95c0a2e6c2fb8f306d85e977067b8fb54b73ee955673138a979f2b0dc62ad",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "6bec98e49a94229d8243b4f4f7219c1c2461ed979e36c6f30ff6658ff8bfc9a7",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "66798507000140",
+   "razao": "INSTITUTO ZAQUEU LTDA",
+   "texto": "o contrato 01414465000151-2-000005/2026 da contratada INSTITUTO ZAQUEU LTDA (CNPJ 66798507000140) fala em procuração ou procurador: \"MENTO 17.1. É terminantemente vedado à CONTRATADA, seus sócios, administradores ou empregados atuar, direta ou indiretamente, como representantes, consultores, procuradores ou assessores de contribuintes, fornecedores ou prestadores de serviço que mantenham relação contratual ou liZgio com o Municíp\"",
+   "mes": "2026-11",
+   "orgao": "01414465000151",
+   "contratos": [
+    "01414465000151-2-000005/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/01414465000151/contratos/2026/5/arquivos/1",
+     "sha256": "276769666df54d4ed301afd33a7caf51ddd65d7bf0474da155a6cfaa50059ef5",
+     "registro": "668ab4d6fea8069fadb6d8cecc62db87fafaf80aaba9eff3980f382614c25ec1",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "88cb54dd6c658eee47fe78fea003837166e733ddeed707fb283facbe53518dfd",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "26176174000101",
+   "razao": "COOPERATIVA MISTA DA AGRICULTURA FAMILIAR DE TRINDADE GO CONTIGO",
+   "texto": "em o texto lido (a qualificação da contratada não foi localizada pelo CNPJ nem pela razão social) do contrato 04973965000111-2-000075/2026, da contratada COOPERATIVA MISTA DA AGRICULTURA FAMILIAR DE TRINDADE GO CONTIGO (CNPJ 26176174000101), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2026-11",
+   "orgao": "04973965000111",
+   "contratos": [
+    "04973965000111-2-000075/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/04973965000111/contratos/2026/75/arquivos/1",
+     "sha256": "8fd448cbdcc7e5059bcba8e0b20be31dd1439e135221f7bee4879d0b7f96bf34",
+     "registro": "44dcee4ba0339a96e9cd48f99bfda0ae4a89fa1f622c3ca6db1141d0664fcfe7",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "562336b1a90ff7100c4add94e90d97a01bdd353e762e313341f256dcd74e533c",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "31444094000111",
+   "razao": "SOCIEDADE BRASILEIRA DE CARDIOLOGIA",
+   "texto": "o contrato 25141524000123-2-001037/2026 da contratada SOCIEDADE BRASILEIRA DE CARDIOLOGIA (CNPJ 31444094000111) fala em procuração ou procurador: \"com sede na Avenida Marechal Câmara, nº 160, 3º andar, Centro, Rio de Janeiro, RJ, inscrita no CNPJ sob nº 31.444.094/0001-11, neste ato representada por seu procurador DANIEL DOPPLER GALELLI, brasileiro, casado, administrador, portador da Cédula de Iden2dade RG nº 30.380.916-4, expedido pelo Detra\"",
+   "mes": "2026-11",
+   "orgao": "25141524000123",
+   "contratos": [
+    "25141524000123-2-001037/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/25141524000123/contratos/2026/1037/arquivos/1",
+     "sha256": "a4fc0b9e69cd46a93c1f6201bde3ba5e161c97947e8c7a9a359c0f0b41d83421",
+     "registro": "0b79726725c4c7a51ff99d7c255408af603409f8d305739cf5c855c301814ab0",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "18a28784c4069655b1fdc49d342ff25ad9ea18b7bdbe7100b788c9c1bcefa659",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "cita_procuracao",
+   "titulo": "Contrato cita procuração ou procurador da contratada",
+   "gravidade": "alta",
+   "cnpj": "33372251006278",
+   "razao": "IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA",
+   "texto": "o contrato 40475427000160-2-000006/2026 da contratada IBM BRASIL-INDUSTRIA MAQUINAS E SERVICOS LIMITADA (CNPJ 33372251006278) fala em procuração ou procurador: \"GUILHERME CANÇADO SALAZAR, qualificado como procurador\"",
+   "mes": "2026-11",
+   "orgao": "40475427000160",
+   "contratos": [
+    "40475427000160-2-000006/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/6/arquivos/1",
+     "sha256": "e6ae15b736cd5ffd05f9058b3eeafa2f1d60e51f00dca5fe9d8b13ab019a8609",
+     "registro": "dc6d325bb7332d0d3c8beb1b36a31b1ef9b9f1731a3b11d22c9d5aa9a51b8617",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
+    },
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/6/arquivos/1",
+     "sha256": "e6ae15b736cd5ffd05f9058b3eeafa2f1d60e51f00dca5fe9d8b13ab019a8609",
+     "registro": "dc6d325bb7332d0d3c8beb1b36a31b1ef9b9f1731a3b11d22c9d5aa9a51b8617",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "7fd4ce4b1c627f15948e9af373b9290cb65a6f9f3b8704008a9ca19495809f8a",
+   "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
+  },
+  {
+   "tipo": "sem_representante",
+   "titulo": "Contrato sem o nome do representante da contratada",
+   "gravidade": "media",
+   "cnpj": "07797967000195",
+   "razao": "NP TECNOLOGIA E GESTAO DE DADOS LTDA",
+   "texto": "em o trecho que qualifica a contratada do contrato 40478566000148-2-000001/2026, da contratada NP TECNOLOGIA E GESTAO DE DADOS LTDA (CNPJ 07797967000195), não aparece quem a representa nem assinatura digital de alguém do quadro dela",
+   "mes": "2026-11",
+   "orgao": "40478566000148",
+   "contratos": [
+    "40478566000148-2-000001/2026"
+   ],
+   "por_nome": false,
+   "documentos": [
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40478566000148/contratos/2026/1/arquivos/1",
+     "sha256": "c2498a63b51e0549c1e6093b1daa43a1ebbc5668d1b8292e969a2cd237f5f98e",
+     "registro": "4d519aaad6baedc1a7ede15ffb196d9e820250cc750d0a5d9c076f1cd0ff1b9e",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
+    }
+   ],
+   "hash": "e04257e0c1f49955ea46fb0c8d023a7d3c020ef001dfac5267acc99a888fbbf9",
    "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
   },
   {
@@ -3482,7 +3532,7 @@
      "rotulo": "Contrato 1"
     }
    ],
-   "hash": "ea6add29aae5985353340d54a81f228bc11310586227645f467f903ca48bb6c6",
+   "hash": "0e024c5a9924d66a68c578c4cea692147e402cee75ea1e3887305e75eb2e73a4",
    "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
   },
   {
@@ -3516,31 +3566,31 @@
    "gravidade": "alta",
    "cnpj": "03647755000170",
    "razao": "VASCONCELOS ALIMENTOS S.A.",
-   "texto": "RAFAEL MARQUES ALVES (CPF 111.981.746-33), representa a contratada VASCONCELOS ALIMENTOS S.A. (CNPJ 03647755000170) no(s) contrato(s) 40475427000160-2-000007/2025, 17577524000142-2-000011/2025, pelo certificado, e não está no quadro de sócios e administradores da Receita (a base no banco)",
+   "texto": "RAFAEL MARQUES ALVES (CPF 111.981.746-33), qualificado como procurador, representa a contratada VASCONCELOS ALIMENTOS S.A. (CNPJ 03647755000170) no(s) contrato(s) 17577524000142-2-000011/2025, 40475427000160-2-000007/2025, pelo texto, e não está no quadro de sócios e administradores da Receita (a base no banco)",
    "mes": "2025-11",
-   "orgao": "40475427000160",
+   "orgao": "17577524000142",
    "contratos": [
-    "40475427000160-2-000007/2025",
-    "17577524000142-2-000011/2025"
+    "17577524000142-2-000011/2025",
+    "40475427000160-2-000007/2025"
    ],
    "por_nome": false,
    "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2025/7/arquivos/1",
-     "sha256": "f7d0f50ce5b6478e9e2447c6efd3855da1d32b7950b05687ac58cc4d310ac1e6",
-     "registro": "cae957ae4c0e6df895056982b2a9d852dba63db5fd108403ad764822be14e9b0",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    },
     {
      "url": "https://pncp.gov.br/api/pncp/v1/orgaos/17577524000142/contratos/2025/11/arquivos/1",
      "sha256": "abe2bc0b24d8bb63c74a7acb390f49aecc807daf32210b7668f4df3fc889c6da",
      "registro": "2a6a1e1e18025b7e512867083cba187de4a65e346e7aa05e570c7918caa256b7",
      "quando": "2026-12-08",
      "rotulo": "Contrato 1"
+    },
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2025/7/arquivos/1",
+     "sha256": "f7d0f50ce5b6478e9e2447c6efd3855da1d32b7950b05687ac58cc4d310ac1e6",
+     "registro": "cae957ae4c0e6df895056982b2a9d852dba63db5fd108403ad764822be14e9b0",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
     }
    ],
-   "hash": "ea6add29aae5985353340d54a81f228bc11310586227645f467f903ca48bb6c6",
+   "hash": "0e024c5a9924d66a68c578c4cea692147e402cee75ea1e3887305e75eb2e73a4",
    "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
   },
   {
@@ -4354,31 +4404,31 @@
    "gravidade": "alta",
    "cnpj": "11255156000130",
    "razao": "BKM COMERCIO E LOCACAO DE EQUIPAMENTOS LTDA",
-   "texto": "DANIELLA RODRIGUES CARVALHO (CPF 692.672.431-87), qualificado como procuradora, representa a contratada BKM COMERCIO E LOCACAO DE EQUIPAMENTOS LTDA (CNPJ 11255156000130) no(s) contrato(s) 40475427000160-2-000005/2026, 17736850000155-2-000019/2026, pelo texto e certificado, e não está no quadro de sócios e administradores da Receita (a base no banco)",
+   "texto": "DANIELLA RODRIGUES CARVALHO (CPF 692.672.431-87), qualificado como procuradora, representa a contratada BKM COMERCIO E LOCACAO DE EQUIPAMENTOS LTDA (CNPJ 11255156000130) no(s) contrato(s) 17736850000155-2-000019/2026, 40475427000160-2-000005/2026, pelo texto, e não está no quadro de sócios e administradores da Receita (a base no banco)",
    "mes": "2026-06",
-   "orgao": "40475427000160",
+   "orgao": "17736850000155",
    "contratos": [
-    "40475427000160-2-000005/2026",
-    "17736850000155-2-000019/2026"
+    "17736850000155-2-000019/2026",
+    "40475427000160-2-000005/2026"
    ],
    "por_nome": false,
    "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/5/arquivos/1",
-     "sha256": "b4116eb634d0036c3e0c086f688c2e6fd39c83dfde85732f683f92dbc29b2c80",
-     "registro": "435b07a29d43bad3f04fcd6def6c7ed40f65438b23e2313e90fc5b2069e0a4cd",
-     "quando": "2026-12-07",
-     "rotulo": "Contrato 1"
-    },
     {
      "url": "https://pncp.gov.br/api/pncp/v1/orgaos/17736850000155/contratos/2026/19/arquivos/2",
      "sha256": "c61e2f5eec3b3a4703ad62402720ef58c44ab5e4a957c72a32a2adbee5792b1e",
      "registro": "b5bfad84a8643ec1c230e7b5c85b3deb9c5298885c3ad5fc2babe370dc7c1e42",
      "quando": "2026-12-08",
      "rotulo": "Contrato 2"
+    },
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40475427000160/contratos/2026/5/arquivos/1",
+     "sha256": "b4116eb634d0036c3e0c086f688c2e6fd39c83dfde85732f683f92dbc29b2c80",
+     "registro": "435b07a29d43bad3f04fcd6def6c7ed40f65438b23e2313e90fc5b2069e0a4cd",
+     "quando": "2026-12-07",
+     "rotulo": "Contrato 1"
     }
    ],
-   "hash": "67b3788195cf385c6a6cd834554faf237a65f8cbfb2d2b652eaee861cd324629",
+   "hash": "7ea43e89922b5349c8acbf633ad93ec4c5fade2bf2ef9db22241b42f24ba1262",
    "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
   },
   {
@@ -7714,22 +7764,15 @@
    "mes": "2026-11",
    "orgao": "08948407000157",
    "contratos": [
-    "08948407000157-2-000038/2026",
     "08948407000157-2-000001/2021",
     "08948407000157-2-000007/2024",
     "08948407000157-2-000010/2024",
     "08948407000157-2-000012/2024",
-    "08948407000157-2-000002/2025"
+    "08948407000157-2-000002/2025",
+    "08948407000157-2-000003/2025"
    ],
    "por_nome": false,
    "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/08948407000157/contratos/2026/38/arquivos/1",
-     "sha256": "720108a7c5e1ab529bdd4f7b703a332374ac2326e4c81abc3bdc48f561f7880e",
-     "registro": "405cc3fb6704c2564c2b217ccc87ade1612ea3e07fa59a554fb69ff228582a4d",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    },
     {
      "url": "https://pncp.gov.br/api/pncp/v1/orgaos/08948407000157/contratos/2021/1/arquivos/1",
      "sha256": "97b5af454e0efd7017656772acb8a6908269a155a0d0574676c9287e9b5a3a15",
@@ -7743,9 +7786,16 @@
      "registro": "cb07581e4815fcad52ce6c7350634bca5b855d312b73367b7bbc4ebe1241ba58",
      "quando": "2026-12-08",
      "rotulo": "Contrato 1"
+    },
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/08948407000157/contratos/2024/10/arquivos/1",
+     "sha256": "9c82ff1fd36e6534f9d00e73d8643380c368341f9bf51210184ad08e3415bf61",
+     "registro": "ba8a99eecc1f79dad66fa8ab7e910fe8695a89516f920c93af0e22fda6e35875",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
     }
    ],
-   "hash": "f965dba74e59e3bbe13a153f53f32fd916673c52d02efa77c1dd1c090004bd83",
+   "hash": "ce3e01434b14d5f148f62b24757dc4e73b67a38b67d97db76b603f6051d5ef00",
    "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
   },
   {
@@ -7754,25 +7804,18 @@
    "gravidade": "alta",
    "cnpj": "08808153000171",
    "razao": "FUTURA AGENCIA DE VIAGENS E TURISMO LTDA",
-   "texto": "DANILO ALVINO GUIMARÃES (CPF 908.083.121-20) representa 5 contratadas diferentes: FUTURA AGENCIA DE VIAGENS E TURISMO LTDA (CNPJ 08808153000171); LINKMARKET INFORMATICA E TELECOMUNICACOES LTDA (CNPJ 09636384000299); TECHNO MOTION SIMULADORES E SOLUCOES INTERATIVAS LTDA (CNPJ 17763824000116); 3S SECURITY TECNOLOGIA SEGURANCA E SERVICOS LTDA (CNPJ 19140331000155); BEENDESIGN COMERCIO E SERVICOS LTDA (CNPJ 37172946000145), nos contratos 40489303000134-2-000002/2024, 22616136000163-2-000003/2024, 22616136000163-2-000004/2024, 22616136000163-2-000006/2024, 22616136000163-2-000009/2024",
+   "texto": "DANILO ALVINO GUIMARÃES (CPF 908.083.121-20) representa 5 contratadas diferentes: FUTURA AGENCIA DE VIAGENS E TURISMO LTDA (CNPJ 08808153000171); LINKMARKET INFORMATICA E TELECOMUNICACOES LTDA (CNPJ 09636384000299); TECHNO MOTION SIMULADORES E SOLUCOES INTERATIVAS LTDA (CNPJ 17763824000116); 3S SECURITY TECNOLOGIA SEGURANCA E SERVICOS LTDA (CNPJ 19140331000155); BEENDESIGN COMERCIO E SERVICOS LTDA (CNPJ 37172946000145), nos contratos 22616136000163-2-000003/2024, 22616136000163-2-000004/2024, 22616136000163-2-000006/2024, 22616136000163-2-000009/2024, 40489303000134-2-000002/2024",
    "mes": "2026-09",
-   "orgao": "40489303000134",
+   "orgao": "22616136000163",
    "contratos": [
-    "40489303000134-2-000002/2024",
     "22616136000163-2-000003/2024",
     "22616136000163-2-000004/2024",
     "22616136000163-2-000006/2024",
-    "22616136000163-2-000009/2024"
+    "22616136000163-2-000009/2024",
+    "40489303000134-2-000002/2024"
    ],
    "por_nome": false,
    "documentos": [
-    {
-     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/40489303000134/contratos/2024/2/arquivos/1",
-     "sha256": "c6ce4ef42f8fdf4a3e8893a7bbd19d6393a2ffd175be3c3c342fa72351747f72",
-     "registro": "72e0b558f0764957b49eceb078ab0ab716b71f8185bdefdf6efa56a45d090f8e",
-     "quando": "2026-12-08",
-     "rotulo": "Contrato 1"
-    },
     {
      "url": "https://pncp.gov.br/api/pncp/v1/orgaos/22616136000163/contratos/2024/3/arquivos/1",
      "sha256": "8c8498b2ac922fbb494f7e4ee6834873d95919589cf7e9dac24173702131d679",
@@ -7786,9 +7829,16 @@
      "registro": "55d1384ce0838f23091d763c04b001a353ca908754a513638ed4d5235da90692",
      "quando": "2026-12-08",
      "rotulo": "Contrato 1"
+    },
+    {
+     "url": "https://pncp.gov.br/api/pncp/v1/orgaos/22616136000163/contratos/2024/6/arquivos/1",
+     "sha256": "624d5899d304ed1266ccdbe57c9ff89b9d209bd6e58182cbb9941b3e310bd408",
+     "registro": "ce6fb21e44c5273b51bf13f68f429d9a7eedb178d257f2c626217043441f8773",
+     "quando": "2026-12-08",
+     "rotulo": "Contrato 1"
     }
    ],
-   "hash": "7fd73d2d4dea0b863f44824cf4143fa078793b1cd4970bb9f9609e107be4012f",
+   "hash": "b97cb248db64b1a61865647461930402b9cbd7a40b854229b4787e93437e3cfd",
    "providencia": "Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance automático)."
   },
   {

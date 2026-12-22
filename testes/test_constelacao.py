@@ -193,3 +193,9 @@ def test_banda_vazia_do_inicio_mostra_aviso_e_nao_quebra_o_mosaico():
     """Revisão de 22/12/2026: mês com contratos e sem execução deixa uma banda vazia no Início."""
     js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
     assert ".data(h.value?h.leaves():[])" in js and "Nada neste período" in js
+
+
+def test_mostrar_todas_as_empresas_na_contratacao_mostra_todas():
+    """Revisão de 22/12/2026: o botão "todas" (S.qt = 0) não pode voltar ao limite de 260."""
+    js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
+    assert "topEmp(S.qt||260)" not in js and "topEmp((S.qt??260)||Infinity)" in js
