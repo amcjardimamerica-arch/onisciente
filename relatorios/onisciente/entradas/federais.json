@@ -59400,52 +59400,52 @@
   },
   {
    "titulo": "Cota-parte do ICMS de 2026",
-   "referencia": "2026-01 a 2026-10",
-   "norma": "CF, arts. 158, III e IV, e 162",
-   "selo": "verde",
-   "divergencia": false,
-   "vias": [
-    {
-     "fonte": "Estado de Goiás (Secretaria da Economia)",
-     "valor": 910120045.41
-    },
-    {
-     "fonte": "Matriz de saldos contábeis (o que o Município registrou)",
-     "valor": 910096950.9
-    }
-   ]
-  },
-  {
-   "titulo": "Cota-parte do IPVA de 2026",
-   "referencia": "2026-01 a 2026-10",
+   "referencia": "2026-01 a 2026-11",
    "norma": "CF, arts. 158, III e IV, e 162",
    "selo": "azul",
    "divergencia": true,
    "vias": [
     {
      "fonte": "Estado de Goiás (Secretaria da Economia)",
-     "valor": 598535949.71
+     "valor": 1000149570.01
     },
     {
      "fonte": "Matriz de saldos contábeis (o que o Município registrou)",
-     "valor": 600049216.12
+     "valor": 1007668950.64
+    }
+   ]
+  },
+  {
+   "titulo": "Cota-parte do IPVA de 2026",
+   "referencia": "2026-01 a 2026-11",
+   "norma": "CF, arts. 158, III e IV, e 162",
+   "selo": "azul",
+   "divergencia": true,
+   "vias": [
+    {
+     "fonte": "Estado de Goiás (Secretaria da Economia)",
+     "valor": 637800990.16
+    },
+    {
+     "fonte": "Matriz de saldos contábeis (o que o Município registrou)",
+     "valor": 638683279.16
     }
    ]
   },
   {
    "titulo": "Cota-parte do IPI-exportação de 2026",
-   "referencia": "2026-01 a 2026-10; o Estado publica o líquido da retenção do FUNDEB, dividido por 0,8",
+   "referencia": "2026-01 a 2026-11; o Estado publica o líquido da retenção do FUNDEB, dividido por 0,8",
    "norma": "CF, arts. 158, III e IV, e 162",
    "selo": "verde",
    "divergencia": false,
    "vias": [
     {
      "fonte": "Estado de Goiás (Secretaria da Economia)",
-     "valor": 6498979.49
+     "valor": 7274076.85
     },
     {
      "fonte": "Matriz de saldos contábeis (o que o Município registrou)",
-     "valor": 6498979.41
+     "valor": 7274076.64
     }
    ]
   }
@@ -78252,16 +78252,6 @@
    "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
   },
   {
-   "tipo": "cota_estadual_divergencia",
-   "chave": "IPVA-2026",
-   "mes": "2026-10",
-   "descricao": "IPVA de 2026-01 a 2026-10: o Estado declara R$ 598.535.949,71 e o Município registrou R$ 600.049.216,12 (diferença -R$ 1.513.266,41). 2026-01: Estado R$ 106.298.101,73, Município R$ 106.906.001,31 (diferença -R$ 607.899,58). 2026-03: Estado R$ 36.072.029,63, Município R$ 35.356.744,21 (diferença R$ 715.285,42). 2026-04: Estado R$ 30.883.369,03, Município R$ 31.270.761,01 (diferença -R$ 387.391,98…",
-   "gravidade": "alta",
-   "valor": 1513266.41,
-   "limite": 0.0,
-   "orgao": "Secretaria Municipal de Finanças"
-  },
-  {
    "tipo": "decisao_controle",
    "chave": "TCM-GO-TCMGO-acordao-6993-2026",
    "mes": "2026-10",
@@ -79230,6 +79220,26 @@
    "valor": 21659.84,
    "limite": 0.0,
    "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
+  },
+  {
+   "tipo": "cota_estadual_divergencia",
+   "chave": "ICMS-2026",
+   "mes": "2026-11",
+   "descricao": "ICMS de 2026-01 a 2026-11: o Estado declara R$ 1.000.149.570,01 e o Município registrou R$ 1.007.668.950,64 (diferença -R$ 7.519.380,63). 2026-11: Estado R$ 90.029.524,60, Município R$ 97.571.999,74 (diferença -R$ 7.542.475,14).",
+   "gravidade": "alta",
+   "valor": 7519380.63,
+   "limite": 0.0,
+   "orgao": "Secretaria Municipal de Finanças"
+  },
+  {
+   "tipo": "cota_estadual_divergencia",
+   "chave": "IPVA-2026",
+   "mes": "2026-11",
+   "descricao": "IPVA de 2026-01 a 2026-11: o Estado declara R$ 637.800.990,16 e o Município registrou R$ 638.683.279,16 (diferença -R$ 882.289,00). 2026-01: Estado R$ 106.298.101,73, Município R$ 106.906.001,31 (diferença -R$ 607.899,58). 2026-03: Estado R$ 36.072.029,63, Município R$ 35.356.744,21 (diferença R$ 715.285,42). 2026-04: Estado R$ 30.883.369,03, Município R$ 31.270.761,01 (diferença -R$ 387.391,98).…",
+   "gravidade": "alta",
+   "valor": 882289.0,
+   "limite": 0.0,
+   "orgao": "Secretaria Municipal de Finanças"
   },
   {
    "tipo": "decisao_controle",
