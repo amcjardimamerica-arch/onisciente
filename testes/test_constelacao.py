@@ -165,3 +165,13 @@ def test_fornecedor_sem_documento_tem_chave_propria_e_os_grupos_dizem_que_valem_
     assert "let e=emps.get(c[8]);" in js and "o.emps.set(c[8]," in js and "no:()=>NO.emp(c[8])" in js
     assert "emps.get(c[3])" not in js
     assert js.count("todo o período coletado (2024 a 2026)") == 2
+
+
+def test_sem_mes_no_banco_a_tela_avisa_em_vez_de_quebrar():
+    """Revisão de 22/12/2026: site gerado antes da primeira coleta (meses vazios) não pode quebrar a página."""
+    d = C.dados({"competencias": [], "secretarias": [], "funcoes": {}}, {}, [], None)
+    assert d["meses"] == [] and d["cont"] == []
+    js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
+    assert "if(!D.meses.length){$('#palco').innerHTML=" in js
+    assert "else{tamanho();$('#per').textContent=" in js
+    assert "addEventListener('resize',()=>{if(!D.meses.length)return;" in js

@@ -421,9 +421,11 @@ $('#play').onclick=()=>{if(tocando){clearInterval(tocando);tocando=null;$('#play
  dv.addEventListener('pointerup',()=>{ini=null;mosaico()});
  dv.addEventListener('keydown',e=>{const w=mos.getBoundingClientRect().width;if(e.key==='ArrowLeft'){mos.style.width=(w+40)+'px'}if(e.key==='ArrowRight'){mos.style.width=Math.max(340,w-40)+'px'}tamanho();desenhar();mosaico()})})();
 $('#abreCons').onclick=()=>$('#gav').classList.add('on');$('#fechaCons').onclick=()=>$('#gav').classList.remove('on');
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='Escape'){if(S.sel)selecionar(null);$('#gav').classList.remove('on')}const k=+e.key;if(k>=1&&k<=6)trocaAba(ABAS.find(a=>a.et===k-1).id);if(e.key==='0')trocaAba('inicio')});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{tamanho();tempo();montarConst(false);mosaico()},150)});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||!D.meses.length)return;if(e.key==='Escape'){if(S.sel)selecionar(null);$('#gav').classList.remove('on')}const k=+e.key;if(k>=1&&k<=6)trocaAba(ABAS.find(a=>a.et===k-1).id);if(e.key==='0')trocaAba('inicio')});
+let rz;addEventListener('resize',()=>{if(!D.meses.length)return;clearTimeout(rz);rz=setTimeout(()=>{tamanho();tempo();montarConst(false);mosaico()},150)});
 
 /* início */
-tamanho();$('#per').textContent=`${ml(S.a)} a ${ml(S.b)}`;abas();faixa();tempo();montarConst();mosaico();
-setTimeout(()=>{$('#dica').style.opacity=0},9000);
+// Sem nenhum mês no banco (site gerado antes da primeira coleta), a tela diz isso e não desenha (revisão de 22/12/2026).
+if(!D.meses.length){$('#palco').innerHTML='<p style="color:#E9EDFB;padding:32px;font-size:16px">Ainda não há mês coletado no banco: a Constelação e o Mosaico aparecem depois da primeira coleta.</p>';$('#alertas').style.display='none'}
+else{tamanho();$('#per').textContent=`${ml(S.a)} a ${ml(S.b)}`;abas();faixa();tempo();montarConst();mosaico();}
+setTimeout(()=>{const d=$('#dica');if(d)d.style.opacity=0},9000);
