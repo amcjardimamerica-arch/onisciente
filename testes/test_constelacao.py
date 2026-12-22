@@ -101,11 +101,36 @@ def test_a_pagina_leva_os_dados_e_nao_tem_travessao_nem_metafora():
         assert not METAFORA.search((ESTATICO / parte).read_text(encoding="utf-8")), parte
 
 
-def test_todas_as_telas_ligam_a_constelacao():
+def test_a_constelacao_e_a_entrada_e_toda_tela_leva_a_ela(tmp_path):
+    """Decisão L-02 da titular (22/12/2026, config/decisoes_usuario.yml): o painel só com o desenho novo. A
+    Constelação e Mosaico é a entrada (index.html); toda tela de detalhe leva a ela pela marca e pelas abas; o
+    endereço antigo constelacao.html leva à entrada; e a entrada lista todas as telas de detalhe, por aba, a um
+    clique (o menu Telas e as telas da aba no cabeçalho do mosaico). Revoga a ligação de 21/12/2026, que só
+    punha a Constelação como mais uma tela no rodapé da Consulta."""
     pagina = (Path(C.__file__).parent / "pagina.py").read_text(encoding="utf-8")
-    assert 'href="constelacao.html"' in pagina
+    assert '<a class="marca" href="index.html"' in pagina and 'f"index.html#{aid}"' in pagina
     corpo = (ESTATICO / "corpo.html").read_text(encoding="utf-8")
-    assert 'href="index.html"' in corpo and 'src="escudo.webp"' in corpo
+    assert "<!--TELAS-->" in corpo and "<!--CONSULTA-->" in corpo and 'src="escudo.webp"' in corpo
+    assert "Painel completo" not in corpo                                   # nada leva ao desenho antigo
+    comum, paginas, fichas = _paginas()
+    comum["paginas"] = [{"id": i, "titulo": i.title(), "grupo": "x", "pergunta": "y"} for i in
+                        ("panorama", "origem", "pisos", "tempo", "licitacao", "empresas", "precos", "grupos",
+                         "juceg", "trilha", "pessoal", "contas", "transparencia", "indicios", "secretarias",
+                         "leis", "sem_publicacao")]
+    d = C.dados(comum, paginas, fichas, None)
+    C.escrever(tmp_path, d, comum)
+    entrada = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "Constelação e Mosaico" in entrada
+    for p in comum["paginas"]:
+        assert f'href="{p["id"]}.html"' in entrada, p["id"]
+    assert [t[0] for t in d["telas"]["contratacao"]] == ["licitacao", "empresas", "precos"]
+    assert [t[0] for t in d["telas"]["cruzamento"]] == ["grupos", "juceg"]
+    assert "Procurar por hash" in entrada and "Pareceres mensais" in entrada and "Rastreio por hash" in entrada
+    antigo = (tmp_path / "constelacao.html").read_text(encoding="utf-8")
+    assert 'url=index.html' in antigo and 'location.replace("index.html"+location.search+location.hash)' in antigo
+    js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
+    assert "history.replaceState(null,'','#'+id)" in js and "addEventListener('hashchange'" in js
+    assert "function telasDet(id)" in js and "${telasDet(a.id)}" in js
 
 
 def test_a_selecao_fora_da_constelacao_e_refeita_com_o_periodo_novo():
@@ -199,3 +224,33 @@ def test_mostrar_todas_as_empresas_na_contratacao_mostra_todas():
     """Revisão de 22/12/2026: o botão "todas" (S.qt = 0) não pode voltar ao limite de 260."""
     js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
     assert "topEmp(S.qt||260)" not in js and "topEmp((S.qt??260)||Infinity)" in js
+
+
+def test_decisao_l02_registrada():
+    """A decisão da titular de 22/12/2026 (o painel só com o desenho novo) fica no registro, com o texto dela, a
+    regra, o que revoga e as travas que a defendem; cada trava listada existe."""
+    import yaml
+    raiz = Path(C.__file__).resolve().parents[2]
+    d = {x["id"]: x for x in yaml.safe_load((raiz / "config" / "decisoes_usuario.yml").read_text(encoding="utf-8"))
+         ["decisoes"]}["L-02"]
+    assert "Não quero o design antigo" in d["texto_do_usuario"] and "Faça apenas com o novo" in d["texto_do_usuario"]
+    assert "index.html" in d["regra"] and "Nenhuma função das telas antigas sai" in d["regra"]
+    assert d["revoga"] and d["travas_detalhe"]
+    for trava in d["travas_detalhe"]:
+        arq, nome = trava.split("::")
+        assert f"def {nome}(" in (raiz / arq).read_text(encoding="utf-8"), trava
+
+
+def test_o_recorte_vai_e_volta_entre_as_telas_e_as_abas():
+    """Revisão do PR 27: o mês e a secretaria escolhidos numa tela de detalhe seguem pelas abas até a Constelação
+    (o mês fecha o período dela) e voltam nos links de detalhe; as abas das etapas contam pelos temas da etapa,
+    como a Constelação, e não pela soma das telas (a Execução traz temas da liquidação e do pagamento)."""
+    js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
+    assert "const Q=new URLSearchParams(location.search),QS=Q.get('s')||''" in js
+    assert "if(D.meses.indexOf(Q.get('c'))>=0)S.b=D.meses.indexOf(Q.get('c'))" in js
+    assert js.index("S.b=D.meses.indexOf(Q.get('c'))") < js.index("let A=soma()")      # antes de somar o período
+    assert "(QS?'&s='+encodeURIComponent(QS):'')" in js
+    app = (Path(C.__file__).parent / "estatico" / "app.js").read_text(encoding="utf-8")
+    moldura = app[app.index("function atualizarMoldura()"):app.index("function desenhar()")]
+    assert "L.contarEtapas(IND, S.c, S.s, C.etapas || [], null)" in moldura
+    assert "'index.html' + qs() + '#' + a.dataset.aba" in moldura

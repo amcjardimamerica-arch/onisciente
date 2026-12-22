@@ -101,7 +101,7 @@
   L.contarPagina = function (contagem, temas, pagina) {
     var r = { n: 0, critica: 0 };
     Object.keys(contagem).forEach(function (t) {
-      if (pagina === 'index' || pagina === 'indicios' || (temas[t] && temas[t].pagina === pagina)) {
+      if (pagina === 'panorama' || pagina === 'indicios' || (temas[t] && temas[t].pagina === pagina)) {
         r.n += contagem[t].n; r.critica += contagem[t].critica || 0;
       }
     });
@@ -573,7 +573,7 @@
   var T = {};
 
   // --- Início -------------------------------------------------------------------------------
-  T.index = function () {
+  T.panorama = function () {
     var ini = D.inicio.por_c[S.c] || {};
     var cont = L.contar(IND, S.c, S.s), tot = { critica: 0, alta: 0, media: 0, n: 0 };
     Object.keys(cont).forEach(function (t) { tot.n += cont[t].n; ['critica', 'alta', 'media'].forEach(function (g2) { tot[g2] += cont[t][g2] || 0; }); });
@@ -1733,36 +1733,6 @@
   // própria (o zero com a bolinha verde dava a entender "tudo conforme").
   // 06/12/2026: os Dados sem Publicação têm a contagem própria de pedidos (C.fixas), não a das fichas.
   var SEM_CONTA = ['leis', 'secretarias', 'sem_publicacao'];
-  // O fluxo no celular: os ladrilhos das etapas e, logo abaixo, a gaveta com as telas da etapa aberta.
-  var gavetaEtapa = null;
-  function abrirGaveta(etapa) {
-    var gav = document.getElementById('fluxo-gaveta'); if (!gav) return;
-    var nos = document.querySelectorAll('.fluxo-nos .no'), no = null;
-    etapa = etapa || gavetaEtapa || ((document.querySelector('.fluxo-nos .no.atual') || nos[0] || {}).dataset || {}).etapa;
-    Array.prototype.forEach.call(nos, function (n) { var a = n.dataset.etapa === etapa; n.classList.toggle('aberto', a); if (a) no = n; });
-    if (!no) { gav.innerHTML = ''; return; }
-    gavetaEtapa = etapa;
-    gav.innerHTML = '<p class="gaveta-tit">' + esc(no.querySelector('.no-nome').textContent) + '</p><ul>' + no.querySelector('.no-telas').innerHTML + '</ul>';
-  }
-  function montarFluxo() {
-    var celular = window.matchMedia('(max-width: 760px)');
-    document.querySelectorAll('.fluxo-nos .no-cab').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        if (!celular.matches) return;
-        var no = a.closest('.no'); if (no.querySelectorAll('.no-telas li').length < 2) return;
-        e.preventDefault(); abrirGaveta(no.dataset.etapa);
-      });
-    });
-    var fluxo = document.getElementById('fluxo'), trilho = document.getElementById('trilho'), pedido = false;
-    if (!fluxo || !trilho) return;
-    function ver() {
-      pedido = false;
-      var fora = fluxo.getBoundingClientRect().bottom < (topo ? topo.offsetHeight : 0);
-      if (trilho.dataset.visivel !== String(fora)) trilho.dataset.visivel = fora;
-    }
-    window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(ver); } }, { passive: true });
-    ver();
-  }
   function seta() {
     var bt = document.getElementById('ao-topo'), pedido = false;
     if (!bt) return;
@@ -1790,20 +1760,30 @@
       el.innerHTML = r.n ? '<i' + (r.critica ? ' class="c"' : (r.semdado >= r.n ? ' class="s"' : '')) + ' aria-hidden="true"></i>' + r.n +
         '<span class="sr"> ' + (r.semdado >= r.n ? 'a confirmar' : 'indício(s)') + '</span>' : (SEM_CONTA.indexOf(el.dataset.cont) >= 0 ? '' : '<i class="z" aria-hidden="true"></i>0');
     });
-    var etapas = {};
-    document.querySelectorAll('.fluxo-nos .no').forEach(function (no) {
-      etapas[no.dataset.etapa] = L.estadoEtapa(Array.prototype.map.call(no.querySelectorAll('[data-cont]'), function (el) { return porTela[el.dataset.cont] || { n: 0, critica: 0, semdado: 0 }; }));
-      no.dataset.estado = etapas[no.dataset.etapa].estado;
+    // As abas do topo (desenho novo, decisão L-02 de 22/12/2026): o total de cada aba soma as telas dela; o
+    // Início e as Desconformidades contam todas as fichas do recorte.
+    // As seis etapas contam pelos temas da etapa (L.contarEtapas), como a Constelação: uma tela de detalhe pode
+    // trazer temas de outra etapa (a Execução mostra a liquidação e o pagamento). Revisão do PR 27.
+    var etapas = {}, porEtapa = L.contarEtapas(IND, S.c, S.s, C.etapas || [], null);
+    document.querySelectorAll('[data-telas]').forEach(function (a) {
+      var x = porEtapa[a.dataset.aba];
+      if (x) { etapas[a.dataset.aba] = L.estadoEtapa([{ n: x.n, critica: x.critica, semdado: x.sem_dado }]); return; }
+      var telas = (a.dataset.aba === 'inicio' || a.dataset.aba === 'desconf') ? ['indicios'] : a.dataset.telas.split(' ').filter(Boolean);
+      etapas[a.dataset.aba] = L.estadoEtapa(telas.map(function (t) { return porTela[t] || { n: 0, critica: 0, semdado: 0 }; }));
     });
     var NOME_ESTADO = { critica: 'com indício crítico', alerta: 'com alerta', ok: 'conforme', semdado: 'a confirmar' };
     document.querySelectorAll('[data-total]').forEach(function (el) {
       var t = etapas[el.dataset.total]; if (!t) return;
-      el.className = 'no-total ' + t.estado;
-      el.innerHTML = '<i aria-hidden="true"></i>' + L.int(t.n) + '<span class="sr"> ' + NOME_ESTADO[t.estado] + '</span>';
+      if (['secretarias', 'normas'].indexOf(el.dataset.total) >= 0) { el.innerHTML = ''; return; }
+      el.className = 'cnt ' + t.estado;
+      el.innerHTML = L.int(t.n) + '<span class="sr"> ' + NOME_ESTADO[t.estado] + '</span>';
       el.title = t.n + ' no recorte; ' + NOME_ESTADO[t.estado] + (t.critica ? ' (' + t.critica + ' crítico(s))' : '');
     });
-    abrirGaveta();
     document.querySelectorAll('a[data-pagina]').forEach(function (a) { a.href = link(a.dataset.pagina); });
+    // As abas levam à Constelação com o mesmo recorte (o mês fecha o período dela); a dos Dados sem Publicação é tela.
+    document.querySelectorAll('a[data-aba]').forEach(function (a) {
+      a.href = a.dataset.aba === 'sempub' ? link('sem_publicacao') : 'index.html' + qs() + '#' + a.dataset.aba;
+    });
     var resumo = L.mes(S.c) + ' · ' + (S.s ? nomeSec(S.s) : 'Município inteiro');
     document.getElementById('onde').textContent = 'Recorte: ' + resumo + '. ' + C.alvo.nome + '.';
     document.getElementById('resumo-recorte').textContent = resumo;
@@ -1870,7 +1850,6 @@
   var topo = document.querySelector('.topo');
   function altura() { document.documentElement.style.setProperty('--alto-topo', topo.offsetHeight + 'px'); }
   altura(); window.addEventListener('resize', altura);
-  montarFluxo();
   seta();
   desenhar();
   if (U.get('apresentar') === '1') apresentar(true, +(U.get('l') || 0));

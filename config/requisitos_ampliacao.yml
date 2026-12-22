@@ -663,3 +663,13 @@
     e a lista de todos os contratos do órgão no período.
   falta: ''
   trava: testes/test_constelacao.py::test_ao_selecionar_um_orgao_o_mosaico_mostra_todos_os_contratos_por_volume_financeiro
+- id: 317
+  bloco: 'T: painel só com o desenho novo, 22/12/2026'
+  requisito: O painel só com o desenho do modelo Constelação e Mosaico (decisão L-02 da titular, 22/12/2026); a entrada
+    do site é a Constelação e Mosaico; todas as funções das telas antigas entram no sistema novo, nas abas dele.
+  situacao: cumprido
+  evidencia: onisciente/telas/constelacao.py (a entrada em index.html, o endereço antigo levando a ela, as telas de
+    detalhe de cada aba, o menu Telas, as consultas e o rastreio no Guia), pagina.py (o topo e a faixa da aba do modelo
+    em todas as telas de detalhe), app.css e app.js (o desenho e o total de cada aba), config/decisoes_usuario.yml (L-02).
+  falta: ''
+  trava: testes/test_constelacao.py::test_a_constelacao_e_a_entrada_e_toda_tela_leva_a_ela

@@ -48,7 +48,9 @@ ETAPAS = (
 
 PAGINAS = (
     # arquivo, título, grupo (a etapa ou a consulta), pergunta
-    ("index", "Início", "Início", "O que está fora da regra no mês, etapa por etapa"),
+    # 22/12/2026 (decisão L-02 da titular): a entrada do painel é a Constelação e Mosaico (index.html); o panorama
+    # do mês, que era a entrada antiga, fica como tela de detalhe da aba Início.
+    ("panorama", "Panorama do mês", "Início", "O que está fora da regra no mês, etapa por etapa"),
     ("origem", "Origem do dinheiro", "Origem do dinheiro", "De onde veio o dinheiro, vinculado ou livre, e onde foi empenhado"),
     ("pisos", "Pisos e tetos", "Orçamento", "Os percentuais da Constituição e da LRF, pelo cálculo próprio"),
     ("tempo", "Previsto e realizado", "Orçamento", "Previsto e realizado desde 2024 e a projeção até o fim do PPA"),

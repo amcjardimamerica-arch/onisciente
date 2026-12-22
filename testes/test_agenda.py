@@ -6,7 +6,7 @@ import json
 import re
 import sqlite3
 import time
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -499,6 +499,10 @@ def test_comparacao_com_a_serie_usa_so_o_escopo_e_nao_soma_ano_incompleto():
     assert tempo.comparar_com_serie(serie, "2023-10", "2024-01") is None
 
 
+def _rotulo_mes(d) -> str:
+    return ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")[d.month - 1] + f"/{d.year}"
+
+
 @pytest.mark.skipif(not BANCO_REAL.exists(), reason="banco histórico ausente")
 def test_parecer_de_domingo_compara_a_competencia_com_a_serie_desde_2024():
     """No banco real (matriz de saldos de 2024-01 a 2026-10): o parecer de outubro de 2026 traz o mês contra
@@ -526,8 +530,27 @@ def test_parecer_de_domingo_compara_a_competencia_com_a_serie_desde_2024():
     assert celula["Acumulado jan a out/2026"] == "R$ 8.187.552.885,50"
     assert celula["Acumulado jan a out/2025"] == "R$ 6.931.723.319,26 (+18,1%)"
     assert pago.original and pago.original.sha256 and "me_referencia=10" in pago.original.url
-    assert de_novembro.titulo.startswith("Fogo de domingo: out/2026") and any(
-        "nov/2026 ainda não está no banco como entregue" in n for n in de_novembro.notas)
+    # O mês ainda no prazo: a comparação usa o último mês entregue e diz por quê. Decisão da titular de 22/12/2026,
+    # 23h03 ("Qualquer ordem já está autorizado a entregar ela", em resposta à pergunta de atualizar esta trava):
+    # a coleta mensal de 22/12 trouxe a matriz de nov/2026, e a trava passa a acompanhar o mês sozinha, conferindo
+    # o primeiro mês depois do último entregue no banco. Revoga a conferência fixa em nov/2026.
+    assert de_novembro.titulo.startswith("Fogo de domingo: ")
+    lt = Leitor(BANCO_REAL)
+    try:
+        ate, entregue = date(2026, 11, 30), None
+        for _ in range(24):
+            r = serie.comparar_com_a_serie(banco.Base(lt, ate, mapa))
+            if not r.titulo.startswith(f"Fogo de domingo: {_rotulo_mes(ate)} "):
+                break
+            entregue = ate
+            ate = (ate.replace(day=1) + timedelta(days=62)).replace(day=1) - timedelta(days=1)
+        else:
+            pytest.fail("nenhum mês ainda no prazo nos próximos 24 meses")
+    finally:
+        lt.fechar()
+    anterior = entregue or (ate.replace(day=1) - timedelta(days=1))
+    assert r.titulo.startswith(f"Fogo de domingo: {_rotulo_mes(anterior)} "), r.titulo
+    assert any(f"{_rotulo_mes(ate)} ainda não está no banco como entregue" in n for n in r.notas), r.notas
     # A Máquina do tempo continua sendo o primeiro quadro; o fogo de domingo vem logo depois, no parecer.
     assert [x.titulo[:17] for x in parte.quadros] == ["Máquina do tempo:", "Fogo de domingo: "]
     assert "Fogo de domingo: out/2026" in html._quadro(q) and "R$ 856.621.737,79" in html._quadro(q)

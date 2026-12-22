@@ -69,7 +69,7 @@ def montar(ctx: D.Contexto) -> tuple[dict, dict[str, dict], list[dict]]:
     ind = D.indicios(ctx)
     trilha = D.trilha(ctx)
     paginas = {
-        "index": {"inicio": D.inicio(ctx, origem, precos), "estacoes": D.ESTACOES_TEXTO,
+        "panorama": {"inicio": D.inicio(ctx, origem, precos), "estacoes": D.ESTACOES_TEXTO,
                   "estacoes_da_familia": ind["estacoes_da_familia"],
                   "estacoes_com_documento": D.estacoes_com_documento(trilha)},
         "origem": origem,
@@ -172,5 +172,5 @@ def gerar(destino: Path = DESTINO, *, banco: Path = BANCO, alvo: str = "goiania"
         arq = destino / f"{p['id']}.html"
         arq.write_text(html(p, pronto_para_tela(comum), dados, fontes, indice, versao_estatico=versao), encoding="utf-8")
         escritos.append(arq)
-    escritos.append(C.escrever(destino, constelacao))
+    escritos.append(C.escrever(destino, constelacao, pronto_para_tela(comum)))
     return escritos

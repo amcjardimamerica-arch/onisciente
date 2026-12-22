@@ -46,7 +46,10 @@ const orgNome=i=>curto(D.orgs[i]);
 const secNome=i=>i<0?'Município inteiro':curto(D.secs[i][0]);
 
 /* ---------- estado global ---------- */
-const S={aba:'inicio',a:0,b:LAST,temas:new Set(),grav:new Set([0,1,2]),cond:new Set([0,1]),sel:null,medida:'dinheiro',pilha:[],lim:60};
+const S={aba:(ABA_INICIAL=>['inicio','origem','orcamento','contratacao','liquidacao','pagamento','prestacao','cruzamento','desconf','secretarias','normas'].includes(ABA_INICIAL)?ABA_INICIAL:'inicio')(decodeURIComponent(location.hash.slice(1))),a:0,b:LAST,temas:new Set(),grav:new Set([0,1,2]),cond:new Set([0,1]),sel:null,medida:'dinheiro',pilha:[],lim:60};
+// O mês que vem de uma tela de detalhe (?c=AAAA-MM) fecha o período, e a secretaria (?s=) volta com os links
+// de detalhe: ir de uma tela a outra pelas abas não troca o recorte (revisão do PR 27).
+const Q=new URLSearchParams(location.search),QS=Q.get('s')||'';if(D.meses.indexOf(Q.get('c'))>=0)S.b=D.meses.indexOf(Q.get('c'));
 const filtroAtivo=()=>S.temas.size>0||S.grav.size<3||S.cond.size<2;
 function passa(i){const f=F[i];if(S.temas.size&&!S.temas.has(f.tema))return false;if(!S.grav.has(f.gr))return false;if(!S.cond.has(f.cd))return false;if(f.ms.length&&!f.ms.some(m=>m>=S.a&&m<=S.b))return false;return true}
 const conta=fi=>{if(!fi)return{n:0,g:-1};let n=0,g=9,sd=0;for(const i of fi)if(passa(i)){n++;if(F[i].cd)sd++;else g=Math.min(g,F[i].gr)}return{n,g:g===9?(sd?3:-1):g}};
@@ -296,6 +299,10 @@ $('#abreMos').onclick=()=>abrirMos(true);
 function fichasFoco(){const a=ABA(S.aba);let base;if(S.sel)base=S.sel.fi||[];else if(a.et!=null)base=fEt.get(a.et)||[];else if(a.id==='normas'||a.id==='cruzamento'){base=a.id==='cruzamento'?uniq(...D.grupos.map((g,gi)=>NO.grupo(gi).fi)):F.map(f=>f.i)}else base=F.map(f=>f.i);return base.filter(passa)}
 function hierAlertas(fs){const g=d3.group(fs.map(i=>F[i]),f=>f.et,f=>f.tema,f=>f.cd?3:f.gr);
  return{nome:'Fichas',children:[...g].map(([et,ts])=>({nome:ETN[et],children:[...ts].map(([t,gs])=>({nome:TEMA[t]||t,no:()=>NO.tema(t),children:[...gs].map(([gr,l])=>({nome:(TEMA[t]||t)+' · '+(gr===3?'sem dado':GN[gr]),v:l.length,cor:corG(gr),fi:l.map(f=>f.i),cont:1}))}))}))}}
+// As telas de detalhe da aba (decisão L-02 da titular, 22/12/2026: o painel só com o desenho novo; tudo o que as
+// telas antigas mostravam fica a um clique da aba, no mês final do período escolhido).
+function telasDet(id){const l=(D.telas||{})[id]||[];if(!l.length)return'';const c=D.meses[S.b]?'?c='+encodeURIComponent(D.meses[S.b])+(QS?'&s='+encodeURIComponent(QS):''):'';
+ return`<div class="telas-det"><span>Em detalhe:</span>${l.map(([t,nome,q])=>`<a href="${E(t)}.html${c}" title="${E(q)}">${E(nome)}</a>`).join('')}</div>`}
 function mosaico(){
  const a=ABA(S.aba),n=S.sel;let M;
  if(n&&n.mos)M=n.mos();else if(n)M={kpis:[],raiz:null};else M=a.mosGeral();
@@ -306,6 +313,7 @@ function mosaico(){
  const c=conta(n?n.fi:fs.map(i=>i)),porT=d3.rollups(fs,v=>v.length,i=>F[i].tema).sort((x,y)=>y[1]-x[1]),tot=d3.sum(porT,d=>d[1])||1;
  $('#moscab').innerHTML=`<button class="fecha-mos" title="Fechar o mosaico">×</button>
   <div class="mig"><button data-m="aba">${a.nome}</button>${n?`<span>›</span><button data-m="sel">${E(cut(n.nome,40))}</button>`:''}${S.pilha.map((p,i)=>`<span>›</span><button data-m="${i}">${E(cut(p.data.nome,30))}</button>`).join('')}</div>
+  ${telasDet(a.id)}
   <h3>${E(n?n.nome:a.nome)}</h3><div class="sub">${n?E(n.sub):'Panorama da aba · '+ml(S.a)+' a '+ml(S.b)}</div>
   ${M.kpis&&M.kpis.length?`<div class="kpis">${M.kpis.map(([t,v,q])=>`<div class="${q?'q':''}"><span>${E(t)}</span><b>${E(v)}</b></div>`).join('')}<div class="${fs.length?'q':''}" style="${fs.length?'background:#7A0F08':''}"><span>Fichas no filtro</span><b>${N(fs.length)}</b></div></div>`:''}
   ${M.aviso?`<div style="margin-top:7px;background:#FFF1E8;border:1px solid #F3C9A6;border-radius:8px;padding:6px 9px;font-size:12.5px">${E(M.aviso)}</div>`:''}
@@ -397,9 +405,10 @@ function faixa(){const el=$('#alertas');const base=F.filter(f=>S.grav.has(f.gr)&
  const l=$('#limpa');if(l)l.onclick=()=>{S.temas.clear();S.grav=new Set([0,1,2]);S.cond=new Set([0,1]);tudo(false)}}
 function abas(){const el=$('#abas');const cnt=a=>{const fi=a.et!=null?fEt.get(a.et)||[]:a.id==='inicio'||a.id==='desconf'?F.map(f=>f.i):a.id==='cruzamento'?uniq(...D.grupos.map((g,gi)=>NO.grupo(gi).fi)):a.id==='secretarias'?F.filter(f=>f.secs.length).map(f=>f.i):F.map(f=>f.i);return fi.filter(passa).length};
  el.innerHTML=ABAS.map((a,i)=>{const sel=S.aba===a.id;const pre=a.et!=null?`<span class="num">${a.et+1}</span>`:'';const seta=a.et!=null&&a.et<5?'<span class="seta">›</span>':'';const sep=(a.id==='cruzamento')?'<span class="sep"></span>':'';
-  return`${sep}<button role="tab" aria-selected="${sel}" data-a="${a.id}">${pre}${a.id==='prestacao'?'Prestação':a.id==='origem'?'Origem':a.nome}<span class="cnt">${N(cnt(a))}</span></button>${a.id==='inicio'?'<span class="sep"></span>':seta}`}).join('');
+  return`${sep}<button role="tab" aria-selected="${sel}" data-a="${a.id}">${pre}${a.id==='prestacao'?'Prestação':a.id==='origem'?'Origem':a.nome}<span class="cnt">${N(cnt(a))}</span></button>${a.id==='inicio'?'<span class="sep"></span>':seta}`}).join('')
+  +((D.telas||{}).sempub||[]).map(([t,nome,q])=>`<a class="aba-pag" href="${E(t)}.html" title="${E(q)}">${E(nome)}</a>`).join('');
  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>trocaAba(b.dataset.a))}
-function trocaAba(id){S.aba=id;S.sel=null;S.pilha=[];S.lista=null;S.lim=60;tr=d3.zoomIdentity;d3.select(cv).call(zoom.transform,tr);nodes=[];abas();montarConst();mosaico()}
+function trocaAba(id){if(!ABA(id))return;S.aba=id;try{history.replaceState(null,'','#'+id)}catch(e){}S.sel=null;S.pilha=[];S.lista=null;S.lim=60;tr=d3.zoomIdentity;d3.select(cv).call(zoom.transform,tr);nodes=[];abas();montarConst();mosaico()}
 function tudo(reconst){S.lista=null;abas();faixa();if(reconst)montarConst(false);else desenhar();mosaico()}
 let tl,brushG,brush,xT,tocando=null;
 function tempo(){const svg=d3.select('#tl');svg.selectAll('*').remove();const w=svg.node().clientWidth,h=96,m={l:16,r:16,t:12,b:20};
@@ -424,6 +433,8 @@ $('#play').onclick=()=>{if(tocando){clearInterval(tocando);tocando=null;$('#play
  dv.addEventListener('keydown',e=>{const w=mos.getBoundingClientRect().width;if(e.key==='ArrowLeft'){mos.style.width=(w+40)+'px'}if(e.key==='ArrowRight'){mos.style.width=Math.max(340,w-40)+'px'}tamanho();desenhar();mosaico()})})();
 $('#abreCons').onclick=()=>$('#gav').classList.add('on');$('#fechaCons').onclick=()=>$('#gav').classList.remove('on');
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||!D.meses.length)return;if(e.key==='Escape'){if(S.sel)selecionar(null);$('#gav').classList.remove('on')}const k=+e.key;if(k>=1&&k<=6)trocaAba(ABAS.find(a=>a.et===k-1).id);if(e.key==='0')trocaAba('inicio')});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-copiar]');if(b&&navigator.clipboard)navigator.clipboard.writeText(b.dataset.copiar).then(()=>{b.textContent='copiado'}).catch(()=>{})});
+addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(D.meses.length&&ABA(h)&&h!==S.aba)trocaAba(h)});
 let rz;addEventListener('resize',()=>{if(!D.meses.length)return;clearTimeout(rz);rz=setTimeout(()=>{tamanho();tempo();montarConst(false);mosaico()},150)});
 
 /* início */

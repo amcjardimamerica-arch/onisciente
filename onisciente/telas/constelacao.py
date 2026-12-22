@@ -23,7 +23,10 @@ from pathlib import Path
 from .base import consultar, tabela_existe
 
 ESTATICO = Path(__file__).parent / "estatico" / "constelacao"
-ARQUIVO = "constelacao.html"
+# 22/12/2026 (decisão L-02 da titular): a Constelação e Mosaico é a entrada do painel. O endereço antigo
+# (constelacao.html) continua valendo e leva à entrada, com a aba que estiver no endereço.
+ARQUIVO = "index.html"
+ANTIGO = "constelacao.html"
 
 ETAPAS = ("origem", "orcamento", "contratacao", "liquidacao", "pagamento", "prestacao")
 GRAVIDADES = {"critica": 0, "alta": 1, "media": 2}
@@ -212,12 +215,35 @@ def dados(comum: dict, paginas: dict, fichas: list[dict], con=None) -> dict:
         "pisos": pisos, "pisos_ref": ref,
         "regras": regras, "normas": normas,
         "gerado": comum.get("gerado_em") or "",
+        "telas": _telas_das_abas(comum.get("paginas") or []),
     }
 
 
-def html(d: dict) -> str:
+def _telas_das_abas(paginas: list[dict]) -> dict[str, list]:
+    """As telas de detalhe de cada aba: [id, título, pergunta], na ordem da aba."""
+    from .pagina import ABAS
+    por_id = {p["id"]: p for p in paginas}
+    return {aid: [[t, por_id[t]["titulo"], por_id[t].get("pergunta") or ""] for t in telas if t in por_id]
+            for aid, _n, _p, _i, telas in ABAS}
+
+
+def _consulta(comum: dict | None) -> str:
+    """As consultas e documentos que o rodapé das telas antigas trazia, e o topo da cadeia do rastreio."""
+    from .pagina import rodape_rastreio
+    itens = (("indicios.html#busca-hash", "Procurar por hash"), ("pareceres.html", "Pareceres mensais"),
+             ("banco/index.html", "O banco de dados"), ("ux/estudo_ux.md", "Estudo de UX"),
+             ("https://github.com/ctresb/leis", "Acervo de leis"))
+    lista = "".join(f'<li><a href="{h}"{" rel=\"noopener\"" if h.startswith("http") else ""}>{n}</a></li>'
+                    for h, n in itens)
+    return f'<ul class="consulta">{lista}</ul>' + rodape_rastreio((comum or {}).get("rastreio"))
+
+
+def html(d: dict, comum: dict | None = None) -> str:
     """A página inteira: o desenho do modelo, a biblioteca D3 e os dados embutidos."""
+    from .pagina import menu_telas
     corpo = (ESTATICO / "corpo.html").read_text(encoding="utf-8")
+    corpo = corpo.replace("<!--TELAS-->", menu_telas((comum or {}).get("paginas") or []))
+    corpo = corpo.replace("<!--CONSULTA-->", _consulta(comum))
     css = (ESTATICO / "constelacao.css").read_text(encoding="utf-8")
     js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
     d3 = (ESTATICO / "d3.v7.min.js").read_text(encoding="utf-8")
@@ -236,7 +262,12 @@ def html(d: dict) -> str:
         f"<script>\n{js}\n</script>\n</body>\n</html>\n")
 
 
-def escrever(destino: Path, d: dict) -> Path:
+def escrever(destino: Path, d: dict, comum: dict | None = None) -> Path:
     arq = Path(destino) / ARQUIVO
-    arq.write_text(html(d), encoding="utf-8")
+    arq.write_text(html(d, comum), encoding="utf-8")
+    (Path(destino) / ANTIGO).write_text(
+        '<!DOCTYPE html>\n<html lang="pt-BR"><head><meta charset="utf-8"><title>Onisciente</title>'
+        '<meta http-equiv="refresh" content="0; url=index.html">'
+        '<script>location.replace("index.html"+location.search+location.hash)</script></head>'
+        '<body><p><a href="index.html">Abrir a Constelação e Mosaico</a></p></body></html>\n', encoding="utf-8")
     return arq

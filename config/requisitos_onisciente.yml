@@ -1009,7 +1009,8 @@
     e tempo.comparar_com_serie): empenhado, liquidado e pago do mês pela matriz de saldos contra o mesmo mês de cada ano anterior
     do escopo, a média, a faixa e a posição na série, e o acumulado do ano contra o mesmo período (ano com mês faltando fica
     sem valor). Nada anterior a 2024-01 entra. No banco real, out/2026 pago R$ 856.621.737,79: +15,2% sobre out/2025, +14,9%
-    sobre out/2024, 4º de 34 meses; acumulado de jan a out +18,1% sobre 2025.'
+    sobre out/2024, 4º de 34 meses; acumulado de jan a out +18,1% sobre 2025. Desde 22/12/2026 (decisão da titular, 23h03) a
+    conferência do mês ainda no prazo acompanha o banco: usa o primeiro mês depois do último entregue.'
   falta: ''
   trava: testes/test_agenda.py::test_parecer_de_domingo_compara_a_competencia_com_a_serie_desde_2024
 - id: 123
