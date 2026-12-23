@@ -307,6 +307,10 @@ class ContextoTrilha:
     # a trouxer (config/equivalencia_fontes.yml) ou a ponte que o histórico dos próprios empenhos do Município
     # sustenta (onisciente/equivalencia_fontes.py). Código sem ponte continua sem origem, fonte e dotação.
     equivalencia: dict = field(default_factory=dict)
+    # Competências com a folha nominal no banco (folha_servidores). 23/12/2026: a despesa de pessoal (grupo 31 e
+    # a obrigação patronal intraorçamentária 3391.13) não nasce de contrato do PNCP; o vínculo dela é a folha
+    # publicada do mês, como o índice de integridade já define ("contrato, termo ou folha publicados").
+    folha_meses: set = field(default_factory=set)
     _cnpj_de: dict = field(default_factory=dict, repr=False)   # nome do órgão do portal -> CNPJ (memória)
 
     def cnpj(self, orgao: str) -> str:
@@ -450,7 +454,15 @@ def contexto_do_banco(con: _sqlite3.Connection) -> ContextoTrilha:
         for ex, per in con.execute("select exercicio, periodo from siconfi_periodos where demonstrativo = 'RREO' "
                                    "and situacao = 'entregue'"):
             ctx.rreo.add((int(ex), int(per)))
+    if _tem_tabela(con, "folha_servidores"):
+        ctx.folha_meses = {str(c) for (c,) in con.execute("select distinct competencia from folha_servidores")}
     return ctx
+
+
+def _de_pessoal(elemento: str) -> bool:
+    """Despesa de pessoal e encargos: o grupo 31 e a obrigação patronal intraorçamentária (3391.13)."""
+    e = re.sub(r"\D", "", elemento or "")
+    return e.startswith("31") or e.startswith("339113")
 
 
 def _sem_contrato_por_natureza(elemento: str, excluidos: Iterable[str]) -> bool:
@@ -489,6 +501,11 @@ def percursos(eventos: Iterable[EventoDespesa], ctx: ContextoTrilha) -> list[Per
         doc = base.documento
         if doc and contratos_do_orgao(ctx, doc, base.credor, base.orgao):
             p.eventos.append(Evento(Estacao.VINCULO, Nivel.C, credor=doc))
+        elif ctx.folha_meses and _de_pessoal(next((e.elemento for e in evs if e.elemento), "")):
+            meses = {e.data.isoformat()[:7] for e in evs if e.data and e.tipo in ("pagamento", "ordem_pagamento")}
+            meses = meses or ({base.data.isoformat()[:7]} if base.data else set())
+            if meses and meses <= ctx.folha_meses:
+                p.eventos.append(Evento(Estacao.VINCULO, Nivel.C, credor=f"folha nominal {min(meses)}"))
         tem_pagamento = any(e.tipo == "pagamento" for e in evs)
         for e in evs:
             estacao = {"empenho": Estacao.EMPENHO, "liquidacao": Estacao.LIQUIDACAO,

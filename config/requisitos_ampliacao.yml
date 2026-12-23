@@ -712,3 +712,43 @@
     500 px de largura na tela Contratos e empresas.
   falta: ''
   trava: testes/test_constelacao.py::test_no_celular_a_tabela_vira_cartao_com_celula_em_bloco
+- id: 322
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: A rodada do rastreio que não selou nenhum registro (recorte do escopo sem nada a retirar, coleta sem dado
+    novo) tem a raiz de Merkle do conjunto vazio; o rodapé diz que ela não selou nada e mostra a raiz da última rodada
+    com registros, em vez de exibir a raiz vazia como selo.
+  situacao: cumprido
+  evidencia: onisciente/rastreio.py (resumo_da_cadeia com ultima_com_registros e vazias), onisciente/telas/dados.py e
+    pagina.py (rodape_rastreio). No banco de 23/12/2026, 25 das 161 rodadas não selaram nada, todas legítimas.
+  falta: ''
+  trava: testes/test_telas.py::test_rodada_que_nao_selou_nada_nao_passa_por_selo
+- id: 323
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: A página inicial declara o escudo como ícone, como as demais telas, e o navegador não registra o erro 404
+    do favicon no console; nenhuma das telas tem erro de script ao abrir.
+  situacao: cumprido
+  evidencia: onisciente/telas/constelacao.py (link rel icon e preconnect das fontes); as 17 telas abertas no jsdom em
+    23/12/2026 sem erro de script.
+  falta: ''
+  trava: testes/test_constelacao.py::test_a_entrada_tem_icone_e_nao_pede_favicon_inexistente
+- id: 324
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: A verificação mensal do Cadê o Queijo cobre 2024, 2025 e 2026, com os feriados de cada ano; a execução e o
+    Diário Oficial do mês são conferidos também pelo banco do Onisciente (portal e SILEG), e o que não se aplica num
+    exercício é declarado com o motivo.
+  situacao: cumprido
+  evidencia: cadeoqueijo/verifica_mensal.py (FERIADOS_GOIANIA, eventos_do_banco, dias_do_banco, nao_aplicados);
+    relatorios/mensal/verificacao_2024-01 a 2025-12; onisciente/__main__.py (parecer --todas em todas as competências).
+    Em 2026 caíram 7 achados críticos de execução sem pagamento que o portal desmentia.
+  falta: ''
+  trava: testes/test_verifica_mensal.py::test_pagamento_publicado_no_portal_derruba_o_achado_de_execucao_sem_pagamento
+- id: 325
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: A despesa de pessoal (grupo 31 e a patronal intraorçamentária 3391.13) tem o vínculo na folha nominal do
+    mês publicada, e não num contrato do PNCP; sem a folha do mês, o vínculo continua apagado.
+  situacao: cumprido
+  evidencia: onisciente/conferencias/execucao.py (ContextoTrilha.folha_meses e _de_pessoal). Integridade da trilha de
+    2024 a 2026 de 2,87% para 17,96% do pago.
+  falta: ''
+  trava: testes/test_execucao.py::test_despesa_de_pessoal_tem_vinculo_na_folha_publicada_do_mes
+

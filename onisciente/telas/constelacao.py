@@ -254,7 +254,11 @@ def html(d: dict, comum: dict | None = None) -> str:
         '<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
         '<title>Onisciente · Constelação e Mosaico</title>\n'
+        # 23/12/2026: sem o ícone, o navegador pedia /favicon.ico, que não existe, e registrava o erro 404 no
+        # console da página inicial; as demais telas já tinham o escudo como ícone.
+        '<link rel="icon" href="escudo.webp" type="image/webp">\n'
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
         '<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:'
         'wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600'
         '&display=swap" rel="stylesheet">\n'

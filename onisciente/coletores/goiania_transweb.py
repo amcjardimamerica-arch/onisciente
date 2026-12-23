@@ -1956,7 +1956,10 @@ def substituir_empenhos(con, eventos: list[dict], consulta: str, *, coletado_em:
 # que a consulta da exportação gravou, e a soma da janela da agenda troca por (consulta, empenho).
 
 SUFIXO_ORDENS = ":ordens"
-ORDENS_POR_RODADA = 300          # popups de pagamento lidos por rodada, quando o portal não diz outro número
+# 23/12/2026: 27.446 empenhos pagos ainda sem a ordem lida; a 300 por rodada seriam 91 dias. A 1.500 por rodada
+# (cerca de 1,7 s por popup na rodada 160), o atraso some em cerca de 19 rodadas diárias; o motor para sozinho
+# antes do fim do seu tempo (TEMPO_DO_MOTOR) e retoma na rodada seguinte.
+ORDENS_POR_RODADA = 1500         # popups de pagamento lidos por rodada, quando o portal não diz outro número
 
 
 def consulta_das_ordens(consulta: str) -> str:

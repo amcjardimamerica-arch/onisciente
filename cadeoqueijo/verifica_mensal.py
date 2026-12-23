@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verificação individualizada por competência (mês) do exercício de 2026.
+"""Verificação individualizada por competência (mês) dos exercícios de 2024, 2025 e 2026 (R-01).
 
 Aplica, mês a mês, os parâmetros que têm natureza mensal:
 
@@ -29,11 +29,15 @@ RAIZ = Path(__file__).resolve().parent.parent
 DADOS = RAIZ / "dados"
 SAIDA = RAIZ / "relatorios" / "mensal"
 
-FERIADOS_GOIANIA_2026 = {
-    "2026-01-01", "2026-02-16", "2026-02-17", "2026-04-03", "2026-04-21",
-    "2026-05-01", "2026-05-24", "2026-06-04", "2026-09-07", "2026-10-12",
-    "2026-10-24", "2026-11-02", "2026-11-15", "2026-12-25",
-}  # nacionais, aniversário da cidade (24/10) e N. S. Auxiliadora (24/05)
+# Feriados de Goiânia por exercício: nacionais (Lei 662/1949 e Lei 14.759/2023, que fez do 20 de novembro feriado
+# nacional desde 2024), Carnaval, Sexta-feira Santa e Corpus Christi (datas móveis), aniversário da cidade (24/10) e
+# N. S. Auxiliadora (24/05). 23/12/2026: o escopo passou a ser 2024 a 2026 e o 20 de novembro entrou.
+_FIXOS = ("01-01", "04-21", "05-01", "05-24", "09-07", "10-12", "10-24", "11-02", "11-15", "11-20", "12-25")
+_MOVEIS = {2024: ("02-12", "02-13", "03-29", "05-30"),
+           2025: ("03-03", "03-04", "04-18", "06-19"),
+           2026: ("02-16", "02-17", "04-03", "06-04")}
+FERIADOS_GOIANIA = {ano: {f"{ano}-{d}" for d in _FIXOS + moveis} for ano, moveis in _MOVEIS.items()}
+FERIADOS_GOIANIA_2026 = FERIADOS_GOIANIA[2026]
 
 MESES = {1: "janeiro", 2: "fevereiro", 3: "março", 4: "abril", 5: "maio",
          6: "junho", 7: "julho", 8: "agosto", 9: "setembro", 10: "outubro",
@@ -48,7 +52,7 @@ def dias_uteis_do_mes(ano, mes):
     d = date(ano, mes, 1)
     uteis = []
     while d.month == mes:
-        if d.weekday() < 5 and d.isoformat() not in FERIADOS_GOIANIA_2026:
+        if d.weekday() < 5 and d.isoformat() not in FERIADOS_GOIANIA.get(ano, set()):
             uteis.append(d.isoformat())
         d += timedelta(days=1)
     return uteis
@@ -70,12 +74,62 @@ def edicoes_conhecidas():
     return por_dia, sorted(numeros, key=lambda t: t[1])
 
 
+_ORGAOS_DA_PASTA = ("%MULHERES, ASSISTENCIA SOCIAL%", "%DESENVOLVIMENTO HUMANO E SOCIAL%",
+                    "%FUNDO%ASSISTENCIA SOCIAL%")
+
+
+def eventos_do_banco(competencia: str) -> dict | None:
+    """A execução da pasta (SEMASDH, SEDHS e o Fundo de Assistência) no mês, pelo banco do Onisciente
+    (despesa_eventos, lida do portal da transparência). 23/12/2026: a trilha antiga (dados/trilha_dinheiro.json)
+    só tem 2025 e 2026; sem o banco, um mês de 2024 com execução publicada virava "nenhum evento localizado".
+    None quando o banco não está disponível (a verificação então segue só com a trilha antiga)."""
+    try:
+        if str(RAIZ) not in sys.path:
+            sys.path.insert(0, str(RAIZ))
+        from onisciente.telas.base import abrir
+        con = abrir(RAIZ / "dados" / "onisciente" / "historico.db")
+        filtro = " OR ".join("orgao LIKE ?" for _ in _ORGAOS_DA_PASTA)
+        linhas = con.execute(f"SELECT tipo, count(*) FROM despesa_eventos WHERE substr(data, 1, 7) = ? "
+                             f"AND ({filtro}) GROUP BY tipo", (competencia, *_ORGAOS_DA_PASTA)).fetchall()
+        con.close()
+    except Exception:  # noqa: BLE001 - sem o banco, a verificação usa só a trilha antiga
+        return None
+    return {tipo: n for tipo, n in linhas}
+
+
+def dias_do_banco(competencia: str) -> set[str]:
+    """Dias do mês com edição do Diário Oficial pelo banco do Onisciente (diario_oficial_dias, lido do SILEG, que
+    lista todas as edições). 23/12/2026: o acervo antigo só tem as edições citadas nos dados; sem o SILEG, dias
+    com edição publicada contavam como dias sem edição."""
+    try:
+        if str(RAIZ) not in sys.path:
+            sys.path.insert(0, str(RAIZ))
+        from onisciente.telas.base import abrir
+        con = abrir(RAIZ / "dados" / "onisciente" / "historico.db")
+        dias = {d for (d,) in con.execute("SELECT data FROM diario_oficial_dias WHERE mes = ? AND edicoes > 0",
+                                          (competencia,))}
+        con.close()
+        return dias
+    except Exception:  # noqa: BLE001 - sem o banco, só o acervo antigo
+        return set()
+
+
 def analisa_mes(competencia: str) -> dict:
     ano, mes = int(competencia[:4]), int(competencia[5:7])
     nome_mes = MESES[mes]
     achados = []
 
-    receita = carrega("receita_mensal_2026.json")
+    if ano not in FERIADOS_GOIANIA:
+        raise ValueError(f"competência {competencia} fora do escopo de 2024 a 2026 (decisão R-01)")
+    # A receita mensal com o IGD por competência existe só para 2026 (dados/receita_mensal_2026.json). Nos demais
+    # exercícios REC-M e IGD-M não são aplicados aqui, e a verificação diz isso (nao_aplicados), em vez de calar:
+    # a receita e o IGD desses anos são conferidos pelo banco do Onisciente (matriz contábil e repasses do FNAS).
+    arq_receita = DADOS / f"receita_mensal_{ano}.json"
+    receita = carrega(arq_receita.name) if arq_receita.exists() else {"competencias": []}
+    nao_aplicados = {} if arq_receita.exists() else {
+        p: (f"sem a receita mensal de {ano} na pasta dados (só existe a de 2026); a receita e o IGD de {ano} "
+            "são conferidos pelo banco do Onisciente, na matriz de saldos contábeis e nos repasses do FNAS")
+        for p in ("REC-M", "IGD-M")}
     trilha = carrega("trilha_dinheiro.json")
     biblio = carrega("biblioteca_cmasgyn.json")
 
@@ -150,8 +204,13 @@ def analisa_mes(competencia: str) -> dict:
     # ------------------------------------------------------------- PUB-M
     uteis = dias_uteis_do_mes(ano, mes)
     por_dia, seq = edicoes_conhecidas()
-    dias_com_edicao = sorted(d for d in por_dia if d.startswith(competencia))
-    uteis_sem = [d for d in uteis if d not in por_dia]
+    sileg = dias_do_banco(competencia)
+    # As duas vias ficam separadas na publicação do mês: o acervo (motor semanal) é a primeira, o SILEG a segunda;
+    # o parecer compara as duas e, quando divergem, a tempestividade não pesa contra o Município. Só o achado de
+    # dias sem edição usa as duas juntas, para não apontar dia que uma delas mostra com edição.
+    dias_acervo = sorted(d for d in por_dia if d.startswith(competencia))
+    dias_com_edicao = sorted(set(dias_acervo) | sileg)
+    uteis_sem = [d for d in uteis if d not in por_dia and d not in sileg]
     numeros_mes = sorted(n for d, n in seq if d.startswith(competencia))
     lacunas = []
     for a, b in zip(numeros_mes, numeros_mes[1:]):
@@ -193,7 +252,12 @@ def analisa_mes(competencia: str) -> dict:
                 for est in ESTACOES}
     valor_mes = sum(max(e.get("valores") or [0]) for e in evs
                     if e.get("valores"))
-    sem_liq_pag = contagem["liquidacao"] == 0 and contagem["pagamento"] == 0
+    # 23/12/2026: a trilha antiga vem só do Diário Oficial; a liquidação e o pagamento da pasta são publicados no
+    # portal da transparência e estão no banco do Onisciente. O achado só fica quando nem a trilha nem o portal
+    # mostram liquidação ou pagamento no mês (antes, jan a jul/2026 saíam críticos com o portal publicando).
+    banco = eventos_do_banco(competencia)
+    portal_pagou = bool(banco and (banco.get("liquidacao") or banco.get("pagamento")))
+    sem_liq_pag = contagem["liquidacao"] == 0 and contagem["pagamento"] == 0 and not portal_pagou
     if evs and sem_liq_pag:
         achados.append({
             "codigo": f"EXE-M-{competencia}", "bloco": "SEMASDH",
@@ -214,7 +278,22 @@ def analisa_mes(competencia: str) -> dict:
             "dados": {"eventos": len(evs), "por_estacao": contagem,
                       "maior_valor_citado": valor_mes},
         })
-    elif not evs and competencia <= hoje[:7]:
+    if not evs and banco:
+        contagem = {"dotacao": 0, "empenho": banco.get("empenho", 0), "liquidacao": banco.get("liquidacao", 0),
+                    "pagamento": banco.get("pagamento", 0), "vinculo": 0}
+    if not evs and banco and not portal_pagou:
+        achados.append({
+            "codigo": f"EXE-M-{competencia}", "bloco": "SEMASDH",
+            "severidade": "critica", "selo": "CONFIRMADO",
+            "titulo": (f"Execução sem liquidação nem pagamento publicados em "
+                       f"{nome_mes} de {ano}"),
+            "detalhe": (f"O portal da transparência registra {sum(banco.values())} eventos de despesa da pasta no "
+                        f"mês ({banco.get('empenho', 0)} empenhos) e nenhum de liquidação ou pagamento."),
+            "norma": ("Artigo 62, Artigo 63 e Artigo 64 da Lei 4.320/1964; "
+                      "Artigo 48-A, inciso I, da Lei Complementar 101/2000"),
+            "dados": {"fonte": "banco do Onisciente (despesa_eventos)", "por_tipo": banco},
+        })
+    elif not evs and not banco and competencia <= hoje[:7]:
         achados.append({
             "codigo": f"EXE-M-{competencia}", "bloco": "SEMASDH",
             "severidade": "alta",
@@ -286,16 +365,23 @@ def analisa_mes(competencia: str) -> dict:
     resumo = {
         "competencia": competencia, "mes": nome_mes, "exercicio": ano,
         "gerado_em": date.today().isoformat(),
-        "parametros_aplicados": ["REC-M", "IGD-M", "PUB-M", "EXE-M", "CMAS-M"],
+        "parametros_aplicados": [p for p in ("REC-M", "IGD-M", "PUB-M", "EXE-M", "CMAS-M")
+                                 if p not in nao_aplicados],
+        "nao_aplicados": nao_aplicados,
         "total_achados": len(achados),
         "por_severidade": {s: sum(1 for a in achados if a["severidade"] == s)
                            for s in ("critica", "alta", "media")},
         "por_selo": {s: sum(1 for a in achados if a["selo"] == s)
                      for s in ("CONFIRMADO", "INDICIARIO",
                                "INCONCLUSIVO_POR_DOCUMENTO_FALTANTE")},
-        "execucao_do_mes": {"eventos": len(evs), "por_estacao": contagem},
+        "execucao_do_mes": ({"eventos": sum(banco.values()), "por_estacao": contagem,
+                             "fonte": "banco do Onisciente (despesa_eventos)"} if (banco and not evs) else
+                            {"eventos": len(evs), "por_estacao": contagem,
+                             **({"portal": banco} if banco else {})}),
         "publicacao_do_mes": {"dias_uteis": len(uteis),
-                              "dias_com_edicao": len(dias_com_edicao)},
+                              "dias_com_edicao": len(dias_acervo),
+                              "dias_com_edicao_sileg": len(sileg),
+                              "dias_com_edicao_somados": len(dias_com_edicao)},
         "achados": achados,
         "camada_ia": "nenhuma — verificação integralmente determinística",
     }

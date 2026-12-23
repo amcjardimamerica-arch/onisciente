@@ -253,8 +253,10 @@
     24.101 empenhos, 62.207 liquidações, 62.129 pagamentos, 7.442 anulações; 2.118 contratos do PNCP): integridade 0,0 sobre
     R$ 19,35 bi pagos; sem as três estações da fonte, 9,37% do pago (3.460 percursos) estaria completo. A conferência inteira
     roda em cerca de 2,7 s.'
-  falta: 'Com a ponte do histórico (03/12/2026), a integridade sobe de 0 para 2,57% do pago no banco de 03/12/2026;
-    o resto espera a tabela oficial de equivalência para os códigos 100, 101, 118 e 103, que o histórico não cobre.'
+  falta: 'Com a ponte do histórico (03/12/2026), a integridade subiu de 0 para 2,57% do pago; em 23/12/2026, com a
+    folha nominal como vínculo da despesa de pessoal (requisito 325), subiu de 2,87% para 17,96% do pago de 2024 a 2026
+    (R$ 28,1 bilhões). O que falta é a fonte: 64% do pago sai pelos códigos 100, 101, 103, 190 e 200, sem ponte no
+    histórico; a ponte deles depende do detalhamento de cada empenho ou da tabela oficial do TCM-GO.'
   trava: testes/test_execucao.py::test_recorte_real_reproduz_as_conferencias_do_banco_inteiro
 - id: 32
   bloco: As 9 estações
@@ -1095,8 +1097,9 @@
     só tem valor quando todo pagamento da saída tem a sua ordem lida; lida em parte, fica sem valor e o parecer diz quantas
     foram lidas (trava test_ordem_de_pagamento_lida_do_popup_real_com_valor_e_data_vira_estacao).'
   falta: 'Conferido em 23/12/2026: a agenda diária já gravou 461 ordens de pagamento no banco (despesa_eventos tipo
-    ordem_pagamento), lidas até 300 popups por rodada. A estação só ganha valor quando todo pagamento da saída tem a
-    sua ordem lida, e as rodadas seguintes completam as saídas que faltam.'
+    ordem_pagamento); faltam 27.446 empenhos pagos sem a ordem lida. Desde 23/12/2026 a rodada lê até 1.500 popups
+    (antes 300), o que completa o atraso em cerca de 19 rodadas diárias. A estação só ganha valor quando todo
+    pagamento da saída tem a sua ordem lida.'
   trava: testes/test_execucao.py::test_contas_uma_a_uma_com_credor_data_e_a_ordem_sem_valor
 - id: 133
   bloco: Parecer

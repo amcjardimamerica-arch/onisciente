@@ -2129,3 +2129,19 @@ def test_ordem_lida_em_parte_nao_vira_valor_da_estacao_e_o_parecer_diz_quanto_le
                                      "selo": None})() for k in ("autorizado", "empenhado", "liquidado", "pago")}
     html = PD.secao_execucao(Ex, {"item_a_item": [linha], "matriz": [], "falta": ""}, None)
     assert "para 49 de 59 pagamento(s)" in html and "sem valor" in html
+
+
+def test_despesa_de_pessoal_tem_vinculo_na_folha_publicada_do_mes():
+    """Requisito 325 (verificação de 23/12/2026): a despesa de pessoal (grupo 31 e a patronal intraorçamentária
+    3391.13) não nasce de contrato do PNCP; o vínculo dela é a folha nominal do mês no banco. Sem a folha do mês,
+    ou com elemento de custeio, o vínculo continua apagado."""
+    def evs(elemento, mes):
+        return [X.EventoDespesa("empenho", "2026001", date(2026, mes, 2), "SEMAD", "SERVIDORES", "", 1000.0, elemento,
+                                "1500", "04", "122"),
+                X.EventoDespesa("pagamento", "2026001", date(2026, mes, 5), "SEMAD", "SERVIDORES", "", 1000.0, elemento,
+                                "1500", "04", "122")]
+    ctx = X.ContextoTrilha(folha_meses={"2026-10"})
+    assert Estacao.VINCULO in X.percursos(evs("31901100", 10), ctx)[0].acesas()
+    assert Estacao.VINCULO in X.percursos(evs("33911300", 10), ctx)[0].acesas()
+    assert Estacao.VINCULO not in X.percursos(evs("31901100", 11), ctx)[0].acesas()      # sem a folha de novembro
+    assert Estacao.VINCULO not in X.percursos(evs("33903900", 10), ctx)[0].acesas()      # custeio pede contrato

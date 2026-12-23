@@ -1,0 +1,92 @@
+{
+ "competencia": "2025-06",
+ "mes": "junho",
+ "exercicio": 2025,
+ "gerado_em": "2026-12-23",
+ "parametros_aplicados": [
+  "PUB-M",
+  "EXE-M",
+  "CMAS-M"
+ ],
+ "nao_aplicados": {
+  "REC-M": "sem a receita mensal de 2025 na pasta dados (só existe a de 2026); a receita e o IGD de 2025 são conferidos pelo banco do Onisciente, na matriz de saldos contábeis e nos repasses do FNAS",
+  "IGD-M": "sem a receita mensal de 2025 na pasta dados (só existe a de 2026); a receita e o IGD de 2025 são conferidos pelo banco do Onisciente, na matriz de saldos contábeis e nos repasses do FNAS"
+ },
+ "total_achados": 1,
+ "por_severidade": {
+  "critica": 0,
+  "alta": 0,
+  "media": 1
+ },
+ "por_selo": {
+  "CONFIRMADO": 1,
+  "INDICIARIO": 0,
+  "INCONCLUSIVO_POR_DOCUMENTO_FALTANTE": 0
+ },
+ "execucao_do_mes": {
+  "eventos": 118,
+  "por_estacao": {
+   "dotacao": 0,
+   "empenho": 23,
+   "liquidacao": 41,
+   "pagamento": 38,
+   "vinculo": 0
+  },
+  "fonte": "banco do Onisciente (despesa_eventos)"
+ },
+ "publicacao_do_mes": {
+  "dias_uteis": 20,
+  "dias_com_edicao": 9,
+  "dias_com_edicao_sileg": 19,
+  "dias_com_edicao_somados": 19
+ },
+ "achados": [
+  {
+   "codigo": "PUB-M-2025-06",
+   "bloco": "SEMASDH",
+   "severidade": "media",
+   "selo": "CONFIRMADO",
+   "titulo": "Diário Oficial: 1 de 20 dias úteis de junho de 2025 sem edição localizada",
+   "detalhe": "O mês teve 20 dias úteis; localizaram-se edições em 19 dias. Dupla via: dias úteis sem edição no acervo e lacuna na numeração sequencial das edições vizinhas. Lacunas de numeração no mês: [{'entre': [8551, 8554], 'faltam': 2}, {'entre': [8558, 8560], 'faltam': 1}, {'entre': [8560, 8564], 'faltam': 3}, {'entre': [8564, 8567], 'faltam': 2}].",
+   "norma": "Artigo 37, caput, da Constituição da República — princípio da publicidade; Artigo 8º da Lei 12.527/2011",
+   "dados": {
+    "dias_uteis": 20,
+    "dias_com_edicao": 19,
+    "dias_uteis_sem_edicao": [
+     "2025-06-20"
+    ],
+    "lacunas_numeracao": [
+     {
+      "entre": [
+       8551,
+       8554
+      ],
+      "faltam": 2
+     },
+     {
+      "entre": [
+       8558,
+       8560
+      ],
+      "faltam": 1
+     },
+     {
+      "entre": [
+       8560,
+       8564
+      ],
+      "faltam": 3
+     },
+     {
+      "entre": [
+       8564,
+       8567
+      ],
+      "faltam": 2
+     }
+    ]
+   }
+  }
+ ],
+ "camada_ia": "nenhuma — verificação integralmente determinística"
+}

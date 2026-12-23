@@ -2,7 +2,7 @@
  "competencia": "2026-06",
  "mes": "junho",
  "exercicio": 2026,
- "gerado_em": "2026-08-29",
+ "gerado_em": "2026-12-23",
  "parametros_aplicados": [
   "REC-M",
   "IGD-M",
@@ -10,14 +10,15 @@
   "EXE-M",
   "CMAS-M"
  ],
- "total_achados": 4,
+ "nao_aplicados": {},
+ "total_achados": 3,
  "por_severidade": {
-  "critica": 2,
-  "alta": 2,
-  "media": 0
+  "critica": 1,
+  "alta": 1,
+  "media": 1
  },
  "por_selo": {
-  "CONFIRMADO": 2,
+  "CONFIRMADO": 1,
   "INDICIARIO": 0,
   "INCONCLUSIVO_POR_DOCUMENTO_FALTANTE": 2
  },
@@ -29,11 +30,19 @@
    "liquidacao": 0,
    "pagamento": 0,
    "vinculo": 9
+  },
+  "portal": {
+   "anulacao": 9,
+   "empenho": 21,
+   "liquidacao": 67,
+   "pagamento": 74
   }
  },
  "publicacao_do_mes": {
   "dias_uteis": 21,
-  "dias_com_edicao": 9
+  "dias_com_edicao": 9,
+  "dias_com_edicao_sileg": 20,
+  "dias_com_edicao_somados": 20
  },
  "achados": [
   {
@@ -50,26 +59,6 @@
     "base_mensal_estimada": 140625.21,
     "devido_ao_conselho_10": 14062.52,
     "sancao": "bloqueio dos repasses até a comprovação — Artigo 6º, § 6º, da Resolução CNAS/MDS 202/2025"
-   }
-  },
-  {
-   "codigo": "EXE-M-2026-06",
-   "bloco": "SEMASDH",
-   "severidade": "critica",
-   "selo": "CONFIRMADO",
-   "titulo": "Execução sem liquidação nem pagamento publicados em junho de 2026",
-   "detalhe": "O mês registra 10 eventos na trilha do dinheiro (1 com estação de empenho, 0 de dotação, 9 de vínculo), e nenhum evento de liquidação ou pagamento. Dotação e empenho não comprovam saída de dinheiro: sem os estágios do Artigo 63 e do Artigo 64 da Lei 4.320/1964 publicados, o destino efetivo dos recursos do mês permanece desconhecido.",
-   "norma": "Artigo 62, Artigo 63 e Artigo 64 da Lei 4.320/1964; Artigo 48-A, inciso I, da Lei Complementar 101/2000",
-   "dados": {
-    "eventos": 10,
-    "por_estacao": {
-     "dotacao": 0,
-     "empenho": 1,
-     "liquidacao": 0,
-     "pagamento": 0,
-     "vinculo": 9
-    },
-    "maior_valor_citado": 1997466.2
    }
   },
   {
@@ -97,27 +86,16 @@
   {
    "codigo": "PUB-M-2026-06",
    "bloco": "SEMASDH",
-   "severidade": "alta",
+   "severidade": "media",
    "selo": "CONFIRMADO",
-   "titulo": "Diário Oficial: 12 de 21 dias úteis de junho de 2026 sem edição localizada",
-   "detalhe": "O mês teve 21 dias úteis; localizaram-se edições em 9 dias. Dupla via: dias úteis sem edição no acervo e lacuna na numeração sequencial das edições vizinhas. Lacunas de numeração no mês: [{'entre': [8797, 8799], 'faltam': 1}, {'entre': [8801, 8803], 'faltam': 1}].",
+   "titulo": "Diário Oficial: 1 de 21 dias úteis de junho de 2026 sem edição localizada",
+   "detalhe": "O mês teve 21 dias úteis; localizaram-se edições em 20 dias. Dupla via: dias úteis sem edição no acervo e lacuna na numeração sequencial das edições vizinhas. Lacunas de numeração no mês: [{'entre': [8797, 8799], 'faltam': 1}, {'entre': [8801, 8803], 'faltam': 1}].",
    "norma": "Artigo 37, caput, da Constituição da República — princípio da publicidade; Artigo 8º da Lei 12.527/2011",
    "dados": {
     "dias_uteis": 21,
-    "dias_com_edicao": 9,
+    "dias_com_edicao": 20,
     "dias_uteis_sem_edicao": [
-     "2026-06-01",
-     "2026-06-02",
-     "2026-06-03",
-     "2026-06-05",
-     "2026-06-15",
-     "2026-06-19",
-     "2026-06-23",
-     "2026-06-24",
-     "2026-06-25",
-     "2026-06-26",
-     "2026-06-29",
-     "2026-06-30"
+     "2026-06-05"
     ],
     "lacunas_numeracao": [
      {

@@ -2,7 +2,7 @@
  "competencia": "2026-03",
  "mes": "março",
  "exercicio": 2026,
- "gerado_em": "2026-08-29",
+ "gerado_em": "2026-12-23",
  "parametros_aplicados": [
   "REC-M",
   "IGD-M",
@@ -10,14 +10,15 @@
   "EXE-M",
   "CMAS-M"
  ],
- "total_achados": 5,
+ "nao_aplicados": {},
+ "total_achados": 4,
  "por_severidade": {
-  "critica": 2,
-  "alta": 2,
-  "media": 1
+  "critica": 1,
+  "alta": 1,
+  "media": 2
  },
  "por_selo": {
-  "CONFIRMADO": 3,
+  "CONFIRMADO": 2,
   "INDICIARIO": 0,
   "INCONCLUSIVO_POR_DOCUMENTO_FALTANTE": 2
  },
@@ -29,11 +30,19 @@
    "liquidacao": 0,
    "pagamento": 0,
    "vinculo": 13
+  },
+  "portal": {
+   "anulacao": 27,
+   "empenho": 67,
+   "liquidacao": 102,
+   "pagamento": 70
   }
  },
  "publicacao_do_mes": {
   "dias_uteis": 22,
-  "dias_com_edicao": 12
+  "dias_com_edicao": 12,
+  "dias_com_edicao_sileg": 19,
+  "dias_com_edicao_somados": 19
  },
  "achados": [
   {
@@ -50,26 +59,6 @@
     "base_mensal_estimada": 140625.21,
     "devido_ao_conselho_10": 14062.52,
     "sancao": "bloqueio dos repasses até a comprovação — Artigo 6º, § 6º, da Resolução CNAS/MDS 202/2025"
-   }
-  },
-  {
-   "codigo": "EXE-M-2026-03",
-   "bloco": "SEMASDH",
-   "severidade": "critica",
-   "selo": "CONFIRMADO",
-   "titulo": "Execução sem liquidação nem pagamento publicados em março de 2026",
-   "detalhe": "O mês registra 17 eventos na trilha do dinheiro (0 com estação de empenho, 0 de dotação, 13 de vínculo), e nenhum evento de liquidação ou pagamento. Dotação e empenho não comprovam saída de dinheiro: sem os estágios do Artigo 63 e do Artigo 64 da Lei 4.320/1964 publicados, o destino efetivo dos recursos do mês permanece desconhecido.",
-   "norma": "Artigo 62, Artigo 63 e Artigo 64 da Lei 4.320/1964; Artigo 48-A, inciso I, da Lei Complementar 101/2000",
-   "dados": {
-    "eventos": 17,
-    "por_estacao": {
-     "dotacao": 0,
-     "empenho": 0,
-     "liquidacao": 0,
-     "pagamento": 0,
-     "vinculo": 13
-    },
-    "maior_valor_citado": 2171708.13
    }
   },
   {
@@ -97,24 +86,17 @@
   {
    "codigo": "PUB-M-2026-03",
    "bloco": "SEMASDH",
-   "severidade": "alta",
+   "severidade": "media",
    "selo": "CONFIRMADO",
-   "titulo": "Diário Oficial: 10 de 22 dias úteis de março de 2026 sem edição localizada",
-   "detalhe": "O mês teve 22 dias úteis; localizaram-se edições em 12 dias. Dupla via: dias úteis sem edição no acervo e lacuna na numeração sequencial das edições vizinhas. Lacunas de numeração no mês: [{'entre': [8731, 8733], 'faltam': 1}, {'entre': [8736, 8740], 'faltam': 3}, {'entre': [8740, 8742], 'faltam': 1}, {'entre': [8743, 8745], 'faltam': 1}, {'entre': [8746, 8748], 'faltam': 1}].",
+   "titulo": "Diário Oficial: 3 de 22 dias úteis de março de 2026 sem edição localizada",
+   "detalhe": "O mês teve 22 dias úteis; localizaram-se edições em 19 dias. Dupla via: dias úteis sem edição no acervo e lacuna na numeração sequencial das edições vizinhas. Lacunas de numeração no mês: [{'entre': [8731, 8733], 'faltam': 1}, {'entre': [8736, 8740], 'faltam': 3}, {'entre': [8740, 8742], 'faltam': 1}, {'entre': [8743, 8745], 'faltam': 1}, {'entre': [8746, 8748], 'faltam': 1}].",
    "norma": "Artigo 37, caput, da Constituição da República — princípio da publicidade; Artigo 8º da Lei 12.527/2011",
    "dados": {
     "dias_uteis": 22,
-    "dias_com_edicao": 12,
+    "dias_com_edicao": 19,
     "dias_uteis_sem_edicao": [
-     "2026-03-03",
-     "2026-03-10",
-     "2026-03-11",
-     "2026-03-12",
-     "2026-03-16",
      "2026-03-19",
      "2026-03-20",
-     "2026-03-25",
-     "2026-03-30",
      "2026-03-31"
     ],
     "lacunas_numeracao": [

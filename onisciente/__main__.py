@@ -3,7 +3,7 @@
     python -m onisciente verificar            # confere mapa legal, alvo e domínios
     python -m onisciente parecer              # parecer da última competência disponível
     python -m onisciente parecer --competencia 2026-10
-    python -m onisciente parecer --todas      # refaz todos os pareceres do exercício
+    python -m onisciente parecer --todas      # refaz os pareceres de todas as competências (2024 a 2026)
     python -m onisciente coletar leis         # confere as normas no ctresb/leis (rede)
     python -m onisciente coletar siconfi --exercicio 2025 --periodo 6   (rede)
     python -m onisciente historico --desde 2024-01 --ate 2026-11   (rede; banco + diagnóstico)
@@ -110,7 +110,9 @@ def cmd_parecer(args) -> int:
         print("Nenhuma verificação mensal do Cadê o Queijo encontrada.", file=sys.stderr)
         return 1
     if args.todas:
-        alvo = [c for c in disponiveis if c.startswith(disponiveis[-1][:4])]
+        # 23/12/2026: todas as competências com verificação mensal, de 2024 a 2026 (R-01), e não só o exercício
+        # corrente; um parecer antigo também precisa refletir o banco do dia.
+        alvo = list(disponiveis)
     else:
         alvo = [args.competencia or disponiveis[-1]]
     for c in alvo:
@@ -446,7 +448,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("verificar", help="confere mapa legal, alvo e domínios").set_defaults(f=cmd_verificar)
     pp = sub.add_parser("parecer", help="gera o parecer mensal em HTML")
     pp.add_argument("--competencia", help="AAAA-MM (padrão: a última disponível)")
-    pp.add_argument("--todas", action="store_true", help="todas as competências do exercício")
+    pp.add_argument("--todas", action="store_true", help="todas as competências com verificação mensal (2024 a 2026)")
     pp.set_defaults(f=cmd_parecer)
     pc = sub.add_parser("coletar", help="coleta uma fonte (precisa de rede)")
     pc.add_argument("fonte", choices=["leis", "siconfi"])
