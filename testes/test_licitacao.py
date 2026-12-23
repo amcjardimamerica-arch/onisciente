@@ -432,6 +432,10 @@ def test_inexigibilidade_leva_a_justificativa_dos_documentos_e_o_pregao_pelo_ter
     i = _tipo(r, "inexigivel_com_concorrencia")[0]
     assert i.dados["justificativa"] == ["exclusividade"] and "alegam exclusividade do fornecedor" in i.descricao
     assert "detém a exclusividade" in i.descricao
+    # o documento citado vai na custódia da ficha
+    assert any(o.get("sha256") == "d" * 64 for o in i.dados["custodia"])
+    p_ = {a.chave: a for a in _tipo(r, "pregao_obra")}["01234567000100-1-000011/2025"]
+    assert any(o.get("sha256") == "e" * 64 for o in p_.dados["custodia"])
     p = {a.chave: a for a in _tipo(r, "pregao_obra")}
     assert "01234567000100-1-000011/2025" in p and p["01234567000100-1-000011/2025"].dados["pelo_termo"]
     assert "serviço especial de engenharia" in p["01234567000100-1-000011/2025"].descricao
