@@ -832,6 +832,38 @@ JUSTIFICATIVAS_DA_DIRETA = {"exclusividade": "exclusividade do fornecedor",
                              "inviabilidade": "inviabilidade de competição"}
 
 
+# O tema só conta quando o trecho afirma, sobre o próprio objeto, o que o tema diz: a palavra negada perto dela
+# ("não se trata de serviço especial de engenharia", "não há exclusividade") ou a citação da lei que a define
+# ("art. 6º, XXI", "Lei 14.133") não contam (revisão de 23/12/2026).
+_MARCAS_DO_TEMA = {
+    "exclusividade": re.compile(r"EXCLUSIVIDADE|FORNECEDOR EXCLUSIVO|REPRESENTANTE EXCLUSIVO|COMERCIALIZACAO EXCLUSIVA"),
+    "inviabilidade": re.compile(r"INVIABILIDADE DE COMPETI"),
+    "notoria_especializacao": re.compile(r"NOTORIA ESPECIALIZACAO"),
+    "engenharia_comum": re.compile(r"SERVICOS? COMU(?:M|NS) DE ENGENHARIA"),
+    "engenharia_especial": re.compile(r"SERVICOS? ESPECIA(?:L|IS) DE ENGENHARIA"),
+    "obra": re.compile(r"\bOBRAS? DE ENGENHARIA\b|\bEXECUCAO DE OBRAS?\b"),
+}
+_NEGACAO = re.compile(r"\b(NAO|NEM|SEM|INEXISTE\w*|AUSENCIA)\b")
+# A citação da lei, e a explicação das modalidades ("é proibida a utilização do pregão para ... serviços especiais de
+# engenharia"), descrevem a regra e não o objeto.
+_CITACAO_DA_LEI = re.compile(r"\bART(IGO)?S?\b\.?|\bINCISO\b|\bALINEA\b|\bLEI\b|\bDECRETO\b|\bPARAGRAFO\b|§"
+                             r"|\bPROIBID\w*|\bVEDAD\w*|\bVEDAC\w*|\bMODALIDADE\b|\bUTILIZACAO DO PREGAO\b")
+
+
+def afirma(tema: str, trecho: str) -> bool:
+    """O trecho afirma o tema: alguma ocorrência dele sem negação nos 60 caracteres antes, nem citação de lei ou
+    explicação das modalidades nos 160 antes."""
+    rx = _MARCAS_DO_TEMA.get(tema)
+    if rx is None:
+        return bool(trecho)
+    texto = _norm(trecho)
+    for m in rx.finditer(texto):
+        perto, longe = texto[max(0, m.start() - 60):m.start()], texto[max(0, m.start() - 160):m.start()]
+        if not _NEGACAO.search(perto) and not _CITACAO_DA_LEI.search(longe):
+            return True
+    return False
+
+
 def documentos_por_tema(con) -> dict[str, dict]:
     """Os documentos lidos de cada contratação no PNCP (motor ``pncp_compras_arquivos``): quantos foram lidos e, por
     tema (exclusividade, notória especialização, inviabilidade de competição, engenharia comum ou especial, obra), o
@@ -840,10 +872,11 @@ def documentos_por_tema(con) -> dict[str, dict]:
     saida: dict[str, dict] = {}
     if not _tabela(con, "pncp_compras_arquivos"):
         return saida
-    for cid, situacao, temas, trechos, url, sha in con.execute(
-            "select compra_id, situacao, temas, trechos, url, sha256 from pncp_compras_arquivos "
+    for cid, situacao, tipo, temas, trechos, url, sha in con.execute(
+            "select compra_id, situacao, tipo, temas, trechos, url, sha256 from pncp_compras_arquivos "
             "where situacao = 'lido' order by compra_id, sequencial_documento"):
-        d = saida.setdefault(cid, {"lidos": 0, "temas": {}, "provas": []})
+        d = saida.setdefault(cid, {"lidos": 0, "temas": {}, "temas_do_termo": {}, "provas": []})
+        do_termo = bool(re.search(r"TERMO DE REFER|PROJETO BASICO|ESTUDO TECNICO", _norm(tipo)))
         d["lidos"] += 1
         if url and sha:
             d["provas"].append({"url": url, "sha256": sha, "fonte": "PNCP"})
@@ -852,9 +885,15 @@ def documentos_por_tema(con) -> dict[str, dict]:
         except ValueError:
             por_tema = {}
         for tema in [x for x in (temas or "").split(",") if x]:
-            if tema not in d["temas"]:
-                lista = por_tema.get(tema) or [""]
-                d["temas"][tema] = " ".join(str(lista[0]).split())
+            if tema in d["temas"]:
+                continue
+            for trecho in por_tema.get(tema) or []:
+                trecho = " ".join(str(trecho).split())
+                if afirma(tema, trecho):
+                    d["temas"][tema] = trecho
+                    if do_termo:
+                        d["temas_do_termo"].setdefault(tema, trecho)
+                    break
     return saida
 
 
@@ -967,14 +1006,14 @@ def _pncp(compras: list[Compra], contratos: list[dict], itens: dict, coletas: di
                 "pregao_obra", c.orgao_cnpj, c.orgao, c.id, c.mes,
                 f"pregão {c.id} para \"{_trecho(c.objeto, 160)}\", de {_moeda(c.valor)}: o objeto descreve obra, para a "
                 f"qual o pregão não cabe", c.valor, **comum))
-        elif c.modalidade == PREGAO and "engenharia_especial" in (documentos.get(c.id) or {}).get("temas", {}):
+        elif c.modalidade == PREGAO and "engenharia_especial" in (documentos.get(c.id) or {}).get("temas_do_termo", {}):
             # Lei 14.133/2021, art. 29, parágrafo único: o pregão não cabe para serviço especial de engenharia, que
             # pede concorrência; quem diz que o serviço é especial é o próprio termo de referência (requisito 260).
             doc = documentos[c.id]
             out.achados.append(_achado(
                 "pregao_obra", c.orgao_cnpj, c.orgao, c.id, c.mes,
                 f"pregão {c.id} para \"{_trecho(c.objeto, 160)}\", de {_moeda(c.valor)}: o termo de referência no PNCP "
-                f"declara serviço especial de engenharia (\"{_trecho(doc['temas']['engenharia_especial'], 200)}\"), "
+                f"declara serviço especial de engenharia (\"{_trecho(doc['temas_do_termo']['engenharia_especial'], 200)}\"), "
                 f"para o qual a lei pede concorrência", c.valor, pelo_termo=True,
                 **{**comum, "custodia": prova + doc.get("provas", [])[:3]}))
     _publicacao(compras, contratos, coletas, desde, out, prazos)

@@ -403,6 +403,8 @@ class Contexto:
     pausa_do_disjuntor: float = 600.0
     _desligada_em: dict = field(default_factory=dict, repr=False)
     fim_do_motor: float | None = None      # relógio monotônico; depois disso, nada é chamado
+    # O banco principal quando a rodada é a de uma janela (agenda.coletar_grupo): o banco do motor é temporário.
+    banco_principal: Path | None = None
     # Leituras simultâneas nas vias que demoram por espera do servidor, não por volume
     # (a consulta de uma compra leva uns 10 s). Só a rede vai para as linhas paralelas:
     # o registro no banco e o tratamento da resposta seguem na ordem, na linha principal.
@@ -2246,9 +2248,8 @@ def _motor_execucao(ctx, alvo) -> None:
     # tempo que sobra ao motor, os das maiores saídas de cada função primeiro. 23/12/2026: na rodada em janela o
     # banco do motor é temporário (só os dois últimos meses, nenhuma ordem lida); a fila sai do banco principal,
     # senão o motor relê todo dia os mesmos popups e o banco nunca passa das ordens de uma rodada (461).
-    caminho = getattr(ctx.banco, "caminho", None)
-    principal = (BANCO if isinstance(caminho, Path) and Path(BANCO).exists()
-                 and caminho.resolve() != Path(BANCO).resolve() else None)
+    principal = getattr(ctx, "banco_principal", None)
+    principal = principal if principal is not None and Path(principal).exists() else None
     goiania_transweb.motor_ordens(ctx, portal, principal=principal)
 
 

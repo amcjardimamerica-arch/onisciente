@@ -399,7 +399,7 @@
   requisito: Concorrência obrigatória pelo valor ou pelo objeto (obra e serviço especial de engenharia fora do pregão, acima
     dos limites).
   situacao: cumprido
-  evidencia: "O pregão para obra é conferido pelo objeto (PRC-LIC11) e, desde 23/12/2026, também pelo termo de referência lido no PNCP: o pregão cujo termo declara serviço especial de engenharia vira alerta de concorrência obrigatória (Lei 14.133/2021, art. 29, parágrafo único). No banco real, 11 termos declaram serviço comum de engenharia (pregão cabe) e nenhum declara serviço especial."
+  evidencia: "O pregão para obra é conferido pelo objeto (PRC-LIC11) e, desde 23/12/2026, também pelo termo de referência lido no PNCP: o pregão cujo termo declara serviço especial de engenharia vira alerta de concorrência obrigatória (Lei 14.133/2021, art. 29, parágrafo único). No banco real, 5 termos de referência declaram serviço comum de engenharia (pregão cabe) e nenhum declara serviço especial; o trecho negado, a citação da lei e a explicação das modalidades não contam."
   falta: "O PNCP só traz o termo de referência que o órgão anexou; sem ele, vale o objeto."
   trava: testes/test_licitacao.py::test_modalidade_extinta_e_pregao_para_obra
 - id: 261
@@ -741,7 +741,7 @@
     janela; o banco acumula as ordens lidas em vez de reler todo dia os mesmos popups.
   situacao: cumprido
   evidencia: onisciente/coletores/goiania_transweb.py (fila_das_ordens; empenhos_sem_ordem com criar falso para o
-    banco aberto só para leitura) e historico._motor_execucao, que passa o banco principal ao motor das ordens. Antes,
+    banco aberto só para leitura) e agenda.coletar_grupo, que passa o banco principal da agenda (Contexto.banco_principal) ao motor das ordens. Antes,
     o banco ficou em 461 ordens de 10/12 a 23/12/2026 com 300 popups lidos por dia.
   falta: ''
   trava: testes/test_execucao.py::test_fila_das_ordens_na_janela_vem_do_banco_principal

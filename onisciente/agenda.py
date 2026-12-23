@@ -428,7 +428,9 @@ def coletar_grupo(grupo: Grupo, intervalo: tuple[str, str], *, caminho: Path = B
     if grupo.modo == "janela":
         with tempfile.TemporaryDirectory(prefix="onisciente-janela-") as pasta:
             temporario = Path(pasta) / "janela.db"
-            novo = historico.rodar(desde, ate, motores=grupo.motores, caminho=temporario, hoje=hoje, **kw)
+            # O banco principal vai junto: o motor que precisa do histórico (a fila das ordens de pagamento) lê dele.
+            novo = historico.rodar(desde, ate, motores=grupo.motores, caminho=temporario, hoje=hoje,
+                                   banco_principal=Path(caminho), **kw)
             quebrados = _motores_quebrados(novo, grupo.motores)
             novo.con.commit()
             novo.con.close()

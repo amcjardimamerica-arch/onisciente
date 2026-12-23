@@ -573,3 +573,22 @@ def test_o_painel_se_refaz_sozinho_em_toda_agenda_e_o_parecer_refaz_o_exercicio(
     monkeypatch.setattr(cli, "main", lambda argv=None: chamadas.append(argv) or 0)
     assert agenda.executar("parecer", **_destinos(tmp_path)) == 0
     assert chamadas == [["parecer", "--todas"], ["telas"]]
+
+
+def test_rodada_da_janela_leva_o_banco_principal_pedido(tmp_path, monkeypatch):
+    """Revisão de 23/12/2026: a rodada em janela passa ao motor o banco principal que a agenda recebeu, e não o banco
+    padrão do repositório; o motor das ordens lê a fila dele."""
+    from onisciente import agenda, historico
+    visto = {}
+
+    def falso(desde, ate, **kw):
+        visto.update(kw)
+        raise RuntimeError("parar aqui")
+    monkeypatch.setattr(historico, "rodar", falso)
+    principal = tmp_path / "meu.db"
+    try:
+        agenda.coletar_grupo(agenda.Grupo(("execucao_goiania",), janela=2), ("2026-11", "2026-12"),
+                             caminho=principal, hoje=date(2026, 12, 23))
+    except RuntimeError:
+        pass
+    assert visto["banco_principal"] == principal
