@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-22T08:52:08+00:00",
+ "rodada": "2026-12-23T08:41:47+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -83,7 +83,7 @@
    "falhas": 0,
    "tentativas": 656,
    "http_429": 0,
-   "segundos": 470.9,
+   "segundos": 478.4,
    "erros": {}
   },
   {
@@ -207,7 +207,7 @@
    "falhas": 92,
    "tentativas": 3361,
    "http_429": 0,
-   "segundos": 62245.1,
+   "segundos": 62245.0,
    "erros": {
     "não tentado: 6 falhas de rede seguidas nesta fonte": 86,
     "URLError: timed out": 6
@@ -238,12 +238,12 @@
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 18975,
-   "ok": 18847,
+   "chamadas": 19044,
+   "ok": 18916,
    "falhas": 128,
-   "tentativas": 18960,
+   "tentativas": 19029,
    "http_429": 0,
-   "segundos": 92811.6,
+   "segundos": 93059.5,
    "erros": {
     "não tentado: 6 falhas de rede seguidas nesta fonte": 128
    }
@@ -251,17 +251,17 @@
   {
    "motor": "qd",
    "nome": "Diário Oficial pelo Querido Diário",
-   "chamadas": 192,
-   "ok": 3,
-   "falhas": 189,
-   "tentativas": 48,
+   "chamadas": 190,
+   "ok": 4,
+   "falhas": 186,
+   "tentativas": 40,
    "http_429": 0,
-   "segundos": 1123.1,
+   "segundos": 764.1,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 174,
-    "HTTP 503": 11,
-    "TimeoutError: The read operation timed out": 2,
-    "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 2
+    "HTTP 503": 10,
+    "TimeoutError: The read operation timed out": 1,
+    "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 1
    }
   },
   {
@@ -272,7 +272,7 @@
    "falhas": 0,
    "tentativas": 6,
    "http_429": 0,
-   "segundos": 4.5,
+   "segundos": 1.8,
    "erros": {}
   },
   {
@@ -307,7 +307,7 @@
    "falhas": 0,
    "tentativas": 72,
    "http_429": 0,
-   "segundos": 25.1,
+   "segundos": 25.4,
    "erros": {}
   },
   {
@@ -421,7 +421,7 @@
    "entregue": 27
   },
   "edicoes_diario": {
-   "querido_diario": 33,
+   "querido_diario": 34,
    "sileg": 750
   },
   "repasses_fnas": [
@@ -753,8 +753,8 @@
    "pncp": "✓"
   },
   "2026-11": {
-   "querido_diario": "✓",
    "sileg": "✓",
+   "querido_diario": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
