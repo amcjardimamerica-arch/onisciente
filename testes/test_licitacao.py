@@ -462,3 +462,16 @@ def test_tema_negado_ou_citacao_da_lei_nao_conta_como_afirmado(banco):
     b.con.commit()
     r = L.conferir(b.con, mapa=carregar_mapa(), desde=2024)
     assert "01234567000100-1-000012/2025" not in {a.chave for a in _tipo(r, "pregao_obra")}
+    # um edital anterior que afirma o tema não esconde o mesmo tema no termo de referência que vem depois
+    _compra(b, "01234567000100-1-000013/2025", "2025-12", "Pregão - Eletrônico", SMS,
+            "Contratação de serviços de manutenção hidráulica", 500000.0, "Lei 14.133/2021, Art. 28, I")
+    for seq, tipo in ((1, "Edital"), (2, "Termo de Referência")):
+        b.inserir("pncp_compras_arquivos", {"compra_id": "01234567000100-1-000013/2025", "sequencial_documento": seq,
+                                            "tipo": tipo, "situacao": "lido", "temas": "engenharia_especial",
+                                            "trechos": json.dumps({"engenharia_especial": ["o objeto é serviço "
+                                                                                           "especial de engenharia"]}),
+                                            "url": f"https://pncp.gov.br/api/pncp/v1/orgaos/01234567000100/compras/"
+                                                   f"2025/13/arquivos/{seq}", "sha256": "a" * 64})
+    b.con.commit()
+    r = L.conferir(b.con, mapa=carregar_mapa(), desde=2024)
+    assert "01234567000100-1-000013/2025" in {a.chave for a in _tipo(r, "pregao_obra")}

@@ -885,12 +885,14 @@ def documentos_por_tema(con) -> dict[str, dict]:
         except ValueError:
             por_tema = {}
         for tema in [x for x in (temas or "").split(",") if x]:
-            if tema in d["temas"]:
+            # Os temas gerais e os do termo de referência se contam à parte: um edital anterior que afirma o tema
+            # não pode esconder o mesmo tema no termo que vem depois.
+            if tema in d["temas"] and (not do_termo or tema in d["temas_do_termo"]):
                 continue
             for trecho in por_tema.get(tema) or []:
                 trecho = " ".join(str(trecho).split())
                 if afirma(tema, trecho):
-                    d["temas"][tema] = trecho
+                    d["temas"].setdefault(tema, trecho)
                     if do_termo:
                         d["temas_do_termo"].setdefault(tema, trecho)
                     break
