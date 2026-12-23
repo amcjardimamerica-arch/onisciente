@@ -1,0 +1,60 @@
+{
+ "quando": "2026-12-23T17:56:48+00:00",
+ "leituras": [
+  {
+   "fonte": "f_cnpj",
+   "url": "https://arquivos.receitafederal.gov.br/public.php/webdav/Dados/Cadastros/CNPJ/",
+   "post": null,
+   "ok": false,
+   "http": 401,
+   "erro": "HTTP 401",
+   "bytes": 305,
+   "arquivo": "f_cnpj__arquivos-receitafederal-gov-br-public-php-webdav-dados-cadastros-cnpj-9127f197.txt",
+   "segundos": 2.7
+  },
+  {
+   "fonte": "f_cnpj",
+   "url": "https://arquivos.receitafederal.gov.br/index.php/s/gn672Ad4CF8N6TK",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 23077,
+   "arquivo": "f_cnpj__arquivos-receitafederal-gov-br-index-php-s-gn672ad4cf8n6tk-aeae5cb3.txt",
+   "segundos": 2.8
+  },
+  {
+   "fonte": "f_cnpj",
+   "url": "https://arquivos.receitafederal.gov.br/dados/cnpj/dados_abertos_cnpj/",
+   "post": null,
+   "ok": false,
+   "http": 404,
+   "erro": "HTTP 404",
+   "bytes": 5824,
+   "arquivo": "f_cnpj__arquivos-receitafederal-gov-br-dados-cnpj-dados-abertos-cnpj-ec82c15d.txt",
+   "segundos": 2.3
+  },
+  {
+   "fonte": "f_cnpj",
+   "url": "https://arquivos.receitafederal.gov.br/dados/cnpj/dados_abertos_cnpj/2026-11/",
+   "post": null,
+   "ok": false,
+   "http": 404,
+   "erro": "HTTP 404",
+   "bytes": 5824,
+   "arquivo": "f_cnpj__arquivos-receitafederal-gov-br-dados-cnpj-dados-abertos-cnpj-2026-11-f346fa89.txt",
+   "segundos": 1.5
+  },
+  {
+   "fonte": "f_cnpj",
+   "url": "https://www.gov.br/receitafederal/dados/cnpj-metadados.pdf",
+   "post": null,
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 59315,
+   "arquivo": "f_cnpj__www-gov-br-receitafederal-dados-cnpj-metadados-pdf-25a11d28.txt",
+   "segundos": 1.0
+  }
+ ]
+}
