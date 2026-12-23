@@ -5,12 +5,12 @@
  "origens": {
   "FNS": {
    "situacao": "dado",
-   "linhas": 1512,
+   "linhas": 1513,
    "motivo": ""
   },
   "FNDE": {
    "situacao": "dado",
-   "linhas": 4467,
+   "linhas": 4531,
    "motivo": ""
   },
   "Transferegov": {
@@ -42618,7 +42618,7 @@
    "origem": "FNS",
    "mes": "2026-03",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
-   "valor": 15786.25,
+   "valor": 81030.97,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -42627,7 +42627,7 @@
    "origem": "FNS",
    "mes": "2026-03",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
-   "valor": 81030.97,
+   "valor": 15786.25,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47010,7 +47010,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 327000.0,
+   "valor": 200000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47019,7 +47019,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 200000.0,
+   "valor": 327000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47235,7 +47235,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 210000.0,
+   "valor": 200000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47244,7 +47244,7 @@
    "origem": "FNS",
    "mes": "2026-05",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ASSISTÊNCIA HOSPITALAR E AMBULATORIAL",
-   "valor": 200000.0,
+   "valor": 210000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47703,7 +47703,7 @@
    "origem": "FNS",
    "mes": "2026-06",
    "programa": "Estruturação da Rede de Serviços Públicos de Saúde EMENDA - ESTRUTURAÇÃO DE UNIDADES DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
-   "valor": 190893.0,
+   "valor": 473703.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47712,7 +47712,7 @@
    "origem": "FNS",
    "mes": "2026-06",
    "programa": "Estruturação da Rede de Serviços Públicos de Saúde EMENDA - ESTRUTURAÇÃO DE UNIDADES DE ATENÇÃO ESPECIALIZADA EM SAÚDE",
-   "valor": 473703.0,
+   "valor": 190893.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47757,7 +47757,7 @@
    "origem": "FNS",
    "mes": "2026-06",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
-   "valor": 42619720.8,
+   "valor": 0.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -47766,7 +47766,7 @@
    "origem": "FNS",
    "mes": "2026-06",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
-   "valor": 0.0,
+   "valor": 42619720.8,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -48666,7 +48666,7 @@
    "origem": "FNS",
    "mes": "2026-07",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
-   "valor": 81030.97,
+   "valor": 15786.25,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -48675,7 +48675,7 @@
    "origem": "FNS",
    "mes": "2026-07",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO ÀS AÇÕES DE VIGILÂNCIA E PREVENÇÃO E CONTROLE DAS DST/AIDS E HEPATITES VIRAIS",
-   "valor": 15786.25,
+   "valor": 81030.97,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -49206,34 +49206,34 @@
    "origem": "FNS",
    "mes": "2026-08",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
+   "valor": 540000.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-08",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
+   "valor": 540000.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-08",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
+   "valor": 540000.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-08",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
    "valor": 1080000.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2026-08",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
-   "valor": 540000.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2026-08",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
-   "valor": 540000.0,
-   "fonte_destino": "1600",
-   "url": "",
-   "lido_em": ""
-  },
-  {
-   "origem": "FNS",
-   "mes": "2026-08",
-   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - SÍNDROME RESPIRATÓRIA AGUDA GRAVE - SRAG",
-   "valor": 540000.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -58637,6 +58637,528 @@
   {
    "origem": "FNDE",
    "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2610.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 3370.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2670.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2750.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 3010.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2850.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2750.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2930.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2770.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2590.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2550.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2910.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2630.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2790.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2530.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2510.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 3210.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2610.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Ed. Inclusiva - PDDE DIVERSIDADES - ED. ESP. (PDDE EQUIDADE - ÁGUA E ESGOTAMENTO SANITÁRIO, ESCOLA DO CAMPO, ESCOLA ACESSÍVEL E PDE ESCOLA - ANTIG)",
+   "valor": 2950.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "INFRA. ESCOLAR EQUIP-COZINHA-EB-EMENDAS (PAR - TD - PLANO DE AÇÃO ARTICULADA - TRANSFERÊNCIA DIRETA)",
+   "valor": 183773.84,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3500.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 2500.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 2500.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 2500.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 2500.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 2500.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 2500.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PDDE EB - ESCOLA E COMUNIDADE (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3000.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
    "programa": "PIEC - PDDE EDUCACAO CONECTADA (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
    "valor": 3892.0,
    "fonte_destino": "",
@@ -58646,8 +59168,62 @@
   {
    "origem": "FNDE",
    "mes": "2026-12",
+   "programa": "PIEC - PDDE EDUCACAO CONECTADA (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 3328.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PIEC - PDDE EDUCACAO CONECTADA (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 2451.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PIEC - PDDE EDUCACAO CONECTADA (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 2451.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "PIEC - PDDE EDUCACAO CONECTADA (PDDE QUALIDADE - ENSINO MÉDIO INOVADOR, MAIS CULTURA, ESC.DE FRONTEIRA, ATLETA NA ESCOLA, ESC.SUSTE)",
+   "valor": 2451.0,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
    "programa": "PRONATEC-Mulheres Mil-Transf. Est. e Municíp (PRONATEC MULHERES MIL TRANSF. ESTADO/MUNICÍP. - OFERTA DE VAGAS - REDE ESTADUAL/MUNICIPAL, POR PACTU)",
    "valor": 456153.37,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Salário-Educação: Repasse a Estado/Município (QUOTA - QUOTA ESTADUAL / MUNICIPAL)",
+   "valor": 28292424.79,
+   "fonte_destino": "",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNDE",
+   "mes": "2026-12",
+   "programa": "Salário-Educação: Repasse a Estado/Município (QUOTA - QUOTA ESTADUAL / MUNICIPAL)",
+   "valor": 5487618.2,
    "fonte_destino": "",
    "url": "",
    "lido_em": ""
@@ -58799,6 +59375,15 @@
   {
    "origem": "FNS",
    "mes": "2026-12",
+   "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - NEFROLOGIA",
+   "valor": 0.0,
+   "fonte_destino": "1600",
+   "url": "",
+   "lido_em": ""
+  },
+  {
+   "origem": "FNS",
+   "mes": "2026-12",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde FAEC - RADIOTERAPIA",
    "valor": 1484473.9,
    "fonte_destino": "1600",
@@ -58845,7 +59430,7 @@
    "origem": "FNS",
    "mes": "2026-12",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO DA APS - ATENCAO A SAUDE BUCAL",
-   "valor": 406150.0,
+   "valor": 141881.05,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
@@ -58854,7 +59439,7 @@
    "origem": "FNS",
    "mes": "2026-12",
    "programa": "Manutenção das Ações e Serviços Públicos de Saúde INCENTIVO FINANCEIRO DA APS - ATENCAO A SAUDE BUCAL",
-   "valor": 141881.05,
+   "valor": 406150.0,
    "fonte_destino": "1600",
    "url": "",
    "lido_em": ""
