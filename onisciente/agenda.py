@@ -662,10 +662,19 @@ def executar(nome: str, *, caminho: Path = BANCO, hoje: date | None = None, esta
     erro, resumo = None, {}
     try:
         if nome == "parecer":
+            # 23/12/2026 (verificação pedida pela titular): o parecer refaz todas as competências do exercício
+            # com o banco do dia, e não só a última; o panorama de um mês antigo ficava com os dados de quando
+            # foi gerado (a ficha "folha nominal não disponível" seguia nos meses de jan a out/2026 depois que a
+            # folha entrou no banco). Depois do parecer, as telas do painel são refeitas, para o painel publicado
+            # nunca ficar parado na última geração feita à mão.
             from .__main__ import main as onisciente
-            codigo = onisciente(["parecer"])
+            codigo = onisciente(["parecer", "--todas"])
             if codigo:
                 erro = f"o parecer saiu com o código {codigo}"
+            else:
+                codigo = onisciente(["telas"])
+                if codigo:
+                    erro = f"as telas do painel saíram com o código {codigo}"
         elif nome == "pagina":
             gravar_pagina(pagina_destino, carregar_estado(estado))
             return 0

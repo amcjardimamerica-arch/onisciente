@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-22",
+ "gerado_em": "2026-12-23",
  "situacao": "dado",
  "motivo": "",
  "origens": {
@@ -73663,6 +73663,16 @@
   },
   {
    "tipo": "contratada_sancionada",
+   "chave": "01414440000158-2-000004/2026-CEIS-413390",
+   "mes": "2026-05",
+   "descricao": "o contrato 01414440000158-2-000004/2026 (Aquisição de materiais de limpeza, higiene e descartáveis, destinados à manutenção das atividades administrativas e oper), de R$ 4.223,40, com MAK COMERCIO E DISTRIBUIDORA LTDA (CNPJ 49506420000133), vigente de 26/05/2026 a 31/12/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por MINISTERIO DA AGRICULTURA E…",
+   "gravidade": "media",
+   "valor": 4223.4,
+   "limite": 0.0,
+   "orgao": "PROCURADORIA GERAL DO MUNICIPIO"
+  },
+  {
+   "tipo": "contratada_sancionada",
    "chave": "17577524000142-2-000008/2026-CEIS-393714",
    "mes": "2026-05",
    "descricao": "o contrato 17577524000142-2-000008/2026 (Contratação de empresa para aquisição de materiais de higiene e limpeza para atender a Secretaria Municipal de Administr), de R$ 18.948,02, com ATLANTICO SOLUCOES E SERVICOS LTDA (CNPJ 54886990000136), vigente de 14/05/2026 a 13/05/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de I…",
@@ -74943,9 +74953,29 @@
   },
   {
    "tipo": "contratada_sancionada",
+   "chave": "25141524000123-2-000098/2026-CEIS-413410",
+   "mes": "2026-07",
+   "descricao": "o contrato 25141524000123-2-000098/2026 (CONTRATAÇÃO EM CARÁTER EMERGENCIAL com fundamento no art. 75, inciso VIII da Lei Federal nº 14.133/2021, para aquisição ), de R$ 106.859,00, com IMEDIATA DISTRIBUIDORA DE PRODUTOS PARA A SAUDE LTDA (CNPJ 36590911000163), vigente de 03/07/2026 a 03/01/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por MINIST…",
+   "gravidade": "media",
+   "valor": 106859.0,
+   "limite": 0.0,
+   "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
+  },
+  {
+   "tipo": "contratada_sancionada",
    "chave": "25141524000123-2-000099/2026-CEIS-404178",
    "mes": "2026-07",
    "descricao": "o contrato 25141524000123-2-000099/2026 (CONTRATAÇÃO EM CARÁTER EMERGENCIAL com fundamento no art. 75, inciso VIII da Lei Federal nº 14.133/2021, para aquisição ), de R$ 102.422,00, com G.O MEDICAL LTDA (CNPJ 56795674000184), vigente de 03/07/2026 a 03/01/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de Chapadão do Céu (G…",
+   "gravidade": "media",
+   "valor": 102422.0,
+   "limite": 0.0,
+   "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
+  },
+  {
+   "tipo": "contratada_sancionada",
+   "chave": "25141524000123-2-000099/2026-CEIS-413485",
+   "mes": "2026-07",
+   "descricao": "o contrato 25141524000123-2-000099/2026 (CONTRATAÇÃO EM CARÁTER EMERGENCIAL com fundamento no art. 75, inciso VIII da Lei Federal nº 14.133/2021, para aquisição ), de R$ 102.422,00, com G.O MEDICAL LTDA (CNPJ 56795674000184), vigente de 03/07/2026 a 03/01/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de Monte Santo de Min…",
    "gravidade": "media",
    "valor": 102422.0,
    "limite": 0.0,

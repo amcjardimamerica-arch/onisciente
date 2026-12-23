@@ -296,8 +296,13 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 @media (max-width:640px){
   .t.cartoes thead{display:none}
   .t.cartoes tr{display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:6px 4px}
-  .t.cartoes td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 10px;text-align:right}
-  .t.cartoes td::before{content:attr(data-r);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);text-align:left}
+  /* 23/12/2026: a célula do cartão é um bloco, com o rótulo em cima. Em flex, cada pedaço de texto e cada selo de
+     uma célula longa (a da Receita Federal) virava um item espremido lado a lado, e o selo esticava num círculo. */
+  .t.cartoes,.t.cartoes tbody{display:block;width:100%}
+  .t.cartoes td{display:block;border:0;padding:4px 10px;text-align:left;overflow-wrap:anywhere;min-width:0}
+  .t.cartoes td.num{text-align:left}
+  .t.cartoes td::before{content:attr(data-r);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);text-align:left}
+  .t.cartoes td .selo{white-space:normal}
 }
 .paginacao{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px}
 

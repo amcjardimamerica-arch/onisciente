@@ -554,3 +554,22 @@ def test_parecer_de_domingo_compara_a_competencia_com_a_serie_desde_2024():
     # A Máquina do tempo continua sendo o primeiro quadro; o fogo de domingo vem logo depois, no parecer.
     assert [x.titulo[:17] for x in parte.quadros] == ["Máquina do tempo:", "Fogo de domingo: "]
     assert "Fogo de domingo: out/2026" in html._quadro(q) and "R$ 856.621.737,79" in html._quadro(q)
+
+
+def test_o_painel_se_refaz_sozinho_em_toda_agenda_e_o_parecer_refaz_o_exercicio(tmp_path, monkeypatch):
+    """Requisito 318 (verificação de 23/12/2026): o painel publicado não depende de geração à mão. Toda agenda de
+    coleta refaz as telas com o banco da rodada antes de publicar, e a agenda do parecer refaz os pareceres de
+    todo o exercício (um panorama antigo não fica com os dados de quando foi gerado) e depois as telas."""
+    import yaml as _yaml
+    import onisciente.__main__ as cli
+    for w in ("diaria", "leis", "mensal", "precos", "serie"):
+        fluxo = _yaml.safe_load((RAIZ / ".github" / "workflows" / f"onisciente-agenda-{w}.yml").read_text(encoding="utf-8"))
+        passos = [s.get("run", "") for s in fluxo["jobs"]["agenda"]["steps"]]
+        nomes = [s.get("name", "") for s in fluxo["jobs"]["agenda"]["steps"]]
+        i = passos.index("python -m onisciente telas")
+        assert i < nomes.index("Publicar banco, relatórios e páginas"), w
+        assert "Atualizar o painel publicado" in nomes, w
+    chamadas = []
+    monkeypatch.setattr(cli, "main", lambda argv=None: chamadas.append(argv) or 0)
+    assert agenda.executar("parecer", **_destinos(tmp_path)) == 0
+    assert chamadas == [["parecer", "--todas"], ["telas"]]

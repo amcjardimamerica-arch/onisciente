@@ -268,3 +268,15 @@ def test_toda_variavel_de_cor_usada_nas_telas_existe():
     usadas = set(re.findall(r"var\((--[a-z0-9-]+)", css + js))
     assert usadas <= definidas, usadas - definidas
     assert ".bt[hidden]{display:none}" in css
+
+
+def test_no_celular_a_tabela_vira_cartao_com_celula_em_bloco():
+    """Requisito 321 (verificação de 23/12/2026): no celular a tabela vira cartões e cada célula é um bloco, com o
+    rótulo em cima; a célula longa (Receita Federal, com selos) não é espremida em itens lado a lado."""
+    css = (Path(C.__file__).parent / "estatico" / "app.css").read_text(encoding="utf-8")
+    i = css.index(".t.cartoes thead{display:none}")
+    bloco = css[css.rindex("@media", 0, i):css.index("\n}", i)]
+    assert "max-width:640px" in bloco
+    assert re.search(r"\.t\.cartoes td\{display:block", bloco)
+    assert not re.search(r"\.t\.cartoes td\{display:flex", bloco)
+    assert re.search(r"\.t\.cartoes td::before\{[^}]*display:block", bloco)

@@ -95,17 +95,18 @@
   situacao: parcial
   evidencia: onisciente/coletores/cnpj.py (linhas_do_zip, coletar_base) e motor_cnpj.motor_cnpj leem a pasta mensal mais nova,
     um zip por vez, filtrando pelo CNPJ básico e apagando cada zip; testado com zips no layout oficial.
-  falta: 'A leitura real depende de rede: o motor cnpj precisa ser registrado no historico.py e rodado no GitHub (sondagem
-    f_cnpj antes) para a base de 2026-11 entrar no banco; hoje cnpj_empresas está vazia.'
+  falta: 'Conferido em 23/12/2026: cnpj_empresas tem 1.353 empresas e cnpj_socios 2.420 sócios, todos pela via
+    secundária (BrasilAPI); a base mensal da Receita ainda não foi lida no banco real.'
   trava: testes/test_empresas.py::test_base_mensal_filtra_em_fluxo_so_os_cnpjs_do_banco
 - id: 201
   bloco: Empresas contratadas
   requisito: O CNPJ que a base mensal não traz é consultado pela via secundária (BrasilAPI e, se falhar, minhareceita), sem
     reler a base no mesmo mês.
-  situacao: parcial
+  situacao: cumprido
   evidencia: motor_cnpj._por_api e de_api convertem a resposta no mesmo registro da base, com a fonte própria; a base só é
-    relida quando sai pasta mensal nova (meta cnpj_base_lida).
-  falta: 'Depende de rede: confirmar pela sondagem f_brasilapi que as duas APIs respondem a partir do GitHub.'
+    relida quando sai pasta mensal nova (meta cnpj_base_lida). Conferido em 23/12/2026 no banco real, a partir do GitHub,
+    1.353 empresas e 2.420 sócios gravados com a fonte BrasilAPI.
+  falta: ''
   trava: testes/test_empresas.py::test_motor_cnpj_le_a_base_e_depois_so_o_incremental_pela_api
 - id: 202
   bloco: Empresas contratadas
@@ -192,9 +193,11 @@
 - id: 213
   bloco: Empresas contratadas
   requisito: Alerta quando sócio ou administrador da contratada é servidor do Município (cruzamento com a folha).
-  situacao: parcial
-  evidencia: Achado socio_servidor, que cruza o QSA com a tabela servidores pelo miolo do CPF e pelo nome.
-  falta: O banco não tem a folha (tabela servidores); sem ela o cruzamento não roda nos dados reais e vira o alerta folha_ausente.
+  situacao: cumprido
+  evidencia: Achado socio_servidor, que cruza o QSA com a folha nominal (folha_servidores, 1.843.474 linhas de 2024-01 a
+    2026-11 no banco real em 23/12/2026) pelo miolo do CPF e pelo nome; o parecer de 2026-10 refeito com o banco do dia
+    deu 61 casos de sócio servidor e nenhum alerta de folha ausente.
+  falta: ''
   trava: testes/test_empresas.py::test_socio_servidor_do_municipio
 - id: 214
   bloco: Empresas contratadas
@@ -673,3 +676,39 @@
     em todas as telas de detalhe), app.css e app.js (o desenho e o total de cada aba), config/decisoes_usuario.yml (L-02).
   falta: ''
   trava: testes/test_constelacao.py::test_a_constelacao_e_a_entrada_e_toda_tela_leva_a_ela
+- id: 318
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: O painel publicado anda sozinho. Toda agenda de coleta refaz as telas com o banco da rodada antes de publicar,
+    e a agenda do parecer refaz os pareceres de todas as competências do exercício (o panorama de um mês antigo não fica
+    com os dados de quando foi gerado) e depois as telas.
+  situacao: cumprido
+  evidencia: .github/workflows/onisciente-agenda-{diaria,leis,mensal,precos,serie}.yml (passo Refazer as telas do painel
+    com o banco da rodada), onisciente/agenda.py (parecer --todas e depois telas na rodada parecer).
+  falta: ''
+  trava: testes/test_agenda.py::test_o_painel_se_refaz_sozinho_em_toda_agenda_e_o_parecer_refaz_o_exercicio
+- id: 319
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: O título da ficha de uma contratada nomeia a contratada como a fonte publicou e, entre parênteses, o órgão
+    que a contratou; o achado de um grupo de empresas segue com o órgão no título.
+  situacao: cumprido
+  evidencia: onisciente/conferencias/empresas.py (titulo_da_ficha e o fornecedor gravado em cada achado).
+  falta: ''
+  trava: testes/test_empresas.py::test_o_titulo_da_ficha_nomeia_a_contratada_e_o_orgao
+- id: 320
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: O contrato de serviço médico ao SUS é lido no ramo saúde, e não em tecnologia e sistemas pela palavra
+    "Sistema" de "Sistema Único de Saúde"; o hospital credenciado não sai com CNAE incompatível por isso.
+  situacao: cumprido
+  evidencia: config/limiares_empresas.yml (termos de serviço de saúde em ramos_extra, antes de tecnologia). No banco de
+    23/12/2026, os contratos lidos como tecnologia caíram de 72 para 29.
+  falta: ''
+  trava: testes/test_empresas.py::test_servico_de_saude_do_sus_nao_cai_em_tecnologia
+- id: 321
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: No celular, as tabelas das telas de detalhe viram cartões legíveis, com cada célula em bloco e o rótulo em
+    cima; a célula longa da Receita Federal, com os selos de alerta, não fica espremida nem some da tela.
+  situacao: cumprido
+  evidencia: onisciente/telas/estatico/app.css (bloco max-width:640px de .t.cartoes), conferido no site publicado em
+    500 px de largura na tela Contratos e empresas.
+  falta: ''
+  trava: testes/test_constelacao.py::test_no_celular_a_tabela_vira_cartao_com_celula_em_bloco
