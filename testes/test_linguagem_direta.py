@@ -68,3 +68,13 @@ def test_pareceres_publicados_e_paginas_do_painel_sem_metafora():
         texto = arq.read_text(encoding="utf-8")
         assert metaforas(re.sub(r"<[^>]+>", " ", texto)) == [], (arq.name, metaforas(texto)[:5])
     assert not (docs / "app" / "rio.html").exists() and (docs / "app" / "origem.html").exists()
+
+
+def test_sumario_de_decisao_e_cortado_sem_partir_nome():
+    """Verificação de 23/12/2026: o sumário longo de uma decisão é encurtado na última vírgula antes do limite, com
+    reticências, e não parte um nome de lugar ("Rio de Janeiro" virava "Rio de .", lido como a metáfora)."""
+    from onisciente.conferencias.federais import corte_do_sumario
+    texto = "Trechos: envolvendo as cidades de Belo Horizonte, Curitiba, Porto Alegre, Recife, Rio de Janeiro e Salvador"
+    curto = corte_do_sumario(texto, limite=95)
+    assert curto.endswith("Recife…") and "Rio de" not in curto and metaforas(curto) == []
+    assert corte_do_sumario("curto", limite=95) == "curto"

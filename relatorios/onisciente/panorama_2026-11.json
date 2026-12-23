@@ -2,10 +2,10 @@
  "competencia": "2026-11",
  "alvo": "Prefeitura de Goiânia",
  "dominio": "Assistência Social",
- "em_uma_frase": "1228 indícios: 18 críticos, 606 de gravidade alta, 604 de gravidade média. Integridade da trilha: 26 de 85 pontos medidos (tempestividade sem medida nesta competência). 86 documentos que a lei manda publicar não estão publicados.",
+ "em_uma_frase": "1226 indícios: 18 críticos, 604 de gravidade alta, 604 de gravidade média. Integridade da trilha: 26 de 85 pontos medidos (tempestividade sem medida nesta competência). 85 documentos que a lei manda publicar não estão publicados.",
  "contagem": {
   "critica": 18,
-  "alta": 606,
+  "alta": 604,
   "media": 604
  },
  "integridade": {
@@ -9983,6 +9983,22 @@
     "anterior": "0f30c2664860b0545c709e813ea77a5353acd0523102f433fbffa3ee4020a26c",
     "herdada": false
    },
+   "ultima_com_registros": {
+    "id": 160,
+    "modo": "janela",
+    "inicio": "2026-12-23T09:14:30+00:00",
+    "fim": "2026-12-23T09:14:37+00:00",
+    "motores": [
+     "execucao_goiania"
+    ],
+    "respostas": 317,
+    "registros": 7547,
+    "raiz": "8773813e0ec205546e13ba2d50928f42e8c4851b5e2469b5ff9d8ed9b68ae464",
+    "hash": "0f30c2664860b0545c709e813ea77a5353acd0523102f433fbffa3ee4020a26c",
+    "anterior": "8ee4fde6b51a34d5488d1f97fb1eb639d42cfdbedd2263dfa47faf2a098c86cd",
+    "herdada": false
+   },
+   "vazias": 25,
    "problemas": []
   }
  },
@@ -59152,29 +59168,6 @@
    }
   },
   {
-   "codigo": "EXE-M-2026-11",
-   "familia": "ENT",
-   "titulo": "Nenhum evento de execução localizado em novembro de 2026",
-   "gravidade": "alta",
-   "como_deveria": "A regra aplicada está em Artigo 48-A, inciso I, da Lei Complementar 101/2000.",
-   "norma": "Artigo 48-A, inciso I, da Lei Complementar 101/2000",
-   "como_esta": "A trilha do dinheiro não registra evento algum na competência. Ou não houve publicação, ou as edições do período não circularam — as duas hipóteses são desconformidade; nenhuma delas é conformidade.",
-   "verificacao": "INCONCLUSIVO",
-   "providencia": "Obter em: portal da transparência do Município e edições do Diário.",
-   "caso_semelhante": "",
-   "dados": [],
-   "custodia": [],
-   "competencia": "2026-11",
-   "origem": "cadeoqueijo",
-   "observacao": "Régua conferida no corpus normativo (trilha do Gato): Lei Complementar 101/2000 (sha256 0757a5c45af7). Julgamento dominical (trilha do Fogo): citada no de 06/12/2026 (pendente de modelo, só com o dossiê determinístico; relatorios/avaliacao_dominical/2026-12-06.md, sha256 3ba6b4feca87).",
-   "apoio": [],
-   "rastreio": {
-    "hash_achado": "c9a55853baa45175a4ae2615db68030d258fc76cd87daca3d6450172e976b153",
-    "hash_apoio": "",
-    "apoio": []
-   }
-  },
-  {
    "codigo": "CMAS-FIN-01",
    "familia": "ORC",
    "titulo": "Conselho sem dotação de diárias e passagens",
@@ -71990,29 +71983,6 @@
    "apoio": [],
    "rastreio": {
     "hash_achado": "09a9589767b7b199c53a173b75382dc6758527a45240952fd842e47315c214d9",
-    "hash_apoio": "",
-    "apoio": []
-   }
-  },
-  {
-   "codigo": "PUB-M-2026-11",
-   "familia": "SIS",
-   "titulo": "Diário Oficial: 16 de 20 dias úteis de novembro de 2026 sem edição localizada",
-   "gravidade": "alta",
-   "como_deveria": "A regra aplicada está em Artigo 37, caput, da Constituição da República — princípio da publicidade; Artigo 8º da Lei 12.527/2011.",
-   "norma": "Artigo 37, caput, da Constituição da República — princípio da publicidade; Artigo 8º da Lei 12.527/2011",
-   "como_esta": "O mês teve 20 dias úteis; localizaram-se edições em 4 dias. Via única: ausência no acervo amostral de edições citadas.",
-   "verificacao": "INDICIARIO",
-   "providencia": "",
-   "caso_semelhante": "",
-   "dados": [],
-   "custodia": [],
-   "competencia": "2026-11",
-   "origem": "cadeoqueijo",
-   "observacao": "Régua conferida no corpus normativo (trilha do Gato): Constituição (sha256 659885bf7bf2); Lei 12.527/2011 (sha256 1fa9dd8d6e88). Julgamento dominical (trilha do Fogo): citada no de 06/12/2026 (pendente de modelo, só com o dossiê determinístico; relatorios/avaliacao_dominical/2026-12-06.md, sha256 3ba6b4feca87).",
-   "apoio": [],
-   "rastreio": {
-    "hash_achado": "f40abeef1b6ee8042dc18f182e37acf46dc67798dec7477bceae35564429ff09",
     "hash_apoio": "",
     "apoio": []
    }
@@ -91150,16 +91120,6 @@
    "selo": "roxo"
   },
   {
-   "o_que_falta": "Nenhum evento de execução localizado em novembro de 2026",
-   "periodo": "2026-11",
-   "conferencia_impedida": "qualquer aferição de execução na competência",
-   "onde_deveria_estar": "portal da transparência do Município e edições do Diário",
-   "fundamento": "Artigo 48-A, inciso I, da Lei Complementar 101/2000",
-   "orgao": "Controladoria Geral do Município de Goiânia",
-   "bloco": "competência",
-   "selo": "roxo"
-  },
-  {
    "o_que_falta": "Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição",
    "periodo": "até 2026-11",
    "conferencia_impedida": "saber a quem e por que se mantêm restos a pagar sem liquidação há mais de um exercício",
@@ -91729,7 +91689,7 @@
   "O Relatório Resumido da Execução Orçamentária está publicado no SICONFI (RREO do 5º bimestre de 2026) e não entra como ausência.",
   "O vínculo é a parte das 89 entidades com lançamento em 2026 que têm contrato, termo ou convênio localizado; a trilha não separa os valores por exercício, então a medida é por entidade, não por real.",
   "Montado a partir do Cadê o Queijo em 23/12/2026.",
-  "Trilha do Gato (a régua): 874 fichas com a norma citada conferida no texto do corpus normativo, 334 com parte das normas fora do corpus; normas citadas que o corpus não tem (a régua delas não foi conferida no texto): Lei 12.846/2013 (177), Lei 8.429/1992 (112), Lei Orgânica (31), Lei 11.947/2009 (9), LC 64/1990 (7), Lei 10.406/2002 (5), Lei Orgânica de Goiânia (5), LC 63/1990 (4) e outras.",
-  "Trilha do Fogo: julgamento dominical de 06/12/2026 (consolida a competência 2026-11), pendente de modelo, só com o dossiê determinístico; 12 fichas deste panorama citadas nele."
+  "Trilha do Gato (a régua): 872 fichas com a norma citada conferida no texto do corpus normativo, 334 com parte das normas fora do corpus; normas citadas que o corpus não tem (a régua delas não foi conferida no texto): Lei 12.846/2013 (177), Lei 8.429/1992 (112), Lei Orgânica (31), Lei 11.947/2009 (9), LC 64/1990 (7), Lei 10.406/2002 (5), Lei Orgânica de Goiânia (5), LC 63/1990 (4) e outras.",
+  "Trilha do Fogo: julgamento dominical de 06/12/2026 (consolida a competência 2026-11), pendente de modelo, só com o dossiê determinístico; 10 fichas deste panorama citadas nele."
  ]
 }

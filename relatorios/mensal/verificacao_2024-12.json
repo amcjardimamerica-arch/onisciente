@@ -1,0 +1,86 @@
+{
+ "competencia": "2024-12",
+ "mes": "dezembro",
+ "exercicio": 2024,
+ "gerado_em": "2026-12-23",
+ "parametros_aplicados": [
+  "PUB-M",
+  "EXE-M",
+  "CMAS-M"
+ ],
+ "nao_aplicados": {
+  "REC-M": "sem a receita mensal de 2024 na pasta dados (só existe a de 2026); a receita e o IGD de 2024 são conferidos pelo banco do Onisciente, na matriz de saldos contábeis e nos repasses do FNAS",
+  "IGD-M": "sem a receita mensal de 2024 na pasta dados (só existe a de 2026); a receita e o IGD de 2024 são conferidos pelo banco do Onisciente, na matriz de saldos contábeis e nos repasses do FNAS"
+ },
+ "total_achados": 1,
+ "por_severidade": {
+  "critica": 0,
+  "alta": 0,
+  "media": 1
+ },
+ "por_selo": {
+  "CONFIRMADO": 1,
+  "INDICIARIO": 0,
+  "INCONCLUSIVO_POR_DOCUMENTO_FALTANTE": 0
+ },
+ "execucao_do_mes": {
+  "eventos": 286,
+  "por_estacao": {
+   "dotacao": 0,
+   "empenho": 37,
+   "liquidacao": 115,
+   "pagamento": 117,
+   "vinculo": 0
+  },
+  "fonte": "banco do Onisciente (despesa_eventos)"
+ },
+ "publicacao_do_mes": {
+  "dias_uteis": 21,
+  "dias_com_edicao": 5,
+  "dias_com_edicao_sileg": 19,
+  "dias_com_edicao_somados": 19
+ },
+ "achados": [
+  {
+   "codigo": "PUB-M-2024-12",
+   "bloco": "SEMASDH",
+   "severidade": "media",
+   "selo": "CONFIRMADO",
+   "titulo": "Diário Oficial: 2 de 21 dias úteis de dezembro de 2024 sem edição localizada",
+   "detalhe": "O mês teve 21 dias úteis; localizaram-se edições em 19 dias. Dupla via: dias úteis sem edição no acervo e lacuna na numeração sequencial das edições vizinhas. Lacunas de numeração no mês: [{'entre': [8428, 8434], 'faltam': 5}, {'entre': [8434, 8438], 'faltam': 3}, {'entre': [8438, 8444], 'faltam': 5}].",
+   "norma": "Artigo 37, caput, da Constituição da República — princípio da publicidade; Artigo 8º da Lei 12.527/2011",
+   "dados": {
+    "dias_uteis": 21,
+    "dias_com_edicao": 19,
+    "dias_uteis_sem_edicao": [
+     "2024-12-23",
+     "2024-12-24"
+    ],
+    "lacunas_numeracao": [
+     {
+      "entre": [
+       8428,
+       8434
+      ],
+      "faltam": 5
+     },
+     {
+      "entre": [
+       8434,
+       8438
+      ],
+      "faltam": 3
+     },
+     {
+      "entre": [
+       8438,
+       8444
+      ],
+      "faltam": 5
+     }
+    ]
+   }
+  }
+ ],
+ "camada_ia": "nenhuma — verificação integralmente determinística"
+}

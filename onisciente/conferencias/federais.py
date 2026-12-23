@@ -587,9 +587,23 @@ def _decisoes(con: sqlite3.Connection, ate: date, desde: str | None, out: Confer
                                            "SUPERFATUR", "SOBREPRECO", "REJEI", "DESFAVORAVE", "INIDONE"))
         out.alertas.append(Alerta(
             "decisao_controle", f"{trib}-{chave}", mes,
-            f"{trib}, {titulo}{', processo ' + processo if processo else ''}: {(sumario or '')[:600]}",
+            f"{trib}, {titulo}{', processo ' + processo if processo else ''}: {corte_do_sumario(sumario or '')}",
             gravidade="alta" if grave else "media", orgao=trib,
             dados={"familia": familia, "termos": termos, "url": url}))
+
+
+def corte_do_sumario(texto: str, limite: int = 600) -> str:
+    """O sumário da decisão até ``limite`` caracteres, cortado na última vírgula, ponto e vírgula ou ponto antes do
+    limite (ou no último espaço), com reticências. 23/12/2026: o corte seco no caractere 600 partia nomes ("Rio de
+    Janeiro" virava "Rio de .") e mudava o sentido do trecho; o texto da fonte não é alterado, só encurtado."""
+    texto = texto.strip()
+    if len(texto) <= limite:
+        return texto
+    trecho = texto[:limite]
+    fim = max(trecho.rfind(", "), trecho.rfind("; "), trecho.rfind(". "))
+    if fim < limite // 2:
+        fim = trecho.rfind(" ")
+    return trecho[:fim if fim > 0 else limite].rstrip(" ,;.") + "…"
 
 
 # --- Contas irregulares do TCM-GO ---------------------------------------------------------------

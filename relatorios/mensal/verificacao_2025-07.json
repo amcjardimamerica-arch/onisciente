@@ -1,0 +1,74 @@
+{
+ "competencia": "2025-07",
+ "mes": "julho",
+ "exercicio": 2025,
+ "gerado_em": "2026-12-23",
+ "parametros_aplicados": [
+  "PUB-M",
+  "EXE-M",
+  "CMAS-M"
+ ],
+ "nao_aplicados": {
+  "REC-M": "sem a receita mensal de 2025 na pasta dados (só existe a de 2026); a receita e o IGD de 2025 são conferidos pelo banco do Onisciente, na matriz de saldos contábeis e nos repasses do FNAS",
+  "IGD-M": "sem a receita mensal de 2025 na pasta dados (só existe a de 2026); a receita e o IGD de 2025 são conferidos pelo banco do Onisciente, na matriz de saldos contábeis e nos repasses do FNAS"
+ },
+ "total_achados": 1,
+ "por_severidade": {
+  "critica": 0,
+  "alta": 0,
+  "media": 1
+ },
+ "por_selo": {
+  "CONFIRMADO": 1,
+  "INDICIARIO": 0,
+  "INCONCLUSIVO_POR_DOCUMENTO_FALTANTE": 0
+ },
+ "execucao_do_mes": {
+  "eventos": 9,
+  "por_estacao": {
+   "dotacao": 0,
+   "empenho": 0,
+   "liquidacao": 0,
+   "pagamento": 0,
+   "vinculo": 7
+  },
+  "portal": {
+   "anulacao": 10,
+   "empenho": 20,
+   "liquidacao": 41,
+   "pagamento": 41
+  }
+ },
+ "publicacao_do_mes": {
+  "dias_uteis": 23,
+  "dias_com_edicao": 11,
+  "dias_com_edicao_sileg": 23,
+  "dias_com_edicao_somados": 23
+ },
+ "achados": [
+  {
+   "codigo": "CMAS-M-2025-07",
+   "bloco": "CMAS",
+   "severidade": "media",
+   "selo": "CONFIRMADO",
+   "titulo": "10 resoluções do Conselho citadas em julho de 2025 sem publicação da íntegra",
+   "detalhe": "Resoluções referidas em atos publicados no mês, cuja íntegra não consta de nenhuma edição do Diário nem do sítio do Conselho: 045/2025, 046/2025, 047/2025, 048/2025, 053/2025, 054/2025, 055/2025, 056/2025, 114/2024, 118/2024. Ato normativo de conselho de política pública é documento de interesse coletivo e sua íntegra é de divulgação obrigatória.",
+   "norma": "Artigo 8º, § 1º, inciso I, da Lei 12.527/2011; Artigo 37, caput, da Constituição da República",
+   "dados": {
+    "resolucoes": [
+     "045/2025",
+     "046/2025",
+     "047/2025",
+     "048/2025",
+     "053/2025",
+     "054/2025",
+     "055/2025",
+     "056/2025",
+     "114/2024",
+     "118/2024"
+    ]
+   }
+  }
+ ],
+ "camada_ia": "nenhuma — verificação integralmente determinística"
+}

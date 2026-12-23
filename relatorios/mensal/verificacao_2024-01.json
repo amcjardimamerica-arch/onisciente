@@ -1,0 +1,45 @@
+{
+ "competencia": "2024-01",
+ "mes": "janeiro",
+ "exercicio": 2024,
+ "gerado_em": "2026-12-23",
+ "parametros_aplicados": [
+  "PUB-M",
+  "EXE-M",
+  "CMAS-M"
+ ],
+ "nao_aplicados": {
+  "REC-M": "sem a receita mensal de 2024 na pasta dados (só existe a de 2026); a receita e o IGD de 2024 são conferidos pelo banco do Onisciente, na matriz de saldos contábeis e nos repasses do FNAS",
+  "IGD-M": "sem a receita mensal de 2024 na pasta dados (só existe a de 2026); a receita e o IGD de 2024 são conferidos pelo banco do Onisciente, na matriz de saldos contábeis e nos repasses do FNAS"
+ },
+ "total_achados": 0,
+ "por_severidade": {
+  "critica": 0,
+  "alta": 0,
+  "media": 0
+ },
+ "por_selo": {
+  "CONFIRMADO": 0,
+  "INDICIARIO": 0,
+  "INCONCLUSIVO_POR_DOCUMENTO_FALTANTE": 0
+ },
+ "execucao_do_mes": {
+  "eventos": 130,
+  "por_estacao": {
+   "dotacao": 0,
+   "empenho": 37,
+   "liquidacao": 33,
+   "pagamento": 30,
+   "vinculo": 0
+  },
+  "fonte": "banco do Onisciente (despesa_eventos)"
+ },
+ "publicacao_do_mes": {
+  "dias_uteis": 22,
+  "dias_com_edicao": 6,
+  "dias_com_edicao_sileg": 22,
+  "dias_com_edicao_somados": 22
+ },
+ "achados": [],
+ "camada_ia": "nenhuma — verificação integralmente determinística"
+}

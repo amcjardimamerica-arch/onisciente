@@ -2,7 +2,7 @@
  "competencia": "2026-09",
  "mes": "setembro",
  "exercicio": 2026,
- "gerado_em": "2026-10-04",
+ "gerado_em": "2026-12-23",
  "parametros_aplicados": [
   "REC-M",
   "IGD-M",
@@ -10,30 +10,34 @@
   "EXE-M",
   "CMAS-M"
  ],
- "total_achados": 4,
+ "nao_aplicados": {},
+ "total_achados": 2,
  "por_severidade": {
   "critica": 1,
-  "alta": 3,
+  "alta": 1,
   "media": 0
  },
  "por_selo": {
   "CONFIRMADO": 0,
-  "INDICIARIO": 1,
-  "INCONCLUSIVO_POR_DOCUMENTO_FALTANTE": 3
+  "INDICIARIO": 0,
+  "INCONCLUSIVO_POR_DOCUMENTO_FALTANTE": 2
  },
  "execucao_do_mes": {
-  "eventos": 0,
+  "eventos": 292,
   "por_estacao": {
    "dotacao": 0,
-   "empenho": 0,
-   "liquidacao": 0,
-   "pagamento": 0,
+   "empenho": 60,
+   "liquidacao": 97,
+   "pagamento": 107,
    "vinculo": 0
-  }
+  },
+  "fonte": "banco do Onisciente (despesa_eventos)"
  },
  "publicacao_do_mes": {
   "dias_uteis": 21,
-  "dias_com_edicao": 0
+  "dias_com_edicao": 2,
+  "dias_com_edicao_sileg": 21,
+  "dias_com_edicao_somados": 21
  },
  "achados": [
   {
@@ -72,57 +76,6 @@
      "patrimonial": 214500.0,
      "nao_identificada": 172583.33
     }
-   }
-  },
-  {
-   "codigo": "PUB-M-2026-09",
-   "bloco": "SEMASDH",
-   "severidade": "alta",
-   "selo": "INDICIARIO",
-   "titulo": "Diário Oficial: 21 de 21 dias úteis de setembro de 2026 sem edição localizada",
-   "detalhe": "O mês teve 21 dias úteis; localizaram-se edições em 0 dias. Via única: ausência no acervo amostral de edições citadas.",
-   "norma": "Artigo 37, caput, da Constituição da República — princípio da publicidade; Artigo 8º da Lei 12.527/2011",
-   "dados": {
-    "dias_uteis": 21,
-    "dias_com_edicao": 0,
-    "dias_uteis_sem_edicao": [
-     "2026-09-01",
-     "2026-09-02",
-     "2026-09-03",
-     "2026-09-04",
-     "2026-09-08",
-     "2026-09-09",
-     "2026-09-10",
-     "2026-09-11",
-     "2026-09-14",
-     "2026-09-15",
-     "2026-09-16",
-     "2026-09-17",
-     "2026-09-18",
-     "2026-09-21",
-     "2026-09-22",
-     "2026-09-23",
-     "2026-09-24",
-     "2026-09-25",
-     "2026-09-28",
-     "2026-09-29",
-     "2026-09-30"
-    ],
-    "lacunas_numeracao": []
-   }
-  },
-  {
-   "codigo": "EXE-M-2026-09",
-   "bloco": "SEMASDH",
-   "severidade": "alta",
-   "selo": "INCONCLUSIVO_POR_DOCUMENTO_FALTANTE",
-   "titulo": "Nenhum evento de execução localizado em setembro de 2026",
-   "detalhe": "A trilha do dinheiro não registra evento algum na competência. Ou não houve publicação, ou as edições do período não circularam — as duas hipóteses são desconformidade; nenhuma delas é conformidade.",
-   "norma": "Artigo 48-A, inciso I, da Lei Complementar 101/2000",
-   "impedimento": "qualquer aferição de execução na competência",
-   "onde_obter": "URL_TRANSPARENCIA (pendência P2) e edições do Diário",
-   "dados": {
-    "eventos": 0
    }
   }
  ],

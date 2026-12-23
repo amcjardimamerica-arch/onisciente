@@ -280,3 +280,15 @@ def test_no_celular_a_tabela_vira_cartao_com_celula_em_bloco():
     assert re.search(r"\.t\.cartoes td\{display:block", bloco)
     assert not re.search(r"\.t\.cartoes td\{display:flex", bloco)
     assert re.search(r"\.t\.cartoes td::before\{[^}]*display:block", bloco)
+
+
+def test_a_entrada_tem_icone_e_nao_pede_favicon_inexistente(tmp_path):
+    """Requisito 323 (verificação de 23/12/2026): a página inicial declara o escudo como ícone, como as demais
+    telas; sem ele o navegador pedia /favicon.ico, que não existe, e o console da entrada registrava erro 404."""
+    comum, paginas, fichas = _paginas()
+    d = C.dados(comum, paginas, fichas, None)
+    C.escrever(tmp_path, d, comum)
+    entrada = (tmp_path / "index.html").read_text(encoding="utf-8")
+    cabeca = entrada[:entrada.index("</head>")]
+    assert '<link rel="icon" href="escudo.webp" type="image/webp">' in cabeca
+    assert (Path(C.__file__).parent / "estatico" / "escudo.webp").exists()

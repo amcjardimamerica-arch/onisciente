@@ -91,12 +91,28 @@ def rodape_rastreio(r: dict | None) -> str:
     estado = ("a cadeia confere" if ok else
               f"a cadeia não confere ({r.get('problemas', 0)} problema(s); rode python -m onisciente rastreio)")
     quando = (u.get("fim") or u.get("inicio") or "")[:10]
+    # Rodada que não selou nada: a raiz seria a do conjunto vazio; a tela diz isso e mostra a raiz da última
+    # rodada que selou registros (verificação de 23/12/2026).
+    vazia = not ((u.get("respostas") or 0) + (u.get("registros") or 0))
+    c = r.get("ultima_com_registros") or {}
+    if vazia:
+        motivo = {"recorte_escopo": "recorte do escopo sem nada a retirar",
+                  "janela": "coleta sem dado novo"}.get(u.get("modo") or "", "sem dado novo")
+        selo = f' (não selou nenhum registro: {escape(motivo)})'
+        if c.get("raiz"):
+            cq = (c.get("fim") or c.get("inicio") or "")[:10]
+            selo += (f'; última rodada com registros: {escape(str(c.get("id", "")))}'
+                     + (f" de {escape(cq)}" if cq else "")
+                     + f', {int(c.get("registros") or 0)} registro(s) e {int(c.get("respostas") or 0)} resposta(s),'
+                     f' raiz {_hash_copiavel(c["raiz"], "raiz de Merkle da última rodada com registros")}')
+    else:
+        selo = f', raiz {_hash_copiavel(raiz, "raiz de Merkle da rodada")}' if raiz else ""
     return (f'<p class="rastreio-cadeia {"ok" if ok else "falha"}" id="rastreio-cadeia" data-confere="{1 if ok else 0}">'
             f'{icone("hash", "hash " + ("ok" if ok else "falha"))}'
             f'Topo da cadeia do rastreio: rodada {escape(str(u.get("id", "")))}'
             + (f" de {escape(quando)}" if quando else "")
             + f', hash {_hash_copiavel(topo, "hash da rodada")}'
-            + (f', raiz {_hash_copiavel(raiz, "raiz de Merkle da rodada")}' if raiz else "")
+            + selo
             + f'; {int(r.get("rodadas") or 0)} rodada(s); <b>{escape(estado)}</b>.</p>')
 
 

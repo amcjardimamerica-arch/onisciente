@@ -1,0 +1,113 @@
+{
+ "competencia": "2025-11",
+ "mes": "novembro",
+ "exercicio": 2025,
+ "gerado_em": "2026-12-23",
+ "parametros_aplicados": [
+  "PUB-M",
+  "EXE-M",
+  "CMAS-M"
+ ],
+ "nao_aplicados": {
+  "REC-M": "sem a receita mensal de 2025 na pasta dados (só existe a de 2026); a receita e o IGD de 2025 são conferidos pelo banco do Onisciente, na matriz de saldos contábeis e nos repasses do FNAS",
+  "IGD-M": "sem a receita mensal de 2025 na pasta dados (só existe a de 2026); a receita e o IGD de 2025 são conferidos pelo banco do Onisciente, na matriz de saldos contábeis e nos repasses do FNAS"
+ },
+ "total_achados": 2,
+ "por_severidade": {
+  "critica": 0,
+  "alta": 0,
+  "media": 2
+ },
+ "por_selo": {
+  "CONFIRMADO": 2,
+  "INDICIARIO": 0,
+  "INCONCLUSIVO_POR_DOCUMENTO_FALTANTE": 0
+ },
+ "execucao_do_mes": {
+  "eventos": 12,
+  "por_estacao": {
+   "dotacao": 0,
+   "empenho": 0,
+   "liquidacao": 0,
+   "pagamento": 0,
+   "vinculo": 8
+  },
+  "portal": {
+   "anulacao": 8,
+   "empenho": 21,
+   "liquidacao": 32,
+   "pagamento": 29
+  }
+ },
+ "publicacao_do_mes": {
+  "dias_uteis": 19,
+  "dias_com_edicao": 12,
+  "dias_com_edicao_sileg": 18,
+  "dias_com_edicao_somados": 18
+ },
+ "achados": [
+  {
+   "codigo": "PUB-M-2025-11",
+   "bloco": "SEMASDH",
+   "severidade": "media",
+   "selo": "CONFIRMADO",
+   "titulo": "Diário Oficial: 1 de 19 dias úteis de novembro de 2025 sem edição localizada",
+   "detalhe": "O mês teve 19 dias úteis; localizaram-se edições em 18 dias. Dupla via: dias úteis sem edição no acervo e lacuna na numeração sequencial das edições vizinhas. Lacunas de numeração no mês: [{'entre': [8659, 8662], 'faltam': 2}, {'entre': [8662, 8664], 'faltam': 1}, {'entre': [8667, 8669], 'faltam': 1}].",
+   "norma": "Artigo 37, caput, da Constituição da República — princípio da publicidade; Artigo 8º da Lei 12.527/2011",
+   "dados": {
+    "dias_uteis": 19,
+    "dias_com_edicao": 18,
+    "dias_uteis_sem_edicao": [
+     "2025-11-21"
+    ],
+    "lacunas_numeracao": [
+     {
+      "entre": [
+       8659,
+       8662
+      ],
+      "faltam": 2
+     },
+     {
+      "entre": [
+       8662,
+       8664
+      ],
+      "faltam": 1
+     },
+     {
+      "entre": [
+       8667,
+       8669
+      ],
+      "faltam": 1
+     }
+    ]
+   }
+  },
+  {
+   "codigo": "CMAS-M-2025-11",
+   "bloco": "CMAS",
+   "severidade": "media",
+   "selo": "CONFIRMADO",
+   "titulo": "10 resoluções do Conselho citadas em novembro de 2025 sem publicação da íntegra",
+   "detalhe": "Resoluções referidas em atos publicados no mês, cuja íntegra não consta de nenhuma edição do Diário nem do sítio do Conselho: 009/2025, 015/2025, 072/2025, 131/2025, 132/2025, 133/2025, 135/2025, 139/2025, 140/2025, 142/2025. Ato normativo de conselho de política pública é documento de interesse coletivo e sua íntegra é de divulgação obrigatória.",
+   "norma": "Artigo 8º, § 1º, inciso I, da Lei 12.527/2011; Artigo 37, caput, da Constituição da República",
+   "dados": {
+    "resolucoes": [
+     "009/2025",
+     "015/2025",
+     "072/2025",
+     "131/2025",
+     "132/2025",
+     "133/2025",
+     "135/2025",
+     "139/2025",
+     "140/2025",
+     "142/2025"
+    ]
+   }
+  }
+ ],
+ "camada_ia": "nenhuma — verificação integralmente determinística"
+}

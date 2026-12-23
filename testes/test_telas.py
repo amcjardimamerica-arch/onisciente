@@ -1170,3 +1170,35 @@ def test_a_seta_so_aparece_em_pagina_de_rolagem_grande_depois_de_rolar():
       };
     """, {})
     assert r == {"curta": False, "alto": False, "pouco": False, "longe": True, "sem_janela": False}
+
+
+def test_rodada_que_nao_selou_nada_nao_passa_por_selo():
+    """Requisito 322 (verificação de 23/12/2026): a rodada do topo que não selou nenhum registro (recorte do escopo
+    sem nada a retirar) tem a raiz do conjunto vazio, sha256 de nada; o rodapé diz que ela não selou nada e mostra a
+    raiz da última rodada com registros, em vez de exibir a raiz vazia como selo."""
+    import hashlib
+    from onisciente.telas.pagina import rodape_rastreio
+    vazio = hashlib.sha256(b"").hexdigest()
+    cadeia = {"rastreado": True, "ok": True, "rodadas": 161,
+              "ultima": {"id": 161, "modo": "recorte_escopo", "fim": "2026-12-23T09:16:00", "respostas": 0,
+                         "registros": 0, "raiz": vazio, "hash": "a" * 64},
+              "ultima_com_registros": {"id": 160, "modo": "janela", "fim": "2026-12-23T09:14:00", "respostas": 317,
+                                       "registros": 7547, "raiz": "b" * 64, "hash": "c" * 64}}
+    html = rodape_rastreio(cadeia)
+    assert vazio not in html and "não selou nenhum registro: recorte do escopo sem nada a retirar" in html
+    assert "última rodada com registros: 160" in html and f'data-copiar="{"b" * 64}"' in html
+    cheia = dict(cadeia, ultima=cadeia["ultima_com_registros"])
+    assert "não selou" not in rodape_rastreio(cheia) and f'data-copiar="{"b" * 64}"' in rodape_rastreio(cheia)
+
+
+def test_resumo_da_cadeia_leva_a_ultima_rodada_com_registros(banco_rastreado):
+    """Requisito 322: o resumo que as telas recebem traz a última rodada que selou registros e a contagem das
+    rodadas vazias, para o rodapé não ficar sem a raiz quando o topo da cadeia não selou nada."""
+    from onisciente import rastreio
+    con = sqlite3.connect(f"file:{banco_rastreado}?mode=ro", uri=True)
+    resumo = rastreio.resumo_da_cadeia(con)
+    con.close()
+    assert "ultima_com_registros" in resumo and "vazias" in resumo
+    c = resumo["ultima_com_registros"]
+    assert c and ((c["respostas"] or 0) + (c["registros"] or 0)) > 0 and len(c["raiz"]) == 64
+

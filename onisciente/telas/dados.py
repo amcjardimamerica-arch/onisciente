@@ -301,10 +301,13 @@ def cadeia(con) -> dict:
         return {"rastreado": False, "erro": str(e)}
     if not r.get("rastreado"):
         return {k: v for k, v in r.items() if k in ("rastreado", "erro")}
+    campos = ("id", "modo", "inicio", "fim", "respostas", "registros", "raiz", "hash")
     u = r.get("ultima") or {}
+    c = r.get("ultima_com_registros") or {}
     return {"rastreado": True, "ok": bool(r.get("ok")), "rodadas": r.get("rodadas", 0),
-            "problemas": len(r.get("problemas") or []),
-            "ultima": {k: u.get(k) for k in ("id", "modo", "inicio", "fim", "respostas", "registros", "raiz", "hash")}}
+            "problemas": len(r.get("problemas") or []), "vazias": r.get("vazias", 0),
+            "ultima": {k: u.get(k) for k in campos},
+            "ultima_com_registros": {k: c.get(k) for k in campos} if c else None}
 
 
 def rastreio_da_ficha(f: dict) -> dict:

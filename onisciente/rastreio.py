@@ -1034,9 +1034,17 @@ def verificar_cadeia(con, *, raizes: bool = True) -> dict:
                               "rodada que retirou declarou", "grave": True})
     problemas += _conferir_devolvidas(con, rodadas)
     ultima = next((r for r in reversed(rodadas) if r.get("hash")), None)
+    # 23/12/2026: uma rodada que não selou nada (recorte do escopo sem nada a retirar, janela sem dado novo)
+    # tem a raiz de Merkle do conjunto vazio, sha256 de nada (e3b0c442...). É legítima e entra na cadeia pelo
+    # hash, mas a tela também mostra a última rodada que selou registros, para a raiz vazia não passar por selo.
+    com_registros = next((r for r in reversed(rodadas)
+                          if r.get("hash") and ((r.get("respostas") or 0) + (r.get("registros") or 0)) > 0), None)
     return {"rodadas": len(rodadas), "herdadas": sum(1 for r in rodadas if r.get("herdada")),
             "problemas": problemas, "ok": not any(p["grave"] for p in problemas),
             "ultima": _resumo_rodada(ultima) if ultima else None,
+            "ultima_com_registros": _resumo_rodada(com_registros) if com_registros else None,
+            "vazias": sum(1 for r in rodadas if r.get("hash") and not ((r.get("respostas") or 0)
+                                                                        + (r.get("registros") or 0))),
             "retiradas": _resumo_das_retiradas(perdidas, declaradas, marcas),
             "devolvidas": {"total": len(devolvidas(con))}}
 
@@ -1209,6 +1217,7 @@ def resumo_da_cadeia(con) -> dict:
     except sqlite3.Error as e:
         return {"rastreado": False, "erro": str(e)}
     return {"rastreado": True, "rodadas": c["rodadas"], "ok": c["ok"], "ultima": c["ultima"],
+            "ultima_com_registros": c.get("ultima_com_registros"), "vazias": c.get("vazias", 0),
             "problemas": c["problemas"][:10]}
 
 
