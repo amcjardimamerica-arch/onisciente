@@ -470,6 +470,17 @@ def test_sancionada_na_data_e_socio_inidoneo(conf):
     assert len(soc) == 1 and soc[0].dados["cnpj"] == E and "CARLOS INIDONEO" in soc[0].descricao
 
 
+
+def test_o_titulo_da_ficha_nomeia_a_contratada_e_o_orgao(conf):
+    """Requisito 319 (verificação de 23/12/2026): o título da ficha de uma contratada nomeia a contratada como a
+    fonte publicou, e o órgão que a contratou entre parênteses; o achado de grupo segue com o órgão."""
+    a = _de(conf, "sancionada")[0]
+    titulo = empresas.ficha(a).titulo
+    assert a.dados["fornecedor"] and titulo.startswith(empresas.TITULOS["sancionada"] + ": " + a.dados["fornecedor"])
+    assert f"(contratada por {a.orgao.title()})" in titulo
+    grupo = empresas.Achado("rodizio", "1", "ORGAO X", "k", "2026-10", "d", 1.0, 0.0, {"fornecedor": "EMPRESA Y"})
+    assert empresas.titulo_da_ficha(grupo) == empresas.TITULOS["rodizio"] + ": Orgao X"
+
 def test_sancao_fora_da_vigencia_nao_conta(banco):
     banco.con.execute("UPDATE sancoes SET inicio = '2026-01-01', fim = '2026-06-30'")
     c = empresas.conferir(banco.con, hoje=date(2026, 11, 27))
@@ -606,3 +617,15 @@ def test_lista_de_inidoneos_do_tcu_pela_resposta_real_por_post(tmp_path):
     assert tcu[0] == (imp.TCU_INIDONEOS + "?paginaAtual=1&tamanhoPagina=500", "{}", "application/json")
     assert r["tcu"] == {"linhas": 5}
     assert b.consultar("SELECT metodo FROM coletas WHERE motor = 'impedimentos' AND alvo = 'tcu 0'") == [("POST",)]
+
+
+def test_servico_de_saude_do_sus_nao_cai_em_tecnologia():
+    """Requisito 320 (verificação de 23/12/2026): "Sistema Único de Saúde" no objeto não faz o contrato cair no ramo
+    tecnologia e sistemas; o credenciamento de serviço médico é do ramo saúde e o hospital (CNAE 86) é compatível."""
+    cfg = yaml.safe_load((Path(__file__).parents[1] / "config" / "limiares_empresas.yml").read_text(encoding="utf-8"))
+    objeto = ("Prestação de serviços médicos de assistência à saúde ambulatorial e/ou apoio diagnóstico terapêutico "
+              "aos usuários do Sistema Único de Saúde, SUS")
+    r = empresas.ramo(objeto, cfg)
+    assert r == "saúde e assistência" and "86" in empresas.cnaes_aceitos(r, cfg)
+    assert empresas.ramo("Licenciamento de sistema de gestão de documentos", cfg) == "tecnologia e sistemas"
+

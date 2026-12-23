@@ -485,7 +485,8 @@ class _Conferidor:
             limite: float = 0.0, contratos: list[str] | None = None, **dados) -> None:
         self.achados.append(Achado(tipo, c.orgao_cnpj, c.orgao, chave, c.mes, descricao,
                                    c.valor if valor is None else valor, limite,
-                                   {"contratos": contratos or [c.id], "cnpj": c.ni, **dados}))
+                                   {"contratos": contratos or [c.id], "cnpj": c.ni, "fornecedor": c.fornecedor,
+                                    **dados}))
 
     def empresa(self, c: Contrato) -> dict | None:
         return self.empresas.get(c.ni)
@@ -1157,12 +1158,26 @@ CODIGOS = {
 }
 
 
+# Achados de um grupo de empresas: o título fica com o órgão, porque nenhuma contratada sozinha é o assunto.
+_DE_GRUPO = {"vinculo_mesma_compra", "rodizio", "socio_laranja", "endereco_comum", "folha_ausente"}
+
+
+def titulo_da_ficha(a: Achado) -> str:
+    """Verificação de 23/12/2026: o título dizia "Contratada impedida...: Fundo Municipal...", com o órgão
+    contratante no lugar da contratada. Quando o achado é de uma contratada, o título nomeia a contratada como
+    a fonte publicou e, entre parênteses, o órgão que a contratou."""
+    fornecedor = (a.dados.get("fornecedor") or "").strip()
+    if fornecedor and a.tipo not in _DE_GRUPO:
+        return f"{TITULOS[a.tipo]}: {fornecedor}" + (f" (contratada por {a.orgao.title()})" if a.orgao else "")
+    return f"{TITULOS[a.tipo]}: {a.orgao.title()}" if a.orgao else TITULOS[a.tipo]
+
+
 def ficha(a: Achado, competencia: str | None = None) -> Ficha:
     familia, norma, como_deveria, providencia = _BASE[a.tipo]
     ausente = a.tipo == "folha_ausente"
     return emitir(
         codigo=f"{CODIGOS[a.tipo]}-{a.chave}"[:120], familia=familia,
-        titulo=f"{TITULOS[a.tipo]}: {a.orgao.title()}" if a.orgao else TITULOS[a.tipo],
+        titulo=titulo_da_ficha(a),
         gravidade=a.dados.get("gravidade", "media"), como_deveria=como_deveria, norma=norma,
         como_esta=a.descricao[:1].upper() + a.descricao[1:] + ". " + AVISO,
         niveis=[Nivel.F] if ausente else [Nivel.C], documento_faltante=ausente,

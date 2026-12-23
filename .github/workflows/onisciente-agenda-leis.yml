@@ -27,6 +27,11 @@ jobs:
       - name: Diagnóstico e página do banco
         if: ${{ !cancelled() }}
         run: python -m onisciente diagnostico
+      # 23/12/2026: as telas do painel são refeitas com o banco da rodada, para o painel publicado andar sozinho
+      # (antes só eram refeitas à mão, e o painel envelhecia entre uma geração e outra).
+      - name: Refazer as telas do painel com o banco da rodada
+        if: ${{ !cancelled() }}
+        run: python -m onisciente telas
       - name: Resultado na página da execução
         if: ${{ !cancelled() }}
         run: |
