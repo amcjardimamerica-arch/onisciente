@@ -1,7 +1,134 @@
 URL: https://arquivos.receitafederal.gov.br/index.php/s/gn672Ad4CF8N6TK
 POST: {}
-OK: False
-HTTP: None
-ERRO: URLError: [Errno 104] Connection reset by peer
-BYTES: 0
+OK: True
+HTTP: 200
+ERRO: 
+BYTES: 23077
 
+<!DOCTYPE html>
+<html class="ng-csp" data-placeholder-focus="false" lang="pt-BR" data-locale="pt_BR" translate="no" >
+<head data-requesttoken="mSZsp6uJqiy//pyEJmW0RWUx1Ao23EuojolXLqe12kU=:8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=">
+	<meta charset="utf-8">
+	<title>
+	Arquivos da Receita Federal - SERPRO+	</title>
+	<meta name="csp-nonce" nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+		<meta name="apple-itunes-app" content="app-id=1125420102">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black">
+	<meta name="apple-mobile-web-app-title" content="SERPRO+">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="theme-color" content="#00205B">
+	<link rel="icon" href="/index.php/apps/theming/favicon/files?v=a30b40ce">
+	<link rel="apple-touch-icon" href="/index.php/apps/theming/icon/files?v=a30b40ce">
+	<link rel="apple-touch-icon-precomposed" href="/index.php/apps/theming/icon/files?v=a30b40ce">
+	<link rel="mask-icon" sizes="any" href="/core/img/favicon-mask.svg" color="#00205B">
+	<link rel="manifest" href="/index.php/apps/theming/manifest/files?v=a30b40ce" crossorigin="use-credentials">
+	<link rel="stylesheet" href="/core/css/server.css?v=3cc9e3f2-27">
+<link rel="stylesheet" href="/apps/viewer/css/viewer-init.css?v=3e724b3f-27">
+<link rel="stylesheet" href="/apps/viewer/css/viewer-main.css?v=3e724b3f-27">
+<link rel="stylesheet" href="/apps/theming/css/default.css?v=18d79733-27">
+	<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/dist/core-common.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/dist/core-main.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/apps/files/l10n/pt_BR.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/dist/files-init.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/apps/files_sharing/l10n/pt_BR.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/dist/files_sharing-init.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/dist/files_sharing-init-public.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/apps/viewer/l10n/pt_BR.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/apps/viewer/js/viewer-init.mjs?v=3cc9e3f2-27" type="module"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/apps/systemtags/l10n/pt_BR.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/dist/systemtags-init.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/dist/core-files_fileinfo.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/dist/core-files_client.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/index.php/js/core/merged-template-prepend.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/dist/core-public-page-menu.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/dist/core-public.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/core/l10n/pt_BR.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/apps/side_menu/l10n/pt_BR.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/apps/side_menu/js/side_menu-menu.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/dist/files-main.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/apps/viewer/js/viewer-main.mjs?v=3cc9e3f2-27" type="module"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/apps/files_pdfviewer/l10n/pt_BR.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/apps/files_pdfviewer/js/files_pdfviewer-main.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/apps/files_pdfviewer/js/files_pdfviewer-public.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/apps/theming/l10n/pt_BR.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/apps/theming/js/theming.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=" defer src="/dist/files_sharing-main.js?v=3cc9e3f2-27"></script>
+<script nonce="8l4j/eXr8n7XuPS0TQHyDyp8unxekCrc/L9mbOb3uDc=">
+var _oc_debug=false;
+var _oc_isadmin=false;
+var backendAllowsPasswordConfirmation=true;
+var oc_dataURL=false;
+var _oc_webroot="";
+var _oc_appswebroots={"activity":"/apps/activity","admin_audit":"/apps/admin_audit","app_api":"/apps/app_api","bruteforcesettings":"/apps/bruteforcesettings","circles":"/apps/circles","cloud_federation_api":"/apps/cloud_federation_api","comments":"/apps/comments","contactsinteraction":"/apps/contactsinteraction","dashboard":"/apps/dashboard","dav":"/apps/dav","federatedfilesharing":"/apps/federatedfilesharing","federation":"/apps/federation","files":"/apps/files","files_downloadlimit":"/apps/files_downloadlimit","files_pdfviewer":"/apps/files_pdfviewer","files_reminders":"/apps/files_reminders","files_sharing":"/apps/files_sharing","files_trashbin":"/apps/files_trashbin","files_versions":"/apps/files_versions","firstrunwizard":"/apps/firstrunwizard","logreader":"/apps/logreader","lookup_server_connector":"/apps/lookup_server_connector","nextcloud_announcements":"/apps/nextcloud_announcements","notifications":"/apps/notifications","oauth2":"/apps/oauth2","oidc_login":"/apps/oidc_login","password_policy":"/apps/password_policy","photos":"/apps/photos","privacy":"/apps/privacy","profile":"/apps/profile","provisioning_api":"/apps/provisioning_api","recommendations":"/apps/recommendations","related_resources":"/apps/related_resources","serverinfo":"/apps/serverinfo","settings":"/apps/settings","sharebymail":"/apps/sharebymail","side_menu":"/apps/side_menu","support":"/apps/support","survey_client":"/apps/survey_client","systemtags":"/apps/systemtags","theming":"/apps/theming","theming_customcss":"/apps/theming_customcss","twofactor_backupcodes":"/apps/twofactor_backupcodes","updatenotification":"/apps/updatenotification","user_status":"/apps/user_status","viewer":"/apps/viewer","weather_status":"/apps/weather_status","webhook_listeners":"/apps/webhook_listeners","workflowengine":"/apps/workflowengine"};
+var datepickerFormatDate="dd\/MM\/y";
+var nc_lastLogin=0;
+var nc_pageLoad=1798048601;
+var dayNames=["Domingo","Segunda-feira","Ter\u00e7a-feira","Quarta-feira","Quinta-feira","Sexta-feira","S\u00e1bado"];
+var dayNamesShort=["Dom.","Seg.","Ter.","Qua.","Qui.","Sex.","Sab."];
+var dayNamesMin=["Su","Se","Te","Qu","Qu","Se","Sa"];
+var monthNames=["Janeiro","Fevereiro","Mar\u00e7o","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+var monthNamesShort=["Jan.","Fev.","Mar.","Abr.","Mai.","Jun.","Jul.","Ago.","Set.","Out.","Nov.","Dez."];
+var firstDay=0;
+var _oc_config={"blacklist_files_regex":"\\.(part|filepart)$","forbidden_filename_characters":["\\","\/"],"auto_logout":false,"loglevel":3,"lost_password_link":null,"modRewriteWorking":false,"no_unsupported_browser_warning":false,"session_keepalive":true,"session_lifetime":1440,"sharing.maxAutocompleteResults":25,"sharing.minSearchStringLength":0,"version":"31.0.4.1","versionstring":"31.0.4","enable_non-accessible_features":true};
+var oc_appconfig={"core":{"defaultExpireDateEnabled":false,"defaultExpireDate":null,"defaultExpireDateEnforced":null,"enforcePasswordForPublicLink":false,"enableLinkPasswordByDefault":false,"sharingDisabledForUser":false,"resharingAllowed":true,"remoteShareAllowed":true,"federatedCloudShareDoc":"https:\/\/docs.nextcloud.com\/server\/31\/go.php?to=user-sharing-federated","allowGroupSharing":true,"defaultInternalExpireDateEnabled":false,"defaultInternalExpireDate":null,"defaultInternalExpireDateEnforced":null,"defaultRemoteExpireDateEnabled":false,"defaultRemoteExpireDate":null,"defaultRemoteExpireDateEnforced":null},"files":{"max_chunk_size":104857600}};
+var _theme={"entity":"SERPRO+","name":"SERPRO+","productName":"Nextcloud","title":"SERPRO+","baseUrl":"https:\/\/arquivos.receitafederal.gov.br\/","syncClientUrl":"https:\/\/nextcloud.com\/install\/#install-clients","docBaseUrl":"https:\/\/docs.nextcloud.com","docPlaceholderUrl":"https:\/\/docs.nextcloud.com\/server\/31\/go.php?to=PLACEHOLDER","slogan":"Reposit\u00f3rio de Arquivos da Receita Federal","logoClaim":"","folder":""};
+
+</script>
+	<link rel="stylesheet" href="/index.php/apps/side_menu/css/stylesheet?v=0"></link><meta property="og:title" content="Publico"/><meta property="og:description" content="SERPRO+ - Repositório de Arquivos da Receita Federal"/><meta property="og:site_name" content="SERPRO+"/><meta property="og:url" content="https://arquivos.receitafederal.gov.br/index.php/s/gn672Ad4CF8N6TK"/><meta property="og:type" content="object"/><meta property="og:image" content="https://arquivos.receitafederal.gov.br/index.php/apps/theming/icon?v=a30b40ce"/><link rel="stylesheet" media="" href="/index.php/apps/theming/theme/default.css?plain=1&amp;v=a30b40ce" class="theme"/><link rel="stylesheet" media="(prefers-color-scheme: light)" href="/index.php/apps/theming/theme/light.css?plain=1&amp;v=a30b40ce" class="theme"/><link rel="stylesheet" media="(prefers-color-scheme: dark)" href="/index.php/apps/theming/theme/dark.css?plain=1&amp;v=a30b40ce" class="theme"/><link rel="stylesheet" media="(prefers-contrast: more)" href="/index.php/apps/theming/theme/light-highcontrast.css?plain=1&amp;v=a30b40ce" class="theme"/><link rel="stylesheet" media="(prefers-color-scheme: dark) and (prefers-contrast: more)" href="/index.php/apps/theming/theme/dark-highcontrast.css?plain=1&amp;v=a30b40ce" class="theme"/><link rel="stylesheet" media="" href="/index.php/apps/theming/theme/light.css?plain=0&amp;v=a30b40ce" class="theme"/><link rel="stylesheet" media="" href="/index.php/apps/theming/theme/dark.css?plain=0&amp;v=a30b40ce" class="theme"/><link rel="stylesheet" media="" href="/index.php/apps/theming/theme/light-highcontrast.css?plain=0&amp;v=a30b40ce" class="theme"/><link rel="stylesheet" media="" href="/index.php/apps/theming/theme/dark-highcontrast.css?plain=0&amp;v=a30b40ce" class="theme"/><link rel="stylesheet" media="" href="/index.php/apps/theming/theme/opendyslexic.css?plain=0&amp;v=a30b40ce" class="theme"/><meta name="color-scheme" content="light dark"/><link rel="stylesheet" href="/index.php/apps/theming_customcss/styles?v=1770896115422"/></head>
+<body id="body-public"  data-themes="">
+	<noscript>
+	<div id="nojavascript">
+		<div>
+			Este aplicativo requer JavaScript para sua correta operação. Por favor <a href="https://www.enable-javascript.com/" target="_blank" rel="noreferrer noopener">habilite o JavaScript</a> e recarregue a página.		</div>
+	</div>
+</noscript>
+	<div id="initial-state-container" style="display: none;">
+			<input type="hidden" id="initial-state-files_sharing-isPublic" value="dHJ1ZQ==">
+			<input type="hidden" id="initial-state-files_sharing-sharingToken" value="ImduNjcyQWQ0Q0Y4TjZUSyI=">
+			<input type="hidden" id="initial-state-files_sharing-sharePermissions" value="MTc=">
+			<input type="hidden" id="initial-state-files_sharing-filename" value="IlB1YmxpY28i">
+			<input type="hidden" id="initial-state-files_sharing-view" value="InB1YmxpYy1zaGFyZSI=">
+			<input type="hidden" id="initial-state-viewer-enabled_preview_providers" value="W10=">
+			<input type="hidden" id="initial-state-systemtags-restrictSystemTagsCreationToAdmin" value="dHJ1ZQ==">
+			<input type="hidden" id="initial-state-core-projects_enabled" value="ZmFsc2U=">
+			<input type="hidden" id="initial-state-core-config" value="eyJibGFja2xpc3RfZmlsZXNfcmVnZXgiOiJcXC4ocGFydHxmaWxlcGFydCkkIiwiZm9yYmlkZGVuX2ZpbGVuYW1lX2NoYXJhY3RlcnMiOlsiXFwiLCJcLyJdLCJhdXRvX2xvZ291dCI6ZmFsc2UsImxvZ2xldmVsIjozLCJsb3N0X3Bhc3N3b3JkX2xpbmsiOm51bGwsIm1vZFJld3JpdGVXb3JraW5nIjpmYWxzZSwibm9fdW5zdXBwb3J0ZWRfYnJvd3Nlcl93YXJuaW5nIjpmYWxzZSwic2Vzc2lvbl9rZWVwYWxpdmUiOnRydWUsInNlc3Npb25fbGlmZXRpbWUiOjE0NDAsInNoYXJpbmcubWF4QXV0b2NvbXBsZXRlUmVzdWx0cyI6MjUsInNoYXJpbmcubWluU2VhcmNoU3RyaW5nTGVuZ3RoIjowLCJ2ZXJzaW9uIjoiMzEuMC40LjEiLCJ2ZXJzaW9uc3RyaW5nIjoiMzEuMC40IiwiZW5hYmxlX25vbi1hY2Nlc3NpYmxlX2ZlYXR1cmVzIjp0cnVlfQ==">
+			<input type="hidden" id="initial-state-core-capabilities" value="eyJjb3JlIjp7InBvbGxpbnRlcnZhbCI6NjAsIndlYmRhdi1yb290IjoicmVtb3RlLnBocFwvd2ViZGF2IiwicmVmZXJlbmNlLWFwaSI6dHJ1ZSwicmVmZXJlbmNlLXJlZ2V4IjoiKFxcc3xcXG58XikoaHR0cHM/OlxcXC9cXFwvKShbLUEtWjAtOStfLl0rKD86OlswLTldKyk/KD86XFxcL1stQS1aMC05KyZAIyU/PX5ffCE6LC47KCldKikqKShcXHN8XFxufCQpIiwibW9kLXJld3JpdGUtd29ya2luZyI6ZmFsc2V9LCJmaWxlcyI6eyIkY29tbWVudCI6IlwiYmxhY2tsaXN0ZWRfZmlsZXNcIiBpcyBkZXByZWNhdGVkIGFzIG9mIE5leHRjbG91ZCAzMCwgdXNlIFwiZm9yYmlkZGVuX2ZpbGVuYW1lc1wiIGluc3RlYWQiLCJibGFja2xpc3RlZF9maWxlcyI6WyIuaHRhY2Nlc3MiXSwiZm9yYmlkZGVuX2ZpbGVuYW1lcyI6WyIuaHRhY2Nlc3MiXSwiZm9yYmlkZGVuX2ZpbGVuYW1lX2Jhc2VuYW1lcyI6W10sImZvcmJpZGRlbl9maWxlbmFtZV9jaGFyYWN0ZXJzIjpbIlxcIiwiXC8iXSwiZm9yYmlkZGVuX2ZpbGVuYW1lX2V4dGVuc2lvbnMiOlsiLmZpbGVwYXJ0IiwiLnBhcnQiXSwiYmlnZmlsZWNodW5raW5nIjp0cnVlLCJjaHVua2VkX3VwbG9hZCI6eyJtYXhfc2l6ZSI6MTA0ODU3NjAwLCJtYXhfcGFyYWxsZWxfY291bnQiOjV9LCJmaWxlX2NvbnZlcnNpb25zIjpbXSwiY29tbWVudHMiOnRydWUsInVuZGVsZXRlIjp0cnVlLCJkZWxldGVfZnJvbV90cmFzaCI6dHJ1ZSwidmVyc2lvbmluZyI6dHJ1ZSwidmVyc2lvbl9sYWJlbGluZyI6dHJ1ZSwidmVyc2lvbl9kZWxldGlvbiI6dHJ1ZX0sImFjdGl2aXR5Ijp7ImFwaXYyIjpbImZpbHRlcnMiLCJmaWx0ZXJzLWFwaSIsInByZXZpZXdzIiwicmljaC1zdHJpbmdzIl19LCJhcHBfYXBpIjp7ImxvZ2xldmVsIjozLCJ2ZXJzaW9uIjoiNS4wLjIiLCJ0ZXh0X3Byb2Nlc3NpbmciOnsidGFza190eXBlcyI6WyJmcmVlX3Byb21wdCIsImhlYWRsaW5lIiwic3VtbWFyeSIsInRvcGljcyJdfX0sImNpcmNsZXMiOnsidmVyc2lvbiI6IjMxLjAuMCIsInN0YXR1cyI6eyJnbG9iYWxTY2FsZSI6ZmFsc2V9LCJzZXR0aW5ncyI6eyJmcm9udGVuZEVuYWJsZWQiOnRydWUsImFsbG93ZWRDaXJjbGVzIjoyNjIxNDMsImFsbG93ZWRVc2VyVHlwZXMiOjMxLCJtZW1iZXJzTGltaXQiOi0xfSwiY2lyY2xlIjp7ImNvbnN0YW50cyI6eyJmbGFncyI6eyIxIjoiXHUwMGRhbmljbyIsIjIiOiJQZXNzb2FsIiwiNCI6IlNpc3RlbWEiLCI4IjoiVmlzXHUwMGVkdmVsIiwiMTYiOiJBYnJpciIsIjMyIjoiQ29udmlkYXIiLCI2NCI6IlNvbGljaXRhXHUwMGU3XHUwMGUzbyBkZSBhZGVzXHUwMGUzbyIsIjEyOCI6IkFtaWdvcyIsIjI1NiI6IlByb3RlZ2lkbyBwb3Igc2VuaGEiLCI1MTIiOiJTZW0gcHJvcHJpZXRcdTAwZTFyaW8iLCIxMDI0IjoiT2N1bHRvIiwiMjA0OCI6IlByb2Nlc3NvIEludGVybm8iLCI0MDk2IjoiTG9jYWwiLCI4MTkyIjoiUmFpeiIsIjE2Mzg0IjoiQ29udml0ZSBkZSBlcXVpcGUiLCIzMjc2OCI6IkZlZGVyYWRvIiwiNjU1MzYiOiJQb250byBkZSBtb250YWdlbSJ9LCJzb3VyY2UiOnsiY29yZSI6eyIxIjoiQ29udGEgTmV4dGNsb3VkIiwiMiI6IkdydXBvIE5leHRjbG91ZCIsIjQiOiJFbmRlcmVcdTAwZTdvIGRlIGUtbWFpbCIsIjgiOiJDb250YXRvIiwiMTYiOiJDXHUwMGVkcmN1bG8iLCIxMDAwMCI6IkFwbGljYXRpdm8gTmV4dGNsb3VkIn0sImV4dHJhIjp7IjEwMDAxIjoiQ2lyY2xlcyBBcHAiLCIxMDAwMiI6IkFkbWluIENvbW1hbmQgTGluZSJ9fX0sImNvbmZpZyI6eyJjb3JlRmxhZ3MiOlsxLDIsNF0sInN5c3RlbUZsYWdzIjpbNTEyLDEwMjQsMjA0OF19fSwibWVtYmVyIjp7ImNvbnN0YW50cyI6eyJsZXZlbCI6eyIxIjoiTWVtYnJvIiwiNCI6Ik1vZGVyYWRvciIsIjgiOiJBZG1pbmlzdHJhZG9yIiwiOSI6IlByb3ByaWV0XHUwMGUxcmlvIn19LCJ0eXBlIjp7IjAiOiJzaW5nbGUiLCIxIjoidXNlciIsIjIiOiJncm91cCIsIjQiOiJtYWlsIiwiOCI6ImNvbnRhY3QiLCIxNiI6ImNpcmNsZSIsIjEwMDAwIjoiYXBwIn19LCJ0ZWFtUmVzb3VyY2VQcm92aWRlcnMiOlsiZmlsZXMiXX0sIm9jbSI6eyJlbmFibGVkIjp0cnVlLCJhcGlWZXJzaW9uIjoiMS4wLXByb3Bvc2FsMSIsInZlcnNpb24iOiIxLjEiLCJlbmRQb2ludCI6Imh0dHBzOlwvXC9hcnF1aXZvcy5yZWNlaXRhZmVkZXJhbC5nb3YuYnJcL2luZGV4LnBocFwvb2NtIiwicHVibGljS2V5Ijp7ImtleUlkIjoiaHR0cHM6XC9cL2FycXVpdm9zLnJlY2VpdGFmZWRlcmFsLmdvdi5iclwvb2NtI3NpZ25hdHVyZSIsInB1YmxpY0tleVBlbSI6Ii0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXG5NSUlCSWpBTkJna3Foa2lHOXcwQkFRRUZBQU9DQVE4QU1JSUJDZ0tDQVFFQXB2cGJlQ2VGbUN6cHN6WU4zNmxYXG5JR1Z5YytVK25wSnJ1RVl2aTczYndpTWtHeWJTcnU2Wlc0aU9HUnhOYWNcL2hXS2c5QWFTV2FcL0s1NTFzT2poSVhcbmZMRzI0NnFCVzVuenVOS2R2OEpiNUI2QktuaWxlSCtjcUgxZnRlalU2OFwveGx2RnYwaDJoZjN4MWlBRDdUN1V5XG5ZdmF5TXp1T3REaUpWbXJNMTZYa1hZeFlReFJGWE5IaktSQ01GbGN0c0FvNHphcjdSUmowcGFwYzJFTW04UHkyXG5LZG1JZytwU3dBRUVYM29WQnpiM2xzWXN4MmpwZTFiYzdKNXFUcjRiN2lkK2pTN0Fsb1JmWU1qK0E2QUh5RkNDXG5FTzd1NnFTTXE3cjF2ZWxkYXR2ZmtLdXN6a0Z3dnJMVnJaQjhMTGpFMmZjOGpBTnJkQlFkZWI2eGJsS3FiQ3JxXG5IUUlEQVFBQlxuLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tXG4ifSwicmVzb3VyY2VUeXBlcyI6W3sibmFtZSI6ImZpbGUiLCJzaGFyZVR5cGVzIjpbInVzZXIiLCJncm91cCJdLCJwcm90b2NvbHMiOnsid2ViZGF2IjoiXC9wdWJsaWMucGhwXC93ZWJkYXZcLyJ9fV19LCJkYXYiOnsiY2h1bmtpbmciOiIxLjAiLCJhYnNlbmNlLXN1cHBvcnRlZCI6dHJ1ZSwiYWJzZW5jZS1yZXBsYWNlbWVudCI6dHJ1ZX0sImRvd25sb2FkbGltaXQiOnsiZW5hYmxlZCI6dHJ1ZSwiZGVmYXVsdC1saW1pdCI6LTF9LCJmaWxlc19zaGFyaW5nIjp7ImFwaV9lbmFibGVkIjp0cnVlLCJwdWJsaWMiOnsiZW5hYmxlZCI6dHJ1ZSwicGFzc3dvcmQiOnsiZW5mb3JjZWQiOmZhbHNlLCJhc2tGb3JPcHRpb25hbFBhc3N3b3JkIjpmYWxzZX0sImV4cGlyZV9kYXRlIjp7ImVuYWJsZWQiOmZhbHNlfSwibXVsdGlwbGVfbGlua3MiOnRydWUsImV4cGlyZV9kYXRlX2ludGVybmFsIjp7ImVuYWJsZWQiOmZhbHNlfSwiZXhwaXJlX2RhdGVfcmVtb3RlIjp7ImVuYWJsZWQiOmZhbHNlfSwic2VuZF9tYWlsIjpmYWxzZSwidXBsb2FkIjp0cnVlLCJ1cGxvYWRfZmlsZXNfZHJvcCI6dHJ1ZSwiY3VzdG9tX3Rva2VucyI6ZmFsc2V9LCJyZXNoYXJpbmciOnRydWUsInVzZXIiOnsic2VuZF9tYWlsIjpmYWxzZSwiZXhwaXJlX2RhdGUiOnsiZW5hYmxlZCI6dHJ1ZX19LCJncm91cF9zaGFyaW5nIjp0cnVlLCJncm91cCI6eyJlbmFibGVkIjp0cnVlLCJleHBpcmVfZGF0ZSI6eyJlbmFibGVkIjp0cnVlfX0sImRlZmF1bHRfcGVybWlzc2lvbnMiOjMxLCJmZWRlcmF0aW9uIjp7Im91dGdvaW5nIjp0cnVlLCJpbmNvbWluZyI6dHJ1ZSwiZXhwaXJlX2RhdGUiOnsiZW5hYmxlZCI6dHJ1ZX0sImV4cGlyZV9kYXRlX3N1cHBvcnRlZCI6eyJlbmFibGVkIjp0cnVlfX0sInNoYXJlZSI6eyJxdWVyeV9sb29rdXBfZGVmYXVsdCI6ZmFsc2UsImFsd2F5c19zaG93X3VuaXF1ZSI6dHJ1ZX0sInNoYXJlYnltYWlsIjp7ImVuYWJsZWQiOnRydWUsInNlbmRfcGFzc3dvcmRfYnlfbWFpbCI6dHJ1ZSwidXBsb2FkX2ZpbGVzX2Ryb3AiOnsiZW5hYmxlZCI6dHJ1ZX0sInBhc3N3b3JkIjp7ImVuYWJsZWQiOnRydWUsImVuZm9yY2VkIjpmYWxzZX0sImV4cGlyZV9kYXRlIjp7ImVuYWJsZWQiOnRydWUsImVuZm9yY2VkIjpmYWxzZX19fSwibm90aWZpY2F0aW9ucyI6eyJvY3MtZW5kcG9pbnRzIjpbImxpc3QiLCJnZXQiLCJkZWxldGUiLCJkZWxldGUtYWxsIiwiaWNvbnMiLCJyaWNoLXN0cmluZ3MiLCJhY3Rpb24td2ViIiwidXNlci1zdGF0dXMiLCJleGlzdHMiLCJ0ZXN0LXB1c2giXSwicHVzaCI6WyJkZXZpY2VzIiwib2JqZWN0LWRhdGEiLCJkZWxldGUiXSwiYWRtaW4tbm90aWZpY2F0aW9ucyI6WyJvY3MiLCJjbGkiXX0sInBhc3N3b3JkX3BvbGljeSI6eyJhcGkiOnsiZ2VuZXJhdGUiOiJodHRwczpcL1wvYXJxdWl2b3MucmVjZWl0YWZlZGVyYWwuZ292LmJyXC9vY3NcL3YyLnBocFwvYXBwc1wvcGFzc3dvcmRfcG9saWN5XC9hcGlcL3YxXC9nZW5lcmF0ZSIsInZhbGlkYXRlIjoiaHR0cHM6XC9cL2FycXVpdm9zLnJlY2VpdGFmZWRlcmFsLmdvdi5iclwvb2NzXC92Mi5waHBcL2FwcHNcL3Bhc3N3b3JkX3BvbGljeVwvYXBpXC92MVwvdmFsaWRhdGUifSwicG9saWNpZXMiOnsiYWNjb3VudCI6eyJtaW5MZW5ndGgiOjUsImVuZm9yY2VIYXZlSUJlZW5Qd25lZCI6ZmFsc2UsImVuZm9yY2VOb25Db21tb25QYXNzd29yZCI6ZmFsc2UsImVuZm9yY2VOdW1lcmljQ2hhcmFjdGVycyI6ZmFsc2UsImVuZm9yY2VTcGVjaWFsQ2hhcmFjdGVycyI6ZmFsc2UsImVuZm9yY2VVcHBlckxvd2VyQ2FzZSI6ZmFsc2V9fSwibWluTGVuZ3RoIjo1LCJlbmZvcmNlTm9uQ29tbW9uUGFzc3dvcmQiOmZhbHNlLCJlbmZvcmNlTnVtZXJpY0NoYXJhY3RlcnMiOmZhbHNlLCJlbmZvcmNlU3BlY2lhbENoYXJhY3RlcnMiOmZhbHNlLCJlbmZvcmNlVXBwZXJMb3dlckNhc2UiOmZhbHNlfSwicHJvdmlzaW9uaW5nX2FwaSI6eyJ2ZXJzaW9uIjoiMS4yMS4wIiwiQWNjb3VudFByb3BlcnR5U2NvcGVzVmVyc2lvbiI6MiwiQWNjb3VudFByb3BlcnR5U2NvcGVzRmVkZXJhdGVkRW5hYmxlZCI6dHJ1ZSwiQWNjb3VudFByb3BlcnR5U2NvcGVzUHVibGlzaGVkRW5hYmxlZCI6ZmFsc2V9LCJzeXN0ZW10YWdzIjp7ImVuYWJsZWQiOnRydWV9LCJ0aGVtaW5nIjp7Im5hbWUiOiJTRVJQUk8rIiwidXJsIjoiaHR0cHM6XC9cL2FycXVpdm9zLnJlY2VpdGFmZWRlcmFsLmdvdi5iclwvIiwic2xvZ2FuIjoiUmVwb3NpdFx1MDBmM3JpbyBkZSBBcnF1aXZvcyBkYSBSZWNlaXRhIEZlZGVyYWwiLCJjb2xvciI6IiMwMDIwNUIiLCJjb2xvci10ZXh0IjoiI2ZmZmZmZiIsImNvbG9yLWVsZW1lbnQiOiIjMDA1NmY0IiwiY29sb3ItZWxlbWVudC1icmlnaHQiOiIjMDA1NmY0IiwiY29sb3ItZWxlbWVudC1kYXJrIjoiIzAwNTZmNCIsImxvZ28iOiJodHRwczpcL1wvYXJxdWl2b3MucmVjZWl0YWZlZGVyYWwuZ292LmJyXC9pbmRleC5waHBcL2FwcHNcL3RoZW1pbmdcL2ltYWdlXC9sb2dvP3VzZVN2Zz0xJnY9MjciLCJiYWNrZ3JvdW5kIjoiIzAwMjA1QiIsImJhY2tncm91bmQtdGV4dCI6IiNmZmZmZmYiLCJiYWNrZ3JvdW5kLXBsYWluIjp0cnVlLCJiYWNrZ3JvdW5kLWRlZmF1bHQiOnRydWUsImxvZ29oZWFkZXIiOiJodHRwczpcL1wvYXJxdWl2b3MucmVjZWl0YWZlZGVyYWwuZ292LmJyXC9pbmRleC5waHBcL2FwcHNcL3RoZW1pbmdcL2ltYWdlXC9sb2dvP3VzZVN2Zz0xJnY9MjciLCJmYXZpY29uIjoiaHR0cHM6XC9cL2FycXVpdm9zLnJlY2VpdGFmZWRlcmFsLmdvdi5iclwvaW5kZXgucGhwXC9hcHBzXC90aGVtaW5nXC9pbWFnZVwvbG9nbz91c2VTdmc9MSZ2PTI3In0sInVzZXJfc3RhdHVzIjp7ImVuYWJsZWQiOnRydWUsInJlc3RvcmUiOnRydWUsInN1cHBvcnRzX2Vtb2ppIjp0cnVlfSwid2VhdGhlcl9zdGF0dXMiOnsiZW5hYmxlZCI6dHJ1ZX19">
+			<input type="hidden" id="initial-state-core-versionHash" value="IjNjYzllM2YyIg==">
+			<input type="hidden" id="initial-state-core-public-page-menu" value="W3siaWQiOiJkb3dubG9hZCIsImxhYmVsIjoiQmFpeGFyIiwiaHJlZiI6Imh0dHBzOlwvXC9hcnF1aXZvcy5yZWNlaXRhZmVkZXJhbC5nb3YuYnJcL2luZGV4LnBocFwvc1wvZ242NzJBZDRDRjhONlRLXC9kb3dubG9hZCIsImljb24iOiJpY29uLWRvd25sb2FkIiwiZGV0YWlscyI6IjQwNDIyMTkyOTM4MSJ9LHsiaWQiOiJzYXZlIiwibGFiZWwiOiJBZGljaW9uZSBhbyBzZXUgIE5leHRjbG91ZCIsImhyZWYiOiIiLCJpY29uIjoiaWNvbi1leHRlcm5hbCIsImRldGFpbHMiOiIifSx7ImlkIjoiZGlyZWN0TGluayIsImxhYmVsIjoiTGluayBkaXJldG8iLCJocmVmIjoiaHR0cHM6XC9cL2FycXVpdm9zLnJlY2VpdGFmZWRlcmFsLmdvdi5iclwvaW5kZXgucGhwXC9zXC9nbjY3MkFkNENGOE42VEtcL2Rvd25sb2FkIiwiaWNvbiI6Imljb24tcHVibGljIiwiZGV0YWlscyI6IiJ9XQ==">
+			<input type="hidden" id="initial-state-files_trashbin-config" value="eyJhbGxvd19kZWxldGUiOnRydWV9">
+			<input type="hidden" id="initial-state-theming-data" value="eyJuYW1lIjoiU0VSUFJPKyIsInNsb2dhbiI6IlJlcG9zaXRcdTAwZjNyaW8gZGUgQXJxdWl2b3MgZGEgUmVjZWl0YSBGZWRlcmFsIiwidXJsIjoiaHR0cHM6XC9cL2FycXVpdm9zLnJlY2VpdGFmZWRlcmFsLmdvdi5iclwvIiwiaW1wcmludFVybCI6IiIsInByaXZhY3lVcmwiOiIiLCJwcmltYXJ5Q29sb3IiOiIjMDAyMDVCIiwiYmFja2dyb3VuZENvbG9yIjoiIzAwMjA1QiIsImRlZmF1bHRQcmltYXJ5Q29sb3IiOiIjMDAyMDVCIiwiZGVmYXVsdEJhY2tncm91bmRDb2xvciI6IiMwMDIwNUIiLCJpbnZlcnRlZCI6ZmFsc2UsImNhY2hlQnVzdGVyIjoiYTMwYjQwY2UiLCJlbmFibGVkVGhlbWVzIjpbXSwiY29sb3IiOiIjMDAyMDVCIiwiIjoiY29sb3IgaXMgZGVwcmVjYXRlZCBzaW5jZSBOZXh0Y2xvdWQgMjksIHVzZSBwcmltYXJ5Q29sb3IgaW5zdGVhZCJ9">
+			<input type="hidden" id="initial-state-comments-maxAutoCompleteResults" value="MTA=">
+	</div>
+	<div id="skip-actions">
+		<a href="#content" class="button primary skip-navigation skip-content">Pular para o conteúdo principal</a>			</div>
+
+	<header id="header">
+		<div class="header-start">
+			<div id="nextcloud" class="header-appname">
+									<div class="logo logo-icon"></div>
+				
+				<div class="header-info">
+					<span class="header-title">
+													Arquivos da Receita Federal											</span>
+									</div>
+			</div>
+		</div>
+
+		<div class="header-end">
+			<div id="public-page-menu"></div>
+		</div>
+	</header>
+
+	<div id="content" class="app-files">
+		<h1 class="hidden-visually">
+			Arquivos da Receita Federal		</h1>
+			</div>
+
+		<footer>
+		<p><a href="https://arquivos.receitafederal.gov.br/" target="_blank" rel="noreferrer noopener" class="entity-name">SERPRO+</a> – Repositório de Arquivos da Receita Federal</p>
+			</footer>
+	
+</body>
+</html>
