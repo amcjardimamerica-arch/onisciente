@@ -404,3 +404,36 @@ def test_contrato_sem_detalhe_lido_tem_a_prova_da_pagina_do_mes():
     detalhe = dict(pagina, url="https://pncp.gov.br/api/pncp/v1/orgaos/x/contratos/2026/1081")
     coletas["contrato 25141524000123-2-001081/2026"] = detalhe
     assert L.custodia_do_contrato("25141524000123-2-001081/2026", coletas, "2026-12") == [detalhe]
+
+
+def test_inexigibilidade_leva_a_justificativa_dos_documentos_e_o_pregao_pelo_termo(banco):
+    """Requisitos 255 e 260 (23/12/2026): a inexigibilidade de objeto que o Município licita diz o que os documentos
+    da contratação no PNCP alegam (com o trecho da fonte) ou que nenhum documento lido alega; o pregão cujo termo de
+    referência declara serviço especial de engenharia vira alerta de concorrência obrigatória."""
+    import json
+    b = banco
+    b.inserir("pncp_compras_arquivos", {"compra_id": "01393989000103-1-000003/2025", "sequencial_documento": 1,
+                                        "tipo": "Ato que autoriza a Contratação Direta", "situacao": "lido",
+                                        "temas": "exclusividade",
+                                        "trechos": json.dumps({"exclusividade": ["a empresa detém a exclusividade "
+                                                                                 "na distribuição das cestas"]}),
+                                        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/01393989000103/compras/2025/3/"
+                                               "arquivos/1", "sha256": "d" * 64})
+    _compra(b, "01234567000100-1-000011/2025", "2025-10", "Pregão - Eletrônico", SMS,
+            "Contratação de serviços de manutenção predial", 700000.0, "Lei 14.133/2021, Art. 28, I")
+    b.inserir("pncp_compras_arquivos", {"compra_id": "01234567000100-1-000011/2025", "sequencial_documento": 1,
+                                        "tipo": "Termo de Referência", "situacao": "lido", "temas": "engenharia_especial",
+                                        "trechos": json.dumps({"engenharia_especial": ["trata-se de serviço especial "
+                                                                                       "de engenharia"]}),
+                                        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/01234567000100/compras/2025/11/"
+                                               "arquivos/1", "sha256": "e" * 64})
+    b.con.commit()
+    r = L.conferir(b.con, mapa=carregar_mapa(), desde=2024)
+    i = _tipo(r, "inexigivel_com_concorrencia")[0]
+    assert i.dados["justificativa"] == ["exclusividade"] and "alegam exclusividade do fornecedor" in i.descricao
+    assert "detém a exclusividade" in i.descricao
+    p = {a.chave: a for a in _tipo(r, "pregao_obra")}
+    assert "01234567000100-1-000011/2025" in p and p["01234567000100-1-000011/2025"].dados["pelo_termo"]
+    assert "serviço especial de engenharia" in p["01234567000100-1-000011/2025"].descricao
+    # sem documento que alegue, a ficha diz que nenhum dos lidos traz a justificativa
+    assert L._justificativa({"lidos": 2, "temas": {"obra": "x"}})[0].startswith("; nenhum dos 2 documento(s)")

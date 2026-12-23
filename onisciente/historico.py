@@ -2243,8 +2243,15 @@ def _motor_execucao(ctx, alvo) -> None:
     portal = goiania_transweb.carregar_portal(alvo.portal_despesa)
     goiania_transweb.motor(ctx, portal)
     # A ordem de pagamento como ato próprio (requisito 132): o popup de pagamento dos empenhos pagos, no
-    # tempo que sobra ao motor, os das maiores saídas de cada função primeiro.
-    goiania_transweb.motor_ordens(ctx, portal)
+    # tempo que sobra ao motor, os das maiores saídas de cada função primeiro. 23/12/2026: na rodada em janela o
+    # banco do motor é temporário (só os dois últimos meses, nenhuma ordem lida); a fila sai do banco principal,
+    # senão o motor relê todo dia os mesmos popups e o banco nunca passa das ordens de uma rodada (461).
+    caminho = getattr(ctx.banco, "caminho", None)
+    principal = (BANCO if isinstance(caminho, Path) and Path(BANCO).exists()
+                 and caminho.resolve() != Path(BANCO).resolve() else None)
+    goiania_transweb.motor_ordens(ctx, portal, principal=principal)
+
+
 PARALELO = 6           # leituras simultâneas nas vias de detalhe (só onde o motor antecipa)
 
 

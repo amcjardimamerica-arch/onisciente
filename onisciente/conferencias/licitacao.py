@@ -827,11 +827,62 @@ def _despesa(empenhos: list[Empenho], pub: Publicados, regra: Regra, elementos_f
             total, 0.0, ano=ano, **b))
 
 
+JUSTIFICATIVAS_DA_DIRETA = {"exclusividade": "exclusividade do fornecedor",
+                             "notoria_especializacao": "notória especialização",
+                             "inviabilidade": "inviabilidade de competição"}
+
+
+def documentos_por_tema(con) -> dict[str, dict]:
+    """Os documentos lidos de cada contratação no PNCP (motor ``pncp_compras_arquivos``): quantos foram lidos e, por
+    tema (exclusividade, notória especialização, inviabilidade de competição, engenharia comum ou especial, obra), o
+    primeiro trecho que a fonte publicou, como está no documento. Requisitos 255 e 260 (23/12/2026)."""
+    import json
+    saida: dict[str, dict] = {}
+    if not _tabela(con, "pncp_compras_arquivos"):
+        return saida
+    for cid, situacao, temas, trechos, url, sha in con.execute(
+            "select compra_id, situacao, temas, trechos, url, sha256 from pncp_compras_arquivos "
+            "where situacao = 'lido' order by compra_id, sequencial_documento"):
+        d = saida.setdefault(cid, {"lidos": 0, "temas": {}, "provas": []})
+        d["lidos"] += 1
+        if url and sha:
+            d["provas"].append({"url": url, "sha256": sha, "fonte": "PNCP"})
+        try:
+            por_tema = json.loads(trechos) if trechos else {}
+        except ValueError:
+            por_tema = {}
+        for tema in [x for x in (temas or "").split(",") if x]:
+            if tema not in d["temas"]:
+                lista = por_tema.get(tema) or [""]
+                d["temas"][tema] = " ".join(str(lista[0]).split())
+    return saida
+
+
+def _justificativa(doc: dict | None) -> tuple[str, dict]:
+    """O que os documentos da inexigibilidade dizem sobre a falta de competição: a justificativa declarada (com o
+    trecho da fonte) ou a falta dela entre os documentos lidos."""
+    if not doc or not doc.get("lidos"):
+        return "; os documentos da contratação no PNCP não foram lidos", {"documentos_lidos": 0}
+    alegadas = [t for t in JUSTIFICATIVAS_DA_DIRETA if t in doc["temas"]]
+    if not alegadas:
+        return (f"; nenhum dos {doc['lidos']} documento(s) lidos da contratação no PNCP traz carta de exclusividade, "
+                f"notória especialização ou inviabilidade de competição",
+                {"documentos_lidos": doc["lidos"], "justificativa": []})
+    t = alegadas[0]
+    return (f"; os documentos da contratação no PNCP alegam {', '.join(JUSTIFICATIVAS_DA_DIRETA[x] for x in alegadas)}"
+            f" (\"{_trecho(doc['temas'][t], 220)}\"), o que precisa ser confrontado com as licitações do mesmo ramo",
+            {"documentos_lidos": doc["lidos"], "justificativa": alegadas})
+
+
 def _pncp(compras: list[Compra], contratos: list[dict], itens: dict, coletas: dict, desde: int,
-          out: Licitacao, prazos: tuple[int, int] = (PRAZO_LICITACAO, PRAZO_DIRETA)) -> None:
+          out: Licitacao, prazos: tuple[int, int] = (PRAZO_LICITACAO, PRAZO_DIRETA),
+          documentos: dict[str, dict] | None = None) -> None:
     """As conferências da contratação no PNCP: amparo, calamidade, deserta, inexigibilidade, pregão para obra e
-    o prazo de publicação do contrato."""
+    o prazo de publicação do contrato. ``documentos`` são os documentos lidos de cada contratação
+    (``documentos_por_tema``): a inexigibilidade leva a justificativa que eles declaram e o pregão cujo termo de
+    referência declara serviço especial de engenharia vira alerta de concorrência obrigatória."""
     from .compras import ramo
+    documentos = documentos or {}
     no_escopo = [c for c in compras if c.ano >= desde]
     cob = out.cobertura
     cob["contratacoes_no_escopo"] = len(no_escopo)
@@ -901,18 +952,31 @@ def _pncp(compras: list[Compra], contratos: list[dict], itens: dict, coletas: di
                 r = None
             if r and r not in RAMOS_SEM_COMPETICAO and competitivas.get(r):
                 vence = sorted(f for f in fornecedores.get(c.id, set()) if r in vencedores.get(_raiz(f), set()))
+                nota, sobre_docs = _justificativa(documentos.get(c.id))
                 out.achados.append(_achado(
                     "inexigivel_com_concorrencia", c.orgao_cnpj, c.orgao, c.id, c.mes,
                     f"inexigibilidade {c.id} ({_trecho(c.objeto, 140)}), de {_moeda(c.valor)}, pelo amparo "
                     f"\"{' '.join(c.amparo.split())}\", para {r}, que o Município comprou em {len(competitivas[r])} "
                     f"licitação(ões) no PNCP"
-                    + (f"; o próprio fornecedor ({', '.join(vence)}) venceu licitação desse ramo" if vence else ""),
-                    c.valor, ramo=r, licitacoes=sorted(competitivas[r])[:10], fornecedor_competiu=vence, **comum))
+                    + (f"; o próprio fornecedor ({', '.join(vence)}) venceu licitação desse ramo" if vence else "")
+                    + nota,
+                    c.valor, ramo=r, licitacoes=sorted(competitivas[r])[:10], fornecedor_competiu=vence,
+                    **sobre_docs, **comum))
         if c.modalidade == PREGAO and _OBRA.search(obj) and not _COMPRA_DE_BEM.search(obj):
             out.achados.append(_achado(
                 "pregao_obra", c.orgao_cnpj, c.orgao, c.id, c.mes,
                 f"pregão {c.id} para \"{_trecho(c.objeto, 160)}\", de {_moeda(c.valor)}: o objeto descreve obra, para a "
                 f"qual o pregão não cabe", c.valor, **comum))
+        elif c.modalidade == PREGAO and "engenharia_especial" in (documentos.get(c.id) or {}).get("temas", {}):
+            # Lei 14.133/2021, art. 29, parágrafo único: o pregão não cabe para serviço especial de engenharia, que
+            # pede concorrência; quem diz que o serviço é especial é o próprio termo de referência (requisito 260).
+            doc = documentos[c.id]
+            out.achados.append(_achado(
+                "pregao_obra", c.orgao_cnpj, c.orgao, c.id, c.mes,
+                f"pregão {c.id} para \"{_trecho(c.objeto, 160)}\", de {_moeda(c.valor)}: o termo de referência no PNCP "
+                f"declara serviço especial de engenharia (\"{_trecho(doc['temas']['engenharia_especial'], 200)}\"), "
+                f"para o qual a lei pede concorrência", c.valor, pelo_termo=True,
+                **{**comum, "custodia": prova + doc.get("provas", [])[:3]}))
     _publicacao(compras, contratos, coletas, desde, out, prazos)
 
 
@@ -1086,7 +1150,9 @@ def conferir(con, *, mapa: MapaLegal, desde: int | None = None) -> Licitacao:
     out.quadro_pncp = quadro_pncp(compras, contratos, desde)
     out.quadro_portal = quadro_portal(empenhos, publicados)
     out.quadro_amparos = quadro_amparos(compras, desde)
-    _pncp(compras, contratos, itens, coletas, desde, out, prazos_do_mapa(mapa))
+    documentos = documentos_por_tema(con)
+    out.cobertura["compras_com_documento_lido"] = len(documentos)
+    _pncp(compras, contratos, itens, coletas, desde, out, prazos_do_mapa(mapa), documentos)
     _despesa(empenhos, publicados, regra, fora, _naturezas(con), out)
     _documentos_da_compra(con, compras, contratos, desde, out)
     out.achados = [a for a in out.achados if a.mes[:4].isdigit() and int(a.mes[:4]) >= desde]

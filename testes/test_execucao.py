@@ -2145,3 +2145,31 @@ def test_despesa_de_pessoal_tem_vinculo_na_folha_publicada_do_mes():
     assert Estacao.VINCULO in X.percursos(evs("33911300", 10), ctx)[0].acesas()
     assert Estacao.VINCULO not in X.percursos(evs("31901100", 11), ctx)[0].acesas()      # sem a folha de novembro
     assert Estacao.VINCULO not in X.percursos(evs("33903900", 10), ctx)[0].acesas()      # custeio pede contrato
+
+
+def test_fila_das_ordens_na_janela_vem_do_banco_principal(tmp_path):
+    """Verificação de 23/12/2026 (requisito 132): na rodada em janela o banco do motor é temporário, sem as ordens
+    já lidas, e o motor relia todo dia os mesmos popups (o banco ficou em 461 ordens). A fila vem do banco principal:
+    o empenho cuja ordem já está lá sai, e o que o banco da janela já leu nesta rodada também."""
+    import sqlite3
+    principal = tmp_path / "principal.db"
+    con = sqlite3.connect(principal)
+    G.criar_tabelas(con)
+
+    def ev(c, tipo, emp, ordem, valor, consulta="despesas_favorecido"):
+        c.execute("insert into despesa_eventos (tipo, empenho, ordem, data, orgao, credor, documento, valor, elemento,"
+                  " consulta) values (?,?,?,?,?,?,?,?,?,?)",
+                  (tipo, emp, ordem, "2025-03-10", "SAUDE", "EMPRESA", "11111111000111", valor, "339039", consulta))
+    ev(con, "pagamento", "E1", "E1-0001", 1000.0)
+    ev(con, "ordem_pagamento", "E1", "E1-0001", 1000.0, "despesas_favorecido:ordens")
+    ev(con, "pagamento", "E2", "E2-0001", 900.0)
+    ev(con, "pagamento", "E3", "E3-0001", 800.0)
+    con.commit()
+    con.close()
+    principal.chmod(0o444)                  # o principal é aberto só para leitura
+    janela = sqlite3.connect(":memory:")
+    G.criar_tabelas(janela)
+    assert G.fila_das_ordens(janela, "despesas_favorecido") == []          # a janela sozinha não tem pagamento
+    assert [d["empenho"] for d in G.fila_das_ordens(janela, "despesas_favorecido", principal)] == ["E2", "E3"]
+    ev(janela, "ordem_pagamento", "E2", "E2-0001", 900.0, "despesas_favorecido:ordens")
+    assert [d["empenho"] for d in G.fila_das_ordens(janela, "despesas_favorecido", principal)] == ["E3"]

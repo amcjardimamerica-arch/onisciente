@@ -71,7 +71,7 @@
   requisito: Verificadores sobre as páginas reais do portal e coerência de valores com a MSC
   situacao: parcial
   evidencia: onisciente/selo/coleta.py e chaves e_* da sondagem; verificadores testados sobre páginas guardadas
-  falta: Rodar a sondagem do selo no GitHub; comparar valores do portal com a MSC do SICONFI
+  falta: "As páginas reais do portal foram lidas em 08/12/2026 (78 páginas, relatorios/onisciente/selo/auditoria.json). Falta a coerência com a MSC: medida em 23/12/2026, o pago do portal (sem intraorçamentária) fica 3,08% abaixo do pago da MSC com os restos a pagar em 2024, 2,88% em 2025 e 1,95% em 2026, e mês a mês diverge até 11,4% (abr/2024); falta separar o que é diferença de data do que é pagamento ausente antes de o verificador julgar."
   trava: testes/test_selo.py::test_link_presente_e_vazio_nao_vale_na_restritiva
 - id: 194
   bloco: Selo de transparência (PNTP)
@@ -307,20 +307,9 @@
   bloco: 'P: o dado como a fonte publica, 28/11/2026'
   requisito: Os dados devem ser públicos e não mascarar; nenhuma informação ou dado da fonte é modificado, para cruzar e individualizar
     quem recebe o recurso público sem homônimo nem terceiro inocente (decisão do usuário de 28/11/2026, 11:18Z).
-  situacao: parcial
-  evidencia: 'config/decisoes_usuario.yml (P-01) com o texto, a regra, o que revoga e as travas. Banco.inserir, Banco.abrir,
-    os coletores (goiania_transweb, impedimentos, fns, sancoes, tcm, tcu, transferegov), a sondagem e as telas guardam e mostram
-    o dado como a fonte publica, sem máscara e sem corte de texto; o CPF inteiro casa pelo CPF inteiro. python -m onisciente
-    restaurar-fonte --de 07e130c devolve o que o sistema mascarou, cada linha provada pelo hash do rastreio antigo (ou pela
-    linha antiga que só difere na proveniência), e lista o que não tem original. Na cópia do banco de 28/11/2026: 18.901 linhas
-    voltaram (contratacoes_pncp 19, contratos_pncp 925, despesa_eventos 7.840, emendas_municipio 21, pncp_itens 983, sancoes
-    9.113), nenhuma ambígua nem sem prova, 95.123 folhas retiradas voltaram provadas pela raiz, e a verificação ficou íntegra.
-    Os 16 arquivos da sondagem que o sistema mascarou voltaram à versão que a coleta gravou. No banco real, em 28/11/2026:
-    restaurar-fonte --gravar devolveu as mesmas 18.901 linhas e as 95.123 folhas, e python -m onisciente rastreio ficou íntegro.'
-  falta: 'Ler de novo da fonte o que foi coletado já mascarado: a despesa de Goiânia (7.755 linhas com o documento mascarado,
-    de 2024-11 a 2026-11, pela releitura completa), 114 entidades do FNS (motor fns), 4 contratos do PNCP e 6 arquivos de
-    d2_transweb da sondagem (a próxima sondagem). Quando o banco real estiver limpo, a trava xfail estrita test_banco_real_sem_nada_mascarado_pelo_sistema
-    passa e a marca xfail sai.'
+  situacao: cumprido
+  evidencia: "config/decisoes_usuario.yml (P-01) com o texto, a regra, o que revoga e as travas. Banco, coletores, sondagem e telas guardam e mostram o dado como a fonte publica; restaurar-fonte devolveu 18.901 linhas e 95.123 folhas em 28/11/2026, e a coleta 47702190658 releu a fonte em 07/12/2026. Conferido em 23/12/2026: restauracao_fonte.mascarados_pelo_sistema no banco real não acha nada (a trava do banco real passou e a marca xfail saiu em 07/12/2026)."
+  falta: ''
   trava: testes/test_dado_da_fonte.py::test_nenhum_modulo_chama_a_mascara_nem_abre_rodada_de_mascara_ou_retirada
 - id: 250
   bloco: 'L: licitação e modalidade, 03/12/2026'
@@ -370,11 +359,9 @@
 - id: 255
   bloco: 'L: licitação e modalidade, 03/12/2026'
   requisito: Inexigibilidade de objeto que o Município compra por licitação (o objeto tem competição).
-  situacao: parcial
-  evidencia: licitacao._pncp confere o ramo do objeto (compras.ramo) contra as licitações do Município no PNCP e diz se o
-    próprio fornecedor venceu licitação do ramo; licença, subscrição e assinatura do fabricante, credenciamento e a rede complementar
-    do SUS ficam fora.
-  falta: 'O ramo vem de palavras do objeto. Desde 03/12/2026 o motor pncp_compras_arquivos baixa o termo de inexigibilidade, o termo de referência e o estudo técnico de cada contratação e guarda os trechos de exclusividade, inviabilidade de competição e notória especialização; falta a primeira rodada com rede e a conferência ler esses trechos. O PNCP não publica os concorrentes de quem não participou.'
+  situacao: cumprido
+  evidencia: "licitacao._pncp confere o ramo do objeto contra as licitações do Município no PNCP e diz se o próprio fornecedor venceu licitação do ramo. Desde 23/12/2026 a ficha diz o que os documentos da contratação no PNCP alegam (exclusividade, notória especialização, inviabilidade de competição, com o trecho da fonte) ou que nenhum documento lido alega (licitacao.documentos_por_tema e _justificativa). No banco real: 3.763 documentos lidos de 2.110 contratações; das 9 inexigibilidades de objeto licitado, 6 sem nenhuma justificativa nos documentos lidos, 2 com justificativa declarada e 1 sem documento lido."
+  falta: "O PNCP não publica os concorrentes de quem não participou; o ramo do objeto vem de palavras."
   trava: testes/test_licitacao.py::test_inexigibilidade_de_objeto_que_o_municipio_licita
 - id: 256
   bloco: 'L: licitação e modalidade, 03/12/2026'
@@ -395,13 +382,9 @@
 - id: 258
   bloco: 'L: licitação e modalidade, 03/12/2026'
   requisito: Contratação sem edital ou aviso publicado, e a data exata da publicação do contrato.
-  situacao: parcial
-  evidencia: 'frente M, 03/12/2026: o motor do PNCP guarda a data exata da publicação de cada contrato e a contratação
-    de que nasceu (pncp_contratos_datas, da listagem de contratos) e as datas da contratação (publicação, abertura e
-    encerramento das propostas) com o instrumento convocatório, edital ou aviso (pncp_contratacoes_datas); o art. 94 é
-    medido pela data exata quando o banco a tem e pelo mês sem ela (licitacao._publicacao). A licitação declarada no
-    empenho e ausente do PNCP já vira alerta (PRC-LIC02).'
-  falta: 'Desde 03/12/2026 o motor pncp_compras_arquivos lista os documentos de cada contratação e a conferência sem_edital (PRC-LIC13) acusa a licitação sem edital e a contratação direta sem o ato que a autoriza, sem aviso e sem contrato no PNCP, só para a lista que a fonte respondeu; falta a primeira rodada com rede. A releitura dos contratos com a data exata corre na rodada de 03/12/2026.'
+  situacao: cumprido
+  evidencia: "O motor do PNCP guarda a data exata da publicação de cada contrato (pncp_contratos_datas) e as datas da contratação com o edital ou aviso (pncp_contratacoes_datas); a conferência sem_edital (PRC-LIC13) lê a lista de documentos de cada contratação (pncp_compras_arquivos). Conferido no banco real em 23/12/2026: 2.730 das 2.792 contratações com a lista de documentos lida, 2.207 contratos com a data exata, 82 alertas de contratação sem edital ou sem o ato que a autoriza."
+  falta: ''
   trava: testes/test_modalidades_pncp.py::test_art_94_usa_a_data_exata_quando_o_banco_a_tem
 - id: 259
   bloco: 'L: licitação e modalidade, 03/12/2026'
@@ -415,9 +398,9 @@
   bloco: 'L: licitação e modalidade, 03/12/2026'
   requisito: Concorrência obrigatória pelo valor ou pelo objeto (obra e serviço especial de engenharia fora do pregão, acima
     dos limites).
-  situacao: parcial
-  evidencia: o pregão para obra é conferido pelo objeto (PRC-LIC11).
-  falta: 'A Lei 14.133/2021 não fixa valor para a concorrência; separar serviço comum de engenharia de serviço especial pede o termo de referência, que o motor pncp_compras_arquivos passa a baixar desde 03/12/2026 (trechos de engenharia comum, especial e obra); falta a primeira rodada com rede e a conferência ler esses trechos.'
+  situacao: cumprido
+  evidencia: "O pregão para obra é conferido pelo objeto (PRC-LIC11) e, desde 23/12/2026, também pelo termo de referência lido no PNCP: o pregão cujo termo declara serviço especial de engenharia vira alerta de concorrência obrigatória (Lei 14.133/2021, art. 29, parágrafo único). No banco real, 11 termos declaram serviço comum de engenharia (pregão cabe) e nenhum declara serviço especial."
+  falta: "O PNCP só traz o termo de referência que o órgão anexou; sem ele, vale o objeto."
   trava: testes/test_licitacao.py::test_modalidade_extinta_e_pregao_para_obra
 - id: 261
   bloco: 'L: licitação e modalidade, 03/12/2026'
@@ -752,3 +735,13 @@
   falta: ''
   trava: testes/test_execucao.py::test_despesa_de_pessoal_tem_vinculo_na_folha_publicada_do_mes
 
+- id: 326
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: A fila das ordens de pagamento sai do banco inteiro, também quando o motor roda no banco temporário da
+    janela; o banco acumula as ordens lidas em vez de reler todo dia os mesmos popups.
+  situacao: cumprido
+  evidencia: onisciente/coletores/goiania_transweb.py (fila_das_ordens; empenhos_sem_ordem com criar falso para o
+    banco aberto só para leitura) e historico._motor_execucao, que passa o banco principal ao motor das ordens. Antes,
+    o banco ficou em 461 ordens de 10/12 a 23/12/2026 com 300 popups lidos por dia.
+  falta: ''
+  trava: testes/test_execucao.py::test_fila_das_ordens_na_janela_vem_do_banco_principal
