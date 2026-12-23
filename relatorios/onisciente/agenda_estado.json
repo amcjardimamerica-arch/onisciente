@@ -210,8 +210,8 @@
    "ultimo_sucesso": "2026-12-22T19:42:10+00:00"
   },
   "precos": {
-   "ultima_tentativa": "2026-12-16T21:05:08+00:00",
-   "inicio": "2026-12-16T20:41:04+00:00",
+   "ultima_tentativa": "2026-12-23T18:59:16+00:00",
+   "inicio": "2026-12-23T18:33:04+00:00",
    "ok": true,
    "erro": null,
    "resumo": {
@@ -225,7 +225,7 @@
       ],
       "modo": "continuar",
       "janela": "2026-12 a 2026-12",
-      "precos_reabertos": 518,
+      "precos_reabertos": 529,
       "intervalo_do_banco": "2024-01 a 2026-12",
       "quebrados": {}
      },
@@ -237,12 +237,12 @@
       ],
       "modo": "janela",
       "janela": "2026-10 a 2026-12",
-      "rastreio": "63684c005814f38e9de69f01c7f34b84c498ce44f2cf4f381d7590578cd396d9",
+      "rastreio": "19a4af6c3102096cf5c4e41cafdf6686659a802e46617c808081902fd8cd91c8",
       "quebrados": {}
      }
     ]
    },
-   "ultimo_sucesso": "2026-12-16T21:05:08+00:00"
+   "ultimo_sucesso": "2026-12-23T18:59:16+00:00"
   }
  }
 }
