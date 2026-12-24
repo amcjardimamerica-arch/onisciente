@@ -96,8 +96,16 @@ jobs:
           [ ! -d dados/onisciente/folha ] || git add -A dados/onisciente/folha
           git diff --staged --quiet && exit 0
           git commit -m "Onisciente: parecer $(date -u +%F)"
+          # Se o main mudou as páginas geradas durante a rodada (outro PR juntado, o painel publicado), o rebase
+          # fica com a versão desta rodada nos trechos em conflito (-X theirs) e o painel é refeito logo depois;
+          # um rebase que ainda falhe é desfeito antes da tentativa seguinte (24/12/2026: a rodada das filas das
+          # 14h23 perdeu o banco porque o rebase parou no conflito e as tentativas seguintes não podiam puxar).
           for n in 1 2 3; do
-            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            if git pull --rebase -X theirs origin "$GITHUB_REF_NAME"; then
+              git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            else
+              git rebase --abort || true
+            fi
             sleep $((n * 10))
           done
           exit 1
