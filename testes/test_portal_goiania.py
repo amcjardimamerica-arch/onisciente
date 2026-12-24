@@ -139,3 +139,55 @@ def test_alertas_saem_das_proprias_listas():
     conc = a["Obra dada como concluída com execução parcial"]["l"]
     assert all(l[1] != "99%" for l in conc) and any(l[1] == "66,40%" for l in conc)
     assert a["Obra em execução com o prazo vencido"]["n"] == sum(1 for _ in a["Obra em execução com o prazo vencido"]["l"])
+
+
+# --- A revisão geral medida na folha (requisito 110) -------------------------------------------------------------------
+
+
+def _folha(linhas):
+    import sqlite3
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE folha_servidores (competencia TEXT, orgao_id TEXT, matricula TEXT, cargo TEXT, tipo_admissao TEXT,"
+                " carga_horaria TEXT, folha TEXT, salario REAL)")
+    con.executemany("INSERT INTO folha_servidores VALUES (?,'1',?,?,?,'180h Mensal','Folha Mensal',?)", linhas)
+    return con
+
+
+def test_revisao_geral_medida_na_folha_por_cargo():
+    from onisciente.conferencias import revisao_folha as R
+    ef, ls = "NOMEADO EFETIVO", []
+    for i in range(6):
+        ls += [("2026-04", f"a{i}", "ASSISTENTE", ef, 1000.0), ("2026-08", f"a{i}", "ASSISTENTE", ef, 1042.6),
+               ("2026-04", f"b{i}", "AGENTE DE SAUDE", ef, 3000.0), ("2026-08", f"b{i}", "AGENTE DE SAUDE", ef, 3000.0),
+               ("2026-04", f"c{i}", "APOIO", ef, 1621.0), ("2026-08", f"c{i}", "APOIO", ef, 1604.53)]
+    ls += [("2026-04", "z", "ASSISTENTE", "COMISSIONADO", 1.0), ("2026-08", "z", "ASSISTENTE", "COMISSIONADO", 9.0)]
+    (m,) = R.medir(_folha(ls), {2026: {"indice": 4.26, "lei": "Lei 11.668/2026", "pago_desde": "2026-07-01"}})
+    assert (m["mes_antes"], m["mes_depois"]) == ("2026-04", "2026-08")
+    assert m["total"] == {"n": 18, "indice": 6, "acima": 0, "abaixo": 0, "igual": 6, "caiu": 6}
+    assert m["quedas"] == [{"cargo": "APOIO", "antes": 1621.0, "depois": 1604.53, "n": 6}]
+    s = {c["cargo"]: R.situacao(c, 4.26) for c in m["cargos"]}
+    assert s["ASSISTENTE"] == "indice" and s["AGENTE DE SAUDE"] == "parado"
+
+
+def test_folha_real_confirma_a_tabela_publicada_e_o_indice_de_cada_lei():
+    import sqlite3
+    from onisciente.conferencias import revisao_folha as R
+    from onisciente.legal.mapa import carregar
+    con = sqlite3.connect(":memory:")
+    pasta = RAIZ / "dados" / "onisciente" / "folha"
+    meses = ("2024-04", "2024-10", "2025-04", "2025-08", "2025-09", "2025-10", "2026-04", "2026-08")
+    if not all((pasta / f"folha_servidores_{m}.jsonl.gz").exists() for m in meses):
+        pytest.skip("folha por servidor fora desta cópia do repositório")
+    for m in meses:
+        ls = P.ler_jsonl(pasta / f"folha_servidores_{m}.jsonl.gz")
+        cols = ls[0]["colunas"]
+        if m == meses[0]:
+            con.execute(f"CREATE TABLE folha_servidores ({','.join(cols)})")
+        con.executemany(f"INSERT INTO folha_servidores VALUES ({','.join('?' * len(cols))})", ls[1:])
+    ms = {m["ano"]: m for m in R.medir(con, carregar().regra("REVISAO-GERAL-ANUAL").get("revisoes"))}
+    assert sorted(ms) == [2024, 2025, 2026]
+    for ano, m in ms.items():
+        assert m["total"]["indice"] > 7000, ano                      # o índice da lei é a variação de milhares de efetivos
+    ps = {p["mes"]: p for p in R.prova_da_tabela(con)}
+    assert ps["2025-08"]["iguais"] < 1000 < 10000 < ps["2025-09"]["iguais"]   # a tabela transcrita é a de setembro de 2025
+    assert any(q["antes"] == 1621.0 and q["depois"] == 1604.53 for q in ms[2026]["quedas"])

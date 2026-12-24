@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+import sqlite3
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, timedelta
@@ -879,7 +880,33 @@ def pessoal(ctx: Contexto) -> dict:
               for m, d in sorted(folha.items())}
     return {"serie": serie, "limite": regra.valor if regra else 54.0,
             "alerta": regra.get("alerta") if regra else None, "prudencial": regra.get("prudencial") if regra else None,
-            "norma": regra.norma if regra else "", "mensal": mensal, "nomeacoes": _nomeacoes(ctx)}
+            "norma": regra.norma if regra else "", "mensal": mensal, "nomeacoes": _nomeacoes(ctx), "revisao": _revisao_na_folha(ctx)}
+
+
+def _revisao_na_folha(ctx: Contexto) -> dict | None:
+    """A revisão geral anual medida na folha, cargo por cargo (24/12/2026, requisito 110)."""
+    from ..conferencias import revisao_folha as rf
+    regra = ctx.mapa.regra("REVISAO-GERAL-ANUAL") if "REVISAO-GERAL-ANUAL" in ctx.mapa.regras else None
+    if regra is None:
+        return None
+    try:
+        anos = rf.medir(ctx.con, regra.get("revisoes") or {})
+        prova = rf.prova_da_tabela(ctx.con) if anos else []
+    except sqlite3.OperationalError:         # banco sem a folha por servidor
+        return None
+    if not anos:
+        return None
+    for a in anos:
+        for c in a["cargos"]:
+            c["s"] = rf.situacao(c, a["indice"])
+    o = ctx.originais
+    return {"anos": anos, "prova": prova, "norma": regra.norma,
+            "folha": o.externo("folha:portal", "Folha por servidor da Prefeitura de Goiânia",
+                               "https://www.goiania.go.gov.br/sing_transparencia/relacao-de-servidores/",
+                               nota="As planilhas de cada mês estão no banco, com o hash de cada arquivo."),
+            "tabela": o.externo("ptl:tela:padrao_remuneratorio", "Padrão Remuneratório da Prefeitura de Goiânia",
+                                "https://goiania.nucleogov.com.br/cidadao/transparencia/padraoremuneratorio", quando="2026-12-24",
+                                nota="Leitura de tela conferida linha a linha.")}
 
 
 def _nomeacoes(ctx: Contexto) -> dict | None:

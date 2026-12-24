@@ -30,6 +30,7 @@ from ..nucleo.indicios import Familia, emitir
 from ..nucleo.provas import Nivel
 from ..nucleo.selos import Selo, Verificacao, Via, selar
 from .banco import EDUCACAO, PREVIDENCIA, SEMAD, SOMA, Base, Linha, Parte, Quadro, moeda, pct
+from . import revisao_folha
 from .devidos import RevisaoGeral, conferir_revisao_geral
 
 # grupo: (naturezas da despesa, regra do mapa, dia do mês seguinte, rótulo)
@@ -346,6 +347,27 @@ def _meses_entre(inicio: str, fim: str) -> int:
     return (a2 - a1) * 12 + (m2 - m1)
 
 
+def _quadro_da_folha(medidas: list[dict], regra) -> Quadro:
+    """A revisão geral medida na folha: a que servidores efetivos o índice da lei chegou."""
+    q = Quadro(4, "Revisão geral anual na folha: a quem o índice chegou",
+               "O salário de cada efetivo em abril e depois do pagamento da revisão, no mesmo cargo e na mesma jornada.",
+               ["Lei", "Índice", "Comparados", "Receberam o índice", "Mais que o índice", "Menos que o índice", "Mesmo salário",
+                "Salário menor"], regra=f"REVISAO-GERAL-ANUAL: {regra.get('justificativa', '')}")
+    for m in medidas:
+        t = m["total"]
+        q.linhas.append(Linha(str(m["ano"]), [m["lei"], pct(m["indice"], 2), *(str(t[k]) for k in
+                                              ("n", "indice", "acima", "abaixo", "igual", "caiu"))],
+                              Selo.VERMELHO if m["quedas"] else Selo.AZUL))
+        fora = [c["cargo"] for c in m["cargos"] if revisao_folha.situacao(c, m["indice"]) == "parado"]
+        if fora:
+            q.notas.append(f"{m['ano']}: a maioria ficou com o mesmo salário em {', '.join(fora[:6])}. Cargo com piso nacional "
+                           "próprio tem outra data de reajuste; é indício a conferir, não acusação.")
+        for d in m["quedas"]:
+            q.notas.append(f"{m['ano']}: {d['n']} servidores em {d['cargo']} passaram de {moeda(d['antes'])} para "
+                           f"{moeda(d['depois'])} de salário do cargo; o total recebido pode ter outras parcelas.")
+    return q
+
+
 def _revisao(base: Base, parte: Parte) -> None:
     regra = base.mapa.regra("REVISAO-GERAL-ANUAL")
     revisoes = regra.get("revisoes") or {}
@@ -399,6 +421,13 @@ def _revisao(base: Base, parte: Parte) -> None:
                            + "; vale o IBGE, fonte oficial do índice.")
     if q.linhas:
         parte.quadros.append(q)
+        if base.tem("folha_servidores"):
+            # 24/12/2026: a folha por servidor responde a que cargos a revisão chegou; a tabela de cada data deixa
+            # de ser condição (o portal publica a de setembro de 2025, lida na tela).
+            medidas = revisao_folha.medir(base.con, revisoes, primeiro=escopo.primeiro_exercicio(), ate=base.mes_limite)
+            if medidas:
+                parte.quadros.append(_quadro_da_folha(medidas, regra))
+                return
         parte.ausencias.append(Ausencia(
             o_que_falta="Tabelas de vencimento de cada carreira antes e depois de cada revisão geral",
             conferencia_impedida="saber se a revisão chegou a todas as carreiras e qual a perda de quem ficou de fora",

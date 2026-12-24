@@ -154,11 +154,14 @@ def test_aposentadorias_duas_vias_e_queda(auditoria, fichas):
     assert "PES-APOSENTADORIAS-QUEDA-2025" in fichas
 
 
-def test_revisao_geral_fica_indiciaria_e_pede_as_tabelas(fichas, auditoria):
+def test_revisao_geral_fica_indiciaria_e_e_medida_na_folha(fichas, auditoria):
     for ano in (2024, 2025):
         f = fichas[f"PES-REVISAO-{ano}"]
         assert f.verificacao is Verificacao.INDICIARIO and "magistério" in f.como_esta
-    assert any("Tabelas de vencimento" in a.o_que_falta for a in auditoria.ausencias)
+    # 24/12/2026: a folha por servidor responde a quem a revisão chegou; a tabela de cada data deixou de ser pedido.
+    q = _quadro(auditoria, "Revisão geral anual na folha")
+    assert {"2024", "2025"} <= {x.rotulo for x in q.linhas} and all(int(x.valores[3]) > 5000 for x in q.linhas)
+    assert not any("Tabelas de vencimento" in a.o_que_falta for a in auditoria.ausencias)
 
 
 @pytest.mark.parametrize("regra, palavra", [

@@ -989,6 +989,23 @@
           return { v: Object.keys(pf).reduce(function (t, k) { return t + pf[k].v; }, 0), f: f };
         }) }]
       }) : vazio('Sem matriz no ano', 'A matriz do ano ainda não está no banco.'));
+    // 24/12/2026: a revisão geral anual medida na folha, cargo por cargo, porque a Prefeitura só publica uma tabela.
+    var rv = D.revisao;
+    if (rv) {
+      var ROT = { indice: ['verde', 'recebeu o índice'], outro: ['alerta', 'outro percentual'], parado: ['critica', 'sem reajuste'] };
+      h += painel('revisao', 'A revisão geral anual chegou a quem', 'O salário de cada servidor efetivo na folha de abril e na folha depois do pagamento da revisão, contra o índice da lei. Só entra quem ficou no mesmo cargo e na mesma jornada.',
+        '<p class="nota">' + origem(rv.folha, 'Folha por servidor') + ' · ' + esc(rv.norma) + (rv.prova.length === 3 ? ' · A tabela de vencimentos que a Prefeitura publica é a de setembro de 2025: ' + L.int(rv.prova[1].iguais) + ' efetivos têm naquele mês o salário igual a um valor dela, e eram ' + L.int(rv.prova[0].iguais) + ' em agosto (' + origem(rv.tabela, 'ver a tabela') + ').' : '') + '</p>' +
+        rv.anos.slice().reverse().map(function (a, i) {
+          var t = a.total, fora = a.cargos.filter(function (c) { return c.s !== 'indice'; });
+          return '<details' + (i ? '' : ' open') + '><summary><b>' + a.ano + '</b> · ' + esc(a.lei) + ' · índice de ' + L.pct(a.indice) + ', de ' + L.mes(a.mes_antes) + ' a ' + L.mes(a.mes_depois) + '</summary>' +
+            '<div class="grade gk">' + kpi('Receberam o índice exato', L.int(t.indice), 'de ' + L.int(t.n) + ' comparados') + kpi('Tiveram mais que o índice', L.int(t.acima), 'progressão, piso ou carreira própria') +
+            kpi('Tiveram menos que o índice', L.int(t.abaixo), '') + kpi('Ficaram com o mesmo salário', L.int(t.igual), 'inclui cargo com piso próprio') + '</div>' +
+            (a.quedas.length ? '<p>' + selo('critica', 'salário menor depois da revisão') + ' ' + a.quedas.map(function (q) { return '<b>' + L.int(q.n) + '</b> em ' + esc(q.cargo) + ', de ' + L.brl(q.antes) + ' para ' + L.brl(q.depois); }).join('; ') + '. É o valor do salário do cargo; o total recebido pode ter outras parcelas. Indício a conferir, não acusação.</p>' : '') +
+            '<div class="rola"><table class="t cartoes"><thead><tr><th>Cargo em que a maioria não teve o índice da lei</th><th class="num">Servidores</th><th class="num">Variação mais comum</th><th class="num">Quantos</th><th>Situação</th></tr></thead><tbody>' +
+            fora.map(function (c) { return '<tr><td data-r="Cargo">' + esc(c.cargo) + '</td><td class="num" data-r="Servidores">' + L.int(c.n) + '</td><td class="num" data-r="Variação mais comum">' + L.pct(c.moda) + '</td><td class="num" data-r="Quantos">' + L.int(c.moda_n) + '</td><td data-r="Situação">' + selo(ROT[c.moda < 0 ? 'parado' : c.s][0], c.moda < 0 ? 'salário menor' : ROT[c.s][1]) + '</td></tr>'; }).join('') +
+            '</tbody></table></div><p class="nota">Nos outros ' + (a.cargos.length - fora.length) + ' cargos com cinco servidores ou mais, a variação mais comum foi a da lei. ' + (a.excluidas.length ? 'A lei deixa de fora: ' + esc(a.excluidas.join(', ')) + '. ' : '') + 'O magistério e os agentes de saúde têm piso nacional próprio.</p></details>';
+        }).join(''));
+    }
     var nm = D.nomeacoes;
     if (nm) {
       var ms = Object.keys(nm.meses).filter(function (m) { return m <= S.c; }).sort().slice(-12), atos = {};

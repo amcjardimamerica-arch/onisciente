@@ -124,7 +124,7 @@ faltas:
   - t: Tabelas de vencimento de antes e depois de cada revisão geral
     p: >-
       O documento publicado traz só os valores de setembro de 2025, sem índice, sem data-base e sem a tabela do
-      magistério. Não dá para medir a revisão de 2024, 2025 e 2026 carreira por carreira.
+      magistério. A revisão de cada ano é medida na folha, cargo por cargo, na tela Pessoal.
   - t: Dívida ativa atual
     p: >-
       A lista publicada parou em 23/01/2025. Aqui fica o resumo, sem o nome dos devedores, porque a dívida pode ter
