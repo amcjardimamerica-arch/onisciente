@@ -1,0 +1,203 @@
+"""Os dados da aba Emendas (emendas.html): cada emenda parlamentar do ano e o caminho do dinheiro dela.
+
+Pedido do titular de 24/12/2026. As contas são de ``conferencias.emendas``; aqui elas viram as listas curtas que a
+página desenha. O dado vai inteiro, como a fonte publicou, com o hash de cada linha da fonte. O contato é o da
+entidade, do cadastro da Receita; no empresário individual o endereço e o telefone podem ser os da casa da pessoa, e
+por isso ficam fora da tela, com o aviso.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import Counter, defaultdict
+
+from ..coletores.cnpj import so_cnpj
+from ..conferencias import emendas as M
+from .base import limpa
+
+_INDIVIDUAL = re.compile(r"empres[aá]rio \(?individual|microempreendedor|pessoa f[ií]sica", re.I)
+_GRUPO_GRAVE = {"critica": 0, "alta": 1, "media": 2, "sem_dado": 3}
+
+
+def _fontes(o, r: dict) -> dict[str, str]:
+    """As fontes da aba, cada uma com o endereço e a data da leitura; devolve apelido -> chave."""
+    p, a = r["painel"], r["anexo"]
+    docs = {d.get("nome", ""): d.get("url", "") for d in a.get("documentos") or []}
+    primeira = next(iter(docs.values()), "") if docs else ""
+    port = a.get("portal_do_municipio") or {}
+    return {
+        "painel_municipal": o.externo("emd:painel", p.get("fonte") or "Painel das emendas da Prefeitura",
+                                      p.get("pagina", ""), quando=p.get("lida_em", ""),
+                                      nota=f"Painel atualizado em {_dia(p.get('atualizado_em'))}. Lido linha por linha no navegador; "
+                                           "cada linha tem o seu hash na emenda."),
+        "loa_municipal": o.externo("emd:loa", "Lei Orçamentária de 2026 de Goiânia (Lei 11.590/2026), anexo das emendas",
+                                   "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260109_000011590.html",
+                                   nota="A lista das emendas impositivas aprovadas, no texto da lei: a finalidade e o valor de cada uma."),
+        "anexo_estadual": o.externo("emd:anexo", a.get("fonte") or "Anexo das emendas estaduais", primeira or a.get("pagina", ""),
+                                    quando=a.get("lida_em", ""), nota="Só as linhas com localização Goiânia."),
+        "portal_municipio_estaduais": o.externo("emd:portal_estaduais", port.get("fonte") or "Emendas estaduais recebidas pelo Município",
+                                                port.get("pagina", ""), quando=port.get("lida_em", "")),
+        "portal_uniao": o.de_coleta("emd:uniao", "Portal da Transparência da União: emendas parlamentares (arquivo único)",
+                                    "transferegov", contem="emendas arquivo unico"),
+        "despesa": o.externo("emd:despesa", "Portal da Transparência de Goiânia: empenho, liquidação e pagamento",
+                             "https://www10.goiania.go.gov.br/transweb/Portal_Despesas.aspx",
+                             nota="Cada empenho traz o hash da resposta em que foi lido."),
+        "cadastro": o.externo("emd:cadastro", "Cadastro Nacional da Pessoa Jurídica (Receita Federal)",
+                              "https://minhareceita.org/", nota="Dados abertos do CNPJ. O CPF dos dirigentes vem com os asteriscos da própria Receita."),
+        "impedimentos": o.externo("emd:impedimentos", "Cadastros de impedidos: CEIS, CNEP e CEPIM (CGU) e inidôneos (TCU)",
+                                  "https://portaldatransparencia.gov.br/sancoes"),
+    }
+
+
+def _dia(iso) -> str:
+    m = re.match(r"(\d{4})-(\d\d)-(\d\d)(?:T(\d\d):(\d\d))?", str(iso or ""))
+    if not m:
+        return "data não informada"
+    return f"{m[3]}/{m[2]}/{m[1]}" + (f", {m[4]}h{m[5]}" if m[4] else "")
+
+
+def _entidade(c: str, cad: dict | None, imp: list[dict], nome: str) -> dict:
+    d: dict = {"n": limpa(nome)}
+    if imp:
+        d["im"] = [[i["cadastro"], i["inicio"], i["fim"], limpa(i["orgao"]), limpa(i["tipo"]), 1 if i["mesmo"] else 0]
+                   for i in imp]
+    if not cad:
+        return d
+    d |= {"r": limpa(cad.get("razao")), "f": limpa(cad.get("nome_fantasia")), "s": cad.get("situacao") or "",
+          "ds": cad.get("data_situacao") or "", "ab": cad.get("data_abertura") or "", "na": limpa(cad.get("natureza")),
+          "cn": str(cad.get("cnae_principal") or ""), "mu": limpa(cad.get("municipio")), "uf": cad.get("uf") or "",
+          "q": [[limpa(q[0]), limpa(q[1]), q[2], q[3]] for q in cad.get("qsa") or []],
+          "em": (cad.get("email") or "").strip().lower(), "lido": str(cad.get("consultado_em") or cad.get("data_base") or "")[:10]}
+    if cad.get("sha256"):
+        d["h"] = cad["sha256"]
+    if _INDIVIDUAL.search(d["na"]):
+        d["ind"] = 1
+        d["em"] = ""
+    else:
+        d["en"], d["te"] = limpa(cad.get("endereco")), str(cad.get("telefone") or "").strip()
+    return {k: v for k, v in d.items() if v not in ("", None, [])}
+
+
+def dados(ctx) -> dict:
+    r = M.conferir(ctx.con)
+    ems, emps = r["emendas"], r["empenhos"]
+    f = _fontes(ctx.originais, r)
+    lista, usados = [], set()
+    nomes: dict[str, str] = {}
+    for e in ems:
+        for fv in e.favorecidos:
+            if fv["cnpj"]:
+                nomes.setdefault(fv["cnpj"], fv["nome"])
+        for n, _v in e.empenhos:
+            c = so_cnpj(emps[n].documento)
+            if len(c) == 14:
+                nomes.setdefault(c, emps[n].credor)
+        if e.cnpj:
+            nomes.setdefault(e.cnpj, e.entidade)
+        lista.append(_linha(e, emps, f))
+        usados |= {n for n, _v in e.empenhos}
+    lista.sort(key=lambda x: (-(x.get("a") == M.EXERCICIO), -(x.get("v") or x.get("re") or x.get("ep") or 0), x["i"]))
+    entidades = {c: _entidade(c, r["cadastros"].get(c), r["impedimentos"].get(c) or [], n) for c, n in sorted(nomes.items())}
+    sem_lig = [n for n in r["federais_sem_numero"]]
+    empenhos = {n: [e.data, limpa(e.orgao), limpa(e.credor), e.documento, e.valor, round(e.anulado, 2), round(e.liquidado, 2),
+                    round(e.pago, 2), e.ultimo_pagamento, e.fonte, e.elemento, limpa(e.historico), e.sha256]
+                for n, e in emps.items() if n in usados or n in sem_lig}
+    resumo = {s: _resumo([e for e in ems if e.esfera == s and e.ano == M.EXERCICIO], r) for s in M.ESFERAS}
+    antes = [e for e in ems if e.ano != M.EXERCICIO]
+    alertas = Counter(a for e in ems if e.ano == M.EXERCICIO for a in e.alertas)
+    an = r["anexo"]
+    return {
+        "ano": M.EXERCICIO, "fontes": [{"fonte": k} for k in f.values()], "chaves": f,
+        "resumo": resumo,
+        "antes": {"n": len(antes), "recebido": round(sum(e.recebido or 0 for e in antes), 2),
+                  "empenhado": round(sum(v for e in antes for _n, v in e.empenhos), 2)},
+        "emendas": lista, "empenhos": empenhos, "entidades": entidades, "sem_ligacao": sem_lig,
+        "alertas": [{"id": k, "g": g, "t": t, "d": d, "n": alertas.get(k, 0)}
+                    for k, (g, t, d) in sorted(M.ALERTAS.items(), key=lambda kv: (_GRUPO_GRAVE[kv[1][0]], -alertas.get(kv[0], 0)))],
+        "atualizado": {"painel": _dia(r["painel"].get("atualizado_em")), "estado": _dia(an.get("lida_em"))},
+        "faltas": _faltas(r, resumo),
+    }
+
+
+def _linha(e: M.Emenda, emps: dict, f: dict[str, str]) -> dict:
+    ep = round(sum(v for _n, v in e.empenhos) - sum(emps[n].anulado for n, _v in e.empenhos), 2)
+
+    def parte(campo: str) -> float:
+        """A liquidação e o pagamento de um empenho repartido entram na proporção da parte desta emenda."""
+        return round(sum(getattr(emps[n], campo) * (v / emps[n].valor if emps[n].valor else 0) for n, v in e.empenhos), 2)
+    recebeu: dict[tuple[str, str], list] = {}
+    for x in e.favorecidos:
+        k = (x["tipo"], x["cnpj"] or x["nome"], x.get("ref", ""))
+        if k in recebeu:
+            recebeu[k][3] = round(recebeu[k][3] + x["v"], 2)
+            if x.get("mes"):
+                recebeu[k][4] = max(recebeu[k][4], x["mes"])
+        else:
+            recebeu[k] = [x["tipo"], x["cnpj"], limpa(x["nome"]), round(x["v"], 2), x.get("mes", "") or x.get("ref", ""),
+                          limpa(x.get("objeto")), limpa(x.get("situacao"))]
+    d = {"i": e.id, "e": e.esfera[0], "a": e.ano, "n": e.numero, "au": limpa(e.autor), "en": limpa(e.entidade), "c": e.cnpj,
+         "cc": e.como_cnpj, "fi": limpa(e.finalidade), "ar": limpa(e.area), "si": limpa(e.situacao), "pr": e.processo,
+         "v": e.valor, "vl": e.valor_loa if "valor_diverge" in e.alertas else None, "pp": e.pago_painel, "re": e.recebido,
+         "ti": limpa(e.tipo), "rc": e.recorte, "o": f[e.origem], "h": e.sha256,
+         "em": [[n, round(v, 2)] for n, v in sorted(e.empenhos, key=lambda x: emps[x[0]].data)],
+         "fv": sorted(recebeu.values(), key=lambda x: (x[0], -x[3])), "al": e.alertas, "no": [limpa(x) for x in e.notas]}
+    if e.empenhos:
+        d |= {"ep": ep, "lq": parte("liquidado"), "pg": parte("pago")}
+    return {k: v for k, v in d.items() if v not in ("", None, [])}
+
+
+def _resumo(ems: list, r: dict) -> dict:
+    emps, cad = r["empenhos"], r["cadastros"]
+    nums = {n for e in ems for n, _v in e.empenhos}
+    contato = [e for e in ems if (c := cad.get(e.cnpj)) and (c.get("telefone") or c.get("email") or c.get("endereco"))]
+    return {"n": len(ems), "valor": round(sum(e.valor or 0 for e in ems), 2),
+            "sem_valor": sum(e.valor is None for e in ems),
+            "empenhado": round(sum(emps[n].liquido for n in nums), 2),
+            "liquidado": round(sum(emps[n].liquidado for n in nums), 2), "pago": round(sum(emps[n].pago for n in nums), 2),
+            "recebido": round(sum(e.recebido or 0 for e in ems), 2),
+            "com_empenho": sum(bool(e.empenhos) for e in ems), "com_entidade": sum(bool(e.entidade) for e in ems),
+            "com_cnpj": sum(bool(e.cnpj) for e in ems), "com_cadastro": sum(e.cnpj in cad for e in ems),
+            "com_contato": len(contato), "com_alerta": sum(any(M.ALERTAS[a][0] != "sem_dado" for a in e.alertas) for e in ems)}
+
+
+def _faltas(r: dict, resumo: dict) -> list[dict]:
+    """O que não tem dado e por quê, em palavras diretas."""
+    ems = [e for e in r["emendas"] if e.ano == M.EXERCICIO]
+    n = defaultdict(int)
+    for e in ems:
+        for a in e.alertas:
+            n[(e.esfera, a)] += 1
+    m = resumo["municipal"]
+    out = [
+        {"t": "Prestação de contas de cada emenda", "n": len(ems),
+         "p": "Nenhuma das três esferas publica, junto da emenda, o relatório de cumprimento do objeto. O pedido está pronto na aba Dados sem Publicação."},
+        {"t": "Certidões das entidades", "n": len(ems),
+         "p": "Certidão federal, trabalhista, do FGTS e municipal não têm base aberta: cada consulta é individual e pede verificação humana. O pedido das certidões apresentadas está na aba Dados sem Publicação."},
+        {"t": "Emendas municipais sem empenho", "n": n[("municipal", "sem_empenho")],
+         "p": "Nenhum empenho do Portal da Transparência cita o número delas; quase todas ainda estão em análise de documento no painel."},
+        {"t": "Entidade municipal sem CNPJ", "n": n[("municipal", "sem_cnpj")],
+         "p": "O painel da Prefeitura publica só o nome da instituição. O CNPJ aparece quando sai o empenho."},
+        {"t": "Emendas estaduais ainda sem entidade e sem cidade", "n": None,
+         "p": "No anexo do Estado, lido até a última página, boa parte das emendas está como A DEFINIR: sem entidade, sem CNPJ e sem cidade. Elas só entram aqui quando o Estado publicar o destino."},
+        {"t": "Empenho e pagamento do Estado em 2026", "n": resumo["estadual"]["n"],
+         "p": "O painel do Estado com o empenhado e o pago só traz 2023 e 2024, e o sistema das emendas (sislog.go.gov.br) recusou o acesso em 24/12/2026."},
+        {"t": "Empenhos com dinheiro de emenda federal sem o número da emenda", "n": len(r["federais_sem_numero"]),
+         "p": "O histórico do empenho diz que é repasse de emenda e não escreve o número nem, às vezes, o parlamentar. Estão listados no fim desta aba."},
+        {"t": "Cadastro da Receita ainda não lido", "n": sum(v for (_s, a), v in n.items() if a == "sem_cadastro"),
+         "p": "O CNPJ é conhecido e entrou na lista do robô do cadastro, que lê na próxima coleta."},
+        {"t": "Finalidade não localizada", "n": sum(v for (_s, a), v in n.items() if a == "sem_finalidade"),
+         "p": "O arquivo federal dos favorecidos diz quem recebeu e quanto, e não traz o objeto da emenda."},
+    ]
+    if m["sem_valor"]:
+        out.append({"t": "Emenda municipal sem valor", "n": m["sem_valor"], "p": "A linha do painel está sem o valor."})
+    return [x for x in out if x["n"] is None or x["n"]]
+
+
+def contagem(d: dict) -> dict:
+    """O contador da aba: as emendas do ano com alerta que não é falta de publicação."""
+    com = [e for e in d["emendas"] if e.get("a") == d["ano"]]
+    grave = {a["id"] for a in d["alertas"] if a["g"] == "critica"}
+    indicio = {a["id"] for a in d["alertas"] if a["g"] != "sem_dado"}
+    return {"n": sum(bool(indicio & set(e.get("al", []))) for e in com),
+            "critica": sum(bool(grave & set(e.get("al", []))) for e in com),
+            "rotulo": f"emenda(s) de {d['ano']} com alerta a conferir"}

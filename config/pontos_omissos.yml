@@ -89,14 +89,14 @@
   motivo: o imposto entra sem os projetos de incentivo à cultura e ao esporte de 2025 e 2026
 - criterio: "17.2"
   titulo: Emendas parlamentares estaduais e municipais
-  cobertura: omisso
-  onisciente: O Onisciente lê as emendas federais (Portal da Transparência e Transferegov); as estaduais e municipais de 2023 a 2025 não são publicadas.
+  cobertura: parcial
+  onisciente: O Onisciente lê as emendas federais, as municipais de 2026 (painel da Prefeitura e lei do orçamento) e parte das estaduais de 2026; as estaduais e municipais de 2023 a 2025 não são publicadas.
   especies: [Outras transferências correntes, Transferências de capital do Estado]
-  motivo: a transferência entra sem a lista das emendas estaduais e municipais que a trazem
+  motivo: a transferência entra com a lista das emendas estaduais ainda incompleta
 - criterio: "17.3"
   titulo: Execução orçamentária e financeira das emendas
   cobertura: parcial
-  onisciente: Das emendas federais, as individuais com finalidade definida têm empenho e pagamento; as de bancada, de comissão e de relator vêm sem a execução, e as estaduais e municipais não vêm.
+  onisciente: Das emendas federais, as individuais com finalidade definida têm empenho e pagamento; as de bancada, de comissão e de relator vêm sem a execução; as municipais de 2026 têm o empenho e o pagamento ligados na aba Emendas, e as estaduais não têm a execução de 2026 publicada.
   especies: [Outras transferências correntes, Transferências de capital da União, Transferências de capital do Estado]
   motivo: o dinheiro das emendas entra sem a despesa que ele pagou (só 2026 no portal)
 - criterio: "18.6"

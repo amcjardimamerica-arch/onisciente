@@ -58,6 +58,9 @@ ICONES = {
                    '<path d="m10.6 12.1 1.2 1.2 2-2.3"/>'),
     "juceg": ('<path d="M3.5 9 12 4.5 20.5 9"/><path d="M5.5 10v7.5M9.5 10v7.5M14.5 10v7.5M18.5 10v7.5"/>'
               '<path d="M3 20h18"/>'),
+    # 24/12/2026: as emendas (a folha indicada por um parlamentar, com a moeda que ela destina).
+    "emendas": ('<path d="M5 3.5h9l4 4v5"/><path d="M14 3.5v4h4"/><path d="M5 3.5v17h6.5"/><path d="M8 11h6M8 14.5h3.5"/>'
+                '<circle cx="17" cy="17.5" r="4"/><path d="M17 15.6v3.8"/>'),
     "consulta": '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/><path d="M8 10.5h5"/>',
     "secretarias": ('<path d="M4 21V5.5L12 3v18M12 8.5l8 2V21M3 21h18"/>'
                     '<path d="M7 8.5h2M7 12h2M7 15.5h2M15 13.5h2M15 17h2"/>'),
@@ -150,6 +153,9 @@ ABAS = (
     ("pagamento", "Pagamento", 5, "pagamento", ("trilha", "pessoal")),
     ("prestacao", "Prestação", 6, "prestacao", ("contas", "transparencia")),
     ("cruzamento", "Cruzamento", None, "cruzamento", ("grupos", "juceg")),
+    # 24/12/2026 (pedido do titular): as emendas parlamentares do ano; como os Dados sem Publicação, não é uma lente da
+    # Constelação e leva direto à tela.
+    ("emendas", "Emendas", None, "emendas", ("emendas",)),
     ("desconf", "Desconformidades", None, "alerta", ("indicios",)),
     ("secretarias", "Secretarias", None, "secretarias", ("secretarias",)),
     ("normas", "Normas", None, "normas", ("leis",)),
@@ -157,10 +163,12 @@ ABAS = (
     # 06/12/2026); ela não é uma lente da Constelação, e leva direto à tela dos pedidos e dos ofícios.
     ("sempub", "Dados sem Publicação", None, "oficio", ("sem_publicacao",)),
 )
+# As abas que não são lente da Constelação: levam direto à tela.
+ABA_DIRETA = {"sempub": "sem_publicacao", "emendas": "emendas"}
 NOME_LONGO = {"inicio": "Início", "origem": "Origem do dinheiro", "orcamento": "Orçamento",
               "contratacao": "Contratação", "liquidacao": "Liquidação", "pagamento": "Pagamento",
               "prestacao": "Prestação de contas", "cruzamento": "Cruzamento de dados",
-              "desconf": "Desconformidades", "secretarias": "Secretarias", "normas": "Normas",
+              "emendas": "Emendas parlamentares", "desconf": "Desconformidades", "secretarias": "Secretarias", "normas": "Normas",
               "sempub": "Dados sem Publicação"}
 
 
@@ -203,7 +211,7 @@ def regua(paginas: list[dict], atual: str) -> str:
             partes.append('<span class="sep" aria-hidden="true"></span>')
         num = f'<span class="num">{passo}</span>' if passo else ""
         corrente = ' aria-current="step"' if aid == aba else ""
-        destino = "sem_publicacao.html" if aid == "sempub" else f"index.html#{aid}"
+        destino = f"{ABA_DIRETA[aid]}.html" if aid in ABA_DIRETA else f"index.html#{aid}"
         partes.append(f'<a href="{destino}" data-aba="{aid}" data-telas="{" ".join(t for t in telas if t in tit)}"'
                       f'{corrente} title="{escape(NOME_LONGO[aid])}">{num}{escape(nome)}'
                       f'<span class="cnt" data-total="{aid}"></span></a>')

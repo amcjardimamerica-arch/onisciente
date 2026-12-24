@@ -175,3 +175,58 @@ pedidos:
     orgao: "Tribunal de Contas dos Municípios do Estado de Goiás (TCM-GO)"
     requisitos: [154, 227]
     origem: "Lista lida no Chrome em 06/12/2026 (dados/onisciente/capturas/tcm_contas_irregulares_2026-12-06.json)"
+
+  - id: emendas_prestacao_de_contas
+    o_que_falta: >-
+      De cada emenda parlamentar impositiva municipal de 2026 com pagamento: o termo de fomento ou de colaboração, o
+      plano de trabalho aprovado, o relatório de execução do objeto, a prestação de contas da entidade e a decisão
+      sobre ela, com o número da emenda, o número do empenho e o CNPJ da entidade, em planilha e com os documentos
+    periodo: "2026"
+    conferencia_impedida: >-
+      Cumprimento do objeto de cada emenda: o dinheiro é acompanhado da indicação do vereador até o pagamento à
+      entidade, e não há documento publicado que mostre o que foi entregue (aba Emendas)
+    onde_deveria_estar: "Portal da Transparência de Goiânia, emendas parlamentares e parcerias com o terceiro setor"
+    fundamento: "Lei 13.019/2014, arts. 10, 11 e 69; LC 101/2000, art. 48-A, I; Lei 12.527/2011, art. 8º; Constituição, art. 163-A"
+    orgao: "Secretaria Municipal de Governo de Goiânia"
+    requisitos: [331, 333]
+    origem: "Painel Emendas Parlamentares 2026 lido em 24/12/2026: mostra valor, situação e pago, sem a prestação de contas"
+
+  - id: emendas_certidoes_e_cnpj
+    o_que_falta: >-
+      De cada emenda parlamentar impositiva municipal de 2026: o CNPJ da instituição beneficiada, que o painel publica
+      só pelo nome, e as certidões apresentadas por ela para a parceria (regularidade fiscal federal, estadual e
+      municipal, FGTS e débitos trabalhistas), com a data de emissão e de validade de cada uma
+    periodo: "2026"
+    conferencia_impedida: >-
+      Identificação de quem recebe antes do empenho e regularidade da entidade na data do repasse; as certidões não têm
+      base aberta e a consulta de cada uma pede verificação humana
+    onde_deveria_estar: "Painel Emendas Parlamentares 2026 da Prefeitura de Goiânia e processo de cada emenda"
+    fundamento: "Lei 13.019/2014, arts. 11, II, e 34, II; LC 101/2000, art. 48-A, I; Lei 12.527/2011, art. 8º"
+    orgao: "Secretaria Municipal de Governo de Goiânia"
+    requisitos: [332, 333]
+    origem: "Painel lido em 24/12/2026: 998 linhas com o nome da instituição e nenhuma com o CNPJ"
+
+  - id: emendas_motivo_do_impedimento
+    o_que_falta: >-
+      A justificativa do impedimento técnico ou legal de cada emenda impositiva municipal de 2026 que o painel mostra
+      como não acatada, e o ato de remanejamento de cada emenda cujo valor no painel difere do valor da Lei 11.590/2026
+    periodo: "2026"
+    conferencia_impedida: "Execução obrigatória das emendas impositivas e destino do valor das que não foram executadas"
+    onde_deveria_estar: "Diário Oficial do Município e painel das emendas"
+    fundamento: "Lei Orgânica do Município de Goiânia, art. 138, §§ 11 e 12; Lei 12.527/2011, art. 8º"
+    orgao: "Secretaria Municipal de Governo de Goiânia"
+    requisitos: [331]
+    origem: "Painel lido em 24/12/2026: 18 emendas não acatadas e 31 com valor diferente do da lei"
+
+  - id: emendas_estaduais_execucao
+    o_que_falta: >-
+      A execução de cada emenda parlamentar estadual impositiva de 2026 com localização Goiânia: número da emenda,
+      deputado, beneficiário com CNPJ, processo, empenho, liquidação e pagamento com as datas, e a situação da
+      prestação de contas, em planilha
+    periodo: "2026"
+    conferencia_impedida: "Caminho do dinheiro das emendas estaduais, da lei do orçamento do Estado até a entidade"
+    onde_deveria_estar: "Portal da Transparência do Estado de Goiás, emendas parlamentares"
+    fundamento: "LC 101/2000, art. 48-A, I; Constituição, art. 163-A; Lei 12.527/2011, art. 8º"
+    orgao: "Secretaria de Estado da Economia de Goiás"
+    requisitos: [331]
+    origem: "Painel do Estado lido em 24/12/2026: só os exercícios de 2023 e 2024; o sistema das emendas (sislog.go.gov.br) recusou o acesso no mesmo dia"

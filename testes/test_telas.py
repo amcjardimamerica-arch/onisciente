@@ -41,6 +41,7 @@ PAGINAS = ("panorama", "origem", "leis", "trilha", "secretarias", "pisos", "pess
            "grupos",  # 03/12/2026: a tela dos grupos empresariais e do parentesco, pedida pela titular em 28/11 e 01/12/2026
            "juceg",  # 03/12/2026: a etapa do cruzamento com a JUCEG e o CPF das empresas, pedida pela titular em 03/12/2026
            "sem_publicacao",  # 06/12/2026: os dados sem publicação e os ofícios de acesso à informação, pedidos pela titular
+           "emendas",  # 24/12/2026: as emendas parlamentares do ano, pedidas pelo titular
            "indicios", "transparencia", "tempo")
 
 
@@ -814,12 +815,14 @@ def _visivel(html: str) -> str:
 
 @precisa_node
 def test_nenhuma_metafora_nas_telas_nem_no_app(site, site_com_entradas):
-    from onisciente.linguagem import metaforas
+    from onisciente.linguagem import metaforas, sem_texto_da_fonte
     for estatico in ("app.js", "app.css"):
         assert metaforas((site / estatico).read_text(encoding="utf-8")) == [], estatico
     for raiz in (site, site_com_entradas):
         for p in PAGINAS:
             html = (raiz / f"{p}.html").read_text(encoding="utf-8")
+            if p == "emendas":
+                html = sem_texto_da_fonte(html)
             assert metaforas(html) == [], (raiz.name, p, metaforas(html))
             for recorte, s in _desenhar(raiz / f"{p}.html", "2026-02|", f"2026-02|{FMAS}").items():
                 for parte in ("tela", "sankey", "caminho"):
