@@ -2173,3 +2173,27 @@ def test_fila_das_ordens_na_janela_vem_do_banco_principal(tmp_path):
     assert [d["empenho"] for d in G.fila_das_ordens(janela, "despesas_favorecido", principal)] == ["E2", "E3"]
     ev(janela, "ordem_pagamento", "E2", "E2-0001", 900.0, "despesas_favorecido:ordens")
     assert [d["empenho"] for d in G.fila_das_ordens(janela, "despesas_favorecido", principal)] == ["E3"]
+
+
+def test_empenho_tentado_sem_ordem_legivel_vai_para_o_fim_da_fila(tmp_path):
+    """Na rodada de 24/12/2026, 1.495 dos 1.500 popups eram de empenhos da folha sem ordem legível: a mesma cabeça da
+    fila seria relida todo dia. O empenho tentado vai para o fim, e os nunca tentados passam na frente."""
+    import sqlite3
+    from datetime import date as _date
+    principal = tmp_path / "principal.db"
+    con = sqlite3.connect(principal)
+    G.criar_tabelas(con)
+    for emp, valor in (("E1", 3000.0), ("E2", 2000.0), ("E3", 1000.0)):
+        con.execute("insert into despesa_eventos (tipo, empenho, ordem, data, orgao, credor, documento, valor, elemento,"
+                    " consulta) values ('pagamento',?,?,?,?,?,?,?,?,?)",
+                    (emp, emp + "-1", "2025-03-10", "SAUDE", "C" + emp, "1" + emp, valor, "339039", "despesas_favorecido"))
+    G._tentativa(con, "despesas_favorecido", "E1", _date(2026, 12, 24), "sem ordem legível")
+    G._tentativa(con, "despesas_favorecido", "E2", _date(2026, 12, 20), "em parte")
+    con.commit()
+    con.close()
+    janela = sqlite3.connect(":memory:")
+    G.criar_tabelas(janela)
+    # o nunca tentado na frente; dos tentados, o de tentativa mais antiga antes
+    assert [d["empenho"] for d in G.fila_das_ordens(janela, "despesas_favorecido", principal)] == ["E3", "E2", "E1"]
+    G._tentativa(janela, "despesas_favorecido", "E3", _date(2026, 12, 25), "sem ordem legível")
+    assert [d["empenho"] for d in G.fila_das_ordens(janela, "despesas_favorecido", principal)] == ["E2", "E1", "E3"]

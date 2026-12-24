@@ -28,10 +28,14 @@ RETRATOS_GUARDADOS = 60
 
 
 def _ordens(con: sqlite3.Connection) -> tuple[int, int]:
+    """Empenhos: pendentes são os que nunca tiveram o popup lido; feitos, os com ordem lida ou já tentados (o popup que
+    não traz ordem legível conta como passado pela fila, para o alarme medir se a fila anda)."""
     from .coletores import goiania_transweb as tw
     consulta = "despesas_favorecido"      # a consulta cujo popup de pagamento traz as ordens (portais.yml)
-    feitos = con.execute("SELECT count(*) FROM despesa_eventos WHERE tipo = 'ordem_pagamento'").fetchone()[0]
-    return len(tw.empenhos_sem_ordem(con, consulta, criar=False)), feitos
+    tent = tw.tentativas_das_ordens(consulta, con)
+    lidos = {e for (e,) in con.execute("SELECT DISTINCT empenho FROM despesa_eventos WHERE tipo = 'ordem_pagamento'")}
+    fila = tw.empenhos_sem_ordem(con, consulta, criar=False)
+    return sum(1 for d in fila if d["empenho"] not in tent), len(lidos | set(tent))
 
 
 def _cadastro_cnpj(con: sqlite3.Connection) -> tuple[int, int]:
