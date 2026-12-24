@@ -38,6 +38,8 @@ ALVOS = [
     # A matriz de critérios do PNTP 2026 (pntp.atricon.org.br/dados-abertos, lida em 24/12/2026).
     {"id": "atricon_criterios_2026", "arquivos": ["https://cdn.atricon.org.br/2026/08/criterios_pntp_2026.zip"],
      "completa": True},
+    # A cartilha oficial: as páginas de detalhamento de cada critério (onde a fundamentação legal deve estar).
+    {"id": "atricon_cartilha_2026", "pdf": "https://cdn.atricon.org.br/2026/08/Cartilha-PNTP-2026.pdf"},
     # A API do TCM-GO, com o cabeçalho que a página "Acesso Automatizado aos Dados Abertos (API)" manda usar
     # (acessoainformacao.tcmgo.tc.br/cidadao/outras_informacoes/acesso_automatizado, lida em 24/12/2026).
     {"id": "tcmgo_api_imputados", "json": "https://acessoainformacao.tcmgo.tc.br/api/imputados_recolhimento_tcm"
@@ -143,6 +145,17 @@ def sondar(alvos: list[dict] | None = None) -> list[dict]:
             r = ler(alvo["json"], tempo=120, fonte="sondagem_arquivos", cabecalhos=alvo.get("cabecalhos"))
             item.update(url=alvo["json"], ok=r.ok, http=r.http, erro=r.erro or "",
                         corpo=(r.conteudo or b"")[:20000].decode("utf-8", "replace"))
+        elif alvo.get("pdf"):
+            r = ler(alvo["pdf"], tempo=300, fonte="sondagem_arquivos")
+            item.update(url=alvo["pdf"], ok=r.ok, http=r.http, erro=r.erro or "", bytes=len(r.conteudo or b""))
+            if r.ok and r.conteudo:
+                from pypdf import PdfReader
+                paginas = [(pg.extract_text() or "") for pg in PdfReader(io.BytesIO(r.conteudo)).pages]
+                texto = "\n".join(f"[p{n + 1}] {t}" for n, t in enumerate(paginas))
+                item["paginas"] = len(paginas)
+                item["caracteres"] = len(texto)
+                item["fundamentacao"] = [texto[max(0, m.start() - 300): m.start() + 900]
+                                         for m in re.finditer(r"(?i)fundamenta", texto)][:400]
         elif alvo.get("arquivos"):
             item["arquivos"] = [_arquivo(u, alvo.get("membros"), alvo.get("completa", False)) for u in alvo["arquivos"]]
         else:
