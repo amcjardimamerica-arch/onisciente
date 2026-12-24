@@ -997,6 +997,14 @@ def proxima_pagina(ajax: list[dict], atual: int) -> dict | None:
     return None
 
 
+def pagina_numero(ajax: list[dict], numero: int) -> dict | None:
+    """O link do número ``numero`` no navegador da lista (``ListNavigation_PageNumber``)."""
+    for a in ajax:
+        if "ListNavigation_PageNumber" in a.get("classe", "") and a.get("texto", "").strip() == str(numero):
+            return a
+    return None
+
+
 def dados_do_empenho(html, campos: dict[str, tuple[str, ...]], *, padrao_dotacao: str = DOTACAO_PADRAO) -> dict:
     """O EmpenhoPopUp: um formulário só de leitura (rótulo e campo). Vazio, " - " e "R$ 0,00" não
     contam (a sondagem leu o popup sem o empenho, com todos os campos assim)."""
@@ -1702,9 +1710,29 @@ def ler_popup(ler: Ler, url: str, tipo: str, colunas: dict, base: dict, *, pagin
     links: list[dict] = []
     vistas: set[tuple] = set()
     atual = lida
+    voltou = False
     while True:
         out.paginas += 1
         estado, links, html, lido = depois_da_resposta(estado, links, atual.conteudo)
+        cont = contador(html)
+        if cont is not None and cont[0] > 1 and out.paginas == 1:
+            # O portal guarda na sessão a linha em que a lista do popup parou: depois de um popup de muitas
+            # páginas (a folha), o seguinte abre em "751 to 4 of 4 records", sem linha nenhuma (amostras da rodada
+            # das filas de 24/12/2026). O popup é relido da página 1, pelo link do número 1 do navegador.
+            um = pagina_numero(links, 1) if ajax and not voltou else None
+            if um is None:
+                out.paginas = 0                    # não foi lido: não vai para o fim da fila
+                out.erro = f"o popup abriu na linha {cont[0]} de {cont[2]} e não voltou à primeira página"
+                return out
+            voltou = True
+            corpo, cabecalhos = pedido_da_pagina_seguinte_do_popup(form, url, estado, um)
+            atual = ler(acao, formulario=corpo, **_so_com_cabecalhos(ler, cabecalhos))
+            if not atual.ok:
+                out.paginas = 0
+                out.erro = f"volta à página 1 do popup: {atual.erro or atual.http}"
+                return out
+            out.paginas = 0
+            continue
         novas = 0
         for e in extrair(html, tipo, colunas, base, url=url):
             chave = (e["tipo"], e["ordem"], e["data"], e["valor"])
@@ -1712,7 +1740,6 @@ def ler_popup(ler: Ler, url: str, tipo: str, colunas: dict, base: dict, *, pagin
                 vistas.add(chave)
                 out.eventos.append(e)
                 novas += 1
-        cont = contador(html)
         simples = contador_do_popup(html)
         if cont is not None:
             out.total = cont[2]
@@ -2027,6 +2054,12 @@ def fila_das_ordens(con, consulta: str, principal=None) -> list[dict]:
     return por_tentativas([d for d in fila if d["empenho"] not in ja], consulta, con, principal)
 
 
+# Só conta como tentativa o popup lido a partir da página 1. As 4.240 tentativas de 24/12/2026 anteriores à correção
+# (os popups que abriam na linha 751, presos à paginação do popup anterior) não têm esse começo e não contam: os
+# empenhos voltam à frente da fila.
+MOTIVO_DA_TENTATIVA = "lido da página 1: "
+
+
 def tentativas_das_ordens(consulta: str, *cons) -> dict[str, tuple[int, str]]:
     """Por empenho, quantas vezes o popup já foi lido sem trazer todas as ordens e o último dia, somando os bancos."""
     dias: dict[str, set[str]] = {}
@@ -2034,7 +2067,8 @@ def tentativas_das_ordens(consulta: str, *cons) -> dict[str, tuple[int, str]]:
         if c is None:
             continue
         try:
-            for emp, dia in c.execute("select empenho, dia from ordens_tentativas where consulta = ?", (consulta,)):
+            for emp, dia in c.execute("select empenho, dia from ordens_tentativas where consulta = ? and motivo like ?",
+                                      (consulta, MOTIVO_DA_TENTATIVA + "%")):
                 dias.setdefault(emp, set()).add(dia)
         except sqlite3.Error:            # banco sem a tabela (antes de 24/12/2026)
             continue
@@ -2154,7 +2188,8 @@ def _guardar_amostra(empenho: str, popup, guardadas: int) -> int:
 def _tentativa(con, consulta: str, empenho: str, hoje, motivo: str) -> None:
     """Registra que o popup do empenho foi lido sem trazer todas as ordens: a fila o manda para o fim."""
     con.execute("INSERT OR REPLACE INTO ordens_tentativas VALUES (?, ?, ?, ?)",
-                (consulta, empenho, hoje.isoformat() if hasattr(hoje, "isoformat") else str(hoje), motivo[:200]))
+                (consulta, empenho, hoje.isoformat() if hasattr(hoje, "isoformat") else str(hoje),
+                 (MOTIVO_DA_TENTATIVA + motivo)[:200]))
 
 
 @contextmanager
