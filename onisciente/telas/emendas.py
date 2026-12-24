@@ -59,8 +59,8 @@ def _dia(iso) -> str:
 def _entidade(c: str, cad: dict | None, imp: list[dict], nome: str) -> dict:
     d: dict = {"n": limpa(nome)}
     if imp:
-        d["im"] = [[i["cadastro"], i["inicio"], i["fim"], limpa(i["orgao"]), limpa(i["tipo"]), 1 if i["mesmo"] else 0]
-                   for i in imp]
+        d["im"] = [[i["cadastro"], i["inicio"], i["fim"], limpa(i["orgao"]), limpa(i["tipo"]), 1 if i["mesmo"] else 0,
+                    1 if M.restringe(i) else 0, limpa(i.get("abrangencia")), limpa(i.get("fundamento"))] for i in imp]
     if not cad:
         return d
     d |= {"r": limpa(cad.get("razao")), "f": limpa(cad.get("nome_fantasia")), "s": cad.get("situacao") or "",
@@ -74,8 +74,13 @@ def _entidade(c: str, cad: dict | None, imp: list[dict], nome: str) -> dict:
         d["ind"] = 1
         d["em"] = ""
     else:
-        d["en"], d["te"] = limpa(cad.get("endereco")), str(cad.get("telefone") or "").strip()
+        d["en"], d["te"] = limpa(cad.get("endereco")), telefones(cad.get("telefone"))
     return {k: v for k, v in d.items() if v not in ("", None, [])}
+
+
+def telefones(texto) -> str:
+    """Os telefones do cadastro separados por barra: parte das fontes usa vírgula, e o vazio vem como zeros."""
+    return " / ".join(t.strip() for t in re.split(r"[/,;]", str(texto or "")) if t.strip(" 0-()"))
 
 
 def dados(ctx) -> dict:
@@ -96,13 +101,17 @@ def dados(ctx) -> dict:
             nomes.setdefault(e.cnpj, e.entidade)
         lista.append(_linha(e, emps, f))
         usados |= {n for n, _v in e.empenhos}
-    lista.sort(key=lambda x: (-(x.get("a") == M.EXERCICIO), -(x.get("v") or x.get("re") or x.get("ep") or 0), x["i"]))
+    lista.sort(key=lambda x: (-(x.get("a") == M.EXERCICIO), x.get("g") == "s", -(x.get("v") or x.get("re") or x.get("ep") or 0), x["i"]))
     entidades = {c: _entidade(c, r["cadastros"].get(c), r["impedimentos"].get(c) or [], n) for c, n in sorted(nomes.items())}
     sem_lig = [n for n in r["federais_sem_numero"]]
     empenhos = {n: [e.data, limpa(e.orgao), limpa(e.credor), e.documento, e.valor, round(e.anulado, 2), round(e.liquidado, 2),
                     round(e.pago, 2), e.ultimo_pagamento, e.fonte, e.elemento, limpa(e.historico), e.sha256]
                 for n, e in emps.items() if n in usados or n in sem_lig}
-    resumo = {s: _resumo([e for e in ems if e.esfera == s and e.ano == M.EXERCICIO], r) for s in M.ESFERAS}
+    do_ano = [e for e in ems if e.ano == M.EXERCICIO]
+    resumo = {s: _resumo([e for e in do_ano if e.esfera == s], r) for s in M.ESFERAS}
+    # As federais em dois grupos que não se somam: o que a União destina a Goiânia e o que só foi pago a quem tem sede aqui.
+    resumo["federal_destino"] = _resumo([e for e in do_ano if e.esfera == "federal" and not e.so_sede], r)
+    resumo["federal_sede"] = _resumo([e for e in do_ano if e.so_sede], r)
     antes = [e for e in ems if e.ano != M.EXERCICIO]
     alertas = Counter(a for e in ems if e.ano == M.EXERCICIO for a in e.alertas)
     an = r["anexo"]
@@ -120,11 +129,6 @@ def dados(ctx) -> dict:
 
 
 def _linha(e: M.Emenda, emps: dict, f: dict[str, str]) -> dict:
-    ep = round(sum(v for _n, v in e.empenhos) - sum(emps[n].anulado for n, _v in e.empenhos), 2)
-
-    def parte(campo: str) -> float:
-        """A liquidação e o pagamento de um empenho repartido entram na proporção da parte desta emenda."""
-        return round(sum(getattr(emps[n], campo) * (v / emps[n].valor if emps[n].valor else 0) for n, v in e.empenhos), 2)
     recebeu: dict[tuple[str, str], list] = {}
     for x in e.favorecidos:
         k = (x["tipo"], x["cnpj"] or x["nome"], x.get("ref", ""))
@@ -141,10 +145,15 @@ def _linha(e: M.Emenda, emps: dict, f: dict[str, str]) -> dict:
          "ti": limpa(e.tipo), "rc": e.recorte, "o": f[e.origem], "h": e.sha256,
          "em": [[n, round(v, 2)] for n, v in sorted(e.empenhos, key=lambda x: emps[x[0]].data)],
          "fv": sorted(recebeu.values(), key=lambda x: (x[0], -x[3])), "al": e.alertas, "no": [limpa(x) for x in e.notas]}
-    if {"cnpj_diverge", "cnpj_invalido"} & set(e.alertas):
+    if {"cnpj_diverge", "recebedor_diverge", "cnpj_invalido"} & set(e.alertas):
         d["cp"] = e.cnpj_painel
+    if e.so_sede:
+        d["g"] = "s"
+    d["qr"] = [[c, v, p] for c, (v, p) in M.quem_recebeu(e, emps).items()]
+    d["sn"] = [[s["cnpj"], s["cadastro"], limpa(s["tipo"]), limpa(s["orgao"]), s["inicio"], s["fim"], limpa(s["abrangencia"]),
+                limpa(s["fundamento"]), s["quando"], s["periodos"], 1 if s["alcanca"] else 0] for s in e.sancoes]
     if e.empenhos:
-        d |= {"ep": ep, "lq": parte("liquidado"), "pg": parte("pago")}
+        d |= {"ep": M.parte(e, emps, "liquido"), "lq": M.parte(e, emps, "liquidado"), "pg": M.parte(e, emps, "pago")}
     return {k: v for k, v in d.items() if v not in ("", None, [])}
 
 
