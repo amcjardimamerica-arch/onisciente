@@ -1,0 +1,141 @@
+"""O portal da transparência da Prefeitura, módulo a módulo (pedido do titular de 24/12/2026).
+
+O que estes testes guardam: a exportação sai com o filtro aplicado e com todas as colunas da fonte; duas respostas
+iguais para períodos diferentes não viram dado; a falha fica escrita e não apaga o que já estava lido; a dívida ativa
+não republica nome; o que foi lido na tela diz que foi, com a data; e o arquivo gravado bate com o código do índice.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from datetime import date
+
+import pytest
+
+from onisciente import RAIZ
+from onisciente.coletores import portal_goiania as P
+from onisciente.coletores.base import Leitura
+from onisciente.telas import portal as Q
+
+PAGINA = """<html><form action="X.aspx" method="post">
+<input type="hidden" name="__OSVSTATE" value="s0"><input type="hidden" name="__VIEWSTATE" value="">
+<select name="a$wtcboMes"><option value="__ossli_00">Todos</option><option value="__ossli_01">Janeiro</option>
+<option value="__ossli_03">Março</option></select>
+<select name="a$wtcboAno"><option value="2025">2025</option><option value="2026">2026</option></select>
+<select name="a$wtselExportar"><option value="__ossli_0">Exportar</option><option value="__ossli_2">CSV</option></select>
+<input type="submit" name="a$wt9" value="Buscar"><input type="submit" name="a$wtbtnExportar" value="Exportar"></form></html>"""
+MOD = {"id": "x", "nome": "Lista X", "pagina": "X.aspx", "recorte": "ano", "campo_ano": "wtcboAno", "campo_mes": "wtcboMes",
+       "botao": "Buscar", "data": "Data", "valor": "Valor"}
+CFG = {"base": "https://portal.exemplo/", "anos": [2025, 2026], "modulos": [MOD], "documentos": []}
+
+
+class Portal:
+    """O portal de mentira: guarda o filtro que o Buscar aplicou e exporta só o ano dele."""
+
+    def __init__(self, linhas, *, ignora_filtro=False, cai=()):
+        self.linhas, self.ignora, self.cai, self.ano, self.corpos = linhas, ignora_filtro, set(cai), None, []
+
+    def __call__(self, url, *, tempo=60, formulario=None, cabecalhos=None, fonte=""):
+        if formulario is None:
+            return Leitura(True, url, PAGINA.encode(), http=200)
+        self.corpos.append(formulario)
+        if "__AJAX" in formulario:
+            self.ano = formulario["a$wtcboAno"]
+            return Leitura(True, url, ('<script>OsJSONUpdate({"outers":{},"hidden":{"__OSVSTATE":"s1"}})</script>').encode(), http=200)
+        assert formulario["__OSVSTATE"] == "s1" and formulario["a$wtselExportar"] == "__ossli_2"
+        if self.ano in self.cai:
+            return Leitura(False, url, erro="HTTP 500", http=500)
+        fica = [l for l in self.linhas if self.ignora or l.split(";")[1].endswith(self.ano)]
+        return Leitura(True, url, "\r\n".join(["Nome;Data;Valor"] + fica).encode("cp1252"), http=200)
+
+
+def _coletar(portal, indice, pasta, **k):
+    P.coletar_modulo(MOD, CFG, indice, pasta=pasta, ler=portal, hoje=date(2026, 12, 24), pausa=0, diz=lambda t: None, **k)
+
+
+def test_exportacao_aplica_o_filtro_e_grava_com_hash(tmp_path):
+    ind = {"modulos": {}, "documentos": {}}
+    _coletar(Portal(["AÇÃO        ;02/01/2025;10,50", "B;03/02/2026;1.000,00", "C;04/02/2026;2,00"]), ind, tmp_path)
+    reg = ind["modulos"]["x"]
+    assert [reg["recortes"][a]["linhas"] for a in ("2025", "2026")] == [1, 2] and reg["colunas"] == ["Nome", "Data", "Valor"]
+    assert P.ler_jsonl(tmp_path / "x_2025.jsonl.gz") == [{"Nome": "AÇÃO", "Data": "02/01/2025", "Valor": "10,50", "_recorte": "2025"}]
+    for nome, a in reg["arquivos"].items():
+        assert hashlib.sha256((tmp_path / nome).read_bytes()).hexdigest() == a["sha256"]
+
+
+def test_filtro_nao_aplicado_nao_vira_dado_do_outro_ano(tmp_path):
+    ind = {"modulos": {}, "documentos": {}}
+    _coletar(Portal(["A;02/01/2026;1,00"], ignora_filtro=True), ind, tmp_path)
+    assert "filtro de período não foi aplicado" in ind["modulos"]["x"]["recortes"]["2026"]["erro"]
+    assert list(ind["modulos"]["x"]["arquivos"]) == ["x_2025.jsonl.gz"]
+
+
+def test_falha_fica_escrita_e_nao_apaga_o_que_ja_estava_lido(tmp_path):
+    ind = {"modulos": {}, "documentos": {}}
+    ls = ["A;02/01/2025;1,00", "B;02/01/2026;1,00"]
+    _coletar(Portal(ls), ind, tmp_path)
+    antes = (tmp_path / "x_2026.jsonl.gz").read_bytes()
+    _coletar(Portal(ls, cai={"2026"}), ind, tmp_path)
+    r = ind["modulos"]["x"]["recortes"]
+    assert r["2026"]["erro"] == "HTTP 500" and r["2026"]["linhas"] == 1 and "erro" not in r["2025"]
+    assert (tmp_path / "x_2026.jsonl.gz").read_bytes() == antes
+
+
+def test_titulo_colado_na_primeira_linha_e_separador_no_texto():
+    _t, ls = P.ler_csv("Empresa; Orgao; FimACME;SEMAD;2026\r\nB;C;D;;".encode(), cabecalho=["Empresa", "Orgao", "Fim"])
+    assert ls[0] == {"Empresa": "ACME", "Orgao": "SEMAD", "Fim": "2026"} and ls[1]["Fim"] == "D"
+    _t, ls = P.ler_csv(b"A;B\nx;y;z\n")
+    assert ls[0]["_colunas_a_mais"] == ["z"]                    # nada se perde
+    with pytest.raises(ValueError):
+        P.ler_csv(b"Outro;Titulo\n", cabecalho=["Empresa", "Orgao"])
+
+
+def test_so_entra_o_escopo_ou_o_que_segue_em_vigor():
+    m = {"datas_do_escopo": ["D"], "inicio_da_vigencia": "I", "fim_da_vigencia": "F"}
+    anos = [2024, 2025, 2026]
+    assert P.no_escopo(m, {"D": "01/02/2024"}, anos)
+    assert P.no_escopo(m, {"D": "01/02/2020", "I": "01/02/2020", "F": "01/02/2025"}, anos)
+    assert not P.no_escopo(m, {"D": "01/02/2020", "I": "01/02/2020", "F": "01/02/2022"}, anos)
+
+
+def test_divida_ativa_nao_republica_nome():
+    cfg = P.carregar_config()
+    m = next(x for x in cfg["modulos"] if x["id"] == "divida_ativa")
+    assert m["so_resumo"] is True
+    r = P.resumir(m, [{"RazaoSocial_Nome": "FULANO", "DataDivida": "16/06/1997", "ValorDevido": "3545,66"}])
+    assert r == {"soma": 3545.66, "soma_por_ano_da_divida": {"1997": 3545.66}}
+    assert not list(P.PASTA.glob("divida_ativa*"))
+
+
+def test_indice_real_bate_com_os_arquivos():
+    ind = P.carregar_indice()
+    assert ind["modulos"], "a coleta do portal não está no repositório"
+    for mid, reg in ind["modulos"].items():
+        for nome, a in (reg.get("arquivos") or {}).items():
+            assert hashlib.sha256((P.PASTA / nome).read_bytes()).hexdigest() == a["sha256"], nome
+            assert len(P.ler_jsonl(P.PASTA / nome)) == a["linhas"], nome
+        for r, g in reg["recortes"].items():
+            assert g.get("erro") or (re.fullmatch(r"[0-9a-f]{64}", g["sha256"]) and g["lido_em"]), (mid, r)
+
+
+def test_leitura_de_tela_diz_que_e_e_quando():
+    for nome in Q.TELAS:
+        d = json.loads((P.PASTA / "leitura_tela" / f"{nome}.json").read_text(encoding="utf-8"))
+        assert d["marca"] == "leitura de tela" and "sem login" in d["lida_por"], nome
+        datas = [d["lida_em_utc"]] if "lida_em_utc" in d else [p["lida_em_utc"] for p in d["paginas"]]
+        assert all(x.startswith("2026-12-24T") for x in datas), nome
+    cv = json.loads((P.PASTA / "leitura_tela" / "convenios_recebidos.json").read_text(encoding="utf-8"))
+    assert len(cv["linhas"]) == cv["total_no_paginador"] == 29
+    pr = json.loads((P.PASTA / "leitura_tela" / "padrao_remuneratorio.json").read_text(encoding="utf-8"))
+    assert len(pr["tabelas"]) == 26 and all(len(l) == len(t["colunas"]) for t in pr["tabelas"] for l in t["linhas"])
+
+
+def test_alertas_saem_das_proprias_listas():
+    telas = {n: {**json.loads((P.PASTA / "leitura_tela" / f"{n}.json").read_text(encoding="utf-8")), "fonte": "f"} for n in Q.TELAS}
+    a = {x["t"]: x for x in Q.alertas(telas)}
+    assert a["Obra paralisada"]["n"] == 5 and a["Convênio repetido com valores diferentes"]["n"] == 1
+    conc = a["Obra dada como concluída com execução parcial"]["l"]
+    assert all(l[1] != "99%" for l in conc) and any(l[1] == "66,40%" for l in conc)
+    assert a["Obra em execução com o prazo vencido"]["n"] == sum(1 for _ in a["Obra em execução com o prazo vencido"]["l"])
