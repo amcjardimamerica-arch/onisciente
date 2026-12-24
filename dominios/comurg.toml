@@ -28,10 +28,18 @@ indicador = "despesa com o manejo de resíduos sólidos urbanos por habitante"
 fonte = "SINISA (antigo SNIS), Ministério das Cidades"
 principal = true
 unidade = "R$ por habitante"
-paginas = ["https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa"]
+# 24/12/2026: a planilha de 2024 (SINISA_RESIDUOS_planilhas_2024.zip, 9 planilhas) está na subpágina "Resultados
+# SINISA 2025", que a página principal não lista. Sondagem no GitHub (relatorios/onisciente/sondagem/arquivos.json):
+# a planilha de indicadores tem o cabeçalho na 11ª linha, com os códigos (IFR2002 é a despesa de exploração média do
+# manejo de resíduos sólidos por habitante, IFR2003 a da limpeza urbana por habitante, IFR2001 a do manejo por
+# domicílio), e o ano de referência vem do nome do arquivo.
+paginas = ["https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa",
+           "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/resultados-sinisa-2025"]
 links = '(?i)res[ií]duos.*\.(csv|xlsx|zip)(\?|$)'
+membro = '(?i)indicadores'
 municipio = '(cod.*(ibge|munic).*|ibge.*|co_?municipio)'
 periodo = '(ano.*refer.*|ano.*base|ano)'
-valor = '(.*despesa.*(per capita|por habitante).*)'
+valor = '(.*despesa.*(per capita|por habitante).*|IFR2002)'
+colunas = ['IFR2001', 'IFR2003', 'POPULA.AO TOTAL']
 agregar = "unico"
 captura = "dados/onisciente/capturas/residuos_goiania_*.json"

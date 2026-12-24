@@ -36,7 +36,8 @@ ALVOS = [
                "resultados-sinisa/resultados-sinisa-2025",
      "links": r"(?i)res[ií]duos.*\.(zip|xlsx|csv)(\?|$)", "membros": r"(?i)indicadores|despesas"},
     # A matriz de critérios do PNTP 2026 (pntp.atricon.org.br/dados-abertos, lida em 24/12/2026).
-    {"id": "atricon_criterios_2026", "arquivos": ["https://cdn.atricon.org.br/2026/08/criterios_pntp_2026.zip"]},
+    {"id": "atricon_criterios_2026", "arquivos": ["https://cdn.atricon.org.br/2026/08/criterios_pntp_2026.zip"],
+     "completa": True},
     # A API do TCM-GO, com o cabeçalho que a página "Acesso Automatizado aos Dados Abertos (API)" manda usar
     # (acessoainformacao.tcmgo.tc.br/cidadao/outras_informacoes/acesso_automatizado, lida em 24/12/2026).
     {"id": "tcmgo_api_imputados", "json": "https://acessoainformacao.tcmgo.tc.br/api/imputados_recolhimento_tcm"
@@ -54,7 +55,7 @@ def _links(base: str, html: str, padrao: str) -> list[str]:
     return achados[:12]
 
 
-def _tabela(nome: str, dados: bytes) -> dict:
+def _tabela(nome: str, dados: bytes, completa: bool = False) -> dict:
     """Cabeçalho e linhas de Goiânia de um CSV ou de cada aba de uma planilha."""
     if nome.lower().endswith(".xlsx"):
         try:
@@ -68,8 +69,8 @@ def _tabela(nome: str, dados: bytes) -> dict:
             goiania = []
             for i, linha in enumerate(ws.iter_rows(values_only=True)):
                 celulas = ["" if c is None else str(c) for c in linha]
-                if i < 16:
-                    linhas.append(celulas[:90])
+                if i < 16 or (completa and i < 600):
+                    linhas.append(celulas[:90] if not completa else celulas[:14])
                 if any(GOIANIA.search(c.strip()) for c in celulas[:12]):
                     goiania.append(celulas[:200])
                 if len(goiania) >= 2 or i > 20000:
@@ -99,7 +100,7 @@ def _tabela(nome: str, dados: bytes) -> dict:
     return {"separador": sep, "primeiras_linhas": primeiras, "goiania": goiania}
 
 
-def _arquivo(url: str, membros: str | None = None) -> dict:
+def _arquivo(url: str, membros: str | None = None, completa: bool = False) -> dict:
     leitura = ler(url, tempo=300, fonte="sondagem_arquivos")
     corpo = leitura.conteudo or b""
     out = {"url": url, "ok": leitura.ok, "http": leitura.http, "erro": leitura.erro or "", "bytes": len(corpo),
@@ -113,7 +114,7 @@ def _arquivo(url: str, membros: str | None = None) -> dict:
             out["erro"] = f"zip quebrado: {e}"
             return out
         if any(n.endswith("xl/workbook.xml") for n in z.namelist()):
-            out["tabelas"] = {url.rsplit("/", 1)[-1]: _tabela("a.xlsx", corpo)}
+            out["tabelas"] = {url.rsplit("/", 1)[-1]: _tabela("a.xlsx", corpo, completa)}
             return out
         out["membros"] = [{"nome": i.filename, "bytes": i.file_size} for i in z.infolist()][:200]
         tabelas = {}
@@ -121,7 +122,7 @@ def _arquivo(url: str, membros: str | None = None) -> dict:
             if membros and not re.search(membros, i.filename):
                 continue
             if i.filename.lower().endswith((".csv", ".xlsx", ".txt")) and i.file_size < 60_000_000 and len(tabelas) < 12:
-                tabelas[i.filename] = _tabela(i.filename, z.read(i.filename))
+                tabelas[i.filename] = _tabela(i.filename, z.read(i.filename), completa)
         out["tabelas"] = tabelas
     elif url.lower().endswith((".csv", ".xlsx")):
         out["tabelas"] = {url.rsplit("/", 1)[-1]: _tabela(url, corpo)}
@@ -143,7 +144,7 @@ def sondar(alvos: list[dict] | None = None) -> list[dict]:
             item.update(url=alvo["json"], ok=r.ok, http=r.http, erro=r.erro or "",
                         corpo=(r.conteudo or b"")[:20000].decode("utf-8", "replace"))
         elif alvo.get("arquivos"):
-            item["arquivos"] = [_arquivo(u, alvo.get("membros")) for u in alvo["arquivos"]]
+            item["arquivos"] = [_arquivo(u, alvo.get("membros"), alvo.get("completa", False)) for u in alvo["arquivos"]]
         else:
             pagina = ler(alvo["pagina"], tempo=120, fonte="sondagem_arquivos")
             html = (pagina.conteudo or b"").decode("utf-8", "replace")
