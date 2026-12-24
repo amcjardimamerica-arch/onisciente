@@ -894,3 +894,12 @@
     beneficiário ou fora de proporção, convênio repetido e pagamento demorado com a justificativa da ordem em branco."
   falta: ''
   trava: testes/test_portal_goiania.py::test_alertas_saem_das_proprias_listas
+- id: 339
+  bloco: 'U: emendas parlamentares'
+  requisito: As emendas também como arquivo de dados, com os campos por extenso, para o Farol de Alexandria ler sempre a
+    última coleta.
+  situacao: cumprido
+  evidencia: "telas/emendas.py, exportar: emendas.json, refeito junto com a aba em toda rodada, com as emendas, os
+    empenhos, as entidades com contato, os alertas e o que falta."
+  falta: ''
+  trava: testes/test_emendas.py::test_o_arquivo_de_dados_diz_o_mesmo_que_a_aba

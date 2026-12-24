@@ -212,3 +212,48 @@ def contagem(d: dict) -> dict:
     return {"n": sum(bool(indicio & set(e.get("al", []))) for e in com),
             "critica": sum(bool(grave & set(e.get("al", []))) for e in com),
             "rotulo": f"emenda(s) de {d['ano']} com alerta a conferir"}
+
+
+ARQUIVO = "emendas.json"
+VERSAO = 1
+CAMPOS = {
+    "id": "identificador da linha; emendas.html#<id> abre a emenda no painel",
+    "esfera": "municipal, estadual ou federal",
+    "ano": "o exercício da emenda; fica de fora quando a fonte não o escreve",
+    "grupo": "sede: federal paga a quem só tem sede em Goiânia, que não se soma ao dinheiro da cidade; destino: as demais",
+    "valor": "o valor da emenda, quando a fonte publica",
+    "empenhado, liquidado, pago": "a parte da emenda na despesa do Município, já sem o que foi anulado",
+    "recebido": "o que o Portal da União diz que os favorecidos receberam",
+    "situacao": "a situação como o painel da Prefeitura ou o Estado escreve, na data de leitura em atualizado",
+    "pago_no_painel": "o pago que o painel da Prefeitura mostra, que pode divergir da despesa",
+    "alertas": "os códigos estão em alertas, com o texto de cada um",
+}
+
+
+def exportar(d: dict, gerado_em: str) -> dict:
+    """O mesmo dado da aba com os nomes por extenso, para outro sistema ler (pedido do titular de 24/12/2026).
+
+    Só reorganiza o que a aba já mostra: nenhuma conta nova, e o que falta na fonte fica de fora da linha."""
+    esfera = {s[0]: s for s in M.ESFERAS}
+    nome = {"i": "id", "a": "ano", "n": "numero", "au": "parlamentar", "en": "entidade", "c": "cnpj", "fi": "finalidade",
+            "ar": "area", "si": "situacao", "pr": "processo", "ti": "tipo", "v": "valor", "ep": "empenhado",
+            "lq": "liquidado", "pg": "pago", "re": "recebido", "pp": "pago_no_painel", "al": "alertas", "h": "sha256"}
+    cad = {"n": "nome", "r": "razao_social", "f": "nome_fantasia", "s": "situacao", "ds": "situacao_desde", "ab": "aberta_em",
+           "na": "natureza", "cn": "cnae", "mu": "municipio", "uf": "uf", "en": "endereco", "te": "telefone", "em": "email",
+           "lido": "lido_em"}
+    emendas = []
+    for e in d["emendas"]:
+        x = {n: e[k] for k, n in nome.items() if k in e}
+        x["esfera"], x["grupo"] = esfera[e["e"]], "sede" if e.get("g") == "s" else "destino"
+        x["empenhos"] = [{"numero": n, "parte": v} | dict(zip(
+            ("data", "orgao", "credor", "documento", "valor", "anulado", "liquidado", "pago", "ultimo_pagamento"), d["empenhos"][n]))
+            for n, v in e.get("em", [])]
+        emendas.append(x)
+    entidades = {c: {n: e[k] for k, n in cad.items() if k in e} | {"responsaveis": [{"nome": q[0], "cargo": q[1], "desde": q[2]}
+                                                                                     for q in e.get("q", [])]}
+                 for c, e in d["entidades"].items()}
+    return {"versao": VERSAO, "gerado_em": gerado_em, "pagina": "https://amcjardimamerica-arch.github.io/onisciente/emendas.html",
+            "exercicio": d["ano"], "atualizado": d["atualizado"], "campos": CAMPOS, "resumo": d["resumo"],
+            "alertas": {a["id"]: {"titulo": a["t"], "texto": a["d"], "gravidade": a["g"]} for a in d["alertas"]},
+            "faltas": [{"titulo": f["t"], "quantas": f["n"], "motivo": f["p"]} for f in d["faltas"]],
+            "emendas": emendas, "entidades": entidades}
