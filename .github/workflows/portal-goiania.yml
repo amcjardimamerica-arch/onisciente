@@ -1,0 +1,46 @@
+# O portal da transparência da Prefeitura, módulo a módulo (onisciente/coletores/portal_goiania.py).
+# Lê só as páginas que abrem ao robô e grava em dados/onisciente/portal, sem tocar nos bancos .db que as
+# outras rotinas gravam. Roda aos sábados e quando o coletor ou a configuração mudam.
+name: Portal da Prefeitura — coleta por módulo
+on:
+  schedule: [{cron: "20 9 * * 6"}]
+  workflow_dispatch:
+    inputs:
+      modulos: {description: "Módulos (ids separados por vírgula; vazio lê todos)", default: ""}
+      completa: {description: "Reler todos os períodos do escopo", type: boolean, default: false}
+  push:
+    branches: ["claude/portais-**"]
+    paths: ["config/portal_goiania.yml", "onisciente/coletores/portal_goiania.py"]
+permissions: {contents: write}
+concurrency: {group: portal-goiania, cancel-in-progress: false}
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            onisciente
+            config
+            alvos
+            dados/onisciente/portal
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --quiet PyYAML
+      - name: Ler o portal
+        env:
+          MODULOS: ${{ inputs.modulos }}
+          COMPLETA: ${{ inputs.completa }}
+        run: |
+          args=(--modulos "$MODULOS"); [ "$COMPLETA" = "true" ] && args+=(--completa)
+          python -m onisciente.coletores.portal_goiania "${args[@]}"
+      - name: Gravar
+        if: always()
+        run: |
+          git config user.name "vigilancia-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add dados/onisciente/portal
+          git diff --staged --quiet && exit 0
+          git commit -qm "Portal da Prefeitura: coleta por módulo"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep $((i*5)); done; exit 1

@@ -1,0 +1,112 @@
+# O portal da transparência da Prefeitura de Goiânia, módulo a módulo (onisciente/coletores/portal_goiania.py).
+# Só as páginas do TransWeb, que abrem ao robô. Os nomes dos campos e dos botões são os da própria página,
+# lidos em 24/12/2026; quando a página mudar, a coleta falha às claras e o nome novo entra aqui.
+base: https://www10.goiania.go.gov.br/TransWeb/
+anos: [2024, 2025, 2026]
+
+modulos:
+  - id: ordem_cronologica
+    nome: Pagamentos na ordem cronológica
+    pagina: Portal_DespesasOrdemCronologica.aspx
+    recorte: mes
+    campo_ano: wtcboAno
+    campo_mes: wtcboMes
+    botao: Buscar
+    data: DataPagamento
+    valor: VlPago
+  - id: transferencias
+    nome: Convênios e transferências realizadas
+    pagina: Portal_DespesasTransferencias.aspx
+    recorte: ano
+    campo_ano: wtcboAno
+    campo_mes: wtcboMes
+    botao: Buscar
+    data: DataPublicacao
+    valor: ValorRepassado
+  - id: acordos
+    nome: Acordos e parcerias sem repasse
+    pagina: Portal_AcordoseParcerias.aspx
+    recorte: ano
+    campo_ano: wtcboAno
+    campo_mes: wtcboMes
+    botao: Buscar
+    data: DtVigenciaIni
+  - id: contratos
+    nome: Contratos e convênios
+    pagina: Portal_ContratoseConvenios.aspx
+    recorte: tudo
+    separador: ","
+    datas_do_escopo: [DtFirmatura, DataPublicacao, DtVigenciaIni]
+    inicio_da_vigencia: DtVigenciaIni
+    fim_da_vigencia: DtVigenciaFim
+    data: DtFirmatura
+    valor: ValorContrato
+  - id: fiscais
+    nome: Fiscais dos contratos
+    pagina: Portal_ContratoseConveniosFiscais.aspx
+    recorte: ano
+    campo_ano: wtcboAno
+    campo_mes: wtcboMes
+    botao: Buscar
+  - id: licitacoes
+    nome: Processos licitatórios
+    pagina: Portal_Licitacoes.aspx
+    recorte: ano
+    campo_ano: wtcboAno
+    campo_mes: wtcboMes
+    botao: Buscar
+    data: Data_Abertura
+    valor: Valor_Homologado
+  - id: processos_aquisicao
+    nome: Processos de aquisição
+    pagina: Portal_ProcessosAquisicao.aspx
+    recorte: ano
+    campo_ano: wtcboAno
+    botao: Pesquisar
+    data: Data Abertura
+  - id: sancoes
+    nome: Empresas e pessoas sancionadas
+    pagina: Portal_ListaSancoes.aspx
+    recorte: tudo
+    cabecalho: [Empresa, NumeroCpfCnpj, Orgao, AnoLicitacao, NumeroLicitacao, Objeto, DataInicioSancao, DataFimSansao]
+    data: DataInicioSancao
+  - id: diarias
+    nome: Diárias e passagens
+    pagina: Portal_DiariasPassagens.aspx
+    recorte: ano
+    campo_ano: wtcboAno
+    campo_mes: wtcboMes
+    botao: Pesquisar
+    data: DataInicio
+    valor: Valor
+  - id: receitas
+    nome: Receita arrecadada, mês a mês
+    pagina: Portal_Receitas.aspx
+    recorte: mes
+    campo_ano: wtcboAno
+    campo_mes: wtcboMes
+    botao: Buscar
+    valor: Valor do Mês
+  - id: emergencial
+    nome: Contratações emergenciais
+    pagina: Portal_DespesasEmergencial.aspx
+    recorte: tudo
+    datas_do_escopo: [DataCelebracao]
+    data: DataCelebracao
+  - id: divida_ativa
+    nome: Dívida ativa
+    pagina: Portal_DividaAtiva.aspx
+    recorte: ano
+    campo_ano: wt23
+    campo_que_filtra: wt23
+    # A lista traz o nome de cada devedor e parou em 23/01/2025. O nome não é republicado (a dívida pode ter
+    # sido paga desde então): ficam a contagem, a soma por ano, o código de integridade e o endereço.
+    so_resumo: true
+    data: DataDivida
+    valor: ValorDevido
+
+documentos:
+  - {id: lrf, nome: Relatórios da Lei de Responsabilidade Fiscal, pagina: Portal_LRF.aspx, campo_ano: wt12}
+  - {id: orcamento, nome: Planejamento e orçamento, pagina: Portal_Orcamento.aspx, campo_ano: wt12}
+  - {id: contabilidade, nome: Balanço geral, pagina: Portal_Contabilidade.aspx, campo_ano: wt12}
+  - {id: prestacao_contas, nome: Prestação de contas, pagina: PrestacaoContas.aspx, campo_ano: wt12}
