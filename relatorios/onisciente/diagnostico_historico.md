@@ -10,33 +10,33 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 |---|---:|---:|---:|---:|---:|
 | Cadastro das empresas na Receita Federal (CNPJ e QSA) | 38 | 38 | 0 | 0 | 0 |
 | Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 3.3 |
-| Cota-parte do Estado (Secretaria da Economia de Goiás) | 7 | 7 | 0 | 0 | 58.1 |
+| Cota-parte do Estado (Secretaria da Economia de Goiás) | 7 | 7 | 0 | 0 | 56.2 |
 | Execução item a item no portal de Goiânia (TransWeb) | 1870 | 1870 | 0 | 0 | 845.0 |
-| Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 130.9 |
+| Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 130.6 |
 | FNDE (liberações da educação) | 1231 | 1231 | 0 | 0 | 937.1 |
 | Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 100.0 |
-| folha_goiania | 1723 | 1722 | 1 | 0 | 6218.0 |
-| Portais e endereços configurados | 25 | 17 | 8 | 0 | 277.8 |
+| folha_goiania | 1723 | 1722 | 1 | 0 | 6176.3 |
+| Portais e endereços configurados | 25 | 17 | 8 | 0 | 334.7 |
 | Impedimentos (CEPIM e inidôneos do TCU) | 5 | 2 | 3 | 0 | 4.4 |
-| indicadores | 9 | 7 | 2 | 0 | 173.7 |
-| ipca | 2 | 2 | 0 | 0 | 2.4 |
-| Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 59.1 |
+| indicadores | 11 | 9 | 2 | 0 | 177.9 |
+| ipca | 2 | 2 | 0 | 0 | 6.6 |
+| Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.5 |
 | Contratações (PNCP) | 3359 | 3359 | 0 | 0 | 62876.2 |
 | Documentos dos contratos no PNCP (quem assina pela contratada) | 4094 | 4094 | 0 | 0 | 6581.1 |
 | Documentos das contratações no PNCP (edital, termo de referência, estudo técnico) | 6951 | 6951 | 0 | 0 | 7373.1 |
 | Detalhe das compras e contratos (PNCP e Compras.gov.br) | 19709 | 19645 | 64 | 0 | 98864.8 |
 | Diário Oficial pelo Querido Diário | 190 | 4 | 186 | 0 | 852.4 |
 | Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 1.9 |
-| SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 26.2 |
-| SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 1.1 |
+| SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 23.4 |
+| SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 0.9 |
 | Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 25.7 |
 | Leis de Goiânia baixadas do SILEG | 48 | 47 | 1 | 0 | 94.3 |
 | Procura das leis não localizadas no SILEG | 15 | 15 | 0 | 0 | 20.3 |
-| Demonstrativo da educação (SIOPE) | 17 | 17 | 0 | 0 | 35.5 |
-| Demonstrativo da saúde (SIOPS) | 18 | 18 | 0 | 0 | 28.4 |
+| Demonstrativo da educação (SIOPE) | 17 | 17 | 0 | 0 | 34.2 |
+| Demonstrativo da saúde (SIOPS) | 18 | 18 | 0 | 0 | 25.9 |
 | Decisões do TCM-GO | 12 | 4 | 8 | 0 | 126.5 |
 | Decisões do TCU | 9 | 9 | 0 | 0 | 26.0 |
-| Transferências constitucionais (Tesouro) | 2 | 2 | 0 | 0 | 15.1 |
+| Transferências constitucionais (Tesouro) | 2 | 2 | 0 | 0 | 38.2 |
 | Transferegov (transferências especiais e convênios) | 1 | 1 | 0 | 0 | 5.5 |
 | Transferências federais (Portal da Transparência) | 35 | 35 | 0 | 0 | 36.5 |
 
