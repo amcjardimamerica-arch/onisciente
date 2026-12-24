@@ -404,3 +404,87 @@ def test_contrato_sem_detalhe_lido_tem_a_prova_da_pagina_do_mes():
     detalhe = dict(pagina, url="https://pncp.gov.br/api/pncp/v1/orgaos/x/contratos/2026/1081")
     coletas["contrato 25141524000123-2-001081/2026"] = detalhe
     assert L.custodia_do_contrato("25141524000123-2-001081/2026", coletas, "2026-12") == [detalhe]
+
+
+def test_inexigibilidade_leva_a_justificativa_dos_documentos_e_o_pregao_pelo_termo(banco):
+    """Requisitos 255 e 260 (23/12/2026): a inexigibilidade de objeto que o Município licita diz o que os documentos
+    da contratação no PNCP alegam (com o trecho da fonte) ou que nenhum documento lido alega; o pregão cujo termo de
+    referência declara serviço especial de engenharia vira alerta de concorrência obrigatória."""
+    import json
+    b = banco
+    b.inserir("pncp_compras_arquivos", {"compra_id": "01393989000103-1-000003/2025", "sequencial_documento": 1,
+                                        "tipo": "Ato que autoriza a Contratação Direta", "situacao": "lido",
+                                        "temas": "exclusividade",
+                                        "trechos": json.dumps({"exclusividade": ["a empresa detém a exclusividade "
+                                                                                 "na distribuição das cestas"]}),
+                                        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/01393989000103/compras/2025/3/"
+                                               "arquivos/1", "sha256": "d" * 64})
+    _compra(b, "01234567000100-1-000011/2025", "2025-10", "Pregão - Eletrônico", SMS,
+            "Contratação de serviços de manutenção predial", 700000.0, "Lei 14.133/2021, Art. 28, I")
+    b.inserir("pncp_compras_arquivos", {"compra_id": "01234567000100-1-000011/2025", "sequencial_documento": 1,
+                                        "tipo": "Termo de Referência", "situacao": "lido", "temas": "engenharia_especial",
+                                        "trechos": json.dumps({"engenharia_especial": ["trata-se de serviço especial "
+                                                                                       "de engenharia"]}),
+                                        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/01234567000100/compras/2025/11/"
+                                               "arquivos/1", "sha256": "e" * 64})
+    b.con.commit()
+    r = L.conferir(b.con, mapa=carregar_mapa(), desde=2024)
+    i = _tipo(r, "inexigivel_com_concorrencia")[0]
+    assert i.dados["justificativa"] == ["exclusividade"] and "alegam exclusividade do fornecedor" in i.descricao
+    assert "detém a exclusividade" in i.descricao
+    # o documento citado vai na custódia da ficha
+    assert any(o.get("sha256") == "d" * 64 for o in i.dados["custodia"])
+    p_ = {a.chave: a for a in _tipo(r, "pregao_obra")}["01234567000100-1-000011/2025"]
+    assert any(o.get("sha256") == "e" * 64 for o in p_.dados["custodia"])
+    p = {a.chave: a for a in _tipo(r, "pregao_obra")}
+    assert "01234567000100-1-000011/2025" in p and p["01234567000100-1-000011/2025"].dados["pelo_termo"]
+    assert "serviço especial de engenharia" in p["01234567000100-1-000011/2025"].descricao
+    # sem documento que alegue, a ficha diz que nenhum dos lidos traz a justificativa
+    assert L._justificativa({"lidos": 2, "temas": {"obra": "x"}})[0].startswith("; nenhum dos 2 documento(s)")
+
+
+def test_tema_negado_ou_citacao_da_lei_nao_conta_como_afirmado(banco):
+    """Revisão de 23/12/2026: "não se trata de serviço especial de engenharia" e a citação da lei que define o
+    serviço especial não fazem o pregão virar alerta; só o termo de referência que afirma o serviço especial."""
+    import json
+    assert not L.afirma("engenharia_especial", "Não se trata de serviço especial de engenharia, mas comum")
+    assert not L.afirma("engenharia_especial", "conforme o art. 6º, XXI, b, serviço especial de engenharia é")
+    assert not L.afirma("exclusividade", "não há exclusividade de fornecedor para o objeto")
+    # o caso real de 2026: o termo explica as modalidades, não classifica o objeto
+    assert not L.afirma("engenharia_especial", "É proibida a utilização do pregão para contratação de serviços "
+                                               "técnicos especializados, e de obras e serviços especiais de engenharia")
+    assert L.afirma("engenharia_especial", "O objeto é serviço especial de engenharia, pela complexidade")
+    # a citação da lei não apaga a afirmação sobre o objeto
+    assert L.afirma("engenharia_especial", "Nos termos da Lei 14.133/2021, o objeto desta contratação é serviço "
+                                           "especial de engenharia pela sua alta complexidade")
+    assert L.afirma("exclusividade", "constituída nos termos do Decreto Lei nº 509, de 20 de março de 1969, detém a "
+                                     "exclusividade na execução dos serviços postais")
+    # o trecho citado fica centrado na ocorrência aceita, mesmo quando ela está longe do começo
+    longo = "x " * 200 + "a contratação se dá por inviabilidade de competição, pois o fornecedor é único"
+    pos = L._ocorrencia_afirmada("inviabilidade", longo)
+    assert "inviabilidade de competição" in L._centrado(longo, pos)
+    b = banco
+    _compra(b, "01234567000100-1-000012/2025", "2025-11", "Pregão - Eletrônico", SMS,
+            "Contratação de serviços de manutenção elétrica", 600000.0, "Lei 14.133/2021, Art. 28, I")
+    b.inserir("pncp_compras_arquivos", {"compra_id": "01234567000100-1-000012/2025", "sequencial_documento": 1,
+                                        "tipo": "Termo de Referência", "situacao": "lido", "temas": "engenharia_especial",
+                                        "trechos": json.dumps({"engenharia_especial": ["Não se trata de serviço "
+                                                                                       "especial de engenharia"]}),
+                                        "url": "https://pncp.gov.br/api/pncp/v1/orgaos/01234567000100/compras/2025/12/"
+                                               "arquivos/1", "sha256": "f" * 64})
+    b.con.commit()
+    r = L.conferir(b.con, mapa=carregar_mapa(), desde=2024)
+    assert "01234567000100-1-000012/2025" not in {a.chave for a in _tipo(r, "pregao_obra")}
+    # um edital anterior que afirma o tema não esconde o mesmo tema no termo de referência que vem depois
+    _compra(b, "01234567000100-1-000013/2025", "2025-12", "Pregão - Eletrônico", SMS,
+            "Contratação de serviços de manutenção hidráulica", 500000.0, "Lei 14.133/2021, Art. 28, I")
+    for seq, tipo in ((1, "Edital"), (2, "Termo de Referência")):
+        b.inserir("pncp_compras_arquivos", {"compra_id": "01234567000100-1-000013/2025", "sequencial_documento": seq,
+                                            "tipo": tipo, "situacao": "lido", "temas": "engenharia_especial",
+                                            "trechos": json.dumps({"engenharia_especial": ["o objeto é serviço "
+                                                                                           "especial de engenharia"]}),
+                                            "url": f"https://pncp.gov.br/api/pncp/v1/orgaos/01234567000100/compras/"
+                                                   f"2025/13/arquivos/{seq}", "sha256": "a" * 64})
+    b.con.commit()
+    r = L.conferir(b.con, mapa=carregar_mapa(), desde=2024)
+    assert "01234567000100-1-000013/2025" in {a.chave for a in _tipo(r, "pregao_obra")}

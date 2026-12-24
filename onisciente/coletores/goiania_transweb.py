@@ -26,6 +26,7 @@ import inspect
 import io
 import json
 import re
+import sqlite3
 import time
 import tomllib
 import unicodedata
@@ -1966,13 +1967,15 @@ def consulta_das_ordens(consulta: str) -> str:
     return consulta + SUFIXO_ORDENS
 
 
-def empenhos_sem_ordem(con, consulta: str, *, maiores: int = 9) -> list[dict]:
+def empenhos_sem_ordem(con, consulta: str, *, maiores: int = 9, criar: bool = True) -> list[dict]:
     """Os empenhos com pagamento gravado pela ``consulta`` cuja ordem de pagamento (pelo número publicado com
     o pagamento) ainda não foi lida como ato próprio, na ordem em que o motor os lê: primeiro os dos
     ``maiores`` credores de cada função pelo pago (as saídas das contas uma a uma do parecer), depois os
     demais; em cada grupo, do empenho de maior pago para o menor. Cada um vem com os dados do pagamento
-    gravado (órgão, credor, documento, natureza, fonte, função e subfunção), que a ordem herda."""
-    criar_tabelas(con)
+    gravado (órgão, credor, documento, natureza, fonte, função e subfunção), que a ordem herda. ``criar`` falso
+    lê um banco aberto só para leitura (o principal, na rodada em janela)."""
+    if criar:
+        criar_tabelas(con)
     lidas = {(e, o) for e, o in con.execute(
         "select empenho, ordem from despesa_eventos where tipo = 'ordem_pagamento' and ordem != ''")}
     por_emp: dict[str, dict] = {}
@@ -2001,13 +2004,36 @@ def empenhos_sem_ordem(con, consulta: str, *, maiores: int = 9) -> list[dict]:
     return faltam
 
 
+def fila_das_ordens(con, consulta: str, principal=None) -> list[dict]:
+    """Os empenhos sem a ordem lida (``empenhos_sem_ordem``) pelo banco ``principal`` quando ele é outro arquivo
+    (a rodada em janela), tirando os que o banco do motor já leu nesta rodada; sem ele, pelo próprio banco."""
+    if principal is None:
+        return empenhos_sem_ordem(con, consulta)
+    from pathlib import Path as _Path
+    from .. import partes as _partes
+    try:
+        outro = _partes.conectar_leitura(_Path(principal))
+    except Exception:  # noqa: BLE001 (sem o principal legível, a fila é a do banco do motor)
+        return empenhos_sem_ordem(con, consulta)
+    try:
+        fila = empenhos_sem_ordem(outro, consulta, criar=False)
+    except sqlite3.Error:
+        return empenhos_sem_ordem(con, consulta)
+    finally:
+        outro.close()
+    ja = {e for (e,) in con.execute("select distinct empenho from despesa_eventos where tipo = 'ordem_pagamento'")}
+    return [d for d in fila if d["empenho"] not in ja]
+
+
 def motor_ordens(ctx, portal: Portal, *, consultas: Iterable[str] | None = None,
-                 limite: int | None = None) -> dict:
+                 limite: int | None = None, principal=None) -> dict:
     """Lê no popup de pagamento as ordens de pagamento dos empenhos pagos que o banco ainda não tem como ato
     próprio (``empenhos_sem_ordem``), até ``ordens_por_rodada`` popups (ou ``limite``) e até o fim do tempo do
     motor. O popup inteiro troca as ordens gravadas antes do mesmo empenho; o popup lido em parte só soma.
     Registra a rodada em ``despesa_consultas`` (consulta ``<consulta>:ordens``, dia da leitura), com a
-    situação ``ordens``, ``ordens_em_parte`` ou ``falha``: nunca ``lida``, que é a dos meses inteiros."""
+    situação ``ordens``, ``ordens_em_parte`` ou ``falha``: nunca ``lida``, que é a dos meses inteiros.
+    ``principal`` é o banco inteiro quando o motor roda no banco temporário da janela: a fila (os pagamentos e as
+    ordens já lidas) vem dele, e o que se lê é gravado no banco do motor, que a soma da janela leva ao principal."""
     con = ctx.banco.con
     criar_tabelas(con)
     resumo = {"empenhos": 0, "ordens": 0, "em_parte": 0, "falhas": 0}
@@ -2027,7 +2053,7 @@ def motor_ordens(ctx, portal: Portal, *, consultas: Iterable[str] | None = None,
         lidos = ordens = em_parte = falhas = 0
         notas: list[str] = []
         with sessao_de_cookies():
-            for d in empenhos_sem_ordem(con, c.id)[:teto]:
+            for d in fila_das_ordens(con, c.id, principal)[:teto]:
                 if fim is not None and time.monotonic() > fim - 60:
                     notas.append("parou antes do fim do tempo do motor")
                     break
