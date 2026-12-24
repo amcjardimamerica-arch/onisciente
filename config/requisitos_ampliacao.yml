@@ -894,3 +894,15 @@
     beneficiário ou fora de proporção, convênio repetido e pagamento demorado com a justificativa da ordem em branco."
   falta: ''
   trava: testes/test_portal_goiania.py::test_alertas_saem_das_proprias_listas
+- id: 339
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: A rodada que refaz as telas do painel publica as telas feitas com o código atual do main, sem desfazer o
+    que outro PR juntou durante a rodada.
+  situacao: cumprido
+  evidencia: 'A rodada das filas das 15h50 de 24/12/2026 publicou as telas geradas com o código do começo da rodada e
+    desfez a aba Emendas e outras páginas juntadas no meio dela (commit bef46d0; a tarefa das emendas as refez em
+    a36f6d1). Os fluxos que refazem as telas (diária, filas, leis, mensal, preços e série) refazem de novo, depois do
+    rebase, quando o main mudou durante a rodada (git rev-list a partir do commit inicial), com o código atual e o
+    banco da rodada, antes do envio.'
+  falta: ''
+  trava: testes/test_agenda_publicacao.py::test_rodada_que_refaz_as_telas_refaz_de_novo_com_o_main_atual_antes_de_publicar
