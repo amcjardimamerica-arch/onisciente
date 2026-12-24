@@ -267,7 +267,7 @@
      "com_data_de_outro_periodo": 99
     },
     "2026-10": {
-     "lido_em": "2026-12-24T15:27:48+00:00",
+     "lido_em": "2026-12-24T15:50:30+00:00",
      "sha256": "1f1308d540fcda5dec79f170cdc637e70c4b871fefad30fddd21f5110e81c68a",
      "bytes": 1868514,
      "linhas_na_fonte": 2807,
@@ -275,7 +275,7 @@
      "com_data_de_outro_periodo": 232
     },
     "2026-11": {
-     "lido_em": "2026-12-24T15:27:52+00:00",
+     "lido_em": "2026-12-24T15:50:34+00:00",
      "sha256": "bd1bba1eeb09e4929c4e51ddafeb52cfed731057fda49ceb1441ee64f2c76a18",
      "bytes": 2087646,
      "linhas_na_fonte": 3136,
@@ -283,7 +283,7 @@
      "com_data_de_outro_periodo": 216
     },
     "2026-12": {
-     "lido_em": "2026-12-24T15:27:55+00:00",
+     "lido_em": "2026-12-24T15:50:38+00:00",
      "sha256": "c3117cba49f091a6f1763866cc824edbab4da5479bf788c20f2de7029271ae14",
      "bytes": 1750530,
      "linhas_na_fonte": 2629,
@@ -336,7 +336,7 @@
      "linhas": 453
     },
     "2026": {
-     "lido_em": "2026-12-24T15:29:47+00:00",
+     "lido_em": "2026-12-24T15:50:44+00:00",
      "sha256": "01cbeee404d77dbbfeb7d27ad1ff44e248f5cef4ce20d5076df6507a32cdbbd8",
      "bytes": 196794,
      "linhas_na_fonte": 521,
@@ -390,7 +390,7 @@
      "com_data_de_outro_periodo": 76
     },
     "2026": {
-     "lido_em": "2026-12-24T15:31:04+00:00",
+     "lido_em": "2026-12-24T15:51:43+00:00",
      "sha256": "8416ab91b93af5f44a0fe2ad536d4ed73c1d61c03b79de2e5a5c08d14845fccb",
      "bytes": 19178,
      "linhas_na_fonte": 35,
@@ -430,7 +430,7 @@
    "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_ContratoseConvenios.aspx",
    "recortes": {
     "tudo": {
-     "lido_em": "2026-12-24T15:31:10+00:00",
+     "lido_em": "2026-12-24T15:51:49+00:00",
      "sha256": "f79b596211c1e1845b55e9b7e5d4c6e60a46ba5f2263793bd43d194a51db5763",
      "bytes": 10830692,
      "linhas_na_fonte": 23385,
@@ -480,8 +480,8 @@
      "linhas": 333
     },
     "2026": {
-     "lido_em": "2026-12-24T15:31:34+00:00",
-     "sha256": "31a7de2aad27c78edf8a61b3c1e8956788183f9573083a9dc630709f45c83324",
+     "lido_em": "2026-12-24T15:51:57+00:00",
+     "sha256": "4252b92d677de1e144e37decdb859f38a946bcc3a617a3f20c5e7b57f8a02386",
      "bytes": 223688,
      "linhas_na_fonte": 391,
      "linhas": 391
@@ -503,7 +503,7 @@
     },
     "fiscais_2026.jsonl.gz": {
      "linhas": 391,
-     "sha256": "82e76b3db9b64108dd0b0d7b216e21f51cab4556ec18b6019f6963e2b265813a"
+     "sha256": "6bc5386d6b40b50b1d1cc54903b2a713e76f765a7af797ded63d238156bd0886"
     }
    }
   },
@@ -528,7 +528,7 @@
      "com_data_de_outro_periodo": 54
     },
     "2026": {
-     "lido_em": "2026-12-24T15:32:03+00:00",
+     "lido_em": "2026-12-24T15:52:04+00:00",
      "sha256": "ef8b7f0995c5465654134f06ab965cdae620b6c530770c006fdbbaaf5b3140f0",
      "bytes": 315097,
      "linhas_na_fonte": 633,
@@ -575,7 +575,29 @@
   "processos_aquisicao": {
    "nome": "Processos de aquisição",
    "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_ProcessosAquisicao.aspx",
-   "recortes": {},
+   "recortes": {
+    "2024": {
+     "lido_em": "2026-12-24T15:52:15+00:00",
+     "sha256": "d6b24754c79a9cc77e84e6abf773018df313c166870dce2817defb4aee1bd0c5",
+     "bytes": 1367,
+     "linhas_na_fonte": 2,
+     "linhas": 2
+    },
+    "2025": {
+     "lido_em": "2026-12-24T15:52:18+00:00",
+     "sha256": "c501485afce09d4c9bf5ffa796350e3bc7febcf498006358d2c6ac054a7aeadb",
+     "bytes": 52,
+     "linhas_na_fonte": 0,
+     "linhas": 0
+    },
+    "2026": {
+     "lido_em": "2026-12-24T15:52:20+00:00",
+     "sha256": "c501485afce09d4c9bf5ffa796350e3bc7febcf498006358d2c6ac054a7aeadb",
+     "bytes": 52,
+     "linhas_na_fonte": 0,
+     "linhas": 0
+    }
+   },
    "colunas": [
     "Numero",
     "Data Abertura",
@@ -583,14 +605,27 @@
     "Solicitante",
     "Situacao"
    ],
-   "arquivos": {}
+   "arquivos": {
+    "processos_aquisicao_2024.jsonl.gz": {
+     "linhas": 2,
+     "sha256": "21326e06cf496c7f55c05e3b1b61a2ffc893d2899c578bf5c9ab420a4762873e"
+    },
+    "processos_aquisicao_2025.jsonl.gz": {
+     "linhas": 0,
+     "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    "processos_aquisicao_2026.jsonl.gz": {
+     "linhas": 0,
+     "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    }
+   }
   },
   "sancoes": {
    "nome": "Empresas e pessoas sancionadas",
    "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_ListaSancoes.aspx",
    "recortes": {
     "tudo": {
-     "lido_em": "2026-12-24T15:32:20+00:00",
+     "lido_em": "2026-12-24T15:52:22+00:00",
      "sha256": "513c2c129891248509faed9af9187746292ae95b09f3e62c2225a47bfafd0f17",
      "bytes": 1109,
      "linhas_na_fonte": 2,
@@ -633,7 +668,7 @@
      "linhas": 201
     },
     "2026": {
-     "lido_em": "2026-12-24T15:32:27+00:00",
+     "lido_em": "2026-12-24T15:52:24+00:00",
      "sha256": "881277837ab7f0c88ab70a9a87849b46a310552731b57865cfd3d8d9cc755cea",
      "bytes": 21262,
      "linhas_na_fonte": 52,
@@ -904,22 +939,22 @@
      "linhas": 188
     },
     "2026-10": {
-     "lido_em": "2026-12-24T15:44:45+00:00",
+     "lido_em": "2026-12-24T15:52:27+00:00",
      "sha256": "9137d774f1aa0e6e1c8d02c33ae439a4ec88f6903946462eec16e4b34237fd34",
      "bytes": 46238,
      "linhas_na_fonte": 188,
      "linhas": 188
     },
     "2026-11": {
-     "lido_em": "2026-12-24T15:45:14+00:00",
-     "sha256": "c664d710e116c81d632c159ba758c7373bc9a9150c555b17fc9a96b63235467e",
+     "lido_em": "2026-12-24T15:52:50+00:00",
+     "sha256": "69de106df73c84da69bc4b4a597ed1881cff9a3fb6d36ab092cebed8dce0eedc",
      "bytes": 46212,
      "linhas_na_fonte": 188,
      "linhas": 188
     },
     "2026-12": {
-     "lido_em": "2026-12-24T15:45:36+00:00",
-     "sha256": "6614012da9128b2388e120f4a52d5624231e7af7063d97d51cf3a5910538d252",
+     "lido_em": "2026-12-24T15:53:12+00:00",
+     "sha256": "e7f29de573ff66e05f8551b3e4be5d10d2e5bd4f62ee941704368a07f06b438a",
      "bytes": 46105,
      "linhas_na_fonte": 188,
      "linhas": 188
@@ -947,7 +982,7 @@
     },
     "receitas_2026.jsonl.gz": {
      "linhas": 2229,
-     "sha256": "cf2a46e049adb713fcd9835048c42f366d7465c39bba4791527209e2c899ae76"
+     "sha256": "22b5e563dc0f298619a80107ebfef8c18558ac95218408586a70980d467866c0"
     }
    }
   },
@@ -956,7 +991,7 @@
    "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_DespesasEmergencial.aspx",
    "recortes": {
     "tudo": {
-     "lido_em": "2026-12-24T15:45:58+00:00",
+     "lido_em": "2026-12-24T15:53:34+00:00",
      "sha256": "d36e831a5dc3b63da827adaad1e3c129fb75348a5f56008606bb84bfc80a2360",
      "bytes": 110593,
      "linhas_na_fonte": 564,
@@ -1110,10 +1145,9 @@
    "nome": "Relatórios da Lei de Responsabilidade Fiscal",
    "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_LRF.aspx",
    "avisos": [
-    "Grupo: a página não oferece 2024, 2025, 2026",
     "Relatório de Serviços: a página não oferece 2024, 2025, 2026"
    ],
-   "lido_em": "2026-12-24T15:47:07+00:00",
+   "lido_em": "2026-12-24T15:53:37+00:00",
    "itens": [
     {
      "grupo": "Relatório Resumido da Execução Orçamentária",
@@ -2375,10 +2409,9 @@
    "nome": "Planejamento e orçamento",
    "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_Orcamento.aspx",
    "avisos": [
-    "Grupo: a página não oferece 2024, 2025, 2026",
     "PPA - Plano Plurianual: a página não oferece 2024, 2025"
    ],
-   "lido_em": "2026-12-24T15:47:10+00:00",
+   "lido_em": "2026-12-24T15:53:41+00:00",
    "itens": [
     {
      "grupo": "PPA - Plano Plurianual",
@@ -2680,10 +2713,9 @@
    "nome": "Balanço geral",
    "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_Contabilidade.aspx",
    "avisos": [
-    "Grupo: a página não oferece 2024, 2025, 2026",
     "Balanço Geral: a página não oferece 2026"
    ],
-   "lido_em": "2026-12-24T15:47:12+00:00",
+   "lido_em": "2026-12-24T15:53:44+00:00",
    "itens": [
     {
      "grupo": "Balanço Geral",
@@ -2943,10 +2975,9 @@
    "nome": "Prestação de contas",
    "url": "https://www10.goiania.go.gov.br/TransWeb/PrestacaoContas.aspx",
    "avisos": [
-    "Grupo: a página não oferece 2024, 2025, 2026",
     "Comurg: a página não oferece 2024, 2025, 2026"
    ],
-   "lido_em": "2026-12-24T15:47:14+00:00",
+   "lido_em": "2026-12-24T15:53:45+00:00",
    "itens": [
     {
      "grupo": "Secretaria Municipal de Finanças",
@@ -3323,5 +3354,5 @@
    ]
   }
  },
- "atualizado_em": "2026-12-24T15:47:16+00:00"
+ "atualizado_em": "2026-12-24T15:53:46+00:00"
 }
