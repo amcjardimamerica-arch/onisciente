@@ -8,10 +8,10 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 
 | Motor | Chamadas | Certas | Falhas | 429 | Tempo (s) |
 |---|---:|---:|---:|---:|---:|
-| Cadastro das empresas na Receita Federal (CNPJ e QSA) | 1355 | 1353 | 2 | 0 | 547.0 |
+| Cadastro das empresas na Receita Federal (CNPJ e QSA) | 38 | 38 | 0 | 0 | 0 |
 | Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 3.3 |
 | Cota-parte do Estado (Secretaria da Economia de Goiás) | 7 | 7 | 0 | 0 | 58.1 |
-| Execução item a item no portal de Goiânia (TransWeb) | 1870 | 1870 | 0 | 0 | 716.7 |
+| Execução item a item no portal de Goiânia (TransWeb) | 1870 | 1870 | 0 | 0 | 845.0 |
 | Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 130.9 |
 | FNDE (liberações da educação) | 1231 | 1231 | 0 | 0 | 937.1 |
 | Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 100.0 |

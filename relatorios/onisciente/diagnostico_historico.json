@@ -43,15 +43,13 @@
   {
    "motor": "cnpj",
    "nome": "Cadastro das empresas na Receita Federal (CNPJ e QSA)",
-   "chamadas": 1355,
-   "ok": 1353,
-   "falhas": 2,
-   "tentativas": 1355,
+   "chamadas": 38,
+   "ok": 38,
+   "falhas": 0,
+   "tentativas": 38,
    "http_429": 0,
-   "segundos": 547.0,
-   "erros": {
-    "URLError: [Errno 104] Connection reset by peer": 2
-   }
+   "segundos": 0,
+   "erros": {}
   },
   {
    "motor": "ctresb",
@@ -83,7 +81,7 @@
    "falhas": 0,
    "tentativas": 1870,
    "http_429": 0,
-   "segundos": 716.7,
+   "segundos": 845.0,
    "erros": {}
   },
   {
