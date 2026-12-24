@@ -131,6 +131,25 @@ def _arquivo(url: str, membros: str | None = None, completa: bool = False) -> di
     return out
 
 
+def _fundamentacoes(texto: str) -> dict:
+    """Para cada critério da cartilha, a fundamentação, a classificação e a quem se aplica, como a cartilha escreve.
+
+    O detalhamento de cada critério começa pela linha "N.N Pergunta?" e segue com "➢ Fundamentação: ...",
+    "➢ Classificação: ..." e "➢ Aplicável a: ...". O índice do começo da cartilha não tem essas marcas.
+    """
+    saida: dict = {}
+    for m in re.finditer(r"➢\s*Fundamenta[cç][aã]o:\s*(.+?)\s*➢\s*Classifica[cç][aã]o:\s*(.+?)\s*➢\s*Aplic[aá]vel a:\s*(.+?)"
+                         r"\s*➢", texto, flags=re.S):
+        antes = texto[max(0, m.start() - 1500): m.start()]
+        ids = re.findall(r"(?m)^(\d{1,2}\.\d{1,2})\.?\s+\S", antes)
+        if not ids:
+            continue
+        limpa = lambda t: re.sub(r"\s*\[p\d+\]\s*", " ", re.sub(r"\s+", " ", t)).strip()
+        saida.setdefault(ids[-1], {"fundamentacao": limpa(m.group(1)), "classificacao": limpa(m.group(2)),
+                                   "aplicavel_a": limpa(m.group(3))})
+    return saida
+
+
 def _texto(html: str) -> str:
     t = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", html)
     t = re.sub(r"(?s)<[^>]+>", " ", t)
@@ -154,8 +173,7 @@ def sondar(alvos: list[dict] | None = None) -> list[dict]:
                 texto = "\n".join(f"[p{n + 1}] {t}" for n, t in enumerate(paginas))
                 item["paginas"] = len(paginas)
                 item["caracteres"] = len(texto)
-                item["fundamentacao"] = [texto[max(0, m.start() - 300): m.start() + 900]
-                                         for m in re.finditer(r"(?i)fundamenta", texto)][:400]
+                item["fundamentacao"] = _fundamentacoes(texto)
         elif alvo.get("arquivos"):
             item["arquivos"] = [_arquivo(u, alvo.get("membros"), alvo.get("completa", False)) for u in alvo["arquivos"]]
         else:
