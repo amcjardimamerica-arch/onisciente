@@ -844,10 +844,14 @@ _MARCAS_DO_TEMA = {
     "obra": re.compile(r"\bOBRAS? DE ENGENHARIA\b|\bEXECUCAO DE OBRAS?\b"),
 }
 _NEGACAO = re.compile(r"\b(NAO|NEM|SEM|INEXISTE\w*|AUSENCIA)\b")
-# A citação da lei, e a explicação das modalidades ("é proibida a utilização do pregão para ... serviços especiais de
-# engenharia"), descrevem a regra e não o objeto.
-_CITACAO_DA_LEI = re.compile(r"\bART(IGO)?S?\b\.?|\bINCISO\b|\bALINEA\b|\bLEI\b|\bDECRETO\b|\bPARAGRAFO\b|§"
-                             r"|\bPROIBID\w*|\bVEDAD\w*|\bVEDAC\w*|\bMODALIDADE\b|\bUTILIZACAO DO PREGAO\b")
+# A explicação das modalidades ("é proibida a utilização do pregão para ... serviços especiais de engenharia")
+# descreve a regra e nunca conta. A citação da lei só tira o tema quando nada perto dele o afirma sobre o objeto:
+# "nos termos da Lei 14.133/2021, o objeto é serviço especial de engenharia" e "a ECT, constituída pelo Decreto-Lei
+# 509/1969, detém a exclusividade" afirmam; "conforme o art. 6º, XXI, serviço especial de engenharia é" define.
+_EXPLICACAO_DA_REGRA = re.compile(r"\bPROIBID\w*|\bVEDAD\w*|\bVEDAC\w*|\bMODALIDADE\b|\bUTILIZACAO DO PREGAO\b")
+_CITACAO_DA_LEI = re.compile(r"\bART(IGO)?S?\b\.?|\bINCISO\b|\bALINEA\b|\bLEI\b|\bDECRETO\b|\bPARAGRAFO\b|§")
+_AFIRMA_DO_OBJETO = re.compile(r"\bOBJETO\b|\bDETEM\b|\bPOSSUI\b|\bTRATA-?\s?SE\b|\bCARACTERIZ\w*|\bCONSISTE\b"
+                               r"|\bCONFIGUR\w*|\bENQUADR\w*")
 
 
 def _ocorrencia_afirmada(tema: str, trecho: str) -> int | None:
@@ -865,8 +869,11 @@ def _ocorrencia_afirmada(tema: str, trecho: str) -> int | None:
     texto = "".join(texto)
     for m in rx.finditer(texto):
         perto, longe = texto[max(0, m.start() - 60):m.start()], texto[max(0, m.start() - 160):m.start()]
-        if not _NEGACAO.search(perto) and not _CITACAO_DA_LEI.search(longe):
-            return origem[m.start()] if origem else 0
+        if _NEGACAO.search(perto) or _EXPLICACAO_DA_REGRA.search(longe):
+            continue
+        if _CITACAO_DA_LEI.search(longe) and not _AFIRMA_DO_OBJETO.search(texto[max(0, m.start() - 80):m.start()]):
+            continue
+        return origem[m.start()] if origem else 0
     return None
 
 
