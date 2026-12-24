@@ -42,6 +42,7 @@ PAGINAS = ("panorama", "origem", "leis", "trilha", "secretarias", "pisos", "pess
            "juceg",  # 03/12/2026: a etapa do cruzamento com a JUCEG e o CPF das empresas, pedida pela titular em 03/12/2026
            "sem_publicacao",  # 06/12/2026: os dados sem publicação e os ofícios de acesso à informação, pedidos pela titular
            "emendas",  # 24/12/2026: as emendas parlamentares do ano, pedidas pelo titular
+           "portal",  # 24/12/2026: as listas do portal da Prefeitura, pedidas pelo titular
            "indicios", "transparencia", "tempo")
 
 

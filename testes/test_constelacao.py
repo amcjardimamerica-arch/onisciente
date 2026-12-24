@@ -116,7 +116,7 @@ def test_a_constelacao_e_a_entrada_e_toda_tela_leva_a_ela(tmp_path):
     comum["paginas"] = [{"id": i, "titulo": i.title(), "grupo": "x", "pergunta": "y"} for i in
                         ("panorama", "origem", "pisos", "tempo", "licitacao", "empresas", "precos", "grupos",
                          "juceg", "trilha", "pessoal", "contas", "transparencia", "indicios", "secretarias",
-                         "leis", "emendas", "sem_publicacao")]
+                         "leis", "emendas", "portal", "sem_publicacao")]
     d = C.dados(comum, paginas, fichas, None)
     C.escrever(tmp_path, d, comum)
     entrada = (tmp_path / "index.html").read_text(encoding="utf-8")
