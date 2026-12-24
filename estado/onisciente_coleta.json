@@ -64,10 +64,10 @@
       "sha256": null
     },
     "agenda-filas": {
-      "ultima_tentativa": "2026-12-24T19:02:45+00:00",
+      "ultima_tentativa": "2026-12-24T19:52:52+00:00",
       "url": "agenda:filas",
       "ciclo_dias": 1,
-      "ultimo_sucesso": "2026-12-24T19:02:45+00:00",
+      "ultimo_sucesso": "2026-12-24T19:52:52+00:00",
       "sha256": null
     }
   },
@@ -75,8 +75,8 @@
     "ordens_de_pagamento": [
       {
         "dia": "2026-12-24",
-        "pendentes": 24366,
-        "feitos": 3404
+        "pendentes": 22866,
+        "feitos": 4904
       }
     ],
     "cadastro_cnpj": [
