@@ -1446,7 +1446,7 @@
         '<ul class="em-cob">' + medida('com entidade', x.com_entidade || 0, x.n, 'A fonte diz quem recebe') + medida('com CNPJ', x.com_cnpj || 0, x.n, 'O CNPJ de quem recebe é conhecido') +
         (sede ? '' : medida('com empenho', x.com_empenho || 0, x.n, 'Há empenho do Município que cita a emenda')) + medida('com cadastro', x.com_cadastro || 0, x.n, 'Cadastro da Receita lido') +
         medida('com contato', x.com_contato || 0, x.n, 'Telefone, e-mail ou endereço no cadastro da Receita') + '</ul>' +
-        (sede ? '<p class="nota">Não é dinheiro para a cidade: são empresas e entidades com sede em Goiânia pagas por emendas sem destino a Goiânia na fonte. Parte é venda a órgãos de outros estados.</p>' : x.sem_valor ? '<p class="nota">' + L.int(x.sem_valor) + ' sem valor publicado, fora da soma.</p>' : '') +
+        (sede ? '<p class="nota">Não conte como dinheiro da cidade: a fonte não diz que o destino é Goiânia. Muitas são de parlamentares de outros estados, e a empresa daqui pode ter vendido para lá.</p>' : x.sem_valor ? '<p class="nota">' + L.int(x.sem_valor) + ' sem valor publicado, fora da soma.</p>' : '') +
         '<button type="button" class="bt" data-em-esf="' + k + '">Ver as ' + GRUPO[k][2] + '</button></article>';
       return h;
     }

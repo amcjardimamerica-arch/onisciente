@@ -297,3 +297,9 @@ def test_as_federais_pagas_so_a_quem_tem_sede_aqui_ficam_a_parte():
     assert not e.so_sede
     js = APP.read_text(encoding="utf-8")
     assert "federal_destino" in js and "federal_sede" in js and "Federal paga a quem tem sede aqui" in js
+
+
+def test_os_telefones_do_cadastro_saem_separados():
+    from onisciente.telas.emendas import telefones
+    assert telefones("6232437000,6232437188") == "6232437000 / 6232437188"
+    assert telefones("6281153691,000000000000") == "6281153691" and telefones("(62) 3519-1646") == "(62) 3519-1646"

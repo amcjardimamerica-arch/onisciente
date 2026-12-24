@@ -74,8 +74,13 @@ def _entidade(c: str, cad: dict | None, imp: list[dict], nome: str) -> dict:
         d["ind"] = 1
         d["em"] = ""
     else:
-        d["en"], d["te"] = limpa(cad.get("endereco")), str(cad.get("telefone") or "").strip()
+        d["en"], d["te"] = limpa(cad.get("endereco")), telefones(cad.get("telefone"))
     return {k: v for k, v in d.items() if v not in ("", None, [])}
+
+
+def telefones(texto) -> str:
+    """Os telefones do cadastro separados por barra: parte das fontes usa vírgula, e o vazio vem como zeros."""
+    return " / ".join(t.strip() for t in re.split(r"[/,;]", str(texto or "")) if t.strip(" 0-()"))
 
 
 def dados(ctx) -> dict:
