@@ -850,7 +850,7 @@
     contas, certidões e CNPJ, motivo da não acatada e execução estadual)."
   falta: ''
   trava: testes/test_emendas.py::test_o_que_falta_vira_alerta_com_motivo
-- id: 335
+- id: 336
   bloco: 'V: portais públicos, 24/12/2026'
   requisito: Tudo o que o portal da transparência de Goiânia publica de 2024 a 2026 além da despesa e da folha, inteiro,
     com a data, o endereço e o hash de cada leitura, numa aba pesquisável.
@@ -859,11 +859,11 @@
     ainda e implante no Onisciente. onisciente/coletores/portal_goiania.py, config/portal_goiania.yml e a rotina
     portal-goiania.yml (sábados); aba Portais públicos (portal.html). Primeira coleta: 99.791 pagamentos na ordem
     cronológica, 7.052 contratos e aditivos, 1.552 licitações, 1.457 convênios e transferências, 1.138 fiscais, 324
-    diárias, 184 acordos, 6.409 linhas de receita mês a mês, 2 sanções, 2 processos de aquisição e 362 documentos."
+    diárias, 184 acordos, 6.409 linhas de receita mês a mês, 2 sanções, 2 processos de aquisição (117.911 registros) e 362 documentos."
   falta: Metade do portal (goiania.nucleogov.com.br) recusa o robô com HTTP 403; as renúncias beneficiário a beneficiário
     (mais de 365 mil linhas) e os anexos de estagiários, terceirizados e planos não entraram por isso.
   trava: testes/test_portal_goiania.py::test_indice_real_bate_com_os_arquivos
-- id: 336
+- id: 337
   bloco: 'V: portais públicos, 24/12/2026'
   requisito: O que só abre no navegador entra marcado como leitura de tela, com a data, copiado como a fonte escreve e
     conferido linha a linha, sem contornar a recusa ao robô.
@@ -873,7 +873,7 @@
     (90), avaliação da Atricon de três órgãos e 17 páginas de documentos."
   falta: ''
   trava: testes/test_portal_goiania.py::test_leitura_de_tela_diz_que_e_e_quando
-- id: 337
+- id: 338
   bloco: 'V: portais públicos, 24/12/2026'
   requisito: O que as próprias listas publicadas dizem e pede conferência vira alerta, com as linhas e a fonte.
   situacao: cumprido
