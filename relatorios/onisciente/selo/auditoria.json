@@ -1,6 +1,6 @@
 {
  "ciclo": 2026,
- "hoje": "2026-12-08",
+ "hoje": "2026-12-24",
  "declarado": {
   "selo": "Diamante",
   "ciclo": 2025,
@@ -775,7 +775,7 @@
      "item": "disponibilidade",
      "valor": false,
      "leituras": "restritiva",
-     "descricao": "Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-10) não publicado; deveria estar em Portal da Transparência de Goiânia, execução da despesa (restos a pagar)",
+     "descricao": "Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-11) não publicado; deveria estar em Portal da Transparência de Goiânia, execução da despesa (restos a pagar)",
      "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
@@ -1141,7 +1141,7 @@
      "item": "disponibilidade",
      "valor": false,
      "leituras": "restritiva",
-     "descricao": "Folha de pagamento por competência, com cargo e valor (sem CPF nem matrícula) (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, pessoal (folha de pagamento)",
+     "descricao": "Folha de pagamento por competência, com matrícula, cargo e valor de cada servidor (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, pessoal (folha de pagamento)",
      "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "nivel": "F",
      "valor_em_jogo": 0.0
@@ -2541,7 +2541,7 @@
      "item": "disponibilidade",
      "valor": false,
      "leituras": "restritiva",
-     "descricao": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-12-07",
+     "descricao": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-12-21",
      "fonte": "relatorios/segunda_etapa.json",
      "nivel": "F",
      "valor_em_jogo": 0.0
@@ -3943,10 +3943,10 @@
      "item": "disponibilidade",
      "valor": false,
      "leituras": "restritiva",
-     "descricao": "27 órgãos do Executivo, com 2172 contratos que somam R$ 11.233.288.272,84, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos",
+     "descricao": "27 órgãos do Executivo, com 2187 contratos que somam R$ 11.240.727.121,08, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.665.820,68 em contratos",
      "fonte": "onisciente/conferencias/compras.py, achado nf_ausente",
      "nivel": "F",
-     "valor_em_jogo": 11233288272.84
+     "valor_em_jogo": 11240727121.08
     }
    ],
    "notas": {
@@ -4074,6 +4074,16 @@
      "fonte": "banco, tabela siconfi_periodos",
      "nivel": "B",
      "valor_em_jogo": 0.0
+    },
+    {
+     "criterio": "O.4",
+     "item": "disponibilidade",
+     "valor": true,
+     "leituras": "restritiva",
+     "descricao": "de 2024-01 a 2026-11, o pago do Executivo no portal soma R$ 26.139.181.191,62 contra R$ 26.135.558.178,08 na MSC, diferença líquida de R$ 3.623.013,54 (+0,01%; 2024: -0,66%; 2025: -0,01%; 2026: +0,69%); R$ 819.341.877,06 só mudam de mês entre as duas fontes (diferença de data), e R$ 709.362.361,45 são do Legislativo, que não entra no portal da Prefeitura; dentro da tolerância de 1,00%, sem pagamento ausente",
+     "fonte": "onisciente/selo/coerencia.py: portal (despesa_eventos) contra MSC 6221304, 6314 e 6322",
+     "nivel": "B",
+     "valor_em_jogo": 0.0
     }
    ],
    "notas": {
@@ -4144,7 +4154,7 @@
      "item": "disponibilidade",
      "valor": false,
      "leituras": "restritiva",
-     "descricao": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-12-07",
+     "descricao": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-12-21",
      "fonte": "relatorios/segunda_etapa.json",
      "nivel": "F",
      "valor_em_jogo": 0.0
@@ -4188,7 +4198,7 @@
     "Pagamentos (exercício 2026): não publicado, segundo o parecer 2026-11",
     "Ordens bancárias (exercício 2026): não publicado, segundo o parecer 2026-11",
     "Restos a pagar (exercício 2026): não publicado, segundo o parecer 2026-11",
-    "Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-10): não publicado, segundo o parecer 2026-11"
+    "Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-11): não publicado, segundo o parecer 2026-11"
    ],
    "valor_em_jogo": 26680069.8
   },
@@ -4201,7 +4211,7 @@
    "estado": "em falta",
    "alerta": true,
    "provas": [
-    "27 órgãos do Executivo, com 2172 contratos que somam R$ 11.233.288.272,84, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos"
+    "27 órgãos do Executivo, com 2187 contratos que somam R$ 11.240.727.121,08, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.665.820,68 em contratos"
    ],
    "valor_em_jogo": 0.0
   },
@@ -4309,46 +4319,46 @@
  "alertas_cruzados": {
   "licitacoes": {
    "dimensao": "8 Licitações",
-   "achados": 436,
-   "valor": 565849971.31,
+   "achados": 447,
+   "valor": 578241766.18,
    "tipos": {
     "dispensa_acima": 0,
-    "dispensa_no_teto": 37,
+    "dispensa_no_teto": 36,
     "fracionamento": 21,
-    "emergencial": 46,
-    "sem_licitacao": 152,
-    "licitacao_sem_pncp": 94,
+    "emergencial": 48,
+    "sem_licitacao": 149,
+    "licitacao_sem_pncp": 106,
     "amparo_fora": 1,
     "amparo_ausente": 0,
     "calamidade": 3,
-    "deserta_sem_licitacao": 30,
+    "deserta_sem_licitacao": 32,
     "inexigivel_com_concorrencia": 9,
     "fracionamento_despesa": 19,
     "modalidade_extinta": 2,
     "pregao_obra": 0,
-    "indenizacao": 22
+    "indenizacao": 21
    }
   },
   "contratos": {
    "dimensao": "9 Contratos",
-   "achados": 184,
-   "valor": 20970105827.44,
+   "achados": 212,
+   "valor": 21433780855.26,
    "tipos": {
     "aditivo": 0,
     "concentracao": 13,
     "nf_ausente": 28,
     "nota_acima": 0,
     "nota_preco": 0,
-    "contrato_sem_pncp": 52,
-    "publicacao_atrasada": 91
+    "contrato_sem_pncp": 54,
+    "publicacao_atrasada": 117
    }
   },
   "precos": {
    "dimensao": "4 Despesa (preço pago)",
-   "achados": 661,
-   "valor": 1085670.2,
+   "achados": 666,
+   "valor": 1190056.09,
    "tipos": {
-    "preco": 661
+    "preco": 666
    }
   }
  },
@@ -4418,7 +4428,7 @@
    "orgao": "PREFEITURA MUNICIPAL DE GOIANIA",
    "chave": "criterio-4.1",
    "mes": "2026-12",
-   "descricao": "o critério essencial 4.1 (total das despesas empenhadas) não se cumpre na leitura restritiva: Liquidações (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Pagamentos (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Ordens bancárias (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Restos a pagar (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-10) não publicado; de",
+   "descricao": "o critério essencial 4.1 (total das despesas empenhadas) não se cumpre na leitura restritiva: Liquidações (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Pagamentos (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Ordens bancárias (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Restos a pagar (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-11) não publicado; de",
    "valor": 0.0,
    "dados": {
     "criterio": "4.1",
@@ -4494,7 +4504,7 @@
    "orgao": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL-FMAS",
    "chave": "F3",
    "mes": "2026-12",
-   "descricao": "contratos, aditivos e notas fiscais do Fundo no PNCP: em falta. 27 órgãos do Executivo, com 2172 contratos que somam R$ 11.233.288.272,84, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos",
+   "descricao": "contratos, aditivos e notas fiscais do Fundo no PNCP: em falta. 27 órgãos do Executivo, com 2187 contratos que somam R$ 11.240.727.121,08, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.665.820,68 em contratos",
    "valor": 0.0,
    "dados": {
     "obrigacao": "F3",
@@ -4703,7 +4713,7 @@
    "gravidade": "alta",
    "como_deveria": "Critério essencial atendido por inteiro: disponível, atualizado, com série histórica, gravável em formato aberto e com filtro.",
    "norma": "LC 101/2000, arts. 48, § 1º, II, e 48-A, I; Lei 12.527/2011, art. 8º, § 1º, III",
-   "como_esta": "O critério essencial 4.1 (total das despesas empenhadas) não se cumpre na leitura restritiva: Liquidações (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Pagamentos (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Ordens bancárias (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Restos a pagar (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-10) não publicado; de.",
+   "como_esta": "O critério essencial 4.1 (total das despesas empenhadas) não se cumpre na leitura restritiva: Liquidações (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Pagamentos (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Ordens bancárias (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Restos a pagar (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas; Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-11) não publicado; de.",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir a publicação, para todas as unidades gestoras, inclusive os fundos, em formato aberto.",
    "caso_semelhante": "",
@@ -4714,7 +4724,7 @@
    "observacao": "leitura restritiva",
    "apoio": [],
    "rastreio": {
-    "hash_achado": "5e9150189b8c7a36837860b863e1d0085bb0aee3be73ac16ea7c334ab08db4f5",
+    "hash_achado": "f30e49ffb16546d8280b3c61028a6c5840997f8a60ee2fe3512b198df0d8d631",
     "hash_apoio": "",
     "apoio": []
    }
@@ -4818,7 +4828,7 @@
    "gravidade": "media",
    "como_deveria": "Publicação em transparência ativa (F3).",
    "norma": "Lei 14.133/2021, art. 174, § 2º, V e VI",
-   "como_esta": "Contratos, aditivos e notas fiscais do Fundo no PNCP: em falta. 27 órgãos do Executivo, com 2172 contratos que somam R$ 11.233.288.272,84, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos",
+   "como_esta": "Contratos, aditivos e notas fiscais do Fundo no PNCP: em falta. 27 órgãos do Executivo, com 2187 contratos que somam R$ 11.240.727.121,08, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.665.820,68 em contratos",
    "verificacao": "INCONCLUSIVO",
    "providencia": "Pedir por LAI a publicação e, enquanto isso, o envio dos documentos; ausência de dado é alerta de descumprimento de transparência.",
    "caso_semelhante": "",
@@ -4829,7 +4839,7 @@
    "observacao": "indício, não acusação",
    "apoio": [],
    "rastreio": {
-    "hash_achado": "de879befb5d5f6872d0568ff2253ed1cc9a507375eedd89052cf447d0f4c01d0",
+    "hash_achado": "430bb94a3588b09842837dd53d081bcbe71fd6d5f50decc576eea228fcb4f282",
     "hash_apoio": "",
     "apoio": []
    }

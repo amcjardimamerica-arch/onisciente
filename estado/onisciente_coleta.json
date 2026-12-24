@@ -63,5 +63,21 @@
       "ultimo_sucesso": "2026-12-11T07:58:12+00:00",
       "sha256": null
     }
+  },
+  "progresso": {
+    "ordens_de_pagamento": [
+      {
+        "dia": "2026-12-24",
+        "pendentes": 27446,
+        "feitos": 461
+      }
+    ],
+    "cadastro_cnpj": [
+      {
+        "dia": "2026-12-24",
+        "pendentes": 221,
+        "feitos": 1351
+      }
+    ]
   }
 }

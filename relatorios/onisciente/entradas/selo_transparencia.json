@@ -1,9 +1,9 @@
 {
- "gerado_em": "2026-12-23",
+ "gerado_em": "2026-12-24",
  "situacao": "dado",
  "programa": "Programa Nacional de Transparência Pública (PNTP)",
  "ciclo": "2026",
- "hoje": "2026-12-08",
+ "hoje": "2026-12-24",
  "declarado": {
   "nivel": "Diamante",
   "ciclo": "2025",
@@ -86,7 +86,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "https://www.goiania.go.gov.br/transparencia/",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "o sítio oficial da Prefeitura respondeu na rodada da coleta",
    "provas": [
     {
@@ -108,7 +108,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "https://www.goiania.go.gov.br/transparencia/",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "o portal da transparência respondeu HTTP 200 na rodada da coleta",
    "provas": [
     {
@@ -130,7 +130,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Link 'Transparência' no menu principal da capa, bloco 'Portal da Transparência' no acesso rápido e outro no rodapé.",
    "provas": []
   },
@@ -144,7 +144,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Caixa 'Busca Geral' no cabeçalho de todas as páginas, e busca própria no hub da transparência.",
    "provas": []
   },
@@ -158,7 +158,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: 30 órgãos com a base jurídica de cada um (LC 335/2021, LC 382/2024, Decreto 40/2025, Lei Orgânica); sem organograma nem data de atualização.",
    "provas": []
   },
@@ -172,7 +172,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Cada órgão traz o texto legal das competências (ex.: Casa Civil, art. 18 do Decreto 40/2025; SEFAZ, art. 39 da LC 335/2021, por departamento).",
    "provas": []
   },
@@ -186,7 +186,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Nomes e fotos dos titulares, sem data: Prefeito Sandro Mabel, Vice Coronel Cláudia da Silva Lira, Casa Civil Gabriela Machado Silveira Tejota, Saúde Luiz Gaspar Machado Pellizzer, Educação Giselle Pereira Campos Faria, Fazenda Oldair Marinho e demais.",
    "provas": []
   },
@@ -200,7 +200,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Rodapé: Avenida do Cerrado, nº 999, Park Lozandes, CEP 74884-092; páginas de órgão e serviço com endereço próprio.",
    "provas": []
   },
@@ -214,7 +214,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Rodapé: Segunda à Sexta de 8h às 17h; órgãos com horário próprio (a SEFAZ mostra 8h às 18h no cabeçalho e 8h às 17h no rodapé, inconsistente).",
    "provas": []
   },
@@ -228,7 +228,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: SILEG da Casa Civil: filtros Tipo, Ano e assunto; leis complementares, ordinárias e decretos de 1958 a 2026; portarias, IN e resoluções em /atos-normativos/. No NucleoGov, decretos e portarias dão 'Nenhum resultado' e leis tem 1 registro.",
    "provas": []
   },
@@ -242,7 +242,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: 8 perguntas e respostas sobre a LAI no NucleoGov e mais 17 em /ouvidoria-e-sic/perguntas-frequentes/.",
    "provas": []
   },
@@ -256,7 +256,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Links para Instagram, Facebook e YouTube no cabeçalho e no rodapé.",
    "provas": []
   },
@@ -270,7 +270,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Botão 'Radar da transparência' em destaque no hub e selo com o mesmo link no rodapé de todas as páginas.",
    "provas": []
   },
@@ -284,7 +284,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "Receita realizada do Fundo por fonte (2026-11) não publicado; deveria estar em Portal da Transparência (responsabilidade fiscal) e SICONFI",
    "provas": [
     {
@@ -320,7 +320,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Código e natureza da receita com categoria, origem, espécie e tipo, filtrável por nível.",
    "provas": []
   },
@@ -334,7 +334,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Lista com nome, CPF/CNPJ mascarado pela fonte e total devido; inscrições de 2019 a 2025, a mais recente de 23/01/2025, nada de 2026; o NucleoGov declara inexistência de 2020 a 17/11/2026, em contradição.",
    "provas": []
   },
@@ -348,7 +348,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "Liquidações (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
    "provas": [
     {
@@ -380,7 +380,7 @@
      "nivel": "F"
     },
     {
-     "descricao": "Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-10) não publicado; deveria estar em Portal da Transparência de Goiânia, execução da despesa (restos a pagar)",
+     "descricao": "Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-11) não publicado; deveria estar em Portal da Transparência de Goiânia, execução da despesa (restos a pagar)",
      "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "url": "",
      "leituras": "restritiva",
@@ -398,7 +398,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Filtros por função, subfunção, programa, fonte, órgão, categoria, grupo, modalidade, elemento e natureza.",
    "provas": []
   },
@@ -412,7 +412,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "Empenhos (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
    "provas": [
     {
@@ -434,7 +434,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: 29 convênios recebidos de 2013 a 2026, todos federais, a maioria sem valor liberado; há também declaração de inexistência de 01/04/2026 a 17/11/2026; convênios do Estado só pelo portal estadual.",
    "provas": []
   },
@@ -448,7 +448,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "Planos de trabalho (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
    "provas": [
     {
@@ -491,7 +491,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Parcerias e acordos com contratado, órgão, objeto, vigência e link do instrumento; o NucleoGov declara inexistência, em contradição.",
    "provas": []
   },
@@ -505,7 +505,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "Quadro com forma de provimento (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, recursos humanos",
    "provas": [
     {
@@ -527,7 +527,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "Folha de pagamento por competência (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, recursos humanos",
    "provas": [
     {
@@ -538,7 +538,7 @@
      "nivel": "F"
     },
     {
-     "descricao": "Folha de pagamento por competência, com cargo e valor (sem CPF nem matrícula) (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, pessoal (folha de pagamento)",
+     "descricao": "Folha de pagamento por competência, com matrícula, cargo e valor de cada servidor (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, pessoal (folha de pagamento)",
      "fonte": "parecer 2026-11, ausências (relatorios/onisciente/panorama_2026-11.json)",
      "url": "",
      "leituras": "restritiva",
@@ -556,7 +556,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: 1 documento Padrão Remuneratório Vigente publicado e revisado em 08/05/2026; página atualizada em 07/12/2026",
    "provas": []
   },
@@ -570,7 +570,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: 5 documentos com períodos de 2022 até 18/05/2026 a 17/05/2027; filtros busca e período",
    "provas": []
   },
@@ -584,7 +584,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Ao menos 11 linhas por ano e empresa; cada uma abre PDF com nome, lotação, função, empresa e CNPJ; mais recente 11/05/2026",
    "provas": []
   },
@@ -598,7 +598,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Seleções PSS 001/2023, 002/2023, 001/2024 e 001/2026 com editais em PDF; concursos com declarações de inexistência 2021 a 2025 e o Concurso 001/2020 em andamento sem edital anexado",
    "provas": []
   },
@@ -612,7 +612,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: PSS 001/2026 com 20 anexos (convocações, resultado, homologação); 001/2023 com homologação e resultado; Concurso 001/2020 sem atos; 2025 e 2022 com declaração de inexistência",
    "provas": []
   },
@@ -626,7 +626,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "Relação de diárias (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, recursos humanos",
    "provas": [
     {
@@ -669,7 +669,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "a tabela de diárias não foi localizada no levantamento do mapa legal",
    "provas": [
     {
@@ -691,7 +691,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Lista SISMP (www10) com número, modalidade, órgão e situação; filtro de ano 2013 a 2029; 2026 com registros e pregões de 2023; 2024 e 2025 não conferidos um a um; NucleoGov licitações mostra Nenhum resultado. Conferido de novo: linhas em 2024 e 2025 (ex.: PE 3/2024,…",
    "provas": []
   },
@@ -705,7 +705,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Cada licitação abre página de andamentos com o edital em PDF (ex. PE 1/2023 SEMAD); 2024 e 2025 não filtrados um a um. Conferido de novo: edital em PDF no PE 3/2024 e no PE 4/2025.",
    "provas": []
   },
@@ -719,7 +719,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Fase externa completa (edital, ata, resultado, adjudicação, homologação); fase interna (ETP, TR, pesquisa de preços) não vista no pregão aberto, só TR e parecer numa dispensa. Conferido de novo: licitações de 2024 e 2025 abrem o detalhe com documentos anexados.",
    "provas": []
   },
@@ -733,7 +733,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "Justificativas de dispensa (exercício 2026) não publicado; deveria estar em Portal da Transparência de Goiânia, receitas e despesas",
    "provas": [
     {
@@ -755,7 +755,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Atas de registro de preço mostram Nenhum resultado encontrado; há botão Declaração de Não Adesão SRP na página de licitações; busca no hub só achou notícias",
    "provas": []
   },
@@ -769,7 +769,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: 2 PCAs: 2026 publicado 13/04/2026 e 2025 publicado 29/05/2025; nada para 2023 e 2024",
    "provas": []
   },
@@ -783,7 +783,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: 2 sancionados com sanção de 2023 a 2033; NucleoGov sanções traz declaração de inexistência 2020 a 17/11/2026, em conflito com o hub",
    "provas": []
   },
@@ -797,7 +797,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "os decretos que regulamentam a Lei 14.133/2021 não foram localizados no levantamento do mapa legal",
    "provas": [
     {
@@ -819,7 +819,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Lista Sicon com órgão, número, contratado, vigência e objeto, contratos e aditivos; firmatura 2023 com 3412 registros; filtro de período falhou ao testar 2025; NucleoGov contratos vazio. Conferido de novo: contratos de 2024 e de 2025 listados, com empenhos e pagamen…",
    "provas": []
   },
@@ -833,7 +833,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Ficha de cada contrato ou aditivo com Arquivos Anexados e a íntegra em PDF (ex. Contrato 2/2023 AMMA), além de empenhos e pagamentos. Conferido de novo: íntegra em PDF no AMMA 1/2024 e no AMMA 3/2025.",
    "provas": []
   },
@@ -847,7 +847,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Lista de fiscais por mês e ano (filtro 2013 a 2026) com órgão e contratos; novembro 2026 com dezenas de fiscais; a página mostra Atualizado em 29/12/2026, data futura. Conferido de novo: fiscais em novembro de 2023, 2024 e 2025.",
    "provas": []
   },
@@ -861,7 +861,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Ordem cronológica com órgão, fonte, liquidação, pagamento, credor, empenho, OP, valor e coluna Justificativa (vazia nas linhas vistas); pagamentos de 07/12/2026; filtro de ano 2015 a 2026. Conferido de novo: pagamentos em dezembro de 2023, 2024 e 2025; justificativa…",
    "provas": []
   },
@@ -875,7 +875,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Obras com objeto, início, término, valor, percentual executado e status; filtro de ano 2015 a 2026. Conferido de novo: filtro 2024 traz 13 obras em execução no ano.",
    "provas": []
   },
@@ -889,7 +889,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Ficha da obra com planilha contratada inicial, contrato e aditivos (ex. Programa 500 KM Grupo 02, contrato 070/2023)",
    "provas": []
   },
@@ -903,7 +903,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Ficha com valor pago (60.047.134,46), percentual executado, etapas e boletins de medição mensais em PDF desde set 2023",
    "provas": []
   },
@@ -917,7 +917,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: 5 obras paralisadas iniciadas em 2023 com motivo, responsável e data prevista de reinício",
    "provas": []
   },
@@ -931,7 +931,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Iframe www10 com Grupo Balanço Geral e Ano de 2011 a 2025; 2025 com 21 PDFs (sumário, nota explicativa, anexos 01 a 18); 2023 com cerca de 20 PDFs; 2024 no filtro e não aberto; balanços do NucleoGov mostra Nenhum resultado",
    "provas": []
   },
@@ -945,7 +945,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Relatórios de Gestão de 2020 a 2025 em PDF; o de 2025 enviado em maio de 2026",
    "provas": []
   },
@@ -959,7 +959,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Pareceres prévios do TCM GO em PDF de 2015 a 2022 (o de 2022 enviado em junho de 2025); 2023, 2024 e 2025 aparecem Em Análise no TCM, só com link do processo",
    "provas": []
   },
@@ -973,7 +973,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Decretos legislativos de julgamento só das contas de 2013 a 2017; 2018 a 2021 Em análise na Câmara; 2022 a 2025 Em análise no TCM, embora o parecer de 2022 já esteja publicado",
    "provas": []
   },
@@ -987,7 +987,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Iframe www10 com Grupo RGF e Ano de 2010 a 2026; 2026 com 12 PDFs do 1º e 2º quadrimestres, então o último vencido está publicado; RGF do NucleoGov mostra Nenhum resultado",
    "provas": []
   },
@@ -1001,7 +1001,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Mesmo iframe, Grupo RREO, Ano de 2010 a 2026; 2026 com os bimestres 1 a 5 e seus anexos; o 5º bimestre está publicado",
    "provas": []
   },
@@ -1015,7 +1015,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Plano Estratégico 2026 a 2029 e 2023 a 2025 no iframe NucleoGov; coluna Publicação vazia",
    "provas": []
   },
@@ -1029,7 +1029,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/lo_20251022_000011510.html",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "PPA 2026-2029 (Lei 11.510/2025) publicada no sistema de legislação da Prefeitura (E11: os anexos não foram conferidos, por isso não vale na leitura restritiva)",
    "provas": [
     {
@@ -1051,7 +1051,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260109_000011589.html",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "LDO 2026 (Lei 11.589/2026) publicada no sistema de legislação da Prefeitura (E11: os anexos não foram conferidos, por isso não vale na leitura restritiva)",
    "provas": [
     {
@@ -1073,7 +1073,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260109_000011590.html",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "LOA 2026 (Lei 11.590/2026) publicada no sistema de legislação da Prefeitura (E11: os anexos não foram conferidos, por isso não vale na leitura restritiva)",
    "provas": [
     {
@@ -1095,7 +1095,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Página própria do SIC na Ouvidoria Geral, com autoridade responsável e links do relatório e das informações classificadas",
    "provas": []
   },
@@ -1109,7 +1109,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: SIC físico na Av. do Cerrado 999, Bloco C, Park Lozandes, com telefone e horário de segunda a sexta, 8h às 17h",
    "provas": []
   },
@@ -1123,11 +1123,11 @@
    "auditado": "cumpre",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
-   "nota": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-12-07",
+   "lido_em": "2026-12-24",
+   "nota": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-12-21",
    "provas": [
     {
-     "descricao": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-12-07",
+     "descricao": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-12-21",
      "fonte": "relatorios/segunda_etapa.json",
      "url": "",
      "leituras": "restritiva",
@@ -1145,7 +1145,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Na etapa 1 só a descrição é obrigatória; a etapa de identificação não foi aberta para nada ser enviado, então os dados pessoais exigidos não foram vistos",
    "provas": []
   },
@@ -1159,7 +1159,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Lei Municipal 9.262 de 22/05/2013, com link para o texto no sileg",
    "provas": []
   },
@@ -1173,7 +1173,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Resposta em 20 dias prorrogáveis por 10 e recurso em 10 dias, pela Lei 9.262/2013",
    "provas": []
   },
@@ -1187,7 +1187,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Relatório gerado em 08/12/2026; em 2026, 1445 solicitações, 72 fora do prazo e 483 indeferidos; anos de 2016 a 2026",
    "provas": []
   },
@@ -1201,7 +1201,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Declaração de inexistência de informações classificadas de 01/01/2022 a 08/12/2026",
    "provas": []
   },
@@ -1215,7 +1215,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Declaração de inexistência de informações desclassificadas de 01/01/2022 a 08/12/2026",
    "provas": []
   },
@@ -1229,7 +1229,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Botão Acessibilidade com ícone no cabeçalho, ícone no topo do NucleoGov e widget VLibras.",
    "provas": []
   },
@@ -1243,7 +1243,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Migalhas nas páginas internas (Início > Transparência > item).",
    "provas": []
   },
@@ -1257,7 +1257,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Alto contraste no menu de acessibilidade e no topo do NucleoGov.",
    "provas": []
   },
@@ -1271,7 +1271,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Aumentar, padrão e diminuir fonte no menu de acessibilidade e A+, A, A- no NucleoGov.",
    "provas": []
   },
@@ -1285,7 +1285,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Página Mapa do site ligada pelo menu de acessibilidade da capa.",
    "provas": []
   },
@@ -1299,7 +1299,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Manifestação presencial no Paço Municipal, Bloco C, Avenida do Cerrado 999, seg a sex 8h às 17h, tel. (62) 3524-4072, responsável Bruno Miranda Soares Quinan.",
    "provas": []
   },
@@ -1313,7 +1313,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Formulários online de sugestão, elogio, reclamação e denúncia, acompanhamento por protocolo e relatório estatístico.",
    "provas": []
   },
@@ -1327,7 +1327,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: A carta publicada é o PDF Carta-de-Servicos-2022-OUT22 (anexo de 2019); não há versão de 2025 ou 2026.",
    "provas": []
   },
@@ -1341,7 +1341,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Encarregado Bruno Miranda Soares Quinan, tel. (62) 3524-4072, e-mail ouvg@goiania.go.gov.br, com as atribuições do art. 41 da LGPD.",
    "provas": []
   },
@@ -1355,7 +1355,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Política de privacidade completa, versão de 25/08/2021; a do WordPress não tem data nem cita o encarregado.",
    "provas": []
   },
@@ -1369,7 +1369,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Portal de serviços com filtros e fichas que levam a sistemas online (NFS-e, ISSNet, NF avulsa); o módulo de serviços do NucleoGov está 'em construção'.",
    "provas": []
   },
@@ -1383,7 +1383,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: A API documentada tem uma só rota (GET /api/ouvidoria, relatório estatístico da ouvidoria em JSON, com header X-NucleoGov-Services); não há API nem catálogo de dados abertos para despesa, receita, contratos, licitações ou pessoal.",
    "provas": []
   },
@@ -1397,7 +1397,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Decreto nº 2.713, de 04/06/2025, que regulamenta a Lei 14.129/2021 no Executivo municipal.",
    "provas": []
   },
@@ -1411,7 +1411,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: 9 pesquisas (5 abertas em 2026, 4 encerradas em 2025) com resultado publicado na página (ex.: transparência, 40% muito satisfeito e 60% satisfeito).",
    "provas": []
   },
@@ -1425,7 +1425,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: 28 registros de 2022 a 2025 com tributo, espécie, valor e fundamento legal (ex.: 2025 isenção IPTU Social 20.421.947,17).",
    "provas": []
   },
@@ -1439,7 +1439,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Há valor por tipo de benefício, mas numa só coluna, sem separar o previsto do realizado, que é o que o critério pede.",
    "provas": []
   },
@@ -1453,7 +1453,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: 365.021 beneficiários em 2025 com nome, CPF mascarado pela fonte, setor e vigência; 2026 diz que não há.",
    "provas": []
   },
@@ -1467,7 +1467,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: 570 projetos culturais de 2024; declaração de inexistência para 2025 e 2026; nada sobre incentivo ao esporte.",
    "provas": []
   },
@@ -1481,7 +1481,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: 31 emendas federais de 2020 a 2025 com autoria, valor previsto e recebido, objeto e status; nenhuma de 2026.",
    "provas": []
   },
@@ -1495,7 +1495,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: 57 emendas estaduais (2021 a 2026); municipais de 2026 no painel do hub (1.070 emendas, R$ 207,46 mi); o NucleoGov declara inexistência de municipais, em contradição.",
    "provas": []
   },
@@ -1509,7 +1509,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Painel das emendas de 2026 com total R$ 185,117 mi, pago R$ 51,094 mi (28%), por parlamentar e com número de empenho.",
    "provas": []
   },
@@ -1523,7 +1523,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "o Plano Municipal de Saúde 2026-2029 não foi localizado; só o de 2022-2025 no levantamento do mapa legal",
    "provas": [
     {
@@ -1545,7 +1545,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Escala mensal médica de urgência 2026, competência dezembro, com 14 escalas; a tela do NucleoGov está defasada, só julho de 2023",
    "provas": []
   },
@@ -1559,7 +1559,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Fila de exames atualizada em 08/12/2026, 24 filas, com posição, pedido e data, e link de critérios de prioridade; consultas e cirurgias em outra página não aberta; o NucleoGov declara inexistência, em contradição",
    "provas": []
   },
@@ -1573,7 +1573,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Lista REMUME com 1 documento publicado em 06/12/2024; sem texto sobre como obter os medicamentos",
    "provas": []
   },
@@ -1587,7 +1587,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Leva à consulta em tempo real do Celk; busca por dipirona trouxe 3 itens com saldo 0 e sem saldo por unidade de saúde",
    "provas": []
   },
@@ -1601,7 +1601,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Contatos, horário, mais de 30 membros e competências; sem data do mandato; atas até 08/04/2026, última ordinária de 17/12/2025",
    "provas": []
   },
@@ -1615,7 +1615,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Só o PME 2015 a 2025 publicado em 24/06/2015; vigência acabou, sem plano novo nem relatório de resultados recente",
    "provas": []
   },
@@ -1629,7 +1629,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Critérios pela Portaria SME 549/2023 e PDFs da fila de espera e vagas de 30/11/2026; sem série anterior nem busca",
    "provas": []
   },
@@ -1643,7 +1643,7 @@
    "auditado": "cumpre",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "lido no navegador em 08/12/2026: Contatos, horário, membros eleitos e indicados de 2023 a 2026, decreto e competências; só 2 atas de 2026 (29/01 e 27/03)",
    "provas": []
   },
@@ -1657,7 +1657,7 @@
    "auditado": "falha",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "Resoluções do triênio (exercício 2026) não publicado; deveria estar em sítio oficial do Conselho Municipal de Assistência Social",
    "provas": [
     {
@@ -1714,11 +1714,11 @@
    "auditado": "sem_dado",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
-   "nota": "27 órgãos do Executivo, com 2172 contratos que somam R$ 11.233.288.272,84, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos",
+   "lido_em": "2026-12-24",
+   "nota": "27 órgãos do Executivo, com 2187 contratos que somam R$ 11.240.727.121,08, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.665.820,68 em contratos",
    "provas": [
     {
-     "descricao": "27 órgãos do Executivo, com 2172 contratos que somam R$ 11.233.288.272,84, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos",
+     "descricao": "27 órgãos do Executivo, com 2187 contratos que somam R$ 11.240.727.121,08, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.665.820,68 em contratos",
      "fonte": "onisciente/conferencias/compras.py, achado nf_ausente",
      "url": "",
      "leituras": "restritiva",
@@ -1736,7 +1736,7 @@
    "auditado": "sem_dado",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "sem publicação comprovada: F1 receita do Fundo publicada: repasses recebidos do Fundo Nacional e do Estado e receita realizada por fonte, mês a mês (em falta); F2 execução da despesa do Fundo publicada: empenhos, liquidações, pagamentos e restos a pagar, com credor e licitação de origem (em falta);…",
    "provas": [
     {
@@ -1758,7 +1758,7 @@
    "auditado": "sem_dado",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "sem publicação comprovada: C1 resoluções do Conselho publicadas no Diário Oficial do Município (em falta); C2 sessões públicas com cronograma divulgado e atas das plenárias publicadas (em falta); C3 composição paritária com os conselheiros e o decreto de nomeação publicados (em falta); C4 regimento…",
    "provas": [
     {
@@ -1780,7 +1780,7 @@
    "auditado": "sem_dado",
    "auditado_restritiva": "cumpre",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "os 27 demonstrativos fiscais do período (RREO, RGF e DCA) foram entregues ao SICONFI até o prazo legal",
    "provas": [
     {
@@ -1793,6 +1793,13 @@
     {
      "descricao": "entregas dentro do prazo da LC 101/2000",
      "fonte": "banco, tabela siconfi_periodos",
+     "url": "",
+     "leituras": "restritiva",
+     "nivel": "B"
+    },
+    {
+     "descricao": "de 2024-01 a 2026-11, o pago do Executivo no portal soma R$ 26.139.181.191,62 contra R$ 26.135.558.178,08 na MSC, diferença líquida de R$ 3.623.013,54 (+0,01%; 2024: -0,66%; 2025: -0,01%; 2026: +0,69%); R$ 819.341.877,06 só mudam de mês entre as duas fontes (diferença de data), e R$ 709.362.361,45…",
+     "fonte": "onisciente/selo/coerencia.py: portal (despesa_eventos) contra MSC 6221304, 6314 e 6322",
      "url": "",
      "leituras": "restritiva",
      "nivel": "B"
@@ -1809,7 +1816,7 @@
    "auditado": "sem_dado",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
+   "lido_em": "2026-12-24",
    "nota": "5 normas locais que regem gasto não foram localizadas em fonte oficial: Decretos 963, 967/2022 e 3.182/2023; Parcerias com organizações sociais; LC 091/2000 e Lei 7.997/2000; Subsídios, diárias, veículos e telefonia; Plano Municipal de Saúde",
    "provas": [
     {
@@ -1831,11 +1838,11 @@
    "auditado": "sem_dado",
    "auditado_restritiva": "falha",
    "prova_url": "",
-   "lido_em": "2026-12-08",
-   "nota": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-12-07",
+   "lido_em": "2026-12-24",
+   "nota": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-12-21",
    "provas": [
     {
-     "descricao": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-12-07",
+     "descricao": "o endereço do e-SIC (https://esic.goiania.go.gov.br) não respondeu na sondagem de 2026-12-21",
      "fonte": "relatorios/segunda_etapa.json",
      "url": "",
      "leituras": "restritiva",
@@ -1880,7 +1887,7 @@
       "Pagamentos (exercício 2026): não publicado, segundo o parecer 2026-11",
       "Ordens bancárias (exercício 2026): não publicado, segundo o parecer 2026-11",
       "Restos a pagar (exercício 2026): não publicado, segundo o parecer 2026-11",
-      "Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-10): não publicado, segundo o parecer 2026-11"
+      "Relação dos restos a pagar não processados por empenho, credor, objeto e ano de inscrição (até 2026-11): não publicado, segundo o parecer 2026-11"
      ]
     },
     {
@@ -1892,7 +1899,7 @@
      "alerta": true,
      "valor_em_jogo": 0.0,
      "provas": [
-      "27 órgãos do Executivo, com 2172 contratos que somam R$ 11.233.288.272,84, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.454.752,68 em contratos"
+      "27 órgãos do Executivo, com 2187 contratos que somam R$ 11.240.727.121,08, não têm nenhuma nota fiscal publicada no PNCP nos meses lidos (achado nf_ausente); entre eles o Fundo Municipal de Assistência Social, com R$ 8.665.820,68 em contratos"
      ]
     },
     {
