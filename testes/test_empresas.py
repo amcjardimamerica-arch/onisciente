@@ -655,3 +655,30 @@ def test_servico_de_saude_do_sus_nao_cai_em_tecnologia():
     assert r == "saúde e assistência" and "86" in empresas.cnaes_aceitos(r, cfg)
     assert empresas.ramo("Licenciamento de sistema de gestão de documentos", cfg) == "tecnologia e sistemas"
 
+
+
+def test_soma_da_janela_do_cnpj_troca_so_os_socios_das_empresas_relidas_e_guarda_a_primeira_base(tmp_path):
+    """A janela do cadastro traz só as empresas relidas: a soma não pode apagar o quadro de sócios das outras nem trocar
+    a primeira base de uma razão social pela base da rodada (revisão do PR 32)."""
+    from onisciente import agenda
+    principal = historico.Banco(tmp_path / "p.db")
+    rf.preparar(principal.con)
+    rf.gravar(principal.con, rf.Cadastro(
+        empresas={A: {"cnpj": A, "razao": "ANTIGA", "fonte": rf.FONTE_BASE, "data_base": "2026-10"},
+                  B: {"cnpj": B, "razao": "OUTRA", "fonte": rf.FONTE_BASE, "data_base": "2026-10"}},
+        socios=[{"cnpj": A, "nome": "SOCIO VELHO DE A"}, {"cnpj": B, "nome": "SOCIO DE B"}],
+        fonte=rf.FONTE_BASE, data_base="2026-10"))
+    janela = historico.Banco(tmp_path / "janela.db")
+    rf.preparar(janela.con)
+    rf.gravar(janela.con, rf.Cadastro(
+        empresas={A: {"cnpj": A, "razao": "ANTIGA", "fonte": rf.FONTE_BRASILAPI, "data_base": "2026-12"},
+                  I: {"cnpj": I, "razao": "NOVA", "fonte": rf.FONTE_BRASILAPI, "data_base": "2026-12"}},
+        socios=[{"cnpj": I, "nome": "SOCIO DE I"}], fonte=rf.FONTE_BRASILAPI, data_base="2026-12"))
+    janela.con.close()
+    agenda.somar_janela(principal, tmp_path / "janela.db", ["2026-12"])
+    socios = sorted(principal.consultar("SELECT cnpj, nome FROM cnpj_socios"))
+    # B não foi relida: fica com o sócio; A foi relida sem sócio: perde o antigo; I entra
+    assert socios == sorted([(B, "SOCIO DE B"), (I, "SOCIO DE I")])
+    assert principal.consultar("SELECT primeira_base, ultima_base FROM cnpj_historico WHERE cnpj = ? AND campo = 'razao'",
+                               A) == [("2026-10", "2026-12")]
+    assert principal.consultar("SELECT count(*) FROM cnpj_empresas")[0][0] == 3

@@ -198,6 +198,33 @@ FALHA_DA_JANELA: dict[str, str] = {
     "normas_municipais": "ok = 0 AND (http IS NULL OR http >= 500)",
     "normas_procura": "achada = 0 AND erro IS NOT NULL",
 }
+# Tabelas que a janela soma de um jeito próprio (revisão do PR 32): a janela do cadastro de CNPJ traz só as empresas
+# relidas na rodada, e a soma comum ou apagaria o quadro de sócios das outras (cnpj_socios não tem chave) ou trocaria a
+# primeira base em que uma razão social ou um CNAE apareceu pela base da rodada (cnpj_historico).
+def _somar_socios(con: sqlite3.Connection, esq: str, lista: str) -> int:
+    """O quadro de sócios troca só nas empresas que a janela releu (as do cadastro novo e as com sócio novo); a empresa
+    relida sem sócio fica sem os antigos."""
+    relidas = "SELECT cnpj FROM novo.cnpj_empresas UNION SELECT cnpj FROM novo.cnpj_socios"
+    if not partes.tem_tabela(con, "cnpj_empresas") or not con.execute(
+            "SELECT 1 FROM novo.sqlite_master WHERE name = 'cnpj_empresas'").fetchone():
+        relidas = "SELECT cnpj FROM novo.cnpj_socios"
+    con.execute(f"DELETE FROM {esq}.cnpj_socios WHERE cnpj IN ({relidas})")
+    return con.execute(f"INSERT INTO {esq}.cnpj_socios ({lista}) SELECT {lista} FROM novo.cnpj_socios").rowcount
+
+
+def _somar_historico_cnpj(con: sqlite3.Connection, esq: str, lista: str) -> int:
+    """O histórico de razão social e CNAE guarda a primeira e a última base em que cada valor apareceu: a janela só
+    acrescenta valor novo e alarga as datas, nunca troca a primeira base pela da rodada."""
+    novos = con.execute(f"INSERT OR IGNORE INTO {esq}.cnpj_historico ({lista}) SELECT {lista} FROM novo.cnpj_historico"
+                        ).rowcount
+    con.execute(f"UPDATE {esq}.cnpj_historico AS h SET "
+                f"primeira_base = min(h.primeira_base, n.primeira_base), ultima_base = max(h.ultima_base, n.ultima_base) "
+                f"FROM novo.cnpj_historico AS n WHERE n.cnpj = h.cnpj AND n.campo = h.campo AND n.valor = h.valor")
+    return novos
+
+
+SOMA_PROPRIA = {"cnpj_socios": _somar_socios, "cnpj_historico": _somar_historico_cnpj}
+
 # Chaves de ``meta`` que são listas de meses lidos: somam-se em vez de trocar.
 META_DE_MESES = ("tesouro_meses", "transferencias_meses", "fnas_do_arquivo")
 META_DO_BANCO = ("intervalo", "rodada", "hoje")
@@ -263,6 +290,9 @@ def somar_janela(principal: historico.Banco, novo: Path, meses_da_janela: list[s
             colunas_novo = _colunas(con, tabela, "novo")
             colunas = [c for c in _colunas(con, tabela, esq) if c in colunas_novo]
             lista = ", ".join(colunas)
+            if tabela in SOMA_PROPRIA:
+                trocadas[tabela] = SOMA_PROPRIA[tabela](con, esq, lista)
+                continue
             chave = _chave(con, tabela)
             falha = FALHA_DA_JANELA.get(tabela)
             filtro = ""
