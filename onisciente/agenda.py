@@ -84,7 +84,9 @@ RODADAS: dict[str, Rodada] = {r.nome: r for r in (
         Grupo(("pncp", "pncp_detalhe", "pncp_arquivos", "pncp_compras_arquivos"), janela=2, modo="continuar",
               reabrir=("meses",)),
         Grupo(("sancoes",), janela=1),        # CEIS e CNEP: o arquivo do dia substitui o anterior
-        Grupo(("execucao_goiania",), janela=2),  # empenhos e pagamentos; o próprio motor continua de onde parou
+        # Empenhos e pagamentos: os 12 meses que o alvo pede (releitura em goiania.toml), porque o pagamento cai no mês do
+        # empenho. Com 2 meses, o que foi pago depois de um empenho de janeiro a outubro parou em 03/12/2026 (visto em 24/12).
+        Grupo(("execucao_goiania",), janela=12),
     ), fluxo="onisciente-agenda-diaria.yml"),
     Rodada("precos", "Painel de preços e repasses federais", "toda quarta-feira, 9h em Goiânia", 7, (
         Grupo(("pncp_detalhe",), janela=1, modo="continuar", reabrir=("precos",)),
