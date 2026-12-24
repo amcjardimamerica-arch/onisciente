@@ -989,6 +989,23 @@
           return { v: Object.keys(pf).reduce(function (t, k) { return t + pf[k].v; }, 0), f: f };
         }) }]
       }) : vazio('Sem matriz no ano', 'A matriz do ano ainda não está no banco.'));
+    // 24/12/2026: a revisão geral anual medida na folha, cargo por cargo, porque a Prefeitura só publica uma tabela.
+    var rv = D.revisao;
+    if (rv) {
+      var ROT = { indice: ['verde', 'recebeu o índice'], outro: ['alerta', 'outro percentual'], parado: ['critica', 'sem reajuste'] };
+      h += painel('revisao', 'A revisão geral anual chegou a quem', 'O salário de cada servidor efetivo na folha de abril e na folha depois do pagamento da revisão, contra o índice da lei. Só entra quem ficou no mesmo cargo e na mesma jornada.',
+        '<p class="nota">' + origem(rv.folha, 'Folha por servidor') + ' · ' + esc(rv.norma) + (rv.prova.length === 3 ? ' · A tabela de vencimentos que a Prefeitura publica é a de setembro de 2025: ' + L.int(rv.prova[1].iguais) + ' efetivos têm naquele mês o salário igual a um valor dela, e eram ' + L.int(rv.prova[0].iguais) + ' em agosto (' + origem(rv.tabela, 'ver a tabela') + ').' : '') + '</p>' +
+        rv.anos.slice().reverse().map(function (a, i) {
+          var t = a.total, fora = a.cargos.filter(function (c) { return c.s !== 'indice'; });
+          return '<details' + (i ? '' : ' open') + '><summary><b>' + a.ano + '</b> · ' + esc(a.lei) + ' · índice de ' + L.pct(a.indice) + ', de ' + L.mes(a.mes_antes) + ' a ' + L.mes(a.mes_depois) + '</summary>' +
+            '<div class="grade gk">' + kpi('Receberam o índice exato', L.int(t.indice), 'de ' + L.int(t.n) + ' comparados') + kpi('Tiveram mais que o índice', L.int(t.acima), 'progressão, piso ou carreira própria') +
+            kpi('Tiveram menos que o índice', L.int(t.abaixo), '') + kpi('Ficaram com o mesmo salário', L.int(t.igual), 'inclui cargo com piso próprio') + '</div>' +
+            (a.quedas.length ? '<p>' + selo('critica', 'salário menor depois da revisão') + ' ' + a.quedas.map(function (q) { return '<b>' + L.int(q.n) + '</b> em ' + esc(q.cargo) + ', de ' + L.brl(q.antes) + ' para ' + L.brl(q.depois); }).join('; ') + '. É o valor do salário do cargo; o total recebido pode ter outras parcelas. Indício a conferir, não acusação.</p>' : '') +
+            '<div class="rola"><table class="t cartoes"><thead><tr><th>Cargo em que a maioria não teve o índice da lei</th><th class="num">Servidores</th><th class="num">Variação mais comum</th><th class="num">Quantos</th><th>Situação</th></tr></thead><tbody>' +
+            fora.map(function (c) { return '<tr><td data-r="Cargo">' + esc(c.cargo) + '</td><td class="num" data-r="Servidores">' + L.int(c.n) + '</td><td class="num" data-r="Variação mais comum">' + L.pct(c.moda) + '</td><td class="num" data-r="Quantos">' + L.int(c.moda_n) + '</td><td data-r="Situação">' + selo(ROT[c.moda < 0 ? 'parado' : c.s][0], c.moda < 0 ? 'salário menor' : ROT[c.s][1]) + '</td></tr>'; }).join('') +
+            '</tbody></table></div><p class="nota">Nos outros ' + (a.cargos.length - fora.length) + ' cargos com cinco servidores ou mais, a variação mais comum foi a da lei. ' + (a.excluidas.length ? 'A lei deixa de fora: ' + esc(a.excluidas.join(', ')) + '. ' : '') + 'O magistério e os agentes de saúde têm piso nacional próprio.</p></details>';
+        }).join(''));
+    }
     var nm = D.nomeacoes;
     if (nm) {
       var ms = Object.keys(nm.meses).filter(function (m) { return m <= S.c; }).sort().slice(-12), atos = {};
@@ -1635,6 +1652,143 @@
     return h;
   };
 
+  // --- Portais públicos (24/12/2026): as listas inteiras que o portal publica -------------------------
+  T.portal = function () {
+    var M = D.modulos || [], TL = D.telas || {}, AN = D.anos || [], PASSO = 50;
+    function dt(x) { return x ? L.data(x) : ''; }
+    function chato(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+    function total(m) { return Object.keys(m.anos).reduce(function (s, a) { return s + m.anos[a].n; }, 0); }
+    var regs = M.reduce(function (s, m) { return s + (m.resumo ? 0 : total(m)); }, 0);
+    var docs = (D.documentos || []).reduce(function (s, d) { return s + d.itens.length; }, 0);
+    var telas = Object.keys(TL).filter(function (k) { return k !== 'documentos'; });
+    var h = painel('resumo', 'O que os portais publicam, inteiro e pesquisável', 'As listas do portal da transparência de Goiânia de ' + AN[0] + ' a ' + AN[AN.length - 1] + ', com todas as colunas da fonte. A despesa e a folha têm tela própria.',
+      '<div class="kpis">' + kpi('Registros trazidos', L.int(regs), 'em ' + M.filter(total).length + ' listas') + kpi('Documentos localizados', L.int(docs), 'com o endereço de cada um') +
+      kpi('Listas lidas na tela', L.int(telas.length), 'só abrem no navegador') + kpi('Pontos a conferir', L.int((D.alertas || []).reduce(function (s, a) { return s + a.n; }, 0)), 'tirados das próprias listas') + '</div>',
+      { eyebrow: 'Consulta' });
+
+    // 1. As listas, com a contagem e a soma de cada ano.
+    h += painel('listas', 'Cada lista, ano a ano', 'A contagem e a soma são do que está gravado aqui. Toque em abrir para ver e pesquisar as linhas.',
+      '<div class="rola"><table class="t cartoes"><thead><tr><th>Lista</th>' + AN.map(function (a) { return '<th class="num">' + a + '</th>'; }).join('') + '<th>Leitura</th><th></th></tr></thead><tbody>' +
+      M.map(function (m) {
+        return '<tr><td data-r="Lista"><b>' + origem(m.f, m.n) + '</b>' + (m.obs ? '<br><span class="nota">' + esc(m.obs) + '</span>' : '') + (m.anos.outros ? '<br><span class="nota">Mais ' + L.int(m.anos.outros.n) + ' de outros anos ainda em vigor no período.</span>' : '') + '</td>' +
+          AN.map(function (a) {
+            var x = m.anos[a];
+            return '<td class="num" data-r="' + a + '">' + (x ? L.int(x.n) + (x.v !== undefined ? '<br><span class="nota">' + L.brl(x.v) + '</span>' : '') : (m.vazios || []).indexOf(String(a)) >= 0 || (m.vazios || []).indexOf('tudo') >= 0 ? selo('roxo', 'lista vazia') : '<span class="nd">nenhum</span>') + '</td>';
+          }).join('') +
+          '<td data-r="Leitura">' + (m.lido ? dt(m.lido) : selo('cinza', 'ainda não lida')) + (m.falhas ? '<br>' + selo('vermelho', m.falhas.length + ' período(s) sem leitura') : '') + '</td><td>' +
+          (m.arqs.length ? '<button type="button" class="bt" data-pt-abrir="' + m.id + '">Abrir</button>' : m.resumo ? '<span class="nota">só o resumo</span>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div>');
+
+    // 2. As linhas de uma lista, tiradas do arquivo que o site publica ao lado.
+    var com = M.filter(function (m) { return m.arqs.length; });
+    h += painel('linhas', 'Pesquisar nas linhas', 'A lista escolhida é lida inteira no seu aparelho. Nada é enviado.',
+      '<div class="filtros em-filtros"><label for="pt-mod" class="em-f"><span>Lista</span><select id="pt-mod">' + com.map(function (m) { return '<option value="' + m.id + '">' + esc(m.n) + '</option>'; }).join('') + '</select></label>' +
+      '<label for="pt-ano" class="em-f"><span>Período</span><select id="pt-ano"></select></label>' +
+      '<label for="pt-busca" class="em-f em-larga"><span>Buscar</span><input type="search" id="pt-busca" placeholder="Nome, CNPJ, número, objeto ou órgão"></label></div>' +
+      '<p class="em-cont" id="pt-cont" aria-live="polite">Escolha a lista e toque em Carregar.</p><div id="pt-res"></div>' +
+      '<p class="em-pe"><button type="button" class="bt" id="pt-carrega">Carregar</button> <button type="button" class="bt" id="pt-mais" hidden>Mostrar mais ' + PASSO + '</button> <button type="button" class="bt" id="pt-csv" hidden>Baixar esta seleção (planilha CSV)</button></p>', { lamina: false });
+
+    // 3. O que o próprio portal diz e pede conferência.
+    h += painel('alertas', 'Pontos a conferir', 'Saem das próprias listas publicadas. São indícios a conferir, não acusação.',
+      (D.alertas || []).length ? '<ul class="em-als">' + D.alertas.map(function (a) {
+        return '<li><b class="mono">' + L.int(a.n) + '</b><div>' + selo('alerta', a.t) + ' ' + origem(a.f, 'ver a fonte') + '<p class="sub">' + esc(a.d) + '</p>' +
+          (a.l.length ? '<details><summary>Ver ' + (a.l.length > 1 ? 'as ' + a.l.length + ' linhas' : 'a linha') + '</summary><ul class="em-emp">' + a.l.map(function (l) { return '<li><b>' + esc(l[0]) + '</b><br><span class="nota">' + esc(l.slice(1).join(' · ')) + '</span></li>'; }).join('') + '</ul></details>' : '') + '</div></li>';
+      }).join('') + '</ul>' : '<p>' + selo('ok', 'nada a conferir') + '</p>');
+
+    // 4. O que foi lido na tela.
+    function tabelaTela(t) {
+      return '<div class="rola"><table class="t cartoes"><thead><tr>' + t.colunas.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + t.linhas.map(function (l) {
+        return l.length === 1 ? '<tr><td colspan="' + t.colunas.length + '">' + selo('roxo', 'declaração') + ' ' + esc(l[0]) + '</td></tr>' : '<tr>' + l.map(function (c, i) { return '<td data-r="' + esc(t.colunas[i] || '') + '">' + esc(c) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+    }
+    var sal = TL.padrao_remuneratorio;
+    function notaAtricon(a) {
+      if (!a) return '';
+      return '<details><summary><b>' + esc(a.titulo) + '</b> · ' + a.entidades.length + ' órgãos</summary><p class="nota">' + selo('azul', 'leitura de tela') + ' em ' + dt(a.lida_em_utc) + ' · ' + origem(a.fonte, 'ver a fonte') + '. A nota é de uma associação privada; não é prova sozinha.</p>' +
+        a.entidades.map(function (e) {
+          var ruins = e.criterios.filter(function (c) { return c.tem_item_nao_atendido; });
+          return '<h4>' + esc(e.orgao) + ' · ' + esc(e.indice) + ', selo ' + esc(e.nivel) + '</h4>' +
+            '<p class="nota">' + e.notas_por_ciclo.map(function (n) { return n.ciclo + ': ' + esc(n.nota_final) + ' (' + esc(n.nivel) + ')'; }).join(' · ') + '</p><ul class="em-emp">' +
+            ruins.map(function (c) { return '<li>' + selo('alerta', 'critério ' + c.numero) + ' ' + esc(c.pergunta) + '<br><span class="nota">Não atende: ' + esc(Object.keys(c.itens).filter(function (k) { return c.itens[k] === 'não atende'; }).join(', ')) + ' · ' + esc(c.exigibilidade) + '</span></li>'; }).join('') + '</ul>' +
+            (e.criterios.length > 20 ? '<details><summary>Os ' + e.criterios.length + ' critérios</summary><ul class="em-emp">' + e.criterios.map(function (c) { return '<li>' + esc(c.numero) + ' · ' + esc(c.pergunta) + ' <span class="nota">' + esc(Object.keys(c.itens).filter(function (k) { return c.itens[k] !== 'não se aplica'; }).map(function (k) { return k + ': ' + c.itens[k]; }).join(', ')) + '</span></li>'; }).join('') + '</ul></details>' : '');
+        }).join('') + '</details>';
+    }
+    h += painel('tela', 'O que só abre no navegador', 'O endereço goiania.nucleogov.com.br, da Prefeitura, e o acessoainformacao.tcmgo.tc.br, do TCM-GO, recusam o robô. Estas listas foram copiadas da tela, conferidas linha a linha, e valem na data da leitura.',
+      ['obras', 'obras_paralisadas', 'convenios_recebidos', 'renuncia_receita', 'tcmgo_contas_irregulares'].filter(function (k) { return TL[k]; }).map(function (k) {
+        var t = TL[k];
+        return '<details><summary><b>' + esc(t.titulo) + '</b> · ' + t.linhas.filter(function (l) { return l.length > 1; }).length + ' linhas</summary><p class="nota">' + selo('azul', 'leitura de tela') + ' em ' + dt(t.lida_em_utc) + ', página atualizada em ' + esc(t.atualizado_em_na_pagina || 'data não informada') + ' · ' + origem(t.fonte, 'ver a fonte') + '</p>' + (t.observacao ? '<p class="nota">' + esc(t.observacao) + '</p>' : '') + tabelaTela(t) + '</details>';
+      }).join('') + notaAtricon(TL.atricon_pntp2026) +
+      (sal ? '<details><summary><b>Tabelas de vencimento de cada carreira</b> · ' + sal.tabelas.length + ' tabelas</summary><p class="nota">' + selo('azul', 'leitura de tela') + ' em ' + dt(sal.lida_em_utc) + ' · ' + origem(sal.fonte, 'ver a fonte') + ' · <a href="' + esc(sal.documento) + '" target="_blank" rel="noopener">abrir o documento da Prefeitura</a>. Todas trazem os valores de setembro de 2025; a Prefeitura não publica as tabelas de antes e depois de cada revisão.</p>' +
+        sal.tabelas.map(function (t) { return '<details><summary>' + esc(t.cargo_ou_carreira) + (t.lei ? ' · ' + esc(t.lei) : '') + (t.jornada ? ' · ' + esc(t.jornada) : '') + '</summary>' + tabelaTela(t) + '</details>'; }).join('') + '</details>' : ''));
+
+    // 5. Os documentos.
+    var dt2 = TL.documentos;
+    h += painel('documentos', 'Os documentos publicados', 'O título e o endereço de cada documento do período, por grupo.',
+      (D.documentos || []).map(function (d) {
+        var g = {}; d.itens.forEach(function (x) { (g[x[0]] = g[x[0]] || []).push(x); });
+        return '<details><summary><b>' + esc(d.n) + '</b> · ' + d.itens.length + ' documentos</summary><p class="nota">' + origem(d.f, 'ver a página') + '</p>' + (d.erro ? '<p>' + selo('vermelho') + ' ' + esc(d.erro) + '</p>' : '') +
+          Object.keys(g).map(function (k) { return '<h4>' + esc(k) + '</h4><ul class="em-emp">' + g[k].map(function (x) { return '<li>' + x[1] + ' · <a href="' + esc(x[3]) + '" target="_blank" rel="noopener">' + esc(x[2] || 'documento') + '</a></li>'; }).join('') + '</ul>'; }).join('') +
+          (d.avisos.length ? '<ul class="em-als">' + d.avisos.map(function (a) { return '<li><b></b><div>' + selo('roxo', 'não encontrado') + ' ' + esc(a) + '</div></li>'; }).join('') + '</ul>' : '') + '</details>';
+      }).join('') +
+      (dt2 ? '<details><summary><b>Conselhos, saúde, estagiários, terceirizados e contratações</b> · ' + dt2.paginas.length + ' páginas</summary><p class="nota">' + selo('azul', 'leitura de tela') + ' ' + origem(dt2.fonte, 'ver a fonte') + '. O portal abre o arquivo num quadro da própria página, sem mostrar o endereço dele.</p>' +
+        dt2.paginas.map(function (p) {
+          return '<details><summary>' + esc(p.titulo) + ' · ' + p.linhas.length + '</summary><p class="nota">Lida em ' + dt(p.lida_em_utc) + ' · <a href="' + esc(p.pagina) + '" target="_blank" rel="noopener">abrir a página</a></p><ul class="em-emp">' + p.linhas.map(function (l) { return '<li>' + esc(l.celulas.join(' · ')) + (l.url_documento ? ' <a href="' + esc(l.url_documento) + '" target="_blank" rel="noopener">abrir</a>' : '') + '</li>'; }).join('') + '</ul></details>';
+        }).join('') + '</details>' : ''), { lamina: false });
+
+    // 6. O que continua faltando.
+    h += painel('faltas', 'O que continua faltando e por quê', 'A recusa é da fonte. Nenhuma foi contornada.',
+      '<ul class="em-als">' + (D.faltas || []).map(function (x) { return '<li><b></b><div>' + selo('roxo', x.t) + '<p class="sub">' + esc(x.p) + '</p></div></li>'; }).join('') + '</ul>');
+
+    depois.push(function () {
+      var $ = function (id) { return document.getElementById(id); }, linhas = [], atual = [], lim = PASSO, cols = [], m = null, guarda = {};
+      if (!$('pt-mod')) return;
+      function rotulo(a) { var x = (a.match(/_(\d{4})\.jsonl/) || [])[1]; return x || 'Todo o período'; }
+      function periodos() {
+        m = com.filter(function (x) { return x.id === $('pt-mod').value; })[0]; if (!m) return;
+        $('pt-ano').innerHTML = m.arqs.slice().reverse().map(function (a) { return '<option value="' + esc(a[0]) + '">' + rotulo(a[0]) + ' (' + L.int(a[1]) + ')</option>'; }).join('');
+      }
+      function abrir(arq) {
+        if (guarda[arq]) return Promise.resolve(guarda[arq]);
+        return fetch('portal/' + arq).then(function (r) {
+          if (!r.ok) throw new Error('arquivo não encontrado');
+          if (!window.DecompressionStream) throw new Error('este navegador não abre o arquivo comprimido; atualize o navegador');
+          return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();
+        }).then(function (t) { return (guarda[arq] = t.split('\n').filter(Boolean).map(function (l) { return JSON.parse(l); })); });
+      }
+      function filtrar() {
+        var t = chato($('pt-busca').value).split(/\s+/).filter(Boolean);
+        atual = linhas.filter(function (x) { if (!t.length) return true; x._b = x._b || chato(cols.map(function (c) { return x[c]; }).join(' ')); return t.every(function (p) { return x._b.indexOf(p) >= 0; }); });
+        lim = PASSO; desenha();
+      }
+      function desenha() {
+        $('pt-cont').innerHTML = '<b>' + L.int(atual.length) + '</b> de ' + L.int(linhas.length) + ' linhas de ' + esc(m.n) + '.';
+        $('pt-res').innerHTML = atual.length ? '<div class="rola"><table class="t cartoes"><thead><tr>' + cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + atual.slice(0, lim).map(function (x) {
+          return '<tr>' + cols.map(function (c) { var v = x[c] || ''; return '<td data-r="' + esc(c) + '">' + (/^https?:\/\/\S+$/.test(v) ? '<a href="' + esc(v) + '" target="_blank" rel="noopener">abrir</a>' : esc(v)) + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>' : vazio('Nenhuma linha com essa busca', 'Tire uma palavra ou escolha outro período.', false);
+        $('pt-mais').hidden = atual.length <= lim; $('pt-csv').hidden = !atual.length;
+      }
+      function carregar() {
+        if (!m) return;
+        var arq = $('pt-ano').value; $('pt-cont').textContent = 'Lendo a lista…';
+        abrir(arq).then(function (ls) { linhas = ls; cols = m.cols.slice(); filtrar(); }, function (e) {
+          linhas = []; $('pt-res').innerHTML = ''; $('pt-cont').textContent = 'Não foi possível ler a lista (' + (e && e.message || 'sem rede') + '). Ela abre no site publicado.';
+        });
+      }
+      $('pt-mod').onchange = function () { periodos(); linhas = []; $('pt-res').innerHTML = ''; carregar(); };
+      $('pt-ano').onchange = carregar; $('pt-carrega').onclick = carregar;
+      var espera; $('pt-busca').oninput = function () { clearTimeout(espera); espera = setTimeout(function () { if (linhas.length) filtrar(); else carregar(); }, 200); };
+      $('pt-mais').onclick = function () { lim += PASSO; desenha(); };
+      $('pt-csv').onclick = function () {
+        function q(x) { return '"' + String(x === undefined || x === null ? '' : x).replace(/"/g, '""') + '"'; }
+        var u = URL.createObjectURL(new Blob(['\ufeff' + [cols.map(q).join(';')].concat(atual.map(function (x) { return cols.map(function (c) { return q(x[c]); }).join(';'); })).join('\r\n')], { type: 'text/csv;charset=utf-8' })), a = document.createElement('a');
+        a.href = u; a.download = 'portal_' + $('pt-ano').value.replace('.jsonl.gz', '') + '.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+      };
+      document.querySelectorAll('[data-pt-abrir]').forEach(function (b) { b.onclick = function () { $('pt-mod').value = b.dataset.ptAbrir; periodos(); carregar(); $('linhas').scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
+      periodos();
+    });
+    return h;
+  };
+
   T.contas = function () {
     var ano = +S.c.slice(0, 4);
     // Escopo (decisão do usuário, 28/11/2026): nunca um exercício anterior a D.primeiro (2024).
@@ -2032,7 +2186,7 @@
     document.querySelectorAll('a[data-pagina]').forEach(function (a) { a.href = link(a.dataset.pagina); });
     // As abas levam à Constelação com o mesmo recorte (o mês fecha o período dela); a dos Dados sem Publicação é tela.
     document.querySelectorAll('a[data-aba]').forEach(function (a) {
-      var direta = { sempub: 'sem_publicacao', emendas: 'emendas' }[a.dataset.aba];
+      var direta = { sempub: 'sem_publicacao', emendas: 'emendas', portal: 'portal' }[a.dataset.aba];
       a.href = direta ? link(direta) : 'index.html' + qs() + '#' + a.dataset.aba;
     });
     var resumo = L.mes(S.c) + ' · ' + (S.s ? nomeSec(S.s) : 'Município inteiro');
