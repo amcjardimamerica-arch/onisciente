@@ -1,0 +1,2751 @@
+{
+ "mapa": {
+  "https://www.goiania.go.gov.br/sing_transparencia/emendas-impositivas-prestacoes-de-contas-rejeitadas/": {
+   "titulo": "Emendas Impositivas – Prestações de Contas Rejeitadas",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/relatorios-do-conselho-de-saude-2/": {
+   "titulo": "Relatórios do Conselho de Saúde",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/relatorios_conselhos_saude"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/painel-emendas-parlamentares-2026/": {
+   "titulo": "Painel Emendas Parlamentares 2026",
+   "iframes": [
+    "https://app.powerbi.com/view?r=eyJrIjoiNmY4Y2FlYTMtMWY0YS00OWZjLTkzMDEtZTE5YzU0YTUyNmUxIiwidCI6IjRlY2Q3ZDUyLTg1MGQtNDc4YS05ZDhmLWI3ZmJmODM3ZGU0NiJ9"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/relatorios-do-conselho-de-assistencia-social/": {
+   "titulo": "Relatórios do Conselho de Assistência Social",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/outras_informacoes/relatorios_conselhos_assistencia_social"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/relatorios-do-conselho-do-fundeb/": {
+   "titulo": "Relatórios do Conselho do Fundeb",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/outras_informacoes/relatorios_conselhos_fundeb"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/pareceres-do-conselho-de-assistencia-social/": {
+   "titulo": "Pareceres do Conselho de Assistência Social",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/outras_informacoes/pareceres_conselhos_assistencia_social"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/pareceres-do-conselho-do-fundeb/": {
+   "titulo": "Pareceres do Conselho do Fundeb",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/outras_informacoes/pareceres_conselhos_fundeb"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/atas-do-conselho-de-assistencia-social/": {
+   "titulo": "Atas do Conselho de Assistência Social",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/outras_informacoes/atas_conselhos?conselho=3"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/atas-do-conselho-do-fundeb/": {
+   "titulo": "Atas do Conselho do Fundeb",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/atas_conselhos?conselho=2"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/conselho-de-assistencia-social/": {
+   "titulo": "Conselho de Assistência Social",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/conselho/id=2"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/conselho-do-fundeb/": {
+   "titulo": "Conselho do Fundeb",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/conselho/id=1"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/pareceres-do-conselho-de-saude/": {
+   "titulo": "Pareceres do Conselho de Saúde",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/pareceres_conselhos_saude"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/relatorios-do-conselho-de-saude/": {
+   "titulo": "Relatórios do Conselho de Saúde",
+   "iframes": [],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/atas-do-conselho-de-saude/": {
+   "titulo": "Atas do Conselho de Saúde",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/outras_informacoes/atas_conselhos?conselho=1"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/conselho-de-saude/": {
+   "titulo": "Conselho de Saúde",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/conselho/id=3"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/renuncias-pormenorizadas/": {
+   "titulo": "Renúncias Pormenorizadas",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/resp_fiscal/renuncias_pormenorizadas"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/lista-de-espera-da-regulacao-estadual/": {
+   "titulo": "Lista de Espera da Regulação Estadual",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/lista-de-espera-da-regulacao-municipal/": {
+   "titulo": "Lista de Espera da Regulação Municipal",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/parcerias-acordos-e-outros-termos/": {
+   "titulo": "Parcerias, Acordos e Outros Termos",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/TransWeb/Portal_AcordoseParcerias.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/acesso-a-medicamentos-especiais-alto-custo/": {
+   "titulo": "Acesso à Medicamentos Especiais / Alto Custo",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/medicamentos_altocusto"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/encarregado-lgpd/": {
+   "titulo": "Encarregado LGPD",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/encarregado_lgpd"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/consulta-de-obras-paralisadas/": {
+   "titulo": "Consulta de Obras Paralisadas",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/informacao/obras_paralisadas"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/relatorios-resumido-de-execucao-orcamentaria/": {
+   "titulo": "Relatórios Resumido de Execução Orçamentária",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/decretos/": {
+   "titulo": "Decretos",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/estrutura-organizacional/": {
+   "titulo": "Estrutura Organizacional",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/lista-de-espera-em-creches/": {
+   "titulo": "Lista de Espera em Creches",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/processos-seletivos/": {
+   "titulo": "Processos Seletivos",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/concursos_selecoes/selecoes"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/relatorio-de-transicao/": {
+   "titulo": "Relatório de Transição",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/recursos-transferidos/": {
+   "titulo": "Convênios e Transferências Realizadas",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/transweb/Portal_DespesasTransferencias.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/receitas-extraorcamentarias/": {
+   "titulo": "Convênios e Transferências Recebidas",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/informacao/convenios_tr"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/convenios-do-estado-de-goias/": {
+   "titulo": "Convênios do Estado de Goiás",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/convenios-do-governo-federal/": {
+   "titulo": "Convênios do Governo Federal",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/alimentacao-escolar/": {
+   "titulo": "Alimentação Escolar",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/prestacao-de-contas-de-repasses-financeiros-sme/": {
+   "titulo": "Prestação de Contas de Repasses Financeiros &#8211; SME",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/plano-de-contratacoes-anual-pca/": {
+   "titulo": "Plano de Contratações Anual (PCA)",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/informacao/plano_anual_contratacoes"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/acesso-aos-dados-abertos/": {
+   "titulo": "Acesso aos Dados Abertos",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/acesso_automatizado"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/lista-de-terceirizados/": {
+   "titulo": "Lista de Terceirizados",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/informacao/mp/id=4"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/lista-de-medicamentos-fornecidos-pelo-sus/": {
+   "titulo": "Acesso à Medicamentos Essenciais (Lista REMUME)",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/outras_informacoes/medicamentos_sus"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/pesquisas-de-satisfacao/": {
+   "titulo": "Pesquisas de Satisfação",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/pesquisas_satisfacao"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/politica-de-privacidade/": {
+   "titulo": "Política de Privacidade",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/plano-estrategico/": {
+   "titulo": "Plano Estratégico Institucional",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/plano_estrategico"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/regulamentacao-da-lai/": {
+   "titulo": "Regulamentação da LAI",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/plano-municipal-de-saude/": {
+   "titulo": "Plano Municipal de Saúde",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/outras_informacoes/plano_municipal_saude"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/julgamento-contas/": {
+   "titulo": "Apreciação / Julgamento de Contas do Executivo pelo Legislativo",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/radar-da-transparencia/": {
+   "titulo": "Radar da Transparência",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/ordem-cronologica-de-pagamentos/": {
+   "titulo": "Ordem Cronológica de Pagamentos",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/TransWeb/Portal_DespesasOrdemCronologica.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/plano-municipal-de-educacao/": {
+   "titulo": "Plano Municipal de Educação",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/plano_municipal_educacao"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/lista-de-inscritos-em-divida-ativa/": {
+   "titulo": "Lista de Inscritos em Dívida Ativa",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/TransWeb/Portal_DividaAtiva.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/parecer-tecnico-do-tribunal-de-contas-dos-municipios/": {
+   "titulo": "Apreciação / Julgamento das Contas pelo Tribunal de Contas",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/emendas-parlamentares/": {
+   "titulo": "Emendas Parlamentares",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/programacao-anual-da-saude/": {
+   "titulo": "Programação Anual da Saúde",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/programacao_anual_saude"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/relacao-de-servicos-da-saude/": {
+   "titulo": "Relação de Serviços da Saúde",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/concursos-e-selecoes/": {
+   "titulo": "Concursos Públicos",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/concursos_selecoes/concursos"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/lista-de-estagiarios/": {
+   "titulo": "Lista de Estagiários",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/lista_estagiarios"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/informacoes-sobre-obras/": {
+   "titulo": "Acompanhamento de Obras",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/informacao/obras"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/portal-de-servicos/": {
+   "titulo": "Portal de Serviços",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/licitantes-contratados-sancionados-administrativamente/": {
+   "titulo": "Licitantes / Contratados sancionados administrativamente",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/TransWeb/Portal_ListaSancoes.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/lista-de-fiscais-de-contrato/": {
+   "titulo": "Lista de Fiscais de Contrato",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/TransWeb/Portal_ContratoseConveniosFiscais.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/relatorio-de-gestao/": {
+   "titulo": "Relatório de Gestão ou Atividades",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/relatorio-de-manifestacoes-ouvidoria/": {
+   "titulo": "Relatório de Manifestações &#8211; Ouvidoria",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/impressao/relatorio_ouvidoria"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/trp-conselhos/": {
+   "titulo": "Conselhos Municipais",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/contratacoes-emergenciais-covid-19/": {
+   "titulo": "Contratações Emergenciais COVID-19",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/transweb/portal_despesasemergencial.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/relatorioanual-de-gestao-da-saude/": {
+   "titulo": "Relatório Anual de Gestão da Saúde",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/outras_informacoes/relatoriosanualdegestao"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/legislacao-relacionada-ao-covid-19/": {
+   "titulo": "Legislação Relacionada ao COVID-19",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/aquisicao-de-bens-e-servicos/": {
+   "titulo": "Acompanhamento dos Processos de Aquisição de Bens e Serviços",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/TransWeb/Portal_ProcessosAquisicao.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/coronavirus-despesas/": {
+   "titulo": "Despesas COVID-19",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/TransWeb/Portal_DespesasCovid.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/prestacao-de-contas-gerais/": {
+   "titulo": "Prestação de Contas Gerais (Comurg e COSIP)",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/transweb/PrestacaoContas.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/relatorios-de-publicidade/": {
+   "titulo": "Relatórios de gastos das Agências de Publicidade",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/folha-de-pagamento-dados-gerais/": {
+   "titulo": "Folha de Pagamento &#8211; Dados Gerais",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/acompanhar-manifestacao-ouvidoria/": {
+   "titulo": "Acompanhar Manifestação &#8211; Ouvidoria",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/ouvidoria/ouvidoria_acompanhar"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/renuncias-fiscais/": {
+   "titulo": "Renúncias Fiscais",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/resp_fiscal/renunciareceita"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/elogio/": {
+   "titulo": "Elogio",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/ouvidoria/elogio"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/denuncia/": {
+   "titulo": "Denúncias &#8211; Ouvidoria",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/ouvidoria/denuncia"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/sugestao/": {
+   "titulo": "Sugestão",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/ouvidoria/sugestao"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/reclamacao/": {
+   "titulo": "Reclamação",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/ouvidoria/reclamacao"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/perguntas-frequentes/": {
+   "titulo": "Perguntas Frequentes",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/renuncias-por-incentivos-culturais/": {
+   "titulo": "Renúncias por Incentivos Culturais",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/informacao/mp/id=6"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/estoques-de-medicamentos-das-farmacias-publicas/": {
+   "titulo": "Estoques de medicamentos das Farmácias Públicas",
+   "iframes": [
+    "https://servicos.goiania.go.gov.br/SISPAT/EstoqueMedicamentos.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/regulamentacao-lei-do-governo-digital/": {
+   "titulo": "Regulamentação Lei do Governo Digital",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/resolucoes/": {
+   "titulo": "Resoluções",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/portarias/": {
+   "titulo": "Portarias",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/cartao-corporativo/": {
+   "titulo": "Cartão Corporativo",
+   "iframes": [
+    "https://www.goiania.go.gov.br/controladoria/emconstrucao/"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/legislacao/": {
+   "titulo": "Legislação Municipal",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/carta-de-servicos-ao-usuario/": {
+   "titulo": "Carta de Serviços ao Usuário",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/informacoes-classificadas/": {
+   "titulo": "Informações Classificadas como Sigilosas",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/ouvidoria/infoclassificadas"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/informacoes-desclassificadas/": {
+   "titulo": "Informações Desclassificadas como Sigilosas",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/ouvidoria/infodesclassificadas"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/acompanhar-solicitacao-sic/": {
+   "titulo": "Acompanhar Solicitação &#8211; SIC",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/ouvidoria/sic_acompanhar"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/solicitar-informacao-sic/": {
+   "titulo": "Solicitar Informação &#8211; SIC",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/ouvidoria/sic_solicitar"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/relatorio-estatistico-sic/": {
+   "titulo": "Relatório Estatístico SIC",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/impressao/relatorio_sic"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/diarias-e-passagens-2-2/": {
+   "titulo": "Tabela de Valores de Diárias",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/transparencia/tabeladiarias"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/diarias-e-passagens-2/": {
+   "titulo": "Diárias",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/transweb/Portal_DiariasPassagens.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/contratos/": {
+   "titulo": "Contratos",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/TransWeb/Portal_ContratoseConvenios.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/licitacoes/": {
+   "titulo": "Processos Licitatórios",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/TransWeb/Portal_Licitacoes.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/lei-de-responsabilidade-fiscal/": {
+   "titulo": "Relatórios de Gestão Fiscal",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/TransWeb/Portal_LRF.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/padrao-remuneratorio/": {
+   "titulo": "Padrão Remuneratório",
+   "iframes": [
+    "https://goiania.nucleogov.com.br/cidadao/transparencia/padraoremuneratorio"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/ppa-plano-plurianual/": {
+   "titulo": "Planejamento Orçamentário",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/transweb/Portal_Orcamento.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/prestacao-de-contas-balanco-anual/": {
+   "titulo": "Prestação de Contas (Balanço Geral)",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/transweb/Portal_Contabilidade.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/reclamacoes/": {
+   "titulo": "Ouvidoria Geral",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/solicitar-informacao-e-sic/": {
+   "titulo": "Serviço de Informação ao Cidadão &#8211; SIC",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/relacao-de-servidores/": {
+   "titulo": "Folha de Pagamento Detalhada",
+   "iframes": [],
+   "links": []
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/despesas-gerais/": {
+   "titulo": "Despesas Gerais",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/TransWeb/Portal_Despesas.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  },
+  "https://www.goiania.go.gov.br/sing_transparencia/receitas-orcamentarias/": {
+   "titulo": "Receitas Gerais",
+   "iframes": [
+    "https://www10.goiania.go.gov.br/TransWeb/Portal_Receitas.aspx"
+   ],
+   "links": [
+    "https://www.goiania.go.gov.br/",
+    "https://www.goiania.go.gov.br/transparencia",
+    "https://www.instagram.com/prefeituradegoiania/",
+    "https://www.facebook.com/prefeituradegoiania",
+    "https://www.youtube.com/user/PrefeituraDeGoiania",
+    "https://www.goiania.go.gov.br/acessibilidade",
+    "https://www.goiania.go.gov.br/mapa-do-site"
+   ]
+  }
+ },
+ "indice": [
+  {
+   "arq": "bc2d33a791",
+   "url": "https://www.goiania.go.gov.br/wp-json/wp/v2/sing_transparencia?per_page=100&page=1&_fields=link,title",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 15325
+  },
+  {
+   "arq": "2243d66dc1",
+   "url": "https://www.goiania.go.gov.br/wp-json/wp/v2/sing_transparencia?per_page=100&page=2&_fields=link,title",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 250
+  },
+  {
+   "arq": "fccd44d6ae",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/emendas-impositivas-prestacoes-de-contas-rejeitadas/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 72070
+  },
+  {
+   "arq": "5fe846e7a8",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/relatorios-do-conselho-de-saude-2/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144598
+  },
+  {
+   "arq": "fff37fcc73",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/relatorios_conselhos_saude",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "d22463a01b",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/painel-emendas-parlamentares-2026/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144661
+  },
+  {
+   "arq": "26f86b4d30",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiNmY4Y2FlYTMtMWY0YS00OWZjLTkzMDEtZTE5YzU0YTUyNmUxIiwidCI6IjRlY2Q3ZDUyLTg1MGQtNDc4YS05ZDhmLWI3ZmJmODM3ZGU0NiJ9",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 32539
+  },
+  {
+   "arq": "cf9c24cdb1",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/relatorios-do-conselho-de-assistencia-social/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144662
+  },
+  {
+   "arq": "e865d1a40f",
+   "url": "https://goiania.nucleogov.com.br/outras_informacoes/relatorios_conselhos_assistencia_social",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "b891d9d031",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/relatorios-do-conselho-do-fundeb/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144588
+  },
+  {
+   "arq": "09e7d9547c",
+   "url": "https://goiania.nucleogov.com.br/outras_informacoes/relatorios_conselhos_fundeb",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "fb18a7c31a",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/pareceres-do-conselho-de-assistencia-social/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144652
+  },
+  {
+   "arq": "319204139e",
+   "url": "https://goiania.nucleogov.com.br/outras_informacoes/pareceres_conselhos_assistencia_social",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "e3f273e98c",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/pareceres-do-conselho-do-fundeb/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144578
+  },
+  {
+   "arq": "1bee589aca",
+   "url": "https://goiania.nucleogov.com.br/outras_informacoes/pareceres_conselhos_fundeb",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "1c997ffec2",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/atas-do-conselho-de-assistencia-social/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144609
+  },
+  {
+   "arq": "606fb1e34e",
+   "url": "https://goiania.nucleogov.com.br/outras_informacoes/atas_conselhos?conselho=3",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "f008a9f92b",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/atas-do-conselho-do-fundeb/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144559
+  },
+  {
+   "arq": "08a74faeb7",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/atas_conselhos?conselho=2",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "5ca00c0a63",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/conselho-de-assistencia-social/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144574
+  },
+  {
+   "arq": "9a0216bc60",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/conselho/id=2",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "54a940db2d",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/conselho-do-fundeb/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144499
+  },
+  {
+   "arq": "e87680ce75",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/conselho/id=1",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "5ade9753fd",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/pareceres-do-conselho-de-saude/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144586
+  },
+  {
+   "arq": "87e67fe5ff",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/pareceres_conselhos_saude",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "3dd11a4561",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/relatorios-do-conselho-de-saude/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144506
+  },
+  {
+   "arq": "5bab3d6b61",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/atas-do-conselho-de-saude/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144548
+  },
+  {
+   "arq": "56c1420f38",
+   "url": "https://goiania.nucleogov.com.br/outras_informacoes/atas_conselhos?conselho=1",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "cab9e46acf",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/conselho-de-saude/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144496
+  },
+  {
+   "arq": "f3cc826cae",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/conselho/id=3",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "2c75bd7c39",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/renuncias-pormenorizadas/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144538
+  },
+  {
+   "arq": "85f7b201cd",
+   "url": "https://goiania.nucleogov.com.br/cidadao/resp_fiscal/renuncias_pormenorizadas",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "24bf69e597",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/lista-de-espera-da-regulacao-estadual/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71982
+  },
+  {
+   "arq": "becf9951a9",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/lista-de-espera-da-regulacao-municipal/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71984
+  },
+  {
+   "arq": "11abcc81ed",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/parcerias-acordos-e-outros-termos/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144581
+  },
+  {
+   "arq": "e994da05fb",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_AcordoseParcerias.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 55932
+  },
+  {
+   "arq": "7bccf884de",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/acesso-a-medicamentos-especiais-alto-custo/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144637
+  },
+  {
+   "arq": "2d13740fb4",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/medicamentos_altocusto",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "769ce4567a",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/encarregado-lgpd/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144486
+  },
+  {
+   "arq": "767769ddad",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/encarregado_lgpd",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "61eb1e9b5b",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/consulta-de-obras-paralisadas/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144557
+  },
+  {
+   "arq": "d67ca0a523",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/obras_paralisadas",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "3cf3636bc0",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/relatorios-resumido-de-execucao-orcamentaria/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 72022
+  },
+  {
+   "arq": "9685865d85",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/decretos/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71855
+  },
+  {
+   "arq": "c468e221f2",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/estrutura-organizacional/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71897
+  },
+  {
+   "arq": "d96f98fbf5",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/lista-de-espera-em-creches/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71922
+  },
+  {
+   "arq": "7951ba2fc1",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/processos-seletivos/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144496
+  },
+  {
+   "arq": "9995d8fa6f",
+   "url": "https://goiania.nucleogov.com.br/cidadao/concursos_selecoes/selecoes",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "7ce09045d6",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/relatorio-de-transicao/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71919
+  },
+  {
+   "arq": "570945700c",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/recursos-transferidos/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144553
+  },
+  {
+   "arq": "ac9c9ef83d",
+   "url": "https://www10.goiania.go.gov.br/transweb/Portal_DespesasTransferencias.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 1756657
+  },
+  {
+   "arq": "a5a925d480",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/receitas-extraorcamentarias/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144558
+  },
+  {
+   "arq": "8285268736",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/convenios_tr",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "73328ee005",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/convenios-do-estado-de-goias/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71929
+  },
+  {
+   "arq": "0421220d3e",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/convenios-do-governo-federal/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71920
+  },
+  {
+   "arq": "00a8fff0a3",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/alimentacao-escolar/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71923
+  },
+  {
+   "arq": "57666b5e6f",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/prestacao-de-contas-de-repasses-financeiros-sme/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 72051
+  },
+  {
+   "arq": "d73550fcb3",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/plano-de-contratacoes-anual-pca/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144585
+  },
+  {
+   "arq": "a4de1ef713",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/plano_anual_contratacoes",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "457d486d71",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/acesso-aos-dados-abertos/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144537
+  },
+  {
+   "arq": "7bb845fef9",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/acesso_automatizado",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "1bc6dab543",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/lista-de-terceirizados/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144497
+  },
+  {
+   "arq": "b8c828b23a",
+   "url": "https://goiania.nucleogov.com.br/informacao/mp/id=4",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "59439dc4d4",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/lista-de-medicamentos-fornecidos-pelo-sus/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144626
+  },
+  {
+   "arq": "08b2103a32",
+   "url": "https://goiania.nucleogov.com.br/outras_informacoes/medicamentos_sus",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "3fe538410b",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/pesquisas-de-satisfacao/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144538
+  },
+  {
+   "arq": "eaa6ade1f9",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/pesquisas_satisfacao",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "2054203b5a",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/politica-de-privacidade/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71908
+  },
+  {
+   "arq": "03bbdd5376",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/plano-estrategico/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144527
+  },
+  {
+   "arq": "4f35e87cbc",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/plano_estrategico",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "94e2c14fa4",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/regulamentacao-da-lai/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71946
+  },
+  {
+   "arq": "c29440997f",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/plano-municipal-de-saude/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144534
+  },
+  {
+   "arq": "c46cb9292c",
+   "url": "https://goiania.nucleogov.com.br/outras_informacoes/plano_municipal_saude",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "b55c05a1ca",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/julgamento-contas/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71988
+  },
+  {
+   "arq": "d6ce6fc37e",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/radar-da-transparencia/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71894
+  },
+  {
+   "arq": "a334b0a7db",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/ordem-cronologica-de-pagamentos/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144572
+  },
+  {
+   "arq": "d7ac914c0d",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_DespesasOrdemCronologica.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 128237
+  },
+  {
+   "arq": "427936d800",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/plano-municipal-de-educacao/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144566
+  },
+  {
+   "arq": "a9c92e2f26",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/plano_municipal_educacao",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "61e9da0500",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/lista-de-inscritos-em-divida-ativa/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144582
+  },
+  {
+   "arq": "3b09e69e82",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_DividaAtiva.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 316618
+  },
+  {
+   "arq": "e820992b89",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/parecer-tecnico-do-tribunal-de-contas-dos-municipios/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 72055
+  },
+  {
+   "arq": "ba0fe27178",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/emendas-parlamentares/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71992
+  },
+  {
+   "arq": "b5aa18581e",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/programacao-anual-da-saude/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144562
+  },
+  {
+   "arq": "9b10b039d2",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/programacao_anual_saude",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "b23f47cdee",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/relacao-de-servicos-da-saude/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71961
+  },
+  {
+   "arq": "f109d695a3",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/concursos-e-selecoes/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144500
+  },
+  {
+   "arq": "6af5726bc6",
+   "url": "https://goiania.nucleogov.com.br/cidadao/concursos_selecoes/concursos",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "810a8ba5aa",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/lista-de-estagiarios/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144514
+  },
+  {
+   "arq": "caf4600ced",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/lista_estagiarios",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "e824ed51e6",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/informacoes-sobre-obras/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144509
+  },
+  {
+   "arq": "2dcaafc649",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/obras",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "ce722de1d4",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/portal-de-servicos/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71873
+  },
+  {
+   "arq": "a728d39299",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/licitantes-contratados-sancionados-administrativamente/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144680
+  },
+  {
+   "arq": "e5c41fd2f8",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_ListaSancoes.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 39148
+  },
+  {
+   "arq": "b246621c6e",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/lista-de-fiscais-de-contrato/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144561
+  },
+  {
+   "arq": "e97198fe9a",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_ContratoseConveniosFiscais.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 283073
+  },
+  {
+   "arq": "1d2426b196",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/relatorio-de-gestao/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71932
+  },
+  {
+   "arq": "d5d5718ef7",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/relatorio-de-manifestacoes-ouvidoria/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144612
+  },
+  {
+   "arq": "26ac291fec",
+   "url": "https://goiania.nucleogov.com.br/impressao/relatorio_ouvidoria",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "ca862f4525",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/trp-conselhos/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71870
+  },
+  {
+   "arq": "5dabed6bf1",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/contratacoes-emergenciais-covid-19/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144590
+  },
+  {
+   "arq": "9268ee136d",
+   "url": "https://www10.goiania.go.gov.br/transweb/portal_despesasemergencial.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 124452
+  },
+  {
+   "arq": "58559cc578",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/relatorioanual-de-gestao-da-saude/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144595
+  },
+  {
+   "arq": "0aaa1c2a1b",
+   "url": "https://goiania.nucleogov.com.br/outras_informacoes/relatoriosanualdegestao",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "2a72ff1ddc",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/legislacao-relacionada-ao-covid-19/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71980
+  },
+  {
+   "arq": "2f47afe6ea",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/aquisicao-de-bens-e-servicos/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144626
+  },
+  {
+   "arq": "16d3dc2d7c",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_ProcessosAquisicao.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 45224
+  },
+  {
+   "arq": "4a6f8ce5ce",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/coronavirus-despesas/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144491
+  },
+  {
+   "arq": "d8868ecf6b",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_DespesasCovid.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 46640
+  },
+  {
+   "arq": "46df874133",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/prestacao-de-contas-gerais/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144574
+  },
+  {
+   "arq": "bd30ab11f4",
+   "url": "https://www10.goiania.go.gov.br/transweb/PrestacaoContas.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 34050
+  },
+  {
+   "arq": "09936a52ea",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/relatorios-de-publicidade/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71948
+  },
+  {
+   "arq": "29de1afcd0",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/folha-de-pagamento-dados-gerais/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71963
+  },
+  {
+   "arq": "66e58d8f8e",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/acompanhar-manifestacao-ouvidoria/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144588
+  },
+  {
+   "arq": "8e39eab01f",
+   "url": "https://goiania.nucleogov.com.br/ouvidoria/ouvidoria_acompanhar",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "80ae77cf08",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/renuncias-fiscais/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144483
+  },
+  {
+   "arq": "cb83189644",
+   "url": "https://goiania.nucleogov.com.br/cidadao/resp_fiscal/renunciareceita",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "818395fb14",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/elogio/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144403
+  },
+  {
+   "arq": "74676c8175",
+   "url": "https://goiania.nucleogov.com.br/cidadao/ouvidoria/elogio",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "4bfd70f6bf",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/denuncia/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144471
+  },
+  {
+   "arq": "fd885dea75",
+   "url": "https://goiania.nucleogov.com.br/cidadao/ouvidoria/denuncia",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "87908e8cbf",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/sugestao/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144420
+  },
+  {
+   "arq": "22c2e3f869",
+   "url": "https://goiania.nucleogov.com.br/cidadao/ouvidoria/sugestao",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "c36609d7db",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/reclamacao/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144437
+  },
+  {
+   "arq": "9f0f1e930b",
+   "url": "https://goiania.nucleogov.com.br/cidadao/ouvidoria/reclamacao",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "b8a3d553fc",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/perguntas-frequentes/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71905
+  },
+  {
+   "arq": "5fd6302ba7",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/renuncias-por-incentivos-culturais/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144573
+  },
+  {
+   "arq": "def5dd0525",
+   "url": "https://goiania.nucleogov.com.br/cidadao/informacao/mp/id=6",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "9e889ad434",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/estoques-de-medicamentos-das-farmacias-publicas/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144650
+  },
+  {
+   "arq": "6477d7f475",
+   "url": "https://servicos.goiania.go.gov.br/SISPAT/EstoqueMedicamentos.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 18175
+  },
+  {
+   "arq": "c86bb0642f",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/regulamentacao-lei-do-governo-digital/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 72009
+  },
+  {
+   "arq": "35c30902e3",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/resolucoes/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71849
+  },
+  {
+   "arq": "d81dfd8195",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/portarias/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71843
+  },
+  {
+   "arq": "0610ea8bee",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/cartao-corporativo/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144478
+  },
+  {
+   "arq": "e80847a243",
+   "url": "https://www.goiania.go.gov.br/controladoria/emconstrucao/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 108312
+  },
+  {
+   "arq": "76e9769315",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/legislacao/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71872
+  },
+  {
+   "arq": "6be04b1b4c",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/carta-de-servicos-ao-usuario/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71945
+  },
+  {
+   "arq": "0a6ce11a1f",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/informacoes-classificadas/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144564
+  },
+  {
+   "arq": "773bb5f32f",
+   "url": "https://goiania.nucleogov.com.br/ouvidoria/infoclassificadas",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "c6da27caec",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/informacoes-desclassificadas/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144580
+  },
+  {
+   "arq": "39521675ac",
+   "url": "https://goiania.nucleogov.com.br/ouvidoria/infodesclassificadas",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "45ab7419b3",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/acompanhar-solicitacao-sic/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144547
+  },
+  {
+   "arq": "ddef620b7c",
+   "url": "https://goiania.nucleogov.com.br/ouvidoria/sic_acompanhar",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "637e15c2fa",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/solicitar-informacao-sic/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144534
+  },
+  {
+   "arq": "e59e74caeb",
+   "url": "https://goiania.nucleogov.com.br/ouvidoria/sic_solicitar",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "da7087fa87",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/relatorio-estatistico-sic/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144522
+  },
+  {
+   "arq": "7c6a5aa83b",
+   "url": "https://goiania.nucleogov.com.br/impressao/relatorio_sic",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "33b684a35d",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/diarias-e-passagens-2-2/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144534
+  },
+  {
+   "arq": "c9bfd061a6",
+   "url": "https://goiania.nucleogov.com.br/cidadao/transparencia/tabeladiarias",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "ad6132c349",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/diarias-e-passagens-2/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144466
+  },
+  {
+   "arq": "4b43bf4d39",
+   "url": "https://www10.goiania.go.gov.br/transweb/Portal_DiariasPassagens.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 127043
+  },
+  {
+   "arq": "68f3a57b97",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/contratos/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144436
+  },
+  {
+   "arq": "1f5ba6cefc",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_ContratoseConvenios.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 120266
+  },
+  {
+   "arq": "b9aa6567f2",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/licitacoes/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144468
+  },
+  {
+   "arq": "54d8bc8416",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_Licitacoes.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 965203
+  },
+  {
+   "arq": "fd79ab1713",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/lei-de-responsabilidade-fiscal/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144543
+  },
+  {
+   "arq": "f347f7666c",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_LRF.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 16717
+  },
+  {
+   "arq": "aae792b65a",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/padrao-remuneratorio/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144510
+  },
+  {
+   "arq": "33fa9eed66",
+   "url": "https://goiania.nucleogov.com.br/cidadao/transparencia/padraoremuneratorio",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "5b2c6608ad",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/ppa-plano-plurianual/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144509
+  },
+  {
+   "arq": "0ad6d3841f",
+   "url": "https://www10.goiania.go.gov.br/transweb/Portal_Orcamento.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 16670
+  },
+  {
+   "arq": "a843bda41e",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/prestacao-de-contas-balanco-anual/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144581
+  },
+  {
+   "arq": "8743772171",
+   "url": "https://www10.goiania.go.gov.br/transweb/Portal_Contabilidade.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 16327
+  },
+  {
+   "arq": "c855fb4851",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/reclamacoes/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71873
+  },
+  {
+   "arq": "486ad7d106",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/solicitar-informacao-e-sic/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71955
+  },
+  {
+   "arq": "b9c8bddac5",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/relacao-de-servidores/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 71919
+  },
+  {
+   "arq": "bd3cd90f13",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/despesas-gerais/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144457
+  },
+  {
+   "arq": "ca086d9662",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_Despesas.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 557109
+  },
+  {
+   "arq": "767e3e941c",
+   "url": "https://www.goiania.go.gov.br/sing_transparencia/receitas-orcamentarias/",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 144478
+  },
+  {
+   "arq": "852dde33ba",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_Receitas.aspx",
+   "k": "{}",
+   "ok": true,
+   "http": 200,
+   "erro": "",
+   "bytes": 129000
+  },
+  {
+   "arq": "9c3690d8f5",
+   "url": "https://goiania.nucleogov.com.br/cidadao/",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  },
+  {
+   "arq": "7bb845fef9",
+   "url": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/acesso_automatizado",
+   "k": "{}",
+   "ok": false,
+   "http": 403,
+   "erro": "HTTP 403",
+   "bytes": 485
+  }
+ ]
+}
