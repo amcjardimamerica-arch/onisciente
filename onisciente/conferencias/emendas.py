@@ -22,6 +22,7 @@ os credores do Município e só entra com o nome igual, e a tela diz como foi ac
 
 from __future__ import annotations
 
+import calendar
 import hashlib
 import json
 import re
@@ -46,16 +47,24 @@ FONTES_FEDERAIS = {"181", "281", "182", "282"}
 
 # Os alertas: código -> (gravidade, título curto, o que quer dizer). "sem_dado" é falta de publicação.
 ALERTAS: dict[str, tuple[str, str, str]] = {
-    "impedida": ("critica", "Entidade com impedimento em cadastro público",
-                 "O CNPJ consta em cadastro de impedidos (CEIS, CNEP, CEPIM ou TCU) sem data de fim ou com o fim depois "
-                 "da emenda. Conferir se o impedimento alcança o repasse."),
+    "impedida": ("critica", "Impedimento que alcança o repasse",
+                 "No dia do empenho ou no mês do recebimento, quem recebeu estava impedido por sanção que vale para o "
+                 "repasse. Conferir a data do contrato: a sanção não desfaz o contrato assinado antes dela."),
     "cadastro_inativo": ("critica", "Cadastro na Receita que não está ativo",
                          "A Receita publica a entidade com situação diferente de ATIVA."),
     "menos_de_um_ano": ("alta", "Entidade com menos de um ano no empenho",
                         "Para parceria com o Município, a Lei 13.019/2014, artigo 33, V, a, pede no mínimo um ano de "
                         "existência com cadastro ativo."),
-    "acima_da_emenda": ("alta", "Empenhado acima do valor da emenda",
-                        "A soma dos empenhos, já sem as anulações, passa do valor da emenda."),
+    "acima_da_emenda": ("alta", "Pago acima do valor da emenda",
+                        "O pago pelos empenhos desta emenda passa do valor dela. Pode haver outro recurso no mesmo "
+                        "empenho, ou aumento da emenda que não está publicado."),
+    "empenho_repetido": ("media", "Empenhos acima do valor, sem pagamento a mais",
+                         "A soma dos empenhos passa do valor da emenda, e o pago não passa. Pode ser empenho refeito, com "
+                         "a anulação do primeiro ainda não publicada."),
+    "sancao_registrada": ("media", "Sanção registrada, conferir alcance",
+                          "Quem recebeu tinha sanção vigente em cadastro público, aplicada por outro órgão. Pelo que o "
+                          "cadastro publica, ela vale para quem a aplicou; o arquivo não diz quem pagou, e por isso o "
+                          "alcance sobre este dinheiro não está provado."),
     "autor_diverge": ("alta", "O empenho cita outro parlamentar",
                       "O número é o desta emenda, mas o histórico do empenho traz o nome de outro parlamentar."),
     "pago_fora_do_painel": ("media", "Pago no Portal, sem pagamento no painel",
@@ -64,9 +73,11 @@ ALERTAS: dict[str, tuple[str, str, str]] = {
                              "A situação no painel é Pagamento efetuado, e nem o painel nem o Portal mostram o valor pago."),
     "valor_diverge": ("media", "Valor do painel diferente do da lei do orçamento",
                       "Pode ser remanejamento; o ato que mudou o valor não está publicado junto da emenda."),
+    "recebedor_diverge": ("alta", "Empenho a entidade diferente da do painel",
+                          "O painel nomeia uma entidade e o repasse foi empenhado a outra, de nome diferente. Pode ser "
+                          "troca de entidade ou repasse por entidade de apoio; o ato não está publicado junto da emenda."),
     "cnpj_diverge": ("media", "CNPJ do painel diferente do credor",
-                     "O painel publica um CNPJ para a entidade, e o repasse foi empenhado a outro. Conferir qual dos dois "
-                     "é o certo."),
+                     "O nome é o mesmo no painel e no empenho, e o CNPJ não. O mais provável é erro de digitação no painel."),
     "cnpj_invalido": ("media", "CNPJ do painel com erro",
                       "O CNPJ que o painel da Prefeitura publica para esta emenda não existe: falta dígito ou o número "
                       "verificador não confere."),
@@ -206,6 +217,12 @@ class Emenda:
     favorecidos: list[dict] = field(default_factory=list)
     alertas: list[str] = field(default_factory=list)
     notas: list[str] = field(default_factory=list)
+    sancoes: list[dict] = field(default_factory=list)       # as sanções que coincidem com o dinheiro (sancoes_da_emenda)
+
+    @property
+    def so_sede(self) -> bool:
+        """Federal paga a quem tem sede em Goiânia, sem destino a Goiânia na fonte: pode ser venda a outro estado."""
+        return self.esfera == "federal" and self.recorte.startswith("Recebida por quem tem sede")
 
 
 def _captura(prefixo: str, pasta: Path = CAPTURAS) -> dict:
@@ -643,7 +660,10 @@ def federais_no_empenho(out: dict[str, Emenda], emps: dict[str, Empenho], usados
                 and "SEI" not in h[max(0, m.start() - 8):m.start()] and not m.group(1).startswith("0")]
         m = _FED_ANO.search(h)
         ano = int(m.group(1) or f"20{m.group(2)}") if m else None
-        cod = next((f"{a}{n}" for n in nums for a in ([ano] if ano else []) + [EXERCICIO] if f"{a}{n}" in out), "")
+        # O ano escrito no empenho manda: sem a emenda daquele ano na base, ela entra separada, e nunca vira a de outro
+        # ano com o mesmo número. Sem ano escrito, vale a do exercício; sem ela, todos os empenhos do número se juntam.
+        chaves = [f"{ano}{n}" for n in nums] if ano else [f"{EXERCICIO}{n}" for n in nums] + [f"s.a.-{n}" for n in nums]
+        cod = next((c for c in chaves if c in out), "")
         if not cod and nums:
             cod = f"{ano}{nums[0]}" if ano else f"s.a.-{nums[0]}"
             a = re.search(r"PARLAMENTAR(?:ES)?\s*:?\s*([A-Z][A-Z .]{5,38})|DEP\w*\.? FEDERAL ([A-Z][A-Z .]{5,38})", h)
@@ -684,6 +704,7 @@ def nomes_dos_credores(con) -> dict[str, str]:
     return {k: next(iter(v)) for k, v in achados.items() if len(v) == 1}
 
 
+_ORGAO = re.compile(r"(?:SECRETARIA|SECULT|SEMAS|SME|SMS|FUNDO|FMAS|FMS|CRAS|CREAS|CMEI|AGENCIA MUNICIPAL|AMMA)\b")
 _REPASSE = ("335041", "335043", "445042")      # contribuição, subvenção social e auxílio a entidade sem fins lucrativos
 
 
@@ -712,10 +733,13 @@ def dar_cnpj(ems: list[Emenda], emps: dict[str, Empenho], por_nome: dict[str, st
             e.alertas.append("cnpj_invalido")
         elif do_painel and not e.cnpj:
             e.cnpj, e.como_cnpj = do_painel, "painel"
-        elif do_painel and any(emps[n].elemento[:6] in _REPASSE and so_cnpj(emps[n].documento)
-                               and so_cnpj(emps[n].documento)[:8] != do_painel[:8] for n, _v in e.empenhos):
-            # Só no repasse direto à entidade: na compra, o credor é o fornecedor e difere mesmo.
-            e.alertas.append("cnpj_diverge")
+        elif do_painel and not _ORGAO.match(chato(e.entidade)):
+            # Só no repasse direto à entidade: na compra, o credor é o fornecedor e difere mesmo. E só quando o painel
+            # nomeia uma entidade: secretaria, CRAS e fundo são o próprio Município.
+            for n, _v in e.empenhos:
+                c = so_cnpj(emps[n].documento)
+                if emps[n].elemento[:6] in _REPASSE and c and c[:8] != do_painel[:8] and emps[n].liquido > 0:
+                    e.alertas.append("cnpj_diverge" if termos(e.entidade) & termos(emps[n].credor) else "recebedor_diverge")
         if not e.cnpj and e.entidade:
             c = por_nome.get(chato(e.entidade)) or por_nome.get(chato(e.entidade)[:60])
             if c:
@@ -789,7 +813,8 @@ def impedidos(con, cnpjs) -> dict[str, list[dict]]:
             continue
         for c in raizes.get(s.doc[:8], []):
             r = {"cadastro": s.cadastro, "inicio": s.inicio or "", "fim": s.fim or "", "orgao": s.orgao, "tipo": s.tipo,
-                 "base": s.data_base or "", "mesmo": s.doc == c}
+                 "base": s.data_base or "", "mesmo": s.doc == c, "abrangencia": s.abrangencia, "esfera": s.esfera,
+                 "fundamento": _lei(s.fundamento)}
             if r not in out[c]:
                 out[c].append(r)
     return out
@@ -804,11 +829,83 @@ def _um_ano_antes(dia: str) -> str:
 
 
 _OSC = re.compile(r"associa|funda|organiza|entidade", re.I)
+_IMPEDE = re.compile(r"IMPEDIMENTO|PROIBICAO DE (?:CONTRATAR|RECEBER)|INIDONEIDADE|SUSPENSAO(?! INTERDICAO)")
+_TODAS = re.compile(r"TODAS AS ESFERAS")
 
 
-def alertar(e: Emenda, emps: dict[str, Empenho], cad: dict | None, imp: list[dict]) -> None:
+def _lei(texto: str) -> str:
+    """'LEI 14133 - ART. 156, II - MULTA;LEI 14133 - ART. 156, III - ...' -> 'LEI 14133, ART. 156, III' (o último)."""
+    achados = re.findall(r"(LEI [\d.]+(?: \([A-Z]{2}\))?) - (ART\. ?[^-;]{1,24}?) - ", str(texto or "") + " ")
+    return ", ".join(achados[-1]).strip() if achados else ""
+
+
+def parte(e: Emenda, emps: dict[str, Empenho], campo: str) -> float:
+    """O que de um empenho cabe a esta emenda: o repartido entra na proporção da parte dela, também na anulação."""
+    return round(sum(getattr(emps[n], campo) * (v / emps[n].valor if emps[n].valor else 0) for n, v in e.empenhos), 2)
+
+
+def restringe(i: dict) -> bool:
+    """A sanção impede de licitar, contratar ou receber? Multa e publicação da decisão, não."""
+    return i["cadastro"] in ("CEPIM", "TCU-INIDONEOS") or bool(_IMPEDE.search(chato(i["tipo"])))
+
+
+def alcanca(i: dict, esfera: str) -> bool:
+    """A sanção vale, com certeza, para o dinheiro desta emenda? O impedimento comum vale no ente que o aplicou (Lei
+    14.133/2021, artigo 156, § 4º), e o cadastro publica a abrangência; a inidoneidade vale para todos (§ 5º)."""
+    tipo = chato(i["tipo"])
+    if i["cadastro"] == "CEPIM":
+        return esfera == "federal"
+    if i["cadastro"] == "TCU-INIDONEOS":                # Lei 8.443/1992, artigo 46: licitação da administração federal
+        return False
+    if "INIDONEIDADE" in tipo or _TODAS.search(chato(i.get("abrangencia"))):
+        return True
+    orgao = chato(i["orgao"])
+    return esfera == "municipal" and "MUNIC" in chato(i.get("esfera")) and bool(re.search(r"\bGOIANIA\b", orgao)) \
+        and "APARECIDA" not in orgao
+
+
+def quando(i: dict, periodos: list[tuple[str, str]]) -> str:
+    """A sanção comparada com cada (começo, fim) do dinheiro: 'vigente' no período todo, 'no_mes' quando começou ou
+    acabou dentro do mês (o arquivo da União só diz o mês), 'fora' quando não coincide."""
+    r = "fora"
+    for a, b in periodos:
+        ini, fim = i["inicio"] or "", i["fim"] or "9999"
+        if ini <= a and fim >= b:
+            return "vigente"
+        if ini <= b and fim >= a:
+            r = "no_mes"
+    return r
+
+
+def sancoes_da_emenda(e: Emenda, emps: dict[str, Empenho], imp: dict[str, list[dict]]) -> list[dict]:
+    """Cada sanção que coincide com o dinheiro da emenda, de qualquer um que recebeu, com o alcance e o tempo."""
+    datas: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    for f in e.favorecidos:
+        if f["tipo"] == "recebido" and re.fullmatch(r"\d{6}", f.get("mes") or ""):
+            m = f"{f['mes'][:4]}-{f['mes'][4:]}"
+            datas[f["cnpj"]].add((f"{m}-01", f"{m}-{calendar.monthrange(int(m[:4]), int(m[5:]))[1]:02d}"))
+    for n, _v in e.empenhos:
+        if emps[n].data and emps[n].liquido > 0:
+            datas[so_cnpj(emps[n].documento)].add((emps[n].data[:10], emps[n].data[:10]))
+    # O dinheiro que saiu do Município é o da despesa; o que veio direto da União é o da União.
+    out = []
+    for c, ds in sorted(datas.items()):
+        for i in imp.get(c) or []:
+            if not restringe(i):
+                continue
+            q = quando(i, sorted(ds))
+            if q == "fora":
+                continue
+            esfera = "municipal" if any(so_cnpj(emps[n].documento) == c for n, _v in e.empenhos) else e.esfera
+            out.append({"cnpj": c, **i, "quando": q, "alcanca": alcanca(i, esfera),
+                        "periodos": sorted({a[:7] if a != b else a for a, b in ds
+                                            if quando(i, [(a, b)]) != "fora"})})
+    return out
+
+
+def alertar(e: Emenda, emps: dict[str, Empenho], cad: dict | None, imp: dict[str, list[dict]]) -> None:
     a = e.alertas
-    empenhado = round(sum(v for _n, v in e.empenhos) - sum(emps[n].anulado for n, _v in e.empenhos), 2)
+    empenhado = parte(e, emps, "liquido")
     pago = round(sum(emps[n].pago for n, _v in e.empenhos), 2)
     inteiro = all(abs(v - emps[n].valor) < 0.01 for n, v in e.empenhos)     # nenhum empenho repartido
     if e.esfera == "municipal":
@@ -820,18 +917,22 @@ def alertar(e: Emenda, emps: dict[str, Empenho], cad: dict | None, imp: list[dic
             a.append("pago_fora_do_painel")
         if e.situacao == "Pagamento efetuado" and not e.pago_painel and not pago:
             a.append("painel_sem_pagamento")
-        if e.valor and empenhado - e.valor > 1:
+        if e.valor and parte(e, emps, "pago") - e.valor > 1:
             a.append("acima_da_emenda")
+        elif e.valor and empenhado - e.valor > 1:
+            a.append("empenho_repetido")
     if not e.entidade:
         a.append("sem_entidade")
     elif not e.cnpj:
         a.append("sem_cnpj")
     if not e.finalidade:
         a.append("sem_finalidade")
+    e.sancoes = sancoes_da_emenda(e, emps, imp)
+    if any(s["alcanca"] and s["quando"] == "vigente" for s in e.sancoes):
+        a.append("impedida")
+    elif e.sancoes:
+        a.append("sancao_registrada")
     if e.cnpj:
-        hoje = f"{EXERCICIO}-01-01"
-        if any(not i["fim"] or i["fim"] >= hoje for i in imp if i["mesmo"]):
-            a.append("impedida")
         if cad is None:
             a.append("sem_cadastro")
         else:
@@ -846,6 +947,34 @@ def alertar(e: Emenda, emps: dict[str, Empenho], cad: dict | None, imp: list[dic
                     and _OSC.search(str(cad.get("natureza") or "")):
                 a.append("menos_de_um_ano")
     e.alertas = list(dict.fromkeys(a))
+
+
+def quem_recebeu(e: Emenda, emps: dict[str, Empenho]) -> dict[str, tuple[float, float]]:
+    """CNPJ -> (destinado, pago ou recebido) desta emenda, cada um com a sua parte. O destinado é o da parceria ou do
+    plano com a entidade; na emenda com um só credor, o valor dela; repartida entre credores, o empenhado a cada um."""
+    destinado: dict[str, float] = defaultdict(float)
+    recebido: dict[str, float] = defaultdict(float)
+    pago: dict[str, float] = defaultdict(float)
+    empenhado: dict[str, float] = defaultdict(float)
+    for f in e.favorecidos:
+        if len(f["cnpj"]) == 14:
+            (recebido if f["tipo"] == "recebido" else destinado)[f["cnpj"]] += f["v"]
+    for n, v in e.empenhos:
+        c, p = so_cnpj(emps[n].documento), v / emps[n].valor if emps[n].valor else 0
+        if len(c) == 14:
+            pago[c] += emps[n].pago * p
+            empenhado[c] += emps[n].liquido * p
+    if e.esfera != "federal":
+        vivos = [c for c, v in empenhado.items() if v > 0.01]
+        if len(vivos) > 1:
+            destinado |= {c: empenhado[c] for c in vivos}
+        elif vivos or e.cnpj:
+            destinado[vivos[0] if vivos else e.cnpj] += e.valor or 0
+    elif not destinado and e.cnpj:
+        destinado[e.cnpj] += e.valor or 0
+    # Quem recebeu da União e também é credor do empenho recebeu o mesmo dinheiro uma vez só: vale o maior.
+    todos = sorted({c for c in (*destinado, *recebido, *pago, e.cnpj) if c and len(c) == 14})
+    return {c: (round(destinado.get(c, 0), 2), round(max(recebido.get(c, 0), pago.get(c, 0)), 2)) for c in todos}
 
 
 # =============================================================================================
@@ -883,6 +1012,6 @@ def conferir(con, **kw) -> dict:
     r["cadastros"] = cadastros(con, cnpjs)
     r["impedimentos"] = impedidos(con, cnpjs)
     for e in ems:
-        alertar(e, emps, r["cadastros"].get(e.cnpj), r["impedimentos"].get(e.cnpj) or [])
+        alertar(e, emps, r["cadastros"].get(e.cnpj), r["impedimentos"])
     r["cnpjs"] = sorted(cnpjs)
     return r

@@ -824,7 +824,8 @@
     o empenho, a liquidação, o pagamento e quem recebeu, nas três esferas.
   situacao: parcial
   evidencia: "Pedido do titular de 24/12/2026. onisciente/conferencias/emendas.py e onisciente/telas/emendas.py (aba
-    Emendas, emendas.html): 1.005 emendas municipais de 2026, 157 estaduais e 132 federais; 818 municipais com o empenho
+    Emendas, emendas.html): 1.005 emendas municipais de 2026, 157 estaduais e 132 federais (34 destinadas a Goiânia e 98 só pagas a quem tem sede
+    aqui, à parte e fora da soma da cidade); 818 municipais com o empenho
     ligado pelo número que o próprio empenho escreve, confirmado pelo parlamentar, pela entidade ou pelo valor."
   falta: O Estado não publica o empenho e o pagamento de 2026, e deixa parte das emendas sem entidade e sem cidade no
     anexo; 46 empenhos de emenda federal não escrevem o número da emenda.
@@ -835,7 +836,9 @@
     tarja, com a fonte e o hash de cada informação.
   situacao: cumprido
   evidencia: "A aba traz razão social, situação, abertura, endereço, telefone, e-mail e quadro de dirigentes do cadastro
-    da Receita, e os registros em CEIS, CNEP, CEPIM e TCU. Quem recebeu emenda entrou na lista do robô do cadastro
+    da Receita, e os registros em CEIS, CNEP, CEPIM e TCU. A sanção só vira
+    alerta crítico quando valia na data do dinheiro e alcança o repasse; a de outro órgão fica como sanção registrada, com
+    quem aplicou, a base legal, a abrangência publicada e as datas. Quem recebeu emenda entrou na lista do robô do cadastro
     (motor_cnpj), que busca o que falta a cada rodada. Do empresário individual ficam fora o endereço e o telefone, que
     podem ser os da casa da pessoa."
   falta: ''

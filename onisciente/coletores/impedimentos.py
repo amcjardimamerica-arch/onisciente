@@ -204,6 +204,9 @@ class Sancao:
     tipo: str
     nome: str
     data_base: str | None = None
+    abrangencia: str = ""    # até onde a sanção vale, como o cadastro publica (CEIS e CNEP)
+    esfera: str = ""         # a esfera de quem aplicou
+    fundamento: str = ""     # a lei e o artigo, como o cadastro publica
 
     def vigente_em(self, dia: str) -> bool:
         """Vigente no dia (AAAA-MM-DD). Sem data de início (CEPIM), vale para a data da fotografia em
@@ -254,12 +257,13 @@ def ler_sancoes(con) -> list[Sancao]:
         cols = {c[1] for c in con.execute(f"PRAGMA table_info({tabela})")}
         nome = "nome" if "nome" in cols else "NULL"
         base = "data_base" if "data_base" in cols else "NULL"
-        for doc, cad, ini, fim, org, tipo, nm, db in con.execute(
-                f"SELECT cnpj_cpf, cadastro, inicio, fim, orgao, tipo, {nome}, {base} FROM {tabela}"):
+        mais = ", ".join(c if c in cols else "NULL" for c in ("abrangencia", "esfera", "fundamentacao"))
+        for doc, cad, ini, fim, org, tipo, nm, db, abr, esf, fund in con.execute(
+                f"SELECT cnpj_cpf, cadastro, inicio, fim, orgao, tipo, {nome}, {base}, {mais} FROM {tabela}"):
             t, d = documento(doc)
             if not t and not nm:
                 continue
             saida.append(Sancao(d, t, str(cad or tabela).upper(), _data(ini) if ini else None,
                                 _data(fim) if fim else None, str(org or ""), str(tipo or ""), _norm(nm),
-                                _data(db) if db else None))
+                                _data(db) if db else None, str(abr or ""), str(esf or ""), str(fund or "")))
     return saida
