@@ -71,6 +71,7 @@ def test_popup_aberto_na_linha_751_e_relido_da_pagina_1():
                       extrator=G.ordens_do_popup)
     assert len(pedidos) == 2 and pop.completo and pop.total == 4 and not pop.erro
     assert len(pop.eventos) == 4 and pop.paginas == 1
+    assert "1 to 4 of 4 records" in pop.primeira and "751 to" not in pop.primeira
 
 
 def test_sem_o_link_da_pagina_1_o_popup_nao_conta_como_lido_e_nao_vai_para_o_fim():

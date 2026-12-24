@@ -1733,6 +1733,8 @@ def ler_popup(ler: Ler, url: str, tipo: str, colunas: dict, base: dict, *, pagin
                 return out
             out.paginas = 0
             continue
+        if voltou and out.paginas == 1:
+            out.primeira = html                    # a conferência usa a página 1 de fato lida, não a vazia
         novas = 0
         for e in extrair(html, tipo, colunas, base, url=url):
             chave = (e["tipo"], e["ordem"], e["data"], e["valor"])
