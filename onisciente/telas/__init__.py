@@ -179,4 +179,10 @@ def gerar(destino: Path = DESTINO, *, banco: Path = BANCO, alvo: str = "goiania"
         arq.write_text(html(p, pronto_para_tela(comum), dados, fontes, indice, versao_estatico=versao), encoding="utf-8")
         escritos.append(arq)
     escritos.append(C.escrever(destino, constelacao, pronto_para_tela(comum)))
+    # 24/12/2026: as emendas também como arquivo de dados, para outro sistema do titular (o Farol) ler sempre a última coleta.
+    if "emendas" in paginas:
+        arq = destino / E.ARQUIVO
+        arq.write_text(json.dumps(pronto_para_tela(E.exportar(paginas["emendas"], (hoje or date.today()).isoformat())),
+                                  ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        escritos.append(arq)
     return escritos

@@ -303,3 +303,22 @@ def test_os_telefones_do_cadastro_saem_separados():
     from onisciente.telas.emendas import telefones
     assert telefones("6232437000,6232437188") == "6232437000 / 6232437188"
     assert telefones("6281153691,000000000000") == "6281153691" and telefones("(62) 3519-1646") == "(62) 3519-1646"
+
+
+def test_o_arquivo_de_dados_diz_o_mesmo_que_a_aba():
+    """O arquivo que outro sistema lê (24/12/2026) sai da própria aba: mesma lista, mesmos valores, entidade inteira."""
+    import re
+    from onisciente.telas import emendas as E
+    app = RAIZ / "docs" / "onisciente" / "app"
+    aba = json.loads(re.search(r'<script[^>]*id="d-tela"[^>]*>(.*?)</script>', (app / "emendas.html").read_text(encoding="utf-8"), re.S)[1])
+    arq = json.loads((app / E.ARQUIVO).read_text(encoding="utf-8"))
+    assert arq["resumo"] == aba["resumo"] and len(arq["emendas"]) == len(aba["emendas"])
+    do_ano = [e for e in arq["emendas"] if e.get("ano") == arq["exercicio"]]
+    for grupo in ("municipal", "estadual"):
+        meu = [e for e in do_ano if e["esfera"] == grupo]
+        assert len(meu) == arq["resumo"][grupo]["n"]
+        assert round(sum(e.get("valor", 0) for e in meu), 2) == arq["resumo"][grupo]["valor"]
+    sede = [e for e in do_ano if e["grupo"] == "sede"]
+    assert len(sede) == arq["resumo"]["federal_sede"]["n"] and all(e["esfera"] == "federal" for e in sede)
+    assert {e["cnpj"] for e in arq["emendas"] if e.get("cnpj")} <= set(arq["entidades"])
+    assert set().union(*(e.get("alertas", []) for e in arq["emendas"])) <= set(arq["alertas"])
