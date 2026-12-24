@@ -921,3 +921,12 @@
     empenhos, as entidades com contato, os alertas e o que falta."
   falta: ''
   trava: testes/test_emendas.py::test_o_arquivo_de_dados_diz_o_mesmo_que_a_aba
+- id: 341
+  bloco: 'U: emendas parlamentares'
+  requisito: A emenda municipal cuja finalidade, na lei do orçamento, nomeia uma entidade, um órgão ou uma unidade
+    pública diferente da entidade que recebe tem alerta neutro, com a ressalva do remanejamento regular.
+  situacao: cumprido
+  evidencia: "conferencias/emendas.py, finalidade_de_outra: compara a finalidade com o nome no painel, o nome na Receita
+    e o credor do empenho, com erro de digitação e sigla; não marca quando quem recebe é órgão do Município."
+  falta: ''
+  trava: testes/test_emendas.py::test_a_finalidade_que_cita_outra_entidade_vira_alerta_neutro
