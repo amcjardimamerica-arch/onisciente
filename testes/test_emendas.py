@@ -182,7 +182,7 @@ def test_o_cnpj_do_painel_completa_e_o_erro_dele_vira_alerta():
     M.dar_cnpj(list(ems.values()), {"E9": emp}, {})
     assert (ems["1.01"].cnpj, ems["1.01"].como_cnpj) == ("01585595000157", "painel")
     assert not ems["1.02"].cnpj and "cnpj_invalido" in ems["1.02"].alertas and ems["1.02"].cnpj_painel == "17.736.850/000-55"
-    assert ems["1.03"].cnpj == "01619790000150" and "cnpj_diverge" in ems["1.03"].alertas
+    assert ems["1.03"].cnpj == "01619790000150" and "recebedor_diverge" in ems["1.03"].alertas
     assert ems["1.05"].cnpj == "01585595000157"               # o zero do começo, que a planilha da fonte come
     assert not ems["1.04"].cnpj and not ems["1.04"].alertas
 
@@ -193,3 +193,107 @@ def test_no_celular_a_lista_curta_fica_curta_e_o_rotulo_comprido_quebra():
     css = (APP.parent / "app.css").read_text(encoding="utf-8")
     assert ".t.cartoes tr[hidden]{display:none}" in css
     assert ".em-als .selo{white-space:normal}" in css
+
+
+def _emp(n, valor, doc, credor="X", dia="2026-06-10", anulado=0.0, pago=0.0, hist="", fonte="100", elemento="33504100"):
+    return M.Empenho(numero=n, data=dia, valor=valor, documento=doc, credor=credor, elemento=elemento, historico=hist,
+                     orgao="", fonte=fonte, sha256="x", anulado=anulado, pago=pago)
+
+
+def _sancao(tipo="Impedimento/proibição de contratar com prazo determinado", orgao="Prefeitura Municipal de Surubim (PE)",
+            ini="2025-12-03", fim="2027-12-03", abr="Em todos os Poderes da Esfera do órgão sancionador", esf="MUNICIPAL",
+            cad="CEIS"):
+    return {"cadastro": cad, "inicio": ini, "fim": fim, "orgao": orgao, "tipo": tipo, "base": "", "mesmo": True,
+            "abrangencia": abr, "esfera": esf, "fundamento": ""}
+
+
+def _federal(mes="202608"):
+    return M.Emenda(id="F-1", esfera="federal", ano=2026, numero="1", autor="A", entidade="B", cnpj=OSC,
+                    favorecidos=[{"tipo": "recebido", "cnpj": OSC, "nome": "B", "v": 10.0, "mes": "202608"},
+                                 {"tipo": "recebido", "cnpj": ACCG, "nome": "C", "v": 5.0, "mes": mes}])
+
+
+@pytest.mark.parametrize("sancao, mes, alerta", [
+    (_sancao(), "202608", "sancao_registrada"),                                       # de outro município: alcance a conferir
+    (_sancao(ini="2026-10-02", fim="2026-12-29"), "202607", None),                    # começou depois do recebimento
+    (_sancao(ini="2026-12-02", fim="2027-01-01"), "202612", "sancao_registrada"),     # começou no mesmo mês
+    (_sancao(tipo="Multa", cad="CNEP"), "202608", None),                              # multa não impede contratar
+    (_sancao(tipo="Publicação extraordinária da decisão condenatória", cad="CNEP"), "202608", None),
+    (_sancao(tipo="Suspensão", orgao="Embasa (BA)", abr="No órgão sancionador", esf="ESTADUAL"), "202608", "sancao_registrada"),
+    (_sancao(tipo="Declaração de Inidoneidade com prazo determinado", orgao="CGU", abr="Sem Informação"), "202608", "impedida"),
+    (_sancao(orgao="CGU", abr="Todas as Esferas em todos os Poderes", esf="FEDERAL"), "202608", "impedida")])
+def test_a_sancao_so_e_critica_quando_valia_na_data_e_alcanca_o_repasse(sancao, mes, alerta):
+    """24/12/2026: a página nomeia empresas; sanção de outro órgão, de outra data ou multa não é impedimento do repasse.
+    E a conferência vale para todos os que receberam, não só para o primeiro."""
+    e = _federal(mes)
+    M.alertar(e, {}, None, {ACCG: [sancao]})
+    assert {"impedida", "sancao_registrada"} & set(e.alertas) == ({alerta} if alerta else set())
+
+
+def test_a_sancao_do_proprio_municipio_alcanca_o_empenho_dele():
+    e = M.Emenda(id="M-1", esfera="municipal", ano=2026, numero="1", autor="A", entidade="C", cnpj=ACCG, valor=10.0,
+                 empenhos=[("E1", 10.0)])
+    M.alertar(e, {"E1": _emp("E1", 10.0, ACCG)}, None, {ACCG: [_sancao(orgao="Prefeitura Municipal de Goiânia (GO)")]})
+    assert "impedida" in e.alertas
+
+
+def test_a_anulacao_do_empenho_repartido_entra_na_parte_de_cada_emenda():
+    emps = {"E1": _emp("E1", 500.0, ACCG, anulado=500.0)}
+    a = M.Emenda(id="M-1", esfera="municipal", ano=2026, numero="1", autor="A", empenhos=[("E1", 450.0)])
+    b = M.Emenda(id="M-2", esfera="municipal", ano=2026, numero="2", autor="A", empenhos=[("E1", 50.0)])
+    assert M.parte(a, emps, "anulado") == 450.0 and M.parte(b, emps, "anulado") == 50.0
+    assert M.parte(a, emps, "liquido") == M.parte(b, emps, "liquido") == 0.0
+
+
+def test_o_empenho_federal_respeita_o_ano_e_junta_os_do_mesmo_numero():
+    out = {"202671100004": M.Emenda(id="F-202671100004", esfera="federal", ano=2026, numero="202671100004", autor="A",
+                                    origem="portal_uniao")}
+    emps = {"E1": _emp("E1", 1.0, ACCG, fonte="181", hist="NR. DA EMENDA: 71100004 PROPOSTA FNS:36000792015202500"),
+            "E2": _emp("E2", 2.0, ACCG, fonte="181", hist="EMENDA FEDERAL NR. 71100001"),
+            "E3": _emp("E3", 3.0, ACCG, fonte="181", hist="EMENDA FEDERAL NR. 71100001")}
+    M.federais_no_empenho(out, emps, set())
+    assert not out["202671100004"].empenhos and out["202571100004"].empenhos == [("E1", 1.0)]
+    assert out["s.a.-71100001"].empenhos == [("E2", 2.0), ("E3", 3.0)]
+
+
+def test_cada_um_que_recebeu_entra_com_a_sua_parte():
+    e = M.Emenda(id="F-1", esfera="federal", ano=2026, numero="1", autor="A", cnpj=OSC, valor=18.0, favorecidos=[
+        {"tipo": "parceria", "cnpj": OSC, "nome": "Estado", "v": 12.0}, {"tipo": "parceria", "cnpj": ACCG, "nome": "Fundo", "v": 6.0},
+        {"tipo": "recebido", "cnpj": ACCG, "nome": "Fundo", "v": 5.6, "mes": "202608"}])
+    assert M.quem_recebeu(e, {}) == {OSC: (12.0, 0), ACCG: (6.0, 5.6)}
+    m = M.Emenda(id="M-1", esfera="municipal", ano=2026, numero="1", autor="A", cnpj=OSC, valor=10.0,
+                 empenhos=[("E1", 7.0), ("E2", 3.0)])
+    assert M.quem_recebeu(m, {"E1": _emp("E1", 7.0, OSC, pago=7.0), "E2": _emp("E2", 3.0, ACCG)}) == {OSC: (7.0, 7.0), ACCG: (3.0, 0)}
+
+
+def test_empenho_repetido_sem_pagamento_nao_e_pagamento_acima():
+    def e():
+        return M.Emenda(id="M-4.02", esfera="municipal", ano=2026, numero="4.02", autor="A", entidade="H", cnpj=ACCG,
+                        valor=100.0, empenhos=[("E1", 100.0), ("E2", 100.0)])
+    a, b = e(), e()
+    M.alertar(a, {n: _emp(n, 100.0, ACCG) for n in ("E1", "E2")}, None, {})
+    M.alertar(b, {n: _emp(n, 100.0, ACCG, pago=100.0) for n in ("E1", "E2")}, None, {})
+    assert "empenho_repetido" in a.alertas and "acima_da_emenda" not in a.alertas
+    assert "acima_da_emenda" in b.alertas and "empenho_repetido" not in b.alertas
+
+
+def test_o_painel_que_nomeia_o_proprio_municipio_nao_diverge_do_fundo():
+    """CRAS e CREAS são da Prefeitura: o repasse ao fundo de assistência é o caminho normal, não troca de entidade."""
+    def ver(entidade, credor):
+        e = M.Emenda(id="M-1", esfera="municipal", ano=2026, numero="1", autor="A", entidade=entidade, cnpj_painel="01619790000150",
+                     empenhos=[("E1", 5.0)])
+        M.dar_cnpj([e], {"E1": _emp("E1", 5.0, ACCG, credor=credor)}, {})
+        return set(e.alertas)
+    assert not ver("CRAS DA VILA REDENÇÃO", "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL - FMAS")
+    assert ver("ASSOCIAÇÃO VIVA GATO", "INSTITUTO CARAVANA AU MOVEL") == {"recebedor_diverge"}
+    assert ver("CRECHE LUIGINA", "CRECHE LUIGINA") == {"cnpj_diverge"}
+
+
+def test_as_federais_pagas_so_a_quem_tem_sede_aqui_ficam_a_parte():
+    e = _federal()
+    e.recorte = "Recebida por quem tem sede em Goiânia"
+    assert e.so_sede
+    e.recorte = "Destinada a Goiânia"
+    assert not e.so_sede
+    js = APP.read_text(encoding="utf-8")
+    assert "federal_destino" in js and "federal_sede" in js and "Federal paga a quem tem sede aqui" in js
