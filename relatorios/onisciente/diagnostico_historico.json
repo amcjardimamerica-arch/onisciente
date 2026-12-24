@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-24T08:45:05+00:00",
+ "rodada": "2026-12-24T20:03:06+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -76,12 +76,12 @@
   {
    "motor": "execucao_goiania",
    "nome": "Execução item a item no portal de Goiânia (TransWeb)",
-   "chamadas": 1892,
-   "ok": 1892,
+   "chamadas": 1883,
+   "ok": 1883,
    "falhas": 0,
-   "tentativas": 1892,
+   "tentativas": 1883,
    "http_429": 0,
-   "segundos": 850.1,
+   "segundos": 701.4,
    "erros": {}
   },
   {
@@ -200,12 +200,12 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 3359,
-   "ok": 3359,
+   "chamadas": 3466,
+   "ok": 3466,
    "falhas": 0,
-   "tentativas": 3557,
+   "tentativas": 3664,
    "http_429": 0,
-   "segundos": 62876.2,
+   "segundos": 63635.4,
    "erros": {}
   },
   {
@@ -233,18 +233,18 @@
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 19709,
-   "ok": 19645,
+   "chamadas": 19778,
+   "ok": 19714,
    "falhas": 64,
-   "tentativas": 19832,
+   "tentativas": 19901,
    "http_429": 0,
-   "segundos": 98864.8,
+   "segundos": 100281.2,
    "erros": {
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T05:55:56.868264312-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T05:55:56.868472399-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T05:55:58.848440039-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T05:55:58.847757374-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T05:55:59.241096002-03:00\",\"status\":\"40": 1
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T17:17:34.513964775-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T17:17:34.562966924-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T17:17:36.027018871-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T17:17:35.297994918-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T17:17:37.157608438-03:00\",\"status\":\"40": 1
    }
   },
   {
@@ -253,9 +253,9 @@
    "chamadas": 190,
    "ok": 4,
    "falhas": 186,
-   "tentativas": 42,
+   "tentativas": 40,
    "http_429": 0,
-   "segundos": 852.4,
+   "segundos": 780.8,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 174,
     "HTTP 503": 10,
@@ -271,7 +271,7 @@
    "falhas": 0,
    "tentativas": 6,
    "http_429": 0,
-   "segundos": 1.9,
+   "segundos": 2.0,
    "erros": {}
   },
   {
@@ -306,7 +306,7 @@
    "falhas": 0,
    "tentativas": 72,
    "http_429": 0,
-   "segundos": 25.7,
+   "segundos": 25.6,
    "erros": {}
   },
   {
