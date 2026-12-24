@@ -2187,6 +2187,11 @@ ESQUEMA += goiania_transweb.TABELAS_SQL
 TABELAS_DO_MOTOR["execucao_goiania"] = goiania_transweb.TABELAS_DO_MOTOR
 MOTORES += ("execucao_goiania",)
 TEMPO_DO_MOTOR["execucao_goiania"] = 60
+# Só a fila das ordens de pagamento (24/12/2026, "Faça as coletas até finalizar"): a rodada "filas" da agenda liga
+# este motor várias vezes por dia, sem a exportação mensal, até a fila acabar.
+TABELAS_DO_MOTOR["ordens_goiania"] = [("coletas", "motor = 'execucao_goiania' AND alvo LIKE '%:ordens'")]
+MOTORES += ("ordens_goiania",)
+TEMPO_DO_MOTOR["ordens_goiania"] = 100
 
 # Bloco 7: empresas contratadas (cadastro da Receita, QSA, CEPIM e inidôneos do TCU), frente F.
 # Só as coletas desses motores são apagadas no --somar: as tabelas cnpj_* e impedimentos guardam o
@@ -2248,6 +2253,16 @@ def _motor_execucao(ctx, alvo) -> None:
     # tempo que sobra ao motor, os das maiores saídas de cada função primeiro. 23/12/2026: na rodada em janela o
     # banco do motor é temporário (só os dois últimos meses, nenhuma ordem lida); a fila sai do banco principal,
     # senão o motor relê todo dia os mesmos popups e o banco nunca passa das ordens de uma rodada (461).
+    principal = getattr(ctx, "banco_principal", None)
+    principal = principal if principal is not None and Path(principal).exists() else None
+    goiania_transweb.motor_ordens(ctx, portal, principal=principal)
+
+
+def _motor_ordens(ctx, alvo) -> None:
+    """Só os popups de pagamento da fila das ordens, do banco principal quando a rodada é em janela."""
+    if not alvo.portal_despesa:
+        raise RuntimeError("o alvo não tem portal_despesa configurado: ordens de pagamento não lidas")
+    portal = goiania_transweb.carregar_portal(alvo.portal_despesa)
     principal = getattr(ctx, "banco_principal", None)
     principal = principal if principal is not None and Path(principal).exists() else None
     goiania_transweb.motor_ordens(ctx, portal, principal=principal)
@@ -2333,6 +2348,7 @@ def rodar(desde: str, ate: str, *, motores=MOTORES, caminho=BANCO, hoje: date | 
     }
     chamadas.update(_mf.chamadas(ctx, alvo))
     chamadas["execucao_goiania"] = lambda: _motor_execucao(ctx, alvo)
+    chamadas["ordens_goiania"] = lambda: _motor_ordens(ctx, alvo)
     chamadas["cnpj"] = lambda: _mcnpj.motor_cnpj(ctx)
     chamadas["impedimentos"] = lambda: _mcnpj.motor_impedimentos(ctx)
     chamadas[_parq.MOTOR] = lambda: _parq.motor(ctx)

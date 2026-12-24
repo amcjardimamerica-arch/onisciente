@@ -789,3 +789,15 @@
     as 1.500 tentativas daquele dia foram reconstituídas da fila do banco do começo da rodada."
   falta: ''
   trava: testes/test_execucao.py::test_empenho_tentado_sem_ordem_legivel_vai_para_o_fim_da_fila
+- id: 330
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: As filas que dependem só de nós (ordens de pagamento e cadastro de CNPJ) rodam várias vezes por dia até
+    acabar, no ritmo de sempre do portal, com amostras do popup sem ordem legível para conferir o rendimento.
+  situacao: cumprido
+  evidencia: "Pedido do titular em 24/12/2026 (\"Faça as coletas até finalizar\"). Rodada filas da agenda
+    (onisciente/agenda.py), motor ordens_goiania (só os popups, sem a exportação mensal) e o cadastro de CNPJ, no
+    fluxo .github/workflows/onisciente-agenda-filas.yml a cada 4 horas; até 1.500 popups por rodada, um por vez; três
+    amostras por rodada do popup sem ordem legível em relatorios/onisciente/amostras_popup."
+  falta: ''
+  trava: testes/test_agenda.py::test_filas_das_ordens_e_do_cnpj_rodam_a_cada_quatro_horas_ate_acabar
+

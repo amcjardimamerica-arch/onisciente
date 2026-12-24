@@ -2091,6 +2091,7 @@ def motor_ordens(ctx, portal: Portal, *, consultas: Iterable[str] | None = None,
                            **_so_com_cabecalhos(ctx.ler, cabecalhos))
 
         lidos = ordens = em_parte = falhas = 0
+        amostras = 0
         notas: list[str] = []
         with sessao_de_cookies():
             for d in fila_das_ordens(con, c.id, principal)[:teto]:
@@ -2106,6 +2107,7 @@ def motor_ordens(ctx, portal: Portal, *, consultas: Iterable[str] | None = None,
                     notas.append(f"{d['empenho']}: {popup.erro or 'popup sem ordem de pagamento legível'}")
                     if getattr(popup, "paginas", 0):     # página lida sem ordem: vai para o fim; falha de rede, não
                         _tentativa(con, c.id, d["empenho"], ctx.hoje, popup.erro or "sem ordem legível")
+                        amostras = _guardar_amostra(d["empenho"], popup, amostras)
                     continue
                 if popup.completo:
                     gravar_lista(con, popup.eventos, alvo)
@@ -2130,6 +2132,23 @@ def motor_ordens(ctx, portal: Portal, *, consultas: Iterable[str] | None = None,
         resumo["em_parte"] += em_parte
         resumo["falhas"] += falhas
     return resumo
+
+
+AMOSTRAS_POR_RODADA = 3
+
+
+def _guardar_amostra(empenho: str, popup, guardadas: int) -> int:
+    """Guarda, quando a rodada pede (variável ONISCIENTE_AMOSTRAS, só no fluxo das filas), as primeiras páginas de
+    popup lidas sem ordem legível, para conferir por que o portal não mostra a ordem (24/12/2026: 1.495 de 1.500)."""
+    import os
+    pasta = os.environ.get("ONISCIENTE_AMOSTRAS")
+    if not pasta or guardadas >= AMOSTRAS_POR_RODADA or not popup.primeira:
+        return guardadas
+    destino = Path(pasta)
+    destino.mkdir(parents=True, exist_ok=True)
+    conteudo = popup.primeira if isinstance(popup.primeira, bytes) else str(popup.primeira).encode("utf-8")
+    (destino / f"{re.sub(r'[^0-9A-Za-z]', '', empenho)[:30]}.html").write_bytes(conteudo)
+    return guardadas + 1
 
 
 def _tentativa(con, consulta: str, empenho: str, hoje, motivo: str) -> None:
