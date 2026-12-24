@@ -68,8 +68,8 @@ PAGINAS = (
     ("emendas", "Emendas parlamentares", "Cruzamento de dados",
      "Quem indicou, quanto foi empenhado e pago, quem recebeu e como falar com a entidade"),
     # Pedido do titular de 24/12/2026: o que os portais abertos publicam e o sistema ainda não tinha.
-    ("portal", "Portal da Prefeitura", "Consulta",
-     "Contratos, licitações, pagamentos na ordem, diárias, obras, salários e tudo o mais que o portal publica"),
+    ("portal", "Portais públicos", "Consulta",
+     "Contratos, licitações, pagamentos na ordem, diárias, obras, salários e contas irregulares, inteiros e pesquisáveis"),
     ("trilha", "Execução", "Liquidação e pagamento", "Em quais das nove etapas da despesa o dinheiro tem documento"),
     ("pessoal", "Pessoal", "Liquidação e pagamento", "A despesa com pessoal perto do limite e o que deixou de ser pago"),
     ("contas", "Contas", "Prestação de contas", "As contas entregues e julgadas no prazo"),

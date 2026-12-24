@@ -160,7 +160,7 @@ ABAS = (
     # Constelação e leva direto à tela.
     ("emendas", "Emendas", None, "emendas", ("emendas",)),
     # 24/12/2026 (pedido do titular): as listas inteiras do portal da Prefeitura, também com ligação direta.
-    ("portal", "Portal da Prefeitura", None, "portal", ("portal",)),
+    ("portal", "Portais públicos", None, "portal", ("portal",)),
     ("desconf", "Desconformidades", None, "alerta", ("indicios",)),
     ("secretarias", "Secretarias", None, "secretarias", ("secretarias",)),
     ("normas", "Normas", None, "normas", ("leis",)),
@@ -173,7 +173,7 @@ ABA_DIRETA = {"sempub": "sem_publicacao", "emendas": "emendas", "portal": "porta
 NOME_LONGO = {"inicio": "Início", "origem": "Origem do dinheiro", "orcamento": "Orçamento",
               "contratacao": "Contratação", "liquidacao": "Liquidação", "pagamento": "Pagamento",
               "prestacao": "Prestação de contas", "cruzamento": "Cruzamento de dados",
-              "emendas": "Emendas parlamentares", "portal": "Portal da Prefeitura", "desconf": "Desconformidades", "secretarias": "Secretarias", "normas": "Normas",
+              "emendas": "Emendas parlamentares", "portal": "Portais públicos", "desconf": "Desconformidades", "secretarias": "Secretarias", "normas": "Normas",
               "sempub": "Dados sem Publicação"}
 
 

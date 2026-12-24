@@ -1,5 +1,5 @@
-"""Os dados da aba Portal da Prefeitura (portal.html): tudo o que o portal da transparência de Goiânia publica além
-da despesa e da folha, que têm tela própria.
+"""Os dados da aba Portais públicos (portal.html): tudo o que o portal da transparência de Goiânia publica além da
+despesa e da folha, que têm tela própria, e as listas do TCM-GO e da Atricon que só abrem no navegador.
 
 Pedido do titular de 24/12/2026: "Considere os dados abertos agora e extraia todas as informações faltantes ainda e
 implante no Onisciente". As tabelas grandes (os pagamentos na ordem cronológica, por exemplo) não cabem dentro da
@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 from .. import RAIZ
@@ -20,7 +22,18 @@ from ..coletores import goiania_transweb as tw
 from ..coletores import portal_goiania as P
 from .base import limpa
 
-TELAS = ("convenios_recebidos", "obras", "obras_paralisadas", "renuncia_receita", "padrao_remuneratorio", "documentos")
+TELAS = ("convenios_recebidos", "obras", "obras_paralisadas", "renuncia_receita", "padrao_remuneratorio", "documentos", "tcmgo_contas_irregulares",
+         "atricon_pntp2026")
+DIAS = 30                    # pagamento feito mais de tantos dias depois da liquidação entra na conferência da ordem
+
+
+@lru_cache(maxsize=64)
+def _linhas(caminho: str, _versao: float) -> tuple:
+    return tuple(P.ler_jsonl(Path(caminho)))
+
+
+def linhas_de(arq: Path) -> tuple:
+    return _linhas(str(arq), arq.stat().st_mtime) if arq.exists() else ()
 
 
 def _leitura(o, pasta: Path, nome: str) -> dict | None:
@@ -30,7 +43,7 @@ def _leitura(o, pasta: Path, nome: str) -> dict | None:
     corpo = arq.read_bytes()
     d = json.loads(corpo)
     url = d.get("pagina") or d.get("pagina_do_portal") or ""
-    d["fonte"] = o.externo(f"ptl:tela:{nome}", f"Portal da Prefeitura: {d.get('titulo') or nome}", url,
+    d["fonte"] = o.externo(f"ptl:tela:{nome}", d.get("titulo") or nome, url,
                            sha256=hashlib.sha256(corpo).hexdigest(), quando=str(d.get("lida_em_utc") or "")[:10],
                            nota="Leitura de tela: o endereço recusa o robô (HTTP 403) e abre no navegador comum. O texto foi "
                                 "copiado da página e conferido linha a linha; o código é o do arquivo com a cópia.")
@@ -46,7 +59,7 @@ def _modulo(o, mod: dict, reg: dict, pasta: Path, anos: list[int]) -> dict:
                       nota="Exportação da própria página. Cada período tem o seu código de integridade no índice da coleta.")
     por_ano: dict[str, dict] = {}
     for nome, a in sorted((reg.get("arquivos") or {}).items()):
-        linhas = P.ler_jsonl(pasta / nome)
+        linhas = linhas_de(pasta / nome)
         for x in linhas:
             ano = x["_recorte"][:4]
             if ano == "tudo":
@@ -81,7 +94,7 @@ def dados(ctx, pasta: Path = P.PASTA) -> dict:
                      **({"erro": reg["erro"]} if reg.get("erro") else {})})
     telas = {n: t for n in TELAS if (t := _leitura(o, pasta, n))}
     return {"anos": anos, "modulos": mods, "documentos": docs, "telas": telas, "faltas": cfg.get("faltas") or [],
-            "alertas": alertas(telas), "atualizado": (ind.get("atualizado_em") or "")}
+            "alertas": alertas(telas) + alertas_da_ordem(o, cfg, ind, pasta), "atualizado": (ind.get("atualizado_em") or "")}
 
 
 def alertas(telas: dict) -> list[dict]:
@@ -134,6 +147,40 @@ def alertas(telas: dict) -> list[dict]:
     return out
 
 
+def ordem_dos_pagamentos(pasta: Path = P.PASTA) -> dict:
+    """O que a lista da ordem cronológica mostra: quantos pagamentos saíram mais de ``DIAS`` dias depois da liquidação e
+    quantos trazem a justificativa que a lei pede quando a ordem muda (Lei 14.133/2021, art. 141, § 1º)."""
+    n = just = tarde = 0
+    valor = 0.0
+    por_ano, por_orgao = Counter(), Counter()
+    for arq in sorted(pasta.glob("ordem_cronologica_*.jsonl.gz")):
+        for x in linhas_de(arq):
+            n += 1
+            tem = bool((x.get("Justificativa") or "").strip())
+            just += tem
+            l, p = tw.data_br(x.get("DataLiquidacao")), tw.data_br(x.get("DataPagamento"))
+            if l and p and (p - l).days > DIAS:
+                tarde += 1
+                v = tw.valor_br(x.get("VlPago")) or 0.0
+                valor += v
+                por_ano[x["_recorte"][:4]] += 1
+                por_orgao[x["Orgao"]] += 1
+    return {"n": n, "com_justificativa": just, "tarde": tarde, "valor_tarde": round(valor, 2), "por_ano": dict(sorted(por_ano.items())),
+            "por_orgao": por_orgao.most_common(8)}
+
+
+def alertas_da_ordem(o, cfg: dict, ind: dict, pasta: Path) -> list[dict]:
+    r = ordem_dos_pagamentos(pasta)
+    if not r["tarde"] or r["com_justificativa"]:
+        return []
+    mil = f"{r['n']:,}".replace(",", ".")
+    return [{"t": "Pagamento demorado sem justificativa na lista da ordem", "n": r["tarde"], "f": "ptl:ordem_cronologica",
+             "d": f"A lista tem a coluna Justificativa, e ela está em branco nos {mil} pagamentos de {cfg['anos'][0]} a {cfg['anos'][-1]}. "
+                  f"Destes, {f'{r['tarde']:,}'.replace(',', '.')} saíram mais de {DIAS} dias depois da liquidação. A lei manda justificar quando a ordem é "
+                  "alterada (Lei 14.133/2021, artigo 141, § 1º). A demora sozinha não prova que a ordem mudou, e há pagamentos fora dessa regra, como folha e tributos.",
+             "l": [[k, f"{v:,}".replace(",", ".") + " pagamentos", "mais de 30 dias depois da liquidação"] for k, v in r["por_orgao"]]}]
+
+
 def contagem(d: dict) -> dict:
     return {"n": sum(a["n"] for a in d["alertas"]), "critica": 0,
-            "rotulo": "ponto(s) do portal da Prefeitura a conferir"}
+            "rotulo": "ponto(s) dos portais públicos a conferir"}

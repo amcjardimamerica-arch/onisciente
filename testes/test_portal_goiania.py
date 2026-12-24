@@ -88,6 +88,8 @@ def test_titulo_colado_na_primeira_linha_e_separador_no_texto():
     assert ls[0] == {"Empresa": "ACME", "Orgao": "SEMAD", "Fim": "2026"} and ls[1]["Fim"] == "D"
     _t, ls = P.ler_csv(b"A;B\nx;y;z\n")
     assert ls[0]["_colunas_a_mais"] == ["z"]                    # nada se perde
+    _t, ls = P.ler_csv(b"A;B\n<b>x</b><a href='javascript:;' onClick=f('?a=1;b=2');>y</a>;z\n", com_html=True)
+    assert ls == [{"A": "xy", "B": "z"}]
     with pytest.raises(ValueError):
         P.ler_csv(b"Outro;Titulo\n", cabecalho=["Empresa", "Orgao"])
 
@@ -98,6 +100,11 @@ def test_so_entra_o_escopo_ou_o_que_segue_em_vigor():
     assert P.no_escopo(m, {"D": "01/02/2024"}, anos)
     assert P.no_escopo(m, {"D": "01/02/2020", "I": "01/02/2020", "F": "01/02/2025"}, anos)
     assert not P.no_escopo(m, {"D": "01/02/2020", "I": "01/02/2020", "F": "01/02/2022"}, anos)
+
+
+def test_ordem_dos_pagamentos_real():
+    r = Q.ordem_dos_pagamentos()
+    assert r["n"] > 99000 and r["com_justificativa"] == 0 and r["tarde"] > 7000 and set(r["por_ano"]) == {"2024", "2025", "2026"}
 
 
 def test_divida_ativa_nao_republica_nome():
@@ -126,6 +133,8 @@ def test_leitura_de_tela_diz_que_e_e_quando():
         assert d["marca"] == "leitura de tela" and "sem login" in d["lida_por"], nome
         datas = [d["lida_em_utc"]] if "lida_em_utc" in d else [p["lida_em_utc"] for p in d["paginas"]]
         assert all(x.startswith("2026-12-24T") for x in datas), nome
+    tc = json.loads((P.PASTA / "leitura_tela" / "tcmgo_contas_irregulares.json").read_text(encoding="utf-8"))
+    assert len(tc["linhas"]) == 90 and all(l[0].startswith("GOIANIA") for l in tc["linhas"])
     cv = json.loads((P.PASTA / "leitura_tela" / "convenios_recebidos.json").read_text(encoding="utf-8"))
     assert len(cv["linhas"]) == cv["total_no_paginador"] == 29
     pr = json.loads((P.PASTA / "leitura_tela" / "padrao_remuneratorio.json").read_text(encoding="utf-8"))

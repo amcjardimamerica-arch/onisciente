@@ -575,29 +575,7 @@
   "processos_aquisicao": {
    "nome": "Processos de aquisição",
    "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_ProcessosAquisicao.aspx",
-   "recortes": {
-    "2024": {
-     "lido_em": "2026-12-24T15:32:14+00:00",
-     "sha256": "d6b24754c79a9cc77e84e6abf773018df313c166870dce2817defb4aee1bd0c5",
-     "bytes": 1367,
-     "linhas_na_fonte": 2,
-     "linhas": 2
-    },
-    "2025": {
-     "lido_em": "2026-12-24T15:32:16+00:00",
-     "sha256": "c501485afce09d4c9bf5ffa796350e3bc7febcf498006358d2c6ac054a7aeadb",
-     "bytes": 52,
-     "linhas_na_fonte": 0,
-     "linhas": 0
-    },
-    "2026": {
-     "lido_em": "2026-12-24T15:32:18+00:00",
-     "sha256": "c501485afce09d4c9bf5ffa796350e3bc7febcf498006358d2c6ac054a7aeadb",
-     "bytes": 52,
-     "linhas_na_fonte": 0,
-     "linhas": 0
-    }
-   },
+   "recortes": {},
    "colunas": [
     "Numero",
     "Data Abertura",
@@ -605,20 +583,7 @@
     "Solicitante",
     "Situacao"
    ],
-   "arquivos": {
-    "processos_aquisicao_2024.jsonl.gz": {
-     "linhas": 2,
-     "sha256": "9a90bf75350acb2232aad70d3c43d9926505f081d088b14599198494a2a4504f"
-    },
-    "processos_aquisicao_2025.jsonl.gz": {
-     "linhas": 0,
-     "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
-    },
-    "processos_aquisicao_2026.jsonl.gz": {
-     "linhas": 0,
-     "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
-    }
-   }
+   "arquivos": {}
   },
   "sancoes": {
    "nome": "Empresas e pessoas sancionadas",
@@ -1128,10 +1093,6 @@
        "2025": 389944371.66
       }
      }
-    },
-    "2026": {
-     "erro": "a página não oferece 2026 em wt23",
-     "tentado_em": "2026-12-24T15:47:01+00:00"
     }
    },
    "colunas": [

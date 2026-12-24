@@ -1,0 +1,2173 @@
+{
+ "pagina": "https://radardatransparencia.atricon.org.br/",
+ "titulo": "Avaliação de transparência de 2026, critério a critério (Atricon)",
+ "lida_em_utc": "2026-12-24T08:28:51Z",
+ "lida_por": "navegador na nuvem, sem login",
+ "entidades": [
+  {
+   "fonte": "Atricon, Radar da Transparência Pública (PNTP), Painel 6 · Avaliações das entidades",
+   "ciclo": "2026",
+   "lida_por": "navegador na nuvem, sem login",
+   "orgao": "Prefeitura Municipal de Goiânia",
+   "pagina": "https://radardatransparencia.atricon.org.br/painel-6/#q=Prefeitura%20Municipal%20de%20Goi%C3%A2nia&e=1926",
+   "lida_em_utc": "2026-12-24T08:28:51Z",
+   "indice": "95,85%",
+   "nivel": "Diamante",
+   "essenciais": "100,00%",
+   "notas_por_ciclo": [
+    {
+     "ciclo": "2026",
+     "autoavaliacao": "99,47%",
+     "validacao": "96,06%",
+     "revisao": "95,85%",
+     "nota_final": "95,85%",
+     "essenciais": "100,00%",
+     "nivel": "Diamante"
+    },
+    {
+     "ciclo": "2025",
+     "autoavaliacao": "100,00%",
+     "validacao": "95,06%",
+     "revisao": "95,41%",
+     "nota_final": "95,41%",
+     "essenciais": "100,00%",
+     "nivel": "Diamante"
+    },
+    {
+     "ciclo": "2024",
+     "autoavaliacao": "100,00%",
+     "validacao": "80,01%",
+     "revisao": "não houve",
+     "nota_final": "80,01%",
+     "essenciais": "84,85%",
+     "nivel": "Elevado"
+    },
+    {
+     "ciclo": "2023",
+     "autoavaliacao": "86,05%",
+     "validacao": "não houve",
+     "revisao": "não houve",
+     "nota_final": "86,05%",
+     "essenciais": "84,85%",
+     "nivel": "Elevado"
+    },
+    {
+     "ciclo": "2022",
+     "autoavaliacao": "80,30%",
+     "validacao": "não houve",
+     "revisao": "não houve",
+     "nota_final": "80,30%",
+     "essenciais": "88,46%",
+     "nivel": "Elevado"
+    }
+   ],
+   "dimensoes_percentual_atendido": {
+    "Informações Prioritárias": "100%",
+    "Informações Institucionais": "100%",
+    "Receita": "100%",
+    "Despesa": "100%",
+    "Convênios e Transferências": "100%",
+    "Recursos Humanos": "79%",
+    "Diárias": "100%",
+    "Licitações": "100%",
+    "Contratos": "95%",
+    "Obras": "86%",
+    "Planejamento e Prestação de Contas": "96%",
+    "SIC": "100%",
+    "Acessibilidade": "100%",
+    "Ouvidoria": "100%",
+    "LGPD e Governo Digital": "100%",
+    "Renúncia de Receita": "100%",
+    "Emendas Parlamentares": "40%",
+    "Saúde": "100%",
+    "Educação e Assistência Social": "100%"
+   },
+   "legenda": "Itens avaliados: D disponibilidade, A atualidade, S série histórica, G gravação de relatórios, F filtros de pesquisa. Cada item aparece na página como \"atende\", \"não atende\" ou \"não se aplica\".",
+   "observacoes": "A página não mostra comentário escrito do auditor; mostra só, quando houve mudança, a frase copiada em nota_da_pagina. Em linhas onde a validação mudou, o texto não diz o motivo. A página abriu sem login e sem verificação de robô; o aviso de cookies ficou sem resposta. A página oferece botões \"Baixar CSV\", não usados. Todos os critérios mostrados para a entidade estão aqui. Nos critérios 17.1, 17.2 e 17.3 a frase sobre a autoavaliação diz \"S não\", como a página publica.",
+   "total_criterios": 96,
+   "criterios": [
+    {
+     "numero": "1.1",
+     "dimensao": "Informações Prioritárias",
+     "pergunta": "Possui sítio oficial próprio na internet?",
+     "exigibilidade": "Essencial",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "1.2",
+     "dimensao": "Informações Prioritárias",
+     "pergunta": "Possui portal da transparência próprio ou compartilhado na internet?",
+     "exigibilidade": "Essencial",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/transparencia/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "1.3",
+     "dimensao": "Informações Prioritárias",
+     "pergunta": "O acesso ao portal transparência está visível na capa do site?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "1.4",
+     "dimensao": "Informações Prioritárias",
+     "pergunta": "O site e o portal de transparência contêm ferramenta de pesquisa de conteúdo que permita o acesso à informação?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/",
+      "https://www.goiania.go.gov.br/transparencia/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "2.1",
+     "dimensao": "Informações Institucionais",
+     "pergunta": "Divulga a sua estrutura organizacional e a norma que a institui/altera?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/estrutura/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "2.2",
+     "dimensao": "Informações Institucionais",
+     "pergunta": "Divulga competências e/ou atribuições?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/estrutura/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "2.3",
+     "dimensao": "Informações Institucionais",
+     "pergunta": "Identifica o nome dos atuais responsáveis pela gestão do Poder/Órgão?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/estrutura/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "2.4",
+     "dimensao": "Informações Institucionais",
+     "pergunta": "Divulga os endereços e telefones atuais do Poder ou órgão e e-mails institucionais?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/estrutura/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "2.5",
+     "dimensao": "Informações Institucionais",
+     "pergunta": "Divulga o horário de atendimento?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/estrutura/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "2.6",
+     "dimensao": "Informações Institucionais",
+     "pergunta": "Divulga os atos normativos próprios?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/atos-normativos/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "2.7",
+     "dimensao": "Informações Institucionais",
+     "pergunta": "Divulga as perguntas e respostas mais frequentes relacionadas às atividades desenvolvidas pelo Poder/Órgão?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/",
+      "https://www.goiania.go.gov.br/ouvidoria-e-sic/perguntas-frequentes/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "2.8",
+     "dimensao": "Informações Institucionais",
+     "pergunta": "Participa em redes sociais e apresenta, no seu sítio institucional, link de acesso ao seu perfil?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/",
+      "https://www.goiania.go.gov.br/transparencia/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "2.9",
+     "dimensao": "Informações Institucionais",
+     "pergunta": "Inclui botão do Radar da Transparência Pública no site institucional ou portal transparência?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/transparencia/",
+      "https://www.goiania.go.gov.br/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "3.1",
+     "dimensao": "Receita",
+     "pergunta": "Divulga as receitas do Poder ou órgão, evidenciando sua previsão e realização?",
+     "exigibilidade": "Essencial",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/receitas-orcamentarias/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "3.2",
+     "dimensao": "Receita",
+     "pergunta": "Divulga a classificação orçamentária por natureza da receita (categoria econômica, origem, espécie, desdobramento)?",
+     "exigibilidade": "Essencial",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/receitas-orcamentarias/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "3.3",
+     "dimensao": "Receita",
+     "pergunta": "Divulga a lista dos inscritos em dívida ativa, contendo, no mínimo, dados referentes ao nome do inscrito e o valor total da dívida?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/lista-de-inscritos-em-divida-ativa/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "4.1",
+     "dimensao": "Despesa",
+     "pergunta": "Divulga o total das despesas empenhadas, liquidadas e pagas?",
+     "exigibilidade": "Essencial",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/despesas-gerais/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "4.2",
+     "dimensao": "Despesa",
+     "pergunta": "Divulga as despesas por classificação orçamentária?",
+     "exigibilidade": "Essencial",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/despesas-gerais/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "4.3",
+     "dimensao": "Despesa",
+     "pergunta": "Possibilita a consulta de empenhos com os detalhes do beneficiário do pagamento ou credor, o valor, o bem fornecido ou serviço prestado e a identificação do procedimento licitatório originário da despesa?",
+     "exigibilidade": "Essencial",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/despesas-gerais/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "5.1",
+     "dimensao": "Convênios e Transferências",
+     "pergunta": "Divulga as transferências recebidas a partir da celebração de convênios/acordos com indicação, no mínimo, do número/ano do convênio/termo ou ajuste, do valor total previsto dos recursos envolvidos, do valor recebido, do objeto, da vigência, da origem (órgão repassador/concedente) e o inteiro teor do instrumento de convênio/transferência?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/receitas-extraorcamentarias/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "5.2",
+     "dimensao": "Convênios e Transferências",
+     "pergunta": "Divulga as transferências realizadas a partir da celebração de convênios/acordos/ajustes, com indicação, no mínimo, do número/ano do convênio/termo ou ajuste, do beneficiário, do objeto, da vigência, do valor total previsto para repasse, do valor concedido e inteiro teor do instrumento de convênio/termo ou ajuste?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/recursos-transferidos/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "5.3",
+     "dimensao": "Convênios e Transferências",
+     "pergunta": "Divulga os acordos firmados que não envolvam transferência de recursos financeiros, identificando as partes, o número/ano do convênio/termo ou ajuste, o objeto, a vigência, as obrigações ajustadas e o inteiro teor do instrumento de convênio/termo ou ajuste?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/parcerias-acordos-e-outros-termos/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "6.1",
+     "dimensao": "Recursos Humanos",
+     "pergunta": "Divulga a relação nominal dos servidores/autoridades/membros, seus cargos/funções, as respectivas lotações, as suas datas de admissão/exoneração/inativação e a carga horária do cargo/função ocupada/desempenhada?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "6.2",
+     "dimensao": "Recursos Humanos",
+     "pergunta": "Divulga a remuneração nominal de cada servidor/autoridade/Membro?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "6.3",
+     "dimensao": "Recursos Humanos",
+     "pergunta": "Divulga a tabela com o padrão remuneratório dos cargos e funções?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/padrao-remuneratorio/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "6.4",
+     "dimensao": "Recursos Humanos",
+     "pergunta": "Divulga a lista de seus estagiários, contendo o nome dos estudantes; a data de contratação e a data de término do respectivo contrato?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/lista-de-estagiarios/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "6.5",
+     "dimensao": "Recursos Humanos",
+     "pergunta": "Publica lista dos terceirizados que prestam serviços para o Poder ou órgão/entidades, contendo, em relação a cada um deles: nome completo, função ou atividade exercida e nome da empresa empregadora?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "não atende",
+      "Atualidade": "não atende",
+      "Série Histórica": "não atende",
+      "Gravação de Relatórios": "não atende",
+      "Filtros de Pesquisa": "não atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/lista-de-terceirizados/"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, S sim, G sim, F sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "6.6",
+     "dimensao": "Recursos Humanos",
+     "pergunta": "Divulga a íntegra dos editais de concursos e seleções públicas realizados pelo Poder ou órgão para provimento de cargos e empregos públicos?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/concursos-e-selecoes/",
+      "https://www.goiania.go.gov.br/sing_transparencia/processos-seletivos/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "6.7",
+     "dimensao": "Recursos Humanos",
+     "pergunta": "Divulga informações sobre os demais atos dos concursos públicos e processos seletivos do Poder ou órgão, contendo no mínimo a lista de aprovados com as classificações e as nomeações?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não atende",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/processos-seletivos/"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, F sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "7.1",
+     "dimensao": "Diárias",
+     "pergunta": "Divulga o nome e o cargo/função do beneficiário, além do valor total recebido, número de diárias usufruídas por afastamento, período de afastamento, motivo do afastamento e local de destino?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/diarias-e-passagens-2/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "7.2",
+     "dimensao": "Diárias",
+     "pergunta": "Divulga tabela ou relação que explicite os valores das diárias dentro do Estado, fora do Estado e fora do país, conforme legislação local?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/diarias-e-passagens-2-2/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "8.1",
+     "dimensao": "Licitações",
+     "pergunta": "Divulga a relação das licitações em ordem sequencial, informando o número e modalidade licitatória, o objeto, a data, o valor estimado/homologado e a situação?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/licitacoes/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "8.2",
+     "dimensao": "Licitações",
+     "pergunta": "Divulga a íntegra dos editais de licitação?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/licitacoes/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "8.3",
+     "dimensao": "Licitações",
+     "pergunta": "Divulga a íntegra dos demais documentos das fases interna e externa das licitações?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/licitacoes/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "8.4",
+     "dimensao": "Licitações",
+     "pergunta": "Divulga a íntegra dos principais documentos dos processos de dispensa e inexigibilidade de licitação?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/licitacoes/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "8.5",
+     "dimensao": "Licitações",
+     "pergunta": "Divulga a íntegra das Atas de Adesão, SRP?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/licitacoes/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "8.6",
+     "dimensao": "Licitações",
+     "pergunta": "Divulga o plano de contratações anual?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/plano-de-contratacoes-anual-pca/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "8.7",
+     "dimensao": "Licitações",
+     "pergunta": "Divulga a relação dos licitantes e/ou contratados sancionados administrativamente pelo Poder ou órgão?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/licitantes-contratados-sancionados-administrativamente/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "9.1",
+     "dimensao": "Contratos",
+     "pergunta": "Divulga a relação dos contratos celebrados em ordem sequencial, com o seu respectivo resumo, contendo, no mínimo, indicação do contratado(a), do valor, do objeto e da vigência, bem como dos aditivos deles decorrentes?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/contratos/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "9.2",
+     "dimensao": "Contratos",
+     "pergunta": "Divulga o inteiro teor dos contratos e dos respectivos termos aditivos?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/contratos/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "9.3",
+     "dimensao": "Contratos",
+     "pergunta": "Divulga a relação/lista dos fiscais de cada contrato vigente e encerrado?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/lista-de-fiscais-de-contrato/"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, S sim, G sim, F sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "9.4",
+     "dimensao": "Contratos",
+     "pergunta": "Divulga a ordem cronológica de seus pagamentos, bem como as justificativas que fundamentaram a eventual alteração dessa ordem?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/ordem-cronologica-de-pagamentos/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "10.1",
+     "dimensao": "Obras",
+     "pergunta": "Divulga informações sobre as obras contendo o objeto, a situação atual, as datas de início e de conclusão da obra, empresa contratada e o percentual concluído?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não atende",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/informacoes-sobre-obras/"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, G sim, F sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "10.2",
+     "dimensao": "Obras",
+     "pergunta": "Divulga os quantitativos, os preços unitários e totais contratados?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não atende",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/informacoes-sobre-obras/"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, G sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "10.3",
+     "dimensao": "Obras",
+     "pergunta": "Divulga os quantitativos executados e os preços efetivamente pagos?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/informacoes-sobre-obras/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "10.4",
+     "dimensao": "Obras",
+     "pergunta": "Divulga relação das obras paralisadas contendo o motivo, o responsável pela inexecução temporária do objeto do contrato e a data prevista para o reinício da sua execução?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/consulta-de-obras-paralisadas/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "11.1",
+     "dimensao": "Planejamento e Prestação de Contas",
+     "pergunta": "Publica a Prestação de Contas do Ano Anterior (Balanço Geral)?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/prestacao-de-contas-balanco-anual/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "11.2",
+     "dimensao": "Planejamento e Prestação de Contas",
+     "pergunta": "Divulga o Relatório de Gestão ou Atividades?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "não atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/pagina-detalhe-transparencia/relatorio-de-gestao/"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, S sim, F sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "11.3",
+     "dimensao": "Planejamento e Prestação de Contas",
+     "pergunta": "Divulga a íntegra da decisão da apreciação ou julgamento das contas pelo Tribunal de Contas?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/pagina-detalhe-transparencia/pareceres-previos-tcm/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "11.4",
+     "dimensao": "Planejamento e Prestação de Contas",
+     "pergunta": "Divulga o resultado do julgamento das Contas do Chefe do Poder Executivo pelo Poder Legislativo?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/pagina-detalhe-transparencia/apreciacao-das-contas-do-executivo-pelo-legislativo/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "11.5",
+     "dimensao": "Planejamento e Prestação de Contas",
+     "pergunta": "Divulga o Relatório de Gestão Fiscal (RGF)?",
+     "exigibilidade": "Essencial",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/lei-de-responsabilidade-fiscal/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "11.6",
+     "dimensao": "Planejamento e Prestação de Contas",
+     "pergunta": "Divulga o Relatório Resumido da Execução Orçamentária (RREO)?",
+     "exigibilidade": "Essencial",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/lei-de-responsabilidade-fiscal/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "11.7",
+     "dimensao": "Planejamento e Prestação de Contas",
+     "pergunta": "Divulga o plano estratégico institucional?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/plano-estrategico/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "11.8",
+     "dimensao": "Planejamento e Prestação de Contas",
+     "pergunta": "Divulga a Lei do Plano Plurianual (PPA) e seus anexos?",
+     "exigibilidade": "Essencial",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/ppa-plano-plurianual/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "11.9",
+     "dimensao": "Planejamento e Prestação de Contas",
+     "pergunta": "Divulga a Lei de Diretrizes Orçamentárias (LDO) e seus anexos?",
+     "exigibilidade": "Essencial",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/ppa-plano-plurianual/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "11.10",
+     "dimensao": "Planejamento e Prestação de Contas",
+     "pergunta": "Divulga a Lei Orçamentária (LOA) e seus anexos?",
+     "exigibilidade": "Essencial",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/ppa-plano-plurianual/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "12.1",
+     "dimensao": "SIC",
+     "pergunta": "Existe o SIC no site ou no portal de transparência e indica a unidade/setor responsável?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/ouvidoria-e-sic/servico-informacao-cidadao/",
+      "https://www.goiania.go.gov.br/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "12.2",
+     "dimensao": "SIC",
+     "pergunta": "Indica o endereço físico, o telefone e o e-mail da unidade responsável pelo SIC, além do horário de funcionamento?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/ouvidoria-e-sic/servico-informacao-cidadao/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "12.3",
+     "dimensao": "SIC",
+     "pergunta": "Há possibilidade de envio de pedidos de informação de forma eletrônica (e-SIC)?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/solicitar-informacao-sic/",
+      "https://www.goiania.go.gov.br/ouvidoria-e-sic/servico-informacao-cidadao/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "12.4",
+     "dimensao": "SIC",
+     "pergunta": "A solicitação por meio de eSic é simples, ou seja, sem a exigência de itens de identificação do requerente que dificultem ou impossibilitem o acesso à informação, tais como: envio de documentos, assinatura reconhecida, declaração de responsabilidade, maioridade?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/solicitar-informacao-sic/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "12.5",
+     "dimensao": "SIC",
+     "pergunta": "Divulga nesta seção, instrumento normativo local que regulamente a Lei nº 12.527/2011, LAI?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/transparencia/?tax=categoria_transparencia%3D2591",
+      "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2013/lo_20130522_000009262.html"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "12.6",
+     "dimensao": "SIC",
+     "pergunta": "Divulga, na seção relativa ao e-SIC, os prazos de resposta ao cidadão, incluindo o recursal, e as autoridades competentes para o exame dos pedidos, além do procedimento referente à realização do pedido e de eventual recurso?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/ouvidoria-e-sic/servico-informacao-cidadao/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "12.7",
+     "dimensao": "SIC",
+     "pergunta": "Divulga relatório anual estatístico contendo a quantidade de pedidos de acesso recebidos, atendidos, indeferidos, bem como informações genéricas sobre os solicitantes?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/relatorio-estatistico-sic/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "12.8",
+     "dimensao": "SIC",
+     "pergunta": "Divulga lista de documentos classificados em cada grau de sigilo, contendo pelo menos o assunto sobre o qual versa a informação, a categoria na qual ela se encontra, o dispositivo legal que fundamenta a classificação e o respectivo prazo?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/ouvidoria-e-sic/servico-informacao-cidadao/",
+      "https://www.goiania.go.gov.br/sing_transparencia/informacoes-classificadas/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "12.9",
+     "dimensao": "SIC",
+     "pergunta": "Divulga lista das informações que tenham sido desclassificadas nos últimos 12 (doze) meses?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/ouvidoria-e-sic/servico-informacao-cidadao/",
+      "https://www.goiania.go.gov.br/sing_transparencia/informacoes-desclassificadas/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "13.1",
+     "dimensao": "Acessibilidade",
+     "pergunta": "O site oficial e o portal de transparência contêm símbolo de acessibilidade em destaque?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/",
+      "https://www.goiania.go.gov.br/transparencia/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "13.2",
+     "dimensao": "Acessibilidade",
+     "pergunta": "O site e o portal de transparência contêm exibição do “caminho” de páginas percorridas pelo usuário?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/transparencia/?tax=categoria_transparencia%3D2582",
+      "https://www.goiania.go.gov.br/servicos/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "13.3",
+     "dimensao": "Acessibilidade",
+     "pergunta": "O site e o portal de transparência contêm opção de alto contraste?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/transparencia/",
+      "https://www.goiania.go.gov.br/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "13.4",
+     "dimensao": "Acessibilidade",
+     "pergunta": "O site e o portal de transparência contêm ferramenta de redimensionamento de texto?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/",
+      "https://www.goiania.go.gov.br/transparencia/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "13.5",
+     "dimensao": "Acessibilidade",
+     "pergunta": "Contém mapa do site institucional?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/mapa-do-site/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "14.1",
+     "dimensao": "Ouvidoria",
+     "pergunta": "Há informações sobre o atendimento presencial pela Ouvidoria (Indicação de endereço físico e telefone, além do horário de funcionamento)?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/ouvidoria-e-sic/ouvidoria-e-atendimento/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "14.2",
+     "dimensao": "Ouvidoria",
+     "pergunta": "Há canal eletrônico de acesso/interação com a ouvidoria?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/ouvidoria-e-sic/ouvidoria-e-atendimento/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "14.3",
+     "dimensao": "Ouvidoria",
+     "pergunta": "Divulga Carta de Serviços ao Usuário?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_servicos/carta-de-servicos-ao-usuario/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "15.1",
+     "dimensao": "LGPD e Governo Digital",
+     "pergunta": "Identifica o encarregado/responsável pelo tratamento de dados pessoais e disponibiliza Canal de Comunicação com esse servidor (telefone e/ou e-mail)?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/encarregado-lgpd/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "15.2",
+     "dimensao": "LGPD e Governo Digital",
+     "pergunta": "Publica a sua Política de Privacidade e Proteção de Dados?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/politica-de-privacidade/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "15.3",
+     "dimensao": "LGPD e Governo Digital",
+     "pergunta": "Possibilita a demanda e o acesso a serviços públicos por meio digital, sem necessidade de solicitação presencial?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://servicos.goiania.go.gov.br/ServicosGoiania/LoginGoiania?URLOriginal=https://servicos.goiania.go.gov.br/portalservicos/",
+      "https://www.goiania.go.gov.br/servicos/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "15.4",
+     "dimensao": "LGPD e Governo Digital",
+     "pergunta": "Possibilita o acesso automatizado por sistemas externos em dados abertos (estruturados e legíveis por máquina), e a página contém as regras de utilização?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/acesso-aos-dados-abertos/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "15.5",
+     "dimensao": "LGPD e Governo Digital",
+     "pergunta": "Regulamenta a Lei Federal nº 14.129/2021 (Governo Digital) e divulga a normativa em seu portal?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/dc_20250604_000002713.pdf"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "15.6",
+     "dimensao": "LGPD e Governo Digital",
+     "pergunta": "Realiza e divulga resultados de pesquisas de satisfação?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/pesquisas-de-satisfacao/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "16.1",
+     "dimensao": "Renúncia de Receita",
+     "pergunta": "Divulga as desonerações tributárias concedidas e a fundamentação legal individualizada?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/renuncias-fiscais/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "16.2",
+     "dimensao": "Renúncia de Receita",
+     "pergunta": "Divulga os valores da renúncia fiscal prevista e realizada, por tipo ou espécie de benefício ou incentivo fiscal?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/renuncias-fiscais/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "16.3",
+     "dimensao": "Renúncia de Receita",
+     "pergunta": "Identifica os beneficiários das desonerações tributárias (benefícios ou incentivos fiscais)?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/renuncias-pormenorizadas/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "16.4",
+     "dimensao": "Renúncia de Receita",
+     "pergunta": "Divulga informações sobre projetos de incentivo à cultura (incluindo esportivos), identificando os projetos aprovados, o respectivo beneficiário e o valor aprovado?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/renuncias-por-incentivos-culturais/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "17.1",
+     "dimensao": "Emendas Parlamentares",
+     "pergunta": "Identifica as emendas parlamentares federais recebidas, contendo informações sobre a origem, a forma de repasse, o tipo de emenda, o número da emenda, a autoria, o valor previsto e realizado, o objeto e função de governo?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "não atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "não atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/emendas-parlamentares/"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, S não, G sim, F sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "17.2",
+     "dimensao": "Emendas Parlamentares",
+     "pergunta": "Identifica as emendas parlamentares estaduais e municipais, contendo informações sobre a origem, a forma de repasse, o tipo de emenda, o número da emenda, a autoria, o valor previsto e realizado, o objeto e função de governo?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "não atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "não atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/emendas-parlamentares/"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, S não, G sim, F sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "17.3",
+     "dimensao": "Emendas Parlamentares",
+     "pergunta": "Demonstra a execução orçamentária e financeira oriunda das emendas parlamentares recebidas e próprias?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "não atende",
+      "Atualidade": "não atende",
+      "Série Histórica": "não atende",
+      "Gravação de Relatórios": "não atende",
+      "Filtros de Pesquisa": "não atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/emendas-parlamentares/"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, S não, G sim, F sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "18.1",
+     "dimensao": "Saúde",
+     "pergunta": "Divulga o plano de saúde, a programação anual e o relatório de gestão?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/plano-municipal-de-saude/",
+      "https://www.goiania.go.gov.br/sing_transparencia/programacao-anual-da-saude/",
+      "https://www.goiania.go.gov.br/sing_transparencia/relatorioanual-de-gestao-da-saude/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "18.2",
+     "dimensao": "Saúde",
+     "pergunta": "Divulga informações relacionadas aos serviços de saúde, indicando os horários, os profissionais prestadores de serviços, as especialidades e local?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://saude.goiania.go.gov.br/escalas-de-profissional/escala-medica-de-urgencia-4/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "18.3",
+     "dimensao": "Saúde",
+     "pergunta": "Divulga a lista de espera de regulação para acesso às consultas, exames e serviços médicos ?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/lista-de-espera-da-regulacao-municipal/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "18.4",
+     "dimensao": "Saúde",
+     "pergunta": "Divulga lista dos medicamentos a serem fornecidos pelo SUS e informações de como obter medicamentos, incluindo os de alto custo?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/lista-de-medicamentos-fornecidos-pelo-sus/",
+      "https://www.goiania.go.gov.br/sing_transparencia/acesso-a-medicamentos-especiais-alto-custo/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "18.5",
+     "dimensao": "Saúde",
+     "pergunta": "Divulga os estoques de medicamentos das farmácias públicas?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/estoques-de-medicamentos-das-farmacias-publicas/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "18.6",
+     "dimensao": "Saúde",
+     "pergunta": "Divulga informações atualizadas sobre a composição e o funcionamento do Conselho de Saúde?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://goiania.nucleogov.com.br/outras_informacoes/atas_conselhos?conselho=1"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "19.1",
+     "dimensao": "Educação e Assistência Social",
+     "pergunta": "Divulga o plano de educação e o respectivo relatório de resultados?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/plano-municipal-de-educacao/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "19.2",
+     "dimensao": "Educação e Assistência Social",
+     "pergunta": "Divulga a lista de espera em creches públicas e os critérios de priorização de acesso a elas?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "atende",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/lista-de-espera-em-creches/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "19.3",
+     "dimensao": "Educação e Assistência Social",
+     "pergunta": "Divulga informações atualizadas sobre a composição e o funcionamento do Conselho do Fundeb?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/conselho-do-fundeb/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "19.4",
+     "dimensao": "Educação e Assistência Social",
+     "pergunta": "Divulga informações atualizadas sobre a composição e o funcionamento do Conselho de Assistência Social?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/conselho-de-assistencia-social/"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    }
+   ]
+  },
+  {
+   "fonte": "Atricon, Radar da Transparência Pública (PNTP), Painel 6 · Avaliações das entidades",
+   "ciclo": "2026",
+   "lida_por": "navegador na nuvem, sem login",
+   "orgao": "Câmara Municipal de Goiânia",
+   "pagina": "https://radardatransparencia.atricon.org.br/painel-6/#q=Goi%C3%A2nia&e=7495&fnao=1",
+   "lida_em_utc": "2026-12-24T08:28:25Z",
+   "indice": "93,47%",
+   "nivel": "Ouro",
+   "essenciais": "100,00%",
+   "notas_por_ciclo": [
+    {
+     "ciclo": "2026",
+     "autoavaliacao": "98,56%",
+     "validacao": "95,64%",
+     "revisao": "93,47%",
+     "nota_final": "93,47%",
+     "essenciais": "100,00%",
+     "nivel": "Ouro"
+    },
+    {
+     "ciclo": "2025",
+     "autoavaliacao": "100,00%",
+     "validacao": "90,78%",
+     "revisao": "91,49%",
+     "nota_final": "91,49%",
+     "essenciais": "100,00%",
+     "nivel": "Ouro"
+    },
+    {
+     "ciclo": "2024",
+     "autoavaliacao": "78,63%",
+     "validacao": "52,74%",
+     "revisao": "não houve",
+     "nota_final": "52,74%",
+     "essenciais": "42,86%",
+     "nivel": "Intermediário"
+    },
+    {
+     "ciclo": "2023",
+     "autoavaliacao": "46,26%",
+     "validacao": "não houve",
+     "revisao": "não houve",
+     "nota_final": "46,26%",
+     "essenciais": "57,14%",
+     "nivel": "Básico"
+    },
+    {
+     "ciclo": "2022",
+     "autoavaliacao": "60,96%",
+     "validacao": "não houve",
+     "revisao": "não houve",
+     "nota_final": "60,96%",
+     "essenciais": "50,00%",
+     "nivel": "Intermediário"
+    }
+   ],
+   "dimensoes_percentual_atendido": {
+    "Recursos Humanos": "97%",
+    "Licitações": "96%",
+    "Contratos": "95%",
+    "Obras": "86%",
+    "Planejamento e Prestação de Contas": "69%",
+    "LGPD e Governo Digital": "83%"
+   },
+   "legenda": "Itens avaliados: D disponibilidade, A atualidade, S série histórica, G gravação de relatórios, F filtros de pesquisa. Cada item aparece na página como \"atende\", \"não atende\" ou \"não se aplica\".",
+   "observacoes": "A página não mostra comentário escrito do auditor; mostra só, quando houve mudança, a frase copiada em nota_da_pagina. Em linhas onde a validação mudou, o texto não diz o motivo. A página abriu sem login e sem verificação de robô; o aviso de cookies ficou sem resposta. A página oferece botões \"Baixar CSV\", não usados. Recorte: só os critérios com algum item não atendido (filtro \"só com item não atendido\" da página) e o 15.4. O percentual por dimensão é só das dimensões desses critérios.",
+   "criterios": [
+    {
+     "numero": "6.7",
+     "dimensao": "Recursos Humanos",
+     "pergunta": "Divulga informações sobre os demais atos dos concursos públicos e processos seletivos do Poder ou órgão, contendo no mínimo a lista de aprovados com as classificações e as nomeações?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não atende",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://camaragoiania.nucleogov.com.br/cidadao/concursos_selecoes/concursos",
+      "https://sistemas.institutoverbena.ufg.br/2025/concurso-camara-goiania/"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, F sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "8.4",
+     "dimensao": "Licitações",
+     "pergunta": "Divulga a íntegra dos principais documentos dos processos de dispensa e inexigibilidade de licitação?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://camaragoiania.nucleogov.com.br/cidadao/informacao/dispensas_cnt"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, S sim, F sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "9.3",
+     "dimensao": "Contratos",
+     "pergunta": "Divulga a relação/lista dos fiscais de cada contrato vigente e encerrado?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não atende",
+      "Série Histórica": "atende",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://camaragoiania.nucleogov.com.br/cidadao/informacao/fiscais_contratos_sg"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, S sim, G sim, F sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "10.1",
+     "dimensao": "Obras",
+     "pergunta": "Divulga informações sobre as obras contendo o objeto, a situação atual, as datas de início e de conclusão da obra, empresa contratada e o percentual concluído?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não atende",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "atende"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.leg.br/transparencia/obras/obras"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, G sim, F sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "10.2",
+     "dimensao": "Obras",
+     "pergunta": "Divulga os quantitativos, os preços unitários e totais contratados?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não atende",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "atende",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://camaragoiania.nucleogov.com.br/cidadao/informacao/obras"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, G sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "11.2",
+     "dimensao": "Planejamento e Prestação de Contas",
+     "pergunta": "Divulga o Relatório de Gestão ou Atividades?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "não atende",
+      "Atualidade": "não atende",
+      "Série Histórica": "não atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não atende"
+     },
+     "links_evidencia": [
+      "https://camaragoiania.nucleogov.com.br/cidadao/resp_fiscal/relatorios_circunstanciados"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim, A sim, S sim, F sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "11.7",
+     "dimensao": "Planejamento e Prestação de Contas",
+     "pergunta": "Divulga o plano estratégico institucional?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "não atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://camaragoiania.nucleogov.com.br/cidadao/outras_informacoes/plano_estrategico"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": true
+    },
+    {
+     "numero": "15.4",
+     "dimensao": "LGPD e Governo Digital",
+     "pergunta": "Possibilita o acesso automatizado por sistemas externos em dados abertos (estruturados e legíveis por máquina), e a página contém as regras de utilização?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://camaragoiania.nucleogov.com.br/cidadao/outras_informacoes/acesso_automatizado"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "15.5",
+     "dimensao": "LGPD e Governo Digital",
+     "pergunta": "Regulamenta a Lei Federal nº 14.129/2021 (Governo Digital) e divulga a normativa em seu portal?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "não atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://www.goiania.go.gov.br/sing_transparencia/regulamentacao-lei-do-governo-digital/"
+     ],
+     "nota_da_pagina": "Na autoavaliação a entidade respondeu D sim; a validação mudou.",
+     "tem_item_nao_atendido": true
+    }
+   ]
+  },
+  {
+   "fonte": "Atricon, Radar da Transparência Pública (PNTP), Painel 6 · Avaliações das entidades",
+   "ciclo": "2026",
+   "lida_por": "navegador na nuvem, sem login",
+   "orgao": "Tribunal de Contas dos Municípios de Goiás",
+   "pagina": "https://radardatransparencia.atricon.org.br/painel-6/#uf=GO&e=11306&fnao=1",
+   "lida_em_utc": "2026-12-24T08:29:22Z",
+   "indice": "99,42%",
+   "nivel": "Diamante",
+   "essenciais": "100,00%",
+   "notas_por_ciclo": [
+    {
+     "ciclo": "2026",
+     "autoavaliacao": "99,42%",
+     "validacao": "99,42%",
+     "revisao": "99,42%",
+     "nota_final": "99,42%",
+     "essenciais": "100,00%",
+     "nivel": "Diamante"
+    },
+    {
+     "ciclo": "2025",
+     "autoavaliacao": "99,42%",
+     "validacao": "99,42%",
+     "revisao": "99,42%",
+     "nota_final": "99,42%",
+     "essenciais": "100,00%",
+     "nivel": "Diamante"
+    },
+    {
+     "ciclo": "2024",
+     "autoavaliacao": "90,84%",
+     "validacao": "91,38%",
+     "revisao": "não houve",
+     "nota_final": "91,38%",
+     "essenciais": "100,00%",
+     "nivel": "Ouro"
+    },
+    {
+     "ciclo": "2023",
+     "autoavaliacao": "85,01%",
+     "validacao": "85,95%",
+     "revisao": "não houve",
+     "nota_final": "85,95%",
+     "essenciais": "100,00%",
+     "nivel": "Ouro"
+    },
+    {
+     "ciclo": "2022",
+     "autoavaliacao": "84,96%",
+     "validacao": "não houve",
+     "revisao": "não houve",
+     "nota_final": "84,96%",
+     "essenciais": "93,75%",
+     "nivel": "Elevado"
+    }
+   ],
+   "dimensoes_percentual_atendido": {
+    "LGPD e Governo Digital": "100%",
+    "Atividade Finalísticas": "92%"
+   },
+   "legenda": "Itens avaliados: D disponibilidade, A atualidade, S série histórica, G gravação de relatórios, F filtros de pesquisa. Cada item aparece na página como \"atende\", \"não atende\" ou \"não se aplica\".",
+   "observacoes": "A página não mostra comentário escrito do auditor; mostra só, quando houve mudança, a frase copiada em nota_da_pagina. Em linhas onde a validação mudou, o texto não diz o motivo. A página abriu sem login e sem verificação de robô; o aviso de cookies ficou sem resposta. A página oferece botões \"Baixar CSV\", não usados. Recorte: só o critério com item não atendido e o 15.4. O 22.5 não traz link de evidência.",
+   "criterios": [
+    {
+     "numero": "15.4",
+     "dimensao": "LGPD e Governo Digital",
+     "pergunta": "Possibilita o acesso automatizado por sistemas externos em dados abertos (estruturados e legíveis por máquina), e a página contém as regras de utilização?",
+     "exigibilidade": "Obrigatória",
+     "itens": {
+      "Disponibilidade": "atende",
+      "Atualidade": "não se aplica",
+      "Série Histórica": "não se aplica",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não se aplica"
+     },
+     "links_evidencia": [
+      "https://acessoainformacao.tcmgo.tc.br/cidadao/outras_informacoes/acesso_automatizado"
+     ],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": false
+    },
+    {
+     "numero": "22.5",
+     "dimensao": "Atividade Finalísticas",
+     "pergunta": "Divulga as peças dos processos em trâmite nos Tribunais de Contas a partir da análise do contraditório?",
+     "exigibilidade": "Recomendada",
+     "itens": {
+      "Disponibilidade": "não atende",
+      "Atualidade": "não atende",
+      "Série Histórica": "não atende",
+      "Gravação de Relatórios": "não se aplica",
+      "Filtros de Pesquisa": "não atende"
+     },
+     "links_evidencia": [],
+     "nota_da_pagina": null,
+     "tem_item_nao_atendido": true
+    }
+   ]
+  }
+ ],
+ "conferido": true,
+ "marca": "leitura de tela"
+}

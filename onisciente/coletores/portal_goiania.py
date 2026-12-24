@@ -54,12 +54,14 @@ def decodificar(conteudo: bytes) -> str:
         return conteudo.decode("cp1252", errors="replace")
 
 
-def ler_csv(conteudo: bytes, *, separador: str = ";", cabecalho: list[str] | None = None) -> tuple[list[str], list[dict]]:
+def ler_csv(conteudo: bytes, *, separador: str = ";", cabecalho: list[str] | None = None, com_html: bool = False) -> tuple[list[str], list[dict]]:
     """As linhas da exportação, com os títulos da fonte. O portal enche os campos com espaços até a largura
     da coluna: só esse enchimento sai. ``cabecalho`` serve para o módulo cujo título vem colado na primeira
     linha de dados (Lista de Sanções): o texto do título é cortado e as colunas são as da configuração."""
     texto = decodificar(conteudo)
     texto = texto.replace("\r\n", "\n").replace("\r", "\n")
+    if com_html:                    # a fonte exporta as marcas da página dentro da célula, com o separador no meio
+        texto = re.sub(r"</?[a-zA-Z][^>]*>", "", texto)
     if cabecalho:
         cru = re.compile(r"\s*;\s*".join(re.escape(c) for c in cabecalho))
         m = cru.match(texto.lstrip("\ufeff \n"))
@@ -227,7 +229,7 @@ def documentos(mod: dict, anos: list[int], *, base: str, ler=ler_url, tempo: int
     cab = tw.cabecalhos_osajax(url)
     fixos = {x["url"] for x in links_no_trecho(aberta.texto, url)}
     for valor, nome in form.opcoes[grupo]:
-        if not nome or tw.norm(nome).startswith(("SELECION", "TODOS")) or nome == "-":
+        if not nome or tw.norm(nome).startswith(("SELECION", "TODOS")) or tw.norm(nome) in ("-", "GRUPO"):
             continue
         f = tw.Formulario(form.acao, form.metodo, campos=estado, tipos=form.tipos, opcoes=form.opcoes,
                           botoes=form.botoes, ajax=form.ajax)
@@ -333,7 +335,7 @@ def coletar_modulo(mod: dict, cfg: dict, indice: dict, *, pasta: Path = PASTA, l
     reg.update(nome=mod["nome"], url=urljoin(cfg["base"], mod["pagina"]))
     lidos = reg.setdefault("recortes", {})
     por_arquivo: dict[str, dict[str, list[dict]]] = {}
-    for rot, filtros in _a_ler(mod, recortes(mod, anos, hoje), lidos, hoje, completa, releitura):
+    for rot, filtros in _a_ler(mod, recortes(mod, mod.get("anos") or anos, hoje), lidos, hoje, completa, releitura):
         t0 = time.monotonic()
         quando = agora()
         try:
@@ -341,7 +343,8 @@ def coletar_modulo(mod: dict, cfg: dict, indice: dict, *, pasta: Path = PASTA, l
                 r = exportar(mod, filtros, base=cfg["base"], ler=ler)
             if not r.ok:
                 raise ValueError(r.erro or f"HTTP {r.http}")
-            colunas, linhas = ler_csv(r.conteudo, separador=mod.get("separador", ";"), cabecalho=mod.get("cabecalho"))
+            colunas, linhas = ler_csv(r.conteudo, separador=mod.get("separador", ";"), cabecalho=mod.get("cabecalho"),
+                                       com_html=bool(mod.get("com_html")))
             if not colunas:
                 raise ValueError("a exportação veio vazia, sem nem os títulos das colunas")
         except Exception as e:  # noqa: BLE001 (a falha fica descrita no índice; o que já estava gravado fica)

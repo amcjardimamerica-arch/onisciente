@@ -1652,7 +1652,7 @@
     return h;
   };
 
-  // --- Portal da Prefeitura (24/12/2026): as listas inteiras que o portal publica -------------------------
+  // --- Portais públicos (24/12/2026): as listas inteiras que o portal publica -------------------------
   T.portal = function () {
     var M = D.modulos || [], TL = D.telas || {}, AN = D.anos || [], PASSO = 50;
     function dt(x) { return x ? L.data(x) : ''; }
@@ -1661,9 +1661,9 @@
     var regs = M.reduce(function (s, m) { return s + (m.resumo ? 0 : total(m)); }, 0);
     var docs = (D.documentos || []).reduce(function (s, d) { return s + d.itens.length; }, 0);
     var telas = Object.keys(TL).filter(function (k) { return k !== 'documentos'; });
-    var h = painel('resumo', 'O que a Prefeitura publica, inteiro e pesquisável', 'As listas do portal da transparência de ' + AN[0] + ' a ' + AN[AN.length - 1] + ', com todas as colunas da fonte. A despesa e a folha têm tela própria.',
+    var h = painel('resumo', 'O que os portais publicam, inteiro e pesquisável', 'As listas do portal da transparência de Goiânia de ' + AN[0] + ' a ' + AN[AN.length - 1] + ', com todas as colunas da fonte. A despesa e a folha têm tela própria.',
       '<div class="kpis">' + kpi('Registros trazidos', L.int(regs), 'em ' + M.filter(total).length + ' listas') + kpi('Documentos localizados', L.int(docs), 'com o endereço de cada um') +
-      kpi('Listas lidas na tela', L.int(telas.length), 'o endereço recusa o robô') + kpi('Pontos a conferir', L.int((D.alertas || []).reduce(function (s, a) { return s + a.n; }, 0)), 'ditos pelo próprio portal') + '</div>',
+      kpi('Listas lidas na tela', L.int(telas.length), 'só abrem no navegador') + kpi('Pontos a conferir', L.int((D.alertas || []).reduce(function (s, a) { return s + a.n; }, 0)), 'tirados das próprias listas') + '</div>',
       { eyebrow: 'Consulta' });
 
     // 1. As listas, com a contagem e a soma de cada ano.
@@ -1689,7 +1689,7 @@
       '<p class="em-pe"><button type="button" class="bt" id="pt-carrega">Carregar</button> <button type="button" class="bt" id="pt-mais" hidden>Mostrar mais ' + PASSO + '</button> <button type="button" class="bt" id="pt-csv" hidden>Baixar esta seleção (planilha CSV)</button></p>', { lamina: false });
 
     // 3. O que o próprio portal diz e pede conferência.
-    h += painel('alertas', 'Pontos a conferir', 'Saem das próprias listas do portal. São indícios a conferir, não acusação.',
+    h += painel('alertas', 'Pontos a conferir', 'Saem das próprias listas publicadas. São indícios a conferir, não acusação.',
       (D.alertas || []).length ? '<ul class="em-als">' + D.alertas.map(function (a) {
         return '<li><b class="mono">' + L.int(a.n) + '</b><div>' + selo('alerta', a.t) + ' ' + origem(a.f, 'ver a fonte') + '<p class="sub">' + esc(a.d) + '</p>' +
           (a.l.length ? '<details><summary>Ver ' + (a.l.length > 1 ? 'as ' + a.l.length + ' linhas' : 'a linha') + '</summary><ul class="em-emp">' + a.l.map(function (l) { return '<li><b>' + esc(l[0]) + '</b><br><span class="nota">' + esc(l.slice(1).join(' · ')) + '</span></li>'; }).join('') + '</ul></details>' : '') + '</div></li>';
@@ -1702,11 +1702,22 @@
       }).join('') + '</tbody></table></div>';
     }
     var sal = TL.padrao_remuneratorio;
-    h += painel('tela', 'O que só abre no navegador', 'O endereço goiania.nucleogov.com.br recusa o robô. Estas listas foram copiadas da tela, conferidas linha a linha, e valem na data da leitura.',
-      ['obras', 'obras_paralisadas', 'convenios_recebidos', 'renuncia_receita'].filter(function (k) { return TL[k]; }).map(function (k) {
+    function notaAtricon(a) {
+      if (!a) return '';
+      return '<details><summary><b>' + esc(a.titulo) + '</b> · ' + a.entidades.length + ' órgãos</summary><p class="nota">' + selo('azul', 'leitura de tela') + ' em ' + dt(a.lida_em_utc) + ' · ' + origem(a.fonte, 'ver a fonte') + '. A nota é de uma associação privada; não é prova sozinha.</p>' +
+        a.entidades.map(function (e) {
+          var ruins = e.criterios.filter(function (c) { return c.tem_item_nao_atendido; });
+          return '<h4>' + esc(e.orgao) + ' · ' + esc(e.indice) + ', selo ' + esc(e.nivel) + '</h4>' +
+            '<p class="nota">' + e.notas_por_ciclo.map(function (n) { return n.ciclo + ': ' + esc(n.nota_final) + ' (' + esc(n.nivel) + ')'; }).join(' · ') + '</p><ul class="em-emp">' +
+            ruins.map(function (c) { return '<li>' + selo('alerta', 'critério ' + c.numero) + ' ' + esc(c.pergunta) + '<br><span class="nota">Não atende: ' + esc(Object.keys(c.itens).filter(function (k) { return c.itens[k] === 'não atende'; }).join(', ')) + ' · ' + esc(c.exigibilidade) + '</span></li>'; }).join('') + '</ul>' +
+            (e.criterios.length > 20 ? '<details><summary>Os ' + e.criterios.length + ' critérios</summary><ul class="em-emp">' + e.criterios.map(function (c) { return '<li>' + esc(c.numero) + ' · ' + esc(c.pergunta) + ' <span class="nota">' + esc(Object.keys(c.itens).filter(function (k) { return c.itens[k] !== 'não se aplica'; }).map(function (k) { return k + ': ' + c.itens[k]; }).join(', ')) + '</span></li>'; }).join('') + '</ul></details>' : '');
+        }).join('') + '</details>';
+    }
+    h += painel('tela', 'O que só abre no navegador', 'O endereço goiania.nucleogov.com.br, da Prefeitura, e o acessoainformacao.tcmgo.tc.br, do TCM-GO, recusam o robô. Estas listas foram copiadas da tela, conferidas linha a linha, e valem na data da leitura.',
+      ['obras', 'obras_paralisadas', 'convenios_recebidos', 'renuncia_receita', 'tcmgo_contas_irregulares'].filter(function (k) { return TL[k]; }).map(function (k) {
         var t = TL[k];
-        return '<details><summary><b>' + esc(t.titulo) + '</b> · ' + t.linhas.filter(function (l) { return l.length > 1; }).length + ' linhas</summary><p class="nota">' + selo('azul', 'leitura de tela') + ' em ' + dt(t.lida_em_utc) + ', página atualizada em ' + esc(t.atualizado_em_na_pagina || 'data não informada') + ' · ' + origem(t.fonte, 'ver a fonte') + '</p>' + tabelaTela(t) + '</details>';
-      }).join('') +
+        return '<details><summary><b>' + esc(t.titulo) + '</b> · ' + t.linhas.filter(function (l) { return l.length > 1; }).length + ' linhas</summary><p class="nota">' + selo('azul', 'leitura de tela') + ' em ' + dt(t.lida_em_utc) + ', página atualizada em ' + esc(t.atualizado_em_na_pagina || 'data não informada') + ' · ' + origem(t.fonte, 'ver a fonte') + '</p>' + (t.observacao ? '<p class="nota">' + esc(t.observacao) + '</p>' : '') + tabelaTela(t) + '</details>';
+      }).join('') + notaAtricon(TL.atricon_pntp2026) +
       (sal ? '<details><summary><b>Tabelas de vencimento de cada carreira</b> · ' + sal.tabelas.length + ' tabelas</summary><p class="nota">' + selo('azul', 'leitura de tela') + ' em ' + dt(sal.lida_em_utc) + ' · ' + origem(sal.fonte, 'ver a fonte') + ' · <a href="' + esc(sal.documento) + '" target="_blank" rel="noopener">abrir o documento da Prefeitura</a>. Todas trazem os valores de setembro de 2025; a Prefeitura não publica as tabelas de antes e depois de cada revisão.</p>' +
         sal.tabelas.map(function (t) { return '<details><summary>' + esc(t.cargo_ou_carreira) + (t.lei ? ' · ' + esc(t.lei) : '') + (t.jornada ? ' · ' + esc(t.jornada) : '') + '</summary>' + tabelaTela(t) + '</details>'; }).join('') + '</details>' : ''));
 
