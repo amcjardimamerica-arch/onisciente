@@ -1,0 +1,19 @@
+name: Sonda dos portais (temporária)
+on: {push: {branches: [claude/portais-sondagem], paths: ['sonda/*.py','.github/workflows/sonda-portais.yml']}}
+permissions: {contents: write}
+concurrency: {group: sonda-portais, cancel-in-progress: false}
+jobs:
+  sondar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "onisciente\nsonda\nconfig\nalvos", sparse-checkout-cone-mode: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --quiet PyYAML openpyxl pypdf certifi
+      - run: PYTHONPATH=. python "sonda/$(cat sonda/qual.txt)" || true
+      - run: |
+          git config user.name "vigilancia-bot"; git config user.email "bot@users.noreply.github.com"
+          git add sonda/saida; git diff --staged --quiet && exit 0
+          git commit -qm "Sonda: resposta"; git pull -q --rebase origin claude/portais-sondagem; git push -q origin HEAD:claude/portais-sondagem
