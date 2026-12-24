@@ -70,7 +70,7 @@
    "falhas": 0,
    "tentativas": 7,
    "http_429": 0,
-   "segundos": 58.1,
+   "segundos": 56.2,
    "erros": {}
   },
   {
@@ -92,7 +92,7 @@
    "falhas": 1,
    "tentativas": 3,
    "http_429": 0,
-   "segundos": 130.9,
+   "segundos": 130.6,
    "erros": {
     "planilha do ano não publicada na página do FNAS": 1
    }
@@ -127,7 +127,7 @@
    "falhas": 1,
    "tentativas": 1722,
    "http_429": 0,
-   "segundos": 6218.0,
+   "segundos": 6176.3,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 1
    }
@@ -140,7 +140,7 @@
    "falhas": 8,
    "tentativas": 30,
    "http_429": 0,
-   "segundos": 277.8,
+   "segundos": 334.7,
    "erros": {
     "TimeoutError: The read operation timed out": 2,
     "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)": 2,
@@ -165,12 +165,12 @@
   {
    "motor": "indicadores",
    "nome": "indicadores",
-   "chamadas": 9,
-   "ok": 7,
+   "chamadas": 11,
+   "ok": 9,
    "falhas": 2,
-   "tentativas": 10,
+   "tentativas": 12,
    "http_429": 0,
-   "segundos": 173.7,
+   "segundos": 177.9,
    "erros": {
     "HTTP 404: <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r \r <html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"pt-br\" lang=\"pt-br\"><h": 2
    }
@@ -183,7 +183,7 @@
    "falhas": 0,
    "tentativas": 2,
    "http_429": 0,
-   "segundos": 2.4,
+   "segundos": 6.6,
    "erros": {}
   },
   {
@@ -194,7 +194,7 @@
    "falhas": 0,
    "tentativas": 35,
    "http_429": 0,
-   "segundos": 59.1,
+   "segundos": 58.5,
    "erros": {}
   },
   {
@@ -282,7 +282,7 @@
    "falhas": 0,
    "tentativas": 29,
    "http_429": 0,
-   "segundos": 26.2,
+   "segundos": 23.4,
    "erros": {}
   },
   {
@@ -293,7 +293,7 @@
    "falhas": 2,
    "tentativas": 2,
    "http_429": 0,
-   "segundos": 1.1,
+   "segundos": 0.9,
    "erros": {
     "HTTP 404: <!DOCTYPE html> <html> <head>     <title>Azure Container App - Unavailable</title>     <style type=\"text/css\">         html {             height: 100%;             width: 100%;         }          #fea": 2
    }
@@ -341,7 +341,7 @@
    "falhas": 0,
    "tentativas": 17,
    "http_429": 0,
-   "segundos": 35.5,
+   "segundos": 34.2,
    "erros": {}
   },
   {
@@ -352,7 +352,7 @@
    "falhas": 0,
    "tentativas": 18,
    "http_429": 0,
-   "segundos": 28.4,
+   "segundos": 25.9,
    "erros": {}
   },
   {
@@ -388,7 +388,7 @@
    "falhas": 0,
    "tentativas": 2,
    "http_429": 0,
-   "segundos": 15.1,
+   "segundos": 38.2,
    "erros": {}
   },
   {
