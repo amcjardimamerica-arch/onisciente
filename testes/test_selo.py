@@ -423,3 +423,43 @@ def test_captura_real_do_portal_cobre_todos_os_criterios_do_executivo(matriz):
     for reg in cap.criterios.values():
         assert reg.get("url", "").startswith(("https://", "http://")) or not reg["encontrado"], reg
         assert isinstance(reg.get("encontrado"), bool) and reg.get("obs"), reg
+
+
+# --- Coerência do pago do portal com a MSC (requisito 193) ---------------------------------------
+
+def _banco_do_pago(caminho: Path, portal: list[tuple], msc: list[tuple]) -> sqlite3.Connection:
+    con = sqlite3.connect(caminho)
+    con.execute("create table despesa_eventos (tipo, empenho, data, elemento, valor)")
+    con.execute("create table msc_itens (mes, conta_contabil, poder_orgao, natureza_despesa, natureza_conta, valor)")
+    con.executemany("insert into despesa_eventos values ('pagamento', 'e', ?, ?, ?)", portal)
+    con.executemany("insert into msc_itens values (?, ?, ?, ?, 'C', ?)", msc)
+    con.commit()
+    return con
+
+
+def test_coerencia_separa_data_legislativo_e_pagamento_ausente_antes_de_julgar(tmp_path):
+    from onisciente.selo import coerencia
+    msc = [("2025-01", "622130400", "10131", "33903900", 1000.0), ("2025-02", "622130400", "10131", "33903900", 1000.0),
+           ("2025-01", "622130400", "20231", "31901100", 500.0),       # Legislativo: fora do portal da Prefeitura
+           ("2025-02", "631400000", "10131", "44905100", 200.0),       # resto a pagar pago entra no pago
+           ("2025-01", "622130400", "10131", "33913900", 999.0)]       # intraorçamentária fica fora
+    # o portal paga 300 de janeiro só em fevereiro: diferença de data, não pagamento ausente
+    portal = [("2025-01-20", "33903900", 700.0), ("2025-02-03", "33903900", 1300.0), ("2025-02-10", "44905100", 200.0)]
+    con = _banco_do_pago(tmp_path / "a.db", portal, msc)
+    m = coerencia.medir(con)
+    a = m["acumulado"]
+    assert m["coerente"] and a["diferenca"] == 0.0 and a["msc"] == 2200.0 and a["portal"] == 2200.0
+    assert a["diferenca_de_data"] == 300.0 and a["fora_do_portal_legislativo"] == 500.0
+    assert m["anos"]["2025"]["mes_mais_abaixo"][0] == "2025-01"
+    p = [x for x in provas_mod.do_banco(con) if x.criterio == "O.4"]
+    assert len(p) == 1 and p[0].valor is True and p[0].leituras == "restritiva"
+    assert "sem pagamento ausente" in p[0].descricao and "Legislativo" in p[0].descricao
+    con.close()
+    # pagamento que a MSC registra e o portal nunca publica: fora da tolerância, com a natureza apontada
+    con = _banco_do_pago(tmp_path / "b.db", portal, msc + [("2025-02", "622130400", "10132", "31909400", 100.0)])
+    m = coerencia.medir(con)
+    assert not m["coerente"] and m["anos_fora_da_tolerancia"] == ["2025"]
+    assert m["acumulado"]["naturezas"] == [] and m["acumulado"]["diferenca"] == -100.0
+    p = [x for x in provas_mod.do_banco(con) if x.criterio == "O.4"][0]
+    assert p.valor is False and p.valor_em_jogo == 100.0 and "fora da tolerância" in p.descricao
+    con.close()

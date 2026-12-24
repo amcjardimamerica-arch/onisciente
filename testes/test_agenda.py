@@ -592,3 +592,42 @@ def test_rodada_da_janela_leva_o_banco_principal_pedido(tmp_path, monkeypatch):
     except RuntimeError:
         pass
     assert visto["banco_principal"] == principal
+
+
+def test_fila_com_pendencia_dois_dias_sem_avanco_vira_ficha_e_aparece_na_agenda(tmp_path):
+    """As ordens ficaram em 461 de 10/12 a 24/12/2026 com a rodada verde: o avanço de cada fila é registrado a
+    cada rodada, e a fila com pendência que passa dois dias sem avançar vira ficha de falha do sistema."""
+    from datetime import date as _date
+    from onisciente import progresso
+    estado = tmp_path / "coleta.json"
+    estado.write_text(json.dumps({"fontes": {"x": {"ultimo_sucesso": "2026-12-20T00:00:00+00:00"}}}), encoding="utf-8")
+    b = historico.Banco(tmp_path / "h.db")
+    b.con.execute("create table if not exists cnpj_empresas (cnpj text primary key)")
+    b.con.commit()
+    b.con.close()
+    medidas = iter([{"cadastro_cnpj": {"pendentes": 5, "feitos": 10}},
+                    {"cadastro_cnpj": {"pendentes": 5, "feitos": 10}},
+                    {"cadastro_cnpj": {"pendentes": 5, "feitos": 10}},
+                    {"cadastro_cnpj": {"pendentes": 3, "feitos": 12}}])
+    original = progresso.medir
+    progresso.medir = lambda con: next(medidas)
+    try:
+        progresso.registrar(tmp_path / "h.db", _date(2026, 12, 20), caminho=estado)
+        progresso.registrar(tmp_path / "h.db", _date(2026, 12, 21), caminho=estado)
+        e = json.loads(estado.read_text(encoding="utf-8"))
+        assert e["fontes"]["x"]["ultimo_sucesso"]          # o estado das fontes fica como estava
+        assert progresso.paradas(e, _date(2026, 12, 21)) == []          # um dia só: ainda não acusa
+        progresso.registrar(tmp_path / "h.db", _date(2026, 12, 22), caminho=estado)
+        e = json.loads(estado.read_text(encoding="utf-8"))
+        [p] = progresso.paradas(e, _date(2026, 12, 22))
+        assert p["fila"] == "cadastro_cnpj" and p["dias"] == 2 and p["feitos"] == 10 and p["pendentes"] == 5
+        [f] = progresso.fichas(e, _date(2026, 12, 22))
+        assert f.codigo == "SIS-PROGRESSO-CADASTRO_CNPJ" and f.gravidade.value == "alta"
+        assert "parada há 2 dias" in agenda.pagina({"rodadas": {}}, _date(2026, 12, 22), e)
+        # o retrato do mesmo dia é trocado, e a fila que voltou a andar sai do alarme
+        progresso.registrar(tmp_path / "h.db", _date(2026, 12, 22), caminho=estado)
+        e = json.loads(estado.read_text(encoding="utf-8"))
+        assert [x["dia"] for x in e["progresso"]["cadastro_cnpj"]] == ["2026-12-20", "2026-12-21", "2026-12-22"]
+        assert progresso.paradas(e, _date(2026, 12, 22)) == [] and progresso.fichas(e, _date(2026, 12, 22)) == []
+    finally:
+        progresso.medir = original

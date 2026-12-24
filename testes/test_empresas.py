@@ -213,6 +213,32 @@ def test_motor_cnpj_sem_a_base_usa_a_api_e_a_reserva(tmp_path):
     assert b.consultar("SELECT count(*) FROM coletas WHERE motor = 'cnpj' AND ok = 0")[0][0] >= 1
 
 
+
+def test_motor_cnpj_na_janela_le_a_lista_e_o_que_ja_tem_cadastro_do_banco_principal(tmp_path):
+    """Na janela da agenda o banco do motor nasce vazio: a lista de CNPJs e o que já tem cadastro vêm do
+    principal (de 28/11 a 24/12/2026 o motor leu zero CNPJ todo dia)."""
+    (tmp_path / "p").mkdir()
+    (tmp_path / "j").mkdir()
+    principal = _banco_com_contratos(tmp_path / "p", [A, I])
+    rf.preparar(principal.con)
+    rf.gravar(principal.con, rf.Cadastro(empresas={A: {"cnpj": A, "razao": "JA CADASTRADA", "fonte": rf.FONTE_BASE,
+                                                        "data_base": "2026-11", "consultado_em": "2026-11-28"}},
+                                         fonte=rf.FONTE_BASE, data_base="2026-11"))
+    principal.inserir("meta", {"chave": "cnpj_base_lida", "valor": "2026-11"})
+    principal.con.commit()
+    principal.con.close()
+    janela = historico.Banco(tmp_path / "j" / "janela.db")
+    rede = Rede()
+    ler = _leitor({"brasilapi.com.br/api/cnpj/v1/" + I: (200, (DADOS / "brasilapi_exemplo.json").read_bytes())})
+    ctx = historico.Contexto(janela, ["2026-12"], date(2026, 12, 24), ler_url=ler, dormir=lambda s: None, pausa=0,
+                             banco_principal=tmp_path / "p" / "h.db")
+    r = motor_cnpj.motor_cnpj(ctx, portas=[PORTA], listar_url=rede.listar, baixar_url=rede.baixar, pasta=tmp_path)
+    # a base de 2026-11 já foi lida no principal: nada baixado; só o CNPJ sem cadastro vai à API
+    assert r["cnpjs"] == 2 and rede.baixados == [] and r["da_api"] == 1
+    assert ler.chamadas == ["https://brasilapi.com.br/api/cnpj/v1/" + I]
+    assert janela.consultar("SELECT cnpj, fonte FROM cnpj_empresas") == [(I, rf.FONTE_BRASILAPI)]
+
+
 # --- Impedimentos ---------------------------------------------------------------------------------
 
 def _cepim_zip() -> bytes:
