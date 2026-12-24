@@ -176,6 +176,22 @@ pedidos:
     requisitos: [154, 227]
     origem: "Lista lida no Chrome em 06/12/2026 (dados/onisciente/capturas/tcm_contas_irregulares_2026-12-06.json)"
 
+  - id: procuracoes_das_contratadas
+    o_que_falta: >-
+      De cada contrato de 2024 a 2026 em que quem assina pela contratada não está no quadro de sócios da Receita e os
+      documentos publicados no PNCP não trazem o ato que lhe deu poderes: a cópia da procuração (ou do ato de
+      nomeação) e dos atos constitutivos que a contratada apresentou na habilitação e na assinatura, com o número do
+      contrato e o CNPJ da contratada; a lista dos contratos sai em relatorios/onisciente/oficios_procuracoes.txt
+    periodo: "2024 a 2026"
+    conferencia_impedida: >-
+      Confirmar de graça quem age pela contratada (decisão G-01 do titular: nenhuma consulta paga, sem certidão da
+      Junta nem cartório); sem a cópia, o assinante fora do quadro de sócios fica como indício a conferir
+    onde_deveria_estar: "PNCP, documentos de cada contrato, e o processo da contratação no órgão contratante"
+    fundamento: "Lei 14.133/2021, arts. 62, I, 66 e 89, § 1º; Lei 12.527/2011, arts. 7º, VI, 8º e 10; Lei municipal 9.262/2013"
+    orgao: "Prefeitura de Goiânia, órgãos contratantes"
+    requisitos: [276, 277, 315]
+    origem: "Conferência das procurações nos documentos dos contratos do PNCP (onisciente/conferencias/procuracoes.py)"
+
   - id: emendas_prestacao_de_contas
     o_que_falta: >-
       De cada emenda parlamentar impositiva municipal de 2026 com pagamento: o termo de fomento ou de colaboração, o

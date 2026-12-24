@@ -324,6 +324,7 @@ decisoes:
       - onisciente/conferencias/procuracoes.py (a providência é o pedido gratuito)
       - config/cpf_incompleto_da_fonte.yml (o CPF inteiro pelos documentos do PNCP)
       - config/requisitos_ampliacao.yml (requisitos 277 e 315 no alcance gratuito)
+      - config/dados_sem_publicacao.yml (o pedido gratuito das procurações, procuracoes_das_contratadas)
     travas:
       - testes/test_gratuidade.py
     travas_detalhe:
@@ -331,3 +332,4 @@ decisoes:
       - testes/test_gratuidade.py::test_nenhuma_consulta_paga_no_sistema
       - testes/test_gratuidade.py::test_tela_das_procuracoes_indica_so_fonte_gratuita
       - testes/test_gratuidade.py::test_requisitos_nao_pedem_consulta_paga
+      - testes/test_gratuidade.py::test_o_pedido_gratuito_das_procuracoes_esta_na_aba_dados_sem_publicacao

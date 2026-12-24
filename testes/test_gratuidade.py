@@ -64,3 +64,13 @@ def test_requisitos_nao_pedem_consulta_paga():
         assert "G-01" in r["evidencia"] and r["situacao"] == "cumprido", i
         assert not re.search(r"(?i)titular pode pedir|pedir a certid|pedida por pessoa|CENSEC|certid[ãa]o da JUCEG",
                              r["falta"] + r["requisito"]), i
+
+
+def test_o_pedido_gratuito_das_procuracoes_esta_na_aba_dados_sem_publicacao():
+    """A tela das procurações manda o titular à aba Dados sem Publicação para o pedido gratuito; o pedido tem de estar lá."""
+    from onisciente import sem_publicacao as S
+    from onisciente.telas import juceg as J
+    assert any("Dados sem Publicação" in f["traz"] for f in J.FONTES_GRATUITAS)
+    pedidos = S.montar()
+    p = next(x for x in pedidos if x.id == "procuracoes_das_contratadas")
+    assert "procuração" in p.ausencia.o_que_falta and 277 in p.requisitos
