@@ -62,8 +62,8 @@ PAGINAS = (
     # Pedido da titular de 03/12/2026: as etapas de cruzamento com o CPF das empresas e com a JUCEG, no fluxo.
     ("grupos", "Grupos e parentesco", "Cruzamento de dados",
      "Empresas ligadas entre si, quanto cada grupo recebeu, de quem, e os sobrenomes em comum a conferir"),
-    ("juceg", "JUCEG e procurações", "Cruzamento de dados",
-     "O que o CPF dos sócios já valida e o que só a Junta Comercial confirma, empresa por empresa"),
+    ("juceg", "Procurações e representantes", "Cruzamento de dados",
+     "O que o CPF dos sócios já valida e onde conferir cada empresa de graça"),
     # Pedido do titular de 24/12/2026: todas as emendas parlamentares do ano, da indicação a quem recebeu.
     ("emendas", "Emendas parlamentares", "Cruzamento de dados",
      "Quem indicou, quanto foi empenhado e pago, quem recebeu e como falar com a entidade"),

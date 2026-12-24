@@ -497,5 +497,7 @@ def test_propostas_de_requisitos_da_frente_q_tem_trava_que_existe():
     assert itens and not requisitos.problemas(itens, desde=270, contigua=False)
     for i in itens:
         assert i["situacao"] != "cumprido" or i.get("trava"), i["id"]          # cumprido só com trava
-    fora = [i for i in itens if i["situacao"] == "ausente"]
-    assert fora and all("Fora do alcance automático" in i["falta"] for i in fora)
+    # Decisão G-01 do titular (24/12/2026): nenhuma consulta paga. Antes esta trava exigia o 277 "ausente", fora do
+    # alcance automático, à espera da certidão paga da JUCEG; agora nenhuma proposta pode pedir consulta paga.
+    from testes.test_gratuidade import PAGAS
+    assert not any(PAGAS.search(str(i.get(k) or "")) for i in itens for k in ("requisito", "falta"))
