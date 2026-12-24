@@ -138,8 +138,8 @@ def _fundamentacoes(texto: str) -> dict:
     "➢ Classificação: ..." e "➢ Aplicável a: ...". O índice do começo da cartilha não tem essas marcas.
     """
     saida: dict = {}
-    for m in re.finditer(r"➢\s*Fundamenta[cç][aã]o:\s*(.+?)\s*➢\s*Classifica[cç][aã]o:\s*(.+?)\s*➢\s*Aplic[aá]vel a:\s*(.+?)"
-                         r"\s*➢", texto, flags=re.S):
+    for m in re.finditer(r"Fundamenta[cç][aã]o\s*:\s*(.+?)\s*➢?\s*Classifica[cç][aã]o\s*:\s*(.+?)\s*➢?\s*"
+                         r"Aplic[aá]ve(?:l|is) a\s*:\s*(.+?)\s*(?:➢|Ite)", texto, flags=re.S):
         antes = texto[max(0, m.start() - 1500): m.start()]
         ids = re.findall(r"(?m)^(\d{1,2}\.\d{1,2})\.?\s+\S", antes)
         if not ids:
@@ -174,6 +174,10 @@ def sondar(alvos: list[dict] | None = None) -> list[dict]:
                 item["paginas"] = len(paginas)
                 item["caracteres"] = len(texto)
                 item["fundamentacao"] = _fundamentacoes(texto)
+                corpo = texto[texto.find("[p53]"):] if "[p53]" in texto else texto
+                item["sem_fundamentacao"] = {
+                    i: [corpo[m.start(): m.start() + 1500] for m in re.finditer(rf"(?m)^{re.escape(i)}\.?\s", corpo)][:2]
+                    for i in ("11.10", "15.2", "16.3", "18.2") if i not in item["fundamentacao"]}
         elif alvo.get("arquivos"):
             item["arquivos"] = [_arquivo(u, alvo.get("membros"), alvo.get("completa", False)) for u in alvo["arquivos"]]
         else:
