@@ -100,15 +100,16 @@
   trava: testes/test_selo.py::test_oficios_pedem_os_papeis_ao_tribunal_e_a_publicacao_a_controladoria
 - id: 200
   bloco: Empresas contratadas
-  requisito: O cadastro e o QSA de cada CNPJ fornecedor vêm da base mensal oficial da Receita Federal, lida em fluxo e filtrada
-    pelos CNPJs do banco.
-  situacao: parcial
-  evidencia: onisciente/coletores/cnpj.py (linhas_do_zip, coletar_base) e motor_cnpj.motor_cnpj leem a pasta mensal mais nova,
-    um zip por vez, filtrando pelo CNPJ básico e apagando cada zip; testado com zips no layout oficial.
-  falta: 'Conferido em 23/12/2026: cnpj_empresas tem 1.353 empresas e cnpj_socios 2.420 sócios, todos pela via
-    secundária (BrasilAPI); a base mensal da Receita ainda não foi lida no banco real (a pasta compartilhada responde
-    404 e 401 ao robô). Em 24/12/2026 achou-se que, na rodada em janela da agenda, o motor via zero CNPJ desde 28/11:
-    corrigido (requisito 327), os 221 fornecedores sem cadastro entram pela via secundária na próxima rodada.'
+  requisito: O cadastro e o QSA de cada CNPJ fornecedor vêm da base mensal oficial da Receita Federal, lida em fluxo e
+    filtrada pelos CNPJs do banco.
+  situacao: cumprido
+  evidencia: onisciente/coletores/cnpj.py (linhas_do_zip, coletar_base) e motor_cnpj.motor_cnpj leem a pasta mensal mais
+    nova, um zip por vez, filtrando pelo CNPJ básico e apagando cada zip. Na rodada das filas de 24/12/2026 (a primeira
+    depois da correção do requisito 327) o motor leu os 37 zips da pasta 2026-12 do compartilhamento público da Receita,
+    que abre sem login; 1.584 das 1.586 empresas e 2.760 dos 2.761 sócios do banco vêm agora do arquivo mensal oficial
+    (data_base 2026-12), e a fila do cadastro zerou (233 fornecedores que faltavam). Os 2 que sobram pela BrasilAPI
+    não estão na pasta do mês. O motivo antigo (404 e 401 ao robô) era o endereço anterior e a rodada em banco vazio.
+  falta: ''
   trava: testes/test_empresas.py::test_base_mensal_filtra_em_fluxo_so_os_cnpjs_do_banco
 - id: 201
   bloco: Empresas contratadas
@@ -804,6 +805,19 @@
     amostras por rodada do popup sem ordem legível em relatorios/onisciente/amostras_popup."
   falta: ''
   trava: testes/test_agenda.py::test_filas_das_ordens_e_do_cnpj_rodam_a_cada_quatro_horas_ate_acabar
+- id: 331
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: O popup de pagamento é lido da página 1 mesmo quando o portal o abre no meio da lista, e só conta como
+    tentativa o popup lido desde a página 1.
+  situacao: cumprido
+  evidencia: 'Amostras da rodada das filas de 24/12/2026 (relatorios/onisciente/amostras_popup): os popups "sem ordem
+    legível" abriam em "751 to 4 of 4 records", sem linha nenhuma, porque o portal guarda na sessão a linha em que a
+    lista do popup anterior (a folha, de centenas de páginas) parou. Das 4.240 tentativas de 24/12, nenhuma tinha sido
+    lida da página 1. onisciente/coletores/goiania_transweb.py: ler_popup volta à página 1 pelo link do número 1 do
+    navegador (pagina_numero) e, sem ele, não conta o popup como lido; MOTIVO_DA_TENTATIVA marca as tentativas novas e
+    as antigas deixam de contar, com os empenhos de volta à frente da fila.'
+  falta: ''
+  trava: testes/test_ordens_pagina_um.py::test_popup_aberto_na_linha_751_e_relido_da_pagina_1
 - id: 332
   bloco: 'U: emendas parlamentares'
   requisito: Todas as emendas parlamentares do ano ligadas a Goiânia numa aba, com o parlamentar, a finalidade, o valor,
