@@ -121,6 +121,14 @@ jobs:
           # 14h23 perdeu o banco porque o rebase parou no conflito e as tentativas seguintes não podiam puxar).
           for n in 1 2 3; do
             if git pull --rebase -X theirs origin "$GITHUB_REF_NAME"; then
+              # O main mudou durante a rodada: as telas são refeitas com o código atual do main e o banco desta
+              # rodada, para não publicar páginas geradas com o código do começo da rodada (24/12/2026: a rodada das
+              # filas desfez a aba Emendas e outras páginas juntadas no meio dela).
+              if [ "$(git rev-list --count "$GITHUB_SHA"..HEAD)" -gt 1 ]; then
+                python -m onisciente telas
+                git add docs/onisciente
+                git diff --staged --quiet || git commit -q -m "Onisciente: telas refeitas com o main atual"
+              fi
               git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
             else
               git rebase --abort || true
