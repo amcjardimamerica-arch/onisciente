@@ -3,11 +3,15 @@
 - id: 184
   bloco: Selo de transparência (PNTP)
   requisito: Metodologia oficial do PNTP gravada e versionada, com fontes e data de leitura
-  situacao: parcial
-  evidencia: regras/pntp/matriz_2026.yml (pesos, itens, faixas, regra dos essenciais, 109 critérios) e matriz_2025.yml
-  falta: Planilha oficial com os itens aplicáveis e a fundamentação de cada critério; um obrigatório a mais na matriz comum
-    (54 contra 53)
-  trava: testes/test_selo.py::test_matriz_carrega_e_e_valida
+  situacao: cumprido
+  evidencia: regras/pntp/matriz_2026.yml (pesos, itens, faixas, regra dos essenciais, 109 critérios) e matriz_2025.yml.
+    Em 24/12/2026 a matriz foi acertada pela planilha oficial da Atricon (criterios_pntp_2026.zip, Dados abertos do
+    PNTP), que dá a matriz, a classificação e os itens que não se aplicam a cada critério, e pela cartilha oficial
+    (Cartilha-PNTP-2026.pdf), que dá a fundamentação de cada um; as duas lidas pela sondagem no GitHub
+    (onisciente/sondagem_arquivos.py). O obrigatório a mais era o 8.8, das estatais; a matriz comum fica com 7
+    essenciais, 53 obrigatórios e 12 recomendados, como a Tabela 1.
+  falta: ''
+  trava: testes/test_pntp_matriz_oficial.py::test_cada_criterio_tem_a_fundamentacao_e_os_itens_da_fonte_oficial
 - id: 185
   bloco: Selo de transparência (PNTP)
   requisito: Avaliador critério a critério com os cinco itens de verificação

@@ -7,7 +7,7 @@ ciclo: 2026
 programa: Programa Nacional de Transparência Pública (PNTP)
 coordenacao: Atricon, com o TCU e o TCE-MT; os Tribunais de Contas validam os seus jurisdicionados (Goiânia, TCM-GO)
 lida_em: '2026-11-27'
-completa: false
+completa: true
 fontes:
   - id: cartilha_2026
     titulo: Cartilha PNTP 2026, 4ª edição, versão de 08/04/2026 (Atricon)
@@ -122,8 +122,6 @@ totais_oficiais:
   executivo: {total: 23, essencial: 4, obrigatorio: 12, recomendado: 7}
   executivo_consorcios: {total: 1, essencial: 1, obrigatorio: 0, recomendado: 0}
 pendencias:
-  - A fundamentação oficial de 105 dos 109 critérios veio da cartilha (campo fundamentacao); a dos critérios 11.10,
-    15.2, 16.3 e 18.2 não saiu na extração do texto do PDF e fica só no base_legal do Onisciente.
   - O índice e o nível de Goiânia no Radar (painel 6) não abriram nesta leitura.
 # 24/12/2026: a planilha oficial resolveu as duas pendências antigas. O obrigatório a mais da matriz comum era o 8.8,
 # que a planilha põe na matriz das estatais (a comum fica com os 53 da Tabela 1 da cartilha); os itens aplicáveis de
@@ -353,7 +351,8 @@ criterios:
      fundamentacao: 'Art. 48, "caput", da LC nº 101/00.', onde: [e_portal, e_legislacao],
      termos: [[diretrizes orcamentarias, ldo]]}
   - {id: '11.10', dim: 11, classe: essencial, matriz: executivo, texto: Lei Orçamentária Anual (LOA) e anexos, itens: [D],
-     base_legal: 'LC 101/2000, arts. 5º e 48, caput; CF, art. 165, III', onde: [e_portal, e_legislacao],
+     base_legal: 'LC 101/2000, arts. 5º e 48, caput; CF, art. 165, III',
+     fundamentacao: 'Art. 48, "caput", da LC nº 101/00.', onde: [e_portal, e_legislacao],
      termos: [[orcamentaria anual, orcamento anual, loa]]}
   - {id: '11.11', dim: 11, classe: obrigatorio, matriz: consorcios, texto: Orçamento do consórcio público, itens: [D, A, S, G],
      base_legal: não se aplica à Prefeitura,
@@ -440,7 +439,8 @@ criterios:
      itens: [D], base_legal: 'Lei 13.709/2018, art. 41, § 1º',
      fundamentacao: 'Arts. 5º, inciso VIII e 23, inciso III, 41, § 1º da LGPD (Lei 13.709/ 2018) + Art. 3º, incisos XVII, da Lei 14.129/2021.', onde: [e_home, e_portal], termos: [[encarregado, dpo], [dados pessoais, protecao de dados]]}
   - {id: '15.2', dim: 15, classe: recomendado, matriz: comum, texto: Política de privacidade e proteção de dados, itens: [D],
-     base_legal: 'Lei 13.709/2018, art. 50', onde: [e_home, e_portal], termos: [[politica de privacidade]]}
+     base_legal: 'Lei 13.709/2018, art. 50',
+     fundamentacao: 'Art. 50, inciso I, da LGPD (Lei 13.709/ 2018); Art. 3º, incisos XVII, da Lei 14.129/2021.', onde: [e_home, e_portal], termos: [[politica de privacidade]]}
   - {id: '15.3', dim: 15, classe: obrigatorio, matriz: comum, texto: Serviços públicos pedidos e acessados por meio digital, itens: [D],
      base_legal: 'Lei 14.129/2021, arts. 3º e 14',
      fundamentacao: 'Arts. 3º, incisos II, III e X, e 14 da Lei 14.129/2021. e, para empresas estatais, art. 8º, inciso I do Decreto 7.724/2012', onde: [e_home], termos: [[servicos online, servicos digitais, carta de servicos, agendamento]]}
@@ -462,7 +462,8 @@ criterios:
      fundamentacao: 'Art. 37, caput, da CF, arts. 14, 48, §1º, II, IV e 48-A, inciso II, da LC nº 101/00 e art. 8º, II, do Decreto nº 10.540/20.', onde: [e_portal],
      termos: [[renuncia], [prevista, realizada, estimativa]]}
   - {id: '16.3', dim: 16, classe: recomendado, matriz: executivo, texto: Beneficiários das desonerações tributárias, itens: [D, A, S, G, F],
-     base_legal: 'LC 224/2025', onde: [e_portal], termos: [[beneficiari], [isencao, incentivo, renuncia]]}
+     base_legal: 'LC 224/2025',
+     fundamentacao: 'Art. 37, caput, da CF, Arts. 14, 48, §1º, II e 48-A, inciso II, da LC nº 101/00 e art. 8º, II, do Decreto nº 10.540/20.', onde: [e_portal], termos: [[beneficiari], [isencao, incentivo, renuncia]]}
   - {id: '16.4', dim: 16, classe: recomendado, matriz: executivo, texto: Projetos de incentivo à cultura e ao esporte, com valores,
      itens: [D, A, S, G, F], base_legal: boa prática sem exigência legal expressa,
      fundamentacao: 'Art. 37, caput, da CF, Arts. 14, 48, §1º, II e 48-A, inciso II, da LC nº 101/00 e art. 8º, II, do Decreto nº 10.540/20.', onde: [e_portal], termos: [[incentivo], [cultura, esporte]]}
@@ -480,7 +481,8 @@ criterios:
      itens: [D, A, S, F], base_legal: 'LC 141/2012, art. 31',
      fundamentacao: 'Art. 8º, § 1º, V e art. 9º, II, da Lei nº 12.527/2011 - LAI e art. 37, "caput", da CF (princípio da publicidade).', onde: [e_portal, e_saude], termos: [[plano municipal de saude, programacao anual de saude]]}
   - {id: '18.2', dim: 18, classe: obrigatorio, matriz: executivo, texto: Serviços de saúde com horários, profissionais, especialidades e local,
-     itens: [D, A, F], base_legal: 'Lei 12.527/2011, art. 8º, § 1º, V', onde: [e_saude], termos: [[unidade, ubs, cais], [horario, especialidade, profissiona]]}
+     itens: [D, A, F], base_legal: 'Lei 12.527/2011, art. 8º, § 1º, V',
+     fundamentacao: 'Art. 7º, VI, da Lei nº 8.080/1990.', onde: [e_saude], termos: [[unidade, ubs, cais], [horario, especialidade, profissiona]]}
   - {id: '18.3', dim: 18, classe: recomendado, matriz: executivo, texto: Lista de espera da regulação de consultas e exames,
      itens: [D], base_legal: boa prática sem exigência legal expressa,
      fundamentacao: 'Portaria nº 1.559, de 1º de agosto de 2008.', onde: [e_saude], termos: [[lista de espera, fila], [regulac, consulta, exame]]}
