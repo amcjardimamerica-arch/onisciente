@@ -19,7 +19,7 @@ from onisciente.coletores import base
 FLUXOS = RAIZ / ".github" / "workflows"
 BANCO_REAL = RAIZ / "dados" / "onisciente" / "historico.db"
 CADENCIA = {"diaria": "diario", "precos": "semanal", "mensal": "mensal", "leis": "semanal",
-            "serie": "mensal", "parecer": "semanal"}
+            "serie": "mensal", "parecer": "semanal", "filas": "diario"}
 # Comandos do Onisciente que nunca podem ter o erro engolido num fluxo.
 COMANDOS = re.compile(r"python\s+-m\s+onisciente(\.agenda\b|\s+(parecer|historico|coletar|diagnostico)\b)")
 ENGOLE = re.compile(r"\|\|\s*(true|echo|:|exit\s+0)\b")
@@ -631,3 +631,20 @@ def test_fila_com_pendencia_dois_dias_sem_avanco_vira_ficha_e_aparece_na_agenda(
         assert progresso.paradas(e, _date(2026, 12, 22)) == [] and progresso.fichas(e, _date(2026, 12, 22)) == []
     finally:
         progresso.medir = original
+
+
+def test_filas_das_ordens_e_do_cnpj_rodam_a_cada_quatro_horas_ate_acabar(tmp_path, monkeypatch):
+    """24/12/2026, pedido do titular ("Faça as coletas até finalizar"): a rodada das filas liga só os popups das
+    ordens e o cadastro de CNPJ, seis vezes por dia, e guarda amostras do popup sem ordem legível para conferir."""
+    from types import SimpleNamespace
+    from onisciente.coletores import goiania_transweb as G
+    r = agenda.RODADAS["filas"]
+    assert [g.motores for g in r.grupos] == [("ordens_goiania",), ("cnpj",)]
+    assert all(g.modo == "janela" for g in r.grupos)
+    crons = [c["cron"] for c in _fluxo(r.fluxo)["on"]["schedule"]]
+    assert crons and len(crons[0].split()[1].split(",")) == 6
+    monkeypatch.setenv("ONISCIENTE_AMOSTRAS", str(tmp_path / "amostras"))
+    n = 0
+    for i in range(5):
+        n = G._guardar_amostra(f"2026E{i}", SimpleNamespace(primeira=b"<html>sem ordem</html>"), n)
+    assert n == G.AMOSTRAS_POR_RODADA and len(list((tmp_path / "amostras").glob("*.html"))) == 3

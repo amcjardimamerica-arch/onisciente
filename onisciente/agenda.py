@@ -112,6 +112,13 @@ RODADAS: dict[str, Rodada] = {r.nome: r for r in (
         # O detalhe das compras do trecho novo fica com a rodada diária, que lê o banco inteiro.
         Grupo(("pncp",), janela=12, modo="continuar", reabrir=("meses",)),
     ), fluxo="onisciente-agenda-serie.yml"),
+    # 24/12/2026, pedido do titular ("Faça as coletas até finalizar"): as filas que dependem só de nós (as ordens de
+    # pagamento e o cadastro de CNPJ) rodam a cada quatro horas até acabar, no ritmo de sempre do portal (um popup
+    # por vez), e a fila parada vira ficha (onisciente/progresso.py).
+    Rodada("filas", "Filas das ordens de pagamento e do cadastro de CNPJ", "a cada 4 horas", 1, (
+        Grupo(("ordens_goiania",), janela=1),
+        Grupo(("cnpj",), janela=1),
+    ), fluxo="onisciente-agenda-filas.yml"),
     Rodada("parecer", "Parecer da última competência", "todo domingo e todo dia 5, 12h em Goiânia", 7,
            fluxo="onisciente-agenda-parecer.yml"),
 )}
