@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-23T18:34:39+00:00",
+ "rodada": "2026-12-24T02:05:31+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -78,12 +78,12 @@
   {
    "motor": "execucao_goiania",
    "nome": "Execução item a item no portal de Goiânia (TransWeb)",
-   "chamadas": 656,
-   "ok": 656,
+   "chamadas": 1889,
+   "ok": 1889,
    "falhas": 0,
-   "tentativas": 656,
+   "tentativas": 1889,
    "http_429": 0,
-   "segundos": 478.4,
+   "segundos": 749.1,
    "erros": {}
   },
   {
@@ -202,54 +202,51 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 3238,
-   "ok": 3146,
-   "falhas": 92,
-   "tentativas": 3361,
+   "chamadas": 3252,
+   "ok": 3252,
+   "falhas": 0,
+   "tentativas": 3450,
    "http_429": 0,
-   "segundos": 62245.0,
-   "erros": {
-    "não tentado: 6 falhas de rede seguidas nesta fonte": 86,
-    "URLError: timed out": 6
-   }
+   "segundos": 62334.1,
+   "erros": {}
   },
   {
    "motor": "pncp_arquivos",
    "nome": "Documentos dos contratos no PNCP (quem assina pela contratada)",
-   "chamadas": 4071,
-   "ok": 4071,
+   "chamadas": 4094,
+   "ok": 4094,
    "falhas": 0,
-   "tentativas": 4071,
+   "tentativas": 4094,
    "http_429": 0,
-   "segundos": 6559.2,
+   "segundos": 6581.1,
    "erros": {}
   },
   {
    "motor": "pncp_compras_arquivos",
    "nome": "Documentos das contratações no PNCP (edital, termo de referência, estudo técnico)",
-   "chamadas": 6926,
-   "ok": 6926,
+   "chamadas": 6951,
+   "ok": 6951,
    "falhas": 0,
-   "tentativas": 6926,
+   "tentativas": 6951,
    "http_429": 0,
-   "segundos": 7347.6,
+   "segundos": 7373.1,
    "erros": {}
   },
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 19514,
-   "ok": 19450,
+   "chamadas": 19640,
+   "ok": 19576,
    "falhas": 64,
-   "tentativas": 19637,
+   "tentativas": 19763,
    "http_429": 0,
-   "segundos": 94434.9,
+   "segundos": 98650.1,
    "erros": {
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-23T15:34:56.222254430-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-23T15:34:56.222196560-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-23T15:35:05.358060346-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-23T15:35:03.076184206-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-23T15:35:16.205410247-03:00\",\"status\":\"40": 1
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-23T23:30:31.073275168-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-23T23:30:30.368159884-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-23T23:30:35.851199225-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-23T23:30:35.000575573-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-23T23:30:41.189199430-03:00\",\"status\":\"40": 1
    }
   },
   {
@@ -260,7 +257,7 @@
    "falhas": 186,
    "tentativas": 40,
    "http_429": 0,
-   "segundos": 764.1,
+   "segundos": 807.8,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 174,
     "HTTP 503": 10,
@@ -311,7 +308,7 @@
    "falhas": 0,
    "tentativas": 72,
    "http_429": 0,
-   "segundos": 25.4,
+   "segundos": 25.5,
    "erros": {}
   },
   {
@@ -433,9 +430,9 @@
    26680069.8
   ],
   "repasses_fnas_arquivo": 0,
-  "contratacoes_pncp": 2792,
+  "contratacoes_pncp": 2802,
   "contratos_pncp": [
-   2288,
+   2308,
    62
   ],
   "fontes": [
@@ -778,13 +775,6 @@
    "proposta": "Ver a tabela coletas do banco para os endereços exatos."
   },
   {
-   "tipo": "falha",
-   "motor": "pncp",
-   "titulo": "Contratações (PNCP): 92 de 3238 chamadas falharam",
-   "detalhe": "Erro mais comum: não tentado: 6 falhas de rede seguidas nesta fonte (86 vezes).",
-   "proposta": "Ver a tabela coletas do banco para os endereços exatos."
-  },
-  {
    "tipo": "melhoria",
    "motor": "siconfi",
    "titulo": "O domínio educacao procura o anexo “RREO-Anexo 8”, que não veio do SICONFI",
@@ -834,13 +824,6 @@
    "proposta": "A coleta mensal confere de novo."
   },
   {
-   "tipo": "falha",
-   "motor": "pncp",
-   "titulo": "Contratos do PNCP não lidos por inteiro em 2 meses",
-   "detalhe": "Meses sem todos os órgãos lidos: 2026-11 a 2026-12. Órgãos sem nenhum mês lido: 0 de 32.",
-   "proposta": "A API do PNCP leva cerca de 20 segundos por chamada: rodar de novo só o motor pncp, que continua dos órgãos já conhecidos."
-  },
-  {
    "tipo": "lacuna",
    "motor": "pncp",
    "titulo": "Nenhum contrato do Município no PNCP em 3 meses",
@@ -857,8 +840,8 @@
   {
    "tipo": "melhoria",
    "motor": "pareceres",
-   "titulo": "Não há verificação mensal em 25 dos 36 meses",
-   "detalhe": "Meses sem verificação do Cadê o Queijo: 2024-01 a 2025-12, 2026-12.",
+   "titulo": "Não há verificação mensal em 1 dos 36 meses",
+   "detalhe": "Meses sem verificação do Cadê o Queijo: 2026-12.",
    "proposta": "Com o banco histórico, refazer as verificações retroativas desses meses (o motor antigo só roda o exercício corrente)."
   },
   {

@@ -3,15 +3,15 @@
  "situacao": "dado",
  "motivo": "",
  "cobertura": {
-  "contratos": 2273,
-  "listados": 2273,
-  "documentos_lidos": 758,
+  "contratos": 2293,
+  "listados": 2293,
+  "documentos_lidos": 759,
   "assinantes_sem_lado": 20,
-  "contratos_com_representante": 338,
-  "sem_documento_lido": 675,
-  "falhas_de_leitura": 115
+  "contratos_com_representante": 339,
+  "sem_documento_lido": 693,
+  "falhas_de_leitura": 116
  },
- "falhas": 115,
+ "falhas": 116,
  "titulos": {
   "assinante_fora_do_qsa": "Representante da contratada fora do quadro de sócios e administradores",
   "cita_procuracao": "Contrato cita procuração ou procurador da contratada",
