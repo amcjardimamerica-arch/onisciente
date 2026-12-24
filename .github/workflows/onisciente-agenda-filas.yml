@@ -14,7 +14,7 @@ concurrency: {group: onisciente-banco, cancel-in-progress: false}
 jobs:
   agenda:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300   # ordens (100 min) e cnpj (até 150 min) em sequência, mais as telas e o envio
     steps:
       # O banco é estado: um pedido que esperou na fila deve partir da ponta do branch,
       # não do commit da hora do pedido (senão a gravação final conflita com a rodada anterior).
