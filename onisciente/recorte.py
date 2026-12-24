@@ -97,6 +97,7 @@ REGRAS: tuple[Regra, ...] = (
     Regra("repasse_dia_fns_dias", "data < {dia}", "dia lido do repasse diário do FNS anterior ao escopo"),
     Regra("despesa_eventos", "data < {dia}", "empenho, liquidação ou pagamento de Goiânia anterior ao escopo"),
     Regra("despesa_consultas", "dia < {dia}", "consulta ao portal da despesa de dia anterior"),
+    Regra("ordens_tentativas", "dia < {dia}", "tentativa de leitura do popup de pagamento de dia anterior"),
     Regra("pncp_amparos", "compra_id IN (SELECT pncp_id FROM contratacoes_pncp WHERE mes < {mes})",
           "amparo legal de compra publicada no PNCP antes do escopo"),
     Regra("pncp_itens", "compra_id IN (SELECT pncp_id FROM contratacoes_pncp WHERE mes < {mes})",

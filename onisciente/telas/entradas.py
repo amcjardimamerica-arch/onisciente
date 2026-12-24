@@ -451,6 +451,8 @@ def escrever(banco: Path, destino: Path = ENTRADAS, *, hoje: date | None = None,
     for nome, dados in conteudo.items():
         dados = {"gerado_em": hoje.isoformat(), **dados}
         arq = destino / f"{nome}.json"
-        arq.write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        # Sem recuo: a entrada da execução passou de 95 MB em 24/12/2026 com o recuo de um espaço por nível, e o GitHub
+        # recusa arquivo acima de 100 MB (a rodada inteira se perderia). O conteúdo é o mesmo; só o espaço sai.
+        arq.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         out[nome] = arq
     return out

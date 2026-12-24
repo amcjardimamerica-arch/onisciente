@@ -2104,7 +2104,8 @@ def motor_ordens(ctx, portal: Portal, *, consultas: Iterable[str] | None = None,
                 if not popup.eventos:
                     falhas += 1
                     notas.append(f"{d['empenho']}: {popup.erro or 'popup sem ordem de pagamento legível'}")
-                    _tentativa(con, c.id, d["empenho"], ctx.hoje, popup.erro or "sem ordem legível")
+                    if getattr(popup, "paginas", 0):     # página lida sem ordem: vai para o fim; falha de rede, não
+                        _tentativa(con, c.id, d["empenho"], ctx.hoje, popup.erro or "sem ordem legível")
                     continue
                 if popup.completo:
                     gravar_lista(con, popup.eventos, alvo)
