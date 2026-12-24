@@ -294,6 +294,9 @@ def test_o_painel_que_nomeia_o_proprio_municipio_nao_diverge_do_fundo():
     ("ASSOCIAÇÃO COMUNIDADE BATISTA - ACB", "Emenda para o GRUPO FUTURO - GESTÃO DE SAÚDE", "", "entidade"),
     ("INCESC - INSTITUTO CIDADÃO DE EDUCAÇÃO, SAÚDE, CULTURA, ESPORTE E LAZER,", "ações de saúde pelo Instituto Base", "", "entidade"),
     ("INSTITUTO LE CHAIM", "Emenda para a Unidade Básica de Saúde - UBS no Parque Atheneu", "", "orgao"),
+    # Um sobrenome ou a universidade em comum não faz de duas entidades a mesma
+    ("CENTRO EDUCACIONAL INFANTIL MARIA SABINO OLIVEIRA", "reforma do Lar Espírita Canuto de Oliveira", "", "entidade"),
+    ("FUNDAÇÃO DE APOIO À PESQUISA DA UFG - FUNAPE", "custeio e apoio ao projeto, Fundação Rádio e Televisão Educativa RTVE - UFG", "", "entidade"),
     # A mesma entidade, escrita de outro jeito
     ("ASSOCIAÇÃO SÓCIO CULTURAL E DESPORTIVA", "através da ASSOCIAÇÃO SOCIOCULTURAL E DESPORTIV DE GOIÁS", "", ""),
     ("FEDERAÇÃO DE KARATÊ GOIANA", "promovido pela FEDERAÇÃO DE KARTÊ GOIANA", "", ""),
