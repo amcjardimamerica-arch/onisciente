@@ -476,3 +476,10 @@ def test_coerencia_separa_data_legislativo_e_pagamento_ausente_antes_de_julgar(t
     m = coerencia.medir(con)
     assert m["acumulado"]["proporcao"] is None and not m["coerente"]
     con.close()
+    # um mês inteiro só no portal (a MSC não entregou) também fica na conta e impede a prova positiva
+    con = _banco_do_pago(tmp_path / "e.db", portal + [("2025-03-05", "33903900", 100000.0), ("2025-04-02", "33903900", 50.0)],
+                         msc + [("2025-04", "622130400", "10131", "33903900", 50.0)])
+    m = coerencia.medir(con)
+    assert m["meses_sem_msc"] == ["2025-03"] and not m["coerente"] and m["acumulado"]["diferenca"] == 100000.0
+    assert "a MSC não entregou: 2025-03" in coerencia.descrever(m)
+    con.close()
