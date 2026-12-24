@@ -69,8 +69,14 @@
 - id: 193
   bloco: Selo de transparência (PNTP)
   requisito: Verificadores sobre as páginas reais do portal e coerência de valores com a MSC
-  situacao: parcial
-  evidencia: onisciente/selo/coleta.py e chaves e_* da sondagem; verificadores testados sobre páginas guardadas
+  situacao: cumprido
+  evidencia: "onisciente/selo/coleta.py e chaves e_* da sondagem; verificadores testados sobre páginas guardadas; as 78
+    páginas reais lidas em 08/12/2026 (relatorios/onisciente/selo/auditoria.json). Coerência com a MSC em
+    onisciente/selo/coerencia.py (prova do O.4 na leitura restritiva), que separa antes de julgar: o Legislativo, fora
+    do portal da Prefeitura (R$ 709,4 mi de 2024-01 a 2026-11); a diferença de data, pagamento que só muda de mês
+    (R$ 819,3 mi); e o que sobra como pagamento ausente ou a mais. Medida em 24/12/2026: o pago do Executivo no portal
+    fica +0,01% sobre a MSC no acumulado (2024 -0,66%, 2025 -0,01%, 2026 +0,69%), dentro da tolerância de 1%; segunda
+    trava em testes/test_selo.py::test_coerencia_separa_data_legislativo_e_pagamento_ausente_antes_de_julgar"
   falta: "As páginas reais do portal foram lidas em 08/12/2026 (78 páginas, relatorios/onisciente/selo/auditoria.json). Falta a coerência com a MSC: medida em 23/12/2026, o pago do portal (sem intraorçamentária) fica 3,08% abaixo do pago da MSC com os restos a pagar em 2024, 2,88% em 2025 e 1,95% em 2026, e mês a mês diverge até 11,4% (abr/2024); falta separar o que é diferença de data do que é pagamento ausente antes de o verificador julgar."
   trava: testes/test_selo.py::test_link_presente_e_vazio_nao_vale_na_restritiva
 - id: 194
@@ -96,7 +102,9 @@
   evidencia: onisciente/coletores/cnpj.py (linhas_do_zip, coletar_base) e motor_cnpj.motor_cnpj leem a pasta mensal mais nova,
     um zip por vez, filtrando pelo CNPJ básico e apagando cada zip; testado com zips no layout oficial.
   falta: 'Conferido em 23/12/2026: cnpj_empresas tem 1.353 empresas e cnpj_socios 2.420 sócios, todos pela via
-    secundária (BrasilAPI); a base mensal da Receita ainda não foi lida no banco real.'
+    secundária (BrasilAPI); a base mensal da Receita ainda não foi lida no banco real (a pasta compartilhada responde
+    404 e 401 ao robô). Em 24/12/2026 achou-se que, na rodada em janela da agenda, o motor via zero CNPJ desde 28/11:
+    corrigido (requisito 327), os 221 fornecedores sem cadastro entram pela via secundária na próxima rodada.'
   trava: testes/test_empresas.py::test_base_mensal_filtra_em_fluxo_so_os_cnpjs_do_banco
 - id: 201
   bloco: Empresas contratadas
@@ -745,3 +753,27 @@
     o banco ficou em 461 ordens de 10/12 a 23/12/2026 com 300 popups lidos por dia.
   falta: ''
   trava: testes/test_execucao.py::test_fila_das_ordens_na_janela_vem_do_banco_principal
+- id: 327
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: Os motores que rodam no banco temporário da janela e decidem o que ler pelo que o banco já tem leem esse
+    estado do banco principal; revisão de todos os grupos em janela da agenda.
+  situacao: cumprido
+  evidencia: "Revisão de 24/12/2026 dos 15 grupos em janela: o cadastro de CNPJ (motor_cnpj) tirava a lista de CNPJs
+    do banco vazio da janela e não fazia nada (meta cnpj_base com cnpjs 0 todo dia desde 28/11/2026; 221 fornecedores
+    sem cadastro). Agora a lista, a base mensal já lida e o que já tem cadastro vêm do principal
+    (onisciente/coletores/motor_cnpj.py, _principal). Os outros não têm esse defeito: folha (relê os 3 meses da
+    janela, que estão completos), repasse do dia do FNS (do mais novo para trás, sem perda), Diário Oficial, SICONFI,
+    MSC, sanções, normas, TCU e TCM releem o período inteiro da janela."
+  falta: ''
+  trava: testes/test_empresas.py::test_motor_cnpj_na_janela_le_a_lista_e_o_que_ja_tem_cadastro_do_banco_principal
+- id: 328
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: Cada fila dos motores registra quanto avançou a cada rodada, e fila com pendência dois dias sem avançar
+    vira alerta de falha do sistema no parecer e na página da agenda.
+  situacao: cumprido
+  evidencia: "onisciente/progresso.py (filas das ordens de pagamento e do cadastro de CNPJ), chamado por
+    agenda.executar depois de cada rodada de coleta; o retrato fica em estado/onisciente_coleta.json (chave
+    progresso) e a ficha SIS-PROGRESSO entra no parecer pelo gerar_parecer. Retrato de 24/12/2026: ordens 461 feitas
+    e 27.446 pendentes; cadastro de CNPJ 1.351 feitos e 221 pendentes."
+  falta: ''
+  trava: testes/test_agenda.py::test_fila_com_pendencia_dois_dias_sem_avanco_vira_ficha_e_aparece_na_agenda

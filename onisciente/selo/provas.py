@@ -21,6 +21,7 @@ from .. import RAIZ
 from ..conferencias import compras
 from ..legal.mapa import MapaLegal
 from ..nucleo.provas import Nivel
+from . import coerencia
 
 CNPJ_FMAS = "01393989000103"
 CNPJ_CAMARA = "00001727000193"
@@ -70,7 +71,21 @@ def do_banco(con: sqlite3.Connection) -> list[Prova]:
                                     f"banco, tabela fontes: {url}", Nivel.B))
     provas += _siconfi(con)
     provas += _notas_fiscais(con)
+    provas += _coerencia_do_pago(con)
     return provas
+
+
+def _coerencia_do_pago(con: sqlite3.Connection) -> list[Prova]:
+    """O.4: o pago do portal contra o da MSC, julgado depois de separar data, Legislativo e ausência (requisito 193)."""
+    try:
+        m = coerencia.medir(con)
+    except sqlite3.Error:
+        return []
+    if m is None:
+        return []
+    return [Prova("O.4", "disponibilidade", m["coerente"], "restritiva", coerencia.descrever(m),
+                  "onisciente/selo/coerencia.py: portal (despesa_eventos) contra MSC 6221304, 6314 e 6322", Nivel.B,
+                  0.0 if m["coerente"] else abs(m["acumulado"]["diferenca"]))]
 
 
 def _siconfi(con: sqlite3.Connection) -> list[Prova]:

@@ -29,7 +29,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from . import RAIZ
+from . import RAIZ, progresso
 from .adaptadores import cadeoqueijo
 from .coletores import base as coleta
 from .config import carregar_alvo
@@ -77,6 +77,7 @@ def gerar_parecer(competencia: str, *, hoje: date | None = None) -> dict:
     estado = coleta._carregar_estado()
     panorama.fichas += coleta.fontes_paradas(estado, hoje or date.today(),
                                              int(carregar().regra("FONTE-PARADA").valor or 3))
+    panorama.fichas += progresso.fichas(estado, hoje or date.today())
     SAIDA_DOCS.mkdir(parents=True, exist_ok=True)
     SAIDA_RELATORIOS.mkdir(parents=True, exist_ok=True)
     arq_html = SAIDA_DOCS / f"parecer_{competencia}.html"

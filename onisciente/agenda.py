@@ -44,7 +44,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import RAIZ, escopo, historico, partes, rastreio
+from . import RAIZ, escopo, historico, partes, progresso, rastreio
 from .coletores import base as coleta
 
 BANCO = historico.BANCO
@@ -589,10 +589,36 @@ def registrar(nome: str, ok: bool, *, erro: str | None = None, resumo: dict | No
     return estado
 
 
-def pagina(estado: dict | None = None, hoje: date | None = None) -> str:
+def _filas_html(estado_coleta: dict, hoje: date) -> str:
+    """O avanço de cada fila dos motores: o último retrato e a fila parada em vermelho."""
+    serie = estado_coleta.get("progresso") or {}
+    if not serie:
+        return ""
+    paradas = {p["fila"]: p for p in progresso.paradas(estado_coleta, hoje)}
+    linhas = []
+    for nome, retratos in sorted(serie.items()):
+        if not retratos:
+            continue
+        u = retratos[-1]
+        antes = retratos[-2] if len(retratos) > 1 else None
+        avanco = f"+{u['feitos'] - antes['feitos']} desde {antes['dia']}" if antes else "primeiro retrato"
+        p = paradas.get(nome)
+        situacao = (f"parada há {p['dias']} dias: falha do sistema" if p else
+                    ("sem pendência" if u["pendentes"] == 0 else "avançando"))
+        linhas.append(f"<tr class='{'falha' if p else 'ok'}'><td>{html.escape(progresso.FILAS.get(nome, (nome,))[0])}"
+                      f"</td><td>{u['feitos']}</td><td>{u['pendentes']}</td><td>{html.escape(avanco)}</td>"
+                      f"<td>{html.escape(situacao)}</td></tr>")
+    return ("<h2>Filas dos motores</h2><p>Quanto cada fila já fez e quanto falta, no retrato do fim de cada rodada. "
+            f"Fila com pendência {progresso.DIAS_SEM_AVANCO} dias sem avançar é falha do sistema e vira ficha "
+            "vermelha no parecer.</p><table><thead><tr><th>Fila</th><th>Feitos</th><th>Pendentes</th>"
+            f"<th>Avanço</th><th>Situação</th></tr></thead><tbody>{''.join(linhas)}</tbody></table>")
+
+
+def pagina(estado: dict | None = None, hoje: date | None = None, estado_coleta: dict | None = None) -> str:
     """A página da agenda: cada rodada, quando roda, a última tentativa e o resultado."""
     estado = estado if estado is not None else carregar_estado()
     hoje = hoje or date.today()
+    filas = _filas_html(estado_coleta if estado_coleta is not None else coleta._carregar_estado(), hoje)
     linhas = []
     for nome, r in RODADAS.items():
         item = (estado.get("rodadas") or {}).get(nome) or {}
@@ -637,6 +663,7 @@ a série inteira. Página refeita em {hoje.strftime('%d/%m/%Y')}.</p>
 <th>Resultado</th></tr></thead><tbody>
 {chr(10).join(linhas)}
 </tbody></table>
+{filas}
 <p><a href="index.html">Pareceres e banco histórico</a></p>
 </body></html>
 """
@@ -690,6 +717,11 @@ def executar(nome: str, *, caminho: Path = BANCO, hoje: date | None = None, esta
             if nome == "leis" and Path(caminho).exists():
                 resumo["oficio_normas_itens"] = gravar_oficio_normas(caminho, hoje=hoje)
                 registrar_ctresb(caminho, estado_coleta)
+            # O avanço de cada fila (ordens de pagamento, cadastro de CNPJ): fila parada dois dias vira ficha.
+            try:
+                resumo["progresso"] = progresso.registrar(Path(caminho), hoje or date.today(), caminho=estado_coleta)
+            except Exception as e:  # noqa: BLE001 (a medida não derruba a rodada; fica no resumo)
+                resumo["progresso_erro"] = f"{type(e).__name__}: {e}"[:300]
     except Exception as e:  # noqa: BLE001 (a falha vira registro visível e código 1)
         erro = f"{type(e).__name__}: {e}"[:600]
         traceback.print_exc()

@@ -20,6 +20,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import sqlite3
 import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -72,6 +73,33 @@ def mes_mais_novo(portas: list[rf.Porta], listar_url: Callable = rf.listar,
     return None, None
 
 
+def _principal(ctx):
+    """O banco principal, só para ler, quando o motor roda no banco à parte da janela da agenda.
+
+    Na janela o banco do motor nasce vazio: sem ele, a lista de CNPJs vinha vazia e o motor não fazia nada
+    (de 28/11 a 24/12/2026 a meta ``cnpj_base`` registrou ``cnpjs: 0`` todo dia, com 221 fornecedores novos
+    sem cadastro). A lista, a base já lida e o que já tem cadastro vêm do principal; o que se lê é gravado no
+    banco do motor, que a soma da janela leva ao principal."""
+    caminho = getattr(ctx, "banco_principal", None)
+    if not caminho or not Path(caminho).exists() or Path(caminho).resolve() == Path(ctx.banco.caminho).resolve():
+        return None
+    from .. import partes
+    try:
+        return partes.conectar_leitura(Path(caminho))
+    except sqlite3.Error:
+        return None
+
+
+def _consultar(cons, sql: str) -> list:
+    linhas: list = []
+    for c in cons:
+        try:
+            linhas += c.execute(sql).fetchall()
+        except sqlite3.Error:          # tabela que o principal ainda não tem
+            continue
+    return linhas
+
+
 def motor_cnpj(ctx, *, portas: list[rf.Porta] | None = None, listar_url: Callable = rf.listar,
                baixar_url: Callable = rf.baixar, pasta: Path | None = None) -> dict:
     """O cadastro e o QSA de cada CNPJ fornecedor no banco.
@@ -83,8 +111,18 @@ def motor_cnpj(ctx, *, portas: list[rf.Porta] | None = None, listar_url: Callabl
     """
     con = ctx.banco.con
     rf.preparar(con)
+    principal = _principal(ctx)
+    try:
+        return _motor_cnpj(ctx, con, principal, portas, listar_url, baixar_url, pasta)
+    finally:
+        if principal is not None:
+            principal.close()
+
+
+def _motor_cnpj(ctx, con, principal, portas, listar_url, baixar_url, pasta) -> dict:
+    cons = [con] + ([principal] if principal is not None else [])
     hoje = ctx.hoje.isoformat()
-    cnpjs = rf.cnpjs_do_banco(con)
+    cnpjs = sorted(set(rf.cnpjs_do_banco(con)) | (set(rf.cnpjs_do_banco(principal)) if principal is not None else set()))
     resumo: dict = {"cnpjs": len(cnpjs), "base": None, "porta": None, "da_base": 0, "da_api": 0,
                     "ausentes": 0, "erros": []}
     if not cnpjs:
@@ -94,8 +132,8 @@ def motor_cnpj(ctx, *, portas: list[rf.Porta] | None = None, listar_url: Callabl
     porta, mes = mes_mais_novo(portas if portas is not None else rf.portas(token), listar_url,
                                lambda alvo, url, ok, n, erro, sha=None, metodo="GET": _anotar(
                                    ctx, alvo, url, ok, n, erro, sha256=sha, metodo=metodo))
-    linha = con.execute("SELECT valor FROM meta WHERE chave = 'cnpj_base_lida'").fetchone()
-    lida = linha[0] if linha else ""
+    lida = max((v or "" for (v,) in _consultar(cons, "SELECT valor FROM meta WHERE chave = 'cnpj_base_lida'")),
+               default="")
     if porta and mes:
         resumo.update(base=mes, porta=porta.nome)
         if mes > lida:
@@ -111,9 +149,11 @@ def motor_cnpj(ctx, *, portas: list[rf.Porta] | None = None, listar_url: Callabl
             resumo["erros"] = cad.erros
             if cad.completa:      # base lida inteira: não se relê no mesmo mês
                 ctx.banco.inserir("meta", {"chave": "cnpj_base_lida", "valor": mes})
-    no_banco = dict(con.execute("SELECT cnpj, fonte || '|' || COALESCE(consultado_em, '') FROM cnpj_empresas"))
+    no_banco: dict[str, str] = {}
+    for c, reg in _consultar(cons[::-1], "SELECT cnpj, fonte || '|' || COALESCE(consultado_em, '') FROM cnpj_empresas"):
+        no_banco[c] = reg              # o do banco do motor (lido nesta rodada) vence o do principal
     resumo["da_base"] = sum(1 for v in no_banco.values() if v.startswith(rf.FONTE_BASE))
-    ausentes = {c for (c,) in con.execute("SELECT cnpj FROM cnpj_ausentes WHERE fonte = ?", (rf.FONTE_BASE,))}
+    ausentes = {c for (c,) in _consultar(cons, f"SELECT cnpj FROM cnpj_ausentes WHERE fonte = '{rf.FONTE_BASE}'")}
     limite = (ctx.hoje - timedelta(days=DIAS_PARA_RECONSULTAR)).isoformat()
     faltam = []
     for c in cnpjs:
@@ -127,7 +167,7 @@ def motor_cnpj(ctx, *, portas: list[rf.Porta] | None = None, listar_url: Callabl
     for c in faltam:
         if _por_api(ctx, c, hoje):
             resumo["da_api"] += 1
-    resumo["ausentes"] = con.execute("SELECT count(*) FROM cnpj_ausentes").fetchone()[0]
+    resumo["ausentes"] = len({c for (c,) in _consultar(cons, "SELECT cnpj FROM cnpj_ausentes")})
     ctx.banco.inserir("meta", {"chave": "cnpj_base", "valor": json.dumps(resumo, ensure_ascii=False)})
     ctx.banco.con.commit()
     return resumo
