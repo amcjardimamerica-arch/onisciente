@@ -818,3 +818,35 @@
     as antigas deixam de contar, com os empenhos de volta à frente da fila.'
   falta: ''
   trava: testes/test_ordens_pagina_um.py::test_popup_aberto_na_linha_751_e_relido_da_pagina_1
+- id: 332
+  bloco: 'U: emendas parlamentares'
+  requisito: Todas as emendas parlamentares do ano ligadas a Goiânia numa aba, com o parlamentar, a finalidade, o valor,
+    o empenho, a liquidação, o pagamento e quem recebeu, nas três esferas.
+  situacao: parcial
+  evidencia: "Pedido do titular de 24/12/2026. onisciente/conferencias/emendas.py e onisciente/telas/emendas.py (aba
+    Emendas, emendas.html): 1.005 emendas municipais de 2026, 157 estaduais e 132 federais; 818 municipais com o empenho
+    ligado pelo número que o próprio empenho escreve, confirmado pelo parlamentar, pela entidade ou pelo valor."
+  falta: O Estado não publica o empenho e o pagamento de 2026, e deixa parte das emendas sem entidade e sem cidade no
+    anexo; 46 empenhos de emenda federal não escrevem o número da emenda.
+  trava: testes/test_emendas.py::test_o_empenho_so_liga_com_o_numero_e_mais_um_dado
+- id: 333
+  bloco: 'U: emendas parlamentares'
+  requisito: O cadastro na Receita, o contato da entidade, os responsáveis e os impedimentos de quem recebeu emenda, sem
+    tarja, com a fonte e o hash de cada informação.
+  situacao: cumprido
+  evidencia: "A aba traz razão social, situação, abertura, endereço, telefone, e-mail e quadro de dirigentes do cadastro
+    da Receita, e os registros em CEIS, CNEP, CEPIM e TCU. Quem recebeu emenda entrou na lista do robô do cadastro
+    (motor_cnpj), que busca o que falta a cada rodada. Do empresário individual ficam fora o endereço e o telefone, que
+    podem ser os da casa da pessoa."
+  falta: ''
+  trava: testes/test_emendas.py::test_o_contato_e_da_entidade_e_o_robo_busca_quem_recebeu_emenda
+- id: 334
+  bloco: 'U: emendas parlamentares'
+  requisito: O que a fonte não publica de cada emenda vira alerta de transparência, com o motivo e o pedido de acesso à
+    informação pronto, nunca um espaço em branco sem explicação.
+  situacao: cumprido
+  evidencia: "Os alertas de conferencias/emendas.py (sem empenho, sem CNPJ, sem contato, fora do painel e os demais), o
+    quadro O que não tem dado e por quê da aba, e quatro pedidos em config/dados_sem_publicacao.yml (prestação de
+    contas, certidões e CNPJ, motivo da não acatada e execução estadual)."
+  falta: ''
+  trava: testes/test_emendas.py::test_o_que_falta_vira_alerta_com_motivo

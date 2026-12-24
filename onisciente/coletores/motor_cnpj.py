@@ -123,6 +123,10 @@ def _motor_cnpj(ctx, con, principal, portas, listar_url, baixar_url, pasta) -> d
     cons = [con] + ([principal] if principal is not None else [])
     hoje = ctx.hoje.isoformat()
     cnpjs = sorted(set(rf.cnpjs_do_banco(con)) | (set(rf.cnpjs_do_banco(principal)) if principal is not None else set()))
+    # 24/12/2026 (pedido do titular): quem recebeu emenda parlamentar também precisa do cadastro, do quadro de
+    # dirigentes e do contato. A lista vem do principal (na janela, o banco do motor nasce sem a despesa).
+    from ..conferencias.emendas import cnpjs_das_emendas
+    cnpjs = sorted(set(cnpjs) | set(cnpjs_das_emendas(principal if principal is not None else con)))
     resumo: dict = {"cnpjs": len(cnpjs), "base": None, "porta": None, "da_base": 0, "da_api": 0,
                     "ausentes": 0, "erros": []}
     if not cnpjs:

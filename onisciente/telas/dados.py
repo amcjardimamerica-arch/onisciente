@@ -63,6 +63,9 @@ PAGINAS = (
      "Empresas ligadas entre si, quanto cada grupo recebeu, de quem, e os sobrenomes em comum a conferir"),
     ("juceg", "JUCEG e procurações", "Cruzamento de dados",
      "O que o CPF dos sócios já valida e o que só a Junta Comercial confirma, empresa por empresa"),
+    # Pedido do titular de 24/12/2026: todas as emendas parlamentares do ano, da indicação a quem recebeu.
+    ("emendas", "Emendas parlamentares", "Cruzamento de dados",
+     "Quem indicou, quanto foi empenhado e pago, quem recebeu e como falar com a entidade"),
     ("trilha", "Execução", "Liquidação e pagamento", "Em quais das nove etapas da despesa o dinheiro tem documento"),
     ("pessoal", "Pessoal", "Liquidação e pagamento", "A despesa com pessoal perto do limite e o que deixou de ser pago"),
     ("contas", "Contas", "Prestação de contas", "As contas entregues e julgadas no prazo"),

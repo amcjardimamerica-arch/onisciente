@@ -406,7 +406,7 @@ function faixa(){const el=$('#alertas');const base=F.filter(f=>S.grav.has(f.gr)&
 function abas(){const el=$('#abas');const cnt=a=>{const fi=a.et!=null?fEt.get(a.et)||[]:a.id==='inicio'||a.id==='desconf'?F.map(f=>f.i):a.id==='cruzamento'?uniq(...D.grupos.map((g,gi)=>NO.grupo(gi).fi)):a.id==='secretarias'?F.filter(f=>f.secs.length).map(f=>f.i):F.map(f=>f.i);return fi.filter(passa).length};
  el.innerHTML=ABAS.map((a,i)=>{const sel=S.aba===a.id;const pre=a.et!=null?`<span class="num">${a.et+1}</span>`:'';const seta=a.et!=null&&a.et<5?'<span class="seta">›</span>':'';const sep=(a.id==='cruzamento')?'<span class="sep"></span>':'';
   return`${sep}<button role="tab" aria-selected="${sel}" data-a="${a.id}">${pre}${a.id==='prestacao'?'Prestação':a.id==='origem'?'Origem':a.nome}<span class="cnt">${N(cnt(a))}</span></button>${a.id==='inicio'?'<span class="sep"></span>':seta}`}).join('')
-  +((D.telas||{}).sempub||[]).map(([t,nome,q])=>`<a class="aba-pag" href="${E(t)}.html" title="${E(q)}">${E(nome)}</a>`).join('');
+  +[...((D.telas||{}).emendas||[]),...((D.telas||{}).sempub||[])].map(([t,nome,q])=>`<a class="aba-pag" href="${E(t)}.html" title="${E(q)}">${E(nome)}</a>`).join('');
  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>trocaAba(b.dataset.a))}
 function trocaAba(id){if(!ABA(id))return;S.aba=id;try{history.replaceState(null,'','#'+id)}catch(e){}S.sel=null;S.pilha=[];S.lista=null;S.lim=60;tr=d3.zoomIdentity;d3.select(cv).call(zoom.transform,tr);nodes=[];abas();montarConst();mosaico()}
 function tudo(reconst){S.lista=null;abas();faixa();if(reconst)montarConst(false);else desenhar();mosaico()}

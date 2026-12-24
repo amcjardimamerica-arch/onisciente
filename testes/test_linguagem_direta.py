@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from onisciente.linguagem import direto, metaforas
+from onisciente.linguagem import direto, metaforas, sem_texto_da_fonte
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -66,6 +66,8 @@ def test_pareceres_publicados_e_paginas_do_painel_sem_metafora():
     assert paginas
     for arq in paginas:
         texto = arq.read_text(encoding="utf-8")
+        if arq.name == "emendas.html":
+            texto = sem_texto_da_fonte(texto)
         assert metaforas(re.sub(r"<[^>]+>", " ", texto)) == [], (arq.name, metaforas(texto)[:5])
     assert not (docs / "app" / "rio.html").exists() and (docs / "app" / "origem.html").exists()
 

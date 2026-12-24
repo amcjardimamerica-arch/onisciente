@@ -40,7 +40,8 @@ def _ordens(con: sqlite3.Connection) -> tuple[int, int]:
 
 def _cadastro_cnpj(con: sqlite3.Connection) -> tuple[int, int]:
     from .coletores import cnpj as rf
-    cnpjs = set(rf.cnpjs_do_banco(con))
+    from .conferencias.emendas import cnpjs_das_emendas
+    cnpjs = set(rf.cnpjs_do_banco(con)) | set(cnpjs_das_emendas(con))
     feitos = set()
     for tabela in ("cnpj_empresas", "cnpj_ausentes"):
         if partes.tem_tabela(con, tabela):
@@ -51,7 +52,7 @@ def _cadastro_cnpj(con: sqlite3.Connection) -> tuple[int, int]:
 # fila -> (o que é, função que mede (pendentes, feitos) no banco principal)
 FILAS: dict[str, tuple[str, Callable[[sqlite3.Connection], tuple[int, int]]]] = {
     "ordens_de_pagamento": ("ordens de pagamento dos empenhos (popup do portal da despesa)", _ordens),
-    "cadastro_cnpj": ("cadastro e quadro de sócios dos CNPJs fornecedores", _cadastro_cnpj),
+    "cadastro_cnpj": ("cadastro e quadro de sócios dos CNPJs fornecedores e de quem recebeu emenda", _cadastro_cnpj),
 }
 
 

@@ -99,3 +99,15 @@ def metaforas(texto: str) -> list[str]:
             continue
         out.append(palavra)
     return out
+
+
+_FINALIDADE = re.compile(r'"fi":"(?:[^"\\]|\\.)*"')
+
+
+def sem_texto_da_fonte(html: str) -> str:
+    """A página das emendas sem a finalidade de cada uma, para as travas.
+
+    A finalidade é o texto da lei, palavra por palavra: "recuperação de nascentes" ali é a nascente mesmo, e o texto da
+    fonte não se troca. A trava segue valendo para tudo o que o sistema escreve.
+    """
+    return _FINALIDADE.sub('"fi":""', html)
