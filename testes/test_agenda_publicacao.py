@@ -1,4 +1,4 @@
-"""Requisito 332: a publicação de cada rodada sobrevive ao main mudar durante a rodada (24/12/2026).
+"""Requisito 335: a publicação de cada rodada sobrevive ao main mudar durante a rodada (24/12/2026).
 
 A rodada das filas das 14h23 de 24/12/2026 perdeu o banco: outro PR juntado regerou as páginas do painel, o rebase da
 publicação parou em conflito e as duas tentativas seguintes não podiam puxar com o rebase pela metade. Toda rodada que

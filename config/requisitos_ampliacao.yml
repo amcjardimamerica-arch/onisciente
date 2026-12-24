@@ -850,7 +850,7 @@
     contas, certidões e CNPJ, motivo da não acatada e execução estadual)."
   falta: ''
   trava: testes/test_emendas.py::test_o_que_falta_vira_alerta_com_motivo
-- id: 332
+- id: 335
   bloco: 'T: verificação geral de 23/12/2026'
   requisito: A publicação de cada rodada que grava o banco sobrevive ao main mudar durante a rodada.
   situacao: cumprido
