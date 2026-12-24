@@ -102,6 +102,16 @@ def test_so_entra_o_escopo_ou_o_que_segue_em_vigor():
     assert not P.no_escopo(m, {"D": "01/02/2020", "I": "01/02/2020", "F": "01/02/2022"}, anos)
 
 
+def test_tela_nao_mostra_o_que_e_anterior_ao_escopo():
+    ler = lambda n: json.loads((P.PASTA / "leitura_tela" / f"{n}.json").read_text(encoding="utf-8"))
+    r, c, d = ler("renuncia_receita"), ler("convenios_recebidos"), ler("documentos")
+    for n, x in (("renuncia_receita", r), ("convenios_recebidos", c), ("documentos", d)):
+        Q._so_o_periodo(n, x, 2024)
+    assert {l[0] for l in r["linhas"]} == {"2024", "2025"} and len(r["linhas"]) == 14
+    assert not any("795501" in l[0] for l in c["linhas"]) and any("970654" in l[0] for l in c["linhas"])
+    assert not any("2018 - 2021" in " ".join(l["celulas"]) for p in d["paginas"] for l in p["linhas"])
+
+
 def test_ordem_dos_pagamentos_real():
     r = Q.ordem_dos_pagamentos()
     assert r["n"] > 99000 and r["com_justificativa"] == 0 and r["tarde"] > 7000 and set(r["por_ano"]) == {"2024", "2025", "2026"}

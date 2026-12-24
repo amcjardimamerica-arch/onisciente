@@ -13,11 +13,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
-from .. import RAIZ
+from .. import escopo
 from ..coletores import goiania_transweb as tw
 from ..coletores import portal_goiania as P
 from .base import limpa
@@ -36,12 +37,31 @@ def linhas_de(arq: Path) -> tuple:
     return _linhas(str(arq), arq.stat().st_mtime) if arq.exists() else ()
 
 
+def no_periodo(texto: str, primeiro: int) -> bool:
+    """A linha entra quando algum ano escrito nela é do escopo, ou quando ela não escreve ano nenhum (decisão R-01:
+    nada anterior a 2024 nas telas; o arquivo da leitura guarda a lista inteira)."""
+    anos = [int(a) for a in re.findall(r"(?<!\d)(20\d\d|19\d\d)(?!\d)", texto)]
+    return not anos or max(anos) >= primeiro
+
+
+def _so_o_periodo(nome: str, d: dict, primeiro: int) -> None:
+    if nome in ("renuncia_receita", "convenios_recebidos"):
+        d["linhas"] = [l for l in d["linhas"] if no_periodo(" ".join(l[:1] if nome == "renuncia_receita" else l), primeiro)]
+    elif nome == "documentos":
+        for p in d["paginas"]:
+            p["linhas"] = [l for l in p["linhas"] if no_periodo(" ".join(l["celulas"]), primeiro)]
+    elif nome == "atricon_pntp2026":
+        for e in d["entidades"]:
+            e["notas_por_ciclo"] = [n for n in e["notas_por_ciclo"] if int(n["ciclo"]) >= primeiro]
+
+
 def _leitura(o, pasta: Path, nome: str) -> dict | None:
     arq = pasta / "leitura_tela" / f"{nome}.json"
     if not arq.exists():
         return None
     corpo = arq.read_bytes()
     d = json.loads(corpo)
+    _so_o_periodo(nome, d, escopo.primeiro_exercicio())
     url = d.get("pagina") or d.get("pagina_do_portal") or ""
     d["fonte"] = o.externo(f"ptl:tela:{nome}", d.get("titulo") or nome, url,
                            sha256=hashlib.sha256(corpo).hexdigest(), quando=str(d.get("lida_em_utc") or "")[:10],
@@ -132,7 +152,7 @@ def alertas(telas: dict) -> list[dict]:
         alta = [l for l in re_["linhas"] if (tw.valor_br(l[re_["colunas"].index("Valor")]) or 0) > 1e9]
         if alta:
             out.append({"t": "Valor de renúncia fora de proporção", "n": len(alta), "f": re_["fonte"],
-                        "d": "Uma linha por ano passa de 18 bilhões de reais, mais que o orçamento inteiro do Município; as outras ficam abaixo de meio bilhão. "
+                        "d": "Uma linha por ano passa de 21 bilhões de reais, mais que o orçamento inteiro do Município; as outras ficam abaixo de meio bilhão. "
                              "Pode ser outra grandeza, como o valor dos imóveis. Não some como renúncia antes de a Prefeitura explicar.",
                         "l": [[l[0], l[1], "R$ " + l[2]] for l in alta]})
     cv = telas.get("convenios_recebidos")
