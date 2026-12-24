@@ -23,6 +23,7 @@ os credores do Município e só entra com o nome igual, e a tela diz como foi ac
 from __future__ import annotations
 
 import calendar
+import difflib
 import hashlib
 import json
 import re
@@ -76,6 +77,11 @@ ALERTAS: dict[str, tuple[str, str, str]] = {
     "recebedor_diverge": ("alta", "Empenho a entidade diferente da do painel",
                           "O painel nomeia uma entidade e o repasse foi empenhado a outra, de nome diferente. Pode ser "
                           "troca de entidade ou repasse por entidade de apoio; o ato não está publicado junto da emenda."),
+    "finalidade_outra": ("media", "Finalidade cita outra entidade",
+                         "A finalidade escrita na lei do orçamento nomeia uma entidade, um órgão ou uma unidade pública, e "
+                         "quem recebe é outra entidade. Pode ser remanejamento regular, ou entidade que executa o serviço para "
+                         "quem a lei cita; o ato da troca não está publicado junto da emenda. O painel da Prefeitura pode trazer um "
+                         "objeto mais novo que o da lei."),
     "cnpj_diverge": ("media", "CNPJ do painel diferente do credor",
                      "O nome é o mesmo no painel e no empenho, e o CNPJ não. O mais provável é erro de digitação no painel."),
     "cnpj_invalido": ("media", "CNPJ do painel com erro",
@@ -903,6 +909,61 @@ def sancoes_da_emenda(e: Emenda, emps: dict[str, Empenho], imp: dict[str, list[d
     return out
 
 
+_LIGA = set("DE DA DO DAS DOS E A O AS OS EM NO NA PARA COM AO".split())
+# Palavras que metade das entidades tem no nome: sozinhas, não dizem que a finalidade cita quem recebe.
+_COMUNS = _LIGA | set(
+    "GOIANIA GOIAS GO GOIANA GOIANO ESTADO MUNICIPAL MUNICIPIO SECRETARIA ASSOCIACAO INSTITUTO FUNDACAO CENTRO GRUPO CASA "
+    "LAR SOCIAL SAUDE EDUCACAO ASSISTENCIA APOIO UNIDADE COMUNIDADE COMUNITARIA COMUNITARIO BRASIL BRASILEIRO BRASILEIRA "
+    "PROJETO ESPORTE ESPORTES ESPORTIVA CULTURA CULTURAL AMIGOS PESSOAS DESENVOLVIMENTO HOSPITAL FILANTROPICA SOCIEDADE "
+    "FEDERACAO SETOR JARDIM ESPIRITA BENEFICENTE INCLUSAO CLUB CLUBE SPORT NACIONAL ORGANIZACAO CONSELHO INTEGRADO REGIONAL "
+    "MORADORES CIDADE VIDA NOVA GESTAO LAZER ACAO ARTE HUMANO AMBIENTAL PAIS IDOSOS ESCOLA ESCOLAR ENTIDADE POLICIA MILITAR "
+    "SERVICOS ATIVIDADES CUSTEIO LTDA".split())
+_NOMEIA_ENTIDADE = re.compile(
+    r"\b(?:ASSOCIACAO|INSTITUTO|FUNDACAO(?! DO CENTRO)|FEDERACAO|SOCIEDADE|CONGREGACAO|SINDICATO|CLUBE|SPORT CLUB|ABRIGO|"
+    r"OBRA SOCIAL|SANTA CASA|CATEDRAL|PAROQUIA|COLETIVO|LAR|CASA|GRUPO|COMUNIDADE ESPIRITA|CENTRO ESPIRITA|"
+    r"CENTRO DE GESTAO|CENTRO DE TRADICOES|HOSPITAL|CLINICA|S O S|SOS|ORGANIZACAO|ONG)\s+(?:D[AEO]S? |E )?[A-Z0-9]{2,}")
+_NOMEIA_ORGAO = re.compile(
+    r"\b(?:SECRETARIA MUNICIPAL|FUNDO MUNICIPAL|SEINFRA|SEMEL|SECULT|AMMA|AGENCIA MUNICIPAL|AGENCIA DA GUARDA|UBS|UPA|USF|"
+    r"CAIS|CRAS|CREAS|CMEI|SAMU|POLICIA MILITAR|ESCOLA MUNICIPAL|ESCOLA ESTADUAL|ESCOLA SUPERIOR|CENTRO MUNICIPAL|"
+    r"CENTRO DE SAUDE|CENTRO DE ATENCAO|CENTRO DE REFERENCIA|CENTRO ESTADUAL|PRONTO SOCORRO|UNIVERSIDADE|AMBULATORIO)\b")
+_RECEBE_ORGAO = re.compile(
+    r"(?:SECRETARIA|SECULT|SEMAS|SEINFRA|SEHAB|SEMEL|SEGENP|SME|SMS|FUNDO MUNICIPAL|FMAS|FMS|CRAS|CREAS|CMEI|AGCM|AMMA|"
+    r"AGENCIA|UFG|UNIVERSIDADE|CONSELHO MUNICIPAL|CENTRO MUNICIPAL|ESCOLA MUNICIPAL)\b")
+
+
+def citado(nome, finalidade: str) -> bool:
+    """O nome (ou a sigla dele) aparece na finalidade, já passada por ``chato``, mesmo escrito pela metade."""
+    fs = set(finalidade.split())
+    for v in re.split(r"\s*[-–]\s+|\s+[-–]\s*|[()]", str(nome or "")):
+        t = [w for w in chato(v).split() if w not in _LIGA]
+        if not t:
+            continue
+        if len(t) >= 2 and f" {chato(v)} " in f" {finalidade} ":
+            return True
+        proprias = [w for w in t if len(w) > 2 and w not in _COMUNS]
+        if any(w in fs or (len(w) > 5 and difflib.get_close_matches(w, fs, 1, 0.85)) for w in proprias):
+            return True                                                          # FUTBOL, KARTE, PLANTADOES
+        if len(t) >= 4 and sum(w in fs for w in t) >= 0.75 * len(t):
+            return True
+        if any(a + b in fs for a, b in zip(t, t[1:]) if len(a + b) > 8):        # SÓCIO CULTURAL, SOCIOCULTURAL
+            return True
+    return False
+
+
+def finalidade_de_outra(e: Emenda, emps: dict[str, Empenho], cad: dict | None) -> str:
+    """"entidade" ou "orgao" quando a finalidade da lei nomeia um deles e não cita a entidade privada que recebe.
+
+    Não vale quando quem recebe é órgão do Município: a secretaria pode comprar para a entidade citada."""
+    if e.esfera != "municipal" or not e.finalidade or not e.entidade or _RECEBE_ORGAO.match(chato(e.entidade)):
+        return ""
+    f = chato(e.finalidade)
+    nomes = [e.entidade, (cad or {}).get("razao"), (cad or {}).get("nome_fantasia"),
+             *(emps[n].credor for n, _v in e.empenhos)]
+    if any(citado(n, f) for n in nomes if n):
+        return ""
+    return "entidade" if _NOMEIA_ENTIDADE.search(f) else "orgao" if _NOMEIA_ORGAO.search(f) else ""
+
+
 def alertar(e: Emenda, emps: dict[str, Empenho], cad: dict | None, imp: dict[str, list[dict]]) -> None:
     a = e.alertas
     empenhado = parte(e, emps, "liquido")
@@ -927,6 +988,8 @@ def alertar(e: Emenda, emps: dict[str, Empenho], cad: dict | None, imp: dict[str
         a.append("sem_cnpj")
     if not e.finalidade:
         a.append("sem_finalidade")
+    elif finalidade_de_outra(e, emps, cad):
+        a.append("finalidade_outra")
     e.sancoes = sancoes_da_emenda(e, emps, imp)
     if any(s["alcanca"] and s["quando"] == "vigente" for s in e.sancoes):
         a.append("impedida")
