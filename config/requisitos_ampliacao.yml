@@ -850,3 +850,13 @@
     contas, certidões e CNPJ, motivo da não acatada e execução estadual)."
   falta: ''
   trava: testes/test_emendas.py::test_o_que_falta_vira_alerta_com_motivo
+- id: 332
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: A publicação de cada rodada que grava o banco sobrevive ao main mudar durante a rodada.
+  situacao: cumprido
+  evidencia: 'A rodada das filas das 14h23 de 24/12/2026 perdeu o banco porque outro PR juntado regerou as páginas do
+    painel, o rebase da publicação parou em conflito e as tentativas seguintes não podiam puxar. Os fluxos das rodadas
+    (onisciente-agenda-*.yml e onisciente-historico.yml) puxam com -X theirs e desfazem um rebase que falhe; o painel é
+    refeito pelo publicar-painel logo depois.'
+  falta: ''
+  trava: testes/test_agenda_publicacao.py::test_publicacao_de_cada_rodada_resolve_o_conflito_e_desfaz_o_rebase
