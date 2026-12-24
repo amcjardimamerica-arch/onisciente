@@ -454,6 +454,10 @@ def test_tema_negado_ou_citacao_da_lei_nao_conta_como_afirmado(banco):
     assert not L.afirma("engenharia_especial", "É proibida a utilização do pregão para contratação de serviços "
                                                "técnicos especializados, e de obras e serviços especiais de engenharia")
     assert L.afirma("engenharia_especial", "O objeto é serviço especial de engenharia, pela complexidade")
+    # o trecho citado fica centrado na ocorrência aceita, mesmo quando ela está longe do começo
+    longo = "x " * 200 + "a contratação se dá por inviabilidade de competição, pois o fornecedor é único"
+    pos = L._ocorrencia_afirmada("inviabilidade", longo)
+    assert "inviabilidade de competição" in L._centrado(longo, pos)
     b = banco
     _compra(b, "01234567000100-1-000012/2025", "2025-11", "Pregão - Eletrônico", SMS,
             "Contratação de serviços de manutenção elétrica", 600000.0, "Lei 14.133/2021, Art. 28, I")

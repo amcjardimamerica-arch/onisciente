@@ -850,18 +850,44 @@ _CITACAO_DA_LEI = re.compile(r"\bART(IGO)?S?\b\.?|\bINCISO\b|\bALINEA\b|\bLEI\b|
                              r"|\bPROIBID\w*|\bVEDAD\w*|\bVEDAC\w*|\bMODALIDADE\b|\bUTILIZACAO DO PREGAO\b")
 
 
-def afirma(tema: str, trecho: str) -> bool:
-    """O trecho afirma o tema: alguma ocorrência dele sem negação nos 60 caracteres antes, nem citação de lei ou
-    explicação das modalidades nos 160 antes."""
+def _ocorrencia_afirmada(tema: str, trecho: str) -> int | None:
+    """Onde, no trecho como a fonte o escreveu, está a primeira ocorrência do tema sem negação nos 60 caracteres antes,
+    nem citação de lei ou explicação das modalidades nos 160 antes; None quando nenhuma afirma."""
     rx = _MARCAS_DO_TEMA.get(tema)
     if rx is None:
-        return bool(trecho)
-    texto = _norm(trecho)
+        return 0 if trecho else None
+    # cada caractere do texto normalizado aponta para o caractere do trecho de onde veio
+    texto, origem = [], []
+    for i, ch in enumerate(trecho):
+        for c in unicodedata.normalize("NFKD", ch).encode("ascii", "ignore").decode().upper():
+            texto.append(c)
+            origem.append(i)
+    texto = "".join(texto)
     for m in rx.finditer(texto):
         perto, longe = texto[max(0, m.start() - 60):m.start()], texto[max(0, m.start() - 160):m.start()]
         if not _NEGACAO.search(perto) and not _CITACAO_DA_LEI.search(longe):
-            return True
-    return False
+            return origem[m.start()] if origem else 0
+    return None
+
+
+def afirma(tema: str, trecho: str) -> bool:
+    """O trecho afirma o tema (``_ocorrencia_afirmada``)."""
+    return _ocorrencia_afirmada(tema, " ".join(str(trecho).split())) is not None
+
+
+def _centrado(trecho: str, pos: int, n: int = 220) -> str:
+    """Até ``n`` caracteres do trecho em torno da ocorrência aceita (um terço antes, o resto depois), cortados em
+    espaço, com reticências onde houve corte: a ficha cita a frase que sustenta a conclusão."""
+    if len(trecho) <= n:
+        return trecho
+    ini = max(0, pos - n // 3)
+    fim = min(len(trecho), ini + n)
+    ini = max(0, fim - n)
+    if ini > 0:
+        ini = trecho.find(" ", ini) + 1 or ini
+    if fim < len(trecho):
+        fim = trecho.rfind(" ", ini, fim) if trecho.rfind(" ", ini, fim) > pos else fim
+    return ("…" if ini > 0 else "") + trecho[ini:fim].strip() + ("…" if fim < len(trecho) else "")
 
 
 def documentos_por_tema(con) -> dict[str, dict]:
@@ -893,7 +919,9 @@ def documentos_por_tema(con) -> dict[str, dict]:
                 continue
             for trecho in por_tema.get(tema) or []:
                 trecho = " ".join(str(trecho).split())
-                if afirma(tema, trecho):
+                pos = _ocorrencia_afirmada(tema, trecho)
+                if pos is not None:
+                    trecho = _centrado(trecho, pos)
                     if tema not in d["temas"]:
                         d["temas"][tema] = trecho
                         if doc_prova:
