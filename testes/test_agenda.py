@@ -648,3 +648,19 @@ def test_filas_das_ordens_e_do_cnpj_rodam_a_cada_quatro_horas_ate_acabar(tmp_pat
     for i in range(5):
         n = G._guardar_amostra(f"2026E{i}", SimpleNamespace(primeira=b"<html>sem ordem</html>"), n)
     assert n == G.AMOSTRAS_POR_RODADA and len(list((tmp_path / "amostras").glob("*.html"))) == 3
+
+
+def test_a_rodada_diaria_rele_a_despesa_no_tamanho_que_o_alvo_pede():
+    """O pagamento chega no mês do empenho: a janela da agenda não pode ser menor que a releitura pedida no portal.
+
+    Visto em 24/12/2026: com janela de 2 meses, os empenhos de janeiro a outubro ficaram com o pago de 03/12."""
+    import tomllib
+    portal = tomllib.loads((RAIZ / "alvos" / "portais" / "goiania.toml").read_text(encoding="utf-8"))
+
+    def achar(x):
+        if isinstance(x, dict):
+            return ([x["releitura"]] if "releitura" in x else []) + [n for v in x.values() for n in achar(v)]
+        return [n for v in x for n in achar(v)] if isinstance(x, list) else []
+    pedida = max(achar(portal))
+    [grupo] = [g for g in agenda.RODADAS["diaria"].grupos if g.motores == ("execucao_goiania",)]
+    assert pedida == 12 and grupo.janela >= pedida
