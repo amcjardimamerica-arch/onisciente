@@ -1678,7 +1678,7 @@
     var docs = (D.documentos || []).reduce(function (s, d) { return s + d.itens.length; }, 0);
     var telas = Object.keys(TL).filter(function (k) { return k !== 'documentos'; });
     var h = painel('resumo', 'O que os portais publicam, inteiro e pesquisável', 'As listas do portal da transparência de Goiânia de ' + AN[0] + ' a ' + AN[AN.length - 1] + ', com todas as colunas da fonte. A despesa e a folha têm tela própria.',
-      '<div class="kpis">' + kpi('Registros trazidos', L.int(regs), 'em ' + M.filter(total).length + ' listas') + kpi('Documentos localizados', L.int(docs), 'com o endereço de cada um') +
+      '<div class="grade gk">' + kpi('Registros trazidos', L.int(regs), 'em ' + M.filter(total).length + ' listas') + kpi('Documentos localizados', L.int(docs), 'com o endereço de cada um') +
       kpi('Listas lidas na tela', L.int(telas.length), 'só abrem no navegador') + kpi('Pontos a conferir', L.int((D.alertas || []).reduce(function (s, a) { return s + a.n; }, 0)), 'tirados das próprias listas') + '</div>',
       { eyebrow: 'Consulta' });
 
