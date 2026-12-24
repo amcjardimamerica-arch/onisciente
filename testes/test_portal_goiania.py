@@ -183,9 +183,18 @@ def test_revisao_geral_medida_na_folha_por_cargo():
     (m,) = R.medir(_folha(ls), {2026: {"indice": 4.26, "lei": "Lei 11.668/2026", "pago_desde": "2026-07-01"}})
     assert (m["mes_antes"], m["mes_depois"]) == ("2026-04", "2026-08")
     assert m["total"] == {"n": 18, "indice": 6, "acima": 0, "abaixo": 0, "igual": 6, "caiu": 6}
-    assert m["quedas"] == [{"cargo": "APOIO", "antes": 1621.0, "depois": 1604.53, "n": 6}]
+    assert m["quedas"] == [{"cargo": "APOIO", "antes": 1621.0, "depois": 1604.53, "n": 6, "minimo": "Decreto 12.797/2025"}]
     s = {c["cargo"]: R.situacao(c, 4.26) for c in m["cargos"]}
     assert s["ASSISTENTE"] == "indice" and s["AGENTE DE SAUDE"] == "parado"
+
+
+def test_salario_menor_por_causa_do_minimo_nacional_vem_explicado():
+    # 1.538,97 da tabela de setembro de 2025 com 4,26% dá 1.604,53, abaixo dos 1.621,00 do mínimo de 2026.
+    assert round(1538.97 * 1.0426, 2) == 1604.53
+    from onisciente.conferencias import revisao_folha as R
+    ls = [(m, f"d{i}", "OUTRO", "NOMEADO EFETIVO", v) for i in range(6) for m, v in (("2026-04", 2000.0), ("2026-08", 1900.0))]
+    (m,) = R.medir(_folha(ls), {2026: {"indice": 4.26, "lei": "Lei 11.668/2026", "pago_desde": "2026-07-01"}})
+    assert m["quedas"][0]["minimo"] == ""
 
 
 def test_folha_real_confirma_a_tabela_publicada_e_o_indice_de_cada_lei():
@@ -209,4 +218,4 @@ def test_folha_real_confirma_a_tabela_publicada_e_o_indice_de_cada_lei():
         assert m["total"]["indice"] > 7000, ano                      # o índice da lei é a variação de milhares de efetivos
     ps = {p["mes"]: p for p in R.prova_da_tabela(con)}
     assert ps["2025-08"]["iguais"] < 1000 < 10000 < ps["2025-09"]["iguais"]   # a tabela transcrita é a de setembro de 2025
-    assert any(q["antes"] == 1621.0 and q["depois"] == 1604.53 for q in ms[2026]["quedas"])
+    assert any(q["antes"] == 1621.0 and q["depois"] == 1604.53 and q["minimo"] for q in ms[2026]["quedas"])

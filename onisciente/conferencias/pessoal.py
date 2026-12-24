@@ -357,14 +357,17 @@ def _quadro_da_folha(medidas: list[dict], regra) -> Quadro:
         t = m["total"]
         q.linhas.append(Linha(str(m["ano"]), [m["lei"], pct(m["indice"], 2), *(str(t[k]) for k in
                                               ("n", "indice", "acima", "abaixo", "igual", "caiu"))],
-                              Selo.VERMELHO if m["quedas"] else Selo.AZUL))
+                              Selo.VERMELHO if any(not d["minimo"] for d in m["quedas"]) else Selo.AZUL))
         fora = [c["cargo"] for c in m["cargos"] if revisao_folha.situacao(c, m["indice"]) == "parado"]
         if fora:
             q.notas.append(f"{m['ano']}: a maioria ficou com o mesmo salário em {', '.join(fora[:6])}. Cargo com piso nacional "
                            "próprio tem outra data de reajuste; é indício a conferir, não acusação.")
         for d in m["quedas"]:
             q.notas.append(f"{m['ano']}: {d['n']} servidores em {d['cargo']} passaram de {moeda(d['antes'])} para "
-                           f"{moeda(d['depois'])} de salário do cargo; o total recebido pode ter outras parcelas.")
+                           f"{moeda(d['depois'])} de salário do cargo; " +
+                           (f"o valor de antes é o mínimo nacional ({d['minimo']}) e o de depois é o vencimento da tabela, já "
+                            "com a revisão e menor que o mínimo. A garantia do mínimo vale para o total recebido (Súmula "
+                            "Vinculante 16 do STF)." if d["minimo"] else "o total recebido pode ter outras parcelas."))
     return q
 
 

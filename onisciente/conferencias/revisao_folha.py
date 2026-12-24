@@ -23,6 +23,9 @@ from ..coletores.goiania_transweb import valor_br
 TABELAS = RAIZ / "dados" / "onisciente" / "portal" / "leitura_tela" / "padrao_remuneratorio.json"
 MENSAL = "Folha Mensal"
 TOLERANCIA = 0.011            # a folha arredonda ao centavo: o índice volta com até um centésimo de diferença
+# O portal paga como "Valor Salário" o mínimo nacional quando o vencimento da tabela é menor que ele. Quando a revisão
+# põe o vencimento perto do mínimo, o campo volta a trazer o da tabela, e a variação sai negativa sem corte de verdade.
+MINIMO_NACIONAL = {2026: (1621.00, "Decreto 12.797/2025")}
 MINIMO = 5                    # cargo com menos servidores que isto entra só no total
 
 
@@ -75,7 +78,8 @@ def medir(con, revisoes: dict, *, primeiro: int = 2024, ate: str = "9999-12") ->
         total = {k: sum(c[k] for c in cargos) for k in ("n", "indice", "acima", "abaixo", "igual", "caiu")}
         saida.append({"ano": ano, "lei": r.get("lei", ""), "indice": ind, "mes_antes": antes, "mes_depois": depois, "total": total,
                       "cargos": [c for c in cargos if c["n"] >= MINIMO], "excluidas": list(r.get("excluidas") or []),
-                      "quedas": [{"cargo": c, "antes": x, "depois": y, "n": n} for (c, x, y), n in quedas.most_common() if n >= MINIMO]})
+                      "quedas": [{"cargo": c, "antes": x, "depois": y, "n": n,
+                                  "minimo": MINIMO_NACIONAL[ano][1] if x == MINIMO_NACIONAL.get(ano, (None,))[0] else ""} for (c, x, y), n in quedas.most_common() if n >= MINIMO]})
     return saida
 
 
