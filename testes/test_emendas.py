@@ -289,6 +289,42 @@ def test_o_painel_que_nomeia_o_proprio_municipio_nao_diverge_do_fundo():
     assert ver("CRECHE LUIGINA", "CRECHE LUIGINA") == {"cnpj_diverge"}
 
 
+@pytest.mark.parametrize("entidade, finalidade, razao, esperado", [
+    ("SPORT CLUB GOIÂNIA BULLDOGS", "ações desenvolvidas pela Associação de Conselheiros Tutelares - ACETEGO", "", "entidade"),
+    ("ASSOCIAÇÃO COMUNIDADE BATISTA - ACB", "Emenda para o GRUPO FUTURO - GESTÃO DE SAÚDE", "", "entidade"),
+    ("INCESC - INSTITUTO CIDADÃO DE EDUCAÇÃO, SAÚDE, CULTURA, ESPORTE E LAZER,", "ações de saúde pelo Instituto Base", "", "entidade"),
+    ("INSTITUTO LE CHAIM", "Emenda para a Unidade Básica de Saúde - UBS no Parque Atheneu", "", "orgao"),
+    # A mesma entidade, escrita de outro jeito
+    ("ASSOCIAÇÃO SÓCIO CULTURAL E DESPORTIVA", "através da ASSOCIAÇÃO SOCIOCULTURAL E DESPORTIV DE GOIÁS", "", ""),
+    ("FEDERAÇÃO DE KARATÊ GOIANA", "promovido pela FEDERAÇÃO DE KARTÊ GOIANA", "", ""),
+    ("INSTITUTO BASE - INSTITUTO BRASILEIRO DE ASSISTÊNCIA SOCIAL, SAÚDE E EDUCAÇÃO",
+     "Emenda para o INSTITUTO BRASILEIRO DA ASSISTÊNCIA SOCIAL, SAÚDE E EDUCAÇÃO", "", ""),
+    ("ASDOWN", "Emenda para a ASSOCIAÇÃO DOWN", "ASSOCIACAO DOWN DE GOIAS", ""),
+    # Quem recebe é a secretaria, que pode comprar para a entidade; e finalidade que não nomeia ninguém
+    ("SECULT", "Emenda para a ASSOCIAÇÃO BENEFICENTE PORTAS ABERTAS", "", ""),
+    ("INSTITUTO APOIAR", "Emenda para custeio de evento cultural junino na Região Norte", "", ""),
+])
+def test_a_finalidade_que_cita_outra_entidade_vira_alerta_neutro(entidade, finalidade, razao, esperado):
+    e = M.Emenda(id="M-1", esfera="municipal", ano=2026, numero="1", autor="A", entidade=entidade, finalidade=finalidade)
+    cad = {"razao": razao} if razao else None
+    assert M.finalidade_de_outra(e, {}, cad) == esperado
+    M.alertar(e, {}, cad, {})
+    assert ("finalidade_outra" in e.alertas) == bool(esperado)
+    # Só as municipais: nas outras esferas a finalidade não vem da lista da lei do orçamento de Goiânia.
+    e.esfera = "federal"
+    assert M.finalidade_de_outra(e, {}, cad) == ""
+    texto = M.ALERTAS["finalidade_outra"]
+    assert texto[0] == "media" and "remanejamento regular" in texto[2]
+
+
+def test_o_credor_do_empenho_citado_na_finalidade_basta():
+    """23.02: o painel nomeia uma entidade, e o empenho já está no nome da que a lei cita."""
+    e = M.Emenda(id="M-1", esfera="municipal", ano=2026, numero="1", autor="A", entidade="ASSOCIAÇÃO COMUNIDADE BATISTA - ACB",
+                 finalidade="recursos repassados a ASSOCIAÇÃO S.O.S. VIDAS", empenhos=[("E1", 5.0)])
+    assert M.finalidade_de_outra(e, {"E1": _emp("E1", 5.0, ACCG, credor="ASSOCIACAO S.O.S. VIDAS")}, None) == ""
+    assert M.finalidade_de_outra(e, {"E1": _emp("E1", 5.0, ACCG, credor="ASSOCIACAO COMUNIDADE BATISTA")}, None) == "entidade"
+
+
 def test_as_federais_pagas_so_a_quem_tem_sede_aqui_ficam_a_parte():
     e = _federal()
     e.recorte = "Recebida por quem tem sede em Goiânia"
