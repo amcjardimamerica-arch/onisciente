@@ -185,3 +185,11 @@ def test_o_cnpj_do_painel_completa_e_o_erro_dele_vira_alerta():
     assert ems["1.03"].cnpj == "01619790000150" and "cnpj_diverge" in ems["1.03"].alertas
     assert ems["1.05"].cnpj == "01585595000157"               # o zero do começo, que a planilha da fonte come
     assert not ems["1.04"].cnpj and not ems["1.04"].alertas
+
+
+def test_no_celular_a_lista_curta_fica_curta_e_o_rotulo_comprido_quebra():
+    """24/12/2026: no celular a linha escondida virava cartão (display:block vence o hidden) e o selo de 62 letras
+    alargava a página."""
+    css = (APP.parent / "app.css").read_text(encoding="utf-8")
+    assert ".t.cartoes tr[hidden]{display:none}" in css
+    assert ".em-als .selo{white-space:normal}" in css

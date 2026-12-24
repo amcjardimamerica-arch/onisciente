@@ -299,6 +299,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
   /* 23/12/2026: a célula do cartão é um bloco, com o rótulo em cima. Em flex, cada pedaço de texto e cada selo de
      uma célula longa (a da Receita Federal) virava um item espremido lado a lado, e o selo esticava num círculo. */
   .t.cartoes,.t.cartoes tbody{display:block;width:100%}
+  .t.cartoes tr[hidden]{display:none} /* sem isto o cartão aparece mesmo escondido, e a lista curta vira a lista inteira */
   .t.cartoes td{display:block;border:0;padding:4px 10px;text-align:left;overflow-wrap:anywhere;min-width:0}
   .t.cartoes td.num{text-align:left}
   .t.cartoes td::before{content:attr(data-r);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);text-align:left}
@@ -453,6 +454,7 @@ ul.lista{margin:8px 0 4px;padding-left:18px}ul.lista li{margin:4px 0}
 .em-ent{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;background:var(--surface-2);padding:12px 14px;margin:6px 0} .em-ent h5{font:700 16px var(--f-display);margin:2px 0 8px;overflow-wrap:anywhere} .em-ent dl{margin:0 0 8px;display:grid;gap:4px} .em-pp{font-size:12.5px;color:var(--ink-3)}
 .em-als{list-style:none;margin:0;padding:0;display:grid;gap:12px} .em-als li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start} .em-als li>b,.em-als li>.em-lk b{font-size:20px;font-weight:500}
 @media (max-width:640px){
+  .em .selo,.em-als .selo{white-space:normal} /* o rótulo comprido quebra a linha em vez de alargar a página */
   .em>summary{grid-template-columns:minmax(0,1fr);gap:6px} .em>summary .em-e{justify-self:start} .em-v{flex-direction:row;flex-wrap:wrap;align-items:center}
   .em-dl div,.em-ent dl div{grid-template-columns:minmax(0,1fr);gap:0} .em-cam>li{gap:9px} .em-d{padding-inline:10px} .em-ent{padding:10px} .em-als li{grid-template-columns:48px minmax(0,1fr)}
 }
