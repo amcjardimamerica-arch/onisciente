@@ -1,0 +1,66 @@
+{
+ "pagina": "https://goiania.nucleogov.com.br/cidadao/informacao/obras_paralisadas",
+ "titulo": "Consulta de Obras Paralisadas",
+ "lida_em_utc": "2026-12-24T15:20Z",
+ "lida_por": "navegador na nuvem, sem login",
+ "atualizado_em_na_pagina": "23/12/2026",
+ "total_no_paginador": null,
+ "colunas": [
+  "Obra",
+  "Data de Início",
+  "Data de Reinício",
+  "Previsão de Término",
+  "Valor do Contrato",
+  "Percentual Executado",
+  "Status"
+ ],
+ "linhas": [
+  [
+   "Av. C - Rede de Drenagem e Reconstituição Asfáltica",
+   "17/07/2023",
+   "01/04/2027",
+   "14/11/2023",
+   "R$ 975.583,79",
+   "0%",
+   "Paralisada"
+  ],
+  [
+   "Solar Ville - Terraplanagem, pavimentação asfáltica e galeria de águas pluviais",
+   "20/06/2023",
+   "01/06/2026",
+   "28/12/2026",
+   "R$ 10.949.621,58",
+   "93,07%",
+   "Paralisada"
+  ],
+  [
+   "Ampliação da rede drenagem no entorno da Assembleia Legislativa",
+   "02/06/2023",
+   "01/04/2027",
+   "20/10/2023",
+   "R$ 15.622.478,34",
+   "0%",
+   "Paralisada"
+  ],
+  [
+   "Viaduto Leste Oeste sobre Av. Castelo Branco.",
+   "12/05/2023",
+   "01/03/2027",
+   "16/11/2026",
+   "R$ 14.054.402,25",
+   "80,32%",
+   "Paralisada"
+  ],
+  [
+   "Jardim Novo Petrópolis - Pavimentação e Rede de Drenagem",
+   "17/04/2023",
+   "01/04/2027",
+   "31/10/2024",
+   "R$ 5.142.691,35",
+   "42,53%",
+   "Paralisada"
+  ]
+ ],
+ "conferido": true,
+ "marca": "leitura de tela"
+}

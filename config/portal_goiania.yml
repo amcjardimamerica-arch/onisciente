@@ -1,0 +1,137 @@
+# O portal da transparência da Prefeitura de Goiânia, módulo a módulo (onisciente/coletores/portal_goiania.py).
+# Só as páginas do TransWeb, que abrem ao robô. Os nomes dos campos e dos botões são os da própria página,
+# lidos em 24/12/2026; quando a página mudar, a coleta falha às claras e o nome novo entra aqui.
+base: https://www10.goiania.go.gov.br/TransWeb/
+anos: [2024, 2025, 2026]
+
+modulos:
+  - id: ordem_cronologica
+    nome: Pagamentos na ordem cronológica
+    pagina: Portal_DespesasOrdemCronologica.aspx
+    recorte: mes
+    campo_ano: wtcboAno
+    campo_mes: wtcboMes
+    botao: Buscar
+    data: DataPagamento
+    observacao: Cada pagamento com o dia da liquidação e o do pagamento. Inclui a Câmara Municipal e os empenhos de anos anteriores pagos no período.
+    valor: VlPago
+  - id: transferencias
+    nome: Convênios e transferências realizadas
+    pagina: Portal_DespesasTransferencias.aspx
+    recorte: ano
+    campo_ano: wtcboAno
+    campo_mes: wtcboMes
+    botao: Buscar
+    data: DataPublicacao
+    valor: ValorRepassado
+  - id: acordos
+    nome: Acordos e parcerias sem repasse
+    pagina: Portal_AcordoseParcerias.aspx
+    recorte: ano
+    campo_ano: wtcboAno
+    campo_mes: wtcboMes
+    botao: Buscar
+    data: DtVigenciaIni
+  - id: contratos
+    nome: Contratos e convênios
+    pagina: Portal_ContratoseConvenios.aspx
+    recorte: tudo
+    separador: ","
+    datas_do_escopo: [DtFirmatura, DataPublicacao, DtVigenciaIni]
+    inicio_da_vigencia: DtVigenciaIni
+    fim_da_vigencia: DtVigenciaFim
+    data: DtFirmatura
+    valor: ValorContrato
+    observacao: Assinados ou publicados de 2024 em diante, ou ainda em vigor no período. O valor é o do contrato ou do aditivo, não o pago.
+  - id: fiscais
+    nome: Fiscais dos contratos
+    pagina: Portal_ContratoseConveniosFiscais.aspx
+    recorte: ano
+    campo_ano: wtcboAno
+    campo_mes: wtcboMes
+    botao: Buscar
+  - id: licitacoes
+    nome: Processos licitatórios
+    pagina: Portal_Licitacoes.aspx
+    recorte: ano
+    campo_ano: wtcboAno
+    campo_mes: wtcboMes
+    botao: Buscar
+    data: Data_Abertura
+    valor: Valor_Homologado
+  - id: processos_aquisicao
+    nome: Processos de aquisição
+    pagina: Portal_ProcessosAquisicao.aspx
+    recorte: ano
+    campo_ano: wtcboAno
+    botao: Pesquisar
+    data: Data Abertura
+    com_html: true
+    observacao: A página publica 2 processos de 2024 e nenhum de 2025 e 2026.
+  - id: sancoes
+    nome: Empresas e pessoas sancionadas
+    pagina: Portal_ListaSancoes.aspx
+    recorte: tudo
+    cabecalho: [Empresa, NumeroCpfCnpj, Orgao, AnoLicitacao, NumeroLicitacao, Objeto, DataInicioSancao, DataFimSansao]
+    data: DataInicioSancao
+  - id: diarias
+    nome: Diárias e passagens
+    pagina: Portal_DiariasPassagens.aspx
+    recorte: ano
+    campo_ano: wtcboAno
+    campo_mes: wtcboMes
+    botao: Pesquisar
+    data: DataInicio
+    valor: Valor
+  - id: receitas
+    nome: Receita arrecadada, mês a mês
+    pagina: Portal_Receitas.aspx
+    recorte: mes
+    campo_ano: wtcboAno
+    campo_mes: wtcboMes
+    botao: Buscar
+    valor: Valor do Mês
+  - id: emergencial
+    nome: Contratações emergenciais
+    pagina: Portal_DespesasEmergencial.aspx
+    recorte: tudo
+    datas_do_escopo: [DataCelebracao]
+    data: DataCelebracao
+    observacao: A página tem 564 linhas, todas anteriores a 2024.
+  - id: divida_ativa
+    nome: Dívida ativa
+    pagina: Portal_DividaAtiva.aspx
+    recorte: ano
+    campo_ano: wt23
+    anos: [2024, 2025]
+    campo_que_filtra: wt23
+    # A lista traz o nome de cada devedor e parou em 23/01/2025. O nome não é republicado (a dívida pode ter
+    # sido paga desde então): ficam a contagem, a soma por ano, o código de integridade e o endereço.
+    so_resumo: true
+    data: DataDivida
+    valor: ValorDevido
+
+documentos:
+  - {id: lrf, nome: Relatórios da Lei de Responsabilidade Fiscal, pagina: Portal_LRF.aspx, campo_ano: wt12}
+  - {id: orcamento, nome: Planejamento e orçamento, pagina: Portal_Orcamento.aspx, campo_ano: wt12}
+  - {id: contabilidade, nome: Balanço geral, pagina: Portal_Contabilidade.aspx, campo_ano: wt12}
+  - {id: prestacao_contas, nome: Prestação de contas, pagina: PrestacaoContas.aspx, campo_ano: wt12}
+
+# O que continua fora, com o motivo. Vai para a tela Portais públicos.
+faltas:
+  - t: Renúncias de receita beneficiário a beneficiário
+    p: >-
+      A consulta tem mais de 365 mil linhas e fica no endereço que recusa o robô (HTTP 403, em 28/11/2026 e em
+      24/12/2026). A leitura na tela não dá conta desse volume com conferência linha a linha.
+  - t: Anexos de estagiários, terceirizados, plano de contratações e planos de saúde
+    p: >-
+      O portal mostra o arquivo dentro de um quadro da própria página, sem o endereço dele. A lista está aqui; o
+      conteúdo de cada arquivo, ainda não.
+  - t: Tabelas de vencimento de antes e depois de cada revisão geral
+    p: >-
+      O documento publicado traz só os valores de setembro de 2025, sem índice, sem data-base e sem a tabela do
+      magistério. A revisão de cada ano é medida na folha, cargo por cargo, na tela Pessoal.
+  - t: Dívida ativa atual
+    p: >-
+      A lista publicada parou em 23/01/2025. Aqui fica o resumo, sem o nome dos devedores, porque a dívida pode ter
+      sido paga desde então.

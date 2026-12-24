@@ -1,0 +1,857 @@
+{
+ "lida_por": "navegador na nuvem, sem login",
+ "paginas": [
+  {
+   "pagina": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/lista_estagiarios",
+   "titulo": "Lista de Estagiários",
+   "lida_em_utc": "2026-12-24T15:10Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "Documento",
+    "Período"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "Lista de Estagiários",
+      "18/05/2026 - 17/05/2027"
+     ],
+     "url_documento": null,
+     "pagina_do_registro": "https://goiania.nucleogov.com.br/outras_informacoes/lista_estagiario/id=5",
+     "anexo_exibido": "Estagiários 2026.pdf",
+     "anexo_publicacao": "25/05/2026"
+    },
+    {
+     "celulas": [
+      "Lista de Estagiários",
+      "01/06/2023 - 14/04/2026"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Lista de Estagiários",
+      "10/05/2023 - 23/07/2026"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Lista de Estagiários",
+      "01/01/2023 - 31/12/2023"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Lista de Estagiários",
+      "01/01/2022 - 31/12/2022"
+     ],
+     "url_documento": null
+    }
+   ]
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/informacao/mp/id=4",
+   "titulo": "Lista de Terceirizados",
+   "lida_em_utc": "2026-12-24T15:11Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "ANO",
+    "NOME DA EMPRESA",
+    "CNPJ",
+    "PERÍODO INICIAL",
+    "PERÍODO FINAL"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "2026",
+      "NOTA CONTROL TECNOLOGIA LTDA",
+      "02.253.249/0001-34",
+      "03/02/2026",
+      "31/12/2026"
+     ],
+     "url_documento": null,
+     "pagina_do_registro": "https://goiania.nucleogov.com.br/informacao/mp_viewer/row=581",
+     "anexo_exibido": "Terceirizados 2026 - NOTA.pdf",
+     "anexo_publicacao": "11/05/2026"
+    },
+    {
+     "celulas": [
+      "2026",
+      "ARGO INTELIGÊNCIA DIGITAL LTDA",
+      "39.752.281/0001-74",
+      "25/03/2026",
+      "31/12/2026"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "2026",
+      "REAL JG FACILITIES S/A",
+      "08.247.960/0001-62",
+      "01/12/2025",
+      "04/11/2026"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "2025",
+      "ARGO INTELIGÊNCIA DIGITAL LTDA",
+      "39.752.281/0001-74",
+      "08/01/2025",
+      "24/03/2026"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "2025",
+      "OFFICE SEGURANÇA EM RECUPERAÇÃO JUDICIAL LTDA",
+      "24.610.153/0001-19",
+      "08/01/2025",
+      "31/01/2026"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "2025",
+      "NOTA CONTROL TECNOLOGIA LTDA",
+      "02.253.249/0001-34",
+      "18/08/2025",
+      "31/12/2026"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "2024",
+      "ARGO INTELIGÊNCIA DIGITAL LTDA",
+      "39.752.281/0001-74",
+      "12/01/2024",
+      "31/12/2026"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "2024",
+      "OFFICE SEGURANÇA EM RECUPERAÇÃO JUDICIAL LTDA",
+      "24.610.153/0001-19",
+      "12/01/2024",
+      "31/12/2026"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "2023",
+      "ARGO INTELIGÊNCIA DIGITAL LTDA",
+      "39.752.281/0001-74",
+      "14/02/2023",
+      "31/12/2026"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "2023",
+      "OFFICE SEGURANÇA EM RECUPERAÇÃO JUDICIAL LTDA",
+      "24.610.153/0001-19",
+      "14/02/2023",
+      "31/12/2026"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "2022",
+      "ARGO INTELIGÊNCIA DIGITAL LTDA",
+      "39.752.281/0001-74",
+      "01/05/2022",
+      "31/12/2026"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "2022",
+      "OFFICE SEGURANÇA EM RECUPERAÇÃO JUDICIAL LTDA",
+      "24.610.153/0001-19",
+      "01/05/2022",
+      "31/12/2026"
+     ],
+     "url_documento": null
+    }
+   ]
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/cidadao/informacao/plano_anual_contratacoes",
+   "titulo": "Plano de Contratações Anual (PAC)",
+   "lida_em_utc": "2026-12-24T15:12Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "Órgão",
+    "Vigência",
+    "Data de Publicação"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "Plano de Contratações Anual",
+      "01/01/2026 a 31/12/2026",
+      "13/04/2026"
+     ],
+     "url_documento": null,
+     "pagina_do_registro": "https://goiania.nucleogov.com.br/informacao/plano_anual_contratacoes_detalhes/id=2",
+     "anexo_exibido": "Plano de Contratações 2026.pdf"
+    },
+    {
+     "celulas": [
+      "Plano de Contratações Anual",
+      "01/01/2025 a 31/12/2025",
+      "29/05/2025"
+     ],
+     "url_documento": null
+    }
+   ]
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/cidadao/transparencia/tabeladiarias",
+   "titulo": "Tabela de Diárias",
+   "lida_em_utc": "2026-12-24T15:12Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "Documento",
+    "Início da Vigência",
+    "Data de Revisão",
+    "Final da Vigência"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "Tabela de Valores de Diárias",
+      "18/02/2013",
+      "14/04/2026",
+      "Tabela Vigente"
+     ],
+     "url_documento": "https://nucleogov.s3.us-east-2.amazonaws.com/pf_goiania/outros/89a6a12d61098476df3566f727d223c9.pdf"
+    }
+   ]
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/cidadao/transparencia/padraoremuneratorio",
+   "titulo": "Padrão Remuneratório",
+   "lida_em_utc": "2026-12-24T15:12Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "Documento",
+    "Data de Publicação",
+    "Data de Revisão",
+    ""
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "Padrão Remuneratório",
+      "08/05/2026",
+      "08/05/2026",
+      "Padrão Remuneratório Vigente"
+     ],
+     "url_documento": "https://nucleogov.s3.us-east-2.amazonaws.com/pf_goiania/outros/3df95d9222ea11422a2480b5a681a264.pdf",
+     "origem_do_endereco": "informado no pedido; não reaberto nesta leitura"
+    }
+   ]
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/outras_informacoes/plano_municipal_saude",
+   "titulo": "Plano Municipal de Saúde",
+   "lida_em_utc": "2026-12-24T15:12Z",
+   "atualizado_em_na_pagina": null,
+   "total_no_paginador": null,
+   "colunas": [
+    "Plano",
+    "Vigência",
+    "Publicação"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "Plano Municipal de Saúde",
+      "2026 - 2029",
+      "03/02/2026"
+     ],
+     "url_documento": null,
+     "pagina_do_registro": "https://goiania.nucleogov.com.br/outras_informacoes/plano_municipal_saude_detalhes/id=28",
+     "anexo_exibido": "PMS 2026 A 2029.pdf",
+     "anexo_publicacao": "04/02/2026"
+    },
+    {
+     "celulas": [
+      "Plano Municipal de Saúde",
+      "2022 - 2025",
+      "01/10/2021"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Plano Municipal de Saúde",
+      "2018 - 2021",
+      "01/03/2018"
+     ],
+     "url_documento": null
+    }
+   ]
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/programacao_anual_saude",
+   "titulo": "Programação Anual da Saúde",
+   "lida_em_utc": "2026-12-24T15:13Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "Descrição",
+    "Ano",
+    "Data de Publicação"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "Programação Anual da Saúde",
+      "2026",
+      "16/03/2026"
+     ],
+     "url_documento": null,
+     "pagina_do_registro": "https://goiania.nucleogov.com.br/outras_informacoes/programacao_anual_saude_detalhes/id=8",
+     "anexo_exibido": "PAS_2026_REVISADA_PELO_CMS_17AGO2026.pdf"
+    },
+    {
+     "celulas": [
+      "Programação Anual da Saúde",
+      "2025",
+      "06/12/2024"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Programação Anual da Saúde",
+      "2024",
+      "01/10/2023"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Programação Anual da Saúde",
+      "2023",
+      "28/07/2023"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Programação Anual da Saúde",
+      "2022",
+      "27/02/2023"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Programação Anual da Saúde",
+      "2021",
+      "17/03/2021"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Programação Anual da Saúde",
+      "2020",
+      "07/11/2020"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Programação Anual da Saúde",
+      "2019",
+      "01/10/2020"
+     ],
+     "url_documento": null
+    }
+   ]
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/outras_informacoes/relatoriosanualdegestao",
+   "titulo": "Relatórios Anual de Gestão",
+   "lida_em_utc": "2026-12-24T15:13Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "Relatório",
+    "Ano",
+    "Data de Publicação"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "Relatório de Gestão da Saúde",
+      "2025",
+      "30/03/2026"
+     ],
+     "url_documento": null,
+     "pagina_do_registro": "https://goiania.nucleogov.com.br/outras_informacoes/relatorioanualdegestao/id=10",
+     "anexo_exibido": "rag_.pdf"
+    },
+    {
+     "celulas": [
+      "Relatório de Gestão da Saúde",
+      "2024",
+      "09/05/2025"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Relatório de Gestão da Saúde",
+      "2023",
+      "05/01/2024"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Relatório de Gestão da Saúde",
+      "2022",
+      "28/07/2023"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Relatório de Gestão da Saúde",
+      "2021",
+      "01/05/2022"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Relatório de Gestão da Saúde",
+      "2020",
+      "29/12/2020"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Relatório de Gestão da Saúde",
+      "2019",
+      "30/12/2019"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Relatório de Gestão da Saúde",
+      "2018",
+      "03/07/2018"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "Relatório de Gestão da Saúde",
+      "2017",
+      "22/05/2018"
+     ],
+     "url_documento": null
+    }
+   ]
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/pareceres_conselhos_saude",
+   "titulo": "Pareceres do Conselho de Saúde",
+   "lida_em_utc": "2026-12-24T15:14Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "Descrição",
+    "Data do Parecer",
+    "Status",
+    "Conselho"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "A Prefeitura de Goiânia, declara Inexistência de Pareceres referente ao Conselho de Saúde no período consultado, 01 de Janeiro de 2023 até 08 de Dezembro de 2026. Visualizar Declaração."
+     ],
+     "url_documento": "https://goiania.nucleogov.com.br/p/declaracao/35"
+    }
+   ],
+   "observacao": "Página de declaração: Esta instituição, não realizou Pareceres referente aos Conselho de Saúde no período De 01 de Janeiro de 2023 até 08 de Dezembro de 2026. Declaração atualizada em: 08/12/2026"
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/outras_informacoes/pareceres_conselhos_assistencia_social",
+   "titulo": "Pareceres do Conselho de Assistência Social",
+   "lida_em_utc": "2026-12-24T15:14Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "Descrição",
+    "Data do Parecer",
+    "Status",
+    "Conselho"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "A Prefeitura de Goiânia, declara Inexistência de Pareceres referente ao Conselho de Assistência Social no período consultado, 01 de Janeiro de 2023 até 08 de Dezembro de 2026. Visualizar Declaração."
+     ],
+     "url_documento": "https://goiania.nucleogov.com.br/p/declaracao/34"
+    }
+   ],
+   "observacao": "Página de declaração: Esta instituição, não realizou Pareceres referente ao Conselho de Assistência Social no período de De 01 de Janeiro de 2023 até 08 de Dezembro de 2026. Declaração atualizada em: 08/12/2026"
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/outras_informacoes/pareceres_conselhos_fundeb",
+   "titulo": "Pareceres do Conselho do Fundeb",
+   "lida_em_utc": "2026-12-24T15:14Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "Descrição",
+    "Data do Parecer",
+    "Status",
+    "Conselho"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "O Conselho Pleno do CACS-FUNDEB Goiânia, em Sessão Plenária virtual Ordinária, realizada no dia 27 de março de 2026, conforme Ata nº 002/2026, analisou o processo e o balancete de Prestações de Contas dos Recursos do FUNDEB,...",
+      "27/03/2026",
+      "Aprovado",
+      "Conselho do Fundeb"
+     ],
+     "url_documento": null,
+     "pagina_do_registro": "https://goiania.nucleogov.com.br/outras_informacoes/parecer_conselho_fundeb/id=1",
+     "anexo_exibido": "JANEIRO-2026-ASSINADA.pdf",
+     "descricao_no_registro": "O Conselho Pleno do CACS-FUNDEB Goiânia, em Sessão Plenária virtual Ordinária, realizada no dia 27 de março de 2026, conforme Ata nº 002/2026, analisou o processo e o balancete de Prestações de Contas dos Recursos do FUNDEB, executados pela Secretaria Municipal de Educação de Goiânia (SME), com os recursos relativos ao mês de janeiro de 2026. Assim foi verificado a relação nominal dos profissionais que são remunerados por este fundo, lotados nas unidades educacionais municipais, bem como suas funções; também foram apurados os balancetes"
+    },
+    {
+     "celulas": [
+      "O Conselho Pleno do CACS-FUNDEB Goiânia, em Sessão Plenária virtual Ordinária, realizada no dia 27 de março de 2026, conforme Ata nº 002/2026, analisou o processo e o balancete de Prestações de Contas dos Recursos do FUNDEB,...",
+      "27/03/2026",
+      "Aprovado",
+      "Conselho do Fundeb"
+     ],
+     "url_documento": null,
+     "pagina_do_registro": "https://goiania.nucleogov.com.br/outras_informacoes/parecer_conselho_fundeb/id=2",
+     "anexo_exibido": "CERTIDAO-FEVEREIRO-ASSINADA.pdf",
+     "descricao_no_registro": "O Conselho Pleno do CACS-FUNDEB Goiânia, em Sessão Plenária virtual Ordinária, realizada no dia 27 de março de 2026, conforme Ata nº 002/2026, analisou o processo e o balancete de Prestações de Contas dos Recursos do FUNDEB, executados pela Secretaria Municipal de Educação de Goiânia (SME), com os recursos relativos ao mês de fevereiro de 2026. Assim foi verificado a relação nominal dos profissionais que são remunerados por este fundo, lotados nas unidades educacionais municipais, bem como suas funções; também foram apurados os balancetes"
+    }
+   ]
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/relatorios_conselhos_saude",
+   "titulo": "Relatórios do Conselho de Saúde",
+   "lida_em_utc": "2026-12-24T15:15Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "Descrição",
+    "Conselho",
+    "Publicação"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "A Prefeitura de Goiânia, declara Inexistência de Relatórios referente ao Conselho de Saúde no período consultado, 01 de Janeiro de 2023 até 08 de Dezembro de 2026. Visualizar Declaração."
+     ],
+     "url_documento": "https://goiania.nucleogov.com.br/p/declaracao/37"
+    }
+   ],
+   "observacao": "Página de declaração: Esta instituição, não realizou Relatórios referente ao Conselho de Saúde no período de De 01 de Janeiro de 2023 até 08 de Dezembro de 2026. Declaração atualizada em: 08/12/2026"
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/outras_informacoes/relatorios_conselhos_assistencia_social",
+   "titulo": "Relatórios do Conselho de Assistência Social",
+   "lida_em_utc": "2026-12-24T15:15Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "Descrição",
+    "Conselho",
+    "Publicação"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "A Prefeitura de Goiânia, declara Inexistência de Relatórios referente ao Conselho de Assistência Social no período consultado, 01 de Janeiro de 2023 até 08 de Dezembro de 2026. Visualizar Declaração."
+     ],
+     "url_documento": "https://goiania.nucleogov.com.br/p/declaracao/33"
+    }
+   ],
+   "observacao": "Página de declaração: Esta instituição, não realizou Relatórios referente ao Conselho de Assistência Social no período de De 01 de Janeiro de 2023 até 08 de Dezembro de 2026. Declaração atualizada em: 08/12/2026"
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/outras_informacoes/relatorios_conselhos_fundeb",
+   "titulo": "Relatórios do Conselho do Fundeb",
+   "lida_em_utc": "2026-12-24T15:15Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "Descrição",
+    "Conselho",
+    "Publicação"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "A Prefeitura de Goiânia, declara Inexistência de Relatórios referente ao Conselho do Fundeb no período consultado, 01 de Janeiro de 2023 até 08 de Dezembro de 2026. Visualizar Declaração."
+     ],
+     "url_documento": "https://goiania.nucleogov.com.br/p/declaracao/36"
+    }
+   ],
+   "observacao": "Página de declaração: Esta instituição, não realizou Relatórios referente ao Conselho do Fundeb no período de De 01 de Janeiro de 2023 até 08 de Dezembro de 2026. Declaração atualizada em: 08/12/2026"
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/outras_informacoes/atas_conselhos?conselho=1",
+   "titulo": "Atas dos Conselhos (filtro: Conselho de Saúde)",
+   "lida_em_utc": "2026-12-24T15:15Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": 16,
+   "colunas": [
+    "Número",
+    "Data da Realização",
+    "Tipo de Reunião",
+    "Conselho"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "107/2026",
+      "08/04/2026",
+      "Extraordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "318/2025",
+      "17/12/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "320/2025",
+      "16/12/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "317/2025",
+      "26/11/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "316/2025",
+      "29/10/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "315/2025",
+      "24/09/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "314/2025",
+      "27/08/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "313/2025",
+      "30/07/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "312/2025",
+      "20/07/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "108/2025",
+      "06/06/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "311/2025",
+      "28/05/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "310/2025",
+      "30/04/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "309/2025",
+      "26/03/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "308/2025",
+      "26/02/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "307/2025",
+      "29/01/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "319/2025",
+      "28/01/2025",
+      "Ordinária",
+      "Conselho de Saúde"
+     ],
+     "url_documento": null
+    }
+   ]
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/outras_informacoes/atas_conselhos?conselho=3",
+   "titulo": "Atas dos Conselhos (filtro: Conselho de Assistência Social)",
+   "lida_em_utc": "2026-12-24T15:16Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "Número",
+    "Data da Realização",
+    "Tipo de Reunião",
+    "Conselho"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "424/2026",
+      "26/03/2026",
+      "Extraordinária",
+      "Conselho de Assistência Social"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "425/2026",
+      "26/02/2026",
+      "Extraordinária",
+      "Conselho de Assistência Social"
+     ],
+     "url_documento": null
+    }
+   ]
+  },
+  {
+   "pagina": "https://goiania.nucleogov.com.br/cidadao/outras_informacoes/atas_conselhos?conselho=2",
+   "titulo": "Atas dos Conselhos (filtro: Conselho do Fundeb)",
+   "lida_em_utc": "2026-12-24T15:16Z",
+   "atualizado_em_na_pagina": "23/12/2026",
+   "total_no_paginador": null,
+   "colunas": [
+    "Número",
+    "Data da Realização",
+    "Tipo de Reunião",
+    "Conselho"
+   ],
+   "linhas": [
+    {
+     "celulas": [
+      "002/2026",
+      "27/03/2026",
+      "Ordinária",
+      "Conselho do Fundeb"
+     ],
+     "url_documento": null
+    },
+    {
+     "celulas": [
+      "001/2026",
+      "29/01/2026",
+      "Ordinária",
+      "Conselho do Fundeb"
+     ],
+     "url_documento": null
+    }
+   ]
+  }
+ ],
+ "marca": "leitura de tela"
+}

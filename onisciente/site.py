@@ -85,6 +85,12 @@ def montar(saida: Path, docs: Path = DOCS, brutos: Path | None = None) -> dict:
         else:
             shutil.copy2(item, destino)
             _trocar(destino, _DO_PAINEL)
+    # 24/12/2026: as listas inteiras do portal da Prefeitura, que a tela portal.html abre a pedido.
+    listas = RAIZ / "dados" / "onisciente" / "portal"
+    if listas.is_dir() and docs == DOCS:
+        (saida / "portal").mkdir(exist_ok=True)
+        for arq in sorted(listas.glob("*.jsonl.gz")):
+            shutil.copy2(arq, saida / "portal" / arq.name)
     copias = None
     if brutos is not None:
         from .brutos import publicar_copias

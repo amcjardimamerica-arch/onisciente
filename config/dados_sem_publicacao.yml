@@ -83,16 +83,16 @@ pedidos:
 
   - id: tabelas_de_carreira
     o_que_falta: >-
-      As tabelas de vencimento de cada carreira do Poder Executivo (planos de carreira das Leis 7.998/2000,
-      8.623/2008, 8.916/2010, 9.128/2011, 9.129/2011 e demais), vigentes em abril e em dezembro de 2024, 2025 e 2026,
-      ou seja, antes e depois de cada revisão geral anual das Leis 11.248/2024, 11.479/2025 e 11.668/2026
+      A tabela de vencimentos do magistério (Lei Complementar 91/2000 e alterações) e, das demais carreiras do Poder
+      Executivo, as tabelas vigentes em abril e em dezembro de 2024, 2025 e 2026, antes e depois de cada revisão geral
+      anual das Leis 11.248/2024, 11.479/2025 e 11.668/2026: o portal publica só a de setembro de 2025, sem o magistério
     periodo: "2024 a 2026"
     conferencia_impedida: "Revisão geral anual aplicada a todas as carreiras pelo mesmo índice e piso do magistério"
     onde_deveria_estar: "Portal da Transparência de Goiânia, pessoal, estrutura remuneratória"
     fundamento: "Constituição Federal, art. 37, X; Lei 12.527/2011, art. 8º, § 1º, III; Lei municipal 9.262/2013, art. 7º"
     orgao: "Secretaria Municipal de Administração de Goiânia"
-    requisitos: [110, 111]
-    origem: "Rascunho do bloco 6 (03/12/2026)"
+    requisitos: [111]
+    origem: "Padrão Remuneratório lido na tela em 24/12/2026 (18 páginas, todas de setembro de 2025); a revisão já é medida na folha"
     cobre: ["Tabelas de vencimento de cada carreira"]
 
   - id: imoveis_locados

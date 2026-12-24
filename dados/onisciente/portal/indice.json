@@ -1,0 +1,3358 @@
+{
+ "modulos": {
+  "ordem_cronologica": {
+   "nome": "Pagamentos na ordem cronológica",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_DespesasOrdemCronologica.aspx",
+   "recortes": {
+    "2024-01": {
+     "lido_em": "2026-12-24T15:25:58+00:00",
+     "sha256": "80ae6f6a72eec87ee35b2fd9f775b22fefcc84cba408be42b58505bd438dfd82",
+     "bytes": 859062,
+     "linhas_na_fonte": 1290,
+     "linhas": 1290,
+     "com_data_de_outro_periodo": 2
+    },
+    "2024-02": {
+     "lido_em": "2026-12-24T15:26:02+00:00",
+     "sha256": "82589110c84be58ddb0eda157f6d974ab95e34306c1f5019807fe3db719922be",
+     "bytes": 1892855,
+     "linhas_na_fonte": 2844,
+     "linhas": 2844,
+     "com_data_de_outro_periodo": 29
+    },
+    "2024-03": {
+     "lido_em": "2026-12-24T15:26:05+00:00",
+     "sha256": "c002804d1f07724f3b64238df2a7118d08e01876ee098f5b6d943f6081458166",
+     "bytes": 2224045,
+     "linhas_na_fonte": 3342,
+     "linhas": 3342,
+     "com_data_de_outro_periodo": 150
+    },
+    "2024-04": {
+     "lido_em": "2026-12-24T15:26:09+00:00",
+     "sha256": "153a4050d9f882542f00d31fd5cc74049b805da2e4d9ccb065d92a1146c54975",
+     "bytes": 1849025,
+     "linhas_na_fonte": 2778,
+     "linhas": 2778,
+     "com_data_de_outro_periodo": 10
+    },
+    "2024-05": {
+     "lido_em": "2026-12-24T15:26:12+00:00",
+     "sha256": "b90dd9610338a998e13e2748888da4614bc3a76cdbbee963fb39ac100473ebf3",
+     "bytes": 1936549,
+     "linhas_na_fonte": 2909,
+     "linhas": 2909,
+     "com_data_de_outro_periodo": 9
+    },
+    "2024-06": {
+     "lido_em": "2026-12-24T15:26:15+00:00",
+     "sha256": "b0757081d7536d1cc2cf025f930e1855ea51e96c668732c2454f2bfe084d8491",
+     "bytes": 2176326,
+     "linhas_na_fonte": 3270,
+     "linhas": 3270,
+     "com_data_de_outro_periodo": 22
+    },
+    "2024-07": {
+     "lido_em": "2026-12-24T15:26:19+00:00",
+     "sha256": "f8a0cc406dc2f81ffb77d4243754ef659256d95dfedca7920a0bc43f5f2f5171",
+     "bytes": 2309999,
+     "linhas_na_fonte": 3471,
+     "linhas": 3471,
+     "com_data_de_outro_periodo": 9
+    },
+    "2024-08": {
+     "lido_em": "2026-12-24T15:26:22+00:00",
+     "sha256": "148d526a46778243b9df1c79cc2d79c8ad3661effe1f16401aa99c1d6a739b7f",
+     "bytes": 1824763,
+     "linhas_na_fonte": 2742,
+     "linhas": 2742,
+     "com_data_de_outro_periodo": 29
+    },
+    "2024-09": {
+     "lido_em": "2026-12-24T15:26:25+00:00",
+     "sha256": "4a4fc456cd2973290138e98a8171833ac025c66b46f7a4170f6da5627f3ebf79",
+     "bytes": 1625397,
+     "linhas_na_fonte": 2442,
+     "linhas": 2442,
+     "com_data_de_outro_periodo": 5
+    },
+    "2024-10": {
+     "lido_em": "2026-12-24T15:26:29+00:00",
+     "sha256": "f89d9092879005c54663236becd39b017f22c8ba2ed041930e8c8c1a14527698",
+     "bytes": 1622588,
+     "linhas_na_fonte": 2438,
+     "linhas": 2438,
+     "com_data_de_outro_periodo": 24
+    },
+    "2024-11": {
+     "lido_em": "2026-12-24T15:26:33+00:00",
+     "sha256": "9406dc321a7f5ef69e12617d0c790b327a69ef480c791668c826de9a86d3efd0",
+     "bytes": 1818290,
+     "linhas_na_fonte": 2732,
+     "linhas": 2732,
+     "com_data_de_outro_periodo": 58
+    },
+    "2024-12": {
+     "lido_em": "2026-12-24T15:26:36+00:00",
+     "sha256": "ca22c72c79cf38b00559316d0aab0464a506cf189e619e0e6b989c42a4873848",
+     "bytes": 1938944,
+     "linhas_na_fonte": 2913,
+     "linhas": 2913,
+     "com_data_de_outro_periodo": 23
+    },
+    "2025-01": {
+     "lido_em": "2026-12-24T15:26:40+00:00",
+     "sha256": "aa2288285f70acb642bdbdd6279e65e405a1dcd2dd42cf8893d90329a3873455",
+     "bytes": 826296,
+     "linhas_na_fonte": 1241,
+     "linhas": 1241
+    },
+    "2025-02": {
+     "lido_em": "2026-12-24T15:26:43+00:00",
+     "sha256": "93c75141de9601ee6d2673660507e335386225dbb44fb052a6b14c2659ced530",
+     "bytes": 1226592,
+     "linhas_na_fonte": 1843,
+     "linhas": 1843,
+     "com_data_de_outro_periodo": 22
+    },
+    "2025-03": {
+     "lido_em": "2026-12-24T15:26:46+00:00",
+     "sha256": "d091125d80641b5c76d5fb36db25574d39b67e16c8ff3a269a3bb51fae3cb914",
+     "bytes": 1623683,
+     "linhas_na_fonte": 2440,
+     "linhas": 2440,
+     "com_data_de_outro_periodo": 30
+    },
+    "2025-04": {
+     "lido_em": "2026-12-24T15:26:49+00:00",
+     "sha256": "f9046841e6dd02f45e9e451f4a978202959dea4991599b1325d4ef2bc98d0d6a",
+     "bytes": 2027121,
+     "linhas_na_fonte": 3046,
+     "linhas": 3046,
+     "com_data_de_outro_periodo": 16
+    },
+    "2025-05": {
+     "lido_em": "2026-12-24T15:26:52+00:00",
+     "sha256": "e69d88fd989b2d3dbde57caa244d056064d8fbdca8a343e0085953db2220032b",
+     "bytes": 1878111,
+     "linhas_na_fonte": 2822,
+     "linhas": 2822,
+     "com_data_de_outro_periodo": 8
+    },
+    "2025-06": {
+     "lido_em": "2026-12-24T15:26:55+00:00",
+     "sha256": "470ed42afd23014c359f4294c63e2fdf1070077f00671499a9633f8273b2cfbd",
+     "bytes": 1811376,
+     "linhas_na_fonte": 2722,
+     "linhas": 2722,
+     "com_data_de_outro_periodo": 21
+    },
+    "2025-07": {
+     "lido_em": "2026-12-24T15:26:58+00:00",
+     "sha256": "3adc2a3d42943cf4287bda60c9897dc4982f3451bc6b848cd57ae5d4abed1df1",
+     "bytes": 1557660,
+     "linhas_na_fonte": 2340,
+     "linhas": 2340,
+     "com_data_de_outro_periodo": 52
+    },
+    "2025-08": {
+     "lido_em": "2026-12-24T15:27:01+00:00",
+     "sha256": "a5c8467dbdd320d95ee112e8c4cd4f5136b5994970b89f323d2c92fe23250df3",
+     "bytes": 1855727,
+     "linhas_na_fonte": 2788,
+     "linhas": 2788,
+     "com_data_de_outro_periodo": 97
+    },
+    "2025-09": {
+     "lido_em": "2026-12-24T15:27:05+00:00",
+     "sha256": "350d38b6ea472b1d3e7002116e1c3021439e786f102b3883261b0a71901e245f",
+     "bytes": 1722543,
+     "linhas_na_fonte": 2588,
+     "linhas": 2588,
+     "com_data_de_outro_periodo": 153
+    },
+    "2025-10": {
+     "lido_em": "2026-12-24T15:27:08+00:00",
+     "sha256": "cfb1b85e39e63b63861c175564df7b4abe9ebb4b1633c8b0c9e4ad5a5cfbb0ca",
+     "bytes": 2163080,
+     "linhas_na_fonte": 3250,
+     "linhas": 3250,
+     "com_data_de_outro_periodo": 254
+    },
+    "2025-11": {
+     "lido_em": "2026-12-24T15:27:12+00:00",
+     "sha256": "26f226e1531427584db915f97c4c93b31cafcd17bc1b21dabd15a5480afb6668",
+     "bytes": 2063255,
+     "linhas_na_fonte": 3100,
+     "linhas": 3100,
+     "com_data_de_outro_periodo": 92
+    },
+    "2025-12": {
+     "lido_em": "2026-12-24T15:27:15+00:00",
+     "sha256": "f1aaf8dfcfb8d05101466f9534cbf02f3b4bb9c0a7a048f595df4a3c523b75f8",
+     "bytes": 2376217,
+     "linhas_na_fonte": 3570,
+     "linhas": 3570,
+     "com_data_de_outro_periodo": 192
+    },
+    "2026-01": {
+     "lido_em": "2026-12-24T15:27:18+00:00",
+     "sha256": "8edfbe2e951646669cd2a09e08dac553b8093683dbcf658ce440c0097d42934c",
+     "bytes": 1186164,
+     "linhas_na_fonte": 1782,
+     "linhas": 1782
+    },
+    "2026-02": {
+     "lido_em": "2026-12-24T15:27:21+00:00",
+     "sha256": "5ddfe0e22e29c3dc17800c121364c3c1a47c56e7300ebd061059f477d40ccfac",
+     "bytes": 1790195,
+     "linhas_na_fonte": 2689,
+     "linhas": 2689,
+     "com_data_de_outro_periodo": 207
+    },
+    "2026-03": {
+     "lido_em": "2026-12-24T15:27:24+00:00",
+     "sha256": "e2327a1aa5372f571acba6cff8a17454e05c9b8906796172eadcd6e77526588d",
+     "bytes": 2639786,
+     "linhas_na_fonte": 3966,
+     "linhas": 3966,
+     "com_data_de_outro_periodo": 427
+    },
+    "2026-04": {
+     "lido_em": "2026-12-24T15:27:28+00:00",
+     "sha256": "97774df0b5dbc5cf16bedcc80f6317889707776382142b1a83e3b0eeec69bc5e",
+     "bytes": 1930350,
+     "linhas_na_fonte": 2900,
+     "linhas": 2900,
+     "com_data_de_outro_periodo": 245
+    },
+    "2026-05": {
+     "lido_em": "2026-12-24T15:27:31+00:00",
+     "sha256": "5b01c6eb41066febc301a1dfd2c438868a9832f4230e674829c3c31d9c317f56",
+     "bytes": 2031481,
+     "linhas_na_fonte": 3053,
+     "linhas": 3053,
+     "com_data_de_outro_periodo": 209
+    },
+    "2026-06": {
+     "lido_em": "2026-12-24T15:27:35+00:00",
+     "sha256": "ddc10bc5cdabb4f7027d7a2070c147e6ce4282339a0a7193d94550a7eef3b52b",
+     "bytes": 1822374,
+     "linhas_na_fonte": 2738,
+     "linhas": 2738,
+     "com_data_de_outro_periodo": 101
+    },
+    "2026-07": {
+     "lido_em": "2026-12-24T15:27:38+00:00",
+     "sha256": "0cfcd6e50600a1b6991aaa62c41bbd45e6aa06259ad198825b98a819266bf070",
+     "bytes": 1966118,
+     "linhas_na_fonte": 2954,
+     "linhas": 2954,
+     "com_data_de_outro_periodo": 82
+    },
+    "2026-08": {
+     "lido_em": "2026-12-24T15:27:42+00:00",
+     "sha256": "ca62aa97d07bf0ebc2158568f8166680acf07606c9847946404e7fee1893986d",
+     "bytes": 2169637,
+     "linhas_na_fonte": 3260,
+     "linhas": 3260,
+     "com_data_de_outro_periodo": 122
+    },
+    "2026-09": {
+     "lido_em": "2026-12-24T15:27:45+00:00",
+     "sha256": "d26d4a11293d4cbc585cf3eb769d79448435d54bc348beb3eb6cb1ff43bdc60b",
+     "bytes": 1967812,
+     "linhas_na_fonte": 2956,
+     "linhas": 2956,
+     "com_data_de_outro_periodo": 99
+    },
+    "2026-10": {
+     "lido_em": "2026-12-24T15:50:30+00:00",
+     "sha256": "1f1308d540fcda5dec79f170cdc637e70c4b871fefad30fddd21f5110e81c68a",
+     "bytes": 1868514,
+     "linhas_na_fonte": 2807,
+     "linhas": 2807,
+     "com_data_de_outro_periodo": 232
+    },
+    "2026-11": {
+     "lido_em": "2026-12-24T15:50:34+00:00",
+     "sha256": "bd1bba1eeb09e4929c4e51ddafeb52cfed731057fda49ceb1441ee64f2c76a18",
+     "bytes": 2087646,
+     "linhas_na_fonte": 3136,
+     "linhas": 3136,
+     "com_data_de_outro_periodo": 216
+    },
+    "2026-12": {
+     "lido_em": "2026-12-24T15:50:38+00:00",
+     "sha256": "c3117cba49f091a6f1763866cc824edbab4da5479bf788c20f2de7029271ae14",
+     "bytes": 1750530,
+     "linhas_na_fonte": 2629,
+     "linhas": 2629,
+     "com_data_de_outro_periodo": 82
+    }
+   },
+   "colunas": [
+    "Orgao",
+    "Fonte",
+    "DataLiquidacao",
+    "DataPagamento",
+    "Credor",
+    "NrEmpenho",
+    "NrOP",
+    "VlPago",
+    "Justificativa"
+   ],
+   "arquivos": {
+    "ordem_cronologica_2024.jsonl.gz": {
+     "linhas": 33171,
+     "sha256": "6f0a326dc19a1aad2eded0cc64fdbceffdff29a214804a654e50606812a35796"
+    },
+    "ordem_cronologica_2025.jsonl.gz": {
+     "linhas": 31750,
+     "sha256": "0ad80079ce61766285ad6e848b5c65a8fafbc7392a385a29e795ada85207c3ec"
+    },
+    "ordem_cronologica_2026.jsonl.gz": {
+     "linhas": 34870,
+     "sha256": "d117288366c7ecae7175418306f0f360ef4f8926434a591d3a6e0257f6f145ef"
+    }
+   }
+  },
+  "transferencias": {
+   "nome": "Convênios e transferências realizadas",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_DespesasTransferencias.aspx",
+   "recortes": {
+    "2024": {
+     "lido_em": "2026-12-24T15:28:00+00:00",
+     "sha256": "7964a1e862d88fd4381b7c938e9c5b6f43752af35c0612f54143b4fce743be5b",
+     "bytes": 220075,
+     "linhas_na_fonte": 483,
+     "linhas": 483
+    },
+    "2025": {
+     "lido_em": "2026-12-24T15:28:55+00:00",
+     "sha256": "6bf7735f13d01ec632d90d693112594dea2faf0fe0791bffef0da476c5150b54",
+     "bytes": 183542,
+     "linhas_na_fonte": 453,
+     "linhas": 453
+    },
+    "2026": {
+     "lido_em": "2026-12-24T15:50:44+00:00",
+     "sha256": "01cbeee404d77dbbfeb7d27ad1ff44e248f5cef4ce20d5076df6507a32cdbbd8",
+     "bytes": 196794,
+     "linhas_na_fonte": 521,
+     "linhas": 521
+    }
+   },
+   "colunas": [
+    "CNPJDestino",
+    "NomeDestino",
+    "Numero_Ano",
+    "Objeto",
+    "ValorTotal",
+    "ValorRepassado",
+    "DataPublicacao",
+    "VigenciaIni",
+    "VigenciaFim"
+   ],
+   "arquivos": {
+    "transferencias_2024.jsonl.gz": {
+     "linhas": 483,
+     "sha256": "0aafee3eb3c1ce034b339330def4a4e73672e5d66316e130faf87692950585a1"
+    },
+    "transferencias_2025.jsonl.gz": {
+     "linhas": 453,
+     "sha256": "93d8598cf4646aa2dbdac2b92688a5e1fe86173d6b4b26468cc13facbf7ea5be"
+    },
+    "transferencias_2026.jsonl.gz": {
+     "linhas": 521,
+     "sha256": "e68e4f0268d1ed51a00cb727683efd916581c2bca6288af95be2089fb28e0b5c"
+    }
+   }
+  },
+  "acordos": {
+   "nome": "Acordos e parcerias sem repasse",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_AcordoseParcerias.aspx",
+   "recortes": {
+    "2024": {
+     "lido_em": "2026-12-24T15:30:54+00:00",
+     "sha256": "06ad9d45e02d5b064097a826b6aa2261cdbeef6ac3f1ffcaff2db3d16017aef3",
+     "bytes": 42299,
+     "linhas_na_fonte": 70,
+     "linhas": 70,
+     "com_data_de_outro_periodo": 63
+    },
+    "2025": {
+     "lido_em": "2026-12-24T15:31:00+00:00",
+     "sha256": "d1ce2f4585dac07278bb12fabb96e2d4913192a3cd039f0f1299fc157a2b0fb2",
+     "bytes": 44500,
+     "linhas_na_fonte": 79,
+     "linhas": 79,
+     "com_data_de_outro_periodo": 76
+    },
+    "2026": {
+     "lido_em": "2026-12-24T15:51:43+00:00",
+     "sha256": "8416ab91b93af5f44a0fe2ad536d4ed73c1d61c03b79de2e5a5c08d14845fccb",
+     "bytes": 19178,
+     "linhas_na_fonte": 35,
+     "linhas": 35,
+     "com_data_de_outro_periodo": 34
+    }
+   },
+   "colunas": [
+    "NrContrato",
+    "NrContratoSCC",
+    "NrAditivo",
+    "NmContratado",
+    "NmOrgao",
+    "TituloProjeto",
+    "InfoTipoConv",
+    "DtVigenciaIni",
+    "DtVigenciaFim",
+    "Objeto"
+   ],
+   "arquivos": {
+    "acordos_2024.jsonl.gz": {
+     "linhas": 70,
+     "sha256": "8526b2adb3f9fb60edab6a548188f83f7b29bf7637457e165f179a63d601ebcf"
+    },
+    "acordos_2025.jsonl.gz": {
+     "linhas": 79,
+     "sha256": "d2442adad9fd897b3607d4447cc015ead57b271bd8ae47982940513f34033ddf"
+    },
+    "acordos_2026.jsonl.gz": {
+     "linhas": 35,
+     "sha256": "48b5a6504baa55ad8a0da570fba96b6e7ae68388c696c1e56c81bde62b752880"
+    }
+   }
+  },
+  "contratos": {
+   "nome": "Contratos e convênios",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_ContratoseConvenios.aspx",
+   "recortes": {
+    "tudo": {
+     "lido_em": "2026-12-24T15:51:49+00:00",
+     "sha256": "f79b596211c1e1845b55e9b7e5d4c6e60a46ba5f2263793bd43d194a51db5763",
+     "bytes": 10830692,
+     "linhas_na_fonte": 23385,
+     "linhas": 7052
+    }
+   },
+   "colunas": [
+    "NrTransparencia",
+    "NumeroContratoSCC",
+    "NumeroAditivo",
+    "OrgaoExecutor",
+    "NrContratoAnoOrgao",
+    "NmContratado",
+    "TituloProjeto",
+    "Descricao_Objeto",
+    "DataPublicacao",
+    "DtFirmatura",
+    "DtVigenciaIni",
+    "DtVigenciaFim",
+    "NrProcessoSei",
+    "ValorContrato",
+    "Arquivo"
+   ],
+   "arquivos": {
+    "contratos.jsonl.gz": {
+     "linhas": 7052,
+     "sha256": "e09fb5107679e50703d8a07fb7939072553e6c8ee3610f867a4c5b60d1da63d7"
+    }
+   }
+  },
+  "fiscais": {
+   "nome": "Fiscais dos contratos",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_ContratoseConveniosFiscais.aspx",
+   "recortes": {
+    "2024": {
+     "lido_em": "2026-12-24T15:31:18+00:00",
+     "sha256": "2985f40f2c22aabb60b32cfb1d6ad8a71694f47e195f32e81b88c8b90e482e2e",
+     "bytes": 269703,
+     "linhas_na_fonte": 414,
+     "linhas": 414
+    },
+    "2025": {
+     "lido_em": "2026-12-24T15:31:27+00:00",
+     "sha256": "f5a2b4eff9ebbd499cb5918ecbc6c168192d36772d61b451ed1f993197e1ed13",
+     "bytes": 178012,
+     "linhas_na_fonte": 333,
+     "linhas": 333
+    },
+    "2026": {
+     "lido_em": "2026-12-24T15:51:57+00:00",
+     "sha256": "4252b92d677de1e144e37decdb859f38a946bcc3a617a3f20c5e7b57f8a02386",
+     "bytes": 223688,
+     "linhas_na_fonte": 391,
+     "linhas": 391
+    }
+   },
+   "colunas": [
+    "NomeFiscal",
+    "Orgao",
+    "Contratos"
+   ],
+   "arquivos": {
+    "fiscais_2024.jsonl.gz": {
+     "linhas": 414,
+     "sha256": "418c34d9aa24f687df450d523d8d8eac7d8dbbb4124faa4ba2ae96d697555c09"
+    },
+    "fiscais_2025.jsonl.gz": {
+     "linhas": 333,
+     "sha256": "5552518fec055dd33ce708ce04762fa5afc7bd3fe14734dbdc73433dc644c954"
+    },
+    "fiscais_2026.jsonl.gz": {
+     "linhas": 391,
+     "sha256": "6bc5386d6b40b50b1d1cc54903b2a713e76f765a7af797ded63d238156bd0886"
+    }
+   }
+  },
+  "licitacoes": {
+   "nome": "Processos licitatórios",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_Licitacoes.aspx",
+   "recortes": {
+    "2024": {
+     "lido_em": "2026-12-24T15:31:42+00:00",
+     "sha256": "c8057643fbfd7a655431316ec4fb2d3095c3763ea20ad0107a7032f2d902c70a",
+     "bytes": 215466,
+     "linhas_na_fonte": 480,
+     "linhas": 480,
+     "com_data_de_outro_periodo": 102
+    },
+    "2025": {
+     "lido_em": "2026-12-24T15:31:54+00:00",
+     "sha256": "1be65471a05acb493fe7b46a981e9cfa57f298eaf9581e5ea032eeffa2640639",
+     "bytes": 205458,
+     "linhas_na_fonte": 439,
+     "linhas": 439,
+     "com_data_de_outro_periodo": 54
+    },
+    "2026": {
+     "lido_em": "2026-12-24T15:52:04+00:00",
+     "sha256": "ef8b7f0995c5465654134f06ab965cdae620b6c530770c006fdbbaaf5b3140f0",
+     "bytes": 315097,
+     "linhas_na_fonte": 633,
+     "linhas": 633,
+     "com_data_de_outro_periodo": 54
+    }
+   },
+   "colunas": [
+    "Modalidade_Forma",
+    "Ano_Numero",
+    "Julgamento",
+    "Objeto_Empresa",
+    "Data_Abertura",
+    "Etapa",
+    "Valor_Estimado",
+    "Valor_Homologado",
+    "LicitacaoId",
+    "CampoOrdem",
+    "NrSequencial",
+    "StatSigiloso",
+    "StatExclusao",
+    "PessoaIdExclusao",
+    "DataHoraExclusao",
+    "MotivoExclusao",
+    "OrgaoId",
+    "modalidadeid",
+    "Ano"
+   ],
+   "arquivos": {
+    "licitacoes_2024.jsonl.gz": {
+     "linhas": 480,
+     "sha256": "d145ae282a1e5dcede76254fdf035f42156f8f8992ddb302562f8257d2dbb19c"
+    },
+    "licitacoes_2025.jsonl.gz": {
+     "linhas": 439,
+     "sha256": "2ecb7fe4b3ea49493e6cf07079ce072f0003f97fe8b42269a3adb816637ca906"
+    },
+    "licitacoes_2026.jsonl.gz": {
+     "linhas": 633,
+     "sha256": "571be7b8893615563b853ccca755e8bb8df2c937e6f7669a7225601e40f23b4c"
+    }
+   }
+  },
+  "processos_aquisicao": {
+   "nome": "Processos de aquisição",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_ProcessosAquisicao.aspx",
+   "recortes": {
+    "2024": {
+     "lido_em": "2026-12-24T15:52:15+00:00",
+     "sha256": "d6b24754c79a9cc77e84e6abf773018df313c166870dce2817defb4aee1bd0c5",
+     "bytes": 1367,
+     "linhas_na_fonte": 2,
+     "linhas": 2
+    },
+    "2025": {
+     "lido_em": "2026-12-24T15:52:18+00:00",
+     "sha256": "c501485afce09d4c9bf5ffa796350e3bc7febcf498006358d2c6ac054a7aeadb",
+     "bytes": 52,
+     "linhas_na_fonte": 0,
+     "linhas": 0
+    },
+    "2026": {
+     "lido_em": "2026-12-24T15:52:20+00:00",
+     "sha256": "c501485afce09d4c9bf5ffa796350e3bc7febcf498006358d2c6ac054a7aeadb",
+     "bytes": 52,
+     "linhas_na_fonte": 0,
+     "linhas": 0
+    }
+   },
+   "colunas": [
+    "Numero",
+    "Data Abertura",
+    "Descricao",
+    "Solicitante",
+    "Situacao"
+   ],
+   "arquivos": {
+    "processos_aquisicao_2024.jsonl.gz": {
+     "linhas": 2,
+     "sha256": "21326e06cf496c7f55c05e3b1b61a2ffc893d2899c578bf5c9ab420a4762873e"
+    },
+    "processos_aquisicao_2025.jsonl.gz": {
+     "linhas": 0,
+     "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    "processos_aquisicao_2026.jsonl.gz": {
+     "linhas": 0,
+     "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    }
+   }
+  },
+  "sancoes": {
+   "nome": "Empresas e pessoas sancionadas",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_ListaSancoes.aspx",
+   "recortes": {
+    "tudo": {
+     "lido_em": "2026-12-24T15:52:22+00:00",
+     "sha256": "513c2c129891248509faed9af9187746292ae95b09f3e62c2225a47bfafd0f17",
+     "bytes": 1109,
+     "linhas_na_fonte": 2,
+     "linhas": 2
+    }
+   },
+   "colunas": [
+    "Empresa",
+    "NumeroCpfCnpj",
+    "Orgao",
+    "AnoLicitacao",
+    "NumeroLicitacao",
+    "Objeto",
+    "DataInicioSancao",
+    "DataFimSansao"
+   ],
+   "arquivos": {
+    "sancoes.jsonl.gz": {
+     "linhas": 2,
+     "sha256": "3bc66ae6fdc54d8e20fc7670409948d8885a55e4e1eeae000b654cd69860bbf2"
+    }
+   }
+  },
+  "diarias": {
+   "nome": "Diárias e passagens",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_DiariasPassagens.aspx",
+   "recortes": {
+    "2024": {
+     "lido_em": "2026-12-24T15:32:22+00:00",
+     "sha256": "bfd82cef6ecf2d5c2c190334a3a899395ba333e7a0f154dd98755c9bf573d432",
+     "bytes": 22523,
+     "linhas_na_fonte": 71,
+     "linhas": 71
+    },
+    "2025": {
+     "lido_em": "2026-12-24T15:32:24+00:00",
+     "sha256": "9404b9c82855f89d6037647d69cf286ab255cc719b74ae6b4b7c2c27b879fdba",
+     "bytes": 69336,
+     "linhas_na_fonte": 201,
+     "linhas": 201
+    },
+    "2026": {
+     "lido_em": "2026-12-24T15:52:24+00:00",
+     "sha256": "881277837ab7f0c88ab70a9a87849b46a310552731b57865cfd3d8d9cc755cea",
+     "bytes": 21262,
+     "linhas_na_fonte": 52,
+     "linhas": 52
+    }
+   },
+   "colunas": [
+    "Servidor",
+    "Orgao",
+    "Cargo",
+    "Tipo",
+    "DataInicio",
+    "DataFim",
+    "DiariasUsufruidas",
+    "Destino",
+    "Esfera",
+    "Motivo",
+    "Valor"
+   ],
+   "arquivos": {
+    "diarias_2024.jsonl.gz": {
+     "linhas": 71,
+     "sha256": "af53c02eeb2911e5a6a1e279cdcbf8ea1c4731194a40062ba3c7de49fe8a20d8"
+    },
+    "diarias_2025.jsonl.gz": {
+     "linhas": 201,
+     "sha256": "629931f170cfce2950df76c905263b1786d7770827ce113758246b5f4c650ad8"
+    },
+    "diarias_2026.jsonl.gz": {
+     "linhas": 52,
+     "sha256": "44bf9a2f618413a8b5885a9ddf5711a5d88ab6e3b251fae4aae31d98103d1195"
+    }
+   }
+  },
+  "receitas": {
+   "nome": "Receita arrecadada, mês a mês",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_Receitas.aspx",
+   "recortes": {
+    "2024-01": {
+     "lido_em": "2026-12-24T15:32:29+00:00",
+     "sha256": "f5196e87daa6066ec189f350a9f77e905b8a251142c7eccbec72f278ce9e450a",
+     "bytes": 39219,
+     "linhas_na_fonte": 161,
+     "linhas": 161
+    },
+    "2024-02": {
+     "lido_em": "2026-12-24T15:32:51+00:00",
+     "sha256": "eddb5864f675d21f07f832a7e918bf747661296b073c1ae393063548c3ad50b0",
+     "bytes": 39781,
+     "linhas_na_fonte": 163,
+     "linhas": 163
+    },
+    "2024-03": {
+     "lido_em": "2026-12-24T15:33:13+00:00",
+     "sha256": "82ff39d11e0738b5c124736311cc6e29fa1c51acbe68355780482045b5c815f9",
+     "bytes": 40435,
+     "linhas_na_fonte": 165,
+     "linhas": 165
+    },
+    "2024-04": {
+     "lido_em": "2026-12-24T15:33:34+00:00",
+     "sha256": "3005e50fce46d8f2ced566f3c9040870c0c16386dd77dfcf592b7efb19f41b91",
+     "bytes": 40787,
+     "linhas_na_fonte": 166,
+     "linhas": 166
+    },
+    "2024-05": {
+     "lido_em": "2026-12-24T15:33:56+00:00",
+     "sha256": "b31548f54f8776dcbd483bf9d0eb81df104bdcad8f4e5c72477d19babc5cb9f5",
+     "bytes": 40756,
+     "linhas_na_fonte": 166,
+     "linhas": 166
+    },
+    "2024-06": {
+     "lido_em": "2026-12-24T15:34:17+00:00",
+     "sha256": "81a61a015cb96b9a4239351703c6578fbdca7438baf22b6a34e440395a33f9de",
+     "bytes": 40786,
+     "linhas_na_fonte": 166,
+     "linhas": 166
+    },
+    "2024-07": {
+     "lido_em": "2026-12-24T15:34:39+00:00",
+     "sha256": "c26cf1e385436b6029b3e7cdadc5bb95cb00b7265c80342aa2c7924eb7b35074",
+     "bytes": 40822,
+     "linhas_na_fonte": 166,
+     "linhas": 166
+    },
+    "2024-08": {
+     "lido_em": "2026-12-24T15:35:01+00:00",
+     "sha256": "a1054cf7b75c85f8c7d1535c2333a38282b8d0fbe3c1c2538ef1ac7348a16d88",
+     "bytes": 42163,
+     "linhas_na_fonte": 171,
+     "linhas": 171
+    },
+    "2024-09": {
+     "lido_em": "2026-12-24T15:35:23+00:00",
+     "sha256": "550829bec2ffc73d5278683941643a8470fb9d6c44dfe0203f952a173da6a3fc",
+     "bytes": 42934,
+     "linhas_na_fonte": 174,
+     "linhas": 174
+    },
+    "2024-10": {
+     "lido_em": "2026-12-24T15:35:45+00:00",
+     "sha256": "7a142d5ad7f8eb98f160a82a5e854bfc04e8aca0917da8d7de5f418900b8b185",
+     "bytes": 43158,
+     "linhas_na_fonte": 175,
+     "linhas": 175
+    },
+    "2024-11": {
+     "lido_em": "2026-12-24T15:36:07+00:00",
+     "sha256": "e142775bb14b1cf01a623a9f50ccd2a4cee4e12ad3684ca209b6f1f9ad4b673b",
+     "bytes": 43340,
+     "linhas_na_fonte": 176,
+     "linhas": 176
+    },
+    "2024-12": {
+     "lido_em": "2026-12-24T15:36:29+00:00",
+     "sha256": "cc4d45acd988e4f7cb580529e16e13429e30767e9df8d3bf4959e43eea8e3b1f",
+     "bytes": 43361,
+     "linhas_na_fonte": 176,
+     "linhas": 176
+    },
+    "2025-01": {
+     "lido_em": "2026-12-24T15:36:50+00:00",
+     "sha256": "e1ff734ae8814a3372bf1188fd939e4b276e32b9e75ecddb6907fe78ea4718d7",
+     "bytes": 42282,
+     "linhas_na_fonte": 172,
+     "linhas": 172
+    },
+    "2025-02": {
+     "lido_em": "2026-12-24T15:37:12+00:00",
+     "sha256": "f50ab3c0a790fea5537cbd7b649ba91580ff131959412867c8bf09130cb952ed",
+     "bytes": 42918,
+     "linhas_na_fonte": 174,
+     "linhas": 174
+    },
+    "2025-03": {
+     "lido_em": "2026-12-24T15:37:34+00:00",
+     "sha256": "9ae478a536fbe690b0699b38610ea40ceb249d71df3654b6c0c69ed6657043e3",
+     "bytes": 43185,
+     "linhas_na_fonte": 175,
+     "linhas": 175
+    },
+    "2025-04": {
+     "lido_em": "2026-12-24T15:37:57+00:00",
+     "sha256": "a55899397f31a5cee2348a8cd3231f5adfb16b4045ba6c4f912e2615a5a70e53",
+     "bytes": 43528,
+     "linhas_na_fonte": 176,
+     "linhas": 176
+    },
+    "2025-05": {
+     "lido_em": "2026-12-24T15:38:18+00:00",
+     "sha256": "c11b65f052c0642b82f047af29a0502a6080ccc785689699fdbbf6f7ecaca530",
+     "bytes": 43439,
+     "linhas_na_fonte": 176,
+     "linhas": 176
+    },
+    "2025-06": {
+     "lido_em": "2026-12-24T15:38:40+00:00",
+     "sha256": "356ec332dbf99c47e4c76f8a7c83c6d908da3ed51f628598bcf5a4419d840db8",
+     "bytes": 43492,
+     "linhas_na_fonte": 176,
+     "linhas": 176
+    },
+    "2025-07": {
+     "lido_em": "2026-12-24T15:39:02+00:00",
+     "sha256": "cc8eaaf0402165a1e7d2f2ef98a2508dfe34bb444c66f49787a71ea8aa904e30",
+     "bytes": 44266,
+     "linhas_na_fonte": 179,
+     "linhas": 179
+    },
+    "2025-08": {
+     "lido_em": "2026-12-24T15:39:24+00:00",
+     "sha256": "81d629e24435a047361daeb0919e43012dc3cd109874143997f94f604a8aea4f",
+     "bytes": 44531,
+     "linhas_na_fonte": 180,
+     "linhas": 180
+    },
+    "2025-09": {
+     "lido_em": "2026-12-24T15:39:47+00:00",
+     "sha256": "577abe22214d8074a80160ce32222b31c60c1eb1a0cc7fa3aa9e825834772f92",
+     "bytes": 45066,
+     "linhas_na_fonte": 183,
+     "linhas": 183
+    },
+    "2025-10": {
+     "lido_em": "2026-12-24T15:40:09+00:00",
+     "sha256": "a49372050e8b08545b2098559ee75245beb0d8593c208bc52da761fa1ddad954",
+     "bytes": 45868,
+     "linhas_na_fonte": 186,
+     "linhas": 186
+    },
+    "2025-11": {
+     "lido_em": "2026-12-24T15:40:31+00:00",
+     "sha256": "f60daade7d0dc86f8bccc960c7fe1e66a2499053b745673a407c42953b7dc6bd",
+     "bytes": 46103,
+     "linhas_na_fonte": 187,
+     "linhas": 187
+    },
+    "2025-12": {
+     "lido_em": "2026-12-24T15:40:54+00:00",
+     "sha256": "ede80c236a6574c913e9d9241d9e0c8b433f398f1b603ad16f5254308704ab96",
+     "bytes": 47374,
+     "linhas_na_fonte": 191,
+     "linhas": 191
+    },
+    "2026-01": {
+     "lido_em": "2026-12-24T15:41:16+00:00",
+     "sha256": "10d3ac325c1456c853dcc78079211394ccb2e976c456db5c7a8c32cd5262ac95",
+     "bytes": 44188,
+     "linhas_na_fonte": 180,
+     "linhas": 180
+    },
+    "2026-02": {
+     "lido_em": "2026-12-24T15:41:38+00:00",
+     "sha256": "0fa02f561cb9d69aa952e8b88eab9260353e211ebffa46a684bded9c840a4499",
+     "bytes": 44878,
+     "linhas_na_fonte": 183,
+     "linhas": 183
+    },
+    "2026-03": {
+     "lido_em": "2026-12-24T15:42:01+00:00",
+     "sha256": "111a7d79ac7b8558f6a914aba78faf4da527eb37601094f8f4505d9ddd48ca03",
+     "bytes": 45348,
+     "linhas_na_fonte": 185,
+     "linhas": 185
+    },
+    "2026-04": {
+     "lido_em": "2026-12-24T15:42:22+00:00",
+     "sha256": "8ecef5f10141d6c5c6d246d18a4d8bfc5c4dc378a9564ebf9dd15b24a7cd4fe8",
+     "bytes": 45391,
+     "linhas_na_fonte": 185,
+     "linhas": 185
+    },
+    "2026-05": {
+     "lido_em": "2026-12-24T15:42:44+00:00",
+     "sha256": "817d54311f0c4431fcc3f36613218add25fd48169f0512ab54fc61204fa968b5",
+     "bytes": 45368,
+     "linhas_na_fonte": 185,
+     "linhas": 185
+    },
+    "2026-06": {
+     "lido_em": "2026-12-24T15:43:09+00:00",
+     "sha256": "78c9eb4e50430838ad10ad03d8cab3402adb4f980db6f04b50c99703451570ef",
+     "bytes": 45631,
+     "linhas_na_fonte": 186,
+     "linhas": 186
+    },
+    "2026-07": {
+     "lido_em": "2026-12-24T15:43:35+00:00",
+     "sha256": "ccd25be48ae4e37a064b7dbc6e8307b730d20a5433db00d3966e68ab2af3b9e6",
+     "bytes": 45735,
+     "linhas_na_fonte": 186,
+     "linhas": 186
+    },
+    "2026-08": {
+     "lido_em": "2026-12-24T15:43:57+00:00",
+     "sha256": "b813f443cd46342d68c42935da80d45b6040d6f46998c7fab6a7539211e9a5dd",
+     "bytes": 45927,
+     "linhas_na_fonte": 187,
+     "linhas": 187
+    },
+    "2026-09": {
+     "lido_em": "2026-12-24T15:44:20+00:00",
+     "sha256": "6fbd1c97aee7e2781c36625e36bce9237a0d881bc95f2230475722d48e36c445",
+     "bytes": 46194,
+     "linhas_na_fonte": 188,
+     "linhas": 188
+    },
+    "2026-10": {
+     "lido_em": "2026-12-24T15:52:27+00:00",
+     "sha256": "9137d774f1aa0e6e1c8d02c33ae439a4ec88f6903946462eec16e4b34237fd34",
+     "bytes": 46238,
+     "linhas_na_fonte": 188,
+     "linhas": 188
+    },
+    "2026-11": {
+     "lido_em": "2026-12-24T15:52:50+00:00",
+     "sha256": "69de106df73c84da69bc4b4a597ed1881cff9a3fb6d36ab092cebed8dce0eedc",
+     "bytes": 46212,
+     "linhas_na_fonte": 188,
+     "linhas": 188
+    },
+    "2026-12": {
+     "lido_em": "2026-12-24T15:53:12+00:00",
+     "sha256": "e7f29de573ff66e05f8551b3e4be5d10d2e5bd4f62ee941704368a07f06b438a",
+     "bytes": 46105,
+     "linhas_na_fonte": 188,
+     "linhas": 188
+    }
+   },
+   "colunas": [
+    "Codigo",
+    "Natureza da Receita",
+    "Valor Previsto",
+    "Valor do Mês",
+    "Valor Acumulado",
+    "CategoriaEconomica",
+    "OrigemReceita",
+    "EspecieReceita",
+    "TipoReceita"
+   ],
+   "arquivos": {
+    "receitas_2024.jsonl.gz": {
+     "linhas": 2025,
+     "sha256": "36024df15b90c83997299d70315c0b1222776a2f3c0589903cdaaac2e3dbf075"
+    },
+    "receitas_2025.jsonl.gz": {
+     "linhas": 2155,
+     "sha256": "16062957e20beafcf2120625cd99d91e1e5a5e73d76901f148ef9ba0ebf025b5"
+    },
+    "receitas_2026.jsonl.gz": {
+     "linhas": 2229,
+     "sha256": "22b5e563dc0f298619a80107ebfef8c18558ac95218408586a70980d467866c0"
+    }
+   }
+  },
+  "emergencial": {
+   "nome": "Contratações emergenciais",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_DespesasEmergencial.aspx",
+   "recortes": {
+    "tudo": {
+     "lido_em": "2026-12-24T15:53:34+00:00",
+     "sha256": "d36e831a5dc3b63da827adaad1e3c129fb75348a5f56008606bb84bfc80a2360",
+     "bytes": 110593,
+     "linhas_na_fonte": 564,
+     "linhas": 0
+    }
+   },
+   "colunas": [
+    "Processo",
+    "Orgao",
+    "Modalidade",
+    "Contrato_Empenho",
+    "DataCelebracao",
+    "PrazoContratual",
+    "NomeContratado",
+    "CnpjCpfContratado",
+    "DescricaoObjeto",
+    "LocalExecucao",
+    "DescricaoItem",
+    "QtdItem",
+    "ValorItem",
+    "DescricaoAnexo",
+    "UrlAnexo"
+   ],
+   "arquivos": {
+    "emergencial.jsonl.gz": {
+     "linhas": 0,
+     "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    }
+   }
+  },
+  "divida_ativa": {
+   "nome": "Dívida ativa",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_DividaAtiva.aspx",
+   "recortes": {
+    "2024": {
+     "lido_em": "2026-12-24T15:46:00+00:00",
+     "sha256": "34cc16ea6073bf57993693f4c7549d8c49ca6403ad575e321d562da6af76f8cb",
+     "bytes": 60911148,
+     "linhas_na_fonte": 513406,
+     "linhas": 513406,
+     "com_data_de_outro_periodo": 497689,
+     "resumo": {
+      "soma": 11675470415.87,
+      "soma_por_ano_da_divida": {
+       "1987": 2042273.39,
+       "1988": 4581489.26,
+       "1989": 2621178.88,
+       "1990": 3685854.21,
+       "1991": 12525616.21,
+       "1992": 14900666.3,
+       "1993": 12381812.46,
+       "1994": 120216580.13,
+       "1995": 64939516.79,
+       "1996": 159631831.94,
+       "1997": 77583039.1,
+       "1998": 194965873.16,
+       "1999": 272244655.6,
+       "2000": 650825782.02,
+       "2001": 196587882.85,
+       "2002": 470537223.17,
+       "2003": 1294766892.4,
+       "2004": 329572469.45,
+       "2005": 540927543.07,
+       "2006": 457367145.32,
+       "2007": 647802766.55,
+       "2008": 407387554.84,
+       "2009": 928140655.17,
+       "2010": 160824661.25,
+       "2011": 518361373.68,
+       "2012": 149934344.92,
+       "2013": 110168260.64,
+       "2014": 271181878.35,
+       "2015": 267097889.34,
+       "2016": 479857519.44,
+       "2017": 378671814.27,
+       "2018": 340241854.13,
+       "2019": 326697989.32,
+       "2020": 336629959.52,
+       "2021": 294549242.55,
+       "2022": 682023576.14,
+       "2023": 269979112.08,
+       "2024": 223014637.97
+      }
+     }
+    },
+    "2025": {
+     "lido_em": "2026-12-24T15:46:33+00:00",
+     "sha256": "57033d587f42cb24064cc0417425f97954f8abb09ae7dd2bf3d21c65ad7c2d5f",
+     "bytes": 58436278,
+     "linhas_na_fonte": 492178,
+     "linhas": 492178,
+     "com_data_de_outro_periodo": 471003,
+     "resumo": {
+      "soma": 12806199459.54,
+      "soma_por_ano_da_divida": {
+       "1987": 2245023.98,
+       "1988": 5023763.7,
+       "1989": 2882412.02,
+       "1990": 4263608.22,
+       "1991": 13769120.44,
+       "1992": 16400546.03,
+       "1993": 13580102.07,
+       "1994": 132066234.81,
+       "1995": 70567421.92,
+       "1996": 115090627.6,
+       "1997": 82247894.15,
+       "1998": 208626211.44,
+       "1999": 298922781.53,
+       "2000": 714979951.17,
+       "2001": 205305080.34,
+       "2002": 510027357.21,
+       "2003": 1415193449.96,
+       "2004": 359849889.5,
+       "2005": 586072927.23,
+       "2006": 485336394.45,
+       "2007": 706851859.04,
+       "2008": 437343159.45,
+       "2009": 1011445392.6,
+       "2010": 177333276.07,
+       "2011": 557834517.51,
+       "2012": 155697820.71,
+       "2013": 117729598.99,
+       "2014": 295909168.29,
+       "2015": 289183106.66,
+       "2016": 517565573.03,
+       "2017": 399789270.9,
+       "2018": 359193383.88,
+       "2019": 348499431.93,
+       "2020": 325410135.55,
+       "2021": 300794219.63,
+       "2022": 701285210.18,
+       "2023": 260100484.06,
+       "2024": 211838681.63,
+       "2025": 389944371.66
+      }
+     }
+    }
+   },
+   "colunas": [
+    "AnoInscricao",
+    "CNPJ_CPF",
+    "RazaoSocial_Nome",
+    "DataDivida",
+    "ValorDevido"
+   ],
+   "arquivos": {}
+  }
+ },
+ "documentos": {
+  "lrf": {
+   "nome": "Relatórios da Lei de Responsabilidade Fiscal",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_LRF.aspx",
+   "avisos": [
+    "Relatório de Serviços: a página não oferece 2024, 2025, 2026"
+   ],
+   "lido_em": "2026-12-24T15:53:37+00:00",
+   "itens": [
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8275512.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8539785.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8821347.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9131216.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9421963.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 01 - Balanço Orçamentário com Demonstrativo das Emendas Parlamentares - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8611872.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 01 - Balanço Orçamentário com Demonstrativo das Emendas Parlamentares - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8611882.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 01 - Balanço Orçamentário com Demonstrativo das Emendas Parlamentares - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8850117.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 01 - Balanço Orçamentário com Demonstrativo das Emendas Parlamentares - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9137761.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 01 - Balanço Orçamentário com Demonstrativo das Emendas Parlamentares - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9439026.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8275526.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8539806.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8821354.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9131228.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9421980.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8275533.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8539815.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8821358.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9131233.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9421983.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8275546.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8539822.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8821362.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9131240.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9421987.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8275549.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8539831.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8821365.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9131250.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9421990.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8275553.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8539837.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8821369.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9131256.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9421993.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8275559.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8539843.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8821376.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9131266.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9421995.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 12 - Demonstrativo das Rec. e Desp. com Ações e Serv. Púb. de Saúde - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8275564.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 12 - Demonstrativo das Rec. e Desp. com Ações e Serv. Púb. de Saúde - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8539854.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 12 - Demonstrativo das Rec. e Desp. com Ações e Serv. Púb. de Saúde - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8821382.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 12 - Demonstrativo das Rec. e Desp. com Ações e Serv. Púb. de Saúde - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9131275.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 12 - Demonstrativo das Rec. e Desp. com Ações e Serv. Púb. de Saúde - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9422002.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 13 - Demonstrativo das Parcerias Público-Privadas - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8275568.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 13 - Demonstrativo das Parcerias Público-Privadas - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8539860.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 13 - Demonstrativo das Parcerias Público-Privadas - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_8821384.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 13 - Demonstrativo das Parcerias Público-Privadas - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9131290.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "Anexo 13 - Demonstrativo das Parcerias Público-Privadas - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2026/arq_9422011.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2026,
+     "titulo": "2",
+     "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_LRF.aspx"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6756715.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6966465.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7171548.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7427336.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7739035.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_8008802.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6756720.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6966472.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7171557.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7427345.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7739041.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_8008805.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6756723.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6966478.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7171560.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7427356.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7739044.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_8008807.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6756730.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6966482.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7171570.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7427379.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7739061.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_8008809.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6756733.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6966490.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7171579.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7427389.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7739067.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_8008810.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6756734.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6966494.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7171588.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7427420.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7739078.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_8008812.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6756738.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6966504.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7171595.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7427432.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7739087.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_8008816.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 09 - Demons. das Rec. de Operações de Crédito e Despesas de Capital - Anual",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_8009049.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 10 - Demons. da Projeção Atuarial do RPPS - Anual - Financeiro - Anual",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_8008987.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 10 - Demons. da Projeção Atuarial do RPPS - Anual - Previdenciário - Anual",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_8008993.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 11 - Demons. da Rec. de Alienação de Ativos e Aplicação de Recursos - Anual",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_8009026.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 12 - Demonstrativo das Rec. e Desp. com Ações e Serv. Púb. de Saúde - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6756749.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 12 - Demonstrativo das Rec. e Desp. com Ações e Serv. Púb. de Saúde - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_6966523.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 12 - Demonstrativo das Rec. e Desp. com Ações e Serv. Púb. de Saúde - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7171602.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "Anexo 12 - Demonstrativo das Rec. e Desp. com Ações e Serv. Púb. de Saúde - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2025/arq_7427455.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2025,
+     "titulo": "2",
+     "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_LRF.aspx"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_4995729.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5271609.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5555346.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5857632.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6295406.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 01 - Balanço Orçamentário - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6515365.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_4995732.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5271630.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5555358.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5857641.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6295412.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 02 - Demonstrativo da Execução das Despesas por Função/Subfunção - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6515370.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_4995736.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5271646.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5555373.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5857648.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6295418.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 03 - Demonstrativo da Receita Corrente Líquida - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6515385.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_4995801.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5271650.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5555381.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6295643.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6295424.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 04 - Demons. das Rec. e Desp. Previd. do Regime Próprio de Prev. dos Serv. - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6515389.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_4995741.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5271653.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5555390.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5857678.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6295428.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 06 - Demonstrativo dos Resultados Primário e Nominal - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6515393.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_4995747.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5271657.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5555398.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5857690.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6295434.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 07 - Demonstrativo de Restos a Pagar - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6515400.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_4995754.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5271666.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5555405.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5857703.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 5º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6295439.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 08 - Demonstrativo das Receitas e Despesas Manutenção e Desenvolvimento - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6515405.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 09 - Demons. das Rec. de Operações de Crédito e Despesas de Capital - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6515412.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 10 - Demons. da Projeção Atuarial do RPPS - Anual - Financeiro - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6515418.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 10 - Demons. da Projeção Atuarial do RPPS - Anual - Previdenciário - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6515421.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 11 - Dem. das Rec. de Operações de Crédito e Despesas da Capital - 6º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_6515425.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 12 - Demonstrativo das Rec. e Desp. com Ações e Serv. Púb. de Saúde - 1º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_4995767.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 12 - Demonstrativo das Rec. e Desp. com Ações e Serv. Púb. de Saúde - 2º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5271670.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 12 - Demonstrativo das Rec. e Desp. com Ações e Serv. Púb. de Saúde - 3º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5555411.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "Anexo 12 - Demonstrativo das Rec. e Desp. com Ações e Serv. Púb. de Saúde - 4º Bimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20Resumido%20da%20Execu%c3%a7%c3%a3o%20Or%c3%a7ament%c3%a1ria/2024/arq_5857707.pdf"
+    },
+    {
+     "grupo": "Relatório Resumido da Execução Orçamentária",
+     "ano": 2024,
+     "titulo": "2",
+     "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_LRF.aspx"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2026,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (consolidado) - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2026/arq_8539886.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2026,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (consolidado) - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2026/arq_9131326.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2026,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (Poder Executivo) - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2026/arq_8539891.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2026,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (Poder Executivo) - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2026/arq_9131320.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2026,
+     "titulo": "Anexo 2 - Demons. da dívida consolidada líquida - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2026/arq_8539904.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2026,
+     "titulo": "Anexo 2 - Demons. da dívida consolidada líquida - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2026/arq_9131335.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2026,
+     "titulo": "Anexo 3 - Demons. das garantias e contragarantias de valores - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2026/arq_8539910.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2026,
+     "titulo": "Anexo 3 - Demons. das garantias e contragarantias de valores - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2026/arq_9131340.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2026,
+     "titulo": "Anexo 4 - Demonstrativo das operações de crédito - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2026/arq_8539912.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2026,
+     "titulo": "Anexo 4 - Demonstrativo das operações de crédito - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2026/arq_9131348.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2026,
+     "titulo": "Anexo 6 - Demons. Simplificado do Relatório de Gestão Fiscal (Poder Executivo) - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2026/arq_8539932.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2026,
+     "titulo": "Anexo 6 - Demons. Simplificado do Relatório de Gestão Fiscal (Poder Executivo) - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2026/arq_9131365.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (consolidado) - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_6966556.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (consolidado) - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_7427500.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (consolidado) - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_8008849.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (Poder Executivo) - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_6966563.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (Poder Executivo) - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_7427508.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (Poder Executivo) - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_8008839.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 2 - Demons. da dívida consolidada líquida - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_6966571.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 2 - Demons. da dívida consolidada líquida - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_7427517.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 2 - Demons. da dívida consolidada líquida - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_8008878.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 3 - Demons. das garantias e contragarantias de valores - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_6966577.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 3 - Demons. das garantias e contragarantias de valores - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_7427526.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 3 - Demons. das garantias e contragarantias de valores - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_8008882.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 4 - Demonstrativo das operações de crédito - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_6966586.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 4 - Demonstrativo das operações de crédito - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_7427533.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 4 - Demonstrativo das operações de crédito - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_8008884.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 5 - Demons Disponibilidade de Caixa e Restos a Pagar - Consolidado - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_8008900.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 5 - Demons Disponibilidade de Caixa e Restos a Pagar - Executivo - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_8107107.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 6 - Demons. Simplificado do Relatório de Gestão Fiscal (Poder Executivo) - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_7427670.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 6 - Demons. Simplificado do Relatório de Gestão Fiscal (Poder Executivo) - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_7427543.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 6 - Demonst. Simplif. do Relatório de Gestão Fiscal - Consolidado - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_8008915.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2025,
+     "titulo": "Anexo 6 - Demonstrativo simplificado da gestão fiscal (Executivo) - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2025/arq_8008909.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (consolidado) - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_5271703.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (consolidado) - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_5857733.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (consolidado) - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_6515471.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (Poder Executivo) - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_5271692.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (Poder Executivo) - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_5857736.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 1 - Demons. da despesa com pessoal (Poder Executivo) - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_6515479.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 2 - Demons. da dívida consolidada líquida - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_5271716.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 2 - Demons. da dívida consolidada líquida - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_5857939.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 2 - Demons. da dívida consolidada líquida - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_6515488.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 3 - Demons. das garantias e contragarantias de valores - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_5271741.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 3 - Demons. das garantias e contragarantias de valores - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_5857990.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 3 - Demons. das garantias e contragarantias de valores - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_6515493.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 4 - Demonstrativo das operações de crédito - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_5271745.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 4 - Demonstrativo das operações de crédito - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_5857767.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 4 - Demonstrativo das operações de crédito - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_6515501.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 5 - Demons Disponibilidade de Caixa e Restos a Pagar - Consolidado - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_6515504.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 5 - Demons Disponibilidade de Caixa e Restos a Pagar - Executivo - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_6515508.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 5 - Demons Disponibilidade de Caixa e Restos a Pagar - Legislativo - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_6533931.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 6 - Demons. Simplificado do Relatório de Gestão Fiscal (Poder Executivo) - 1º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_5271757.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 6 - Demons. Simplificado do Relatório de Gestão Fiscal (Poder Executivo) - 2º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_5857772.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 6 - Demonst. Simplif. do Relatório de Gestão Fiscal - Consolidado - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_6515512.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 6 - Demonstrativo simplificado da gestão fiscal (Executivo) - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_6515519.pdf"
+    },
+    {
+     "grupo": "Relatório de Gestão Fiscal",
+     "ano": 2024,
+     "titulo": "Anexo 6 - Demonstrativo simplificado da gestão fiscal (Legislativo) - 3º Quadrimestre",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Lei%20de%20Responsabilidade%20Fiscal/Relat%c3%b3rio%20de%20Gest%c3%a3o%20Fiscal/2024/arq_6533920.pdf"
+    }
+   ]
+  },
+  "orcamento": {
+   "nome": "Planejamento e orçamento",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_Orcamento.aspx",
+   "avisos": [
+    "PPA - Plano Plurianual: a página não oferece 2024, 2025"
+   ],
+   "lido_em": "2026-12-24T15:53:41+00:00",
+   "itens": [
+    {
+     "grupo": "PPA - Plano Plurianual",
+     "ano": 2026,
+     "titulo": "PPA - Anexos - Anexo I – Demonstrativo da Projeção de Receitas",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/PPA%20-%20Plano%20Plurianual/2026/arq_7884006.pdf"
+    },
+    {
+     "grupo": "PPA - Plano Plurianual",
+     "ano": 2026,
+     "titulo": "PPA - Anexos - Anexo II – DEMONSTRATIVO DA PROGRAMAÇÃO POR FUNÇÃO DE GOVERNO",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/PPA%20-%20Plano%20Plurianual/2026/arq_7884015.pdf"
+    },
+    {
+     "grupo": "PPA - Plano Plurianual",
+     "ano": 2026,
+     "titulo": "PPA - Anexos - Anexo II – DEMONSTRATIVO DA PROGRAMAÇÃO POR FUNÇÃO DE GOVERNO - Alterado pela Lei nº 11.590 de 09 de janeiro de 2026",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/PPA%20-%20Plano%20Plurianual/2026/arq_8259244.pdf"
+    },
+    {
+     "grupo": "PPA - Plano Plurianual",
+     "ano": 2026,
+     "titulo": "PPA - Anexos - Anexo III – DEMONSTRATIVO DE PROGRAMAS, AÇÕES E METAS",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/PPA%20-%20Plano%20Plurianual/2026/arq_7884024.pdf"
+    },
+    {
+     "grupo": "PPA - Plano Plurianual",
+     "ano": 2026,
+     "titulo": "PPA - Anexos - Anexo III – DEMONSTRATIVO DE PROGRAMAS, AÇÕES E METAS - Altera pela lei nº 11.590 de 09 de janeiro de 2026",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/PPA%20-%20Plano%20Plurianual/2026/arq_8259256.pdf"
+    },
+    {
+     "grupo": "PPA - Plano Plurianual",
+     "ano": 2026,
+     "titulo": "PPA - Anexos - Anexo IV – DEMONSTRATIVO DA PROGRAMAÇÃO POR UNIDADE ORÇAMENTÁRIA",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/PPA%20-%20Plano%20Plurianual/2026/arq_7884029.pdf"
+    },
+    {
+     "grupo": "PPA - Plano Plurianual",
+     "ano": 2026,
+     "titulo": "PPA - Anexos - Anexo IV – DEMONSTRATIVO DA PROGRAMAÇÃO POR UNIDADE ORÇAMENTÁRIA - Alterado pela Lei nº 11.590 de 09 de janeiro de 2026",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/PPA%20-%20Plano%20Plurianual/2026/arq_8259270.pdf"
+    },
+    {
+     "grupo": "PPA - Plano Plurianual",
+     "ano": 2026,
+     "titulo": "PPA - Leis e Mensagens - LEI Nº 11.510, DE 22 DE OUTUBRO DE 2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/PPA%20-%20Plano%20Plurianual/2026/arq_7883996.pdf"
+    },
+    {
+     "grupo": "PPA - Plano Plurianual",
+     "ano": 2026,
+     "titulo": "PPA - Leis e Mensagens - Lei nº 11.590 de 09 de janeiro de 2026 - Art. 18 altera anexos da Lei nº 11.510 de 22 de outubro de 2025 (Plano Plurianual 2026-2029)",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/PPA%20-%20Plano%20Plurianual/2026/arq_8259391.pdf"
+    },
+    {
+     "grupo": "PPA - Plano Plurianual",
+     "ano": 2026,
+     "titulo": "PPA - Leis e Mensagens - Projeto de Lei do Plano Plurianual 2026-2029 e anexos",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/PPA%20-%20Plano%20Plurianual/2026/arq_7219877.pdf"
+    },
+    {
+     "grupo": "PPA - Plano Plurianual",
+     "ano": 2026,
+     "titulo": "PPA Manuais - PPA Manuais - Manual do Orçamento Municipal 2026",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/PPA%20-%20Plano%20Plurianual/2026/arq_6780000.pdf"
+    },
+    {
+     "grupo": "LDO - Lei das Diretrizes Orçamentárias",
+     "ano": 2026,
+     "titulo": "LDO - Anexos - ANEXO I - Riscos Fiscais",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LDO%20-%20Lei%20das%20Diretrizes%20Or%c3%a7ament%c3%a1rias/2026/arq_7898486.pdf"
+    },
+    {
+     "grupo": "LDO - Lei das Diretrizes Orçamentárias",
+     "ano": 2026,
+     "titulo": "LDO - Anexos - ANEXO II - Metas Fiscais",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LDO%20-%20Lei%20das%20Diretrizes%20Or%c3%a7ament%c3%a1rias/2026/arq_7898487.pdf"
+    },
+    {
+     "grupo": "LDO - Lei das Diretrizes Orçamentárias",
+     "ano": 2026,
+     "titulo": "LDO - Anexos - ANEXO III - Metas e Prioridades",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LDO%20-%20Lei%20das%20Diretrizes%20Or%c3%a7ament%c3%a1rias/2026/arq_7898488.pdf"
+    },
+    {
+     "grupo": "LDO - Lei das Diretrizes Orçamentárias",
+     "ano": 2026,
+     "titulo": "LDO - Leis - LEI Nº 11.589, DE 9 DE JANEIRO DE 2026 - LDO 2026",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LDO%20-%20Lei%20das%20Diretrizes%20Or%c3%a7ament%c3%a1rias/2026/arq_7898485.pdf"
+    },
+    {
+     "grupo": "LDO - Lei das Diretrizes Orçamentárias",
+     "ano": 2025,
+     "titulo": "LDO - Anexos - ANEXO I - RISCOS FISCAIS (ARF)",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LDO%20-%20Lei%20das%20Diretrizes%20Or%c3%a7ament%c3%a1rias/2025/arq_5612583.pdf"
+    },
+    {
+     "grupo": "LDO - Lei das Diretrizes Orçamentárias",
+     "ano": 2025,
+     "titulo": "LDO - Anexos - ANEXO II – METAS FISCAIS (AMF)",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LDO%20-%20Lei%20das%20Diretrizes%20Or%c3%a7ament%c3%a1rias/2025/arq_5612589.pdf"
+    },
+    {
+     "grupo": "LDO - Lei das Diretrizes Orçamentárias",
+     "ano": 2025,
+     "titulo": "LDO - Anexos - ANEXO III – DAS PRIORIDADES E METAS",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LDO%20-%20Lei%20das%20Diretrizes%20Or%c3%a7ament%c3%a1rias/2025/arq_5612616.pdf"
+    },
+    {
+     "grupo": "LDO - Lei das Diretrizes Orçamentárias",
+     "ano": 2025,
+     "titulo": "LDO - Leis - LEI Nº 11.230, DE 25 DE JULHO DE 2024",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LDO%20-%20Lei%20das%20Diretrizes%20Or%c3%a7ament%c3%a1rias/2025/arq_5612576.pdf"
+    },
+    {
+     "grupo": "LDO - Lei das Diretrizes Orçamentárias",
+     "ano": 2025,
+     "titulo": "LDO - Leis - P.L. nº 72/2024 - Dispõe sobre as diretrizes para a elaboração da LOA 2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LDO%20-%20Lei%20das%20Diretrizes%20Or%c3%a7ament%c3%a1rias/2025/arq_5129236.pdf"
+    },
+    {
+     "grupo": "LDO - Lei das Diretrizes Orçamentárias",
+     "ano": 2024,
+     "titulo": "LDO - Anexos - Anexo I - Riscos Fiscais",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LDO%20-%20Lei%20das%20Diretrizes%20Or%c3%a7ament%c3%a1rias/2024/arq_4260077.pdf"
+    },
+    {
+     "grupo": "LDO - Lei das Diretrizes Orçamentárias",
+     "ano": 2024,
+     "titulo": "LDO - Anexos - Anexo II - Metas fiscais",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LDO%20-%20Lei%20das%20Diretrizes%20Or%c3%a7ament%c3%a1rias/2024/arq_4260079.pdf"
+    },
+    {
+     "grupo": "LDO - Lei das Diretrizes Orçamentárias",
+     "ano": 2024,
+     "titulo": "LDO - Anexos - Anexo III - Metas e Prioridades",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LDO%20-%20Lei%20das%20Diretrizes%20Or%c3%a7ament%c3%a1rias/2024/arq_4260082.pdf"
+    },
+    {
+     "grupo": "LDO - Lei das Diretrizes Orçamentárias",
+     "ano": 2024,
+     "titulo": "LDO - Leis - LEI Nº 11.026 DE 15 DE AGOSTO DE 2023 - LDO 2024",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LDO%20-%20Lei%20das%20Diretrizes%20Or%c3%a7ament%c3%a1rias/2024/arq_4260071.pdf"
+    },
+    {
+     "grupo": "LDO - Lei das Diretrizes Orçamentárias",
+     "ano": 2024,
+     "titulo": "LDO - Leis - Projeto de Lei de Diretrizes Orçamentárias 2024 e Anexos",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LDO%20-%20Lei%20das%20Diretrizes%20Or%c3%a7ament%c3%a1rias/2024/arq_3709200.pdf"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2026,
+     "titulo": "Orçamentos Anuais - ANEXOS DA LEI Nº 11.590, DE 9 DE JANEIRO DE 2026",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2026/arq_7898490.pdf"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2026,
+     "titulo": "Orçamentos Anuais - DADOS ABERTOS",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2026/arq_7939037.xls"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2026,
+     "titulo": "Orçamentos Anuais - DESPESAS ORÇADAS POR FUNÇÃO",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2026/arq_7938819.xls"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2026,
+     "titulo": "Orçamentos Anuais - DESPESAS ORÇADAS POR GRUPO DE NATUREZA",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2026/arq_7938828.xls"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2026,
+     "titulo": "Orçamentos Anuais - DESPESAS ORÇADAS POR ÓRGÃO",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2026/arq_7938834.xls"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2026,
+     "titulo": "Orçamentos Anuais - LEI Nº 11.590, DE 9 DE JANEIRO DE 2026 - LOA 2026",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2026/arq_7898489.pdf"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2026,
+     "titulo": "Orçamentos Anuais - Projeto de Lei nº 614/2025 - LOA 2026",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2026/arq_7939106.pdf"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2026,
+     "titulo": "Orçamentos Anuais - RECEITAS ORÇADAS",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2026/arq_7938840.xls"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2025,
+     "titulo": "Orçamentos Anuais - ANEXOS DA LEI Nº 11.315, DE 07 DE JANEIRO DE 2025 (LOA 2025)",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2025/arq_6741839.pdf"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2025,
+     "titulo": "Orçamentos Anuais - Dados abertos",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2025/arq_6451094.xls"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2025,
+     "titulo": "Orçamentos Anuais - DESPESAS ORÇADAS POR FUNÇÃO",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2025/arq_6444338.xls"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2025,
+     "titulo": "Orçamentos Anuais - DESPESAS ORÇADAS POR GRUPO DE NATUREZA",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2025/arq_6444339.xls"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2025,
+     "titulo": "Orçamentos Anuais - DESPESAS ORÇADAS POR ÓRGÃO",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2025/arq_6444346.xls"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2025,
+     "titulo": "Orçamentos Anuais - LEI Nº 11.315, DE 7 DE JANEIRO DE 2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2025/arq_6444334.pdf"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2025,
+     "titulo": "Orçamentos Anuais - Projeto de Lei nº 268/2024 - LOA 2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2025/arq_5855242.pdf"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2025,
+     "titulo": "Orçamentos Anuais - RECEITAS ORÇADAS",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2025/arq_6444351.xls"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2024,
+     "titulo": "Orçamentos Anuais - ANEXOS DA LEI Nº 11.134, DE 10 DE JANEIRO DE 2024 (LOA 2024)",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2024/arq_5133542.pdf"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2024,
+     "titulo": "Orçamentos Anuais - Dados Abertos",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2024/arq_5133345.xls"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2024,
+     "titulo": "Orçamentos Anuais - DESPESAS ORÇADAS POR FUNÇÃO",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2024/arq_5133577.xls"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2024,
+     "titulo": "Orçamentos Anuais - DESPESAS ORÇADAS POR GRUPO DE NATUREZA",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2024/arq_5133417.xls"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2024,
+     "titulo": "Orçamentos Anuais - DESPESAS ORÇADAS POR ÓRGÃO",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2024/arq_5133478.xls"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2024,
+     "titulo": "Orçamentos Anuais - LEI Nº 11.134, DE 10 DE JANEIRO DE 2024 (LOA 2024)",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2024/arq_5133324.pdf"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2024,
+     "titulo": "Orçamentos Anuais - Projeto de Lei nº 357/2023 - LOA 2024",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2024/arq_4259527.pdf"
+    },
+    {
+     "grupo": "LOA - Orçamentos Anuais",
+     "ano": 2024,
+     "titulo": "Orçamentos Anuais - RECEITAS ORÇADAS",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Or%c3%a7amento%20Municipal/LOA%20-%20Or%c3%a7amentos%20Anuais/2024/arq_5133390.xls"
+    }
+   ]
+  },
+  "contabilidade": {
+   "nome": "Balanço geral",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_Contabilidade.aspx",
+   "avisos": [
+    "Balanço Geral: a página não oferece 2026"
+   ],
+   "lido_em": "2026-12-24T15:53:44+00:00",
+   "itens": [
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - 1- SUMÁRIO",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8319856.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - 2 - NOTA EXPLICATIVA",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8319889.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 01 - DEMONSTRAÇÃO DA RECEITA SEGUNDO AS CATEGORIAS ECONÔMICAS",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8319943.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 06 - ADENDO A PORTARIA SOF Nº 15 DE 20/06/78",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8319981.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 07 - DEMONSTRAÇÃO DE FUNÇÕES,SUBFUNÇÕES E PROGRAMAS POR PROJETOS E ATIVIDADES",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320006.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 08 - DEMONSTRATIVO DA DESPESA POR FUNÇÃO,SUBFUNÇÃO, PROGRAMAS E ESPÉCIE",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320038.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 09 - DEMONSTRATIVO DA DESPESA POR CATEGORIA ECONÔMICA SEGUNDO AS FUNÇÕES",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320059.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 10 - COMPARATIVO DA RECEITA ORÇADA COM A ARRECADADA",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320079.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 11 - COMPARATIVO DA DESPESA AUTORIZADA COM A REALIZADA",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320127.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 11 - COMPARATIVO DA DESPESA AUTORIZADA COM A REALIZADA - POR ELEMENTO DE DESPESA",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320437.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 12 - BALANÇO ORÇAMENTÁRIO - LEI Nº 4.320/64",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320219.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 12 - BALANÇO ORÇAMENTÁRIO - MCASP",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320313.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 13 - BALANÇO FINANCEIRO - LEI Nº 4.320/64",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320234.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 13 - BALANÇO FINANCEIRO - MCASP",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320320.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 14 - BALANÇO PATRIMONIAL - LEI Nº 4.320/64",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320247.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 14 - BALANÇO PATRIMONIAL - MCASP",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320322.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 15 - DEMONSTRAÇÃO DAS VARIAÇÕES PATRIMONIAIS - LEI Nº 4.320/64",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320262.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 15 - DEMONSTRÇÃO DAS VARIAÇÕES PATRIMONIAIS - MCASP",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320332.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 16 - DEMONSTRATIVO DA DIVIDA FUNDADA",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320290.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 17 - DEMONSTRATIVO DA DIVIDA FLUTUANTE",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320295.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2025,
+     "titulo": "Balanço Geral - ANEXO 18 - DEMONSTRÇÃO DOS FLUXOS DE CAIXA - MCASP",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2025/arq_8320337.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - 1-Sumário",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877777.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - 2- Nota Explicativa",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877800.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 01 - DEMONSTRAÇÃO DA RECEITA SEGUNDO AS CATEGORIAS ECONÔMICAS",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877894.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 02 - ADENDO XI A PORTARIA SOF Nº 08 DE 04/02/85",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877903.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 06 - ADENDO A PORTARIA SOF Nº 15 DE 20/06/78",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877947.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 07 - DEMONSTRAÇÃO DE FUNÇÕES, SUBFUNÇÕES E PROGRAMAS POR PROJETOS E ATIVID",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877939.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 08 - DEMONSTRATIVO DA DESPESA POR FUNÇÃO, SUBFUNÇÃO, PROGRAMA E ESPÉCIE",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6877985.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 09 - DEMONSTRATIVO DA DESPESA POR CATEGORIA ECONÔMICA SEGUNDO AS FUNÇÕES",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6878112.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 10 - COMPARATIVO DA RECEITA ORÇADA COM A ARRECADADA",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6878119.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 11 - COMPARATIVO DA DESPESA AUTORIZADA COM A REALIZADA",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6878131.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 12 - BALANÇO ORÇAMENTÁRIO - LEI Nº 4.320/64",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6878144.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 12 - BALANÇO ORÇAMENTÁRIO - MCASP",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6878222.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 13 - BALANÇO FINANCEIRO - LEI Nº 4.320/64",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6878163.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 13 - BALANÇO FINANCEIRO - MCASP",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6878225.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 14 - BALANÇO PATRIMONIAL - LEI Nº 4.320/64",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6878168.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 14 - BALANÇO PATRIMONIAL - MCASP",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6878230.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 15 - DEMONSTRAÇÃO DAS VARIAÇÕES PATRIMONIAIS - - LEI Nº 4.320/64",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6878178.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 15 - DEMONSTRAÇÃO DAS VARIAÇÕES PATRIMONIAIS - MCASP",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6878238.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 16 - DEMONSTRATIVO DA DÍVIDA FUNDADA",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6878189.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 17 - DEMONSTRATIVO DA DÍVIDA FLUTUANTE",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6878200.pdf"
+    },
+    {
+     "grupo": "Balanço Geral",
+     "ano": 2024,
+     "titulo": "Balanço Geral - ANEXO 18 - DEMONSTRAÇÃO DOS FLUXOS DE CAIXA - MCASP",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Contabilidade/Balan%c3%a7o%20Geral/2024/arq_6878244.pdf"
+    }
+   ]
+  },
+  "prestacao_contas": {
+   "nome": "Prestação de contas",
+   "url": "https://www10.goiania.go.gov.br/TransWeb/PrestacaoContas.aspx",
+   "avisos": [
+    "Comurg: a página não oferece 2024, 2025, 2026"
+   ],
+   "lido_em": "2026-12-24T15:53:45+00:00",
+   "itens": [
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2026,
+     "titulo": "Cosip - 01_2026",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2026/arq_8444644.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2026,
+     "titulo": "Cosip - 02_2026",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2026/arq_8444653.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2026,
+     "titulo": "Cosip - 03_2026",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2026/arq_8444663.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2025,
+     "titulo": "Cosip - 01_2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2025/arq_7602830.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2025,
+     "titulo": "Cosip - 02_2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2025/arq_7602851.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2025,
+     "titulo": "Cosip - 03_2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2025/arq_7602859.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2025,
+     "titulo": "Cosip - 04_2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2025/arq_7602864.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2025,
+     "titulo": "Cosip - 05_2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2025/arq_7602867.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2025,
+     "titulo": "Cosip - 06_2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2025/arq_7602870.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2025,
+     "titulo": "Cosip - 07_2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2025/arq_7602873.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2025,
+     "titulo": "Cosip - 08_2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2025/arq_7602884.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2025,
+     "titulo": "Cosip - 09_2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2025/arq_7602895.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2025,
+     "titulo": "Cosip - 10_2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2025/arq_8444615.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2025,
+     "titulo": "Cosip - 11_2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2025/arq_8444625.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2025,
+     "titulo": "Cosip - 12_2025",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2025/arq_8444634.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2024,
+     "titulo": "Cosip - 12_2024",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2024/arq_7602814.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2024,
+     "titulo": "Cosip - Anexo V - Abril",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2024/arq_5346150.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2024,
+     "titulo": "Cosip - Anexo V - Agosto",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2024/arq_6441809.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2024,
+     "titulo": "Cosip - Anexo V - Fevereiro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2024/arq_5346091.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2024,
+     "titulo": "Cosip - Anexo V - Janeiro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2024/arq_4852694.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2024,
+     "titulo": "Cosip - Anexo V - Julho",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2024/arq_5684748.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2024,
+     "titulo": "Cosip - Anexo V - Junho",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2024/arq_5684731.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2024,
+     "titulo": "Cosip - Anexo V - Maio",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2024/arq_5684713.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2024,
+     "titulo": "Cosip - Anexo V - Março",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2024/arq_5346116.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2024,
+     "titulo": "Cosip - Anexo V - Novembro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2024/arq_6441837.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2024,
+     "titulo": "Cosip - Anexo V - Outubro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2024/arq_6441835.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Finanças",
+     "ano": 2024,
+     "titulo": "Cosip - Anexo V - Setembro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Finan%c3%a7as/2024/arq_6441824.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2026,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacaao mes de maio",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2026/arq_8569827.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2026,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao de Novembro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2026/arq_9478238.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2026,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacão mes de abril",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2026/arq_8569811.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2026,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadação mes de Agosto",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2026/arq_9086646.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2026,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadação mes de Fevereiro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2026/arq_8176285.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2026,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadação mes de Janeiro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2026/arq_8421518.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2026,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao mes de Julho",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2026/arq_8888975.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2026,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao mes de Junho",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2026/arq_8743268.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2026,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacão mes de março",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2026/arq_8339405.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2026,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao mês de Outubro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2026/arq_9478225.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2026,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao mes de Setembro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2026/arq_9478210.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2025,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao Abril",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2025/arq_6952705.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2025,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao agosto",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2025/arq_7560225.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2025,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadação dezembro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2025/arq_7887913.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2025,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao fevereiro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2025/arq_6764485.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2025,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao Janeiro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2025/arq_6568358.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2025,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadação Julho",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2025/arq_7256333.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2025,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao Junho",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2025/arq_7118657.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2025,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadação maio",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2025/arq_7084542.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2025,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao Março",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2025/arq_6856367.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2025,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao me de outubro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2025/arq_7649598.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2025,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao mes de setembro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2025/arq_7560166.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2025,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadação novembro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2025/arq_7799195.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2024,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao Abril",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2024/arq_5160555.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2024,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao Agosto",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2024/arq_5712816.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2024,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao Julho",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2024/arq_5561978.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2024,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao Junho",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2024/arq_5418799.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2024,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao Maio",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2024/arq_5292878.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2024,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao Março",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2024/arq_5031431.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2024,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao setembro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2024/arq_5924381.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2024,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao Dezembro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2024/arq_6568341.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2024,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadação fevereiro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2024/arq_4891916.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2024,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao Janeiro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2024/arq_4777200.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2024,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao novembro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2024/arq_6377006.pdf"
+    },
+    {
+     "grupo": "Secretaria Municipal de Trânsito",
+     "ano": 2024,
+     "titulo": "Arrecadação com Multas de Trânsito - Arrecadacao outubro",
+     "url": "https://www10.goiania.go.gov.br/DadosINTER/Transparencia/Presta%c3%a7%c3%a3o%20de%20Contas/Secretaria%20Municipal%20de%20Tr%c3%a2nsito/2024/arq_6121353.pdf"
+    }
+   ]
+  }
+ },
+ "atualizado_em": "2026-12-24T15:53:46+00:00"
+}

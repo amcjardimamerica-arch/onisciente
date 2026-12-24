@@ -1,0 +1,742 @@
+{
+ "orgao": "Tribunal de Contas dos Municípios do Estado de Goiás",
+ "pagina": "https://acessoainformacao.tcmgo.tc.br/cidadao/outras_informacoes/contas_irregulares_tcm",
+ "titulo": "Contas irregulares ou com parecer de reprovação ligadas a Goiânia (TCM-GO)",
+ "lida_em_utc": "2026-12-24T15:47Z",
+ "lida_por": "navegador na nuvem, sem login",
+ "atualizado_em_na_pagina": "21/12/2026",
+ "total_no_paginador": null,
+ "observacao": "Três listas da mesma página (prefeitos e ex-prefeitos, demais autoridades, com débito), só as linhas de Goiânia. As duas últimas foram lidas às 08:32Z e a primeira às 15:47Z do mesmo dia.",
+ "colunas": [
+  "Município",
+  "Nome",
+  "Processo/Fase",
+  "Tipo",
+  "Assunto",
+  "Dt. Trânsito Julgado"
+ ],
+ "linhas": [
+  [
+   "GOIANIA",
+   "ROGERIO OLIVEIRA DA CRUZ",
+   "04514/23 - 1",
+   "Contas de Prefeitos e Ex-Prefeitos",
+   "BALANCO GERAL",
+   "20/03/2025"
+  ],
+  [
+   "GOIANIA - FUNDEB",
+   "RICARDO FERNANDES BARBOSA",
+   "02223/24 - 1",
+   "Contas de gestão de demais autoridades",
+   "BALANCETE SEMESTRAL",
+   "30/06/2026"
+  ],
+  [
+   "GOIANIA - FUNDEB",
+   "LUIZ AUGUSTO DE SOUSA",
+   "02223/24 - 1",
+   "Contas de gestão de demais autoridades",
+   "BALANCETE SEMESTRAL",
+   "30/06/2026"
+  ],
+  [
+   "GOIANIA - FMPDC",
+   "LUIZ CARLOS DA SILVA JUNIOR",
+   "01305/24 - 2",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "18/05/2026"
+  ],
+  [
+   "GOIANIA - COMPAV",
+   "ALEX JOSE SILVA",
+   "07345/25 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "10/03/2026"
+  ],
+  [
+   "GOIANIA - FMS",
+   "DURVAL FERREIRA FONSECA PEDROSO",
+   "03158/24 - 1",
+   "Contas de gestão de demais autoridades",
+   "BALANCETE SEMESTRAL",
+   "04/02/2026"
+  ],
+  [
+   "GOIANIA - COMOB",
+   "ANA CAROLINA NUNES DE SOUZA ALMEIDA",
+   "07184/24 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "13/10/2025"
+  ],
+  [
+   "GOIANIA - COMPAV",
+   "ALEX JOSE SILVA",
+   "07047/24 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "20/08/2025"
+  ],
+  [
+   "GOIANIA - COMDATA",
+   "RODRIGO SILVEIRA MELO",
+   "06952/24 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "01/08/2025"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "ALISSON SILVA BORGES",
+   "10169/23 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "24/06/2025"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "ALEX GAMA DE SANTANA",
+   "10169/23 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "24/06/2025"
+  ],
+  [
+   "GOIANIA - COMDATA",
+   "RODRIGO SILVEIRA MELO",
+   "06672/23 - 2",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "22/04/2025"
+  ],
+  [
+   "GOIANIA - COMOB",
+   "RODRIGO SILVEIRA MELO",
+   "07049/23 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "12/02/2025"
+  ],
+  [
+   "GOIANIA - COMOB",
+   "ANA CAROLINA NUNES DE SOUZA ALMEIDA",
+   "07049/23 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "12/02/2025"
+  ],
+  [
+   "GOIANIA - COMPAV",
+   "PABLO HENRIQUE SILVA REZENDE",
+   "07050/23 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "10/10/2024"
+  ],
+  [
+   "GOIANIA - COMPAV",
+   "RODRIGO SILVEIRA MELO",
+   "07050/23 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "10/10/2024"
+  ],
+  [
+   "GOIANIA - FUNDO PREVIDENCIARIO - FUNPREV",
+   "CARLOS ALBERTO BRANCO ANTUNES JUNIOR",
+   "01672/23 - 3",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "02/09/2024"
+  ],
+  [
+   "GOIANIA",
+   "ORMANDO JOSE PIRES JUNIOR",
+   "05317/16 - 1",
+   "Contas de gestão de demais autoridades",
+   "TOMADA DE CONTAS ESPECIAL",
+   "15/05/2024"
+  ],
+  [
+   "GOIANIA",
+   "ADEMAR AZEVEDO SOARES",
+   "05317/16 - 1",
+   "Contas de gestão de demais autoridades",
+   "TOMADA DE CONTAS ESPECIAL",
+   "15/05/2024"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "PAULO DE TARSO BATISTA",
+   "11269/13 - 1",
+   "Contas de gestão de demais autoridades",
+   "TOMADA DE CONTAS ESPECIAL - CONTRATOS",
+   "19/04/2024"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "LUCIANO HENRIQUE DE CASTRO",
+   "11269/13 - 1",
+   "Contas de gestão de demais autoridades",
+   "TOMADA DE CONTAS ESPECIAL - CONTRATOS",
+   "19/04/2024"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "WILLION CARLOS REIS DE BARROS",
+   "11269/13 - 1",
+   "Contas de gestão de demais autoridades",
+   "TOMADA DE CONTAS ESPECIAL - CONTRATOS",
+   "19/04/2024"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "PAULO CESAR FORNAZIER",
+   "11269/13 - 1",
+   "Contas de gestão de demais autoridades",
+   "TOMADA DE CONTAS ESPECIAL - CONTRATOS",
+   "19/04/2024"
+  ],
+  [
+   "GOIANIA - COMOB",
+   "RODRIGO SILVEIRA MELO",
+   "08235/22 - 2",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "29/01/2024"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "LUCIANO HENRIQUE DE CASTRO",
+   "20905/12 - 3",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "19/01/2024"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "JOSE ANTONIO NACIFF NETO",
+   "21708/13 - 6",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "19/01/2024"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "JOSE ANTONIO NACIFF NETO",
+   "21708/13 - 7",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "19/01/2024"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "PAULO CESAR FORNAZIER",
+   "21708/13 - 7",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "19/01/2024"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "LUCIANO HENRIQUE DE CASTRO",
+   "21708/13 - 7",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "19/01/2024"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "LUCIANO HENRIQUE DE CASTRO",
+   "21708/13 - 6",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "19/01/2024"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "PAULO CESAR FORNAZIER",
+   "21708/13 - 6",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "19/01/2024"
+  ],
+  [
+   "GOIANIA - FMS",
+   "DURVAL FERREIRA FONSECA PEDROSO",
+   "02450/23 - 1",
+   "Contas de gestão de demais autoridades",
+   "BALANCETE SEMESTRAL",
+   "11/12/2023"
+  ],
+  [
+   "GOIANIA - FMS",
+   "DURVAL FERREIRA FONSECA PEDROSO",
+   "07794/22 - 1",
+   "Contas de gestão de demais autoridades",
+   "BALANCETE SEMESTRAL",
+   "05/12/2023"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "ALEX GAMA DE SANTANA",
+   "07304/22 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "06/11/2023"
+  ],
+  [
+   "GOIANIA",
+   "LUIZ CARLOS ORRO DE FREITAS",
+   "24146/12 - 4",
+   "Contas de gestão de demais autoridades",
+   "EMBARGOS DE DECLARACAO EXECUTIVO",
+   "30/10/2023"
+  ],
+  [
+   "GOIANIA",
+   "WESLEY BATISTA DA SILVA",
+   "24146/12 - 4",
+   "Contas de gestão de demais autoridades",
+   "EMBARGOS DE DECLARACAO EXECUTIVO",
+   "30/10/2023"
+  ],
+  [
+   "GOIANIA - COMDATA",
+   "RODRIGO SILVEIRA MELO",
+   "07225/22 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "02/10/2023"
+  ],
+  [
+   "GOIANIA - COMDATA",
+   "ILTON BELCHIOR CRUVINEL",
+   "07225/22 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "02/10/2023"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "ALEX GAMA DE SANTANA",
+   "11069/25 - 1",
+   "Contas de gestão de demais autoridades",
+   "PEDIDO DE REVISAO RECEBIDO",
+   "26/09/2023"
+  ],
+  [
+   "GOIANIA",
+   "GERALDO MAGELA GONCALVES",
+   "15737/15 - 1",
+   "Contas de gestão de demais autoridades",
+   "TOMADA DE CONTAS ESPECIAL",
+   "21/08/2023"
+  ],
+  [
+   "GOIANIA",
+   "JAIRO GOMES DAS NEVES",
+   "15737/15 - 1",
+   "Contas de gestão de demais autoridades",
+   "TOMADA DE CONTAS ESPECIAL",
+   "21/08/2023"
+  ],
+  [
+   "GOIANIA",
+   "RODRIGO GONCALVES",
+   "15737/15 - 1",
+   "Contas de gestão de demais autoridades",
+   "TOMADA DE CONTAS ESPECIAL",
+   "21/08/2023"
+  ],
+  [
+   "GOIANIA",
+   "JOSE ALFREDO ROSENDO COELHO",
+   "15737/15 - 1",
+   "Contas de gestão de demais autoridades",
+   "TOMADA DE CONTAS ESPECIAL",
+   "21/08/2023"
+  ],
+  [
+   "GOIANIA",
+   "SEBASTIAO PEIXOTO MOURA",
+   "15737/15 - 1",
+   "Contas de gestão de demais autoridades",
+   "TOMADA DE CONTAS ESPECIAL",
+   "21/08/2023"
+  ],
+  [
+   "GOIANIA",
+   "WASHINGTON DOS SANTOS RAMALHO",
+   "12718/15 - 1",
+   "Contas de gestão de demais autoridades",
+   "TOMADA DE CONTAS ESPECIAL",
+   "31/03/2023"
+  ],
+  [
+   "GOIANIA",
+   "NIVALDO DOS SANTOS",
+   "12718/15 - 1",
+   "Contas de gestão de demais autoridades",
+   "TOMADA DE CONTAS ESPECIAL",
+   "31/03/2023"
+  ],
+  [
+   "GOIANIA - FMS",
+   "FATIMA MRUE",
+   "01259/21 - 2",
+   "Contas de gestão de demais autoridades",
+   "EMBARGOS DE DECLARACAO EXECUTIVO",
+   "13/02/2023"
+  ],
+  [
+   "GOIANIA - COMOB",
+   "ILTON BELCHIOR CRUVINEL",
+   "06418/21 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "14/10/2022"
+  ],
+  [
+   "GOIANIA - COMDATA",
+   "ILTON BELCHIOR CRUVINEL",
+   "06209/21 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "13/10/2022"
+  ],
+  [
+   "GOIANIA - COMPAV",
+   "ILTON BELCHIOR CRUVINEL",
+   "06419/21 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "13/10/2022"
+  ],
+  [
+   "GOIANIA",
+   "MARIA CECILIA BARBIERI GORSKI",
+   "06485/21 - 1",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "03/10/2022"
+  ],
+  [
+   "GOIANIA",
+   "YARA EMY TANIMITSU HASEGAWA",
+   "06485/21 - 1",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "03/10/2022"
+  ],
+  [
+   "GOIANIA",
+   "SEBASTIAO FERREIRA LEITE",
+   "06485/21 - 1",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "03/10/2022"
+  ],
+  [
+   "GOIANIA",
+   "ANTONIO QUEIROGA GALVAO FILHO",
+   "06485/21 - 1",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "03/10/2022"
+  ],
+  [
+   "GOIANIA",
+   "NELCIVONE SOARES DE MELO",
+   "06485/21 - 1",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "03/10/2022"
+  ],
+  [
+   "GOIANIA",
+   "MICHEL TODEL GORSKI",
+   "06485/21 - 1",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "03/10/2022"
+  ],
+  [
+   "GOIANIA - COMDATA",
+   "ILTON BELCHIOR CRUVINEL",
+   "06670/20 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "10/02/2022"
+  ],
+  [
+   "GOIANIA - COMOB",
+   "ILTON BELCHIOR CRUVINEL",
+   "06761/20 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "10/02/2022"
+  ],
+  [
+   "GOIANIA - COMPAV",
+   "ILTON BELCHIOR CRUVINEL",
+   "06760/20 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "02/02/2022"
+  ],
+  [
+   "GOIANIA",
+   "WASHINGTON DOS SANTOS RAMALHO",
+   "10844/16 - 3",
+   "Contas de gestão de demais autoridades",
+   "EMBARGOS DE DECLARACAO EXECUTIVO",
+   "25/10/2021"
+  ],
+  [
+   "GOIANIA - FMS",
+   "FATIMA MRUE",
+   "01911/18 - 2",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "12/08/2020"
+  ],
+  [
+   "GOIANIA - AGMG AGCMG",
+   "JOSE EULALIO VIEIRA",
+   "02553/18 - 2",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO - TERCEIRO",
+   "27/02/2020"
+  ],
+  [
+   "GOIANIA - IMAS",
+   "SEBASTIAO PEIXOTO MOURA",
+   "04029/18 - 2",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "27/02/2020"
+  ],
+  [
+   "GOIANIA - FMS",
+   "FERNANDO MACHADO DE ARAUJO",
+   "01757/17 - 2",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "08/11/2019"
+  ],
+  [
+   "GOIANIA - AGETUL",
+   "RONALDO VIEIRA",
+   "02677/19 - 1",
+   "Contas de gestão de demais autoridades",
+   "BALANCETE SEMESTRAL",
+   "31/10/2019"
+  ],
+  [
+   "GOIANIA - FMS",
+   "FERNANDO MACHADO DE ARAUJO",
+   "15216/09 - 1",
+   "Contas de gestão de demais autoridades",
+   "TOMADA DE CONTAS ESPECIAL - CONTRATOS",
+   "09/09/2019"
+  ],
+  [
+   "GOIANIA - FMMDE",
+   "VALTER PEREIRA DA SILVA",
+   "02778/17 - 2",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "02/05/2019"
+  ],
+  [
+   "GOIANIA - FMMDE",
+   "HAROISO FERREIRA DE OLIVEIRA",
+   "02778/17 - 2",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "02/05/2019"
+  ],
+  [
+   "GOIANIA - COMDATA",
+   "JOSE MARCOS DE PAULA MACHADO",
+   "11123/17 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "14/03/2019"
+  ],
+  [
+   "GOIANIA - COMPAV",
+   "JOSE MARCOS DE PAULA MACHADO",
+   "11547/17 - 1",
+   "Contas de gestão de demais autoridades",
+   "CONTAS ANUAIS DE GESTAO",
+   "18/02/2019"
+  ],
+  [
+   "GOIANIA - FMS",
+   "FERNANDO MACHADO DE ARAUJO",
+   "03621/16 - 2",
+   "Contas de gestão de demais autoridades",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "19/12/2018"
+  ],
+  [
+   "GOIANIA - FMS",
+   "WILSON MODESTO POLLARA",
+   "03158/24 - 1",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "BALANCETE SEMESTRAL",
+   "04/02/2026"
+  ],
+  [
+   "GOIANIA - IMAS",
+   "WELMES MARQUES DA SILVA",
+   "02162/23 - 1",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "BALANCETE SEMESTRAL",
+   "13/01/2026"
+  ],
+  [
+   "GOIANIA",
+   "WALKENIO VICENTE CAVARZAN",
+   "04630/22 - 1",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "TOMADA DE CONTAS ESPECIAL",
+   "08/08/2024"
+  ],
+  [
+   "GOIANIA",
+   "MARCIA ELAINE DE BRITO REIS",
+   "14615/15 - 1",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "TOMADA DE CONTAS ESPECIAL - CONTRATOS",
+   "15/01/2024"
+  ],
+  [
+   "GOIANIA",
+   "WASHINGTON DOS SANTOS RAMALHO",
+   "14615/15 - 1",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "TOMADA DE CONTAS ESPECIAL - CONTRATOS",
+   "15/01/2024"
+  ],
+  [
+   "GOIANIA",
+   "MARIA BERNADETE DOS SANTOS",
+   "04714/21 - 3",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "EMBARGOS DE DECLARACAO EXECUTIVO",
+   "04/09/2023"
+  ],
+  [
+   "GOIANIA",
+   "PATRICIA DUARTE SANTOS ALCOVIAS",
+   "04714/21 - 3",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "EMBARGOS DE DECLARACAO EXECUTIVO",
+   "04/09/2023"
+  ],
+  [
+   "GOIANIA",
+   "PATRICIA DUARTE SANTOS ALCOVIAS",
+   "04714/21 - 2",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "04/09/2023"
+  ],
+  [
+   "GOIANIA",
+   "JOSE GERALDO FAGUNDES FREIRE",
+   "21584/14 - 3",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "18/02/2021"
+  ],
+  [
+   "GOIANIA",
+   "WASHINGTON DOS SANTOS RAMALHO",
+   "09809/16 - 2",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "RECURSO ORDINARIO EXECUTIVO",
+   "26/11/2020"
+  ],
+  [
+   "GOIANIA",
+   "DANILO DE SOUSA MORAIS",
+   "15426/15 - 1",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "TOMADA DE CONTAS ESPECIAL - CONTRATOS",
+   "18/02/2020"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "PAULO DE TARSO BATISTA",
+   "18782/14 - 1",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "TOMADA DE CONTAS ESPECIAL",
+   "30/07/2019"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "ORMANDO JOSE PIRES JUNIOR",
+   "18782/14 - 1",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "TOMADA DE CONTAS ESPECIAL",
+   "30/07/2019"
+  ],
+  [
+   "GOIANIA - COMURG",
+   "LUCIANO HENRIQUE DE CASTRO",
+   "18782/14 - 1",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "TOMADA DE CONTAS ESPECIAL",
+   "30/07/2019"
+  ],
+  [
+   "GOIANIA",
+   "LUCIANO HENRIQUE DE CASTRO",
+   "10060/20 - 2",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "EMBARGOS DE DECLARACAO EXECUTIVO",
+   "06/06/2019"
+  ],
+  [
+   "GOIANIA",
+   "CARLOS GRANJEIRO KECHICHIAN",
+   "12243/19 - 1",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "PEDIDO DE REVISAO RECEBIDO",
+   "06/06/2019"
+  ],
+  [
+   "GOIANIA",
+   "LUCIANO HENRIQUE DE CASTRO",
+   "12243/19 - 1",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "PEDIDO DE REVISAO RECEBIDO",
+   "06/06/2019"
+  ],
+  [
+   "GOIANIA",
+   "CARLOS GRANJEIRO KECHICHIAN",
+   "01052/14 - 1",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "TOMADA DE CONTAS ESPECIAL",
+   "06/06/2019"
+  ],
+  [
+   "GOIANIA",
+   "DARIO DELIO CAMPOS",
+   "10615/13 - 4",
+   "Contas julgadas irregulares com débito, entregues à justiça eleitoral",
+   "EMBARGOS DE DECLARACAO EXECUTIVO",
+   "04/04/2019"
+  ]
+ ],
+ "conferido": true,
+ "marca": "leitura de tela"
+}

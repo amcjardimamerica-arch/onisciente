@@ -1,0 +1,2007 @@
+{
+ "documento": "https://nucleogov.s3.us-east-2.amazonaws.com/pf_goiania/outros/3df95d9222ea11422a2480b5a681a264.pdf",
+ "pagina_do_portal": "https://goiania.nucleogov.com.br/cidadao/transparencia/padraoremuneratorio",
+ "lida_em_utc": "2026-12-24T15:27:07Z",
+ "lida_por": "navegador na nuvem, sem login",
+ "paginas_do_documento": 18,
+ "conferido": true,
+ "confirmado_no_pdf": [
+  {
+   "pagina": 3,
+   "anexo": "ANEXO III",
+   "onde": "GRAU I, A a E e E->F",
+   "observacao": "A a E repetem 1.538,97; F = 1.554,95 (razão 1,01038); de F em diante a razão volta a 1,0557."
+  },
+  {
+   "pagina": 4,
+   "anexo": "ANEXO IV",
+   "onde": "NÍVEL I (A a J) e NÍVEL II (A a D)",
+   "observacao": "Repetem 1.538,97; no NÍVEL II, E = 1.565,19. Do NÍVEL II (E em diante) ao IV o crescimento é por acréscimo quase fixo em reais (cerca de 28,97; 32,46; 36,36), por isso a razão cai aos poucos."
+  },
+  {
+   "pagina": 6,
+   "anexo": "ANEXO VI",
+   "onde": "todas as categorias",
+   "observacao": "Razões irregulares entre categorias (1,3333; 1,0500; 1,1060; 1,2708; 1,0984; 1,0896; 1,2649; 1,0900)."
+  },
+  {
+   "pagina": 10,
+   "anexo": "ANEXO X",
+   "onde": "AGP-1->2, AGP-2->3, AGP-14->15",
+   "observacao": "Razão sobe aos poucos ao longo da tabela, de 1,04459 a 1,04698; sem salto isolado."
+  },
+  {
+   "pagina": 11,
+   "anexo": "ANEXO X",
+   "onde": "TGP-6->TGP-7",
+   "observacao": "2.040,93 -> 2.271,09 (razão 1,11277) na passagem do Nível I ao Nível II; TGP-5 e TGP-6 com razões 1,00919 e 1,00920."
+  },
+  {
+   "pagina": 12,
+   "anexo": "ANEXO XI",
+   "onde": "IV->V",
+   "observacao": "25.459,76 -> 31.273,93 (razão 1,22837); as demais são 1,03488."
+  },
+  {
+   "pagina": 13,
+   "anexo": "ANEXO XII",
+   "onde": "A a L",
+   "observacao": "Acréscimo fixo de cerca de 1.018,84 de A a K; o último passo, K->L, é de só 320,25 (32.497,23 -> 32.817,48)."
+  },
+  {
+   "pagina": 14,
+   "anexo": "ANEXO XIII, TABELA 1",
+   "onde": "K->L",
+   "observacao": "15.390,81 -> 15.493,39 (razão 1,00667); as razões da tabela variam de 1,00573 a 1,00667."
+  },
+  {
+   "pagina": 14,
+   "anexo": "ANEXO XIII, TABELA 2",
+   "onde": "K->L",
+   "observacao": "14.890,25 -> 14.977,93 (razão 1,00589 contra 1,00600 nas demais); abaixo do limite de 0,0002, conferido mesmo assim."
+  },
+  {
+   "pagina": 5,
+   "anexo": "ANEXO V, 30h",
+   "onde": "NÍVEL I, referência C",
+   "observacao": "1.681,64: a razão constante de 1,03 daria cerca de 1.681,94; abaixo do limite de 0,0002, conferido mesmo assim."
+  },
+  {
+   "pagina": 8,
+   "anexo": "ANEXO VIII, 30h",
+   "onde": "GRAU 29",
+   "observacao": "6.782,39: a razão constante de 1,08 daria cerca de 6.783,37; abaixo do limite de 0,0002, conferido mesmo assim."
+  },
+  {
+   "pagina": 9,
+   "anexo": "ANEXO IX",
+   "onde": "Músico I e Corista",
+   "observacao": "Remuneração difere de 0,01 da soma Vencimento + Gratificação (2.754,15 contra 2.754,16; 1.205,80 contra 1.205,79)."
+  },
+  {
+   "pagina": 18,
+   "anexo": "ANEXO XV, IV",
+   "onde": "Vice-prefeito e Secretário (com vinculo)",
+   "observacao": "28.171,90 contra 28.172,08 (75% de 37.562,77); 19.503,60 contra 19.503,61 (90% de 21.670,68)."
+  }
+ ],
+ "tabelas": [
+  {
+   "pagina": 1,
+   "anexo": "ANEXO I",
+   "titulo": "ANEXO I\nNÍVEL SUPERIOR - Lei nº 7.998/2000\nCarga horária: 30 horas semanais / 135 horas mensais\nTABELA DE VENCIMENTOS",
+   "cargo_ou_carreira": "NÍVEL SUPERIOR",
+   "lei": "Lei nº 7.998/2000",
+   "jornada": "30h",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "PADRÃO",
+    "CLASSE I",
+    "CLASSE II"
+   ],
+   "linhas": [
+    [
+     "A",
+     "3.780,95",
+     "4.256,13"
+    ],
+    [
+     "B",
+     "3.969,99",
+     "4.516,62"
+    ],
+    [
+     "C",
+     "4.168,38",
+     "4.793,10"
+    ],
+    [
+     "D",
+     "4.376,80",
+     "5.086,49"
+    ],
+    [
+     "E",
+     "4.595,65",
+     "5.397,83"
+    ],
+    [
+     "F",
+     "4.825,39",
+     "5.728,19"
+    ],
+    [
+     "G",
+     "5.066,67",
+     "6.078,79"
+    ],
+    [
+     "H",
+     "5.319,98",
+     "6.450,85"
+    ],
+    [
+     "I",
+     "5.585,86",
+     "6.845,73"
+    ],
+    [
+     "J",
+     "5.865,19",
+     "7.264,75"
+    ],
+    [
+     "L",
+     "6.158,44",
+     "7.709,40"
+    ],
+    [
+     "M",
+     "6.466,34",
+     "8.181,27"
+    ],
+    [
+     "N",
+     "6.789,65",
+     "8.682,03"
+    ],
+    [
+     "O",
+     "7.129,08",
+     "9.213,44"
+    ],
+    [
+     "P",
+     "7.485,56",
+     "9.777,39"
+    ]
+   ],
+   "notas": ""
+  },
+  {
+   "pagina": 2,
+   "anexo": "ANEXO II",
+   "titulo": "ANEXO II\nSERVIDORES OPERACIONAIS - Lei nº 8.623/2008\nCarga horária: 40 horas semanais / 180 horas mensais\nTABELA DE VENCIMENTOS",
+   "cargo_ou_carreira": "SERVIDORES OPERACIONAIS",
+   "lei": "Lei nº 8.623/2008",
+   "jornada": "40h",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "REFERÊNCIA",
+    "GRAU 5",
+    "GRAU 6",
+    "GRAU 7",
+    "GRAU 8"
+   ],
+   "linhas": [
+    [
+     "A",
+     "1.746,74",
+     "1.903,95",
+     "2.078,74",
+     "2.494,48"
+    ],
+    [
+     "B",
+     "1.764,06",
+     "1.922,82",
+     "2.099,34",
+     "2.519,21"
+    ],
+    [
+     "C",
+     "1.781,32",
+     "1.941,65",
+     "2.119,89",
+     "2.543,87"
+    ],
+    [
+     "D",
+     "1.798,61",
+     "1.960,49",
+     "2.140,47",
+     "2.568,55"
+    ],
+    [
+     "E",
+     "1.815,94",
+     "1.979,37",
+     "2.161,05",
+     "2.593,30"
+    ],
+    [
+     "F",
+     "1.833,22",
+     "1.998,22",
+     "2.181,66",
+     "2.617,98"
+    ],
+    [
+     "G",
+     "1.850,58",
+     "2.017,14",
+     "2.202,28",
+     "2.642,78"
+    ],
+    [
+     "H",
+     "1.867,81",
+     "2.035,92",
+     "2.222,85",
+     "2.667,38"
+    ],
+    [
+     "I",
+     "1.885,05",
+     "2.054,71",
+     "2.243,27",
+     "2.692,01"
+    ],
+    [
+     "J",
+     "1.902,31",
+     "2.073,51",
+     "2.263,90",
+     "2.716,64"
+    ]
+   ],
+   "notas": ""
+  },
+  {
+   "pagina": 3,
+   "anexo": "ANEXO III",
+   "titulo": "ANEXO III\nFUNÇÃO SAÚDE - Lei nº 8.916/2010\nCarga horária: 30 horas semanais / 135 horas mensais\nTABELA DE VENCIMENTOS",
+   "cargo_ou_carreira": "FUNÇÃO SAÚDE",
+   "lei": "Lei nº 8.916/2010",
+   "jornada": "30h",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "REFERÊNCIA",
+    "GRAU I",
+    "GRAU II",
+    "GRAU III",
+    "GRAU IV"
+   ],
+   "linhas": [
+    [
+     "A",
+     "1.538,97",
+     "1.768,35",
+     "4.256,14",
+     "4.793,10"
+    ],
+    [
+     "B",
+     "1.538,97",
+     "1.876,62",
+     "4.516,62",
+     "5.060,17"
+    ],
+    [
+     "C",
+     "1.538,97",
+     "1.991,49",
+     "4.793,10",
+     "5.342,13"
+    ],
+    [
+     "D",
+     "1.538,97",
+     "2.113,40",
+     "5.086,49",
+     "5.639,79"
+    ],
+    [
+     "E",
+     "1.538,97",
+     "2.242,74",
+     "5.397,82",
+     "5.954,07"
+    ],
+    [
+     "F",
+     "1.554,95",
+     "2.380,00",
+     "5.728,20",
+     "6.285,83"
+    ],
+    [
+     "G",
+     "1.641,59",
+     "2.525,68",
+     "6.078,79",
+     "6.636,07"
+    ],
+    [
+     "H",
+     "1.733,04",
+     "2.680,26",
+     "6.450,85",
+     "7.005,82"
+    ],
+    [
+     "I",
+     "1.829,62",
+     "2.844,29",
+     "6.845,74",
+     "7.396,22"
+    ],
+    [
+     "J",
+     "1.931,58",
+     "3.018,42",
+     "7.264,75",
+     "7.808,34"
+    ],
+    [
+     "K",
+     "2.039,19",
+     "3.203,17",
+     "7.709,40",
+     "8.243,41"
+    ],
+    [
+     "L",
+     "2.152,82",
+     "3.399,23",
+     "8.181,26",
+     "8.702,75"
+    ],
+    [
+     "M",
+     "2.272,78",
+     "3.607,29",
+     "8.682,03",
+     "9.187,69"
+    ],
+    [
+     "N",
+     "2.399,42",
+     "3.828,10",
+     "9.213,44",
+     "9.699,62"
+    ],
+    [
+     "O",
+     "2.533,12",
+     "4.062,39",
+     "9.777,38",
+     "10.240,08"
+    ]
+   ],
+   "notas": ""
+  },
+  {
+   "pagina": 4,
+   "anexo": "ANEXO IV",
+   "titulo": "ANEXO IV\nTRABALHADORES ADMINISTRATIVOS DA EDUCAÇÃO - TAE\nLei nº 9.128/2011\nCarga horária: 30 horas semanais / 135 horas mensais\nTABELA DE VENCIMENTOS",
+   "cargo_ou_carreira": "TRABALHADORES ADMINISTRATIVOS DA EDUCAÇÃO - TAE",
+   "lei": "Lei nº 9.128/2011",
+   "jornada": "30h",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "NÍVEL",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ],
+   "linhas": [
+    [
+     "I",
+     "1.538,97",
+     "1.538,97",
+     "1.538,97",
+     "1.538,97",
+     "1.538,97",
+     "1.538,97",
+     "1.538,97",
+     "1.538,97",
+     "1.538,97",
+     "1.538,97"
+    ],
+    [
+     "II",
+     "1.538,97",
+     "1.538,97",
+     "1.538,97",
+     "1.538,97",
+     "1.565,19",
+     "1.594,19",
+     "1.623,15",
+     "1.652,16",
+     "1.681,13",
+     "1.710,11"
+    ],
+    [
+     "III",
+     "1.623,15",
+     "1.655,62",
+     "1.688,07",
+     "1.720,54",
+     "1.753,01",
+     "1.785,48",
+     "1.817,94",
+     "1.850,41",
+     "1.882,86",
+     "1.915,33"
+    ],
+    [
+     "IV",
+     "1.817,94",
+     "1.854,31",
+     "1.890,66",
+     "1.927,02",
+     "1.963,38",
+     "1.999,75",
+     "2.036,07",
+     "2.072,44",
+     "2.108,80",
+     "2.145,15"
+    ]
+   ],
+   "notas": ""
+  },
+  {
+   "pagina": 5,
+   "anexo": "ANEXO V",
+   "titulo": "ANEXO V\nSERVIDORES ADMINISTRATIVOS MUNICIPAIS - SAM\nLei nº 9.129/2011\nTABELA DE VENCIMENTOS\nCarga horária: 30 horas semanais / 135 horas mensais",
+   "cargo_ou_carreira": "SERVIDORES ADMINISTRATIVOS MUNICIPAIS - SAM",
+   "lei": "Lei nº 9.129/2011",
+   "jornada": "30h",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "NÍVEL",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ],
+   "linhas": [
+    [
+     "I",
+     "1.585,39",
+     "1.632,95",
+     "1.681,64",
+     "1.732,40",
+     "1.784,36",
+     "1.837,89",
+     "1.893,03",
+     "1.949,82",
+     "2.008,31",
+     "2.068,55"
+    ],
+    [
+     "II",
+     "1.811,87",
+     "1.866,23",
+     "1.922,21",
+     "1.979,87",
+     "2.039,27",
+     "2.100,44",
+     "2.163,45",
+     "2.228,35",
+     "2.295,20",
+     "2.364,05"
+    ],
+    [
+     "III",
+     "2.038,35",
+     "2.099,50",
+     "2.162,49",
+     "2.227,36",
+     "2.294,19",
+     "2.363,01",
+     "2.433,89",
+     "2.506,91",
+     "2.582,13",
+     "2.659,59"
+    ],
+    [
+     "IV",
+     "2.264,84",
+     "2.332,78",
+     "2.402,76",
+     "2.474,84",
+     "2.549,10",
+     "2.625,57",
+     "2.704,33",
+     "2.785,47",
+     "2.869,03",
+     "2.955,10"
+    ]
+   ],
+   "notas": ""
+  },
+  {
+   "pagina": 5,
+   "anexo": "ANEXO V",
+   "titulo": "ANEXO V\nSERVIDORES ADMINISTRATIVOS MUNICIPAIS - SAM\nLei nº 9.129/2011\nTABELA DE VENCIMENTOS\nCarga horária: 40 horas semanais / 180 horas mensais",
+   "cargo_ou_carreira": "SERVIDORES ADMINISTRATIVOS MUNICIPAIS - SAM",
+   "lei": "Lei nº 9.129/2011",
+   "jornada": "40h",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "NÍVEL",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ],
+   "linhas": [
+    [
+     "V",
+     "3.470,16",
+     "3.574,26",
+     "3.681,49",
+     "3.791,94",
+     "3.905,70",
+     "4.022,87",
+     "4.143,55",
+     "4.267,86",
+     "4.395,89",
+     "4.527,77"
+    ],
+    [
+     "VI",
+     "5.552,26",
+     "5.718,82",
+     "5.890,39",
+     "6.067,10",
+     "6.249,11",
+     "6.436,59",
+     "6.629,69",
+     "6.828,57",
+     "7.033,43",
+     "7.244,43"
+    ]
+   ],
+   "notas": ""
+  },
+  {
+   "pagina": 6,
+   "anexo": "ANEXO VI",
+   "titulo": "ANEXO VI\nGUARDA CIVIL METROPOLITANA - Lei nº 9.354/2013\nCarga horária: 40 horas semanais / 180 horas mensais\nTABELA DE VENCIMENTOS",
+   "cargo_ou_carreira": "GUARDA CIVIL METROPOLITANA",
+   "lei": "Lei nº 9.354/2013",
+   "jornada": "40h",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "CLASSES",
+    "CATEGORIA",
+    "VALOR"
+   ],
+   "linhas": [
+    [
+     "3ª CLASSE",
+     "I",
+     "3.936,32"
+    ],
+    [
+     "2ª CLASSE",
+     "II",
+     "5.248,42"
+    ],
+    [
+     "2ª CLASSE",
+     "III",
+     "5.510,85"
+    ],
+    [
+     "2ª CLASSE",
+     "IV",
+     "6.094,95"
+    ],
+    [
+     "1ª CLASSE",
+     "V",
+     "7.745,66"
+    ],
+    [
+     "1ª CLASSE",
+     "VI",
+     "8.507,53"
+    ],
+    [
+     "1ª CLASSE",
+     "VII",
+     "9.269,40"
+    ],
+    [
+     "SUBINSPETOR",
+     "VIII",
+     "11.725,01"
+    ],
+    [
+     "INSPETOR",
+     "IX",
+     "12.780,28"
+    ]
+   ],
+   "notas": "[Nota da transcrição] No PDF a coluna do valor não tem rótulo próprio (o cabeçalho CATEGORIA cobre as duas colunas); 'VALOR' foi posto na transcrição. As classes 2ª e 1ª são células mescladas, repetidas aqui em cada linha."
+  },
+  {
+   "pagina": 7,
+   "anexo": "ANEXO VII",
+   "titulo": "ANEXO VII\nAGENTE MUNICIPAL DE TRÂNSITO - Lei nº 9.375/2013\nCarga horária: 30 horas semanais / 135 horas mensais\nTABELA DE VENCIMENTOS",
+   "cargo_ou_carreira": "AGENTE MUNICIPAL DE TRÂNSITO",
+   "lei": "Lei nº 9.375/2013",
+   "jornada": "30h",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "REFERÊNCIA",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ],
+   "linhas": [
+    [
+     "VENCIMENTO",
+     "3.557,04",
+     "3.644,18",
+     "3.733,47",
+     "3.824,95",
+     "3.918,64",
+     "4.014,66",
+     "4.113,03",
+     "4.213,80",
+     "4.317,01",
+     "4.422,79"
+    ]
+   ],
+   "notas": ""
+  },
+  {
+   "pagina": 8,
+   "anexo": "ANEXO VIII",
+   "titulo": "ANEXO VIII\nQUADRO PROVISÓRIO EM EXTINÇÃO DA ADMINISTRAÇÃO MUNICIPAL - Lei nº 9.483/2014\nTABELA DE VENCIMENTOS\nCarga Horária: 40 horas semanais / 180 horas mensais",
+   "cargo_ou_carreira": "QUADRO PROVISÓRIO EM EXTINÇÃO DA ADMINISTRAÇÃO MUNICIPAL",
+   "lei": "Lei nº 9.483/2014",
+   "jornada": "40h",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "GRAU",
+    "VENCIMENTO"
+   ],
+   "linhas": [
+    [
+     "01",
+     "1.048,41"
+    ],
+    [
+     "02",
+     "1.132,28"
+    ],
+    [
+     "03",
+     "1.222,84"
+    ],
+    [
+     "04",
+     "1.320,71"
+    ],
+    [
+     "05",
+     "1.426,35"
+    ],
+    [
+     "06",
+     "1.540,43"
+    ],
+    [
+     "07",
+     "1.663,66"
+    ],
+    [
+     "08",
+     "1.796,75"
+    ],
+    [
+     "09",
+     "1.940,49"
+    ],
+    [
+     "10",
+     "2.095,72"
+    ],
+    [
+     "11",
+     "2.263,42"
+    ],
+    [
+     "12",
+     "2.444,45"
+    ],
+    [
+     "13",
+     "2.640,02"
+    ],
+    [
+     "14",
+     "2.851,20"
+    ],
+    [
+     "15",
+     "3.079,29"
+    ],
+    [
+     "16",
+     "3.325,60"
+    ],
+    [
+     "17",
+     "3.591,66"
+    ],
+    [
+     "18",
+     "3.879,01"
+    ],
+    [
+     "19",
+     "4.189,32"
+    ],
+    [
+     "20",
+     "4.524,42"
+    ],
+    [
+     "21",
+     "4.886,44"
+    ],
+    [
+     "22",
+     "5.277,29"
+    ],
+    [
+     "23",
+     "5.699,49"
+    ],
+    [
+     "24",
+     "6.155,42"
+    ],
+    [
+     "25",
+     "6.647,88"
+    ],
+    [
+     "26",
+     "7.179,69"
+    ],
+    [
+     "27",
+     "7.754,04"
+    ],
+    [
+     "28",
+     "8.374,39"
+    ],
+    [
+     "29",
+     "9.044,33"
+    ],
+    [
+     "30",
+     "9.767,87"
+    ],
+    [
+     "31",
+     "10.549,32"
+    ],
+    [
+     "32",
+     "11.393,22"
+    ],
+    [
+     "33",
+     "12.304,69"
+    ],
+    [
+     "34",
+     "13.289,09"
+    ],
+    [
+     "35",
+     "14.352,19"
+    ],
+    [
+     "36",
+     "15.500,41"
+    ],
+    [
+     "37",
+     "16.740,40"
+    ],
+    [
+     "38",
+     "18.079,64"
+    ]
+   ],
+   "notas": "[Nota da transcrição] No PDF os graus estão na horizontal, em duas faixas (01 a 19 e 20 a 38), sem rótulo para a linha dos valores; aqui cada grau virou uma linha e 'VENCIMENTO' foi posto na transcrição."
+  },
+  {
+   "pagina": 8,
+   "anexo": "ANEXO VIII",
+   "titulo": "ANEXO VIII\nQUADRO PROVISÓRIO EM EXTINÇÃO DA ADMINISTRAÇÃO MUNICIPAL - Lei nº 9.483/2014\nTABELA DE VENCIMENTOS\nCarga Horária: 30 horas semanais / 135 horas mensais",
+   "cargo_ou_carreira": "QUADRO PROVISÓRIO EM EXTINÇÃO DA ADMINISTRAÇÃO MUNICIPAL",
+   "lei": "Lei nº 9.483/2014",
+   "jornada": "30h",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "GRAU",
+    "VENCIMENTO"
+   ],
+   "linhas": [
+    [
+     "01",
+     "786,37"
+    ],
+    [
+     "02",
+     "849,21"
+    ],
+    [
+     "03",
+     "917,20"
+    ],
+    [
+     "04",
+     "990,54"
+    ],
+    [
+     "05",
+     "1.069,79"
+    ],
+    [
+     "06",
+     "1.155,37"
+    ],
+    [
+     "07",
+     "1.247,80"
+    ],
+    [
+     "08",
+     "1.347,59"
+    ],
+    [
+     "09",
+     "1.455,41"
+    ],
+    [
+     "10",
+     "1.571,84"
+    ],
+    [
+     "11",
+     "1.697,59"
+    ],
+    [
+     "12",
+     "1.833,34"
+    ],
+    [
+     "13",
+     "1.980,04"
+    ],
+    [
+     "14",
+     "2.138,44"
+    ],
+    [
+     "15",
+     "2.309,51"
+    ],
+    [
+     "16",
+     "2.494,21"
+    ],
+    [
+     "17",
+     "2.693,80"
+    ],
+    [
+     "18",
+     "2.909,28"
+    ],
+    [
+     "19",
+     "3.142,04"
+    ],
+    [
+     "20",
+     "3.393,43"
+    ],
+    [
+     "21",
+     "3.664,87"
+    ],
+    [
+     "22",
+     "3.958,07"
+    ],
+    [
+     "23",
+     "4.274,72"
+    ],
+    [
+     "24",
+     "4.616,64"
+    ],
+    [
+     "25",
+     "4.985,97"
+    ],
+    [
+     "26",
+     "5.384,85"
+    ],
+    [
+     "27",
+     "5.815,63"
+    ],
+    [
+     "28",
+     "6.280,90"
+    ],
+    [
+     "29",
+     "6.782,39"
+    ],
+    [
+     "30",
+     "7.326,01"
+    ],
+    [
+     "31",
+     "7.912,10"
+    ],
+    [
+     "32",
+     "8.545,06"
+    ],
+    [
+     "33",
+     "9.228,67"
+    ],
+    [
+     "34",
+     "9.966,95"
+    ],
+    [
+     "35",
+     "10.764,28"
+    ],
+    [
+     "36",
+     "11.625,42"
+    ],
+    [
+     "37",
+     "12.555,50"
+    ],
+    [
+     "38",
+     "13.559,90"
+    ]
+   ],
+   "notas": "[Nota da transcrição] No PDF os graus estão na horizontal, em duas faixas (01 a 19 e 20 a 38), sem rótulo para a linha dos valores; aqui cada grau virou uma linha e 'VENCIMENTO' foi posto na transcrição."
+  },
+  {
+   "pagina": 9,
+   "anexo": "ANEXO IX",
+   "titulo": "ANEXO IX\nORQUESTRA SINFÔNICA DE GOIÂNIA -  LC nº 212/2011",
+   "cargo_ou_carreira": "ORQUESTRA SINFÔNICA DE GOIÂNIA",
+   "lei": "LC nº 212/2011",
+   "jornada": "",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "Denominação do Cargo",
+    "Simbologia",
+    "Vencimento",
+    "Gratificação",
+    "Remuneração"
+   ],
+   "linhas": [
+    [
+     "Maestro",
+     "OSMT",
+     "1.283,89",
+     "4.962,86",
+     "6.246,75"
+    ],
+    [
+     "Spalla",
+     "OSSP",
+     "1.205,80",
+     "3.178,92",
+     "4.384,72"
+    ],
+    [
+     "Concertino",
+     "OSCT",
+     "918,05",
+     "2.589,73",
+     "3.507,78"
+    ],
+    [
+     "Chefe de Naipe",
+     "OSCN",
+     "856,39",
+     "2.004,64",
+     "2.861,03"
+    ],
+    [
+     "Músico I",
+     "OSM-I",
+     "781,03",
+     "1.973,13",
+     "2.754,15"
+    ],
+    [
+     "Músico II",
+     "OSM-II",
+     "767,33",
+     "1.753,89",
+     "2.521,22"
+    ],
+    [
+     "Músico III",
+     "OSM-III",
+     "753,62",
+     "1.438,74",
+     "2.192,36"
+    ],
+    [
+     "Regente de Coral",
+     "OSRC",
+     "781,03",
+     "2.589,73",
+     "3.370,76"
+    ],
+    [
+     "Corista",
+     "OSCO",
+     "753,62",
+     "452,17",
+     "1.205,80"
+    ],
+    [
+     "Co-repetidor",
+     "OSCR",
+     "753,62",
+     "650,86",
+     "1.404,48"
+    ],
+    [
+     "Diretor Técnico",
+     "OSDT",
+     "1.283,89",
+     "4.962,86",
+     "6.246,75"
+    ],
+    [
+     "Diretor de Cena",
+     "OSDC",
+     "753,62",
+     "786,10",
+     "1.539,72"
+    ],
+    [
+     "Pesquisador",
+     "OSPM",
+     "753,62",
+     "786,10",
+     "1.539,72"
+    ]
+   ],
+   "notas": ""
+  },
+  {
+   "pagina": 10,
+   "anexo": "ANEXO X",
+   "titulo": "ANEXO X\nQuadro dos Profissionais de Gestão Previdenciária - LC nº 312/2018\nCarga horária: 40 horas semanais\nI -  TABELA DE VENCIMENTOS\nCargo:  Analista de Gestão Previdenciária – AGP",
+   "cargo_ou_carreira": "Analista de Gestão Previdenciária – AGP",
+   "lei": "LC nº 312/2018",
+   "jornada": "40h",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "Nível",
+    "Referência",
+    "Valor do Vencimento Básico"
+   ],
+   "linhas": [
+    [
+     "Nível I",
+     "AGP-1",
+     "3.967,87"
+    ],
+    [
+     "Nível I",
+     "AGP-2",
+     "4.144,81"
+    ],
+    [
+     "Nível I",
+     "AGP-3",
+     "4.330,50"
+    ],
+    [
+     "Nível I",
+     "AGP-4",
+     "4.525,57"
+    ],
+    [
+     "Nível I",
+     "AGP-5",
+     "4.730,41"
+    ],
+    [
+     "Nível I",
+     "AGP-6",
+     "4.945,45"
+    ],
+    [
+     "Nível II",
+     "AGP-7",
+     "5.171,28"
+    ],
+    [
+     "Nível II",
+     "AGP-8",
+     "5.408,37"
+    ],
+    [
+     "Nível II",
+     "AGP-9",
+     "5.657,23"
+    ],
+    [
+     "Nível II",
+     "AGP-10",
+     "5.918,68"
+    ],
+    [
+     "Nível II",
+     "AGP-11",
+     "6.193,15"
+    ],
+    [
+     "Nível III",
+     "AGP-12",
+     "6.481,35"
+    ],
+    [
+     "Nível III",
+     "AGP-13",
+     "6.783,95"
+    ],
+    [
+     "Nível III",
+     "AGP-14",
+     "7.101,65"
+    ],
+    [
+     "Nível III",
+     "AGP-15",
+     "7.435,31"
+    ]
+   ],
+   "notas": "[Nota da transcrição] Os níveis são células mescladas no PDF, repetidas aqui em cada linha."
+  },
+  {
+   "pagina": 11,
+   "anexo": "ANEXO X",
+   "titulo": "ANEXO X\nQuadro dos Profissionais de Gestão Previdenciária - LC nº 312/2018\nCarga horária: 40 horas semanais\nII -   TABELA DE VENCIMENTOS\nCargo: Técnico de Gestão Previdenciária – TGP",
+   "cargo_ou_carreira": "Técnico de Gestão Previdenciária – TGP",
+   "lei": "LC nº 312/2018",
+   "jornada": "40h",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "Nível",
+    "Referência",
+    "Valor do Vencimento Básico"
+   ],
+   "linhas": [
+    [
+     "Nível I",
+     "TGP-1",
+     "1.948,22"
+    ],
+    [
+     "Nível I",
+     "TGP-2",
+     "1.966,78"
+    ],
+    [
+     "Nível I",
+     "TGP-3",
+     "1.985,38"
+    ],
+    [
+     "Nível I",
+     "TGP-4",
+     "2.003,91"
+    ],
+    [
+     "Nível I",
+     "TGP-5",
+     "2.022,33"
+    ],
+    [
+     "Nível I",
+     "TGP-6",
+     "2.040,93"
+    ],
+    [
+     "Nível II",
+     "TGP-7",
+     "2.271,09"
+    ],
+    [
+     "Nível II",
+     "TGP-8",
+     "2.293,32"
+    ],
+    [
+     "Nível II",
+     "TGP-9",
+     "2.315,57"
+    ],
+    [
+     "Nível II",
+     "TGP-10",
+     "2.337,87"
+    ],
+    [
+     "Nível II",
+     "TGP-11",
+     "2.360,14"
+    ],
+    [
+     "Nível III",
+     "TGP-12",
+     "2.382,47"
+    ],
+    [
+     "Nível III",
+     "TGP-13",
+     "2.404,66"
+    ],
+    [
+     "Nível III",
+     "TGP-14",
+     "2.426,86"
+    ],
+    [
+     "Nível III",
+     "TGP-15",
+     "2.449,08"
+    ]
+   ],
+   "notas": "[Nota da transcrição] Os níveis são células mescladas no PDF, repetidas aqui em cada linha."
+  },
+  {
+   "pagina": 12,
+   "anexo": "ANEXO XI",
+   "titulo": "ANEXO XI\nPROCURADOR DO MUNICÍPIO - LC nº 313/2018\nCarga horária: 40 horas semanais / 180 horas mensais\nTABELA DE VENCIMENTOS",
+   "cargo_ou_carreira": "PROCURADOR DO MUNICÍPIO",
+   "lei": "LC nº 313/2018",
+   "jornada": "40h",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "CATEGORIA",
+    "VALOR"
+   ],
+   "linhas": [
+    [
+     "I",
+     "22.971,55"
+    ],
+    [
+     "II",
+     "23.772,69"
+    ],
+    [
+     "III",
+     "24.601,77"
+    ],
+    [
+     "IV",
+     "25.459,76"
+    ],
+    [
+     "V",
+     "31.273,93"
+    ]
+   ],
+   "notas": "[Nota da transcrição] No PDF a coluna do valor não tem rótulo próprio (o cabeçalho CATEGORIA cobre as duas colunas); 'VALOR' foi posto na transcrição."
+  },
+  {
+   "pagina": 13,
+   "anexo": "ANEXO XII",
+   "titulo": "ANEXO XII\nAUDITOR DE TRIBUTOS - LC nº 360/2022\nTABELA DE VENCIMENTOS",
+   "cargo_ou_carreira": "AUDITOR DE TRIBUTOS",
+   "lei": "LC nº 360/2022",
+   "jornada": "",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L"
+   ],
+   "linhas": [
+    [
+     "22.308,87",
+     "23.327,71",
+     "24.346,54",
+     "25.365,38",
+     "26.384,22",
+     "27.403,05",
+     "28.421,89",
+     "29.440,72",
+     "30.459,56",
+     "31.478,40",
+     "32.497,23",
+     "32.817,48"
+    ]
+   ],
+   "notas": ""
+  },
+  {
+   "pagina": 14,
+   "anexo": "ANEXO XIII",
+   "titulo": "ANEXO XIII\nAUDITORIA DE FISCALIZAÇÃO DE ATIVIDADES URBANAS E SAÚDE PÚBLICA - LC nº 376/2024\nTABELA DE VENCIMENTOS\nTABELA 1\nAUDITOR FISCAL DE POSTURAS E AUDITOR FISCAL DE SAÚDE PÚBLICA",
+   "cargo_ou_carreira": "AUDITOR FISCAL DE POSTURAS E AUDITOR FISCAL DE SAÚDE PÚBLICA",
+   "lei": "LC nº 376/2024",
+   "jornada": "",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L"
+   ],
+   "linhas": [
+    [
+     "14.482,03",
+     "14.565,06",
+     "14.650,63",
+     "14.736,10",
+     "14.824,01",
+     "14.914,40",
+     "15.004,81",
+     "15.100,10",
+     "15.195,36",
+     "15.293,08",
+     "15.390,81",
+     "15.493,39"
+    ]
+   ],
+   "notas": "[Nota da transcrição] As colunas A a L estão sob o cabeçalho PADRÃO."
+  },
+  {
+   "pagina": 14,
+   "anexo": "ANEXO XIII",
+   "titulo": "ANEXO XIII\nAUDITORIA DE FISCALIZAÇÃO DE ATIVIDADES URBANAS E SAÚDE PÚBLICA - LC nº 376/2024\nTABELA DE VENCIMENTOS\nTABELA 2\nAGENTE FISCAL DE POSTURAS (CARGO EXTINTO A VAGAR)",
+   "cargo_ou_carreira": "AGENTE FISCAL DE POSTURAS (CARGO EXTINTO A VAGAR)",
+   "lei": "LC nº 376/2024",
+   "jornada": "",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L"
+   ],
+   "linhas": [
+    [
+     "14.025,60",
+     "14.109,76",
+     "14.194,42",
+     "14.279,60",
+     "14.365,29",
+     "14.451,48",
+     "14.538,20",
+     "14.625,42",
+     "14.713,17",
+     "14.801,45",
+     "14.890,25",
+     "14.977,93"
+    ]
+   ],
+   "notas": "[Nota da transcrição] As colunas A a L estão sob o cabeçalho PADRÃO."
+  },
+  {
+   "pagina": 15,
+   "anexo": "ANEXO XIV",
+   "titulo": "ANEXO XIV\nAUDITOR DE FINANÇAS E CONTROLE - LC nº 377/2024\nCarga horária: 30 horas semanais / 135 horas mensais\nTABELA DE VENCIMENTOS",
+   "cargo_ou_carreira": "AUDITOR DE FINANÇAS E CONTROLE",
+   "lei": "LC nº 377/2024",
+   "jornada": "30h",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "PADRÃO",
+    "CLASSE I",
+    "CLASSE II"
+   ],
+   "linhas": [
+    [
+     "A",
+     "3.780,95",
+     "4.256,13"
+    ],
+    [
+     "B",
+     "3.969,99",
+     "4.516,62"
+    ],
+    [
+     "C",
+     "4.168,38",
+     "4.793,10"
+    ],
+    [
+     "D",
+     "4.376,80",
+     "5.086,49"
+    ],
+    [
+     "E",
+     "4.595,65",
+     "5.397,83"
+    ],
+    [
+     "F",
+     "4.825,39",
+     "5.728,19"
+    ],
+    [
+     "G",
+     "5.066,67",
+     "6.078,79"
+    ],
+    [
+     "H",
+     "5.319,98",
+     "6.450,85"
+    ],
+    [
+     "I",
+     "5.585,86",
+     "6.845,73"
+    ],
+    [
+     "J",
+     "5.865,19",
+     "7.264,75"
+    ],
+    [
+     "L",
+     "6.158,44",
+     "7.709,40"
+    ],
+    [
+     "M",
+     "6.466,34",
+     "8.181,27"
+    ],
+    [
+     "N",
+     "6.789,65",
+     "8.682,03"
+    ],
+    [
+     "O",
+     "7.129,08",
+     "9.213,44"
+    ],
+    [
+     "P",
+     "7.485,56",
+     "9.777,39"
+    ]
+   ],
+   "notas": ""
+  },
+  {
+   "pagina": 16,
+   "anexo": "ANEXO XV",
+   "titulo": "ANEXO XV\nCargos em Provimento de Comissão de Direção, Chefia e Assessoramento\nIntegrantes da Estrutura Administrativa do Poder Executivo\nLC nº 335/2021\nI - TABELA DE SÍMBOLOS E VALORES DOS SUBSIDIOS",
+   "cargo_ou_carreira": "Cargos em Provimento de Comissão de Direção, Chefia e Assessoramento",
+   "lei": "LC nº 335/2021",
+   "jornada": "",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "Nível dos Cargos",
+    "Símbolo",
+    "Subsídio 100%",
+    "Subsídio 90%"
+   ],
+   "linhas": [
+    [
+     "Cargos de Chefia, Direção e Assessoramento Superior (CDS)",
+     "SEC/PRES",
+     "(*)",
+     "(*)"
+    ],
+    [
+     "Cargos de Chefia, Direção e Assessoramento Superior (CDS)",
+     "CDS-1",
+     "3.053,67",
+     "2.748,31"
+    ],
+    [
+     "Cargos de Chefia, Direção e Assessoramento Superior (CDS)",
+     "CDS-2",
+     "3.732,27",
+     "3.359,04"
+    ],
+    [
+     "Cargos de Chefia, Direção e Assessoramento Superior (CDS)",
+     "CDS-3",
+     "6.785,94",
+     "6.107,35"
+    ],
+    [
+     "Cargos de Chefia, Direção e Assessoramento Superior (CDS)",
+     "CDS-4",
+     "8.482,42",
+     "7.634,18"
+    ],
+    [
+     "Cargos de Chefia, Direção e Assessoramento Superior (CDS)",
+     "CDS-5",
+     "9.330,67",
+     "8.397,60"
+    ],
+    [
+     "Cargos de Chefia, Direção e Assessoramento Superior (CDS)",
+     "CDS-6",
+     "11.875,39",
+     "10.687,85"
+    ],
+    [
+     "Cargos de Chefia, Direção e Assessoramento Superior (CDS)",
+     "CDS-7",
+     "13.571,88",
+     "12.214,69"
+    ],
+    [
+     "Cargos de Chefia, Direção e Assessoramento Superior (CDS)",
+     "CDS-8",
+     "16.657,49",
+     "14.991,74"
+    ],
+    [
+     "Cargos de Chefia, Direção e Assessoramento Intermediário (CDI)",
+     "CDI-1",
+     "5.089,45",
+     "4.580,51"
+    ],
+    [
+     "Cargos de Chefia, Direção e Assessoramento Intermediário (CDI)",
+     "CDI-2",
+     "3.053,67",
+     "2.748,31"
+    ],
+    [
+     "Cargos de Chefia, Direção e Assessoramento Intermediário (CDI)",
+     "CDI-3",
+     "2.544,73",
+     "2.290,25"
+    ],
+    [
+     "Cargos de Chefia, Direção e Assessoramento Intermediário (CDI)",
+     "CDI-4",
+     "2.205,43",
+     "1.984,89"
+    ],
+    [
+     "Assessor Especial",
+     "AE",
+     "2.035,78",
+     "1.832,20"
+    ],
+    [
+     "Assessor Técnico I",
+     "AT-1",
+     "2.776,25",
+     "2.498,62"
+    ],
+    [
+     "Assessor Técnico II",
+     "AT-2",
+     "4.241,22",
+     "3.817,10"
+    ],
+    [
+     "Assessor Especial Técnico I",
+     "AET-1",
+     "5.937,70",
+     "5.343,93"
+    ],
+    [
+     "Assessor Especial Técnico II",
+     "AET-2",
+     "9.330,66",
+     "8.397,60"
+    ],
+    [
+     "Assessor Especial Técnico III",
+     "AET-3",
+     "11.027,15",
+     "9.924,43"
+    ]
+   ],
+   "notas": "[Nota da transcrição] O PDF marca SEC/PRES com (*) e não traz nota explicando o asterisco nesta página; os subsídios de Secretário e Presidente estão na página 18. O nível dos cargos é célula mesclada, repetida aqui em cada linha."
+  },
+  {
+   "pagina": 17,
+   "anexo": "ANEXO XV",
+   "titulo": "II - TABELA DE SÍMBOLOS E VALORES DE FUNÇÕES DE CONFIANÇA",
+   "cargo_ou_carreira": "FUNÇÕES DE CONFIANÇA",
+   "lei": "LC nº 335/2021",
+   "jornada": "",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "Função",
+    "Símbolo",
+    "Valor"
+   ],
+   "linhas": [
+    [
+     "Função de Confiança I",
+     "FC - 1",
+     "832,87"
+    ],
+    [
+     "Função de Confiança II",
+     "FC - 2",
+     "1.249,31"
+    ],
+    [
+     "Função de Confiança III",
+     "FC - 3",
+     "1.665,75"
+    ],
+    [
+     "Função de Confiança IV",
+     "FC - 4",
+     "2.082,19"
+    ],
+    [
+     "Função de Confiança V",
+     "FC - 5",
+     "2.776,25"
+    ]
+   ],
+   "notas": "[Nota da transcrição] A página não repete o número do anexo nem a lei; é continuação numerada (II, III, IV) do ANEXO XV, LC nº 335/2021, iniciado na página 16."
+  },
+  {
+   "pagina": 17,
+   "anexo": "ANEXO XV",
+   "titulo": "III - TABELA DE SÍMBOLOS E VALORES DE FUNÇÕES DE CONFIANÇA DAS UNIDADES DESCENTRALIZADAS\na) SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+   "cargo_ou_carreira": "FUNÇÕES DE CONFIANÇA - SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+   "lei": "LC nº 335/2021",
+   "jornada": "",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "FUNÇÃO DE CONFIANÇA",
+    "SÍMBOLO",
+    "VALOR"
+   ],
+   "linhas": [
+    [
+     "Coordenador Regional de Educação",
+     "FC-EDUCAÇÃO - 1",
+     "3.053,67"
+    ]
+   ],
+   "notas": "[Nota da transcrição] A página não repete o número do anexo nem a lei; é continuação numerada (II, III, IV) do ANEXO XV, LC nº 335/2021, iniciado na página 16. O item III não traz mês próprio; o mês SETEMBRO/2025 aparece no item II, no alto da mesma página."
+  },
+  {
+   "pagina": 17,
+   "anexo": "ANEXO XV",
+   "titulo": "III - TABELA DE SÍMBOLOS E VALORES DE FUNÇÕES DE CONFIANÇA DAS UNIDADES DESCENTRALIZADAS\nb) SECRETARIA MUNICIPAL DE ADMINISTRAÇÃO",
+   "cargo_ou_carreira": "FUNÇÕES DE CONFIANÇA - SECRETARIA MUNICIPAL DE ADMINISTRAÇÃO",
+   "lei": "LC nº 335/2021",
+   "jornada": "",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "FUNÇÃO DE CONFIANÇA",
+    "SÍMBOLO",
+    "VALOR"
+   ],
+   "linhas": [
+    [
+     "Supervisor Administrativo da Agência de Atendimento",
+     "FC-ATENDE FÁCIL - 1",
+     "3.053,67"
+    ]
+   ],
+   "notas": "[Nota da transcrição] A página não repete o número do anexo nem a lei; é continuação numerada (II, III, IV) do ANEXO XV, LC nº 335/2021, iniciado na página 16. O item III não traz mês próprio; o mês SETEMBRO/2025 aparece no item II, no alto da mesma página."
+  },
+  {
+   "pagina": 17,
+   "anexo": "ANEXO XV",
+   "titulo": "III - TABELA DE SÍMBOLOS E VALORES DE FUNÇÕES DE CONFIANÇA DAS UNIDADES DESCENTRALIZADAS\nc) SECRETARIA MUNICIPAL DE SAÚDE",
+   "cargo_ou_carreira": "FUNÇÕES DE CONFIANÇA - SECRETARIA MUNICIPAL DE SAÚDE",
+   "lei": "LC nº 335/2021",
+   "jornada": "",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "FUNÇÃO DE CONFIANÇA",
+    "SÍMBOLO",
+    "VALOR"
+   ],
+   "linhas": [
+    [
+     "Coordenador Geral de Unidade tipo I e II",
+     "FC-SAÚDE - 1",
+     "1.526,84"
+    ],
+    [
+     "Coordenador Geral de Unidade tipo III",
+     "FC-SAÚDE - 2",
+     "1.866,13"
+    ],
+    [
+     "Coordenador Administrativo de Unidade tipo V",
+     "FC-SAÚDE - 2",
+     "1.866,13"
+    ],
+    [
+     "Coordenador do Núcleo de Educação em Urgência",
+     "FC-SAÚDE - 2",
+     "1.866,13"
+    ],
+    [
+     "Coordenador de Fiscalização de Zoonoses",
+     "FC-SAÚDE - 2",
+     "1.866,13"
+    ],
+    [
+     "Coordenador Técnico de Vigilância Sanitária",
+     "FC-SAÚDE - 2",
+     "1.866,13"
+    ],
+    [
+     "Coordenador Geral de Unidade tipo IV",
+     "FC-SAÚDE - 3",
+     "3.053,67"
+    ],
+    [
+     "Coordenador Técnico de Unidade tipo IV",
+     "FC-SAÚDE - 3",
+     "3.053,67"
+    ],
+    [
+     "Coordenador Técnico de Unidade tipo V",
+     "FC-SAÚDE - 3",
+     "3.053,67"
+    ],
+    [
+     "Coordenador Administrativo do Distrito Sanitário",
+     "FC-SAÚDE - 3",
+     "3.053,67"
+    ],
+    [
+     "Coordenador Geral de Unidade tipo V",
+     "FC-SAÚDE - 4",
+     "4.071,56"
+    ],
+    [
+     "Coordenador Técnico de Unidade tipo V",
+     "FC-SAÚDE - 4",
+     "4.071,56"
+    ],
+    [
+     "Coordenador Técnico do Distrito Sanitário",
+     "FC-SAÚDE - 4",
+     "4.071,56"
+    ]
+   ],
+   "notas": "[Nota da transcrição] A página não repete o número do anexo nem a lei; é continuação numerada (II, III, IV) do ANEXO XV, LC nº 335/2021, iniciado na página 16. O item III não traz mês próprio; o mês SETEMBRO/2025 aparece no item II, no alto da mesma página. Símbolo e valor são células mescladas no PDF, repetidas aqui em cada linha. 'Coordenador Técnico de Unidade tipo V' aparece duas vezes no PDF, no FC-SAÚDE - 3 e no FC-SAÚDE - 4."
+  },
+  {
+   "pagina": 17,
+   "anexo": "ANEXO XV",
+   "titulo": "III - TABELA DE SÍMBOLOS E VALORES DE FUNÇÕES DE CONFIANÇA DAS UNIDADES DESCENTRALIZADAS\nd) SECRETARIA MUNICIPAL DE DESENVOLVIMENTO HUMANO E SOCIAL",
+   "cargo_ou_carreira": "FUNÇÕES DE CONFIANÇA - SECRETARIA MUNICIPAL DE DESENVOLVIMENTO HUMANO E SOCIAL",
+   "lei": "LC nº 335/2021",
+   "jornada": "",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "FUNÇÃO DE CONFIANÇA",
+    "SÍMBOLO",
+    "VALOR"
+   ],
+   "linhas": [
+    [
+     "Coordenador do Centro POP",
+     "FC-ASSISTÊNCIA - 1",
+     "1.323,26"
+    ],
+    [
+     "Coordenador do Centro de Referência de Assistência Social - CRAS",
+     "FC-ASSISTÊNCIA - 1",
+     "1.323,26"
+    ],
+    [
+     "Coordenador do Centro de Referência Especializado de Assistência Social - CREAS",
+     "FC-ASSISTÊNCIA - 1",
+     "1.323,26"
+    ],
+    [
+     "Coordenador de Cemitérios",
+     "FC-ASSISTÊNCIA - 1",
+     "1.323,26"
+    ],
+    [
+     "Coordenador da Unidade de Atendimento \"Complexo 24 horas\"",
+     "FC-ASSISTÊNCIA - 2",
+     "1.832,20"
+    ],
+    [
+     "Coordenador da Casa da Acolhida",
+     "FC-ASSISTÊNCIA - 2",
+     "1.832,20"
+    ],
+    [
+     "Coordenador do Condomínio Sol Nascente",
+     "FC-ASSISTÊNCIA - 2",
+     "1.832,20"
+    ],
+    [
+     "Coordenador do Serviço Especializado de Abordagem Social",
+     "FC-ASSISTÊNCIA - 2",
+     "1.832,20"
+    ]
+   ],
+   "notas": "[Nota da transcrição] A página não repete o número do anexo nem a lei; é continuação numerada (II, III, IV) do ANEXO XV, LC nº 335/2021, iniciado na página 16. O item III não traz mês próprio; o mês SETEMBRO/2025 aparece no item II, no alto da mesma página. Símbolo e valor são células mescladas no PDF, repetidas aqui em cada linha."
+  },
+  {
+   "pagina": 17,
+   "anexo": "ANEXO XV",
+   "titulo": "III - TABELA DE SÍMBOLOS E VALORES DE FUNÇÕES DE CONFIANÇA DAS UNIDADES DESCENTRALIZADAS\ne) AGÊNCIA MUNICIPAL DO MEIO AMBIENTE – AMMA",
+   "cargo_ou_carreira": "FUNÇÕES DE CONFIANÇA - AGÊNCIA MUNICIPAL DO MEIO AMBIENTE – AMMA",
+   "lei": "LC nº 335/2021",
+   "jornada": "",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "FUNÇÃO DE CONFIANÇA",
+    "SÍMBOLO",
+    "VALOR"
+   ],
+   "linhas": [
+    [
+     "Supervisor Administrativo de Parque",
+     "FC-AMMA - 1",
+     "1.526,84"
+    ],
+    [
+     "Supervisor Administrativo da Vila Ambiental",
+     "FC-AMMA - 2",
+     "2.544,73"
+    ]
+   ],
+   "notas": "[Nota da transcrição] A página não repete o número do anexo nem a lei; é continuação numerada (II, III, IV) do ANEXO XV, LC nº 335/2021, iniciado na página 16. O item III não traz mês próprio; o mês SETEMBRO/2025 aparece no item II, no alto da mesma página."
+  },
+  {
+   "pagina": 18,
+   "anexo": "ANEXO XV",
+   "titulo": "IV - AGENTES POLÍTICOS DO PODER EXECUTIVO DO MUNICÍPIO DE GOIÂNIA",
+   "cargo_ou_carreira": "AGENTES POLÍTICOS DO PODER EXECUTIVO DO MUNICÍPIO DE GOIÂNIA",
+   "lei": "",
+   "jornada": "",
+   "mes_da_tabela": "SETEMBRO/2025",
+   "colunas": [
+    "CARGO",
+    "SUBSÍDIOS"
+   ],
+   "linhas": [
+    [
+     "Prefeito",
+     "37.562,77"
+    ],
+    [
+     "Vice-prefeito (75% pref.)",
+     "28.171,90"
+    ],
+    [
+     "Secretário",
+     "21.670,68"
+    ],
+    [
+     "Secretário (com vinculo)",
+     "19.503,60"
+    ],
+    [
+     "Presidente (adm. Indireta)",
+     "21.670,68"
+    ]
+   ],
+   "notas": "[Nota da transcrição] A página não traz número de anexo nem lei; pela numeração (IV) segue o ANEXO XV iniciado na página 16. O campo lei ficou vazio porque o PDF não diz qual ato fixou esses subsídios."
+  }
+ ],
+ "conferencia": {
+  "segunda_leitura": "todas as páginas, em nova captura ampliada, redigitada e comparada por programa",
+  "valores_comparados": 536,
+  "divergencias": 0,
+  "aritmetica": "razão entre padrões vizinhos comparada à mediana das vizinhas, limite 0,0002; todos os destoantes revistos na tela em terceira captura",
+  "observacao": "Na página 17 as células mescladas de símbolo e valor foram repetidas por função: 15 valores impressos viram 30 no arquivo."
+ },
+ "conferido_em_utc": "2026-12-24T15:32:29Z",
+ "marca": "leitura de tela"
+}
