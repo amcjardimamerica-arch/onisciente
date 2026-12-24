@@ -1515,7 +1515,9 @@
       ps.push(passo((e.al || []).indexOf('sem_finalidade') >= 0 ? 'falta' : 'ok', '2. A emenda', '<p>' + (e.fi ? esc(e.fi) : nd('finalidade não localizada')) + '</p><dl class="em-dl"><div><dt>Número</dt><dd class="mono">' + esc(e.n || 'não escrito') + '</dd></div>' +
         '<div><dt>Valor</dt><dd>' + n(e.v, e.o) + (e.vl !== undefined ? ' <span class="nota">na lei: ' + num({ v: e.vl, f: K.loa_municipal }, 'brl') + '</span>' : '') + '</dd></div>' +
         (e.si ? '<div><dt>Situação na fonte</dt><dd>' + esc(e.si) + '</dd></div>' : '') + (e.pr ? '<div><dt>Processo</dt><dd class="mono">' + esc(e.pr) + '</dd></div>' : '') + (e.ar && e.ar !== e.fi ? '<div><dt>Área</dt><dd>' + esc(e.ar) + '</dd></div>' : '') + '</dl>' +
-        '<p class="nota">' + origem(e.o, 'ver a fonte') + (e.h ? ' · hash da linha ' + hashCurto(e.h, 'hash da linha na fonte') : '') + '</p>'));
+        '<p class="nota">' + origem(e.o, 'ver a fonte') + (e.h ? ' · hash da linha ' + hashCurto(e.h, 'hash da linha na fonte') : '') +
+        // A página da própria emenda no Portal da União: a área, a ação e o total, que o arquivo dos favorecidos não traz.
+        (e.e === 'f' && /^20\d{10}$/.test(e.n || '') ? ' · <a href="https://portaldatransparencia.gov.br/emendas/detalhe?codigoEmenda=' + e.n + '" target="_blank" rel="noopener">abrir esta emenda no Portal da União</a>' : '') + '</p>'));
       ps.push(passo(em.length ? 'ok' : 'falta', '3. O empenho', em.length ? '<ul class="em-emp">' + em.map(function (x) {
         var p = EP[x[0]];
         return '<li><b class="mono">' + esc(x[0]) + '</b> de ' + dt(p[0]) + ': ' + num({ v: p[4], f: DESP }, 'brl') + (Math.abs(p[4] - x[1]) > 0.01 ? ' (desta emenda: ' + num({ v: x[1], f: DESP }, 'brl') + ')' : '') +
@@ -1530,7 +1532,8 @@
         (e.e === 'm' && e.pp !== undefined ? '<div><dt>Painel das emendas</dt><dd>' + n(e.pp, K.painel_municipal) + '</dd></div>' : '') +
         (e.re !== undefined ? '<div><dt>Recebido em ' + D.ano + ', Portal da União</dt><dd>' + n(e.re, K.portal_uniao) + '</dd></div>' : '') + '</dl>' + (pagou ? '' : '<p>Nenhum pagamento localizado.</p>')));
       var vistos = {}, ents = '';
-      if (e.c) { vistos[e.c] = 1; ents += entidade(e.c, e.cc === 'nome_igual' ? 'Beneficiada. O CNPJ é o do credor do Município com o nome igual; a fonte da emenda não o publica.' : e.cc === 'credor' ? 'Quem recebeu, pelo credor do empenho' : 'Beneficiada, como a fonte publica'); }
+      if (e.cp) ents += '<p class="nota">CNPJ no painel da Prefeitura: <span class="mono">' + esc(e.cp) + '</span></p>';
+      if (e.c) { vistos[e.c] = 1; ents += entidade(e.c, e.cc === 'nome_igual' ? 'Beneficiada. O CNPJ é o do credor do Município com o nome igual; a fonte da emenda não o publica.' : e.cc === 'credor' ? 'Quem recebeu, pelo credor do empenho' : e.cc === 'painel' ? 'Beneficiada, com o CNPJ que o painel da Prefeitura publica. Confira se o nome abaixo é o da entidade da emenda.' : 'Beneficiada, como a fonte publica'); }
       var outros = [];
       em.forEach(function (x) { var c = EP[x[0]][3]; if (c && c.length === 14 && !vistos[c]) { vistos[c] = 1; outros.push([c, 'Credor do empenho ' + x[0]]); } });
       fv.forEach(function (x) { if (x[1] && !vistos[x[1]]) { vistos[x[1]] = 1; outros.push([x[1], x[0] === 'recebido' ? 'Recebeu da União' : 'Parceria da emenda']); } });

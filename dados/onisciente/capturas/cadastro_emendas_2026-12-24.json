@@ -4795,6 +4795,43 @@
    "sha256": "ca6cf9e24f381c998e3d5f2170082b5b829632dfd52193e246c609c19f81788f"
   },
   {
+   "cnpj": "19066051000144",
+   "razao": "INSTITUTO LE CHAIM",
+   "nome_fantasia": "INSTITUTO L'CHAIM",
+   "situacao": "ATIVA",
+   "data_situacao": "2023-01-25",
+   "data_abertura": "2013-09-26",
+   "natureza": "Associacao Privada",
+   "cnae_principal": "8660700",
+   "endereco": "AVENIDA C255, 400, QUADRA600 LOTE 2/316A18 SALA 601 EDIF ELD.BUSINESS TOWER, BRO NOVA SUICA, 74280010, GOIANIA, GO",
+   "cep": "74280010",
+   "municipio": "GOIANIA",
+   "uf": "GO",
+   "telefone": "9491849622",
+   "email": "",
+   "qsa": [
+    [
+     "ALAN LIMA ALVES",
+     "Diretor",
+     "2025-05-27",
+     "***457932**"
+    ],
+    [
+     "MAURO CESAR BOSIO DOS REIS",
+     "Presidente",
+     "2025-06-25",
+     "***576611**"
+    ],
+    [
+     "WESLEY SANTOS SILVA",
+     "Diretor",
+     "2025-06-25",
+     "***985561**"
+    ]
+   ],
+   "sha256": "c9e02cf5b1f5293be3c4806681b54e429b76bcb96c6b6694a67f1fee9b2eded8"
+  },
+  {
    "cnpj": "19354200000170",
    "razao": "TECNO - IT TECNOLOGIA, SERVICOS E COMUNICACAO S/A - EM RECUPERACAO JUDICIAL",
    "nome_fantasia": "TECNO - IT TECNOLOGIA E SERVICOS",
@@ -5454,6 +5491,24 @@
     ]
    ],
    "sha256": "35e4964a31fd3d3b9465f2b54c55dd65982413698082c892231b4747b115a86c"
+  },
+  {
+   "cnpj": "25141524000123",
+   "razao": "SECRETARIA MUNICIPAL DE SAUDE",
+   "nome_fantasia": "SECRETARIA MUNICIPAL DE SAUDE",
+   "situacao": "ATIVA",
+   "data_situacao": "1998-07-28",
+   "data_abertura": "1991-01-22",
+   "natureza": "Orgao Publico do Poder Executivo Municipal",
+   "cnae_principal": "8411600",
+   "endereco": "AVENIDA DO CERRADO S/N, 999, EDIF: PALACIO DAS CAMPINAS; : VENERANDO DE FREITAS; : BORGES; BLOCO: D;, PARK LOZANDES, 74884900, GOIANIA, GO",
+   "cep": "74884900",
+   "municipio": "GOIANIA",
+   "uf": "GO",
+   "telefone": "6230304068 / 6230302528",
+   "email": "",
+   "qsa": [],
+   "sha256": "f766b6a2b5de52c61a219bd3a1f770457ef02b28196d0c95ddfa305c66e9e033"
   },
   {
    "cnpj": "25189100000139",
@@ -6979,6 +7034,67 @@
    "sha256": "4c0456cb438eb44000b7f88e2330818fbd455319185a840d7369517a9cedd8f2"
   },
   {
+   "cnpj": "34741187000104",
+   "razao": "ASSOCIACAO PARALIMPICA DO ESTADO DE GOIAS",
+   "nome_fantasia": "ASSOCIACAO PARALIMPICA DO ESTADO DE GOIAS - ASPAEGO",
+   "situacao": "ATIVA",
+   "data_situacao": "2021-10-26",
+   "data_abertura": "2019-04-22",
+   "natureza": "Associacao Privada",
+   "cnae_principal": "9430800",
+   "endereco": "RUA 260, 280, QUADRA85 LOTE 09, SET LESTE UNIVERSITARIO, 74610240, GOIANIA, GO",
+   "cep": "74610240",
+   "municipio": "GOIANIA",
+   "uf": "GO",
+   "telefone": "6286364566 / 6282844566",
+   "email": "",
+   "qsa": [
+    [
+     "FRANCISCA CELI ALVES DE FRANCA",
+     "Administrador",
+     "2023-03-18",
+     "***107233**"
+    ],
+    [
+     "IOLANDA RODRIGUES DE SOUSA",
+     "Administrador",
+     "2023-03-18",
+     "***006401**"
+    ],
+    [
+     "JEFERSON DE LIMA RAMOS",
+     "Administrador",
+     "2022-08-08",
+     "***634041**"
+    ],
+    [
+     "JOANILZA FRANCISCA DE JESUS",
+     "Administrador",
+     "2023-03-18",
+     "***304495**"
+    ],
+    [
+     "JOSE APARECIDO ALVES DE OLIVEIRA JUNIOR",
+     "Presidente",
+     "2023-03-18",
+     "***378465**"
+    ],
+    [
+     "LARA BEATRIZ DE JESUS RODRIGUES",
+     "Administrador",
+     "2022-08-08",
+     "***258965**"
+    ],
+    [
+     "NILSON PEREIRA DA SILVA",
+     "Administrador",
+     "2022-08-08",
+     "***611102**"
+    ]
+   ],
+   "sha256": "f1df2f3ba3bca6d4f7eaff0bf2f7a7c04065f7a6083456205375b108eb79a00b"
+  },
+  {
    "cnpj": "34759978000153",
    "razao": "SANTOS ASSESSORIA LTDA",
    "nome_fantasia": "SANTOS ASSESSORIA",
@@ -7243,6 +7359,31 @@
     ]
    ],
    "sha256": "4d82a6dc08dc268ebf6aca240c25c32ee7ba4d66e5ddb5ffb65e40f098399d37"
+  },
+  {
+   "cnpj": "37382173000121",
+   "razao": "ASSOCIACAO DAS PENSIONISTAS DA POLICIA E CORPO DE BOMBEIROS MILITARES DE GOIAS-APPB",
+   "nome_fantasia": "APPB",
+   "situacao": "ATIVA",
+   "data_situacao": "2005-11-03",
+   "data_abertura": "1992-06-29",
+   "natureza": "Associacao Privada",
+   "cnae_principal": "9430800",
+   "endereco": "AVENIDA GOIAS, 2970, QUADRAAREA LOTE 2/3, SETOR CENTRAL, 74063010, GOIANIA, GO",
+   "cep": "74063010",
+   "municipio": "GOIANIA",
+   "uf": "GO",
+   "telefone": "6232291070 / 6239543886",
+   "email": "",
+   "qsa": [
+    [
+     "DIVINA ROBERTA DA SILVA",
+     "Presidente",
+     "2019-04-22",
+     "***483381**"
+    ]
+   ],
+   "sha256": "ea8fdf0a84c6e7c54b6f3c1066388fa742ba114af9b00eb50d292c98c2ce2cf7"
   },
   {
    "cnpj": "37448298000107",
@@ -7684,6 +7825,24 @@
     ]
    ],
    "sha256": "92ae1efd1809d11ef91300b51f6ad0d8980c6b9507e1cf43e35fcb7fa601057b"
+  },
+  {
+   "cnpj": "40478763000167",
+   "razao": "SECRETARIA MUNICIPAL DE ESPORTE E LAZER",
+   "nome_fantasia": "SECRETARIA MUNICIPAL DE ESPORTE E LAZER - SEMEL",
+   "situacao": "ATIVA",
+   "data_situacao": "2021-01-01",
+   "data_abertura": "2021-01-01",
+   "natureza": "Orgao Publico do Poder Executivo Municipal",
+   "cnae_principal": "8411600",
+   "endereco": "RUA T 53, 55, QUADRAG21 LOTE 14, SETOR MARISTA, 74150310, GOIANIA, GO",
+   "cep": "74150310",
+   "municipio": "GOIANIA",
+   "uf": "GO",
+   "telefone": "6235243335 / 6235243334",
+   "email": "",
+   "qsa": [],
+   "sha256": "d83529dcf6aef629c65ade75db988b61203c71322ff61e12c2aba958d6f17697"
   },
   {
    "cnpj": "40676809000152",

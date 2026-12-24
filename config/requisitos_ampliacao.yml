@@ -804,7 +804,7 @@
     amostras por rodada do popup sem ordem legível em relatorios/onisciente/amostras_popup."
   falta: ''
   trava: testes/test_agenda.py::test_filas_das_ordens_e_do_cnpj_rodam_a_cada_quatro_horas_ate_acabar
-- id: 331
+- id: 332
   bloco: 'U: emendas parlamentares'
   requisito: Todas as emendas parlamentares do ano ligadas a Goiânia numa aba, com o parlamentar, a finalidade, o valor,
     o empenho, a liquidação, o pagamento e quem recebeu, nas três esferas.
@@ -815,7 +815,7 @@
   falta: O Estado não publica o empenho e o pagamento de 2026, e deixa parte das emendas sem entidade e sem cidade no
     anexo; 46 empenhos de emenda federal não escrevem o número da emenda.
   trava: testes/test_emendas.py::test_o_empenho_so_liga_com_o_numero_e_mais_um_dado
-- id: 332
+- id: 333
   bloco: 'U: emendas parlamentares'
   requisito: O cadastro na Receita, o contato da entidade, os responsáveis e os impedimentos de quem recebeu emenda, sem
     tarja, com a fonte e o hash de cada informação.
@@ -826,7 +826,7 @@
     podem ser os da casa da pessoa."
   falta: ''
   trava: testes/test_emendas.py::test_o_contato_e_da_entidade_e_o_robo_busca_quem_recebeu_emenda
-- id: 333
+- id: 334
   bloco: 'U: emendas parlamentares'
   requisito: O que a fonte não publica de cada emenda vira alerta de transparência, com o motivo e o pedido de acesso à
     informação pronto, nunca um espaço em branco sem explicação.

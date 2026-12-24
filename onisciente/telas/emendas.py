@@ -141,6 +141,8 @@ def _linha(e: M.Emenda, emps: dict, f: dict[str, str]) -> dict:
          "ti": limpa(e.tipo), "rc": e.recorte, "o": f[e.origem], "h": e.sha256,
          "em": [[n, round(v, 2)] for n, v in sorted(e.empenhos, key=lambda x: emps[x[0]].data)],
          "fv": sorted(recebeu.values(), key=lambda x: (x[0], -x[3])), "al": e.alertas, "no": [limpa(x) for x in e.notas]}
+    if {"cnpj_diverge", "cnpj_invalido"} & set(e.alertas):
+        d["cp"] = e.cnpj_painel
     if e.empenhos:
         d |= {"ep": ep, "lq": parte("liquidado"), "pg": parte("pago")}
     return {k: v for k, v in d.items() if v not in ("", None, [])}
@@ -176,7 +178,7 @@ def _faltas(r: dict, resumo: dict) -> list[dict]:
         {"t": "Emendas municipais sem empenho", "n": n[("municipal", "sem_empenho")],
          "p": "Nenhum empenho do Portal da Transparência cita o número delas; quase todas ainda estão em análise de documento no painel."},
         {"t": "Entidade municipal sem CNPJ", "n": n[("municipal", "sem_cnpj")],
-         "p": "O painel da Prefeitura publica só o nome da instituição. O CNPJ aparece quando sai o empenho."},
+         "p": "O painel da Prefeitura deixa o CNPJ em branco ou com erro nestas linhas, e ainda não há empenho que o diga."},
         {"t": "Emendas estaduais ainda sem entidade e sem cidade", "n": None,
          "p": "No anexo do Estado, lido até a última página, boa parte das emendas está como A DEFINIR: sem entidade, sem CNPJ e sem cidade. Elas só entram aqui quando o Estado publicar o destino."},
         {"t": "Empenho e pagamento do Estado em 2026", "n": resumo["estadual"]["n"],
@@ -186,7 +188,7 @@ def _faltas(r: dict, resumo: dict) -> list[dict]:
         {"t": "Cadastro da Receita ainda não lido", "n": sum(v for (_s, a), v in n.items() if a == "sem_cadastro"),
          "p": "O CNPJ é conhecido e entrou na lista do robô do cadastro, que lê na próxima coleta."},
         {"t": "Finalidade não localizada", "n": sum(v for (_s, a), v in n.items() if a == "sem_finalidade"),
-         "p": "O arquivo federal dos favorecidos diz quem recebeu e quanto, e não traz o objeto da emenda."},
+         "p": "O arquivo federal dos favorecidos diz quem recebeu e quanto, e não traz o objeto da emenda. O detalhe da emenda leva à página dela no Portal da União, com a área e a ação."},
     ]
     if m["sem_valor"]:
         out.append({"t": "Emenda municipal sem valor", "n": m["sem_valor"], "p": "A linha do painel está sem o valor."})

@@ -64,6 +64,12 @@ ALERTAS: dict[str, tuple[str, str, str]] = {
                              "A situação no painel é Pagamento efetuado, e nem o painel nem o Portal mostram o valor pago."),
     "valor_diverge": ("media", "Valor do painel diferente do da lei do orçamento",
                       "Pode ser remanejamento; o ato que mudou o valor não está publicado junto da emenda."),
+    "cnpj_diverge": ("media", "CNPJ do painel diferente do credor",
+                     "O painel publica um CNPJ para a entidade, e o repasse foi empenhado a outro. Conferir qual dos dois "
+                     "é o certo."),
+    "cnpj_invalido": ("media", "CNPJ do painel com erro",
+                      "O CNPJ que o painel da Prefeitura publica para esta emenda não existe: falta dígito ou o número "
+                      "verificador não confere."),
     "nao_acatada": ("media", "Emenda não acatada",
                     "O painel mostra a emenda como não acatada. O motivo do impedimento técnico não está publicado."),
     "fora_do_painel": ("sem_dado", "Fora do painel da Prefeitura",
@@ -72,7 +78,7 @@ ALERTAS: dict[str, tuple[str, str, str]] = {
                     "Nenhum empenho do Portal da Transparência cita esta emenda."),
     "sem_entidade": ("sem_dado", "Sem a entidade beneficiada", "A fonte não diz quem recebe."),
     "sem_cnpj": ("sem_dado", "Entidade sem CNPJ publicado",
-                 "A fonte traz só o nome, e ainda não há empenho que diga o CNPJ."),
+                 "A fonte traz só o nome, ou um CNPJ que não existe, e ainda não há empenho que diga o CNPJ."),
     "sem_cadastro": ("sem_dado", "Cadastro da Receita ainda não lido",
                      "O CNPJ é conhecido e a leitura do cadastro entra na próxima coleta do sistema."),
     "sem_contato": ("sem_dado", "Sem telefone nem e-mail na Receita",
@@ -182,7 +188,8 @@ class Emenda:
     autor: str
     entidade: str = ""
     cnpj: str = ""
-    como_cnpj: str = ""             # emenda, credor, nome_igual
+    como_cnpj: str = ""             # emenda, credor, painel, nome_igual
+    cnpj_painel: str = ""           # municipais: o CNPJ como o painel da Prefeitura escreve, com os erros dele
     finalidade: str = ""
     area: str = ""
     situacao: str = ""
@@ -264,7 +271,7 @@ def municipais(painel: dict, loa: list[dict]) -> dict[str, Emenda]:
                    finalidade=_objeto(x.get("objeto") or pai.get("objeto")), area=str(x.get("area") or pai.get("area") or ""),
                    situacao=str(p.get("situacao") or "").replace("_", " ").strip(),
                    processo=str(p.get("processo") or "").strip(" -"), valor=valor, valor_loa=vl,
-                   pago_painel=reais(p.get("pago")), origem="painel_municipal", sha256=str(p.get("sha256") or ""),
+                   pago_painel=reais(p.get("pago")), cnpj_painel=str(p.get("cnpj") or "").strip(), origem="painel_municipal", sha256=str(p.get("sha256") or ""),
                    tipo="Emenda impositiva municipal", recorte="Orçamento de Goiânia")
         if v is not None and vl is not None and abs(v - vl) >= 1:
             e.alertas.append("valor_diverge")
@@ -677,6 +684,9 @@ def nomes_dos_credores(con) -> dict[str, str]:
     return {k: next(iter(v)) for k, v in achados.items() if len(v) == 1}
 
 
+_REPASSE = ("335041", "335043", "445042")      # contribuição, subvenção social e auxílio a entidade sem fins lucrativos
+
+
 def dar_cnpj(ems: list[Emenda], emps: dict[str, Empenho], por_nome: dict[str, str]) -> None:
     """O CNPJ de quem recebe: o que a fonte da emenda publica, o do credor do empenho, ou o do credor de nome igual."""
     for e in ems:
@@ -695,6 +705,17 @@ def dar_cnpj(ems: list[Emenda], emps: dict[str, Empenho], por_nome: dict[str, st
             e.cnpj, e.como_cnpj = maior, "credor"
             if not e.entidade:
                 e.entidade = nome
+        do_painel = so_cnpj(e.cnpj_painel)
+        if len(do_painel) == 13:                         # a planilha da fonte come o zero do começo
+            do_painel = do_painel.zfill(14)
+        if do_painel and not (len(do_painel) == 14 and cnpj_valido(do_painel)):
+            e.alertas.append("cnpj_invalido")
+        elif do_painel and not e.cnpj:
+            e.cnpj, e.como_cnpj = do_painel, "painel"
+        elif do_painel and any(emps[n].elemento[:6] in _REPASSE and so_cnpj(emps[n].documento)
+                               and so_cnpj(emps[n].documento)[:8] != do_painel[:8] for n, _v in e.empenhos):
+            # Só no repasse direto à entidade: na compra, o credor é o fornecedor e difere mesmo.
+            e.alertas.append("cnpj_diverge")
         if not e.cnpj and e.entidade:
             c = por_nome.get(chato(e.entidade)) or por_nome.get(chato(e.entidade)[:60])
             if c:
@@ -819,7 +840,7 @@ def alertar(e: Emenda, emps: dict[str, Empenho], cad: dict | None, imp: list[dic
             if not (cad.get("telefone") or cad.get("email")):
                 a.append("sem_contato")
             dias = [emps[n].data for n, _v in e.empenhos if emps[n].data
-                    and emps[n].elemento[:6] in ("335041", "335043", "445042") and so_cnpj(emps[n].documento) == e.cnpj]
+                    and emps[n].elemento[:6] in _REPASSE and so_cnpj(emps[n].documento) == e.cnpj]
             ab = str(cad.get("data_abertura") or "")
             if dias and re.match(r"\d{4}-\d{2}-\d{2}", ab) and ab > _um_ano_antes(min(dias)) \
                     and _OSC.search(str(cad.get("natureza") or "")):

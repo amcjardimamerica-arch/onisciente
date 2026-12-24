@@ -167,3 +167,21 @@ def test_a_aba_esta_no_painel_com_os_filtros_e_o_detalhe():
     assert "T.emendas = function" in js
     for i in ("em-busca", "em-esf", "em-autor", "em-est", "em-org", "em-al", "em-ano", "em-csv"):
         assert f"'{i}'" in js or f'id="{i}"' in js, i
+
+
+def test_o_cnpj_do_painel_completa_e_o_erro_dele_vira_alerta():
+    """24/12/2026: a página Beneficiário do painel publica o CNPJ, parte com erro de digitação."""
+    def linha(n, cnpj):
+        return {"emenda": n, "parlamentar": "Fulano", "instituicao": "Entidade " + n, "valor": "1000", "pago": "0",
+                "situacao": "A empenhar", "processo": "1", "cnpj": cnpj}
+    ems = M.municipais({"linhas": [linha("1.01", "01.585.595/0001- 57"), linha("1.02", "17.736.850/000-55"),
+                                   linha("1.03", "01.585.595/0001-57"), linha("1.04", ""), linha("1.05", "1585595000157")]}, [])
+    emp = M.Empenho(numero="E9", data="2026-05-01", valor=1000.0, documento="01.619.790/0001-50", credor="SANTA CASA",
+                    elemento="33504100", historico="", orgao="", fonte="100", sha256="x")
+    ems["1.03"].empenhos = [("E9", 1000.0)]
+    M.dar_cnpj(list(ems.values()), {"E9": emp}, {})
+    assert (ems["1.01"].cnpj, ems["1.01"].como_cnpj) == ("01585595000157", "painel")
+    assert not ems["1.02"].cnpj and "cnpj_invalido" in ems["1.02"].alertas and ems["1.02"].cnpj_painel == "17.736.850/000-55"
+    assert ems["1.03"].cnpj == "01619790000150" and "cnpj_diverge" in ems["1.03"].alertas
+    assert ems["1.05"].cnpj == "01585595000157"               # o zero do começo, que a planilha da fonte come
+    assert not ems["1.04"].cnpj and not ems["1.04"].alertas
