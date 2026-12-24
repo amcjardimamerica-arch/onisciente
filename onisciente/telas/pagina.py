@@ -61,6 +61,9 @@ ICONES = {
     # 24/12/2026: as emendas (a folha indicada por um parlamentar, com a moeda que ela destina).
     "emendas": ('<path d="M5 3.5h9l4 4v5"/><path d="M14 3.5v4h4"/><path d="M5 3.5v17h6.5"/><path d="M8 11h6M8 14.5h3.5"/>'
                 '<circle cx="17" cy="17.5" r="4"/><path d="M17 15.6v3.8"/>'),
+    # 24/12/2026: o portal da Prefeitura (a janela com as linhas publicadas).
+    "portal": ('<rect x="3.5" y="4.5" width="17" height="15" rx="1.6"/><path d="M3.5 8.8h17"/><path d="M6.2 6.7h.01M8.4 6.7h.01"/>'
+               '<path d="M7 12.2h10M7 15.6h6.5"/>'),
     "consulta": '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/><path d="M8 10.5h5"/>',
     "secretarias": ('<path d="M4 21V5.5L12 3v18M12 8.5l8 2V21M3 21h18"/>'
                     '<path d="M7 8.5h2M7 12h2M7 15.5h2M15 13.5h2M15 17h2"/>'),
@@ -156,6 +159,8 @@ ABAS = (
     # 24/12/2026 (pedido do titular): as emendas parlamentares do ano; como os Dados sem Publicação, não é uma lente da
     # Constelação e leva direto à tela.
     ("emendas", "Emendas", None, "emendas", ("emendas",)),
+    # 24/12/2026 (pedido do titular): as listas inteiras do portal da Prefeitura, também com ligação direta.
+    ("portal", "Portal da Prefeitura", None, "portal", ("portal",)),
     ("desconf", "Desconformidades", None, "alerta", ("indicios",)),
     ("secretarias", "Secretarias", None, "secretarias", ("secretarias",)),
     ("normas", "Normas", None, "normas", ("leis",)),
@@ -164,11 +169,11 @@ ABAS = (
     ("sempub", "Dados sem Publicação", None, "oficio", ("sem_publicacao",)),
 )
 # As abas que não são lente da Constelação: levam direto à tela.
-ABA_DIRETA = {"sempub": "sem_publicacao", "emendas": "emendas"}
+ABA_DIRETA = {"sempub": "sem_publicacao", "emendas": "emendas", "portal": "portal"}
 NOME_LONGO = {"inicio": "Início", "origem": "Origem do dinheiro", "orcamento": "Orçamento",
               "contratacao": "Contratação", "liquidacao": "Liquidação", "pagamento": "Pagamento",
               "prestacao": "Prestação de contas", "cruzamento": "Cruzamento de dados",
-              "emendas": "Emendas parlamentares", "desconf": "Desconformidades", "secretarias": "Secretarias", "normas": "Normas",
+              "emendas": "Emendas parlamentares", "portal": "Portal da Prefeitura", "desconf": "Desconformidades", "secretarias": "Secretarias", "normas": "Normas",
               "sempub": "Dados sem Publicação"}
 
 

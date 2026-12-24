@@ -1,0 +1,244 @@
+{
+ "pagina": "https://goiania.nucleogov.com.br/cidadao/resp_fiscal/renunciareceita",
+ "titulo": "Renuncias Fiscais",
+ "lida_em_utc": "2026-12-24T15:19Z",
+ "lida_por": "navegador na nuvem, sem login",
+ "atualizado_em_na_pagina": "23/12/2026",
+ "total_no_paginador": 28,
+ "colunas": [
+  "Ano",
+  "Tributo",
+  "Valor",
+  "Espécie",
+  "Beneficiários",
+  "Fundamento Legal"
+ ],
+ "linhas": [
+  [
+   "2025",
+   "ISENÇÃO IPTU SOCIAL",
+   "20.421.947,17",
+   "ISENÇÃO",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2025",
+   "IMUNIDADE",
+   "144.819.492,69",
+   "IMUNIDADE",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2025",
+   "ISENÇÃO TOTAL",
+   "398.831.842,00",
+   "ISENÇÃO TOTAL",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2025",
+   "ISENTO IPTU /TAXAS",
+   "22.599.424.119,00",
+   "ISENTO IPTU /TAXAS",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2025",
+   "NÃO INCIDÊNCIA",
+   "32.914.943,87",
+   "NÃO INCIDÊNCIA",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2025",
+   "SUSPENSO LANÇAMENTO FUTURO",
+   "13.309.072,57",
+   "SUSPENSO LANÇAMENTO FUTURO",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2025",
+   "COTA ÚNICA",
+   "36.397.059,21",
+   "COTA ÚNICA",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2024",
+   "ISENÇÃO IPTU SOCIAL",
+   "16.737.302,13",
+   "ISENÇÃO",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2024",
+   "IMUNIDADE",
+   "129.959.306,59",
+   "IMUNIDADE",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2024",
+   "ISENÇÃO TOTAL",
+   "377.224.105,10",
+   "ISENÇÃO TOTAL",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2024",
+   "ISENTO IPTU /TAXAS",
+   "21.772.180.969,00",
+   "ISENTO IPTU /TAXAS",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2024",
+   "NÃO INCIDÊNCIA",
+   "29.385.097,42",
+   "NÃO INCIDÊNCIA",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2024",
+   "SUSPENSO LANÇAMENTO FUTURO",
+   "9.461.264,72",
+   "SUSPENSO LANÇAMENTO FUTURO",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2024",
+   "COTA ÚNICA",
+   "34.156.844,78",
+   "COTA ÚNICA",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2023",
+   "ISENÇÃO IPTU SOCIAL",
+   "14.118.765,83",
+   "ISENÇÃO",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2023",
+   "IMUNIDADE",
+   "119.349.376,08",
+   "IMUNIDADE",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2023",
+   "ISENÇÃO TOTAL",
+   "360.979.700,77",
+   "ISENÇÃO TOTAL",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2023",
+   "ISENTO IPTU /TAXAS",
+   "21.126.535.419,00",
+   "ISENTO IPTU /TAXAS",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2023",
+   "NÃO INCIDÊNCIA",
+   "24.506.235,53",
+   "NÃO INCIDÊNCIA",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2023",
+   "SUSPENSO LANÇAMENTO FUTURO",
+   "7.151.081,95",
+   "SUSPENSO LANÇAMENTO FUTURO",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2023",
+   "COTA ÚNICA",
+   "34.386.255,51",
+   "COTA ÚNICA",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2022",
+   "ISENÇÃO IPTU SOCIAL",
+   "7.616.815,23",
+   "ISENÇÃO",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2022",
+   "IMUNIDADE",
+   "132.802.735,78",
+   "IMUNIDADE",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2022",
+   "ISENÇÃO TOTAL",
+   "461.079.786,96",
+   "ISENÇÃO TOTAL",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2022",
+   "ISENTO IPTU /TAXAS",
+   "18.118.131.121,00",
+   "ISENTO IPTU /TAXAS",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2022",
+   "NÃO INCIDÊNCIA",
+   "28.129.878,41",
+   "NÃO INCIDÊNCIA",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2022",
+   "SUSPENSO LANÇAMENTO FUTURO",
+   "8.569.111,95",
+   "SUSPENSO LANÇAMENTO FUTURO",
+   ".",
+   "Lei Complementar 344/2021"
+  ],
+  [
+   "2022",
+   "COTA ÚNICA",
+   "27.988.213,38",
+   "COTA ÚNICA",
+   ".",
+   "Lei Complementar 344/2021"
+  ]
+ ],
+ "conferido": true,
+ "marca": "leitura de tela"
+}

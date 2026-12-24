@@ -110,3 +110,22 @@ documentos:
   - {id: orcamento, nome: Planejamento e orçamento, pagina: Portal_Orcamento.aspx, campo_ano: wt12}
   - {id: contabilidade, nome: Balanço geral, pagina: Portal_Contabilidade.aspx, campo_ano: wt12}
   - {id: prestacao_contas, nome: Prestação de contas, pagina: PrestacaoContas.aspx, campo_ano: wt12}
+
+# O que continua fora, com o motivo. Vai para a tela Portal da Prefeitura.
+faltas:
+  - t: Renúncias de receita beneficiário a beneficiário
+    p: >-
+      A consulta tem mais de 365 mil linhas e fica no endereço que recusa o robô (HTTP 403, em 28/11/2026 e em
+      24/12/2026). A leitura na tela não dá conta desse volume com conferência linha a linha.
+  - t: Anexos de estagiários, terceirizados, plano de contratações e planos de saúde
+    p: >-
+      O portal mostra o arquivo dentro de um quadro da própria página, sem o endereço dele. A lista está aqui; o
+      conteúdo de cada arquivo, ainda não.
+  - t: Tabelas de vencimento de antes e depois de cada revisão geral
+    p: >-
+      O documento publicado traz só os valores de setembro de 2025, sem índice, sem data-base e sem a tabela do
+      magistério. Não dá para medir a revisão de 2024, 2025 e 2026 carreira por carreira.
+  - t: Dívida ativa atual
+    p: >-
+      A lista publicada parou em 23/01/2025. Aqui fica o resumo, sem o nome dos devedores, porque a dívida pode ter
+      sido paga desde então.

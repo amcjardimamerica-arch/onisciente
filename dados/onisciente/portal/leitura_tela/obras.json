@@ -1,0 +1,274 @@
+{
+ "pagina": "https://goiania.nucleogov.com.br/cidadao/informacao/obras",
+ "titulo": "Acompanhamento de Obras",
+ "lida_em_utc": "2026-12-24T15:20Z",
+ "lida_por": "navegador na nuvem, sem login",
+ "atualizado_em_na_pagina": "23/12/2026",
+ "total_no_paginador": 24,
+ "colunas": [
+  "Obra",
+  "Data de Início",
+  "Previsão de Término",
+  "Valor do Contrato",
+  "Percentual Executado",
+  "Status"
+ ],
+ "linhas": [
+  [
+   "Obras e serviços para a implantação do “Corredor Goiás - BRT Norte-Sul” – Trecho I",
+   "13/07/2026",
+   "14/07/2029",
+   "R$ 92.495.246,37",
+   "0,00%",
+   "Em Execução"
+  ],
+  [
+   "Ampliação da rede drenagem urbana ponto de alagamento, em torno do Parque Flamboyant, no Bairro Jardim Goiás",
+   "01/09/2025",
+   "17/07/2027",
+   "R$ 6.149.853,78",
+   "0,93%",
+   "Em Execução"
+  ],
+  [
+   "Conclusão da obra Corredor de Ônibus T-7",
+   "01/09/2025",
+   "30/12/2026",
+   "R$ 8.685.524,78",
+   "2,03%",
+   "Em Execução"
+  ],
+  [
+   "Conclusão da obra de canalização do Córrego Cascavel do trecho entre Av. Castelo Branco e Av. Padre Wendel",
+   "23/08/2025",
+   "24/12/2026",
+   "R$ 19.795.415,10",
+   "2,48%",
+   "Em Execução"
+  ],
+  [
+   "NOVO Programa 500 KM (GRUPO 04) - Manutenção de vias e Revitalização de Capa Asfáltica",
+   "18/08/2025",
+   "17/08/2026",
+   "R$ 37.417.172,99",
+   "54,97%",
+   "Em Execução"
+  ],
+  [
+   "NOVO Programa 500 KM (GRUPO 02) - Manutenção de vias e Revitalização de Capa Asfáltica",
+   "18/08/2025",
+   "17/08/2026",
+   "R$ 56.244.664,03",
+   "26,41%",
+   "Em Execução"
+  ],
+  [
+   "NOVO Programa 500 KM (GRUPO 03) - Manutenção de vias e Revitalização de Capa Asfáltica",
+   "18/08/2025",
+   "17/08/2026",
+   "R$ 160.544.386,81",
+   "26,24%",
+   "Em Execução"
+  ],
+  [
+   "NOVO Programa 500 KM (GRUPO 01) - Manutenção de vias e Revitalização de Capa Asfáltica",
+   "14/08/2025",
+   "13/08/2026",
+   "R$ 100.236.971,59",
+   "39,31%",
+   "Em Execução"
+  ],
+  [
+   "Programa 500 KM (GRUPO 02) - Manutenção de vias e Revitalização de Capa Asfáltica",
+   "28/08/2023",
+   "26/08/2025",
+   "R$ 56.671.512,08",
+   "84,38%",
+   "Concluído"
+  ],
+  [
+   "Programa 500 KM (GRUPO 01) - Manutenção de vias e Revitalização de Capa Asfáltica",
+   "28/08/2023",
+   "31/12/2024",
+   "R$ 101.845.836,34",
+   "77,09%",
+   "Concluído"
+  ],
+  [
+   "Programa 500 KM (GRUPO 03) - Manutenção de vias e Revitalização de Capa Asfáltica",
+   "28/08/2023",
+   "26/08/2025",
+   "R$ 161.212.273,36",
+   "66,40%",
+   "Concluído"
+  ],
+  [
+   "Programa 500 KM (GRUPO 04) - Manutenção de vias e Revitalização de Capa Asfáltica",
+   "28/08/2023",
+   "26/08/2025",
+   "R$ 37.641.958,91",
+   "73,40%",
+   "Concluído"
+  ],
+  [
+   "Avenida H - Drenagem e Reconstituição Asfáltica",
+   "10/08/2023",
+   "31/12/2024",
+   "R$ 4.524.376,10",
+   "88,75%",
+   "Concluído"
+  ],
+  [
+   "Av. C - Rede de Drenagem e Reconstituição Asfáltica",
+   "17/07/2023",
+   "14/11/2023",
+   "R$ 975.583,79",
+   "0%",
+   "Paralisada"
+  ],
+  [
+   "Solar Ville - Terraplanagem, pavimentação asfáltica e galeria de águas pluviais",
+   "20/06/2023",
+   "28/12/2026",
+   "R$ 10.949.621,58",
+   "93,07%",
+   "Paralisada"
+  ],
+  [
+   "Chácara São Joaquim - Pavimentação e Rede de Drenagem",
+   "19/06/2023",
+   "27/09/2026",
+   "R$ 30.092.470,23",
+   "84,47%",
+   "Em Execução"
+  ],
+  [
+   "Bairro Goiá - Rede de Drenagem e Reconstituição Asfáltica",
+   "12/06/2023",
+   "28/12/2023",
+   "R$ 2.243.937,05",
+   "72,34%",
+   "Concluído"
+  ],
+  [
+   "Bairro Feliz - ampliação da rede de drenagem urbana inclusive com recuperação/substituição de pavimento.",
+   "09/06/2023",
+   "11/08/2025",
+   "R$ 9.705.422,70",
+   "87,40%",
+   "Concluído"
+  ],
+  [
+   "Ampliação da rede drenagem no entorno da Assembleia Legislativa",
+   "02/06/2023",
+   "20/10/2023",
+   "R$ 15.622.478,34",
+   "0%",
+   "Paralisada"
+  ],
+  [
+   "Viaduto Leste Oeste sobre Av. Castelo Branco.",
+   "12/05/2023",
+   "16/11/2026",
+   "R$ 14.054.402,25",
+   "80,32%",
+   "Paralisada"
+  ],
+  [
+   "Jardim Novo Petrópolis - Pavimentação e Rede de Drenagem",
+   "17/04/2023",
+   "31/10/2024",
+   "R$ 5.142.691,35",
+   "42,53%",
+   "Paralisada"
+  ],
+  [
+   "Programa 630 KM (Lotes 02, 03 e 04 ) - Serviços de Reconstrução e Restauração do Pavimento Asfáltico",
+   "16/03/2020",
+   "22/02/2027",
+   "R$ 173.706.506,51",
+   "73,70%",
+   "Concluído"
+  ],
+  [
+   "Programa 630 KM (Lote 01) - Serviços de Reconstrução e Restauração do Pavimento Asfáltico",
+   "16/03/2020",
+   "18/02/2027",
+   "R$ 71.580.010,58",
+   "80,82%",
+   "Concluído"
+  ],
+  [
+   "Implantação do Corredor Goiás BRT Norte Sul",
+   "19/03/2015",
+   "31/05/2024",
+   "R$ 246.570.230,84",
+   "99%",
+   "Concluído"
+  ]
+ ],
+ "conferido": true,
+ "detalhes_abertos": [
+  {
+   "linha": 23,
+   "url_detalhe": "https://goiania.nucleogov.com.br/cidadao/informacao/obra/id=1",
+   "campos": {
+    "Data de atualização": "24/08/2026",
+    "Nome da Obra / Serviço de Engenharia": "Implantação do Corredor Goiás BRT Norte Sul",
+    "Endereço": "Rua 90, Av. 84 e Av. Goiás Norte, interligando o Terminal Isidória ao Terminal Recanto do Bosque",
+    "Nº Contrato": "001/2015",
+    "Data de Início": "19/03/2015",
+    "Previsão de Término": "31/05/2024",
+    "Status": "Concluído",
+    "Nome do Contratado": "Consórcio BRT - Goiânia (Consórcio ISOLUX - EPC - WVG)",
+    "CNPJ/CPF do Contratado": "21.889.358/0001-97",
+    "Valor Contrato": "246.570.230,84",
+    "Valor Aditivos + Apostilamentos": "86.133.272,51",
+    "Valor Total Contratado": "322.703.503,36",
+    "Valor Total Pago": "319.543.342,02",
+    "Percentual de Execução": "99%"
+   }
+  },
+  {
+   "linha": 21,
+   "url_detalhe": "https://goiania.nucleogov.com.br/cidadao/informacao/obra/id=10",
+   "campos": {
+    "Data de atualização": "24/08/2026",
+    "Nome da Obra / Serviço de Engenharia": "Programa 630 KM (Lotes 02, 03 e 04 ) - Serviços de Reconstrução e Restauração do Pavimento Asfáltico",
+    "Endereço": "Diversas vias das Regiões Norte, Leste, Sudoeste, Oeste, Noroeste e Centro - Lotes 02, 03 e 04",
+    "Nº Contrato": "013/2020",
+    "Data de Início": "16/03/2020",
+    "Previsão de Término": "22/02/2027",
+    "Status": "Concluído",
+    "Nome do Contratado": "Construservice - Empreendimentos e Construções Ltda",
+    "CNPJ/CPF do Contratado": "08.643.644/0001-00",
+    "Valor Contrato": "173.706.506,51",
+    "Valor Aditivos + Apostilamentos": "47.601.001,29",
+    "Valor Total Contratado": "221.307.507,80",
+    "Valor Total Pago": "163.110.722,94",
+    "Percentual de Execução": "73,70%"
+   }
+  },
+  {
+   "linha": 10,
+   "url_detalhe": "https://goiania.nucleogov.com.br/cidadao/informacao/obra/id=15",
+   "campos": {
+    "Data de atualização": "24/08/2026",
+    "Nome da Obra / Serviço de Engenharia": "Programa 500 KM (GRUPO 03) - Manutenção de vias e Revitalização de Capa Asfáltica",
+    "Endereço": "Diversas vias da Região Centro",
+    "Nº Contrato": "071/2023",
+    "Data de Início": "28/08/2023",
+    "Previsão de Término": "26/08/2025",
+    "Status": "Concluído",
+    "Nome do Contratado": "Consórcio CFJ",
+    "CNPJ/CPF do Contratado": "51.939.774/0001-13",
+    "Valor Contrato": "161.212.273,36",
+    "Valor Aditivos + Apostilamentos": "11.090.887,51",
+    "Valor Total Contratado": "172.303.160,87",
+    "Valor Total Pago": "109.311.256,54",
+    "Percentual de Execução": "66,40%"
+   }
+  }
+ ],
+ "marca": "leitura de tela"
+}

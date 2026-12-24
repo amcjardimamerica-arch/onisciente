@@ -26,6 +26,7 @@ from . import constelacao as C
 from . import originais as og
 from .grupos import dados as grupos_da_tela
 from . import emendas as E
+from . import portal as Q
 from . import juceg as J
 from .base import abrir, chaves_de_fonte, pronto_para_tela
 from .pagina import html
@@ -99,12 +100,14 @@ def montar(ctx: D.Contexto) -> tuple[dict, dict[str, dict], list[dict]]:
                                                                         paginas["grupos"].get("representacoes") or []]))
     pf, lf = paginas["grupos"].get("por_faixa") or {}, paginas["grupos"].get("laranjas_por_faixa") or {}
     paginas["emendas"] = E.dados(ctx)          # 24/12/2026: as emendas parlamentares do ano (pedido do titular)
+    paginas["portal"] = Q.dados(ctx)           # 24/12/2026: o que o portal da Prefeitura publica além da despesa e da folha
     comum["fixas"] = {
         "grupos": {"n": int((pf.get("forte") or 0) + (pf.get("medio") or 0) + (lf.get("forte") or 0) + (lf.get("medio") or 0)),
                    "critica": int((pf.get("forte") or 0) + (lf.get("forte") or 0)),
                    "rotulo": "indício(s) forte(s) e médio(s) de parentesco e de laranja, 2024 a 2026"},
         "juceg": J.contagem(paginas["juceg"]),
         "emendas": E.contagem(paginas["emendas"]),
+        "portal": Q.contagem(paginas["portal"]),
         # 06/12/2026: os dados a pedir por acesso à informação, na cor do "a confirmar" (ausência de publicação).
         "sem_publicacao": {"n": len(paginas["sem_publicacao"]["pedidos"]), "critica": 0, "semdado": True,
                            "rotulo": "dado(s) sem publicação a pedir por acesso à informação"},
