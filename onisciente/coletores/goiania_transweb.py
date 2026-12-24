@@ -1793,6 +1793,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS despesa_eventos_chave ON despesa_eventos
     (tipo, empenho, ordem, data, documento, valor, orgao);
 CREATE TABLE IF NOT EXISTS despesa_consultas (consulta TEXT, dia TEXT, orgao TEXT, situacao TEXT,
     linhas INTEGER, paginas INTEGER, url TEXT, erro TEXT, quando TEXT);
+CREATE TABLE IF NOT EXISTS ordens_tentativas (consulta TEXT, empenho TEXT, dia TEXT, motivo TEXT,
+    PRIMARY KEY (consulta, empenho, dia));
 """
 # Para o motor do banco histórico (onisciente/historico.py): o que refazer ao refazer o motor.
 # Só as coletas: os eventos e as consultas ficam, e o motor continua dos meses que faltam (como o cnpj).
@@ -2008,7 +2010,7 @@ def fila_das_ordens(con, consulta: str, principal=None) -> list[dict]:
     """Os empenhos sem a ordem lida (``empenhos_sem_ordem``) pelo banco ``principal`` quando ele é outro arquivo
     (a rodada em janela), tirando os que o banco do motor já leu nesta rodada; sem ele, pelo próprio banco."""
     if principal is None:
-        return empenhos_sem_ordem(con, consulta)
+        return por_tentativas(empenhos_sem_ordem(con, consulta), consulta, con)
     from pathlib import Path as _Path
     from .. import partes as _partes
     try:
@@ -2022,7 +2024,45 @@ def fila_das_ordens(con, consulta: str, principal=None) -> list[dict]:
     finally:
         outro.close()
     ja = {e for (e,) in con.execute("select distinct empenho from despesa_eventos where tipo = 'ordem_pagamento'")}
-    return [d for d in fila if d["empenho"] not in ja]
+    return por_tentativas([d for d in fila if d["empenho"] not in ja], consulta, con, principal)
+
+
+def tentativas_das_ordens(consulta: str, *cons) -> dict[str, tuple[int, str]]:
+    """Por empenho, quantas vezes o popup já foi lido sem trazer todas as ordens e o último dia, somando os bancos."""
+    dias: dict[str, set[str]] = {}
+    for c in cons:
+        if c is None:
+            continue
+        try:
+            for emp, dia in c.execute("select empenho, dia from ordens_tentativas where consulta = ?", (consulta,)):
+                dias.setdefault(emp, set()).add(dia)
+        except sqlite3.Error:            # banco sem a tabela (antes de 24/12/2026)
+            continue
+    return {e: (len(d), max(d)) for e, d in dias.items()}
+
+
+def por_tentativas(fila: list[dict], consulta: str, con, principal=None) -> list[dict]:
+    """A fila com os empenhos ainda não tentados na frente, na ordem de prioridade, e os já tentados no fim, do que foi
+    tentado há mais tempo para o mais recente. Na primeira rodada com a fila do principal (24/12/2026), 1.495 dos
+    1.500 popups lidos eram de empenhos da folha cujo popup não traz ordem legível: sem isso, a mesma cabeça da fila
+    seria relida todo dia e o resto nunca chegaria."""
+    outro = None
+    if principal is not None:
+        from pathlib import Path as _Path
+        from .. import partes as _partes
+        try:
+            outro = _partes.conectar_leitura(_Path(principal))
+        except Exception:  # noqa: BLE001
+            outro = None
+    try:
+        tent = tentativas_das_ordens(consulta, con, outro)
+    finally:
+        if outro is not None:
+            outro.close()
+    novos = [d for d in fila if d["empenho"] not in tent]
+    tentados = sorted((d for d in fila if d["empenho"] in tent), key=lambda d: (tent[d["empenho"]][1],
+                                                                                 tent[d["empenho"]][0]))
+    return novos + tentados
 
 
 def motor_ordens(ctx, portal: Portal, *, consultas: Iterable[str] | None = None,
@@ -2064,6 +2104,7 @@ def motor_ordens(ctx, portal: Portal, *, consultas: Iterable[str] | None = None,
                 if not popup.eventos:
                     falhas += 1
                     notas.append(f"{d['empenho']}: {popup.erro or 'popup sem ordem de pagamento legível'}")
+                    _tentativa(con, c.id, d["empenho"], ctx.hoje, popup.erro or "sem ordem legível")
                     continue
                 if popup.completo:
                     gravar_lista(con, popup.eventos, alvo)
@@ -2071,6 +2112,7 @@ def motor_ordens(ctx, portal: Portal, *, consultas: Iterable[str] | None = None,
                     gravar(con, popup.eventos)
                     em_parte += 1
                     notas.append(f"{d['empenho']}: {popup.erro}")
+                    _tentativa(con, c.id, d["empenho"], ctx.hoje, f"em parte: {popup.erro or ''}")
                 ordens += len(popup.eventos)
                 con.commit()
         if not lidos:
@@ -2087,6 +2129,12 @@ def motor_ordens(ctx, portal: Portal, *, consultas: Iterable[str] | None = None,
         resumo["em_parte"] += em_parte
         resumo["falhas"] += falhas
     return resumo
+
+
+def _tentativa(con, consulta: str, empenho: str, hoje, motivo: str) -> None:
+    """Registra que o popup do empenho foi lido sem trazer todas as ordens: a fila o manda para o fim."""
+    con.execute("INSERT OR REPLACE INTO ordens_tentativas VALUES (?, ?, ?, ?)",
+                (consulta, empenho, hoje.isoformat() if hasattr(hoje, "isoformat") else str(hoje), motivo[:200]))
 
 
 @contextmanager

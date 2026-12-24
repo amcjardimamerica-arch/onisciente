@@ -773,7 +773,19 @@
   situacao: cumprido
   evidencia: "onisciente/progresso.py (filas das ordens de pagamento e do cadastro de CNPJ), chamado por
     agenda.executar depois de cada rodada de coleta; o retrato fica em estado/onisciente_coleta.json (chave
-    progresso) e a ficha SIS-PROGRESSO entra no parecer pelo gerar_parecer. Retrato de 24/12/2026: ordens 461 feitas
-    e 27.446 pendentes; cadastro de CNPJ 1.351 feitos e 221 pendentes."
+    progresso) e a ficha SIS-PROGRESSO entra no parecer pelo gerar_parecer. Retrato de 24/12/2026, depois da primeira
+    rodada com a fila do principal: ordens com 1.650 empenhos passados pela fila (155 com ordem lida, 1.495 sem ordem
+    legível) e 26.124 nunca tentados; cadastro de CNPJ 1.351 feitos e 233 pendentes."
   falta: ''
   trava: testes/test_agenda.py::test_fila_com_pendencia_dois_dias_sem_avanco_vira_ficha_e_aparece_na_agenda
+- id: 329
+  bloco: 'T: verificação geral de 23/12/2026'
+  requisito: O empenho cujo popup foi lido sem trazer todas as ordens vai para o fim da fila, e os nunca tentados passam
+    na frente; a fila não relê todo dia a mesma cabeça.
+  situacao: cumprido
+  evidencia: "Medido na rodada de 24/12/2026, a primeira com a fila do principal: 1.500 popups lidos e 1.796 ordens
+    gravadas, mas de só 5 empenhos; 1.495 popups (empenhos da folha pagos ao banco) não trazem ordem legível e
+    voltariam à cabeça da fila todo dia. onisciente/coletores/goiania_transweb.py (ordens_tentativas, por_tentativas);
+    as 1.500 tentativas daquele dia foram reconstituídas da fila do banco do começo da rodada."
+  falta: ''
+  trava: testes/test_execucao.py::test_empenho_tentado_sem_ordem_legivel_vai_para_o_fim_da_fila
