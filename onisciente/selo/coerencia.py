@@ -30,19 +30,26 @@ TOLERANCIA = 0.01          # 1% do pago da MSC, no acumulado e em cada ano
 MINIMO_POR_NATUREZA = 1_000_000.0
 
 
-def _meses_comparaveis(con: sqlite3.Connection, comeco: str) -> list[str]:
-    """Os meses que as duas fontes têm: entregues na MSC e com pagamento no portal."""
+def _meses_comparaveis(con: sqlite3.Connection, comeco: str) -> tuple[list[str], list[str]]:
+    """Os meses entregues na MSC entre o primeiro e o último mês que as duas fontes têm, e, entre eles, os que o
+    portal não traz. Um mês que só a MSC tem fica na conta com o portal em zero: tirá-lo esconderia justamente
+    o pagamento ausente (revisão do PR 32)."""
     msc = {r[0] for r in con.execute("select distinct mes from msc_itens where mes >= ?", (comeco,))}
     portal = {r[0] for r in con.execute(
         "select distinct substr(data, 1, 7) from despesa_eventos where tipo = 'pagamento' and data >= ?", (comeco,))}
-    return sorted(msc & portal)
+    comuns = msc & portal
+    if not comuns:
+        return [], []
+    de, ate = min(comuns), max(comuns)
+    meses = sorted(m for m in msc if de <= m <= ate)
+    return meses, sorted(m for m in meses if m not in portal)
 
 
 def medir(con: sqlite3.Connection | None, *, comeco: str = "2024-01", tolerancia: float = TOLERANCIA) -> dict | None:
     """A medida completa, ou None se o banco não tem as duas fontes."""
     if con is None or not (_partes.tem_tabela(con, "msc_itens") and _partes.tem_tabela(con, "despesa_eventos")):
         return None
-    meses = _meses_comparaveis(con, comeco)
+    meses, sem_portal = _meses_comparaveis(con, comeco)
     if not meses:
         return None
     marcas = ",".join("?" for _ in meses)
@@ -80,11 +87,14 @@ def medir(con: sqlite3.Connection | None, *, comeco: str = "2024-01", tolerancia
                 diferencas.append({"natureza": n, "msc": round(sum(msc[(x, n)] for x in ms), 2),
                                    "portal": round(sum(portal[(x, n)] for x in ms), 2), "diferenca": round(liquida, 2)})
         diferencas.sort(key=lambda r: r["diferenca"])
-        pct_mes = {x: (por_mes[x] / msc_mes[x] if msc_mes[x] else 0.0) for x in ms}
+        pct_mes = {x: (por_mes[x] / msc_mes[x] if msc_mes[x] else (0.0 if abs(por_mes[x]) < 0.005 else 1.0))
+                   for x in ms}
         pior = min(pct_mes, key=pct_mes.get) if pct_mes else None
         melhor = max(pct_mes, key=pct_mes.get) if pct_mes else None
+        # MSC em zero: só o portal em zero empata; qualquer valor contra zero não tem proporção e reprova
+        proporcao = round((p - m) / m, 6) if m else (0.0 if abs(p) < 0.005 else None)
         return {"meses": len(ms), "msc": round(m, 2), "portal": round(p, 2), "diferenca": round(p - m, 2),
-                "proporcao": round((p - m) / m, 6) if m else 0.0, "diferenca_de_data": round(data, 2),
+                "proporcao": proporcao, "diferenca_de_data": round(data, 2),
                 "mes_mais_abaixo": [pior, round(pct_mes[pior], 6)] if pior else None,
                 "mes_mais_acima": [melhor, round(pct_mes[melhor], 6)] if melhor else None,
                 "naturezas": diferencas}
@@ -94,18 +104,19 @@ def medir(con: sqlite3.Connection | None, *, comeco: str = "2024-01", tolerancia
         b["fora_do_portal_legislativo"] = round(legislativo.get(a, 0.0), 2)
     acumulado = bloco(meses)
     acumulado["fora_do_portal_legislativo"] = round(sum(legislativo.values()), 2)
-    fora = [a for a, b in anos.items() if abs(b["proporcao"]) > tolerancia]
-    coerente = abs(acumulado["proporcao"]) <= tolerancia and not fora
+    fora = [a for a, b in anos.items() if b["proporcao"] is None or abs(b["proporcao"]) > tolerancia]
+    coerente = (acumulado["proporcao"] is not None and abs(acumulado["proporcao"]) <= tolerancia and not fora
+                and not sem_portal)
     return {"de": meses[0], "ate": meses[-1], "tolerancia": tolerancia, "anos": anos, "acumulado": acumulado,
-            "anos_fora_da_tolerancia": fora, "coerente": coerente}
+            "anos_fora_da_tolerancia": fora, "meses_sem_portal": sem_portal, "coerente": coerente}
 
 
 def _reais(v: float) -> str:
     return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-def _pct(v: float) -> str:
-    return f"{100 * v:+.2f}".replace(".", ",") + "%"
+def _pct(v: float | None) -> str:
+    return "sem proporção (matriz em zero)" if v is None else f"{100 * v:+.2f}".replace(".", ",") + "%"
 
 
 def descrever(m: dict) -> str:
@@ -119,6 +130,8 @@ def descrever(m: dict) -> str:
     if m["coerente"]:
         return base + f"; dentro da tolerância de {_pct(m['tolerancia'])[1:]}, sem pagamento ausente"
     piores = ", ".join(f"{n['natureza']} ({_reais(n['diferenca'])})" for n in a["naturezas"][:4])
+    sem = m.get("meses_sem_portal") or []
     return base + (f"; fora da tolerância de {_pct(m['tolerancia'])[1:]}"
+                   + (f"; meses que a MSC tem e o portal não traz: {', '.join(sem)}" if sem else "")
                    + (f" nos anos {', '.join(m['anos_fora_da_tolerancia'])}" if m["anos_fora_da_tolerancia"] else "")
                    + (f"; naturezas com a maior diferença: {piores}" if piores else ""))
