@@ -1,7 +1,7 @@
 [
  {
   "id": "sinisa_residuos_2024",
-  "lida_em": "2026-12-24T09:26:29+00:00",
+  "lida_em": "2026-12-24T09:28:57+00:00",
   "pagina": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/resultados-sinisa-2025",
   "ok": true,
   "http": 200,
@@ -2037,7 +2037,7 @@
  },
  {
   "id": "atricon_criterios_2026",
-  "lida_em": "2026-12-24T09:26:57+00:00",
+  "lida_em": "2026-12-24T09:29:29+00:00",
   "arquivos": [
    {
     "url": "https://cdn.atricon.org.br/2026/08/criterios_pntp_2026.zip",
@@ -12369,7 +12369,7 @@
  },
  {
   "id": "atricon_cartilha_2026",
-  "lida_em": "2026-12-24T09:26:57+00:00",
+  "lida_em": "2026-12-24T09:29:29+00:00",
   "url": "https://cdn.atricon.org.br/2026/08/Cartilha-PNTP-2026.pdf",
   "ok": true,
   "http": 200,
@@ -12838,6 +12838,11 @@
     "classificacao": "Obrigatória.",
     "aplicavel_a": "Poder Executivo."
    },
+   "16.3": {
+    "fundamentacao": "Art. 37, caput, da CF, Arts. 14, 48, §1º, II e 48-A, inciso II, da LC nº 101/00 e art. 8º, II, do Decreto nº 10.540/20.",
+    "classificacao": "Recomendada.",
+    "aplicavel_a": "Poder Executivo."
+   },
    "16.4": {
     "fundamentacao": "Art. 37, caput, da CF, Arts. 14, 48, §1º, II e 48-A, inciso II, da LC nº 101/00 e art. 8º, II, do Decreto nº 10.540/20.",
     "classificacao": "Recomendada.",
@@ -12862,6 +12867,11 @@
     "fundamentacao": "Art. 8º, § 1º, V e art. 9º, II, da Lei nº 12.527/2011 - LAI e art. 37, \"caput\", da CF (princípio da publicidade).",
     "classificacao": "Obrigatória.",
     "aplicavel_a": "Poder Executivo. Disponibilidade: Devem ser divulgados o plano de saúde, a programação anual e o relatório de gestão referente a essa área de atuação do Poder Executivo. Acesso rápido Menu de critérios 209 Atualidade: Considera-se que as informações estão atualizadas quando as mais recentes datarem de, no máximo, um ano da data em que for realizada a consulta. Série Histórica: Considera-se que existe histórico de informações quando os dados disponibilizados referirem-se, pelo menos, a 3 anos que antecedem ao da pesquisa. Quando o dado mais recente se referir ao ano imediatamente anterior ao da consulta (X), a série histórica deverá contemplar os anos X-1, X-2 e X-3. Filtro de Pesquisa: Trata-se do instrumento que permite ao usuário selecionar parâmetros para localizar informações específicas dentro do conjunto de dados correspondente a cada critério avaliado, refinando os resultados e direcionando a consulta conforme opções previamente estruturadas. Considera-se existente o filtro de pesquisa específico quando, no âmbito do critério analisado, for possível definir parâmetros, aplicar recortes e executar buscas direcionadas sobre os dados disponibilizados. Figura 97 – Exemplo de divulgação plano de saúde, a programação anual e o relatório de gestão. Acesso rápido Menu de critérios 210 18.2 Divulga informações relacionadas aos serviços de saúde, indicando os horários, os profissionais prestadores de serviços, as especialidades e local?"
+   },
+   "18.2": {
+    "fundamentacao": "Art. 7º, VI, da Lei nº 8.080/1990.",
+    "classificacao": "Obrigatória.",
+    "aplicavel_a": "Poder Executivo Municipal."
    },
    "18.3": {
     "fundamentacao": "Portaria nº 1.559, de 1º de agosto de 2008.",
@@ -13113,6 +13123,11 @@
     "classificacao": "Obrigatória.",
     "aplicavel_a": "Estatais Dependentes e Independentes. Disponibilidade: Divulga o Código de Conduta e Integridade, dispondo no mínimo, sobre: - Princípios, valores e missão da empresa pública e da sociedade de economia mista, bem como orientações sobre a prevenção de conflito de interesses e vedação de atos de corrupção e fraude; - Instâncias internas responsáveis pela atualização e aplicação do Código de Conduta e Integridade; - Canal de denúncias que possibilite o recebimento de denúncias internas e externas relativas ao descumprimento do Código de Conduta e Integridade e das demais normas internas de ética e obrigacionais; - Mecanismos de proteção que impeçam qualquer espécie de retaliação a pessoa que utilize o canal de denúncias; - Sanções aplicáveis em caso de violação às regras do Código de Conduta e Integridade; Acesso rápido Menu de critérios 279 - Previsão de treinamento periódico, no mínimo anual, sobre Código de Conduta e Integridade, a empregados e administradores, e sobre a política de gestão de riscos, a administradores. 26.6 Divulga a composição do capital social?"
    },
+   "26.6": {
+    "fundamentacao": "Art. 3º c/c art. 6º, I, c/c art. 7º, II, V e VI, c/c art. 8º, caput e § 2º da Lei 12.527/2011 (LAI)",
+    "classificacao": "Recomendada.",
+    "aplicavel_a": "Estatais Dependentes e Independentes."
+   },
    "26.7": {
     "fundamentacao": "Art. 3º c/c art. 6º, I, c/c art. 7º, II, V e VI, c/c art. 8º, caput e § 2º da Lei 12.527/2011 (LAI); Art. 8º, III; Art. 16, parágrafo único e Art. 17 da Lei 13.303/2016.",
     "classificacao": "Obrigatória.",
@@ -13228,11 +13243,19 @@
     "classificacao": "Obrigatória.",
     "aplicavel_a": "Estatais Dependentes e Independentes."
    }
+  },
+  "sem_fundamentacao": {
+   "11.10": [
+    "11.10 Divulga a Lei Orçamentária (LOA) e seus anexos?\n➢  Fundamentação: Art. 48, \"caput\", da LC nº 101/00.\n➢  Classificação: Essencial.\n➢  Aplicável a: Executivo.\n➢  Item de verificação exigido: disponibilidade.\nDisponibilidade:\nÉ necessário que esteja publicada no portal, em seção específica, a\níntegra da LOA do exercício vigente. Não será considerado cumprido o\ncritério se a Lei estiver apenas na área ou menu que contenha todas as\nlegislações, necessitando a procura pelo usuário.\n11.11 Divulga o Orçamento do Consórcio Público onde conste a estimativa da\nreceita e a fixação da despesa para o exercício atual?\n➢  Fundamentação: Art. 48, \"caput\", da LC nº 101/00; Portaria STN nº.\n274/16, art 2, II, Art 6 e art. 14, IV.\n➢  Classificação: Obrigatória.\n➢  Aplicável a: Consórcios Públicos.\n➢  Itens de verificação exigidos: disponibilidade, atualidade, série\nhistórica e gravação de relatórios.\nDisponibilidade:\nExige-se a divulgação do Orçamento do Consórcio Público onde conste\na estimativa da receita e a fixação da despesa para o exercício atual.\nAtualidade:\nConsidera-se que as informações estejam atualizadas quando for\ndivulgado o orçamento referente ao exercício atual.\n\n[p152] Acesso rápido\nMenu de critérios\n152\nSérie Histórica:\nConsidera-se que existe histórico de informações quando os dados\ndisponibilizados referirem-se, pelo menos, a 3 anos que antecedem ao da\npesquisa.\nGravação de Relatórios:\nPossibilidade de gravar as informações em pelo menos um formato\neditável (em extensõe"
+   ],
+   "15.2": [
+    "15.2 Publica a sua Política de Privacidade e Proteção de Dados?\n➢  Fundamentação: Art. 50, inciso I, da LGPD (Lei 13.709/ 2018); Art.\n3º, incisos XVII, da Lei 14.129/2021.\n➢  Classificação: Recomendada.\n➢  Aplicável a: Executivo, Legislativo, Judiciário, Tribunal de Contas,\nMinistério Público, Defensoria, Consórcios e Estatais Dependentes\ne Independentes.\n➢  Item de verificação exigido: disponibilidade.\nDisponibilidade:\nDa mesma forma, em atendimento à LGPD, publica a Política de\nPrivacidade e Proteção de Dados adotada pelo Poder ou órgão.\n\n[p187] Acesso rápido\nMenu de critérios\n187\nFigura 83 – Exemplo de publicação da política de privacidade e de proteção de dados.\nFigura 84 – Exemplo de publicação da política de privacidade e de proteção de dados.\n15.3 Possibilita a demanda e o acesso a serviços públicos por meio digital,\nsem necessidade de solicitação presencial?\n➢  Fundamentação: Arts. 3º, incisos II, III e X, e 14 da Lei 14.129/2021.\ne, para empresas estatais, art. 8º, inciso I do Decreto 7.724/2012\n➢  Classificação: Obrigatória.\n➢  Aplicável a: Executivo, Legislativo, Judiciário, Tribunal de Contas,\nMinistério Público, Defensoria, Consórcios e Estatais Dependentes\ne Independentes.\n➢  Item de verificação exigido: disponibilidade.\n\n[p188] Acesso rápido\nMenu de critérios\n188\nDisponibilidade:\nOs serviços públicos digitais permitem que cidadãos solicitem e\nacessem diversos atendimentos e procedimentos administrativos de forma\nonline, sem a necessidade de comparecimento prese"
+   ]
   }
  },
  {
   "id": "tcmgo_api_imputados",
-  "lida_em": "2026-12-24T09:27:02+00:00",
+  "lida_em": "2026-12-24T09:29:36+00:00",
   "url": "https://acessoainformacao.tcmgo.tc.br/api/imputados_recolhimento_tcm?acao=listar&limit=0,15&txtbusca=GOIANIA",
   "ok": true,
   "http": 200,
