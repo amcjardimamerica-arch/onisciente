@@ -17,6 +17,9 @@
 # item em vez de repetir o pedido.
 #
 # Um item sai daqui quando o dado entra no banco (o requisito vira cumprido) ou quando o órgão o publica.
+# Conferido no banco em 24/12/2026: saiu a Lei Orgânica (o texto compilado da Câmara está na tabela normas); o jeton
+# e as datas de envio ao TCM-GO ficaram só com o que ainda falta (as atas e os balancetes mensais); a data de crédito
+# da folha fica, porque a folha só publica a data da ordem, não a do crédito.
 
 pedidos:
   - id: fonte_ddd_empenho
@@ -61,21 +64,21 @@ pedidos:
     fundamento: "Lei Orgânica do Município de Goiânia, art. 30; Lei 12.527/2011, art. 8º; Lei municipal 9.262/2013, art. 7º"
     orgao: "Secretaria Municipal de Administração de Goiânia"
     requisitos: [86, 117]
-    origem: "A folha publicada traz o valor por servidor, não a data do crédito"
+    origem: "A folha publicada traz o valor por servidor, não a data do crédito; a conferência usa a data da ordem de pagamento da folha, o primeiro dia em que o crédito pode cair"
     cobre: ["Data de crédito da folha"]
 
   - id: jeton
     o_que_falta: >-
-      Os pagamentos de jeton a cada conselheiro de conselho municipal e de órgão colegiado de 2024 a 2026, inclusive
-      da JARI e do CADEP: nome, conselho, sessão (com a ata), data e valor de cada pagamento, e a norma que fixa o
-      valor
+      As atas das sessões da JARI, do CADEP e dos demais conselhos e colegiados que pagam jeton, de 2024 a 2026,
+      com a data de cada sessão e os conselheiros presentes, e a norma que fixa o valor de cada colegiado (o nome,
+      o conselho, o mês e o valor de cada pagamento já vêm da folha de jetons publicada)
     periodo: "2024 a 2026"
     conferencia_impedida: "Jeton pago dentro do valor e do número de reuniões que a lei permite"
     onde_deveria_estar: "Portal da Transparência de Goiânia, pessoal, e página de cada conselho"
     fundamento: "Lei 12.527/2011, art. 8º; Lei municipal 9.262/2013, art. 7º"
     orgao: "Secretaria Municipal de Administração de Goiânia"
     requisitos: [113]
-    origem: "Os pagamentos de jeton por conselheiro não aparecem na folha publicada"
+    origem: "A folha de jetons publicada traz o pagamento por conselheiro, mas não as sessões nem as atas (conferido no banco em 24/12/2026)"
     cobre: ["Folha de jetons"]
 
   - id: tabelas_de_carreira
@@ -133,15 +136,16 @@ pedidos:
 
   - id: tcm_datas_de_envio
     o_que_falta: >-
-      As datas de envio ao TCM-GO das prestações de contas mensais e anuais do Município de Goiânia, de seus fundos
-      e de suas entidades, de 2024, 2025 e 2026, com a data de recebimento registrada pelo Tribunal para cada remessa
+      As datas de envio ao TCM-GO dos balancetes mensais do Município de Goiânia, de seus fundos e de suas entidades,
+      de 2024, 2025 e 2026, com a data de recebimento registrada pelo Tribunal para cada remessa (as datas das contas
+      anuais de 2024 e 2025 já estão no sistema, lidas no TCM-GO em 17/12/2026)
     periodo: "2024 a 2026"
     conferencia_impedida: "Contas entregues no prazo (45 dias, 60, 60 e 75 dias, 60 dias) e prazos da Lei Orgânica"
     onde_deveria_estar: "Portal do TCM-GO, situação das prestações de contas por município"
     fundamento: "Lei 12.527/2011, arts. 8º e 10; LC 101/2000, art. 49"
     orgao: "Tribunal de Contas dos Municípios do Estado de Goiás (TCM-GO)"
     requisitos: [89, 101]
-    origem: "Rascunho do bloco 4 (03/12/2026); o registro das datas está vazio"
+    origem: "Rascunho do bloco 4 (03/12/2026); em 24/12/2026 o registro tem as contas anuais, não os balancetes mensais"
     cobre: ["Datas de entrega das contas de governo e de gestão"]
 
   - id: tcm_situacao_das_contas
@@ -171,13 +175,3 @@ pedidos:
     orgao: "Tribunal de Contas dos Municípios do Estado de Goiás (TCM-GO)"
     requisitos: [154, 227]
     origem: "Lista lida no Chrome em 06/12/2026 (dados/onisciente/capturas/tcm_contas_irregulares_2026-12-06.json)"
-
-  - id: lei_organica
-    o_que_falta: "O texto consolidado e atualizado da Lei Orgânica do Município de Goiânia, com todas as emendas"
-    periodo: "vigente"
-    conferencia_impedida: "Quinquênio (art. 28), servidor que dirige contratada (art. 29), controle interno (art. 104) e prazos das contas"
-    onde_deveria_estar: "Sistema de Legislação de Goiânia (Sileg) e página da Câmara Municipal"
-    fundamento: "Lei 12.527/2011, art. 8º; Lei municipal 9.262/2013, art. 7º"
-    orgao: "Câmara Municipal de Goiânia"
-    requisitos: [87]
-    origem: "O texto da Lei Orgânica não está no banco"

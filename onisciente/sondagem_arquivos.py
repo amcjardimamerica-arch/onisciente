@@ -28,17 +28,20 @@ from .coletores.base import ler
 
 SAIDA = RAIZ / "relatorios" / "onisciente" / "sondagem" / "arquivos.json"
 TETO = 80_000_000
-GOIANIA = re.compile(r"5208707|520870\b|GOI[AÂ]NIA", re.IGNORECASE)
+GOIANIA = re.compile(r"^(5208707|520870|GOI[AÂ]NIA)$", re.IGNORECASE)   # a célula inteira (não "Aparecida de Goiânia")
 
 ALVOS = [
     {"id": "sinisa_residuos_2024",
      "pagina": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/"
                "resultados-sinisa/resultados-sinisa-2025",
-     "links": r"(?i)res[ií]duos.*\.(zip|xlsx|csv)(\?|$)"},
-    {"id": "atricon_criterios_2026",
-     "pagina": "https://radardatransparencia.atricon.org.br/",
-     "links": r"(?i)criterios?_pntp_2026\.(zip|xlsx)|matriz.*2026.*\.(zip|xlsx)"},
-    {"id": "tcmgo_api", "pagina": "https://acessoainformacao.tcmgo.tc.br/", "links": r"(?i)api|automatizad", "texto": True},
+     "links": r"(?i)res[ií]duos.*\.(zip|xlsx|csv)(\?|$)", "membros": r"(?i)indicadores|despesas"},
+    # A matriz de critérios do PNTP 2026 (pntp.atricon.org.br/dados-abertos, lida em 24/12/2026).
+    {"id": "atricon_criterios_2026", "arquivos": ["https://cdn.atricon.org.br/2026/08/criterios_pntp_2026.zip"]},
+    # A API do TCM-GO, com o cabeçalho que a página "Acesso Automatizado aos Dados Abertos (API)" manda usar
+    # (acessoainformacao.tcmgo.tc.br/cidadao/outras_informacoes/acesso_automatizado, lida em 24/12/2026).
+    {"id": "tcmgo_api_imputados", "json": "https://acessoainformacao.tcmgo.tc.br/api/imputados_recolhimento_tcm"
+                                          "?acao=listar&limit=0,15&txtbusca=GOIANIA",
+     "cabecalhos": {"X-NucleoGov-Services": "true"}},
 ]
 
 
@@ -65,11 +68,11 @@ def _tabela(nome: str, dados: bytes) -> dict:
             goiania = []
             for i, linha in enumerate(ws.iter_rows(values_only=True)):
                 celulas = ["" if c is None else str(c) for c in linha]
-                if i < 8:
-                    linhas.append(celulas[:60])
-                if any(GOIANIA.search(c) for c in celulas[:12]):
-                    goiania.append(celulas[:80])
-                if len(goiania) >= 3 or i > 20000:
+                if i < 16:
+                    linhas.append(celulas[:90])
+                if any(GOIANIA.search(c.strip()) for c in celulas[:12]):
+                    goiania.append(celulas[:200])
+                if len(goiania) >= 2 or i > 20000:
                     break
             abas[ws.title] = {"primeiras_linhas": linhas, "goiania": goiania}
         return {"abas": abas}
@@ -89,14 +92,14 @@ def _tabela(nome: str, dados: bytes) -> dict:
     for i, linha in enumerate(leitor):
         if i < 6:
             primeiras.append(linha[:60])
-        if any(GOIANIA.search(c) for c in linha[:12]):
+        if any(GOIANIA.search(c.strip()) for c in linha[:12]):
             goiania.append(linha[:80])
         if len(goiania) >= 3:
             break
     return {"separador": sep, "primeiras_linhas": primeiras, "goiania": goiania}
 
 
-def _arquivo(url: str) -> dict:
+def _arquivo(url: str, membros: str | None = None) -> dict:
     leitura = ler(url, tempo=300, fonte="sondagem_arquivos")
     corpo = leitura.conteudo or b""
     out = {"url": url, "ok": leitura.ok, "http": leitura.http, "erro": leitura.erro or "", "bytes": len(corpo),
@@ -115,6 +118,8 @@ def _arquivo(url: str) -> dict:
         out["membros"] = [{"nome": i.filename, "bytes": i.file_size} for i in z.infolist()][:200]
         tabelas = {}
         for i in z.infolist():
+            if membros and not re.search(membros, i.filename):
+                continue
             if i.filename.lower().endswith((".csv", ".xlsx", ".txt")) and i.file_size < 60_000_000 and len(tabelas) < 12:
                 tabelas[i.filename] = _tabela(i.filename, z.read(i.filename))
         out["tabelas"] = tabelas
@@ -132,21 +137,19 @@ def _texto(html: str) -> str:
 def sondar(alvos: list[dict] | None = None) -> list[dict]:
     saida = []
     for alvo in alvos or ALVOS:
-        pagina = ler(alvo["pagina"], tempo=120, fonte="sondagem_arquivos")
-        html = (pagina.conteudo or b"").decode("utf-8", "replace")
-        item = {"id": alvo["id"], "pagina": alvo["pagina"], "ok": pagina.ok, "http": pagina.http,
-                "erro": pagina.erro or "", "lida_em": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-        links = _links(alvo["pagina"], html, alvo["links"]) if pagina.ok else []
-        item["links"] = links
-        if alvo.get("texto"):
-            item["texto"] = _texto(html)[:6000]
-            item["paginas_ligadas"] = []
-            for url in links[:4]:
-                sub = ler(url, tempo=120, fonte="sondagem_arquivos")
-                item["paginas_ligadas"].append({"url": url, "ok": sub.ok, "http": sub.http,
-                                                "texto": _texto((sub.conteudo or b"").decode("utf-8", "replace"))[:8000]})
+        item = {"id": alvo["id"], "lida_em": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        if alvo.get("json"):
+            r = ler(alvo["json"], tempo=120, fonte="sondagem_arquivos", cabecalhos=alvo.get("cabecalhos"))
+            item.update(url=alvo["json"], ok=r.ok, http=r.http, erro=r.erro or "",
+                        corpo=(r.conteudo or b"")[:20000].decode("utf-8", "replace"))
+        elif alvo.get("arquivos"):
+            item["arquivos"] = [_arquivo(u, alvo.get("membros")) for u in alvo["arquivos"]]
         else:
-            item["arquivos"] = [_arquivo(u) for u in links[:4]]
+            pagina = ler(alvo["pagina"], tempo=120, fonte="sondagem_arquivos")
+            html = (pagina.conteudo or b"").decode("utf-8", "replace")
+            item.update(pagina=alvo["pagina"], ok=pagina.ok, http=pagina.http, erro=pagina.erro or "")
+            item["links"] = _links(alvo["pagina"], html, alvo["links"]) if pagina.ok else []
+            item["arquivos"] = [_arquivo(u, alvo.get("membros")) for u in item["links"][:4]]
         saida.append(item)
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(json.dumps(saida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -155,5 +158,5 @@ def sondar(alvos: list[dict] | None = None) -> list[dict]:
 
 if __name__ == "__main__":
     for r in sondar():
-        print(r["id"], r["http"], len(r.get("links", [])), "link(s)")
+        print(r["id"], r.get("http"), len(r.get("arquivos", [])), "arquivo(s)")
     sys.exit(0)
