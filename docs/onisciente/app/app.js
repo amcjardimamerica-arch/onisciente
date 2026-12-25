@@ -2433,7 +2433,8 @@
   // 03/12/2026: as Desconformidades contam todas as fichas do recorte; Secretarias e Normas não têm contagem
   // própria (o zero com a bolinha verde dava a entender "tudo conforme").
   // 06/12/2026: os Dados sem Publicação têm a contagem própria de pedidos (C.fixas), não a das fichas.
-  var SEM_CONTA = ['leis', 'secretarias', 'sem_publicacao'];
+  // 25/12/2026: as Entidades que receberam também não têm fichas; o alerta de cada uma está na emenda.
+  var SEM_CONTA = ['leis', 'secretarias', 'sem_publicacao', 'entidades'];
   function seta() {
     var bt = document.getElementById('ao-topo'), pedido = false;
     if (!bt) return;
