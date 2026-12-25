@@ -249,16 +249,17 @@ pedidos:
 
   - id: emendas_estaduais_a_definir
     o_que_falta: >-
-      O destino das emendas parlamentares estaduais impositivas de 2026 que o Anexo IV da Lei 24.019/2026 mantém como A
-      DEFINIR (464 linhas, R$ 400.517.246,25 na atualização de 10/12/2026) e que ainda não têm empenho publicado, cerca de
-      R$ 82 milhões: número de cada parte, deputado, beneficiário com CNPJ, município, objeto, valor e situação, em planilha
+      O relatório das indicações das emendas parlamentares estaduais impositivas de 2026 em arquivo aberto, que um programa
+      possa baixar: o sistema do Estado (SISLOG) só o mostra em tela e recusa a leitura automática, e o Anexo IV da Lei
+      24.019/2026 mantém 464 linhas, R$ 400.517.246,25, como A DEFINIR. Falta também a cidade onde cada emenda registrada
+      com local Goiânia é executada, porque 331 delas são de entidade com sede em outro município
     periodo: "2026"
-    conferencia_impedida: "Quanto das emendas dos deputados estaduais vai para Goiânia e para cada entidade"
-    onde_deveria_estar: "Anexo IV da Lei 24.019/2026, no site da Secretaria da Economia, e Portal da Transparência do Estado de Goiás"
-    fundamento: "Constituição, art. 163-A; LC 101/2000, art. 48-A, I; Lei 12.527/2011, art. 8º"
+    conferencia_impedida: "Acompanhamento diário de para onde vão as emendas dos deputados estaduais, e quanto delas é gasto em Goiânia"
+    onde_deveria_estar: "Dados abertos do Estado de Goiás e Portal da Transparência do Estado, emendas parlamentares"
+    fundamento: "Lei 12.527/2011, art. 8º, § 3º, II e III; Constituição, art. 163-A; LC 101/2000, art. 48-A, I"
     orgao: "Secretaria de Estado de Relações Institucionais de Goiás"
-    requisitos: [344, 346]
-    origem: "Quatro atualizações do anexo lidas em 24/12/2026, com o mesmo valor a definir em todas; os empenhos do Estado lidos em 25/12/2026 mostram o destino de R$ 318,6 milhões"
+    requisitos: [344, 346, 347]
+    origem: "Sistema de emendas do Estado lido no navegador em 25/12/2026, relatório de 24/12/2026: 2.963 indicações, 775 com local Goiânia; quatro atualizações do anexo lidas em 24/12/2026"
 
   - id: emendas_de_comissao_por_estado
     o_que_falta: >-

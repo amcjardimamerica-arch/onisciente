@@ -37,6 +37,7 @@ from .emendas_fontes import FUSO, PASTA, Leitura, abrir, chato, gravar, numero
 UNIAO = "https://portaldatransparencia.gov.br/download-de-dados/"
 DOCUMENTOS, APOIO = UNIAO + "emendas-parlamentares-documentos/{ano}", UNIAO + "apoiamento-emendas-parlamentares-documentos/{ano}"
 PRIMEIRO_ANO = 2019                 # as emendas pagas em 2026 a quem é daqui vêm de 2019 para cá
+ESTADO_INTEIRO = 2026        # deste ano em diante, os empenhos de Goiás inteiro (pedido do titular de 25/12/2026); antes, só os de Goiânia
 IBGE = "520870"
 ESTADO = "https://dadosabertos.go.gov.br/"
 EXERCICIO = 2026
@@ -76,8 +77,16 @@ def _zip(b: bytes):
 
 # --- A União ------------------------------------------------------------------------------------------
 
-def documentos_da_uniao(b: bytes) -> tuple[list[dict], dict[str, str]]:
-    """Os empenhos de quem tem sede em Goiânia, e o nome de cada autor pelo código (os quatro dígitos do número)."""
+def _de_goias(l: list, c: dict, estado_inteiro: bool) -> bool:
+    """A linha é de Goiânia; com ``estado_inteiro``, de qualquer município de Goiás (o favorecido ou a aplicação)."""
+    ibge = l[c["Código IBGE do município de aplicação do recurso"]] if "Código IBGE do município de aplicação do recurso" in c else ""
+    if l[c["Município Favorecido"]] == "GOIANIA" or ibge.startswith(IBGE):
+        return True
+    return estado_inteiro and (ibge.startswith("52") or any(l[c[k]].strip() in ("GO", "GOIÁS", "GOIAS") for k in ("UF Favorecido", "UF de aplicação do recurso") if k in c))
+
+
+def documentos_da_uniao(b: bytes, estado_inteiro: bool = False) -> tuple[list[dict], dict[str, str]]:
+    """Os empenhos de quem tem sede em Goiânia (ou em Goiás inteiro), e o nome de cada autor pelo código (os quatro dígitos do número)."""
     cab, linhas = _zip(b)
     c = {n: i for i, n in enumerate(cab)}
     falta = {"Código da Emenda", "Data Documento", "Fase da despesa", "Município Favorecido", "Ação", "Código Documento"} - set(c)
@@ -91,28 +100,28 @@ def documentos_da_uniao(b: bytes) -> tuple[list[dict], dict[str, str]]:
         autores[l[c["Código do Autor da Emenda"]]] = l[c["Nome do Autor da Emenda"]].strip()
         if l[c["Fase da despesa"]] != "Empenho":
             continue
-        if l[c["Município Favorecido"]] != "GOIANIA" and not l[c["Código IBGE do município de aplicação do recurso"]].startswith(IBGE):
+        if not _de_goias(l, c, estado_inteiro):
             continue
         if chato(l[c["Tipo Favorecido"]]).startswith("PESSOA FISICA"):
             continue
         acao, plano = l[c["Ação"]].strip(), l[c["Plano Orçamentário"]].strip()
         out.append({"emenda": l[c["Código da Emenda"]], "empenho": l[c["Código Documento"]][-12:], "documento": l[c["Código Documento"]],
                     "data": _dia(l[c["Data Documento"]]), "valor": numero(l[c["Valor Empenhado"]]), "cnpj": _digitos(l[c["Código favorecido"]]),
-                    "nome": l[c["Favorecido"]].strip(), "orgao": l[c["Órgão Superior"]].strip(), "acao": acao,
+                    "nome": l[c["Favorecido"]].strip(), "municipio": l[c["Município Favorecido"]].strip(), "orgao": l[c["Órgão Superior"]].strip(), "acao": acao,
                     "plano": "" if chato(plano) == chato(acao) or "DESPESAS DIVERSAS" in chato(plano) else plano})
     if n < 1000:
         raise Leitura(f"arquivo de documentos da União curto demais: {n} linhas")
     return sorted(out, key=lambda x: (x["emenda"], x["data"], x["documento"])), autores
 
 
-def apoio_da_uniao(b: bytes) -> list[dict]:
+def apoio_da_uniao(b: bytes, estado_inteiro: bool = False) -> list[dict]:
     """Quem apoiou cada empenho de emenda de comissão ou de relator pago a quem tem sede em Goiânia, sem os apoios retirados."""
     cab, linhas = _zip(b)
     c = {n: i for i, n in enumerate(cab)}
     if {"Apoiador", "Empenho", "Código da Emenda", "Data Retirada do Apoio"} - set(c):
         raise Leitura("o arquivo de apoiamento da União mudou de colunas")
     out = [{"emenda": l[c["Código da Emenda"]], "documento": l[c["Empenho"]], "apoiador": l[c["Apoiador"]].strip(), "data": _dia(l[c["Data do Apoio"]])}
-           for l in linhas if len(l) >= len(cab) and l[c["Município Favorecido"]] == "GOIANIA" and not l[c["Data Retirada do Apoio"]].strip()]
+           for l in linhas if len(l) >= len(cab) and _de_goias(l, c, estado_inteiro) and not l[c["Data Retirada do Apoio"]].strip()]
     return sorted({json.dumps(x, sort_keys=True): x for x in out}.values(), key=lambda x: (x["emenda"], x["documento"], x["apoiador"]))
 
 
@@ -129,12 +138,12 @@ def ler_uniao(antes: dict, ler=abrir) -> dict:
         if ano < agora.year and a in d["provas"]:
             continue
         b = ler(DOCUMENTOS.format(ano=ano))
-        docs, autores = documentos_da_uniao(b)
+        docs, autores = documentos_da_uniao(b, ano >= ESTADO_INTEIRO)
         empenhos[a] = [{"ano": ano} | x for x in docs]
         d["autores"] |= {k: v for k, v in autores.items() if ano == agora.year or k not in d["autores"]}
         d["provas"][a] = {"url": DOCUMENTOS.format(ano=ano), "sha256": hashlib.sha256(b).hexdigest(), "lida_em": d["lida_em"], "empenhos": len(docs)}
         if ano >= 2020:             # o apoiamento começa em 2020
-            apoio[a] = [{"ano": ano} | x for x in apoio_da_uniao(ler(APOIO.format(ano=ano)))]
+            apoio[a] = [{"ano": ano} | x for x in apoio_da_uniao(ler(APOIO.format(ano=ano)), ano >= ESTADO_INTEIRO)]
     d["empenhos"] = [x for a in sorted(empenhos) for x in empenhos[a]]
     d["apoio"] = [x for a in sorted(apoio) for x in apoio[a]]
     return d

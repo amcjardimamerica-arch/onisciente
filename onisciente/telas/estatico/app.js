@@ -1449,12 +1449,12 @@
         e.ob, (e.ic || []).join(' '), (e.oe || []).map(function (x) { return x[0] + ' ' + x[3] + ' ' + x[4] + ' ' + x[5]; }).join(' '),
         (e.fv || []).map(function (x) { return x[1] + ' ' + x[2]; }).join(' ')].join(' '));
     });
-    var doAno = EM.filter(function (e) { return e.a === D.ano; }), daCidade = doAno.filter(function (e) { return e.g !== 's'; }), daSede = doAno.filter(function (e) { return e.g === 's'; });
+    var doAno = EM.filter(function (e) { return e.a === D.ano; }), daCidade = doAno;
     // O pago de uma emenda: na federal, o que a União repassou; na estadual, o maior entre o que o Estado e o Município pagaram, que é o mesmo dinheiro.
     function pagoDe(e) { return e.e === 'f' && e.re !== undefined ? e.re : Math.max(e.pg || 0, e.op || 0); }
     // Os objetos de uma emenda, cada um com a fonte, sem repetir o mesmo texto: [rótulo, texto].
     function objetos(e) {
-      var o = [], ja = {}, rot = e.e === 'm' ? 'Objeto na lei' : e.o === K.empenho_estadual ? 'Objeto no empenho' : e.o === K.despesa ? 'Objeto no empenho' : e.o === K.anexo_estadual ? 'Objeto na lei' : 'Objeto';
+      var o = [], ja = {}, rot = e.e === 'm' ? 'Objeto na lei' : e.o === K.empenho_estadual ? 'Objeto no empenho' : e.o === K.despesa ? 'Objeto no empenho' : e.o === K.anexo_estadual ? 'Objeto na lei' : e.o === K.sislog ? 'Objeto na indicação' : 'Objeto';
       function poe(r, t) { var k = chato(t).replace(/[^a-z0-9]+/g, ' ').trim(); if (k && !ja[k]) { ja[k] = 1; o.push([r, t]); } }
       poe(rot, e.fi); poe('Objeto no painel', e.ob);
       if (e.e !== 'f') (e.oe || []).forEach(function (x) { poe('Objeto no empenho', x[5]); });
@@ -1486,24 +1486,35 @@
       var p = tot ? k / tot : 0;
       return '<li title="' + esc(dica) + '"><span>' + esc(rot) + '</span><i class="tr"><b style="width:' + (100 * p).toFixed(1) + '%"></b></i><span class="mono">' + L.int(k) + '</span></li>';
     }
-    // As federais ficam em dois cartões que não se somam: a destinada a Goiânia e a que só foi paga a quem tem sede aqui.
-    var GRUPO = { m: ['municipal', 'Municipal', 'municipais'], e: ['estadual', 'Estadual', 'estaduais'], fd: ['federal_destino', 'Federal destinada a Goiânia', 'destinadas'], fs: ['federal_sede', 'Federal paga a quem tem sede aqui', 'pagas a quem tem sede aqui'] };
+    // Estaduais do estado inteiro e federais só de Goiás (pedido do titular de 25/12/2026); as municipais são de Goiânia.
+    var GRUPO = { m: ['municipal', 'Municipal de Goiânia', 'municipais'], e: ['estadual', 'Estadual, todos os municípios', 'estaduais'], fd: ['federal', 'Federal para Goiás', 'federais'] };
+    // O Estado registra com local Goiânia também o que vai a órgão dele e a entidade de outra cidade: a soma aparece aberta (25/12/2026).
+    var SEDE = { eg: ['goiania', 'Estadual, entidade com sede em Goiânia'], eo: ['orgao', 'Estadual, órgão do Estado'], ef: ['fora', 'Estadual, entidade de outra cidade'], ed: ['demais', 'Estadual, registrada em outros municípios'] };
+    function sedesDaEstadual(sd) {
+      if (!sd) return '';
+      function li(q) {
+        var y = sd[SEDE[q][0]];
+        return !y ? '' : '<li><button type="button" class="em-lk" data-em-esf="' + q + '">' + esc(SEDE[q][1].replace('Estadual, ', '')) + '</button><b class="mono">' + mi(y.valor) + '</b><small>' + L.int(y.n) + ' emendas, ' + mi(y.pago) + ' pagos</small></li>';
+      }
+      return '<ul class="em-sd">' + li('ed') + '</ul><p class="em-sd-t">Registradas em Goiânia, por quem recebe</p><ul class="em-sd">' + ['eg', 'eo', 'ef'].map(li).join('') + '</ul>';
+    }
     function cartao(k) {
-      var s = k.charAt(0), sede = k === 'fs', x = R[GRUPO[k][0]] || {}, fv = s === 'm' ? K.painel_municipal : s === 'e' ? K.anexo_estadual : K.portal_uniao;
+      var s = k.charAt(0), x = R[GRUPO[k][0]] || {}, fv = s === 'm' ? K.painel_municipal : s === 'e' ? K.sislog : K.portal_uniao;
       var h = '<article class="em-esf ' + ESF[s][1] + '"><h3>' + GRUPO[k][1] + '</h3><p class="em-n"><b>' + L.int(x.n || 0) + '</b> emendas de ' + D.ano + '</p>' +
-        '<dl>' + (sede ? '' : '<div><dt>Valor</dt><dd>' + num({ v: x.valor, f: fv }) + '</dd></div><div><dt>Empenhado pelo Município</dt><dd>' + num({ v: x.empenhado, f: DESP }) + '</dd></div>') + (s === 'e' ? '<div><dt>Pago pelo Estado</dt><dd>' + num({ v: x.pago_pelo_estado, f: K.empenho_estadual }) + '</dd></div>' : '') +
-        '<div><dt>' + (s === 'f' ? 'Recebido, pelo Portal da União' : 'Pago pelo Município') + '</dt><dd>' + (s === 'f' ? num({ v: x.recebido, f: K.portal_uniao }) : num({ v: x.pago, f: DESP })) + '</dd></div></dl>' +
+        '<dl>' + '<div><dt>' + (s === 'f' ? 'Empenhado pela União' : 'Valor') + '</dt><dd>' + num({ v: x.valor, f: fv }) + '</dd></div>' + (s === 'm' ? '<div><dt>Empenhado pelo Município</dt><dd>' + num({ v: x.empenhado, f: DESP }) + '</dd></div>' : '') + (s === 'e' ? '<div><dt>Pago pelo Estado</dt><dd>' + num({ v: x.pago_pelo_estado, f: K.empenho_estadual }) + '</dd></div>' : '') +
+        (s === 'e' ? '' : '<div><dt>' + (s === 'f' ? 'Recebido, pelo Portal da União' : 'Pago pelo Município') + '</dt><dd>' + (s === 'f' ? num({ v: x.recebido, f: K.portal_uniao }) : num({ v: x.pago, f: DESP })) + '</dd></div>') + '</dl>' +
         '<ul class="em-cob">' + medida('com parlamentar', x.com_parlamentar || 0, x.n, 'A fonte diz quem enviou') + medida('com data do empenho', x.com_data || 0, x.n, 'Há a data de um empenho do Município, do Estado ou da União') +
         medida('com objeto', x.com_objeto || 0, x.n, 'O objeto está na lei, no painel, na parceria ou no empenho') + medida('com entidade', x.com_entidade || 0, x.n, 'A fonte diz quem recebe') + medida('com CNPJ', x.com_cnpj || 0, x.n, 'O CNPJ de quem recebe é conhecido') +
-        (sede ? '' : medida('com empenho municipal', x.com_empenho || 0, x.n, 'Há empenho do Município que cita a emenda')) + medida('com cadastro', x.com_cadastro || 0, x.n, 'Cadastro da Receita lido') +
+        (s === 'm' ? medida('com empenho municipal', x.com_empenho || 0, x.n, 'Há empenho do Município que cita a emenda') : '') + medida('com cadastro', x.com_cadastro || 0, x.n, 'Cadastro da Receita lido') +
         medida('com contato', x.com_contato || 0, x.n, 'Telefone, e-mail ou endereço no cadastro da Receita') + '</ul>' +
-        (sede ? '<p class="nota">Não conte como dinheiro da cidade: a fonte não diz que o destino é Goiânia. Muitas são de parlamentares de outros estados, e a empresa daqui pode ter vendido para lá.</p>' : x.sem_valor ? '<p class="nota">' + L.int(x.sem_valor) + ' sem valor publicado, fora da soma.</p>' : '') +
+        (x.sem_valor ? '<p class="nota">' + L.int(x.sem_valor) + ' sem valor publicado, fora da soma.</p>' : '') +
         (x.substituidas ? '<p class="nota">' + L.int(x.substituidas) + ' saíram do painel e estão fora da soma: o valor já está em outra emenda.</p>' : '') +
+        (s === 'e' ? sedesDaEstadual(x.sedes) : '') +
         '<button type="button" class="bt" data-em-esf="' + k + '">Ver as ' + GRUPO[k][2] + '</button></article>';
       return h;
     }
-    var h = painel('resumo', 'As emendas de ' + D.ano + ' em uma tela', 'Entram as emendas do orçamento de Goiânia, as estaduais que a lei ou o empenho do Estado põem em Goiânia e as federais destinadas a Goiânia. As federais pagas a quem só tem sede aqui ficam à parte e não entram na soma da cidade. Painel da Prefeitura de ' + esc((D.atualizado || {}).painel || '') + '.',
-      '<div class="em-esfs">' + ['m', 'e', 'fd', 'fs'].map(cartao).join('') + '</div>' +
+    var h = painel('resumo', 'As emendas de ' + D.ano + ' em uma tela', 'Entram as emendas dos vereadores de Goiânia, as dos deputados estaduais para todos os municípios de Goiás e as federais que vão para Goiás. São três recortes diferentes: não some um com o outro. Painel da Prefeitura de ' + esc((D.atualizado || {}).painel || '') + '.',
+      '<div class="em-esfs">' + ['m', 'e', 'fd'].map(cartao).join('') + '</div>' +
       (D.antes && D.antes.n ? '<p class="nota" style="margin-top:10px">Mais ' + L.int(D.antes.n) + ' emendas de anos anteriores, ou sem o ano escrito, tiveram empenho ou recebimento em ' + D.ano + ': <button type="button" class="em-lk" data-em-ano="antes">ver essas</button>.</p>' : ''),
       { eyebrow: 'Emendas parlamentares' });
 
@@ -1521,7 +1532,7 @@
         '<div class="rola"><table class="t cartoes"><thead><tr><th>Atualização</th><th class="num">Goiânia</th><th class="num">Outras cidades</th><th class="num">A definir</th></tr></thead><tbody>' + S.v.slice().reverse().map(function (x) {
           return '<tr><td data-r="Atualização"><b>' + dt(x.d) + '</b><br><span class="nota">' + esc(x.t) + ', ' + fora(x.u, x.n) + '. ' + L.int(x.ng) + ' emendas para Goiânia.</span></td>' + cel('Goiânia', x.gy) + cel('Outras cidades', x.ou) + cel('A definir', x.ad) + '</tr>';
         }).join('') + '</tbody></table></div>' +
-        (S.de ? '<p class="sub">Dos ' + mi(S.de.total) + ' a definir, os empenhos e pagamentos do Estado já mostram o destino de <b>' + mi(S.de.com_destino) + '</b>: ' + mi(S.de.goiania.v) + ' em Goiânia (' + L.int(S.de.goiania.n) + ' partes, que estão nesta aba), ' + mi(S.de.outras.v) + ' em outras cidades e ' + mi(S.de.sem_cidade.v) + ' sem a cidade escrita. Faltam ' + mi(S.de.total - S.de.com_destino) + '. ' + origem(K.empenho_estadual, 'ver a fonte') + '</p>' : '') +
+        (S.de && S.de.inteiro ? '<p class="sub">Dos ' + mi(S.de.total) + ' a definir, o sistema de emendas do Estado já traz beneficiário e local de <b>' + mi(S.de.com_destino) + '</b>: ' + mi(S.de.goiania.v) + ' registrados em Goiânia e ' + mi(S.de.outras.v) + ' em outras cidades, tudo nesta aba. Faltam ' + mi(S.de.falta) + '. Leitura de ' + dt(S.de.lida_em) + ', feita uma vez. ' + origem(K.sislog, 'ver a fonte') + '</p>' : '') +
         (S.m.length ? '<details class="em-goias"><summary>As ' + L.int(S.m.length) + ' mudanças para Goiânia desde ' + dt(S.desde) + '</summary><p class="sub">Trocar a entidade ou a cidade é permitido dentro do prazo do Estado. A lista não publica o motivo.</p><div class="rola"><table class="t cartoes" id="em-t-mud"><thead><tr><th>Emenda</th><th>O que houve</th><th>Antes</th><th>Agora</th><th class="num">Valor</th></tr></thead><tbody>' + S.m.map(function (x) {
           return '<tr><td data-r="Emenda"><b>' + esc(x[0]) + '</b><br><span class="nota">' + esc(x[1]) + '</span></td><td data-r="O que houve">' + selo(TIPO[x[3]][0], TIPO[x[3]][1]) + '</td><td data-r="Antes">' + lugar(x[4], x[5]) + '</td><td data-r="Agora">' + lugar(x[6], x[7]) + '</td><td class="num" data-r="Valor">' + L.brl(x[2]) + '</td></tr>';
         }).join('') + '</tbody></table></div></details>' : '');
@@ -1552,13 +1563,16 @@
     function opcoes(o) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a] || a.localeCompare(b); }); }
     var autores = {}, orgs = {};
     EM.forEach(function (e) { if (e.au) autores[e.au] = (autores[e.au] || 0) + 1; e._o.forEach(function (x) { orgs[x] = (orgs[x] || 0) + 1; }); });
+    // O município: nas estaduais, onde o Estado registra; nas federais, os que receberam; as dos vereadores são de Goiânia.
+    var muns = {}; EM.forEach(function (e) { e._c = e.e === 'm' ? ['Goiânia'] : e.ci || []; if (e.a === D.ano) e._c.forEach(function (c) { muns[c] = (muns[c] || 0) + 1; }); });
     function sel(id, rot, todos, lista, texto) {
       return '<label for="' + id + '" class="em-f"><span>' + rot + '</span><select id="' + id + '"><option value="">' + todos + '</option>' +
         lista.map(function (x) { return '<option value="' + esc(x) + '">' + esc(texto ? texto(x) : x) + '</option>'; }).join('') + '</select></label>';
     }
     h += painel('lista', 'Cada emenda e o caminho do dinheiro', 'Cada linha traz quem enviou, a data do empenho e o objeto. Toque nela para ver os empenhos, quem recebeu, o contato e o que falta publicar.',
       '<div class="filtros em-filtros"><label for="em-busca" class="em-f em-larga"><span>Buscar</span><input type="search" id="em-busca" placeholder="Entidade, CNPJ, parlamentar, empenho, finalidade ou número"></label>' +
-      sel('em-esf', 'Esfera', 'Todas', ['m', 'e', 'fd', 'fs'], function (x) { return GRUPO[x][1]; }) +
+      sel('em-esf', 'Esfera', 'Todas', ['m', 'e', 'ed', 'eg', 'eo', 'ef', 'fd'], function (x) { return SEDE[x] ? SEDE[x][1] : GRUPO[x][1]; }) +
+      sel('em-mun', 'Município', 'Todos', Object.keys(muns).sort(function (a, b) { return a.localeCompare(b); }), function (x) { return x + ' (' + muns[x] + ')'; }) +
       sel('em-autor', 'Parlamentar', 'Todos', Object.keys(autores).sort(function (a, b) { return a.localeCompare(b); }), function (x) { return x + ' (' + autores[x] + ')'; }) +
       sel('em-est', 'Onde o dinheiro está', 'Todos', ['pago', 'empenhado', 'sem_empenho', 'nao_acatada'], function (x) { return EST[x][1]; }) +
       sel('em-org', 'Secretaria que empenhou', 'Todas', opcoes(orgs), function (x) { return x + ' (' + orgs[x] + ')'; }) +
@@ -1573,7 +1587,7 @@
       var graves = (e.al || []).filter(function (a) { return AL[a] && AL[a].g !== 'sem_dado'; });
       var v = e.v !== undefined ? e.v : e.re !== undefined ? e.re : e.ep;
       return '<details class="em" id="' + esc(e.i) + '" data-em="' + e._i + '"><summary><span class="em-e ' + ESF[e.e][1] + '">' + ESF[e.e][0] + '</span>' +
-        '<span class="em-t"><b>' + (e.en || nomeEnt(e.c) ? esc(e.en || nomeEnt(e.c)) : 'Entidade não informada') + '</b>' + (e.cc === 'credor' && e.en && !parecido(e.en, nomeEnt(e.c)) ? '<small>pago ou empenhado a ' + esc(nomeEnt(e.c)) + '</small>' : '') + '<small>' + esc([e.n ? 'nº ' + e.n : 'sem número', e.a && e.a !== D.ano ? 'de ' + e.a : '', e.e === 'f' && e.rc !== 'Destinada a Goiânia' ? e.rc.toLowerCase().replace('goiânia', 'Goiânia') : ''].filter(Boolean).join(' · ')) + '</small>' +
+        '<span class="em-t"><b>' + (e.en || nomeEnt(e.c) ? esc(e.en || nomeEnt(e.c)) : 'Entidade não informada') + '</b>' + (e.cc === 'credor' && e.en && !parecido(e.en, nomeEnt(e.c)) ? '<small>pago ou empenhado a ' + esc(nomeEnt(e.c)) + '</small>' : '') + '<small>' + esc([e.n ? 'nº ' + e.n : 'sem número', e.a && e.a !== D.ano ? 'de ' + e.a : '', e.lu !== 'f' && (e.ci || []).length ? (e.ci.length > 2 ? e.ci.length + ' municípios' : e.ci.join(' e ')) : '', e.e === 'f' && /comissão/.test(e.rc) ? 'só a parte de Goiás' : e.lu === 'f' ? 'sede em ' + e.rc.split('sede em ').pop() : e.lu === 'o' ? 'órgão do Estado' : ''].filter(Boolean).join(' · ')) + '</small>' +
         '<span class="em-3"><span><i>Enviou</i><span>' + quemEnviou(e, 3) + '</span></span><span><i>Empenho</i><span>' + textoDias(e, 3) + '</span></span>' +
         (objetos(e).slice(0, 3).map(function (x) { return '<span><i>' + esc(x[0]) + '</i><span class="em-fi">' + esc(x[1]) + '</span></span>'; }).join('') || '<span><i>Objeto</i><span>' + nd('nenhuma fonte lida publica') + '</span></span>') + '</span></span>' +
         '<span class="em-v"><b class="mono">' + (v === undefined ? '<span class="nd">sem valor</span>' : L.brl(v)) + '</b>' + selo(EST[e._s][0], EST[e._s][1]) +
@@ -1616,7 +1630,7 @@
           (x[6] ? '<br><span class="nota">Pago pelo Estado: ' + num({ v: x[6], f: F }, 'brl') + (x[7] ? ', ' + (x[7] === x[8] ? 'em ' + dt(x[7]) : 'de ' + dt(x[7]) + ' a ' + dt(x[8])) : '') + '</span>' : '') +
           (x[11] ? '<details><summary class="nota">o que o empenho escreve</summary><p>' + esc(x[11]) + '</p></details>' : '') + '</li>';
       }
-      return '<p class="em-pp">' + (e.e === 'f' ? 'Pela União, a quem tem sede em Goiânia' : 'Pelo Estado') + '</p><ul class="em-emp">' + oe.slice(0, 5).map(li).join('') + '</ul>' +
+      return '<p class="em-pp">' + (e.e === 'f' ? 'Pela União, em Goiás' : 'Pelo Estado') + '</p><ul class="em-emp">' + oe.slice(0, 5).map(li).join('') + '</ul>' +
         (oe.length > 5 ? '<details><summary>Mais ' + (oe.length - 5) + ' empenhos</summary><ul class="em-emp">' + oe.slice(5).map(li).join('') + '</ul></details>' : '') + '<p class="nota">' + origem(F, 'ver a fonte') + '</p>';
     }
     function detalhe(e) {
@@ -1678,7 +1692,7 @@
     function maior(a, b) { return Math.max(b.v, b.pg) - Math.max(a.v, a.pg); }
     function esfs(x) { return Object.keys(x.e).map(function (s) { return '<span class="em-e ' + ESF[s][1] + '">' + ESF[s][0] + '</span>'; }).join(' '); }
     var porAutor = soma(daCidade, function (e) { return [[e.au, e.su ? 0 : e.v, pagoDe(e)]]; }).sort(function (a, b) { return b.v - a.v; });
-    var porEnt = soma(daCidade, function (e) { return e.qr || []; }).sort(maior), porSede = soma(daSede, function (e) { return e.qr || []; }).sort(maior);
+    var porEnt = soma(daCidade, function (e) { return e.qr || []; }).sort(maior);
     function tabela(id, rot, lista, cel) {
       return '<div class="rola"><table class="t cartoes" id="' + id + '"><thead><tr><th>' + rot + '</th><th class="num">Emendas</th><th class="num">Valor</th><th class="num">Pago ou recebido</th></tr></thead><tbody>' + lista.map(function (x, i) {
         return '<tr' + (i >= 15 ? ' hidden' : '') + '><td data-r="' + rot + '">' + cel(x) + '</td><td class="num" data-r="Emendas">' + L.int(x.n) + '</td><td class="num" data-r="Valor">' + L.brl(x.v) + '</td><td class="num" data-r="Pago ou recebido">' + L.brl(x.pg) + '</td></tr>';
@@ -1690,9 +1704,14 @@
           (c.te && !c.ind ? ' <span class="nota">' + esc(c.te.split('/').map(function (t) { return fone(t.trim()); }).join(' ou ')) + '</span>' : '') + (c.em ? ' <span class="nota">' + esc(c.em) + '</span>' : '') +
           (c.s && c.s !== 'ATIVA' ? ' ' + selo('critica', c.s.toLowerCase()) : '') + ((c.im || []).some(function (i) { return i[6] && (!i[2] || i[2] >= D.ano + '-01-01'); }) ? ' ' + selo('alerta', 'sanção registrada') : '');
     }
-    h += painel('entidades', 'Quem recebeu', 'Cada entidade ou fornecedor com a parte dela nas emendas da cidade; o que um fundo recebeu e repassou aparece nos dois. O nome filtra a lista de cima.',
-      tabela('em-t-ent', 'Entidade', porEnt, celEnt) + (porSede.length ? '<details class="em-sede"><summary>À parte: ' + L.int(porSede.length) + ' com sede em Goiânia pagas por emendas federais sem destino a Goiânia</summary>' + tabela('em-t-sede', 'Entidade', porSede, celEnt) + '</details>' : ''));
-    h += painel('autores', 'Quem indicou', 'Os parlamentares das emendas da cidade. O nome filtra a lista de cima.',
+    // Quanto vai para cada município: a federal com a parte de quem recebeu ali, nunca a emenda inteira (25/12/2026).
+    if ((D.municipios || []).length) h += painel('municipios', 'Quanto vai para cada município', 'Os ' + L.int(D.municipios.length) + ' municípios com emenda estadual ou federal em ' + D.ano + '. A estadual conta onde o Estado a registra; a federal, na cidade de quem recebeu. As dos vereadores ficam fora, porque são só de Goiânia. O nome filtra a lista de cima.',
+      '<div class="rola"><table class="t cartoes" id="em-t-mun"><thead><tr><th>Município</th><th class="num">Estaduais</th><th class="num">Valor das estaduais</th><th class="num">Pago pelo Estado</th><th class="num">Recebido de federais</th></tr></thead><tbody>' + D.municipios.map(function (x, i) {
+        return '<tr' + (i >= 15 ? ' hidden' : '') + '><td data-r="Município"><button type="button" class="em-lk" data-em-mun="' + esc(x[0]) + '"><b>' + esc(x[0]) + '</b></button></td><td class="num" data-r="Estaduais">' + L.int(x[1]) + '</td><td class="num" data-r="Valor das estaduais">' + L.brl(x[2]) + '</td><td class="num" data-r="Pago pelo Estado">' + L.brl(x[3]) + '</td><td class="num" data-r="Recebido de federais">' + L.brl(x[5]) + '</td></tr>';
+      }).join('') + '</tbody></table></div>' + (D.municipios.length > 15 ? '<p class="em-pe"><button type="button" class="bt" data-em-tudo="em-t-mun">Mostrar os ' + D.municipios.length + ' municípios</button></p>' : ''));
+    h += painel('entidades', 'Quem recebeu', 'Cada entidade, prefeitura ou fornecedor com a parte dela nas emendas do ano; o que um fundo recebeu e repassou aparece nos dois. O nome filtra a lista de cima.',
+      tabela('em-t-ent', 'Entidade', porEnt, celEnt));
+    h += painel('autores', 'Quem indicou', 'Vereadores, deputados estaduais, deputados federais, senadores, bancadas e comissões. O nome filtra a lista de cima.',
       tabela('em-t-aut', 'Parlamentar', porAutor, function (x) { return '<button type="button" class="em-lk" data-em-aut="' + esc(x.k) + '"><b>' + esc(x.k) + '</b></button> ' + esfs(x); }));
 
     // 5. Os alertas e o que falta.
@@ -1710,28 +1729,29 @@
       var $ = function (id) { return document.getElementById(id); }, lim = PASSO, atual = [];
       function valor(id) { return $(id) ? $(id).value : ''; }
       function filtrar() {
-        var t = chato(valor('em-busca')).split(/\s+/).filter(Boolean), s = valor('em-esf'), a = valor('em-autor'), es = valor('em-est'), o = valor('em-org'), al = valor('em-al'), an = valor('em-ano');
+        var t = chato(valor('em-busca')).split(/\s+/).filter(Boolean), s = valor('em-esf'), a = valor('em-autor'), es = valor('em-est'), o = valor('em-org'), al = valor('em-al'), an = valor('em-ano'), mu = valor('em-mun');
         atual = EM.filter(function (e) {
-          return (an === 'todos' || (an === 'antes' ? e.a !== D.ano : e.a === D.ano)) && (!s || (s === 'fd' ? e.e === 'f' && e.g !== 's' : s === 'fs' ? e.g === 's' : e.e === s)) && (!a || e.au === a) && (!es || e._s === es) && (!o || e._o.indexOf(o) >= 0) && (!al || (e.al || []).indexOf(al) >= 0) &&
+          return (an === 'todos' || (an === 'antes' ? e.a !== D.ano : e.a === D.ano)) && (!s || (s === 'fd' ? e.e === 'f' : SEDE[s] ? e.e === 'e' && e.lu === SEDE[s][0].charAt(0) : e.e === s)) && (!a || e.au === a) && (!mu || e._c.indexOf(mu) >= 0) && (!es || e._s === es) && (!o || e._o.indexOf(o) >= 0) && (!al || (e.al || []).indexOf(al) >= 0) &&
             t.every(function (x) { return e._b.indexOf(x) >= 0; });
         });
         lim = PASSO; desenha();
       }
       function desenha() {
-        var v = 0, p = 0, q = 0, k = 0; atual.forEach(function (e) { v += e.su ? 0 : e.v || 0; if (e.g === 's') { k++; q += pagoDe(e); } else p += pagoDe(e); });
-        $('em-cont').innerHTML = '<b>' + L.int(atual.length) + '</b> emenda(s)' + (k < atual.length ? ', ' + L.brl(v) + ' de valor e ' + L.brl(p) + ' pago ou recebido' : '') + (k ? (k < atual.length ? '; à parte, ' : ', ') + L.brl(q) + ' de ' + L.int(k) + ' federais pagas a quem só tem sede aqui' : '') + '.';
+        var v = 0, p = 0; atual.forEach(function (e) { v += e.su ? 0 : e.v || 0; p += pagoDe(e); });
+        $('em-cont').innerHTML = '<b>' + L.int(atual.length) + '</b> emenda(s)' + ', ' + L.brl(v) + ' de valor e ' + L.brl(p) + ' pago ou recebido.' + (valor('em-mun') && atual.some(function (e) { return e.e === 'f' && (e.ci || []).length > 1; }) ? ' <span class="nota">A federal que vai a várias cidades conta inteira aqui; a parte desta cidade está no quadro por município.</span>' : '');
         $('em-res').innerHTML = atual.length ? atual.slice(0, lim).map(linhaDaLista).join('') : vazio('Nenhuma emenda com esses filtros', 'Tire um filtro ou busque por outro nome.', false);
         $('em-mais').hidden = atual.length <= lim;
       }
       function abrir(d) { if (d && d.open) { var c = d.querySelector('.em-d'); if (c && !c.innerHTML) c.innerHTML = detalhe(EM[+d.dataset.em]); } }
       $('em-res').addEventListener('toggle', function (ev) { if (ev.target.dataset && ev.target.dataset.em !== undefined) abrir(ev.target); }, true);
-      ['em-esf', 'em-autor', 'em-est', 'em-org', 'em-al', 'em-ano'].forEach(function (id) { $(id).onchange = filtrar; });
+      ['em-esf', 'em-mun', 'em-autor', 'em-est', 'em-org', 'em-al', 'em-ano'].forEach(function (id) { $(id).onchange = filtrar; });
       var espera; $('em-busca').oninput = function () { clearTimeout(espera); espera = setTimeout(filtrar, 160); };
       $('em-mais').onclick = function () { lim += PASSO; desenha(); };
-      function limpar() { ['em-busca', 'em-esf', 'em-autor', 'em-est', 'em-org', 'em-al', 'em-ano'].forEach(function (id) { $(id).value = ''; }); }
+      function limpar() { ['em-busca', 'em-esf', 'em-mun', 'em-autor', 'em-est', 'em-org', 'em-al', 'em-ano'].forEach(function (id) { $(id).value = ''; }); }
       $('em-limpa').onclick = function () { limpar(); filtrar(); };
       function ir(id, v) { limpar(); $(id).value = v; filtrar(); $('lista').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       document.querySelectorAll('[data-em-esf]').forEach(function (b) { b.onclick = function () { ir('em-esf', b.dataset.emEsf); }; });
+      document.querySelectorAll('[data-em-mun]').forEach(function (b) { b.onclick = function () { ir('em-mun', b.dataset.emMun); }; });
       document.querySelectorAll('[data-em-busca]').forEach(function (b) { b.onclick = function () { ir('em-busca', b.dataset.emBusca); }; });
       document.querySelectorAll('[data-em-aut]').forEach(function (b) { b.onclick = function () { ir('em-autor', b.dataset.emAut); }; });
       document.querySelectorAll('[data-em-alerta]').forEach(function (b) { b.onclick = function () { ir('em-al', b.dataset.emAlerta); }; });
@@ -1740,10 +1760,10 @@
       $('em-csv').onclick = function () {
         function q(x) { return '"' + String(x === undefined || x === null ? '' : x).replace(/"/g, '""') + '"'; }
         function r(x) { return x === undefined || x === null ? '' : String(x).replace('.', ','); }
-        var cab = ['Esfera', 'Ano', 'Número', 'Parlamentar', 'Entidade', 'CNPJ', 'Telefone', 'E-mail', 'Endereço', 'Responsáveis', 'Apoiada por', 'Datas de empenho', 'Por que falta a data', 'Objeto na lei ou na fonte', 'Objeto no painel', 'Objeto no empenho', 'Situação', 'Processo', 'Valor', 'Empenhado pelo Município', 'Liquidado', 'Pago pelo Município', 'Pago pelo Estado', 'Recebido (União)', 'Empenhos', 'Alertas', 'Hash da linha na fonte'];
+        var cab = ['Esfera', 'Ano', 'Número', 'Municípios', 'Parlamentar', 'Entidade', 'CNPJ', 'Telefone', 'E-mail', 'Endereço', 'Responsáveis', 'Apoiada por', 'Datas de empenho', 'Por que falta a data', 'Objeto na lei ou na fonte', 'Objeto no painel', 'Objeto no empenho', 'Situação', 'Processo', 'Valor', 'Empenhado pelo Município', 'Liquidado', 'Pago pelo Município', 'Pago pelo Estado', 'Recebido (União)', 'Empenhos', 'Alertas', 'Hash da linha na fonte'];
         var ls = [cab.map(q).join(';')].concat(atual.map(function (e) {
           var x = EN[e.c] || {};
-          return [ESF[e.e][0], e.a, e.n, e.au, nomeEnt(e.c) || e.en, e.c ? doc(e.c) : '', x.te, x.em, x.en, (x.q || []).map(function (y) { return y[0] + (y[1] ? ' (' + y[1] + ')' : ''); }).join(', '), (e.ic || []).join(', '), (e.da || []).map(dt).join(', '), e.sd, e.fi, e.ob, objetos(e).filter(function (y) { return /empenho/.test(y[0]); }).map(function (y) { return y[1]; }).join(' | '), e.si, e.pr, r(e.v), r(e.ep), r(e.lq), r(e.pg), r(e.op), r(e.re),
+          return [ESF[e.e][0], e.a, e.n, e._c.join(', '), e.au, nomeEnt(e.c) || e.en, e.c ? doc(e.c) : '', x.te, x.em, x.en, (x.q || []).map(function (y) { return y[0] + (y[1] ? ' (' + y[1] + ')' : ''); }).join(', '), (e.ic || []).join(', '), (e.da || []).map(dt).join(', '), e.sd, e.fi, e.ob, objetos(e).filter(function (y) { return /empenho/.test(y[0]); }).map(function (y) { return y[1]; }).join(' | '), e.si, e.pr, r(e.v), r(e.ep), r(e.lq), r(e.pg), r(e.op), r(e.re),
             (e.em || []).concat(e.oe || []).map(function (y) { return y[0]; }).join(' '), (e.al || []).map(function (a) { return AL[a] ? AL[a].t : a; }).join('; '), e.h].map(q).join(';');
         }));
         var u = URL.createObjectURL(new Blob(['\ufeff' + ls.join('\r\n')], { type: 'text/csv;charset=utf-8' })), a = document.createElement('a');

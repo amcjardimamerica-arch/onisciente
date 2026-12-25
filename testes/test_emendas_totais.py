@@ -114,9 +114,9 @@ def test_o_quadro_nao_soma_goias_na_cidade_nem_autorizado_com_pago():
     for g in q["goias"]:
         assert g["uniao"] == round(sum(x.get("au", 0) for x in g["l"] if x["e"] == "f"), 2)
         assert next(x for x in g["l"] if x["t"] == "União, de comissão").get("au") is None
-    mun, est, fed, lei = q["levantado"]
-    assert abs(mun["of"] - mun["ab"]) < 5 and est["of"] > est["ab"] and fed["of"] > fed["ab"]
-    assert not {x[3] for x in q["lista"]} <= {e.get("numero") for e in d["emendas"]}, "as de fora de Goiânia ficam só no quadro"
+    mun, est, fed = q["levantado"]
+    assert abs(mun["of"] - mun["ab"]) < 5 and 0 <= est["of"] - est["ab"] < 0.001 * est["of"] and fed["of"] > fed["ab"]
+    assert not {x[3] for x in q["lista"]} <= {e.get("numero") for e in d["emendas"]}, "as de 2024 e 2025 ficam só no quadro"
     assert d["resumo"]["municipal"]["valor"] == mun["ab"]
 
 

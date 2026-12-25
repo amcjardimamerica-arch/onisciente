@@ -86,7 +86,7 @@ def direto(texto: str) -> str:
 
 
 # Palavra com maiúscula logo antes ("Tres Rios", "Pires Do Rio") também é nome de lugar; artigo não ("A Foz").
-_ANTES_DE_LUGAR = re.compile(r"(?:^|[^\wÀ-ÿ])(?:[A-ZÀ-Ý][\wÀ-ÿ]{2,}|D[eoa]s?)\s+$")
+_ANTES_DE_LUGAR = re.compile(r"(?:^|[^\wÀ-ÿ])(?:[A-ZÀ-Ý][\wÀ-ÿ]{2,}(?:\s+d[eoa]s?)?|D[eoa]s?)\s+$")       # Pires do Rio
 
 
 def metaforas(texto: str) -> list[str]:
@@ -101,8 +101,11 @@ def metaforas(texto: str) -> list[str]:
     return out
 
 
-_FINALIDADE = re.compile(r'"(fi|ob|rd)":"(?:[^"\\]|\\.)*"')
+_FINALIDADE = re.compile(r'"(fi|ob|rd|rc|en|n)":"(?:[^"\\]|\\.)*"')
 _NA_ORIGEM = re.compile(r'"oe":\[(?:\[(?:"(?:[^"\\]|\\.)*"|[^\]"])*\],?)*\]')      # os empenhos do Estado e da União, com o texto deles
+
+
+_MUNICIPIOS = re.compile(r'"(?:ci|municipios)":\[.*?\](?=,"|\})')
 
 
 def sem_texto_da_fonte(html: str) -> str:
@@ -111,4 +114,5 @@ def sem_texto_da_fonte(html: str) -> str:
     São o texto da lei, o do painel da Prefeitura e o dos empenhos do Estado, palavra por palavra: "recuperação de nascentes" ali é a nascente mesmo, e o texto da
     fonte não se troca. A trava segue valendo para tudo o que o sistema escreve.
     """
+    html = _MUNICIPIOS.sub('"ci":[]', html)                    # Rio Verde, Rio Quente: nome de município
     return _NA_ORIGEM.sub('"oe":[]', _FINALIDADE.sub(r'"\1":""', html))
