@@ -111,7 +111,7 @@ def dados(ctx) -> dict:
             if len(c) == 14:
                 nomes.setdefault(c, emps[n].credor)
         for x in e.origem_empenhos:
-            if len(x["cnpj"]) == 14 and (x["fonte"] == "estado" or x["cnpj"] == e.cnpj):
+            if len(x["cnpj"]) == 14:
                 nomes.setdefault(x["cnpj"], x["credor"])
         if e.cnpj:
             nomes.setdefault(e.cnpj, e.entidade)
@@ -329,10 +329,12 @@ CAMPOS = {
     "municipios": "nas estaduais, o município em que o Estado registra a emenda; nas federais, os de Goiás que receberam ou tiveram empenho",
     "por_municipio": "cada município de Goiás com as emendas estaduais e federais do ano; não se soma às municipais, que são só de Goiânia",
     "alertas": "os códigos estão em alertas, com o texto de cada um",
+    "entidades": "por CNPJ, o cadastro, o contato e os dirigentes da Receita; destinado e pago_ou_recebido são a parte dela nas emendas do exercício, "
+                 "duas etapas do mesmo dinheiro, que não se somam; emendas traz os id das emendas dela",
 }
 
 
-def exportar(d: dict, gerado_em: str) -> dict:
+def exportar(d: dict, gerado_em: str, por_entidade: dict[str, dict] | None = None) -> dict:
     """O mesmo dado da aba com os nomes por extenso, para outro sistema ler (pedido do titular de 24/12/2026).
 
     Só reorganiza o que a aba já mostra: nenhuma conta nova, e o que falta na fonte fica de fora da linha."""
@@ -364,6 +366,8 @@ def exportar(d: dict, gerado_em: str) -> dict:
     entidades = {c: {n: e[k] for k, n in cad.items() if k in e} | {"responsaveis": [{"nome": q[0], "cargo": q[1], "desde": q[2]}
                                                                                      for q in e.get("q", [])]}
                  for c, e in d["entidades"].items()}
+    for c, x in (por_entidade or {}).items():
+        entidades.setdefault(c, {"responsaveis": []}).update({k: v for k, v in x.items() if v not in ("", [])})
     return {"versao": VERSAO, "gerado_em": gerado_em, "pagina": "https://amcjardimamerica-arch.github.io/onisciente/emendas.html",
             "exercicio": d["ano"], "atualizado": d["atualizado"], "campos": CAMPOS, "resumo": d["resumo"],
             "alertas": {a["id"]: {"titulo": a["t"], "texto": a["d"], "gravidade": a["g"]} for a in d["alertas"]},

@@ -463,3 +463,7 @@ ul.lista{margin:8px 0 4px;padding-left:18px}ul.lista li{margin:4px 0}
   .em>summary{grid-template-columns:minmax(0,1fr);gap:6px} .em-3>span{grid-template-columns:minmax(0,1fr);gap:0} .em>summary .em-e{justify-self:start} .em-v{flex-direction:row;flex-wrap:wrap;align-items:center}
   .em-dl div,.em-ent dl div{grid-template-columns:minmax(0,1fr);gap:0} .em-cam>li{gap:9px} .em-d{padding-inline:10px} .em-ent{padding:10px} .em-als li{grid-template-columns:48px minmax(0,1fr)}
 }
+/* Entidades que receberam emendas (25/12/2026) */
+.en-dois{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:16px;margin-top:16px;align-items:start} .en-es{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.en-h{font-size:17px;margin:16px 0 8px} .en-l>li{border:1px solid var(--line);border-radius:10px;padding:10px 12px} .en-f li{grid-template-columns:200px minmax(0,1fr)} .en-f li>b{font-size:14.5px;font-weight:600}
+@media (max-width:720px){.en-dois{grid-template-columns:minmax(0,1fr)} .en-es{flex-direction:row;flex-wrap:wrap} .en-f li{grid-template-columns:minmax(0,1fr);gap:2px}}

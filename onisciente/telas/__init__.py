@@ -26,6 +26,7 @@ from . import constelacao as C
 from . import originais as og
 from .grupos import dados as grupos_da_tela
 from . import emendas as E
+from . import entidades as EE
 from . import portal as Q
 from . import juceg as J
 from .base import abrir, chaves_de_fonte, pronto_para_tela
@@ -100,6 +101,7 @@ def montar(ctx: D.Contexto) -> tuple[dict, dict[str, dict], list[dict]]:
                                                                         paginas["grupos"].get("representacoes") or []]))
     pf, lf = paginas["grupos"].get("por_faixa") or {}, paginas["grupos"].get("laranjas_por_faixa") or {}
     paginas["emendas"] = E.dados(ctx)          # 24/12/2026: as emendas parlamentares do ano (pedido do titular)
+    paginas["entidades"] = EE.dados(ctx, paginas["emendas"])    # 25/12/2026: a ficha de cada entidade (pedido do titular)
     paginas["portal"] = Q.dados(ctx)           # 24/12/2026: o que o portal da Prefeitura publica além da despesa e da folha
     comum["fixas"] = {
         "grupos": {"n": int((pf.get("forte") or 0) + (pf.get("medio") or 0) + (lf.get("forte") or 0) + (lf.get("medio") or 0)),
@@ -182,7 +184,7 @@ def gerar(destino: Path = DESTINO, *, banco: Path = BANCO, alvo: str = "goiania"
     # 24/12/2026: as emendas também como arquivo de dados, para outro sistema do titular (o Farol) ler sempre a última coleta.
     if "emendas" in paginas:
         arq = destino / E.ARQUIVO
-        arq.write_text(json.dumps(pronto_para_tela(E.exportar(paginas["emendas"], (hoje or date.today()).isoformat())),
+        arq.write_text(json.dumps(pronto_para_tela(E.exportar(paginas["emendas"], (hoje or date.today()).isoformat(), EE.para_o_arquivo(paginas["entidades"]))),
                                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         escritos.append(arq)
     return escritos

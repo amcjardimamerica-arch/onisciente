@@ -66,7 +66,7 @@ def test_pareceres_publicados_e_paginas_do_painel_sem_metafora():
     assert paginas
     for arq in paginas:
         texto = arq.read_text(encoding="utf-8")
-        if arq.name == "emendas.html":
+        if arq.name in ("emendas.html", "entidades.html"):
             texto = sem_texto_da_fonte(texto)
         assert metaforas(re.sub(r"<[^>]+>", " ", texto)) == [], (arq.name, metaforas(texto)[:5])
     assert not (docs / "app" / "rio.html").exists() and (docs / "app" / "origem.html").exists()

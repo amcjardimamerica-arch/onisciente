@@ -108,11 +108,15 @@ _NA_ORIGEM = re.compile(r'"oe":\[(?:\[(?:"(?:[^"\\]|\\.)*"|[^\]"])*\],?)*\]')   
 _MUNICIPIOS = re.compile(r'"(?:ci|municipios)":\[.*?\](?=,"|\})')
 
 
+_ENTIDADES = re.compile(r'"entidades":\[.*\],"resumo"', re.S)
+
+
 def sem_texto_da_fonte(html: str) -> str:
     """A página das emendas sem a finalidade, o objeto e a redestinação de cada uma, para as travas.
 
     São o texto da lei, o do painel da Prefeitura e o dos empenhos do Estado, palavra por palavra: "recuperação de nascentes" ali é a nascente mesmo, e o texto da
     fonte não se troca. A trava segue valendo para tudo o que o sistema escreve.
     """
+    html = _ENTIDADES.sub('"entidades":[],"resumo"', html)     # entidades.html: nome, endereço e objeto, como a fonte publica
     html = _MUNICIPIOS.sub('"ci":[]', html)                    # Rio Verde, Rio Quente: nome de município
     return _NA_ORIGEM.sub('"oe":[]', _FINALIDADE.sub(r'"\1":""', html))

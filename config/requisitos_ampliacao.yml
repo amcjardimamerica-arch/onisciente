@@ -998,3 +998,22 @@
     recebeu, nunca a emenda inteira."
   falta: ''
   trava: testes/test_emendas_goias.py::test_so_ficam_as_federais_de_goias_e_a_de_comissao_so_com_a_parte_daqui
+- id: 349
+  bloco: 'U: emendas parlamentares'
+  requisito: Uma ficha para cada associação e entidade que recebeu emenda, com as emendas dela, o objeto, o valor, o pago, o presidente, o
+    contato, o cadastro e a área de atuação, pesquisável e para baixar em planilha.
+  situacao: cumprido
+  evidencia: "Pedido do titular de 25/12/2026. onisciente/telas/entidades.py (entidades.html), a partir da aba Emendas. O e-mail e a área de
+    atuação são de coletores/emendas_contatos.py, no fluxo mensal onisciente-emendas-contatos.yml: a base mensal da Receita e a base geral do
+    Mapa das OSCs do Ipea. Do empresário individual ficam fora o endereço, o telefone e o e-mail."
+  falta: As certidões, o plano de trabalho e a prestação de contas de cada entidade não estão publicados junto da emenda. O CEBAS é o da
+    lista de 04/12/2024, a última no Mapa.
+  trava: testes/test_entidades.py::test_cada_entidade_tem_uma_ficha_com_a_parte_dela
+- id: 350
+  bloco: 'U: emendas parlamentares'
+  requisito: Na emenda federal que vai a muitos, cada entidade aparece com o que a União empenhou em nome dela, nunca com a emenda inteira.
+  situacao: cumprido
+  evidencia: "conferencias/emendas.py, quem_recebeu. Até 25/12/2026 o primeiro da lista ficava com o valor inteiro: o Sindicato Rural de
+    Anápolis aparecia com R$ 21,9 milhões de uma emenda de 18 municípios."
+  falta: ''
+  trava: testes/test_entidades.py::test_a_federal_repartida_nao_fica_inteira_com_o_primeiro
