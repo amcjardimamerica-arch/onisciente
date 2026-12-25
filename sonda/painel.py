@@ -26,24 +26,24 @@ for l in dict.fromkeys(links):
     j = json.loads(b); print("modelo", st, len(b), list(j))
     for mm in j["models"]: print("MODELO", {k: mm.get(k) for k in ("id", "dbName", "LastRefreshTime", "lastRefreshTime", "displayName")})
     doc = json.loads(j["exploration"]["explorationContent"]["explorationDocument"])
-    print("DOC", {k: type(v).__name__ for k, v in doc.items()})
-    def campos(x, ac):
-        if isinstance(x, dict):
-            if "Property" in x and "Expression" in x:
-                e = x["Expression"].get("SourceRef", {}); ac.append((e.get("Entity") or e.get("Source"), x["Property"]))
-            for v in x.values(): campos(v, ac)
-        elif isinstance(x, list):
-            for v in x: campos(v, ac)
-        return ac
-    def anda(x, cam=""):
-        """As paginas e os quadros, onde estiverem."""
-        if isinstance(x, dict):
-            if "visual" in x and isinstance(x["visual"], dict) and "visualType" in x["visual"]:
-                v = x["visual"]; f = list(dict.fromkeys(campos(v.get("query", {}), [])))
-                if f: print("  V", v["visualType"], "oculto" if x.get("isHidden") else "", f, "FILTRO", list(dict.fromkeys(campos(x.get("filterConfig", {}), [])))[:0])
-                return
-            if "displayName" in x and "height" in x: print("== PAG", x["displayName"], x.get("visibility", "visivel"), json.dumps(x.get("filterConfig", {}), ensure_ascii=False)[:400])
-            for v in x.values(): anda(v)
-        elif isinstance(x, list):
-            for v in x: anda(v)
-    anda(doc)
+    ENT = "f_ Emendas 2026"
+    COL = ["Processo SEI", "Número Emenda", "Parlamentar", "Instituição", "CNPJ", "Situação Atual", "Status Final", "Objeto da emenda",
+           "Fundamentação da escolha do objeto e do beneficiário", "REDESTINAÇÃO/OBSERVAÇÃO", "Data do pagamento"]
+    MED = ["Valor Total TF", "Valor Pago", "Qtd Emendas"]
+    def pergunta(cols, med, ent=ENT, janela=30000, token=None):
+        fr = [{"Name": "f", "Entity": ent, "Type": 0}] + ([{"Name": "m", "Entity": "Medidas", "Type": 0}] if med else [])
+        sel = [{"Column": {"Expression": {"SourceRef": {"Source": "f"}}, "Property": c}, "Name": c} for c in cols] + \
+              [{"Measure": {"Expression": {"SourceRef": {"Source": "m"}}, "Property": c}, "Name": c} for c in med]
+        prim = {"Window": {"Count": janela, **({"RestartTokens": token} if token else {})}}
+        corpo = {"version": "1.0.0", "queries": [{"Query": {"Commands": [{"SemanticQueryDataShapeCommand": {
+            "Query": {"Version": 2, "From": fr, "Select": sel},
+            "Binding": {"Primary": {"Groupings": [{"Projections": list(range(len(sel)))}]}, "DataReduction": {"DataVolume": 6, "Primary": prim}, "Version": 1}}}]},
+            "QueryId": "", "ApplicationContext": {"DatasetId": j["models"][0]["dbName"], "Sources": [{"ReportId": j["exploration"]["report"]["objectId"]}]}}],
+            "cancelQueries": [], "modelId": j["models"][0]["id"]}
+        st, b = abrir(f"{api}/public/reports/querydata?synchronous=true", {**cab, "Content-Type": "application/json"}, json.dumps(corpo).encode())
+        return json.loads(b)
+    for nome, a in (("ATUALIZACAO", (["Atualização"], [], "z. Data da Última Atualização")), ("TOTAIS", ([], MED)), ("LINHAS", (COL, MED))):
+        r = pergunta(*a); t = json.dumps(r, ensure_ascii=False)
+        ds = (r["results"][0]["result"]["data"].get("dsr") or {}).get("DS", [{}])[0]
+        print(nome, len(t), {k: v for k, v in ds.items() if k not in ("PH", "ValueDicts")}, "linhas", [len(x) for ph in ds.get("PH", []) for x in ph.values()], {k: len(v) for k, v in ds.get("ValueDicts", {}).items()})
+        print(t[:2500]); print("...", t[-700:])
