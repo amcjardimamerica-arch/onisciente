@@ -1,15 +1,15 @@
-name: Sonda do painel de emendas da Prefeitura
-on: {push: {branches: [claude/sonda-painel-emendas], paths-ignore: ["sonda/saida/**"]}}
+name: Sonda do Mapa das OSCs
+on: {push: {branches: [claude/sonda-mapa-osc], paths-ignore: ["sonda/saida/**"]}}
 permissions: {contents: write}
 jobs:
   sondar:
-    strategy: {fail-fast: false, matrix: {i: ["0","1","2","3","4","5","6","7","8","9","osc"]}}
+    strategy: {fail-fast: false, matrix: {i: [base,dic,area,cons,ceb_edu,ceb_sau,ceb_suas,tit,proj,rec,dic2]}}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "sonda\nonisciente"}
-      - run: mkdir -p sonda/saida; if [ "${{ matrix.i }}" = osc ]; then python3 sonda/osc.py; else python3 sonda/receita.py ${{ matrix.i }}; fi
+      - run: pip install -q openpyxl xlrd; mkdir -p sonda/saida; python3 sonda/mapa.py ${{ matrix.i }}
       - run: |
           git config user.name "vigilancia-bot"; git config user.email "bot@users.noreply.github.com"
           git add --sparse -f sonda/saida; git commit -qm "saida da sonda"
