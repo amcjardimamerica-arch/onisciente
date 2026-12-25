@@ -930,3 +930,29 @@
     e o credor do empenho, com erro de digitação e sigla; não marca quando quem recebe é órgão do Município."
   falta: ''
   trava: testes/test_emendas.py::test_a_finalidade_que_cita_outra_entidade_vira_alerta_neutro
+- id: 342
+  bloco: 'U: emendas parlamentares'
+  requisito: O painel de emendas da Prefeitura é lido todo dia pelo robô, linha por linha, com o objeto e a redestinação que
+    ele publica, e a leitura só vale quando as linhas fecham com o total do próprio painel.
+  situacao: cumprido
+  evidencia: "coletores/emendas_fontes.py, ler_painel, no fluxo onisciente-emendas.yml (21h30 em Goiânia). Em 24/12/2026 as
+    998 linhas do robô saíram iguais às da leitura à mão. Leitura que falha deixa a anterior."
+  falta: ''
+  trava: testes/test_emendas_totais.py::test_o_painel_so_entra_quando_as_linhas_fecham_com_o_total_dele
+- id: 343
+  bloco: 'U: emendas parlamentares'
+  requisito: Quanto a norma destina a emenda em cada fonte (União individual, de bancada e de comissão, Estado e Município), e
+    quanto cada lei de 2024 a 2026 traz para Goiás, com autorizado, empenhado e pago, sem somar com o dinheiro de Goiânia.
+  situacao: cumprido
+  evidencia: "conferencias/emendas_totais.py e config/emendas_normas.yml: dados abertos do orçamento da União (SIOP), arquivo
+    único do Portal da Transparência e RREO do Tesouro. A comissão não tem percentual na norma nem estado na lei."
+  falta: ''
+  trava: testes/test_emendas_totais.py::test_a_lei_de_cada_ano_bate_com_o_percentual_da_norma
+- id: 344
+  bloco: 'U: emendas parlamentares'
+  requisito: A aba compara o que levantou com o total oficial de cada fonte e diz quanto falta e por quê.
+  situacao: parcial
+  evidencia: "conferencias/emendas_totais.py, levantado: os vereadores fecham com a lei; as federais de anos anteriores pagas em
+    2026 entram na conta. A lista do Estado lida é a de 18/03/2026."
+  falta: "Ler a 3ª, a 4ª e a 5ª atualizações da lista de emendas do Estado, de outubro a dezembro de 2026."
+  trava: testes/test_emendas_totais.py::test_o_quadro_nao_soma_goias_na_cidade_nem_autorizado_com_pago

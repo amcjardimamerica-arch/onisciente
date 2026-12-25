@@ -246,3 +246,15 @@ pedidos:
     orgao: "Secretaria de Estado da Economia de Goiás"
     requisitos: [332]
     origem: "Painel do Estado lido em 24/12/2026: só os exercícios de 2023 e 2024; o sistema das emendas (sislog.go.gov.br) recusou o acesso no mesmo dia"
+
+  - id: emendas_de_comissao_por_estado
+    o_que_falta: >-
+      De cada emenda de comissão da Câmara, do Senado e mista de 2024 a 2026: o estado e o município de destino, o
+      beneficiário com CNPJ, quem pediu a indicação e a ata da comissão, em planilha, antes do pagamento
+    periodo: "2024 a 2026"
+    conferencia_impedida: "Total autorizado de emendas de comissão para Goiás e para Goiânia: a lei da União as traz como Nacional"
+    onde_deveria_estar: "Dados abertos do orçamento da União (SIOP) e Portal da Transparência da União, emendas parlamentares"
+    fundamento: "Constituição, art. 163-A; Lei Complementar 210/2024, art. 4º; Lei 12.527/2011, art. 8º"
+    orgao: "Ministério do Planejamento e Orçamento"
+    requisitos: [343]
+    origem: "Dados abertos do orçamento lidos em 24/12/2026: nenhuma verba de comissão de 2026 tem estado escrito; só o recebimento, depois de pago, diz a cidade"

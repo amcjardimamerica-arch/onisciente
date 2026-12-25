@@ -13,6 +13,7 @@ from collections import Counter, defaultdict
 
 from ..coletores.cnpj import so_cnpj
 from ..conferencias import emendas as M
+from ..conferencias import emendas_totais as TT
 from .base import limpa
 
 _INDIVIDUAL = re.compile(r"empres[aá]rio \(?individual|microempreendedor|pessoa f[ií]sica", re.I)
@@ -28,8 +29,8 @@ def _fontes(o, r: dict) -> dict[str, str]:
     return {
         "painel_municipal": o.externo("emd:painel", p.get("fonte") or "Painel das emendas da Prefeitura",
                                       p.get("pagina", ""), quando=p.get("lida_em", ""),
-                                      nota=f"Painel atualizado em {_dia(p.get('atualizado_em'))}. Lido linha por linha no navegador; "
-                                           "cada linha tem o seu hash na emenda."),
+                                      nota=f"Painel atualizado em {_dia(p.get('atualizado_em'))}. Lido "
+                                           f"{'pelo robô, todo dia' if 'robô' in p.get('lida_por', '') else 'linha por linha no navegador'}; cada linha tem o seu hash na emenda."),
         "loa_municipal": o.externo("emd:loa", "Lei Orçamentária de 2026 de Goiânia (Lei 11.590/2026), anexo das emendas",
                                    "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2026/lo_20260109_000011590.html",
                                    nota="A lista das emendas impositivas aprovadas, no texto da lei: a finalidade e o valor de cada uma."),
@@ -125,6 +126,7 @@ def dados(ctx) -> dict:
                     for k, (g, t, d) in sorted(M.ALERTAS.items(), key=lambda kv: (_GRUPO_GRAVE[kv[1][0]], -alertas.get(kv[0], 0)))],
         "atualizado": {"painel": _dia(r["painel"].get("atualizado_em")), "estado": _dia(an.get("lida_em"))},
         "faltas": _faltas(r, resumo),
+        "quadro": TT.quadro(resumo, {"recebido": round(sum(e.recebido or 0 for e in antes), 2)}),
     }
 
 
@@ -147,8 +149,11 @@ def _linha(e: M.Emenda, emps: dict, f: dict[str, str]) -> dict:
          "fv": sorted(recebeu.values(), key=lambda x: (x[0], -x[3])), "al": e.alertas, "no": [limpa(x) for x in e.notas]}
     if {"cnpj_diverge", "recebedor_diverge", "cnpj_invalido"} & set(e.alertas):
         d["cp"] = e.cnpj_painel
+    d["ob"], d["rd"] = limpa(e.objeto_painel), limpa(e.redestinacao)
     if e.so_sede:
         d["g"] = "s"
+    if e.substituida:
+        d["su"] = 1
     d["qr"] = [[c, v, p] for c, (v, p) in M.quem_recebeu(e, emps).items()]
     d["sn"] = [[s["cnpj"], s["cadastro"], limpa(s["tipo"]), limpa(s["orgao"]), s["inicio"], s["fim"], limpa(s["abrangencia"]),
                 limpa(s["fundamento"]), s["quando"], s["periodos"], 1 if s["alcanca"] else 0] for s in e.sancoes]
@@ -161,7 +166,8 @@ def _resumo(ems: list, r: dict) -> dict:
     emps, cad = r["empenhos"], r["cadastros"]
     nums = {n for e in ems for n, _v in e.empenhos}
     contato = [e for e in ems if (c := cad.get(e.cnpj)) and (c.get("telefone") or c.get("email") or c.get("endereco"))]
-    return {"n": len(ems), "valor": round(sum(e.valor or 0 for e in ems), 2),
+    return {"n": len(ems), "valor": round(sum(e.valor or 0 for e in ems if not e.substituida), 2),
+            "substituidas": sum(e.substituida for e in ems),
             "sem_valor": sum(e.valor is None for e in ems),
             "empenhado": round(sum(emps[n].liquido for n in nums), 2),
             "liquidado": round(sum(emps[n].liquidado for n in nums), 2), "pago": round(sum(emps[n].pago for n in nums), 2),
@@ -188,8 +194,10 @@ def _faltas(r: dict, resumo: dict) -> list[dict]:
          "p": "Nenhum empenho do Portal da Transparência cita o número delas; quase todas ainda estão em análise de documento no painel."},
         {"t": "Entidade municipal sem CNPJ", "n": n[("municipal", "sem_cnpj")],
          "p": "O painel da Prefeitura deixa o CNPJ em branco ou com erro nestas linhas, e ainda não há empenho que o diga."},
-        {"t": "Emendas estaduais ainda sem entidade e sem cidade", "n": None,
-         "p": "No anexo do Estado, lido até a última página, boa parte das emendas está como A DEFINIR: sem entidade, sem CNPJ e sem cidade. Elas só entram aqui quando o Estado publicar o destino."},
+        {"t": "Emendas estaduais ainda sem entidade e sem cidade", "n": 443,
+         "p": "Na lista do Estado que o sistema leu, de 18/03/2026, 443 linhas, no total de R$ 400,5 milhões, estão como A DEFINIR: sem entidade, sem CNPJ e sem cidade. O Estado publicou depois a 3ª, a 4ª e a 5ª atualizações, de outubro a dezembro, que ainda não foram lidas."},
+        {"t": "Emenda de comissão do Congresso com destino a Goiás", "n": None,
+         "p": "A lei da União traz as emendas de comissão como Nacional, sem dizer o estado. Só se sabe o que chegou a Goiás depois do pagamento, pelo Portal da União."},
         {"t": "Empenho e pagamento do Estado em 2026", "n": resumo["estadual"]["n"],
          "p": "O painel do Estado com o empenhado e o pago só traz 2023 e 2024, e o sistema das emendas (sislog.go.gov.br) recusou o acesso em 24/12/2026."},
         {"t": "Empenhos com dinheiro de emenda federal sem o número da emenda", "n": len(r["federais_sem_numero"]),
@@ -226,6 +234,10 @@ CAMPOS = {
     "recebido": "o que o Portal da União diz que os favorecidos receberam",
     "situacao": "a situação como o painel da Prefeitura ou o Estado escreve, na data de leitura em atualizado",
     "pago_no_painel": "o pago que o painel da Prefeitura mostra, que pode divergir da despesa",
+    "fora_da_soma": "verdadeiro na emenda da lei que saiu do painel: o valor dela já está em outra emenda, e somar as duas conta duas vezes",
+    "objeto_no_painel": "o objeto que o painel da Prefeitura publica, quando difere do da lei",
+    "redestinacao": "o que o painel da Prefeitura escreve sobre troca de entidade, órgão, objeto ou valor",
+    "quadro": "percentual da norma, total por lei para Goiás e o que falta; as emendas de Goiás fora de Goiânia não entram em resumo",
     "alertas": "os códigos estão em alertas, com o texto de cada um",
 }
 
@@ -237,7 +249,7 @@ def exportar(d: dict, gerado_em: str) -> dict:
     esfera = {s[0]: s for s in M.ESFERAS}
     nome = {"i": "id", "a": "ano", "n": "numero", "au": "parlamentar", "en": "entidade", "c": "cnpj", "fi": "finalidade",
             "ar": "area", "si": "situacao", "pr": "processo", "ti": "tipo", "v": "valor", "ep": "empenhado",
-            "lq": "liquidado", "pg": "pago", "re": "recebido", "pp": "pago_no_painel", "al": "alertas", "h": "sha256"}
+            "lq": "liquidado", "pg": "pago", "re": "recebido", "pp": "pago_no_painel", "ob": "objeto_no_painel", "rd": "redestinacao", "al": "alertas", "h": "sha256"}
     cad = {"n": "nome", "r": "razao_social", "f": "nome_fantasia", "s": "situacao", "ds": "situacao_desde", "ab": "aberta_em",
            "na": "natureza", "cn": "cnae", "mu": "municipio", "uf": "uf", "en": "endereco", "te": "telefone", "em": "email",
            "lido": "lido_em"}
@@ -245,6 +257,8 @@ def exportar(d: dict, gerado_em: str) -> dict:
     for e in d["emendas"]:
         x = {n: e[k] for k, n in nome.items() if k in e}
         x["esfera"], x["grupo"] = esfera[e["e"]], "sede" if e.get("g") == "s" else "destino"
+        if e.get("su"):
+            x["fora_da_soma"] = True
         x["empenhos"] = [{"numero": n, "parte": v} | dict(zip(
             ("data", "orgao", "credor", "documento", "valor", "anulado", "liquidado", "pago", "ultimo_pagamento"), d["empenhos"][n]))
             for n, v in e.get("em", [])]
@@ -256,4 +270,4 @@ def exportar(d: dict, gerado_em: str) -> dict:
             "exercicio": d["ano"], "atualizado": d["atualizado"], "campos": CAMPOS, "resumo": d["resumo"],
             "alertas": {a["id"]: {"titulo": a["t"], "texto": a["d"], "gravidade": a["g"]} for a in d["alertas"]},
             "faltas": [{"titulo": f["t"], "quantas": f["n"], "motivo": f["p"]} for f in d["faltas"]],
-            "emendas": emendas, "entidades": entidades}
+            "quadro": d.get("quadro"), "emendas": emendas, "entidades": entidades}

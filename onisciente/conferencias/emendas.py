@@ -37,6 +37,7 @@ from .. import partes as _partes
 from ..coletores.cnpj import cnpj_valido, so_cnpj
 
 CAPTURAS = RAIZ / "dados" / "onisciente" / "capturas"
+PAINEL_DO_ROBO = RAIZ / "dados" / "onisciente" / "emendas" / "painel_goiania.json"     # coletores/emendas_fontes.py, todo dia
 LOA = RAIZ / "corpus" / "orcamento" / "loa_2026_lei_11590_texto.txt"
 EXERCICIO = 2026
 CNPJ_MUNICIPIO = "01612092000123"
@@ -80,8 +81,11 @@ ALERTAS: dict[str, tuple[str, str, str]] = {
     "finalidade_outra": ("media", "Finalidade cita outra entidade",
                          "A finalidade escrita na lei do orçamento nomeia uma entidade, um órgão ou uma unidade pública, e "
                          "quem recebe é outra entidade. Pode ser remanejamento regular, ou entidade que executa o serviço para "
-                         "quem a lei cita; o ato da troca não está publicado junto da emenda. O painel da Prefeitura pode trazer um "
-                         "objeto mais novo que o da lei."),
+                         "quem a lei cita. O painel da Prefeitura tem uma coluna que diz se houve redestinação, e o detalhe "
+                         "da emenda mostra o que ela escreve; o ato da troca não está publicado."),
+    "troca_nao_declarada": ("media", "Entidade diferente da lei, sem redestinação declarada",
+                            "A lei do orçamento nomeia uma entidade, um órgão ou uma unidade pública, quem recebe é outra entidade, "
+                            "e o painel da Prefeitura escreve que não houve redestinação. Pode ser preenchimento incompleto do painel."),
     "cnpj_diverge": ("media", "CNPJ do painel diferente do credor",
                      "O nome é o mesmo no painel e no empenho, e o CNPJ não. O mais provável é erro de digitação no painel."),
     "cnpj_invalido": ("media", "CNPJ do painel com erro",
@@ -211,6 +215,9 @@ class Emenda:
     area: str = ""
     situacao: str = ""
     processo: str = ""
+    objeto_painel: str = ""         # municipais: o objeto que o painel publica, quando difere do da lei
+    redestinacao: str = ""          # municipais: o que o painel escreve em Redestinação/Observação
+    substituida: bool = False       # municipais: está na lei e saiu do painel; o valor dela já está em outra linha
     valor: float | None = None
     valor_loa: float | None = None
     pago_painel: float | None = None
@@ -235,6 +242,13 @@ def _captura(prefixo: str, pasta: Path = CAPTURAS) -> dict:
     """A captura mais nova com esse prefixo (o nome termina com a data da leitura)."""
     arqs = sorted(Path(pasta).glob(f"{prefixo}_*.json"))
     return json.loads(arqs[-1].read_text(encoding="utf-8")) if arqs else {}
+
+
+def painel_municipal() -> dict:
+    """O painel da Prefeitura: a leitura diária do robô; sem ela, a captura feita à mão em 24/12/2026."""
+    if PAINEL_DO_ROBO.exists():
+        return json.loads(PAINEL_DO_ROBO.read_text(encoding="utf-8"))
+    return _captura("emendas_municipais")
 
 
 # =============================================================================================
@@ -298,7 +312,14 @@ def municipais(painel: dict, loa: list[dict]) -> dict[str, Emenda]:
                    tipo="Emenda impositiva municipal", recorte="Orçamento de Goiânia")
         if v is not None and vl is not None and abs(v - vl) >= 1:
             e.alertas.append("valor_diverge")
+        obj = _objeto(p.get("objeto"))
+        e.objeto_painel = obj if obj and chato(obj) != chato(e.finalidade) else ""
+        e.finalidade = e.finalidade or obj
+        e.redestinacao = " ".join(str(p.get("redestinacao") or "").split())
         out[n] = e
+    # O painel fecha com o total da lei: a emenda que saiu dele já tem o valor em outra linha, e somar as duas contaria
+    # o mesmo dinheiro duas vezes (sete emendas, R$ 465 mil, em 24/12/2026).
+    fecha = bool(out) and abs(sum(e.valor or 0 for e in out.values()) - sum(reais(x.get("valor")) or 0 for x in loa)) < 100
     for n, x in da_loa.items():
         if n in out or any(m.startswith(n + ".") for m in out):
             continue
@@ -306,7 +327,7 @@ def municipais(painel: dict, loa: list[dict]) -> dict[str, Emenda]:
                         autor=str(x.get("vereador") or ""), finalidade=_objeto(x.get("objeto")),
                         area=str(x.get("area") or ""), valor=reais(x.get("valor")), valor_loa=reais(x.get("valor")),
                         origem="loa_municipal", sha256=sha(x), tipo="Emenda impositiva municipal",
-                        recorte="Orçamento de Goiânia", alertas=["fora_do_painel"])
+                        recorte="Orçamento de Goiânia", alertas=["fora_do_painel"], substituida=fecha)
     return out
 
 
@@ -970,6 +991,9 @@ def finalidade_de_outra(e: Emenda, emps: dict[str, Empenho], cad: dict | None) -
     return "entidade" if _NOMEIA_ENTIDADE.search(f) else "orgao" if _NOMEIA_ORGAO.search(f) else ""
 
 
+_SEM_TROCA = re.compile(r"^NAO HOUVE REDESTINACAO")
+
+
 def alertar(e: Emenda, emps: dict[str, Empenho], cad: dict | None, imp: dict[str, list[dict]]) -> None:
     a = e.alertas
     empenhado = parte(e, emps, "liquido")
@@ -996,6 +1020,8 @@ def alertar(e: Emenda, emps: dict[str, Empenho], cad: dict | None, imp: dict[str
         a.append("sem_finalidade")
     elif finalidade_de_outra(e, emps, cad):
         a.append("finalidade_outra")
+        if _SEM_TROCA.match(chato(e.redestinacao)):
+            a.append("troca_nao_declarada")
     e.sancoes = sancoes_da_emenda(e, emps, imp)
     if any(s["alcanca"] and s["quando"] == "vigente" for s in e.sancoes):
         a.append("impedida")
@@ -1052,7 +1078,7 @@ def quem_recebeu(e: Emenda, emps: dict[str, Empenho]) -> dict[str, tuple[float, 
 
 def montar(con, *, painel: dict | None = None, loa: list | None = None, anexo: dict | None = None) -> dict:
     """As emendas do ano com os empenhos ligados e o CNPJ de quem recebe (sem o cadastro nem os alertas)."""
-    painel = _captura("emendas_municipais") if painel is None else painel
+    painel = painel_municipal() if painel is None else painel
     anexo = _captura("emendas_estaduais") if anexo is None else anexo
     if loa is None:
         loa = emendas_da_lei(LOA.read_text(encoding="utf-8")) if LOA.exists() else []

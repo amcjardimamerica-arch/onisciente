@@ -356,7 +356,7 @@ def test_o_arquivo_de_dados_diz_o_mesmo_que_a_aba():
     for grupo in ("municipal", "estadual"):
         meu = [e for e in do_ano if e["esfera"] == grupo]
         assert len(meu) == arq["resumo"][grupo]["n"]
-        assert round(sum(e.get("valor", 0) for e in meu), 2) == arq["resumo"][grupo]["valor"]
+        assert round(sum(e.get("valor", 0) for e in meu if not e.get("fora_da_soma")), 2) == arq["resumo"][grupo]["valor"]
     sede = [e for e in do_ano if e["grupo"] == "sede"]
     assert len(sede) == arq["resumo"]["federal_sede"]["n"] and all(e["esfera"] == "federal" for e in sede)
     assert {e["cnpj"] for e in arq["emendas"] if e.get("cnpj")} <= set(arq["entidades"])

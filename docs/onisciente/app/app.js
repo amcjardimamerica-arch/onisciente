@@ -1468,6 +1468,7 @@
         (sede ? '' : medida('com empenho', x.com_empenho || 0, x.n, 'Há empenho do Município que cita a emenda')) + medida('com cadastro', x.com_cadastro || 0, x.n, 'Cadastro da Receita lido') +
         medida('com contato', x.com_contato || 0, x.n, 'Telefone, e-mail ou endereço no cadastro da Receita') + '</ul>' +
         (sede ? '<p class="nota">Não conte como dinheiro da cidade: a fonte não diz que o destino é Goiânia. Muitas são de parlamentares de outros estados, e a empresa daqui pode ter vendido para lá.</p>' : x.sem_valor ? '<p class="nota">' + L.int(x.sem_valor) + ' sem valor publicado, fora da soma.</p>' : '') +
+        (x.substituidas ? '<p class="nota">' + L.int(x.substituidas) + ' saíram do painel e estão fora da soma: o valor já está em outra emenda.</p>' : '') +
         '<button type="button" class="bt" data-em-esf="' + k + '">Ver as ' + GRUPO[k][2] + '</button></article>';
       return h;
     }
@@ -1475,6 +1476,33 @@
       '<div class="em-esfs">' + ['m', 'e', 'fd', 'fs'].map(cartao).join('') + '</div>' +
       (D.antes && D.antes.n ? '<p class="nota" style="margin-top:10px">Mais ' + L.int(D.antes.n) + ' emendas de anos anteriores, ou sem o ano escrito, tiveram empenho ou recebimento em ' + D.ano + ': <button type="button" class="em-lk" data-em-ano="antes">ver essas</button>.</p>' : ''),
       { eyebrow: 'Emendas parlamentares' });
+
+    // 1b. Falta alguma? O total oficial contra a aba, o que a norma destina e o que cada lei traz para Goiás (24/12/2026).
+    var Q = D.quadro;
+    function mi(v) { return v === undefined || v === null ? nd('sem dado') : v >= 1e9 ? 'R$ ' + (v / 1e9).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' bi' : 'R$ ' + (v / 1e6).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mi'; }
+    function cel(rot, v, ap) { return '<td class="num" data-r="' + rot + '"' + (v ? ' title="' + esc(L.brl(v)) + '"' : '') + '>' + (ap ? 'cerca de ' : '') + mi(v) + '</td>'; }
+    function fora(u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>'; }
+    if (Q) {
+      h += painel('falta', 'Falta alguma emenda?', 'O total oficial de 2026 contra o que esta aba soma. União lida em ' + dt(Q.lido) + ', com o arquivo do Portal de ' + dt(Q.arquivo) + '.',
+        '<div class="rola"><table class="t cartoes"><thead><tr><th>O quê</th><th class="num">Total oficial</th><th class="num">Nesta aba</th><th class="num">Diferença</th></tr></thead><tbody>' + Q.levantado.map(function (x) {
+          var df = x.of - x.ab;
+          return '<tr><td data-r="O quê"><b>' + esc(x.t) + '</b> ' + selo(x.s === 'ok' ? 'verde' : x.s === 'falta' ? 'alerta' : 'azul', x.s === 'ok' ? 'completo' : x.s === 'falta' ? 'incompleto' : 'outro recorte') + '<br><span class="nota">' + esc(x.p) + '</span></td>' + cel('Total oficial', x.of) + cel('Nesta aba', x.ab) + '<td class="num" data-r="Diferença">' + (Math.abs(df) < 100 ? 'nenhuma' : mi(df)) + '</td></tr>';
+        }).join('') + '</tbody></table></div>');
+      h += painel('goias', 'Quanto cada lei traz para Goiás', 'O estado inteiro, por ano, do que a lei autoriza ao que foi pago no próprio ano. É outro recorte: não soma com o dinheiro de Goiânia lá de cima.',
+        Q.goias.slice().reverse().map(function (g) {
+          return '<h3 class="em-anoh">' + g.a + ' <small>emendas da União com Goiás na lei: ' + mi(g.uniao) + '</small></h3><div class="rola"><table class="t cartoes"><thead><tr><th>De onde vem</th><th class="num">Autorizado</th><th class="num">Empenhado</th><th class="num">Pago</th></tr></thead><tbody>' +
+            g.l.map(function (x) { return '<tr><td data-r="De onde vem"><span class="em-e ' + ESF[x.e][1] + '">' + ESF[x.e][0] + '</span> ' + esc(x.t) + (x.nt ? '<br><span class="nota">' + esc(x.nt) + '</span>' : '') + '</td>' + cel('Autorizado', x.au, x.ap && x.au % 1e5 === 0) + cel('Empenhado', x.em) + cel('Pago', x.pg, x.ap) + '</tr>'; }).join('') + '</tbody></table></div>' +
+            '<p class="nota">Recebido em ' + g.a + ' por quem tem sede em Goiás, de emendas de qualquer ano: ' + g.rec.map(function (r) { return esc(r.t) + ' ' + mi(r.gyn + r.resto) + ' (' + mi(r.gyn) + ' em Goiânia)'; }).join('; ') + '. Desse total, ' + mi(g.antes) + ' são de emendas de anos anteriores.</p>';
+        }).join('') +
+        '<details class="em-goias"><summary>As ' + L.int(Q.lista.length) + ' emendas federais com destino a Goiás, de 2024 a 2026</summary><div class="rola"><table class="t cartoes" id="em-t-go"><thead><tr><th>Ano</th><th>Quem indicou</th><th>Para quê</th><th class="num">Empenhado</th><th class="num">Pago até hoje</th></tr></thead><tbody id="em-go-l"></tbody></table></div><p class="em-pe"><button type="button" class="bt" id="em-go-mais">Mostrar mais</button></p></details>');
+      h += painel('norma', 'Quanto a norma destina a emendas', 'O percentual de cada fonte, a receita que serve de base, o que a conta dá e o que a lei autorizou, em todo o país no caso da União.',
+        Q.norma.map(function (f) {
+          var ESFN = { f: 'f', e: 'e', m: 'm' }[f.e];
+          return '<h3 class="em-anoh"><span class="em-e ' + ESF[ESFN][1] + '">' + ESF[ESFN][0] + '</span> ' + esc(f.t) + ' <small>' + (f.p ? String(f.p).replace('.', ',') + '% da receita' : 'sem percentual na norma') + '</small></h3><p class="sub">' + esc(f.r) + ' ' + fora(f.u, f.n) + '.</p>' +
+            '<div class="rola"><table class="t cartoes"><thead><tr><th>Ano</th><th class="num">Receita de base</th><th class="num">' + (f.p ? 'O percentual dá' : 'Limite') + '</th><th class="num">Autorizado</th><th class="num">Empenhado</th><th class="num">Pago</th></tr></thead><tbody>' +
+            f.anos.map(function (x) { return '<tr><td data-r="Ano"><b>' + x.a + '</b>' + (x.nt ? '<br><span class="nota">' + esc(x.nt) + (x.url ? ' ' + fora(x.url, 'ver') : '') + '</span>' : '') + '</td>' + cel('Receita de base', x.base) + cel(f.p ? 'O percentual dá' : 'Limite', x.dv) + cel('Autorizado', x.au, x.ap && x.au % 1e5 === 0) + cel('Empenhado', x.em) + cel('Pago', x.pg, x.ap) + '</tr>'; }).join('') + '</tbody></table></div>';
+        }).join('') + '<p class="nota">Receita da União: ' + fora(Q.receita.u, Q.receita.t) + '. O pago é o do próprio ano, sem os restos pagos depois.</p>');
+    }
 
     // 2. A lista, com os filtros.
     function opcoes(o) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a] || a.localeCompare(b); }); }
@@ -1538,6 +1566,8 @@
       ps.push(passo(e.au ? 'ok' : 'falta', '1. Quem indicou', '<p><b>' + (e.au ? esc(e.au) : nd('a fonte não diz o parlamentar')) + '</b></p><p class="nota">' + esc([e.ti, e.rc].filter(Boolean).join(' · ')) + '</p>'));
       ps.push(passo((e.al || []).indexOf('sem_finalidade') >= 0 ? 'falta' : 'ok', '2. A emenda', '<p>' + (e.fi ? esc(e.fi) : nd('finalidade não localizada')) + '</p><dl class="em-dl"><div><dt>Número</dt><dd class="mono">' + esc(e.n || 'não escrito') + '</dd></div>' +
         '<div><dt>Valor</dt><dd>' + n(e.v, e.o) + (e.vl !== undefined ? ' <span class="nota">na lei: ' + num({ v: e.vl, f: K.loa_municipal }, 'brl') + '</span>' : '') + '</dd></div>' +
+        (e.ob ? '<div><dt>Objeto no painel</dt><dd>' + esc(e.ob) + '</dd></div>' : '') + (e.rd ? '<div><dt>Redestinação, no painel</dt><dd>' + esc(e.rd) + '</dd></div>' : '') +
+        (e.su ? '<div><dt>Na soma</dt><dd>Fora: saiu do painel, e o valor dela já está em outra emenda.</dd></div>' : '') +
         (e.si ? '<div><dt>Situação na fonte</dt><dd>' + esc(e.si) + '</dd></div>' : '') + (e.pr ? '<div><dt>Processo</dt><dd class="mono">' + esc(e.pr) + '</dd></div>' : '') + (e.ar && e.ar !== e.fi ? '<div><dt>Área</dt><dd>' + esc(e.ar) + '</dd></div>' : '') + '</dl>' +
         '<p class="nota">' + origem(e.o, 'ver a fonte') + (e.h ? ' · hash da linha ' + hashCurto(e.h, 'hash da linha na fonte') : '') +
         // A página da própria emenda no Portal da União: a área, a ação e o total, que o arquivo dos favorecidos não traz.
@@ -1547,7 +1577,7 @@
         return '<li><b class="mono">' + esc(x[0]) + '</b> de ' + dt(p[0]) + ': ' + num({ v: p[4], f: DESP }, 'brl') + (Math.abs(p[4] - x[1]) > 0.01 ? ' (desta emenda: ' + num({ v: x[1], f: DESP }, 'brl') + ')' : '') +
           '<br>' + esc(p[1]) + ' para <b>' + esc(p[2]) + '</b> <span class="mono nota">' + esc(doc(p[3])) + '</span>' + (p[5] ? '<br>' + selo('alerta', 'anulado') + ' ' + num({ v: p[5], f: DESP }, 'brl') : '') +
           '<details><summary class="nota">o que o empenho escreve</summary><p>' + esc(p[11]) + '</p><p class="nota">Fonte de recurso ' + esc(p[9]) + ', elemento ' + esc(p[10]) + ' · ' + origem(DESP, 'ver a fonte') + ' · hash da resposta ' + hashCurto(p[12], 'hash da resposta (sha256)') + '</p></details></li>';
-      }).join('') + '</ul>' : '<p>' + (e.e === 'm' ? 'Nenhum empenho do Portal da Transparência cita esta emenda.' : 'O dinheiro não passou por um empenho do Município que cite esta emenda.') + (e.e === 'e' ? ' O empenho do Estado em ' + D.ano + ' não está publicado: o painel estadual para em 2024.' : '') + '</p>'));
+      }).join('') + '</ul>' : '<p>' + (e.e === 'm' ? 'Nenhum empenho do Portal da Transparência cita esta emenda.' : 'O dinheiro não passou por um empenho do Município que cite esta emenda.') + (e.e === 'e' ? ' O empenho do Estado em ' + D.ano + ' não está no painel estadual, que para em 2024.' : '') + '</p>'));
       if (em.length) ps.push(passo(e.lq > 0 ? 'ok' : 'falta', '4. A liquidação', '<p>' + (e.lq > 0 ? n(e.lq, DESP) + ' com a entrega reconhecida pelo Município.' : 'Ainda sem liquidação no Portal da Transparência.') + '</p>'));
       var ult = em.map(function (x) { return EP[x[0]][8]; }).sort().pop();
       var pagou = (e.pg || 0) > 0 || (e.re || 0) > 0 || (e.pp || 0) > 0;
@@ -1588,7 +1618,7 @@
     }
     function maior(a, b) { return Math.max(b.v, b.pg) - Math.max(a.v, a.pg); }
     function esfs(x) { return Object.keys(x.e).map(function (s) { return '<span class="em-e ' + ESF[s][1] + '">' + ESF[s][0] + '</span>'; }).join(' '); }
-    var porAutor = soma(daCidade, function (e) { return [[e.au, e.v, pagoDe(e)]]; }).sort(function (a, b) { return b.v - a.v; });
+    var porAutor = soma(daCidade, function (e) { return [[e.au, e.su ? 0 : e.v, pagoDe(e)]]; }).sort(function (a, b) { return b.v - a.v; });
     var porEnt = soma(daCidade, function (e) { return e.qr || []; }).sort(maior), porSede = soma(daSede, function (e) { return e.qr || []; }).sort(maior);
     function tabela(id, rot, lista, cel) {
       return '<div class="rola"><table class="t cartoes" id="' + id + '"><thead><tr><th>' + rot + '</th><th class="num">Emendas</th><th class="num">Valor</th><th class="num">Pago ou recebido</th></tr></thead><tbody>' + lista.map(function (x, i) {
@@ -1629,7 +1659,7 @@
         lim = PASSO; desenha();
       }
       function desenha() {
-        var v = 0, p = 0, q = 0, k = 0; atual.forEach(function (e) { v += e.v || 0; if (e.g === 's') { k++; q += pagoDe(e); } else p += pagoDe(e); });
+        var v = 0, p = 0, q = 0, k = 0; atual.forEach(function (e) { v += e.su ? 0 : e.v || 0; if (e.g === 's') { k++; q += pagoDe(e); } else p += pagoDe(e); });
         $('em-cont').innerHTML = '<b>' + L.int(atual.length) + '</b> emenda(s)' + (k < atual.length ? ', ' + L.brl(v) + ' de valor e ' + L.brl(p) + ' pago ou recebido' : '') + (k ? (k < atual.length ? '; à parte, ' : ', ') + L.brl(q) + ' de ' + L.int(k) + ' federais pagas a quem só tem sede aqui' : '') + '.';
         $('em-res').innerHTML = atual.length ? atual.slice(0, lim).map(linhaDaLista).join('') : vazio('Nenhuma emenda com esses filtros', 'Tire um filtro ou busque por outro nome.', false);
         $('em-mais').hidden = atual.length <= lim;
@@ -1660,6 +1690,16 @@
         var u = URL.createObjectURL(new Blob(['\ufeff' + ls.join('\r\n')], { type: 'text/csv;charset=utf-8' })), a = document.createElement('a');
         a.href = u; a.download = 'emendas_' + D.ano + '.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
       };
+      if (Q) {
+        var goN = 0, goMais = function () {
+          goN += PASSO;
+          $('em-go-l').innerHTML = Q.lista.slice(0, goN).map(function (x) {
+            return '<tr><td data-r="Ano">' + x[0] + '</td><td data-r="Quem indicou"><b>' + esc(x[2]) + '</b><br><span class="nota">' + (/^20\d{10}$/.test(x[3]) ? fora('https://portaldatransparencia.gov.br/emendas/detalhe?codigoEmenda=' + x[3], x[3]) : esc(x[3])) + ' · ' + ({ individual: 'individual', bancada: 'de bancada', comissao: 'de comissão' }[x[1]] || esc(x[1])) + '</span></td><td data-r="Para quê">' + esc(x[5]) + (x[4] ? '<br><span class="nota">' + esc(x[4]) + '</span>' : '') + '</td>' + cel('Empenhado', x[6]) + cel('Pago até hoje', x[7]) + '</tr>';
+          }).join('');
+          $('em-go-mais').hidden = goN >= Q.lista.length;
+        };
+        $('em-go-mais').onclick = goMais; goMais();
+      }
       if (U.get('q')) $('em-busca').value = U.get('q');
       filtrar();
       var alvo = decodeURIComponent(location.hash.slice(1)), x = EM.filter(function (e) { return e.i === alvo; })[0];
