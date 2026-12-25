@@ -4,11 +4,12 @@ sys.path.insert(0,'.')
 from onisciente.coletores import cnpj as rf
 i=sys.argv[1]; mes='2026-12'
 alvo=set(json.load(open('sonda/alvo.json'))); bas={c[:8] for c in alvo}
-for porta in rf.portas():
+for porta in [rf.portas()[0]]*6:
     t=time.time(); d=Path(tempfile.mkdtemp())/'x.zip'
     ok,n,erro=rf.baixar(porta.url(mes,f'Estabelecimentos{i}.zip'),d,cabecalhos=porta.cabecalhos)
     print(porta.nome,ok,n,erro,round(time.time()-t),flush=True)
     if ok: break
+    time.sleep(20)
 if not ok: sys.exit(1)
 out=[]
 for e in rf.linhas_do_zip(d,rf.ESTABELECIMENTOS,bas):
