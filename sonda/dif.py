@@ -1,8 +1,16 @@
-import urllib.request,pathlib
-# Listas públicas das emendas do Estado (Anexo IV da LOA 2026), que o usuário mandou baixar em 24/12/2026.
-o=pathlib.Path("sonda/saida"); o.mkdir(exist_ok=True,parents=True)
-B="https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/"
-for n,u in (("anexo_iv_2026_2.pdf","03/Portaria-49-e-anexo-unico.pdf"),("anexo_iv_2026_3.pdf","10/ANEXO-UNICO-3a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf"),("anexo_iv_2026_4.pdf","12/ANEXO-UNICO-4a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf"),("anexo_iv_2026_5.pdf","12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf")):
-    try:
-        r=urllib.request.urlopen(urllib.request.Request(B+u,headers={"User-Agent":"Mozilla/5.0 (Onisciente; leitura de dados publicos)"}),timeout=120); b=r.read(); (o/n).write_bytes(b); print("OK",n,len(b),r.headers.get("Last-Modified"))
-    except Exception as e: print("ERRO",n,e)
+import urllib.request,re,zipfile,io
+B="https://portaldatransparencia.gov.br/download-de-dados/"
+def g(u,n=None): return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0 (Onisciente; leitura de dados publicos)"}),timeout=300)
+for p in ("emendas-parlamentares-documentos","apoiamento-emendas-parlamentares-documentos"):
+    t=g(B+p).read().decode("utf8","replace"); print("PAG",p,len(t))
+    for m in re.findall(r'(arquivos\.push\([^\n]{0,160})',t)[:4]+re.findall(r'(arquivos\.push\([^\n]{0,160})',t)[-3:]: print("ARQ",m)
+    for m in re.findall(r'href="([^"]*(?:dicionario|download-de-dados/)[^"]*)"',t)[:12]: print("HREF",m)
+    for m in re.findall(r'(?i)<script[^>]*>([^<]*download[^<]{0,600})',t)[:2]: print("SCR",re.sub(r"\s+"," ",m)[:700])
+    for s in ("UNICO","2026","202612"):
+        try:
+            r=g(B+p+"/"+s); b=r.read(); print("ZIP",p,s,len(b),r.url)
+            z=zipfile.ZipFile(io.BytesIO(b))
+            for i in z.infolist():
+                f=z.open(i); h=[f.readline().decode("latin1").strip() for _ in range(3)]; print("  ",i.filename,i.file_size); [print("   >",x[:900]) for x in h]
+            break
+        except Exception as e: print("ERRO",p,s,e)
