@@ -917,7 +917,10 @@ _COMUNS = _LIGA | set(
     "PROJETO ESPORTE ESPORTES ESPORTIVA CULTURA CULTURAL AMIGOS PESSOAS DESENVOLVIMENTO HOSPITAL FILANTROPICA SOCIEDADE "
     "FEDERACAO SETOR JARDIM ESPIRITA BENEFICENTE INCLUSAO CLUB CLUBE SPORT NACIONAL ORGANIZACAO CONSELHO INTEGRADO REGIONAL "
     "MORADORES CIDADE VIDA NOVA GESTAO LAZER ACAO ARTE HUMANO AMBIENTAL PAIS IDOSOS ESCOLA ESCOLAR ENTIDADE POLICIA MILITAR "
-    "SERVICOS ATIVIDADES CUSTEIO LTDA".split())
+    "SERVICOS ATIVIDADES CUSTEIO LTDA UFG "
+    # Nome e sobrenome de muita gente: a creche Maria Sabino Oliveira não é o Lar Espírita Canuto de Oliveira.
+    "MARIA JOSE JOAO ANTONIO SAO SANTO SANTA NOSSA SENHORA OLIVEIRA SILVA SANTOS SOUZA SOUSA PEREIRA FERREIRA ALVES LIMA "
+    "GOMES COSTA RIBEIRO MARTINS CARVALHO ALMEIDA LOPES SOARES FERNANDES VIEIRA BARBOSA ROCHA DIAS NUNES MOREIRA".split())
 _NOMEIA_ENTIDADE = re.compile(
     r"\b(?:ASSOCIACAO|INSTITUTO|FUNDACAO(?! DO CENTRO)|FEDERACAO|SOCIEDADE|CONGREGACAO|SINDICATO|CLUBE|SPORT CLUB|ABRIGO|"
     r"OBRA SOCIAL|SANTA CASA|CATEDRAL|PAROQUIA|COLETIVO|LAR|CASA|GRUPO|COMUNIDADE ESPIRITA|CENTRO ESPIRITA|"
@@ -934,6 +937,7 @@ _RECEBE_ORGAO = re.compile(
 def citado(nome, finalidade: str) -> bool:
     """O nome (ou a sigla dele) aparece na finalidade, já passada por ``chato``, mesmo escrito pela metade."""
     fs = set(finalidade.split())
+    seguidas = [w for w in finalidade.split() if w not in _LIGA]
     for v in re.split(r"\s*[-–]\s+|\s+[-–]\s*|[()]", str(nome or "")):
         t = [w for w in chato(v).split() if w not in _LIGA]
         if not t:
@@ -943,7 +947,9 @@ def citado(nome, finalidade: str) -> bool:
         proprias = [w for w in t if len(w) > 2 and w not in _COMUNS]
         if any(w in fs or (len(w) > 5 and difflib.get_close_matches(w, fs, 1, 0.85)) for w in proprias):
             return True                                                          # FUTBOL, KARTE, PLANTADOES
-        if len(t) >= 4 and sum(w in fs for w in t) >= 0.75 * len(t):
+        # Três em cada quatro palavras do nome, e juntas: espalhadas pela frase elas não formam o nome.
+        if len(t) >= 4 and any(len(set(t) & set(seguidas[i:i + len(t) + 2])) >= 0.75 * len(set(t))
+                               for i in range(len(seguidas))):
             return True
         if any(a + b in fs for a, b in zip(t, t[1:]) if len(a + b) > 8):        # SÓCIO CULTURAL, SOCIOCULTURAL
             return True
