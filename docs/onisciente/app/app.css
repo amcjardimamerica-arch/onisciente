@@ -444,6 +444,7 @@ ul.lista{margin:8px 0 4px;padding-left:18px}ul.lista li{margin:4px 0}
 .em>summary{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:12px;align-items:start;padding:11px 14px;cursor:pointer;list-style:none} .em>summary::-webkit-details-marker{display:none} .em>summary:hover{background:var(--surface-2);border-radius:10px}
 .em-e{display:inline-block;font-size:11px;font-weight:700;color:var(--cor);border:1px solid var(--cor);border-radius:999px;padding:1px 8px;text-align:center;white-space:nowrap}
 .em-t{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere} .em-t small{color:var(--ink-2);font-size:12.5px} .em-t .em-fi{color:var(--ink-3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.em-3{display:grid;gap:3px;margin-top:4px;font-size:13px;color:var(--ink-2)} .em-3>span{display:grid;grid-template-columns:128px minmax(0,1fr);gap:10px} .em-3 i{font-style:normal;color:var(--ink-3)} .em-3 b{font-weight:600;color:var(--ink)}
 .em-v{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:14.5px}
 .em-d{padding:4px 14px 16px;border-top:1px solid var(--line)}
 .em-al{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:13.5px}
@@ -456,6 +457,6 @@ ul.lista{margin:8px 0 4px;padding-left:18px}ul.lista li{margin:4px 0}
 .em-als{list-style:none;margin:0;padding:0;display:grid;gap:12px} .em-als li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start} .em-als li>b,.em-als li>.em-lk b{font-size:20px;font-weight:500}
 @media (max-width:640px){
   .em .selo,.em-als .selo{white-space:normal} /* o rótulo comprido quebra a linha em vez de alargar a página */
-  .em>summary{grid-template-columns:minmax(0,1fr);gap:6px} .em>summary .em-e{justify-self:start} .em-v{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .em>summary{grid-template-columns:minmax(0,1fr);gap:6px} .em-3>span{grid-template-columns:minmax(0,1fr);gap:0} .em>summary .em-e{justify-self:start} .em-v{flex-direction:row;flex-wrap:wrap;align-items:center}
   .em-dl div,.em-ent dl div{grid-template-columns:minmax(0,1fr);gap:0} .em-cam>li{gap:9px} .em-d{padding-inline:10px} .em-ent{padding:10px} .em-als li{grid-template-columns:48px minmax(0,1fr)}
 }

@@ -87,32 +87,34 @@ def para_goias(cfg: dict, u: dict, municipal: dict) -> list[dict]:
     return saida
 
 
-def lista_do_estado(anexo: dict) -> dict | None:
+def lista_do_estado(anexo: dict, destino: dict | None = None) -> dict | None:
     """A lista das emendas estaduais, versão por versão, e o que mudou para Goiânia desde a primeira que lemos."""
     vs = anexo.get("versoes") or []
     if not vs:
         return None
     return {"v": [{"t": v["nome"], "n": v["norma"], "d": v["data"], "u": v["url"], "q": v["total"]["linhas"], "to": v["total"]["valor"],
                    "ad": v["a_definir"]["valor"], "gy": v["goiania"]["valor"], "ng": v["goiania"]["linhas"], "ou": v["outras"]["valor"]} for v in vs],
-            "desde": anexo.get("mudancas_desde", ""),
+            "de": destino, "desde": anexo.get("mudancas_desde", ""),
             "m": [[x["numero"], x["autor"], float(x["valor"]), x["tipo"], x["antes"]["beneficiario"], x["antes"]["localizacao"],
                    x["agora"]["beneficiario"], x["agora"]["localizacao"]] for x in anexo.get("mudancas") or []]}
 
 
-def levantado(cfg: dict, u: dict, resumo: dict, antes: dict, anexo: dict) -> list[dict]:
+def levantado(cfg: dict, u: dict, resumo: dict, antes: dict, anexo: dict, destino: dict | None = None) -> list[dict]:
     """A aba contra o total oficial de 2026: quanto falta, e por quê."""
     est, oficial_m = anexo["versoes"][-1], next(f for f in cfg["fontes"] if f["id"] == "municipio")["anos"][2026]["autorizado"]
     go = round(sum(x["autorizado"] for x in u["lei"]["goias"] if x["ano"] == 2026), 2)
     rec = u["portal"]["recebido_em_goias"]
     gyn = round(sum(x["recebido"] for x in rec if x["ano"] == 2026 and x["municipio"].upper() == "GOIÂNIA"), 2)
+    d = destino or {"com_destino": 0.0, "goiania": {"v": 0.0}, "outras": {"v": 0.0}}
     ja = round(resumo["federal"]["recebido"], 2)
     return [
         {"t": "Emendas dos vereadores", "of": oficial_m, "ab": resumo["municipal"]["valor"], "s": "ok",
          "p": "Nada falta: as 977 emendas da lei estão na aba. A diferença, de 2 reais, é de arredondamento do painel."},
         {"t": "Emendas dos deputados estaduais", "of": est["total"]["valor"], "ab": resumo["estadual"]["valor"], "s": "falta",
-         "p": f"A lista mais nova do Estado, a {est['nome']}, de {'/'.join(reversed(est['data'].split('-')))}, ainda traz {est['a_definir']['linhas']} "
-              f"linhas, no total de {milhoes(est['a_definir']['valor'])}, como A DEFINIR, sem entidade e sem cidade. Parte já tem destino e a lista "
-              f"não mostra: o portal da Prefeitura traz as emendas 815, 747 e 396 divididas. Outros {milhoes(est['outras']['valor'])} vão para outras cidades."},
+         "p": f"A lista mais nova do Estado, a {est['nome']}, de {'/'.join(reversed(est['data'].split('-')))}, ainda traz {milhoes(est['a_definir']['valor'])} "
+              f"como A DEFINIR. Os empenhos do Estado já mostram o destino de {milhoes(d['com_destino'])}: {milhoes(d['goiania']['v'])} em Goiânia, que "
+              f"estão nesta aba, e {milhoes(d['outras']['v'])} em outras cidades. Faltam {milhoes(est['a_definir']['valor'] - d['com_destino'])}. "
+              f"Outros {milhoes(est['outras']['valor'])} a própria lista já dá a outras cidades."},
         {"t": "Emendas federais recebidas em Goiânia em 2026", "of": gyn, "ab": ja, "s": "falta",
          "p": f"A soma da aba conta só as emendas de 2026. Outros {milhoes(antes['recebido'])} vieram de emendas de anos "
               "anteriores pagas neste ano: estão na lista, com o filtro Anos anteriores, e não entravam na soma."},
@@ -134,11 +136,11 @@ def lista_de_goias(u: dict) -> list[list]:
     return sorted(([*k, "; ".join(sorted(a)), round(e, 2), round(p, 2)] for k, (a, e, p) in soma.items()), key=lambda x: (-x[0], -x[6]))
 
 
-def quadro(resumo: dict, antes: dict, anexo: dict) -> dict | None:
+def quadro(resumo: dict, antes: dict, anexo: dict, destino: dict | None = None) -> dict | None:
     cfg, u = carregar()
     if not u:
         return None
     return {"lido": u["lida_em"], "arquivo": u["portal"]["arquivo_de"][:10], "receita": {"t": cfg["receitas"]["fonte"], "u": cfg["receitas"]["url"]},
-            "norma": da_norma(cfg, u), "goias": para_goias(cfg, u, resumo["municipal"]), "levantado": levantado(cfg, u, resumo, antes, anexo),
-            "estado": lista_do_estado(anexo),
+            "norma": da_norma(cfg, u), "goias": para_goias(cfg, u, resumo["municipal"]), "levantado": levantado(cfg, u, resumo, antes, anexo, destino),
+            "estado": lista_do_estado(anexo, destino),
             "lista": lista_de_goias(u)}
