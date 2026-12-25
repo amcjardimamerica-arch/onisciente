@@ -81,6 +81,7 @@ def dados(ctx, em: dict) -> dict:
             "c": c, "t": tipo(x.get("na", ""), x.get("r") or x.get("n", "")), "l": ls, "no": len(do_ano),
             "v": round(sum(y[6] for y in do_ano), 2), "pg": round(sum(y[7] for y in do_ano), 2), "cd": cnaes.get(x.get("cn", ""), "")}
         d |= mapa.get(c, {})
+        d["q"] = [q[:3] for q in d.get("q", [])]       # o CPF do dirigente, mesmo com asteriscos, não ajuda a falar com a entidade
         if d.get("mu"):
             d["mu"] = nome_da_cidade(d["mu"])
         out.append({k: v for k, v in d.items() if v not in ("", None, [])})
@@ -116,6 +117,6 @@ def _resumo(ds: list[dict]) -> dict:
     return {"n": len(ds), "emendas": sum(d["no"] for d in ds), "valor": round(sum(d.get("v", 0) for d in ds), 2),
             "pago": round(sum(d.get("pg", 0) for d in ds), 2), "presidente": sum(_presidente(d) for d in ds),
             "telefone": sum(bool(d.get("te")) for d in ds), "email": sum(bool(d.get("em")) for d in ds),
-            "endereco": sum(bool(d.get("en")) for d in ds), "site": sum(bool(d.get("si")) for d in ds),
+            "endereco": sum(bool(d.get("en")) for d in ds),
             "irregular": sum(d.get("s", "ATIVA") != "ATIVA" for d in ds),
             "cidades": len(Counter(d.get("mu") for d in ds if d.get("mu")))}
