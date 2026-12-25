@@ -3,12 +3,12 @@
  "pagina": "https://goias.gov.br/economia/legislacao-diversa/",
  "documentos": [
   {
-   "nome": "2ª atualização do Anexo IV, Portaria 049/2026, de 18/03/2026",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf"
+   "nome": "5ª atualização do Anexo IV, Portaria Economia nº 345/2026, de 10/12/2026",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf"
   }
  ],
  "lida_em": "2026-12-24",
- "lida_por": "leitura do PDF publicado, só as linhas com localização GOIANIA",
+ "lida_por": "leitura das tabelas do PDF publicado, só as linhas com localização GOIANIA",
  "exercicio": 2026,
  "cobertura": {
   "lidas_por_inteiro": [
@@ -17,10 +17,736 @@
    "2850 - Fundo Estadual de Saúde - FES",
    "4062 - Universidade Estadual de Goiás - UEG"
   ],
-  "paginas": 109,
-  "motivo": "o anexo foi lido até a última página; emendas ainda sem entidade e sem cidade no documento (A DEFINIR) não entram, porque a fonte não diz para onde vão"
+  "motivo": "a lista foi lida até a última página, e a soma de cada unidade fecha com o subtotal do documento; as linhas ainda sem entidade e sem cidade (A DEFINIR) não entram, porque a fonte não diz para onde vão"
  },
  "nota": "Cada linha como o anexo publicou. LOCALIZAÇÃO é o que o Estado escreveu: há entidade com sede em outra cidade. O sha256 é o da linha (JSON com as chaves em ordem, sem espaços).",
+ "versoes": [
+  {
+   "nome": "2ª atualização",
+   "norma": "Portaria nº 049/2026",
+   "data": "2026-03-18",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
+   "sha256": "a3dedea1e5d2b47a03aff6967cf6f546d242aeb9a5b2868f2b0c20f4288c00cd",
+   "total": {
+    "linhas": 1206,
+    "valor": 567891000.0
+   },
+   "a_definir": {
+    "linhas": 443,
+    "valor": 400517246.25
+   },
+   "goiania": {
+    "linhas": 153,
+    "valor": 29717053.75
+   },
+   "outras": {
+    "linhas": 610,
+    "valor": 137656700.0
+   }
+  },
+  {
+   "nome": "3ª atualização",
+   "norma": "Portaria Economia nº 270/2026",
+   "data": "2026-10-15",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/10/ANEXO-UNICO-3a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "53fe049d23fe0dbc66b093fe19a9cad060525ac427b71a20d4aa33f7922bca51",
+   "total": {
+    "linhas": 1215,
+    "valor": 567891000.0
+   },
+   "a_definir": {
+    "linhas": 452,
+    "valor": 400517246.25
+   },
+   "goiania": {
+    "linhas": 158,
+    "valor": 29037053.75
+   },
+   "outras": {
+    "linhas": 605,
+    "valor": 138336700.0
+   }
+  },
+  {
+   "nome": "4ª atualização",
+   "norma": "Portaria Economia nº 319/2026",
+   "data": "2026-11-24",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-4a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "98d6bc170dfdf19c1bef5fdfd378f3f5b401a07d42668d6b6220b27619359922",
+   "total": {
+    "linhas": 1227,
+    "valor": 567891000.0
+   },
+   "a_definir": {
+    "linhas": 464,
+    "valor": 400517246.25
+   },
+   "goiania": {
+    "linhas": 164,
+    "valor": 30007053.75
+   },
+   "outras": {
+    "linhas": 599,
+    "valor": 137366700.0
+   }
+  },
+  {
+   "nome": "5ª atualização",
+   "norma": "Portaria Economia nº 345/2026",
+   "data": "2026-12-10",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "b15a7c0c4b9b164bf7486e63ba9e1f2f6e3ab2e4a8aebaf9e7e4c46fbe858056",
+   "total": {
+    "linhas": 1227,
+    "valor": 567891000.0
+   },
+   "a_definir": {
+    "linhas": 464,
+    "valor": 400517246.25
+   },
+   "goiania": {
+    "linhas": 164,
+    "valor": 30007053.75
+   },
+   "outras": {
+    "linhas": 599,
+    "valor": 137366700.0
+   }
+  }
+ ],
+ "mudancas_desde": "2026-03-18",
+ "mudancas": [
+  {
+   "numero": "53",
+   "autor": "DEP. HENRIQUE CESAR",
+   "valor": "100000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "AFIP - ASSOCIACAO FILANTROPICA ISABEL PRADO",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "54",
+   "autor": "DEP. MAJOR ARAÚJO",
+   "valor": "100000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "ASSOCIACAO BENEFICENTE CRISTO REI - OBRAS DE MISERICORDIA",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "61",
+   "autor": "DEP. AMILTON FILHO",
+   "valor": "100000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "ASSOCIACAO SEM FRONTEIRAS ANJOS DA PAZ - ASFAP",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "62",
+   "autor": "DEP. CORONEL ADAILTON",
+   "valor": "100000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "INSTITUTO BURITI",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "68",
+   "autor": "DEP. BIA DE LIMA",
+   "valor": "100000.00",
+   "tipo": "saiu",
+   "antes": {
+    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "PREFEITURA MUNICIPAL DE SERRANOPOLIS",
+    "localizacao": "SERRANOPOLIS"
+   }
+  },
+  {
+   "numero": "74",
+   "autor": "DEP. LINEU OLIMPIO",
+   "valor": "100000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "ASSOCIAÇÃO MOVIMENTO DE AMOR E NUTRIÇÃO UNIVERSAL",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "75",
+   "autor": "DEP. ANDERSON TEODORO",
+   "valor": "100000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "INSTITUTO CERRADO NATIVO",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "77",
+   "autor": "DEP. GUSTAVO SEBBA",
+   "valor": "100000.00",
+   "tipo": "saiu",
+   "antes": {
+    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "PREFEITURA MUNICIPAL DE VALPARAISO DE GOIAS",
+    "localizacao": "VALPARAISO DE GOIAS"
+   }
+  },
+  {
+   "numero": "78",
+   "autor": "DEP. VIRMONDES CRUVINEL",
+   "valor": "100000.00",
+   "tipo": "saiu",
+   "antes": {
+    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "PREFEITURA MUNICIPAL DE GOIANESIA",
+    "localizacao": "GOIANESIA"
+   }
+  },
+  {
+   "numero": "82",
+   "autor": "DEP. RUBENS MARQUES",
+   "valor": "100000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "FRENTE GOIANA DE DESENVOLVIMENTO DOS COSTUMES E ARTES POPULARES",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "83",
+   "autor": "DEP. LUCAS DO VALE",
+   "valor": "100000.00",
+   "tipo": "saiu",
+   "antes": {
+    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "ABRIGO COMENDADOR WALMOR",
+    "localizacao": "APARECIDA DE GOIANIA"
+   }
+  },
+  {
+   "numero": "111",
+   "autor": "DEP. LUCAS DO VALE",
+   "valor": "120000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "ASSSOCIACAO DE CAMARAS MUNICIPAIS E VEREADORES DE GOIAS",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "AÇÃO SOCIAL PAROQUIAL DE PARAÚNA",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "180",
+   "autor": "DEP. AMAURI RIBEIRO",
+   "valor": "200000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "FUNDACAO DE APOIO A GESTAO DE SERVICOS E PROJETOS EM SAUDE - FAGEP",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "277",
+   "autor": "DEP. MAJOR ARAÚJO",
+   "valor": "100000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "MUNICIPIO DE JATAI",
+    "localizacao": "JATAI"
+   },
+   "agora": {
+    "beneficiario": "CORPO DE BOMBEIROS MILITAR",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "292",
+   "autor": "DEP. VIVIAN NAVES",
+   "valor": "50000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "CONSELHO DAS ASSOCIA OES DOS MORADORES DE ANAPOLIS",
+    "localizacao": "ANAPOLIS"
+   },
+   "agora": {
+    "beneficiario": "ASSOCIACAO BENEFICENTE IRMAS DORCAS",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "312",
+   "autor": "DEP. BRUNO PEIXOTO",
+   "valor": "200000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "ENTIDADE DE ADMINISTRACAO GOIANA DE VOLEIBOL",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "319",
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "valor": "150000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE DE TAQUARAL DE GOIAS",
+    "localizacao": "TAQUARAL DE GOIAS"
+   },
+   "agora": {
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "325",
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "valor": "500000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE DE PIRACANJUBA",
+    "localizacao": "PIRACANJUBA"
+   },
+   "agora": {
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "406",
+   "autor": "DEP. JÚLIO PINA",
+   "valor": "150000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "SINDICATO DOS SERVIDORES PUBLICOS MUNICIPAIS DE ITAUCU",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "SINDICATO RURAL DE IPORA",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "498",
+   "autor": "DEP. ROSÂNGELA REZENDE",
+   "valor": "200000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "PREFEITURA MUNICIPAL DE SERRANOPOLIS",
+    "localizacao": "SERRANOPOLIS"
+   },
+   "agora": {
+    "beneficiario": "ASSOCIACAO VIOLEIROS DO CERRADO",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "523",
+   "autor": "DEP. WAGNER NETO",
+   "valor": "300000.00",
+   "tipo": "saiu",
+   "antes": {
+    "beneficiario": "INSTITUTO PATRIS",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE DE GOIANIRA",
+    "localizacao": "GOIANIRA"
+   }
+  },
+  {
+   "numero": "535",
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "valor": "100000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE DE ALVORADA DO NORTE",
+    "localizacao": "ALVORADA DO NORTE"
+   },
+   "agora": {
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "538",
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "valor": "100000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE DE RUBIATABA",
+    "localizacao": "RUBIATABA"
+   },
+   "agora": {
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "539",
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "valor": "100000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE DE SAO SIMAO",
+    "localizacao": "SAO SIMAO"
+   },
+   "agora": {
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "548",
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "valor": "100000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "ASSOCIACAO DOS DEFICIENTES FISICOS DO ESTADO DE GOIAS",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "553",
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "valor": "100000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE DE INACIOLANDIA",
+    "localizacao": "INACIOLANDIA"
+   },
+   "agora": {
+    "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "617",
+   "autor": "DEP. AMAURI RIBEIRO",
+   "valor": "50000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "CENTRO DE TRADICOES GAUCHAS NOVA QUERENCIA",
+    "localizacao": "CRISTALINA"
+   },
+   "agora": {
+    "beneficiario": "POLICIA MILITAR",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "637",
+   "autor": "DEP. JÚLIO PINA",
+   "valor": "50000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "MISSAO RESGATE",
+    "localizacao": "MORRINHOS"
+   },
+   "agora": {
+    "beneficiario": "SINDICATO RURAL DE IPORA",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "659",
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "valor": "50000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "DIOCESE DE IPAMERI",
+    "localizacao": "IPAMERI"
+   },
+   "agora": {
+    "beneficiario": "FEDERA AO GOIANA DE DESPORTOS UNIVERSITARIOS",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "675",
+   "autor": "DEP. GUSTAVO SEBBA",
+   "valor": "1000000.00",
+   "tipo": "saiu",
+   "antes": {
+    "beneficiario": "SECRETARIA DE ESTADO DA RETOMADA",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "PREFEITURA MUNICIPAL DE VALPARAISO DE GOIAS",
+    "localizacao": "VALPARAISO DE GOIAS"
+   }
+  },
+  {
+   "numero": "691",
+   "autor": "DEP. GUGU NADER",
+   "valor": "200000.00",
+   "tipo": "saiu",
+   "antes": {
+    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "FUNDO MUNICIPAL DE SAUDE DE GOIANIRA",
+    "localizacao": "GOIANIRA"
+   }
+  },
+  {
+   "numero": "748",
+   "autor": "DEP. CORONEL ADAILTON",
+   "valor": "100000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "GRANDE LOJA MACONICA DO ESTADO DE GOIAS",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "loja Marçonica Adonhiram",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "830",
+   "autor": "DEP. CORONEL ADAILTON",
+   "valor": "100000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "ASSOCIACAO ESPORTIVA VOLEI PRO",
+    "localizacao": "ANAPOLIS"
+   },
+   "agora": {
+    "beneficiario": "ASSOCIACAO ESPORTIVA VOLEI PRO",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "866",
+   "autor": "DEP. VIVIAN NAVES",
+   "valor": "50000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "ASSOCIAÇÃO BENEFICENTE CASA DA UNIÃO LAR DE MARIA",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "SINDICATO RURAL DE URUACU",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "892",
+   "autor": "DEP. CAIRO SALIM",
+   "valor": "100000.00",
+   "tipo": "saiu",
+   "antes": {
+    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "MUNICIPIO DE SANTO ANTONIO DE GOIAS",
+    "localizacao": "SANTO ANTONIO DE GOIAS"
+   }
+  },
+  {
+   "numero": "912",
+   "autor": "DEP. PAULO CEZAR MARTINS",
+   "valor": "100000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "ASSOCIACAO DOS PEQUENOS PRODUTORES DA REGIAO DO TAQUARI",
+    "localizacao": "IPORA"
+   },
+   "agora": {
+    "beneficiario": "ASSOCIACAO DOS PEQUENOS PRODUTORES DA REGIAO DO TAQUARI",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "923",
+   "autor": "DEP. PAULO CEZAR MARTINS",
+   "valor": "100000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "CONSELHO COMUNITARIO DE SEGURANCA DE ARAGARCAS - GOIAS",
+    "localizacao": "ARAGARCAS"
+   },
+   "agora": {
+    "beneficiario": "CONSELHO COMUNITARIO DE SEGURANCA DE ARAGARCAS - GOIAS",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "927",
+   "autor": "DEP. PAULO CEZAR MARTINS",
+   "valor": "70000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "Instituto Benedita Lobo",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "CENTRO EDUCACIONAL EVANGELICO E ASSITENCIA SOCIAL",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "933",
+   "autor": "DEP. JÚLIO PINA",
+   "valor": "50000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "COOPERATIVA DOS PRODUTORES RURAIS DO PROJETO DE ASSENTAMENTO BOM SUCESSO - COOPERBOM",
+    "localizacao": "FLORES DE GOIAS"
+   },
+   "agora": {
+    "beneficiario": "INSTITUTO DOS RAROS CHRISTIANE TOLEDO",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "944",
+   "autor": "DEP. WILDE CAMBÃO",
+   "valor": "50000.00",
+   "tipo": "saiu",
+   "antes": {
+    "beneficiario": "ASSOCIACAO BAMBAS DE CAPOEIRA",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "PREFEITURA MUNICIPAL DE LUZIANIA",
+    "localizacao": "LUZIANIA"
+   }
+  },
+  {
+   "numero": "953",
+   "autor": "DEP. CLÉCIO ALVES",
+   "valor": "220000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "PREFEITURA MUNICIPAL DE TEREZINA DE GOIAS",
+    "localizacao": "TERESINA DE GOIAS"
+   },
+   "agora": {
+    "beneficiario": "Associação Evangélica Interdenominacional Vida Abundante",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "960",
+   "autor": "DEP. CORONEL ADAILTON",
+   "valor": "50000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "ACINOVE - GO ASSOCIAÇÃO CULTURAL ITALIANA DE NOVA VENEZA GOIÁS",
+    "localizacao": "NOVA VENEZA"
+   },
+   "agora": {
+    "beneficiario": "ACINOVE - GO ASSOCIAÇÃO CULTURAL ITALIANA DE NOVA VENEZA GOIÁS",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "977",
+   "autor": "DEP. CORONEL ADAILTON",
+   "valor": "100000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "ASSOCIACAO DOS MORADORES DO PROJETO DE ASSENTAMENTO RURAL SALLET STROZAK",
+    "localizacao": "BONOPOLIS"
+   },
+   "agora": {
+    "beneficiario": "INSTITUTO BURITI",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "1008",
+   "autor": "DEP. WAGNER NETO",
+   "valor": "70000.00",
+   "tipo": "entrou",
+   "antes": {
+    "beneficiario": "MORRINHOS FUTEBOL CLUBE",
+    "localizacao": "MORRINHOS"
+   },
+   "agora": {
+    "beneficiario": "FEDERA AO GOIANA DE DESPORTOS UNIVERSITARIOS",
+    "localizacao": "GOIANIA"
+   }
+  },
+  {
+   "numero": "1079",
+   "autor": "DEP. JAMIL CALIFE",
+   "valor": "200000.00",
+   "tipo": "trocou",
+   "antes": {
+    "beneficiario": "ASSOCIACAO NOVO HORIZONTE",
+    "localizacao": "GOIANIA"
+   },
+   "agora": {
+    "beneficiario": "ASSOCIACAO BENEFICENTE ESPORTIVA CATALANA E OUVIDORENSE",
+    "localizacao": "GOIANIA"
+   }
+  }
+ ],
  "linhas": [
   {
    "autor": "DEP. AMAURI RIBEIRO",
@@ -34,9 +760,9 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "2278d28fe2024349af8999a608f85caad6bad2221076e613895c0f9e5212bfe5"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "322dafdf8304dab839a7ed300f2034416e465f4dbdf5931fa23e4b9069229eec"
   },
   {
    "autor": "DEP. AMAURI RIBEIRO",
@@ -50,41 +776,57 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "df536647271935aeb986c664e2b3b71665732bba37ab4ae64f9f3c49dfaf47a2"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "ecb0c50eedf6ec73e9aa2a565a2adf9eea7acafbe117df589f99d17f4b7ced9c"
+  },
+  {
+   "autor": "DEP. AMAURI RIBEIRO",
+   "numero": "617",
+   "beneficiario": "POLICIA MILITAR",
+   "cnpj_fonte": "01.409.671/0001-73",
+   "cnpj": "01409671000173",
+   "area": "Demais Áreas",
+   "objeto": "CUSTEIO PARA AQUISIÇÃO DE MATERIAIS PARA O PRESÍDIO MILITAR DA POLÍCIA MILITAR DO ESTADO DE GOIÁS",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "50000.00",
+   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "ba233227161d6ab7374f1feafa103b2a5180bb3a22ee8501260fb9a04389d230"
   },
   {
    "autor": "DEP. AMILTON FILHO",
    "numero": "61",
-   "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
-   "cnpj_fonte": "57.384.514/0001-05",
-   "cnpj": "57384514000105",
+   "beneficiario": "ASSOCIACAO SEM FRONTEIRAS ANJOS DA PAZ - ASFAP",
+   "cnpj_fonte": "37.275.880/0001-19",
+   "cnpj": "37275880000119",
    "area": "Demais Áreas",
-   "objeto": "Investimento - entidade privada",
+   "objeto": "Custeio - entidade privada",
    "localizacao": "GOIANIA",
-   "gnd": "04",
+   "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "14cea18f47361c58e383adf7cd0d0142cd0ca6cfa7f4a39c8a4542b03e1aeebf"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "3c8d42c95fefac7e6f0dd49d2f0fbf6f291b34893fbf0a5aa24afbadb9a8bf10"
   },
   {
    "autor": "DEP. ANDERSON TEODORO",
    "numero": "75",
-   "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
-   "cnpj_fonte": "57.384.514/0001-05",
-   "cnpj": "57384514000105",
+   "beneficiario": "INSTITUTO CERRADO NATIVO",
+   "cnpj_fonte": "07.284.480/0001-09",
+   "cnpj": "07284480000109",
    "area": "Demais Áreas",
-   "objeto": "Investimento - entidade privada",
+   "objeto": "Custeio - entidade privada",
    "localizacao": "GOIANIA",
-   "gnd": "04",
+   "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "db04ef123aeb6c7e9b3e384d317a008714bea0eaca4c43b57f3c4eecadc72c71"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "20c54adc3a039020c2d041afd00bbfb13d86c0f35e1154e6dd6e88823841ae55"
   },
   {
    "autor": "DEP. ANDERSON TEODORO",
@@ -98,9 +840,9 @@
    "gnd": "03",
    "valor": "350000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "dfd7143b2dbbfd3db40da22c7e6de0b7baad80670d9d39b880d14a6816bfef42"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "1efb3cd039f751e49bba1a9eba6bdd2d1b43d1ed1e5666b1252e48f5e6c50319"
   },
   {
    "autor": "DEP. ANDRÉ DO PREMIUM",
@@ -114,9 +856,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "3d379c3b8602fac9aa88d77e3ab53c9da0997d9bd761fcdd21057d63501c1d49"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "fb7a90e5ad93801f1b7a7fcbf7b6e888f92c9f22132e89d158bb05cd50cd41dd"
   },
   {
    "autor": "DEP. ANDRÉ DO PREMIUM",
@@ -130,12 +872,12 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "da0296fdabf85489984881a82371728d5b802b39ac5782cddb0998c5cf8944fc"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "704f86e855521a379f884af6a5adaf5c8b964cc8a026bcff1abb8f1b28aa842c"
   },
   {
-   "autor": "DEP. ANTONIO GOMIDE",
+   "autor": "DEP. ANTÔNIO GOMIDE",
    "numero": "57",
    "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
    "cnpj_fonte": "57.384.514/0001-05",
@@ -146,12 +888,12 @@
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "479cad593c8b830311ff69d7008e1dbc9e2df3c99d9808ee84c4722a9ba83752"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "ea784981f585a1c4d763c979d76cca29dc32e6e32d4200091bea3eb781019ebe"
   },
   {
-   "autor": "DEP. ANTONIO GOMIDE",
+   "autor": "DEP. ANTÔNIO GOMIDE",
    "numero": "721",
    "beneficiario": "INSTITUTO BRASILEIRO DE BENEMERENCIA E INTEGRACAO DO SER - IBBIS",
    "cnpj_fonte": "08.882.451/0001-01",
@@ -162,57 +904,25 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "d88077eddfe2674df75c1ae2147dabb705584cebb75a6ecd96610a5f96f6a861"
-  },
-  {
-   "autor": "DEP. BIA DE LIMA",
-   "numero": "68",
-   "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
-   "cnpj_fonte": "57.384.514/0001-05",
-   "cnpj": "57384514000105",
-   "area": "Demais Áreas",
-   "objeto": "Investimento - entidade privada",
-   "localizacao": "GOIANIA",
-   "gnd": "04",
-   "valor": "100000.00",
-   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "95a73746dcd127399108476d28c62977c6a7755c166b4bae9e8350ac188c1ac3"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "1e0b5081455e365e188e466da530816a7900a5f4b3d71224cbf8b56f43aaffe1"
   },
   {
    "autor": "DEP. BRUNO PEIXOTO",
    "numero": "312",
-   "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
-   "cnpj_fonte": "57.384.514/0001-05",
-   "cnpj": "57384514000105",
+   "beneficiario": "ENTIDADE DE ADMINISTRACAO GOIANA DE VOLEIBOL",
+   "cnpj_fonte": "07.234.802/0001-05",
+   "cnpj": "07234802000105",
    "area": "Demais Áreas",
-   "objeto": "Investimento - entidade privada",
+   "objeto": "AQUISIÇÃO DE VEICULO PARA FEDERAÇÃO DE VÔLEI",
    "localizacao": "GOIANIA",
    "gnd": "04",
    "valor": "200000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "bb683cbb94131da45a6044e89a916ee5f501d5a018c505e15ad033387b61fc68"
-  },
-  {
-   "autor": "DEP. CAIRO SALIM",
-   "numero": "892",
-   "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
-   "cnpj_fonte": "57.384.514/0001-05",
-   "cnpj": "57384514000105",
-   "area": "Demais Áreas",
-   "objeto": "Investimento - entidade privada",
-   "localizacao": "GOIANIA",
-   "gnd": "04",
-   "valor": "100000.00",
-   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "fd50693a65661edff60808cc0b7971692b53cb2a3db41aa960710ec6b58f8e40"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "912048ceb0c5b8b5703c3ec843e3e5da240314f754d9d4e8c762857a73898d21"
   },
   {
    "autor": "DEP. CAIRO SALIM",
@@ -221,14 +931,14 @@
    "cnpj_fonte": "22.878.954/0001-34",
    "cnpj": "22878954000134",
    "area": "Demais Áreas",
-   "objeto": "Custeio de eventos da 79ª Exposição Agropecuária de Goiânia (Pecuária de Goiânia 2026) que será realizada entre os dias",
+   "objeto": "Custeio de eventos da 79ª Exposição Agropecuária de Goiânia (Pecuária de Goiânia 2026) que será realizada entre os dias 14 a 24 de maio de 2026 no Parque de Exposições Pedro Ludovico Teixeira. O Recurso será destinado a realização de eventos na modalidade Agropecuária, garantindo parte dos custos do evento para a entrada gratuita em todos os dias, mediante retirada de ingresso online ou na bilheteria, doação de 1kg de alimento não perecível para retornar a comunidade Goiana na modalidade de doações, além de garantir entretenimentos a toda população de Goiás.",
    "localizacao": "GOIANIA",
    "gnd": "03",
    "valor": "1000000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "862939c00fb9ceee0a64aa6e9a2c4e06319361107122dd7528f6a65b42c38e8a"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "82fea010b7f4e2b3002f191b20a50d1b6d5354dc9cc0b867fe77d4b847f194dd"
   },
   {
    "autor": "DEP. CHARLES BENTO",
@@ -242,9 +952,9 @@
    "gnd": "03",
    "valor": "500000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "36a5e6e3e857f9bad64f66dc6766872d3ddb9c2fe4e24b492832fae95731c918"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "d1187f25a1ecfa60bcffc675bd674157462e61ce42c905c3203f43f0248eeeef"
   },
   {
    "autor": "DEP. CLÉCIO ALVES",
@@ -258,9 +968,25 @@
    "gnd": "04",
    "valor": "200000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "fdbbce776bc8a596e9f57e69f142a9892b15b4f961a952d33152736edc42787d"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "43dcbdf880657907a14dee0d498c76d5b1bfd786646ed27d6f912751c3a2fb0c"
+  },
+  {
+   "autor": "DEP. CLÉCIO ALVES",
+   "numero": "953",
+   "beneficiario": "Associação Evangélica Interdenominacional Vida Abundante",
+   "cnpj_fonte": "04.023.252/0001-97",
+   "cnpj": "04023252000197",
+   "area": "Demais Áreas",
+   "objeto": "CUSTEIO",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "220000.00",
+   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "6dc1ef1cd184d9f7461dca3c8959e71e6d55d36e3a91042cf6acb344b8031eb2"
   },
   {
    "autor": "DEP. CORONEL ADAILTON",
@@ -274,41 +1000,41 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "23addf4bb98d6ac408b0796bbfe60fe3252dbf6058c28925f865cfe67c3f3f2a"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "7c8d4f1027881d7c82f294b265826c893bb88267faf20ada4c69948939871e1d"
   },
   {
    "autor": "DEP. CORONEL ADAILTON",
    "numero": "62",
-   "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
-   "cnpj_fonte": "57.384.514/0001-05",
-   "cnpj": "57384514000105",
+   "beneficiario": "INSTITUTO BURITI",
+   "cnpj_fonte": "16.695.808/0001-70",
+   "cnpj": "16695808000170",
    "area": "Demais Áreas",
-   "objeto": "Investimento - entidade privada",
+   "objeto": "Custeio - entidade privada",
    "localizacao": "GOIANIA",
-   "gnd": "04",
+   "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "6a9234669f7d3bf7ff76037ea3d85800f8162b40c5bf057fd6b77ed578d33899"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "26030b97ba5929a4c38b1485b5880d268b2fe9acfdcd0b0a9f092e9517b33261"
   },
   {
    "autor": "DEP. CORONEL ADAILTON",
    "numero": "748",
-   "beneficiario": "GRANDE LOJA MACONICA DO ESTADO DE GOIAS",
-   "cnpj_fonte": "01.242.015/0001-29",
-   "cnpj": "01242015000129",
+   "beneficiario": "loja Marçonica Adonhiram",
+   "cnpj_fonte": "01.659.382/0001-22",
+   "cnpj": "01659382000122",
    "area": "Demais Áreas",
    "objeto": "Custeio",
    "localizacao": "GOIANIA",
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "8a0976c761e6e67632af57d0f47e2bfc0893fc5c2ecea1d25ebfb95b7cc97490"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "b448630946a1015e2e1093acabe9f1c1608b99d7a805655d6ce8fd1bbf0cd56a"
   },
   {
    "autor": "DEP. CORONEL ADAILTON",
@@ -322,9 +1048,9 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "3ce39a76214ec591fd3799c0692a77db2d9aa50601a8a057986edd637065e886"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "5d061f2120fc3d15444388168c3adcbd0beaef46c4734b7d43b359ed31fded15"
   },
   {
    "autor": "DEP. CORONEL ADAILTON",
@@ -338,9 +1064,57 @@
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "a3b4e51543e28c6dfc7765d2eddd6ba7dcc71ed8b4a7f4a9a803f50fed13e60c"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "b04ed93d4c146a63ad0f61ae002f884fb481475268b9759b9ee48b3893f5ab3c"
+  },
+  {
+   "autor": "DEP. CORONEL ADAILTON",
+   "numero": "830",
+   "beneficiario": "ASSOCIACAO ESPORTIVA VOLEI PRO",
+   "cnpj_fonte": "34.245.201/0001-70",
+   "cnpj": "34245201000170",
+   "area": "Demais Áreas",
+   "objeto": "INVESTIMENTO",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "100000.00",
+   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "79bff9b8252a4c59c41bfd4faccbc5af46c6170989f0869103a1819288125f04"
+  },
+  {
+   "autor": "DEP. CORONEL ADAILTON",
+   "numero": "960",
+   "beneficiario": "ACINOVE - GO ASSOCIAÇÃO CULTURAL ITALIANA DE NOVA VENEZA GOIÁS",
+   "cnpj_fonte": "53.405.594/0001-87",
+   "cnpj": "53405594000187",
+   "area": "Demais Áreas",
+   "objeto": "Investimento",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "50000.00",
+   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "04960bdf318c04317c87e8b2954ebd4c2c164e1aadae3353ec6ad9f371df7948"
+  },
+  {
+   "autor": "DEP. CORONEL ADAILTON",
+   "numero": "977",
+   "beneficiario": "INSTITUTO BURITI",
+   "cnpj_fonte": "16.695.808/0001-70",
+   "cnpj": "16695808000170",
+   "area": "Demais Áreas",
+   "objeto": "Custeio",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "100000.00",
+   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "80d33700706a726e0ee744663c07c96ea98201321f01e36a4e7d7abf69c57bc2"
   },
   {
    "autor": "DEP. CRISTIANO GALINDO",
@@ -354,9 +1128,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "715816f8f5a8c634eda0241c37316e76fcca972ca26a8fbc37c44fd2b887a43d"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "11fa9d8c04ffbc1ba45ce87f611b35e554b57272714fb715879d661e5bd42371"
   },
   {
    "autor": "DEP. CRISTIANO GALINDO",
@@ -370,9 +1144,9 @@
    "gnd": "04",
    "valor": "60000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "e9558cd655c36830d37e990018e58da886f6af5c814c55a7e63fd7f1dc36655b"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "af1955f2104618998e60fa31493aafe0550a4137fb2d41cc22fdbcba474f431c"
   },
   {
    "autor": "DEP. CRISTIANO GALINDO",
@@ -386,9 +1160,9 @@
    "gnd": "03",
    "valor": "150000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "9628fbf985c623b07d87fc70ef7e2a97f4d60cf4a276ca32be758a0afaecae04"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "756d5fdfb65b53f97be2e2622979cf28c0d9cb7a12b5b807b5e418bc358bfc3e"
   },
   {
    "autor": "DEP. CRISTIANO GALINDO",
@@ -402,9 +1176,9 @@
    "gnd": "03",
    "valor": "200000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "e98b59b242037e38281081acd6af646aab7b302a0d7d0fd7138ff25629cd33ea"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "90dcf3465b8b6c6eb59ab926fa0edf2518d9e73be726d06815fe5864ee9af93e"
   },
   {
    "autor": "DEP. DELEGADO EDUARDO PRADO",
@@ -418,9 +1192,9 @@
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "06afd42cc0c55cbf36e6803e1e855f2d802775fc9eb7acac4ca5c79fc6a6dbb6"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "eede3614bf36fd92dbb1fc70823e712356223303504890aba2812fc3a62a8b3f"
   },
   {
    "autor": "DEP. DELEGADO EDUARDO PRADO",
@@ -434,9 +1208,25 @@
    "gnd": "03",
    "valor": "1200000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "de383b7e6f8d4afb1fd5093a56b25dd1f7d39825a8e3ce02c8ce3eb9423a6d05"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "7c94c69183f8ab7ee5bd280bf6d93ff0026a275a7fe75aca46b43d94d1b58d5c"
+  },
+  {
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "numero": "659",
+   "beneficiario": "FEDERA AO GOIANA DE DESPORTOS UNIVERSITARIOS",
+   "cnpj_fonte": "01.283.845/0001-02",
+   "cnpj": "01283845000102",
+   "area": "Demais Áreas",
+   "objeto": "Custeio",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "50000.00",
+   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "514addd29cdabd488a71a73ff70ee4e7cae8248b1bdf93245faa6968ea065e35"
   },
   {
    "autor": "DEP. DR. GEORGE MORAIS",
@@ -450,9 +1240,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "fa8ec5be1cc53373d6df0f9e504dfbf70caabced6b777135b8a5faf979be431b"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "a77ee1f3b08b724326244ff5de2e63ec2bf38934fcb163ffbf1056879b02e043"
   },
   {
    "autor": "DEP. DR. GEORGE MORAIS",
@@ -466,9 +1256,9 @@
    "gnd": "04",
    "valor": "250000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "22adf68e6a31d0a712da2fb76c0a5c611d935dc86730825bfcf16c15a90aa14f"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "3e4a59ad46970ce6cfcef0d16c7eaf6fb715d1c692ed5d548c9c347993d57175"
   },
   {
    "autor": "DEP. GUGU NADER",
@@ -482,9 +1272,9 @@
    "gnd": "04",
    "valor": "150000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "43505278a5fc4da16fe9b857333b49a43c0f79624f116e41f20c265b3856a09c"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "ae99e96dbed8f34968f87babc9e2cf2d078dcd6b0fab4fe1ef3a97e4ac808a31"
   },
   {
    "autor": "DEP. GUGU NADER",
@@ -498,73 +1288,25 @@
    "gnd": "04",
    "valor": "160000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "25329e9a571757c8ce304471a23206e9411f9e064f532635956fcf334202224b"
-  },
-  {
-   "autor": "DEP. GUGU NADER",
-   "numero": "691",
-   "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
-   "cnpj_fonte": "57.384.514/0001-05",
-   "cnpj": "57384514000105",
-   "area": "Demais Áreas",
-   "objeto": "Investimento - entidade privada",
-   "localizacao": "GOIANIA",
-   "gnd": "04",
-   "valor": "200000.00",
-   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "3afc0ce204c1aa284f347390319e7a043f371dbfd3f3a51c75220b7a69a6b72c"
-  },
-  {
-   "autor": "DEP. GUSTAVO SEBBA",
-   "numero": "77",
-   "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
-   "cnpj_fonte": "57.384.514/0001-05",
-   "cnpj": "57384514000105",
-   "area": "Demais Áreas",
-   "objeto": "Investimento - entidade privada",
-   "localizacao": "GOIANIA",
-   "gnd": "04",
-   "valor": "100000.00",
-   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "0aa5515e3e976166f9804ea6ba7ce04c5efdc81766b0191b26d228bd512706e6"
-  },
-  {
-   "autor": "DEP. GUSTAVO SEBBA",
-   "numero": "675",
-   "beneficiario": "SECRETARIA DE ESTADO DA RETOMADA",
-   "cnpj_fonte": "37.992.607/0001-05",
-   "cnpj": "37992607000105",
-   "area": "Demais Áreas",
-   "objeto": "Custeio",
-   "localizacao": "GOIANIA",
-   "gnd": "03",
-   "valor": "1000000.00",
-   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "77288ccd70955a60b18bde023565d9fe4f85593a1c8fff2eb1b51bd42782c6b5"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "6b804ce9a54e7b7395c65b6e6f6297b0f5a784b532ef44d4a20903517bd1e99e"
   },
   {
    "autor": "DEP. HENRIQUE CESAR",
    "numero": "53",
-   "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
-   "cnpj_fonte": "57.384.514/0001-05",
-   "cnpj": "57384514000105",
+   "beneficiario": "AFIP - ASSOCIACAO FILANTROPICA ISABEL PRADO",
+   "cnpj_fonte": "32.475.586/0001-37",
+   "cnpj": "32475586000137",
    "area": "Demais Áreas",
-   "objeto": "Investimento - entidade privada",
+   "objeto": "Investimento para aquisição de veículo para a Associação Filantrópica Isabel Prado - AFIP",
    "localizacao": "GOIANIA",
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "02fb808388c459d2bf3f1fab6820d4df37ac1c55e5878d2f98f8cae0e0164b1e"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "897160ddbb52541324526891ecee7d2345f47ff66ef5b0f6546f280bec5db3ad"
   },
   {
    "autor": "DEP. ISSY QUINAN",
@@ -578,9 +1320,9 @@
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "c69d5424963e1e91556bd693360678586e2e50c778d5de19b3f2c4fc117c9ed0"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "17486e717044f81932632817692d551ce15bddcbc09c3b7ba640ea6fdfea8133"
   },
   {
    "autor": "DEP. JAMIL CALIFE",
@@ -594,25 +1336,25 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "d2a7a31ce2c3a1d7d6cd70ae1384e42d5ad7f458dae08b6820966ec9c9a3a3cc"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "eab678f228bc35b66aacfd7fccf5aae8a6da1d51af373fbd36f18435d90fb73e"
   },
   {
    "autor": "DEP. JAMIL CALIFE",
    "numero": "1079",
-   "beneficiario": "ASSOCIACAO NOVO HORIZONTE",
-   "cnpj_fonte": "30.448.075/0001-09",
-   "cnpj": "30448075000109",
+   "beneficiario": "ASSOCIACAO BENEFICENTE ESPORTIVA CATALANA E OUVIDORENSE",
+   "cnpj_fonte": "08.652.127/0001-05",
+   "cnpj": "08652127000105",
    "area": "Demais Áreas",
-   "objeto": "Custeio - entidade privada",
+   "objeto": "Custeio - entidade privada.",
    "localizacao": "GOIANIA",
    "gnd": "03",
    "valor": "200000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "42f13ab8214345e1272f2262218e31ecaf340c4285b1a2413000adbfa0bdecb5"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "3221b762d9624ce3f035b7a0deea1524fd27f8e12621f3bbdbd312d31606d62f"
   },
   {
    "autor": "DEP. JAMIL CALIFE",
@@ -626,9 +1368,9 @@
    "gnd": "03",
    "valor": "350000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "8de5aa8045158e9c4aab9d1d06a77dc4f6ea730dd21edd17a742adf92f4c2651"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "fc8e629fe9e475d7335d32850a2a5d46c3e73c014c3429c9a9be04b6c26b1cb2"
   },
   {
    "autor": "DEP. JÚLIO PINA",
@@ -642,9 +1384,9 @@
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "717746536e3cd6dff4ddb9bf33565822003a157c4418638112607a2e8471555f"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "f065599dae93b6564c3bdca21eac7293af178359c74942e23d2d81be96da04ad"
   },
   {
    "autor": "DEP. JÚLIO PINA",
@@ -658,9 +1400,9 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "528c3cca5815835c718e52799af2c730e8d232321ca007424a79bc17ca3c270f"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "e181428b541ac63d9a7dfe9cbf00a027b0ad3543caf7e6bebf9e3958c6444016"
   },
   {
    "autor": "DEP. JÚLIO PINA",
@@ -674,9 +1416,9 @@
    "gnd": "04",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "fcdaaeddcd6bc6d4b50114a6081ecefd0caec3f8f4d91b38e2f0b1f3fc9bc428"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "30d9c8f03e6018c94c27c2c400a6d915fd1ae9718b20d5af42a04f06fdb2e7fb"
   },
   {
    "autor": "DEP. JÚLIO PINA",
@@ -690,25 +1432,25 @@
    "gnd": "04",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "09a96528e41e0c094294e626a1840f66799dd193161b9aac1852f585d070ceda"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "b07cea88c86c6457c5c73dd5c49756dc93dd9c57f2e2b9b2c382c18f0d0d2393"
   },
   {
    "autor": "DEP. JÚLIO PINA",
    "numero": "406",
-   "beneficiario": "SINDICATO DOS SERVIDORES PUBLICOS MUNICIPAIS DE ITAUCU",
-   "cnpj_fonte": "51.461.827/0001-33",
-   "cnpj": "51461827000133",
+   "beneficiario": "SINDICATO RURAL DE IPORA",
+   "cnpj_fonte": "01.157.650/0001-08",
+   "cnpj": "01157650000108",
    "area": "Demais Áreas",
-   "objeto": "Investimento para entidade.",
+   "objeto": "Custeio para entidade.",
    "localizacao": "GOIANIA",
-   "gnd": "04",
+   "gnd": "03",
    "valor": "150000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "6612466ec6bd5ec4aa81599895e1d6c36b76bec5c76a067a4f79ef39593dbd96"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "2209eaa9155bd8f5a0d5cef387ca31a4e60b21c5a375bd410dd63ce3189832c5"
   },
   {
    "autor": "DEP. JÚLIO PINA",
@@ -722,9 +1464,9 @@
    "gnd": "04",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "3bd4a0c5760755dd91a00b6606c544a8b6e1e7b7c46a1517758c014ef1a38537"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "98c53b15a32f612417c6b267d0205c686a93a275ed1321e02156134153798aa5"
   },
   {
    "autor": "DEP. JÚLIO PINA",
@@ -738,9 +1480,9 @@
    "gnd": "04",
    "valor": "300000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "bd9b4436c86f483cf6761d397697d2869b378440f48e4df8c45d6aadc8fc132b"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "877d6800598b80bc2f24a4986da2279ba01b9a340f86f7f1b09827febf8022da"
   },
   {
    "autor": "DEP. JÚLIO PINA",
@@ -754,9 +1496,9 @@
    "gnd": "04",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "ea22d78c9fb76cf9c2474da9c9323c92a612fb4267a96db74373773e0dcc00a6"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "468884d63c6261abb54a71a39d6cad3950d875035ab5f68b9f8ab4ea79207155"
   },
   {
    "autor": "DEP. JÚLIO PINA",
@@ -770,9 +1512,41 @@
    "gnd": "04",
    "valor": "70000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "0d4e355fa694e171c2f3e8734d7d2c620320db79f66373839c212cd8990c0ba7"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "9d25c56c39cbb01a9423068c804bea9e06aa3c60bb35acd9dd18db0c8fb65732"
+  },
+  {
+   "autor": "DEP. JÚLIO PINA",
+   "numero": "637",
+   "beneficiario": "SINDICATO RURAL DE IPORA",
+   "cnpj_fonte": "01.157.650/0001-08",
+   "cnpj": "01157650000108",
+   "area": "Demais Áreas",
+   "objeto": "Custeio- entidade privada.",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "50000.00",
+   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "8398e2c5abf4ca8be34f49d0c47b64c04133ff600a972572f9bd6fbbf6ce169c"
+  },
+  {
+   "autor": "DEP. JÚLIO PINA",
+   "numero": "933",
+   "beneficiario": "INSTITUTO DOS RAROS CHRISTIANE TOLEDO",
+   "cnpj_fonte": "39.285.725/0001-09",
+   "cnpj": "39285725000109",
+   "area": "Demais Áreas",
+   "objeto": "Custeio para entidade.",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "50000.00",
+   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "5dec3194ab3010801cdcb2d333e1c24ca6cbbae1f60b8da6ecbf699280c22fdd"
   },
   {
    "autor": "DEP. JÚLIO PINA",
@@ -786,41 +1560,25 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "9f7bf63af3b1f7ac903a7c7038892e05d6404da739d4a6b7a2be01bc4fb4fb41"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "6eba32e75301adf40b86584b978831f9070293b58bfd667f693a9a2c3caa7c1e"
   },
   {
    "autor": "DEP. LINEU OLIMPIO",
    "numero": "74",
-   "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
-   "cnpj_fonte": "57.384.514/0001-05",
-   "cnpj": "57384514000105",
+   "beneficiario": "ASSOCIAÇÃO MOVIMENTO DE AMOR E NUTRIÇÃO UNIVERSAL",
+   "cnpj_fonte": "57.310.159/0001-20",
+   "cnpj": "57310159000120",
    "area": "Demais Áreas",
-   "objeto": "Investimento - entidade privada",
+   "objeto": "Custeio - Entidade Privada",
    "localizacao": "GOIANIA",
-   "gnd": "04",
+   "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "c4fb62418c5a48d69b496b650c406e5c8ef56360342d6ceeb43bf9eee93836e4"
-  },
-  {
-   "autor": "DEP. LUCAS DO VALE",
-   "numero": "83",
-   "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
-   "cnpj_fonte": "57.384.514/0001-05",
-   "cnpj": "57384514000105",
-   "area": "Demais Áreas",
-   "objeto": "Investimento - entidade privada",
-   "localizacao": "GOIANIA",
-   "gnd": "04",
-   "valor": "100000.00",
-   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "508d4e7528802cabc3423af59d9ea0904e8350ee911d41c1bf5df9baab55c57e"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "424bc25fdd91dadecfd4a8f1a9830292235bf1b077b65475b1ef88f8f23a8f86"
   },
   {
    "autor": "DEP. LUCAS DO VALE",
@@ -834,9 +1592,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "20c02e7884fc2bc3f445bb5c3e5eeddcb085908f7c9c01051ea16a1c289d3931"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "0210bb49a25382734b12ef3af37948e8edd799ee3aaf70486279a3501ec6b03d"
   },
   {
    "autor": "DEP. LUCAS DO VALE",
@@ -850,41 +1608,41 @@
    "gnd": "03",
    "valor": "200000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "8407e9ce013cac1661122201588ef169622087d993ca697c350930e94f86fd44"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "c88bb27f0ea98d96225c8f9ef7a7a9466344c4411a14424e37ee83a489b2e35d"
   },
   {
    "autor": "DEP. LUCAS DO VALE",
    "numero": "111",
-   "beneficiario": "ASSSOCIACAO DE CAMARAS MUNICIPAIS E VEREADORES DE GOIAS",
-   "cnpj_fonte": "33.601.006/0001-73",
-   "cnpj": "33601006000173",
+   "beneficiario": "AÇÃO SOCIAL PAROQUIAL DE PARAÚNA",
+   "cnpj_fonte": "02.333.151/0001-97",
+   "cnpj": "02333151000197",
    "area": "Demais Áreas",
-   "objeto": "Veículo",
+   "objeto": "Recurso destinado para investimento.",
    "localizacao": "GOIANIA",
    "gnd": "04",
    "valor": "120000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "b88a9dea7e10fbbb5ef1cac68b8c93dd918edb833fa89aa5357ecba470b540c2"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "0510cecea15966c8905c50df384df8a059015abfc3594ac80543b69b019dae4a"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
    "numero": "54",
-   "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
-   "cnpj_fonte": "57.384.514/0001-05",
-   "cnpj": "57384514000105",
+   "beneficiario": "ASSOCIACAO BENEFICENTE CRISTO REI - OBRAS DE MISERICORDIA",
+   "cnpj_fonte": "46.924.680/0001-30",
+   "cnpj": "46924680000130",
    "area": "Demais Áreas",
-   "objeto": "Investimento - entidade privada",
+   "objeto": "Aquisição de aparelhagem de som e instrumentos musicais.",
    "localizacao": "GOIANIA",
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "ac54c9527f4f9abe6294a8b7e42565dd0a83d5094053a8dbc9d7ae3a944426ea"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "822fbb49d650ad337462e6584f64976c2fa387f8b023241447228304be95c8d3"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -898,9 +1656,9 @@
    "gnd": "04",
    "valor": "130000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "dea25ff94fd36c80dffd18b2b316863436deb2f4247734c4468995f6769f355f"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "cbcb1a48589eccf2d9559b7f64fcd0458f067a8850c1b3421e217fc7771e6d12"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -914,9 +1672,9 @@
    "gnd": "04",
    "valor": "120000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "4b29ece0346a6c4a12e2b349308669b87800e7e8517c0e9584cfe205a4e5d27f"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "3d390932c216b631ad5364a80f9818cfaaa2b1f9ee66459a4d95835cd5f7f7b7"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -930,9 +1688,9 @@
    "gnd": "04",
    "valor": "80000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "0e9a6e05fdf52f4b6f53a0a7aae9333172af8c3e474bcf78dff81f5f2fb0dfe2"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "ee427f7e419275cc526bce659fabf8d3ce2d69001f3080a6bc1effd7cee130f3"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -946,9 +1704,9 @@
    "gnd": "04",
    "valor": "380000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "390a1afd342564787405bfb4b34153d25eea3d71e800a8fd62a825084b123eac"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "9cb3a5f4f8fc036e3a5eceaf6c1d8425f400e45808236633ea72e6d0d3fbb74a"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -962,9 +1720,9 @@
    "gnd": "04",
    "valor": "120000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "fca74503031681c5452c48f88b8fa18c51395af0c8ad1746130c0fa88d3fa571"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "132422316a4c897058f15091c3efb4bc0965fdd376ef1ed89df3ebabe7073bbe"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -978,9 +1736,9 @@
    "gnd": "04",
    "valor": "130000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "0bb850b7627b50c138ea6676584c671f5cbc5f057c0dab02b2c399f80f2c2a3e"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "87e0b872ca63ab7809b0889f89d68e20cd90ba66a560bb4d4ab0f02b9fdce072"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -994,9 +1752,9 @@
    "gnd": "04",
    "valor": "200000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "60949dccfd0cca2621f2c8ed2f02bd57d061185fbdb11513f6b34d997358ec4e"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "b736ec96a5f4f6bac1ae534dc456643bef4636d415ef98c47b48d6a4c07e3b7e"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -1010,9 +1768,9 @@
    "gnd": "04",
    "valor": "301753.75",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "a7a8beac1870bfdc816a0bb62de92cec44ac7f733ef8605603f2e57336f26a03"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "68b439d77ee74ee1fe57459842057e99214cfa74b61d31466ce2fa88b7b54c97"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -1026,9 +1784,9 @@
    "gnd": "04",
    "valor": "200000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "ea4f1217a4d9d1e34a22e8f987c0cebd26b130993e9b449f8544f068714dffbe"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "ac9651fd3f3eb97e5525d3e576a0ef39ce180366244b730a94d18c3b03c88f99"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -1042,9 +1800,9 @@
    "gnd": "04",
    "valor": "300000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "a909fb3c156834cef20fbd1af31f1e8b0bc41fa35df5a4fdcd1516a4d0ac1e44"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "721d2bf28a562e5a2176b19d70c5e06ad33958a71d7e1028172061d5999b5ee2"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -1058,9 +1816,25 @@
    "gnd": "04",
    "valor": "320000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "3cebef0ebb296aa885553c0af84d676f0328014d9b0d686610c5ba70487d488b"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "74005482251b18607bcb829b9f75bc12f4d5981e9a57f1602770fea00c30d9ca"
+  },
+  {
+   "autor": "DEP. MAJOR ARAÚJO",
+   "numero": "277",
+   "beneficiario": "CORPO DE BOMBEIROS MILITAR",
+   "cnpj_fonte": "33.638.099/0001-00",
+   "cnpj": "33638099000100",
+   "area": "Demais Áreas",
+   "objeto": "Aquisição de condecorações.",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "100000.00",
+   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "8fb0260d0e636fb323612f1d5e11c2ae3ec642930d8011636fae11468d070ff3"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -1074,9 +1848,9 @@
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "aeaccf72050f070f0014f5713be9defb9a3a26b941021dc63a9c13cf4d40a532"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "de33ec523b8c29988858f54137f86c4f91b27e2a471c40f2dccea552977707b5"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -1090,12 +1864,12 @@
    "gnd": "04",
    "valor": "200000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "853af81ce86a0fadff012ab26ca42ed98f4ad52310340644b3626ab4eaec3d97"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "d70c0cfa0208696bbae5cdb70435d9a21fb11afbd5a8d798496b46b7d8d11df2"
   },
   {
-   "autor": "DEP. PAULO CEZAR",
+   "autor": "DEP. PAULO CEZAR MARTINS",
    "numero": "9",
    "beneficiario": "NUCLEO INTENSIVO DA SOLIDARIEDADE",
    "cnpj_fonte": "08.877.083/0001-03",
@@ -1106,12 +1880,12 @@
    "gnd": "03",
    "valor": "1200000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "b3490f592fa1af90c3889ad52fa60ed05c17eb5d45b29d2264cb9f87a55c6db8"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "7d06f670273f4155a3560c27e1c5a782294f7429647bbe4e6eccef58a6abe0d2"
   },
   {
-   "autor": "DEP. PAULO CEZAR",
+   "autor": "DEP. PAULO CEZAR MARTINS",
    "numero": "671",
    "beneficiario": "LIGA PRO- MELHORAMENTO DO SETOR UNIVERSITARIO",
    "cnpj_fonte": "25.107.582/0001-30",
@@ -1122,12 +1896,28 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "0a1fc0f0fa6a3b5959a789b78673a04db1b9fae73346a8272beb2d1ae50d68ca"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "95f7d45e9a7884fff6f562ca0944983d8c64a46d39faf0542a479d99af8244ec"
   },
   {
-   "autor": "DEP. PAULO CEZAR",
+   "autor": "DEP. PAULO CEZAR MARTINS",
+   "numero": "912",
+   "beneficiario": "ASSOCIACAO DOS PEQUENOS PRODUTORES DA REGIAO DO TAQUARI",
+   "cnpj_fonte": "02.372.966/0001-85",
+   "cnpj": "02372966000185",
+   "area": "Demais Áreas",
+   "objeto": "Investimento.",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "100000.00",
+   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "a26a8a8203f6df733135e66c0f1bb44a077caaaeaae7e2a0562d36b6e305cb2d"
+  },
+  {
+   "autor": "DEP. PAULO CEZAR MARTINS",
    "numero": "916",
    "beneficiario": "ASSOCIACAO DE MORADORES DOS BAIRROS FERNANDA PARK I E II VILA COMUNITARIA I II E III",
    "cnpj_fonte": "02.343.764/0001-05",
@@ -1138,28 +1928,44 @@
    "gnd": "03",
    "valor": "185300.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "6d7fac8539231a13775c8debb3466a21691c6f91887495c1d1462d48c15b799c"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "997626418761277be815d49083f28cf5ffecabd76f9cd9a4dc54cb3195207fc1"
   },
   {
-   "autor": "DEP. PAULO CEZAR",
-   "numero": "927",
-   "beneficiario": "Instituto Benedita Lobo",
-   "cnpj_fonte": "26.335.035/0001-75",
-   "cnpj": "26335035000175",
+   "autor": "DEP. PAULO CEZAR MARTINS",
+   "numero": "923",
+   "beneficiario": "CONSELHO COMUNITARIO DE SEGURANCA DE ARAGARCAS - GOIAS",
+   "cnpj_fonte": "29.085.126/0001-98",
+   "cnpj": "29085126000198",
    "area": "Demais Áreas",
-   "objeto": "Custeio - entidade privada",
+   "objeto": "Investimento.",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "100000.00",
+   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "6cd2c62ae87de7adc74c671775c3627ff8062cdd460797c081dcafda38e37549"
+  },
+  {
+   "autor": "DEP. PAULO CEZAR MARTINS",
+   "numero": "927",
+   "beneficiario": "CENTRO EDUCACIONAL EVANGELICO E ASSITENCIA SOCIAL",
+   "cnpj_fonte": "24.858.037/0001-13",
+   "cnpj": "24858037000113",
+   "area": "Demais Áreas",
+   "objeto": "Custeio",
    "localizacao": "GOIANIA",
    "gnd": "03",
    "valor": "70000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "af37d27a85f713bfbff558451dbd0813e2457561feac911ad3b38521bed9f1f5"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "9765aec65ff358729b3dc2bf253e6a5516e3e1b464b7d5727c97b4dc9364aae8"
   },
   {
-   "autor": "DEP. PAULO CEZAR",
+   "autor": "DEP. PAULO CEZAR MARTINS",
    "numero": "928",
    "beneficiario": "CASA DA ESPERANÇA",
    "cnpj_fonte": "21.693.133/0001-60",
@@ -1170,12 +1976,12 @@
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "d08e4e90dc1b13b8192c108bd8f0b395d8371b7332dfa88795449f2920ca4fd9"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "3ee88d79902da4a76dcb22e2763352ee6e86272131266167d8b426c5c2a2c4dd"
   },
   {
-   "autor": "DEP. PAULO CEZAR",
+   "autor": "DEP. PAULO CEZAR MARTINS",
    "numero": "963",
    "beneficiario": "ASSOCIAÇÃO DE EQUOTERAPIA E EQUITAÇÃO ABRAÇO AMIGO",
    "cnpj_fonte": "29.521.231/0001-22",
@@ -1186,9 +1992,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "90e6c243f749e4e734dab8290f3e2db293a525ae5e5ea690621afda6e50721fc"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "75190a1a0498cad42a9fb2953099736cd8a9d921013b1da8b3033896677e29ac"
   },
   {
    "autor": "DEP. RICARDO QUIRINO",
@@ -1202,9 +2008,9 @@
    "gnd": "03",
    "valor": "80000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "55a84555ca4cb1e6df0c6370b81ece9c143e308283daf3996022e00e8d957334"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "a9095aeed0dfcb39a88ddcdb41b992ed65ec53dd79dcec5461dda34fdd8adc1f"
   },
   {
    "autor": "DEP. RICARDO QUIRINO",
@@ -1218,9 +2024,9 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "ed5b11f4e9358ff8fd2ba6cc1c69440e749498853d1c8321947e6689e51a03a1"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "d354c9bc77e65468d55b77aa5221d1713d96918095043bf9c11494ca9031159c"
   },
   {
    "autor": "DEP. RICARDO QUIRINO",
@@ -1234,9 +2040,9 @@
    "gnd": "03",
    "valor": "600000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "8df27d57d9eba6325f37f5639ca69808f08dfb01ca171204338d305d1e52cc9d"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "b29ca8b0f8183551cb10a06a930db33875d408fed8aea90b02fb5cd5e8cd3684"
   },
   {
    "autor": "DEP. RICARDO QUIRINO",
@@ -1250,9 +2056,9 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "362c57a5a2a7eb795be5402c3a6da6c20bb9833a72a0fe7eceb2e7ab08c44a40"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "0e5aeac0b99beea4e6c1a34e1b65d2951dde431968a205bb8d02d689cee47668"
   },
   {
    "autor": "DEP. RICARDO QUIRINO",
@@ -1266,9 +2072,9 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "17e2d4e0c721c729208f9c8893bb538e7c8fbeae64773df13f2bbcd26f393850"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "b7db45be740ec86c3d41c2a3011ab8399e606bd66d00e314bcd6a0c29af75027"
   },
   {
    "autor": "DEP. RICARDO QUIRINO",
@@ -1282,9 +2088,9 @@
    "gnd": "03",
    "valor": "60000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "eb75c13732ab50a0bc12ebc523fa38b372047d5cd9f03ffc8c795413573a2c99"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "6cc20abfec7e057b36f70d2ffea55c8d7692cf1822d0d6c86c2bedeb0f443584"
   },
   {
    "autor": "DEP. RICARDO QUIRINO",
@@ -1298,9 +2104,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "133b7dedd1f89a6a3c53adfe9b9c1fbc42d0789899c80f94195f0606d0efdf6d"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "4455d39583820f9c6865453f0647d65a6a4b117e5ec65a02d7e960a2a011a013"
   },
   {
    "autor": "DEP. RICARDO QUIRINO",
@@ -1314,9 +2120,9 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "16ef2254706831862a7db913c5e7b6e92dc0a8cf0df5b7bd88e0afbc2fe51949"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "803f19a7d9ea449f6a2ea7388640b28a12f051794259f56baa3cd0ebed741999"
   },
   {
    "autor": "DEP. ROSÂNGELA REZENDE",
@@ -1330,9 +2136,9 @@
    "gnd": "03",
    "valor": "80000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "e2cc79ba6849f23c4a0c07a53f829556069fc830c9e782c3b80532dd9138482a"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "8bbdede8df44e66b29bdcb05eef839b5e47e3b41eca40ef45fa6b4171e13ef1c"
   },
   {
    "autor": "DEP. ROSÂNGELA REZENDE",
@@ -1346,9 +2152,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "08a7b71ee0dafa3955354929b756939e67f6b6f263d3f204c9108099437f840a"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "253f4ef2a1f7a1f83a541464c68c09acedc541293f435f15f3a6646fddb37467"
   },
   {
    "autor": "DEP. ROSÂNGELA REZENDE",
@@ -1362,9 +2168,25 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "7526d6b5976474cbf8f53b9111624d74dab54ba9369e52b4f30804779aa1b1b8"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "bde91fec11c55cf2373c5ee057c8c63ffa8ebd18b7adf715ec1e59604fb2b65d"
+  },
+  {
+   "autor": "DEP. ROSÂNGELA REZENDE",
+   "numero": "498",
+   "beneficiario": "ASSOCIACAO VIOLEIROS DO CERRADO",
+   "cnpj_fonte": "20.908.882/0001-03",
+   "cnpj": "20908882000103",
+   "area": "Demais Áreas",
+   "objeto": "Investimento",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "200000.00",
+   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "12b85b7bce4e943bca5f8905967e11ad223a4f423261cd29fadfcf5a90f0b8ba"
   },
   {
    "autor": "DEP. ROSÂNGELA REZENDE",
@@ -1378,9 +2200,9 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "8ed5a6fb64ba47d2ee4e750982944540d96093e6b60e03ae57c812037a6bf517"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "54a94613c77edecd376fdd26140a5e99862d54741981ec25115b5799dc73c250"
   },
   {
    "autor": "DEP. ROSÂNGELA REZENDE",
@@ -1394,25 +2216,25 @@
    "gnd": "03",
    "valor": "80000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "8cf44f8c70e9ba19bfd922817fe2dfb2a067e84bd964ce62fdaaf64d20cb42e1"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "5a656e37a643c6610dd2aaf43449dcf0120fe03ecc5b3c4e3ab9f7765313ead5"
   },
   {
    "autor": "DEP. RUBENS MARQUES",
    "numero": "82",
-   "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
-   "cnpj_fonte": "57.384.514/0001-05",
-   "cnpj": "57384514000105",
+   "beneficiario": "FRENTE GOIANA DE DESENVOLVIMENTO DOS COSTUMES E ARTES POPULARES",
+   "cnpj_fonte": "10.358.017/0001-79",
+   "cnpj": "10358017000179",
    "area": "Demais Áreas",
-   "objeto": "Investimento - entidade privada",
+   "objeto": "Apresente emenda visa fomentar a cultura no estado.",
    "localizacao": "GOIANIA",
-   "gnd": "04",
+   "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "57b77885a2b45d6d1a36a3e67f68d3f608eec8a769ac9dbd35fad6778bf955c9"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "da505d83b3575e5bc29b42ebea055a6361a79409d6df3b9dc2fd3a38144969ce"
   },
   {
    "autor": "DEP. TALLES BARRETO",
@@ -1426,9 +2248,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "dc64b59e578b0cd78f32c3335e0affc8500c530d61586102252fe4a724b3b385"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "cd6acc23f7373893468441c50ce2f63933ba11ec0b5a24ae56f9743604eea631"
   },
   {
    "autor": "DEP. VETER MARTINS",
@@ -1442,9 +2264,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "78dbc13f6e093be5574e9b9eaae46d26563bca80837c246bb1365f4091dc888e"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "95094ebfd5082fc75d2d8468cbcffb187a7de3f529e59fb32fa80f5aceb114ca"
   },
   {
    "autor": "DEP. VETER MARTINS",
@@ -1458,9 +2280,9 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "fd4a36c07319580c7266d7df69e52ff6452206d90d99972c3d5367962183618d"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "e30283fca6bb9a06d2bfd2e902350d98fd59758603876be353a5a9ccdbb0efa5"
   },
   {
    "autor": "DEP. VETER MARTINS",
@@ -1474,25 +2296,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "547b76cd980b3b2cedd9d3c41e2a4349d86dac248ad878dce687f156b79d0eba"
-  },
-  {
-   "autor": "DEP. VIRMONDES CRUVINEL",
-   "numero": "78",
-   "beneficiario": "INSTITUTO IRIS REZENDE MACHADO",
-   "cnpj_fonte": "57.384.514/0001-05",
-   "cnpj": "57384514000105",
-   "area": "Demais Áreas",
-   "objeto": "Investimento - entidade privada",
-   "localizacao": "GOIANIA",
-   "gnd": "04",
-   "valor": "100000.00",
-   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "03a80e66c9278fcbf911ad27ac4d8d9e364ace3899edb2696216068711b08931"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "be1ad631121845555bb7d47bd11612f36e9fb07aceb39a20ddeea887412b8438"
   },
   {
    "autor": "DEP. VIRMONDES CRUVINEL",
@@ -1506,9 +2312,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "d02a64ce10616d28e126a7a386e468ccdc38a3b86e750d0c9af2aa7d7d8e8e7d"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "ad0333422933aa452eeaf3f9a1c33e7603671108d5f51ae1ee66e015f2d236cb"
   },
   {
    "autor": "DEP. VIRMONDES CRUVINEL",
@@ -1522,9 +2328,9 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "3235d3a743cf31d256c54a80c3c736cc1f1dd412040dba0a131c41583280cc8c"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "aacf05f64b3420668482580c53837ea40d46d4ed31bf8388cce5e64265c529c6"
   },
   {
    "autor": "DEP. VIRMONDES CRUVINEL",
@@ -1538,9 +2344,9 @@
    "gnd": "03",
    "valor": "160000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "583c31b5dfe6a63dc8a2e39fe8ec9e9c597fff6e784157ff5b8352ffc796f901"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "7662e74dddc6b430cbd5bd727553687f9bf12506906f1cc37ea37191c1ca71c7"
   },
   {
    "autor": "DEP. VIRMONDES CRUVINEL",
@@ -1554,9 +2360,9 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "3445bce1a08c1e801ec1da8c371bcb9238f638ca071bb8fc74d998997040ab07"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "c43db7b6c8fc88a5f78ee001e111ced895a990504373a746393dc72042e2ce89"
   },
   {
    "autor": "DEP. VIVIAN NAVES",
@@ -1570,9 +2376,9 @@
    "gnd": "04",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "12cd5f9b19e21bb99923e8fe819e19f6481b78e449f9aa8aa25d8f5f820319c6"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "673752dd742a53ee0b069f2b937f6a7a34cf12693bcef5484cb882d7448bfa8f"
   },
   {
    "autor": "DEP. VIVIAN NAVES",
@@ -1586,9 +2392,9 @@
    "gnd": "04",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "e9f7fcbd091e0eab8818baaa504e1b6526932c6971a72728043456725fffaab6"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "5cc99defff82d3f6f2a189a87ba9ca5510e02ab823917daac96d563bbeef1518"
   },
   {
    "autor": "DEP. VIVIAN NAVES",
@@ -1602,9 +2408,25 @@
    "gnd": "04",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "b3aa6aa9bc0f0bcc33dd43fb19d8267bb89e8dce3f2aef69e33aea50c5b70210"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "cb229863c36aefe44dca21879abcedb320ed49da0cc12d2d3098fcd6870df287"
+  },
+  {
+   "autor": "DEP. VIVIAN NAVES",
+   "numero": "292",
+   "beneficiario": "ASSOCIACAO BENEFICENTE IRMAS DORCAS",
+   "cnpj_fonte": "24.857.765/0001-00",
+   "cnpj": "24857765000100",
+   "area": "Demais Áreas",
+   "objeto": "Custeio - entidade privada",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "50000.00",
+   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "7b787b3cea26725d035cd7a0342ebe1626e184f69703d2595cb86b30155bb1a2"
   },
   {
    "autor": "DEP. VIVIAN NAVES",
@@ -1618,25 +2440,25 @@
    "gnd": "04",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "f83d851718e5ab8aa716a9e9c844b17fbcd42eaf779d0921d7cf22ba8903d335"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "3e56601a7ea617d471a742eefa5c9eac5cf4de42c30fb75c4889d7b72af038aa"
   },
   {
    "autor": "DEP. VIVIAN NAVES",
    "numero": "866",
-   "beneficiario": "ASSOCIAÇÃO BENEFICENTE CASA DA UNIÃO LAR DE MARIA",
-   "cnpj_fonte": "01.736.221/0001-95",
-   "cnpj": "01736221000195",
+   "beneficiario": "SINDICATO RURAL DE URUACU",
+   "cnpj_fonte": "03.627.317/0001-40",
+   "cnpj": "03627317000140",
    "area": "Demais Áreas",
-   "objeto": "Custeio - entidade privada",
+   "objeto": "Investimento",
    "localizacao": "GOIANIA",
-   "gnd": "03",
+   "gnd": "04",
    "valor": "50000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "81bdf8e2067b7c13787b120e39b4ac780a33585334e4e1ed22985ee9f67cfd3b"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "797c0337ff3b3a4aab4dd952ba411d1e09294ab7f3035cca9c94d54aafc28b14"
   },
   {
    "autor": "DEP. VIVIAN NAVES",
@@ -1650,9 +2472,9 @@
    "gnd": "03",
    "valor": "1000000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "147406f27654f0c98dbb1c7a81852f4838ad4872f0a01beb7aeba7f143a6254c"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "5b7782532a4858e89c14050654241ead229d86574ee58b310070931604875408"
   },
   {
    "autor": "DEP. WAGNER NETO",
@@ -1666,9 +2488,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "cb741060bfda5274baa954aff5ffa556091e3d9b8c281cead3dd0100201c6514"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "1ce3a1b7198afe3658d645b8164c661ab02f6bf13e6f7773a3016f6e65f94708"
   },
   {
    "autor": "DEP. WAGNER NETO",
@@ -1682,9 +2504,25 @@
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "735d280ea5f6916ebfdc89b68621578d476c5b0bccfb72781c00c02ee8e8b714"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "e5cc5acb01f1398e1eeb983ad59f12ca1113edb1a47d7f03aeaf488896823276"
+  },
+  {
+   "autor": "DEP. WAGNER NETO",
+   "numero": "1008",
+   "beneficiario": "FEDERA AO GOIANA DE DESPORTOS UNIVERSITARIOS",
+   "cnpj_fonte": "01.283.845/0001-02",
+   "cnpj": "01283845000102",
+   "area": "Demais Áreas",
+   "objeto": "Custeio Entidade Privada.",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "70000.00",
+   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "9eab0d956ff8929266273100681f2c1945aa7a8db49f553b5ed9a3537b996531"
   },
   {
    "autor": "DEP. WILDE CAMBÃO",
@@ -1698,9 +2536,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "4a849eadecdcae2d97926077f82d4fd0ecd8ecb3e35b8a5d87ff6868299ed071"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "411432cddd67b87189706c5ef6d13bc77e2a33573dfae218766fc7c747e9da49"
   },
   {
    "autor": "DEP. WILDE CAMBÃO",
@@ -1714,9 +2552,9 @@
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "e9e68506c0a83c9a53375d46699ed25ba167910a39dfea10999aedaa353a0ab5"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "1a8cc84461e622366f6c727af98574f53effc4b1fdc324b35ca8718728527bdc"
   },
   {
    "autor": "DEP. WILDE CAMBÃO",
@@ -1725,126 +2563,14 @@
    "cnpj_fonte": "05.469.845/0001-44",
    "cnpj": "05469845000144",
    "area": "Demais Áreas",
-   "objeto": "Doação do item 1 - Veículo Hatch - à Prefeitura Municipal de Nova Glória - CNPJ: 00.098.095/0001-28",
+   "objeto": "Doação do item 1 - Veículo Hatch - à Prefeitura Municipal de Nova Glória - CNPJ: 00.098.095/0001- 28",
    "localizacao": "GOIANIA",
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "718e04a3b35303f94078bd53a4994415b042f17c503dde6e1c9e235ba873d432"
-  },
-  {
-   "autor": "DEP. WILDE CAMBÃO",
-   "numero": "944",
-   "beneficiario": "ASSOCIACAO BAMBAS DE CAPOEIRA",
-   "cnpj_fonte": "53.273.487/0001-42",
-   "cnpj": "53273487000142",
-   "area": "Demais Áreas",
-   "objeto": "Realização de Eventos",
-   "localizacao": "GOIANIA",
-   "gnd": "03",
-   "valor": "50000.00",
-   "unidade": "1901 - Gabinete do Secretário de Estado de Relações Institucionais",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "721bb8fc9cece757a1eb05fc4d502a67f81746486a67a9968b73c24624160afb"
-  },
-  {
-   "autor": "DEP. ALESSANDRO MOREIRA",
-   "numero": "608",
-   "beneficiario": "SECRETARIA DE ESTADO DA EDUCACAO",
-   "cnpj_fonte": "01.409.705/0001-20",
-   "cnpj": "01409705000120",
-   "area": "EDUCAÇÃO",
-   "objeto": "Investimento na Área da Educação",
-   "localizacao": "GOIANIA",
-   "gnd": "04",
-   "valor": "3225000.00",
-   "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "3d5974557e77aa803da9c46b91ad081c081e7b21d5f23d55413ae3a7a9e3556a"
-  },
-  {
-   "autor": "DEP. ANTONIO GOMIDE",
-   "numero": "726",
-   "beneficiario": "FUNDACAO DE APOIO A PESQUISA",
-   "cnpj_fonte": "00.799.205/0001-89",
-   "cnpj": "00799205000189",
-   "area": "EDUCAÇÃO",
-   "objeto": "Custeio",
-   "localizacao": "GOIANIA",
-   "gnd": "03",
-   "valor": "100000.00",
-   "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "9fd415cfad24160bc1211908541ce7e48c77776307432b9a4c86ce649b2429f2"
-  },
-  {
-   "autor": "DEP. ANTONIO GOMIDE",
-   "numero": "728",
-   "beneficiario": "SOCIEDADE GOIANA DE CULTURA",
-   "cnpj_fonte": "01.587.609/0001-71",
-   "cnpj": "01587609000171",
-   "area": "EDUCAÇÃO",
-   "objeto": "Custeio - entidade privada",
-   "localizacao": "GOIANIA",
-   "gnd": "03",
-   "valor": "100000.00",
-   "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "50a28f4d56a75c3f352c3d74b992cd64b6b8c4036cee4563e583a6e212b6c70b"
-  },
-  {
-   "autor": "DEP. BIA DE LIMA",
-   "numero": "265",
-   "beneficiario": "MUNICIPIO DE GOIANIA",
-   "cnpj_fonte": "01.612.092/0001-23",
-   "cnpj": "01612092000123",
-   "area": "EDUCAÇÃO",
-   "objeto": "Investimento: Emenda destinada para aquisição de equipamentos e/ou mobiliarios para atender as necessidades do Centro Municipal de Educação Infantil Setor Santos Dumont no municipio de Goiânia.",
-   "localizacao": "GOIANIA",
-   "gnd": "04",
-   "valor": "200000.00",
-   "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "43250958e61a0c325d5cd8e3c6918457949e36ee550953befcc40b575e2efaa4"
-  },
-  {
-   "autor": "DEP. BIA DE LIMA",
-   "numero": "610",
-   "beneficiario": "FUNDACAO DE APOIO A PESQUISA",
-   "cnpj_fonte": "00.799.205/0001-89",
-   "cnpj": "00799205000189",
-   "area": "EDUCAÇÃO",
-   "objeto": "Reforma de Unidade Escolar",
-   "localizacao": "GOIANIA",
-   "gnd": "03",
-   "valor": "300000.00",
-   "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "2bccfedc5500223b2757bd76fd8576b9be1aae0eda577f2444e977ffcec912ee"
-  },
-  {
-   "autor": "DEP. BIA DE LIMA",
-   "numero": "614",
-   "beneficiario": "FUNDACAO DE APOIO A PESQUISA",
-   "cnpj_fonte": "00.799.205/0001-89",
-   "cnpj": "00799205000189",
-   "area": "EDUCAÇÃO",
-   "objeto": "Investimento na Área da Educação",
-   "localizacao": "GOIANIA",
-   "gnd": "04",
-   "valor": "200000.00",
-   "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "66b88640bb64d2cbff0438a036953cbea88614f4e267a7d19eb221789f9d4722"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "272227e2c933a6b6dc81e47aa428c01cc305c175aef9f85178f479805ed30c75"
   },
   {
    "autor": "DEP. CORONEL ADAILTON",
@@ -1858,9 +2584,9 @@
    "gnd": "04",
    "valor": "235000.00",
    "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "7eb68cdad9263f25a596977a17245701e99fba989e8daf366240609763e193bc"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "36117c54695038938cf3d5f5eb65441f85fb29ee242a212d66e6c195b77ad5c1"
   },
   {
    "autor": "DEP. CORONEL ADAILTON",
@@ -1874,9 +2600,9 @@
    "gnd": "03",
    "valor": "50000.00",
    "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "ce5aa199b2fea16c9ad0d939cdba6ef66116289924f5acb2a4d16a496f142a66"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "cf512fcf7f3e690791e82fbf745fac68df90ec23c13bfdeb5c119f02abe123ba"
   },
   {
    "autor": "DEP. CORONEL ADAILTON",
@@ -1890,9 +2616,57 @@
    "gnd": "04",
    "valor": "200000.00",
    "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "d7625a2a13091746c34b11ab2e51b29b6b62cc8c14225d290dddfb6b56d713bb"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "74bdc31d3c3ac4edfb1503fefdc23766e0c65cc405dd9b792b171086a08ad532"
+  },
+  {
+   "autor": "DEP. ALESSANDRO MOREIRA",
+   "numero": "608",
+   "beneficiario": "SECRETARIA DE ESTADO DA EDUCACAO",
+   "cnpj_fonte": "01.409.705/0001-20",
+   "cnpj": "01409705000120",
+   "area": "EDUCAÇÃO",
+   "objeto": "Investimento na Área da Educação",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "3225000.00",
+   "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "ac1b4ad46f760d643b0ee0d4704c2b1a32702fb2e394aa9be9ed5ef068427fd0"
+  },
+  {
+   "autor": "DEP. ANTÔNIO GOMIDE",
+   "numero": "726",
+   "beneficiario": "FUNDACAO DE APOIO A PESQUISA",
+   "cnpj_fonte": "00.799.205/0001-89",
+   "cnpj": "00799205000189",
+   "area": "EDUCAÇÃO",
+   "objeto": "Custeio",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "100000.00",
+   "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "645d263fbc4ebcd9de3796d515b35b94d365067f646a4b33805bd2dd79e8c136"
+  },
+  {
+   "autor": "DEP. ANTÔNIO GOMIDE",
+   "numero": "728",
+   "beneficiario": "SOCIEDADE GOIANA DE CULTURA",
+   "cnpj_fonte": "01.587.609/0001-71",
+   "cnpj": "01587609000171",
+   "area": "EDUCAÇÃO",
+   "objeto": "Custeio - entidade privada",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "100000.00",
+   "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "e280624b51f74540a8879aded2403484d5fc60e093370ea3f104140769fc20a1"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -1906,9 +2680,9 @@
    "gnd": "04",
    "valor": "200000.00",
    "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "6021e5ee0885cd32d8c5c48c3074db4b45991e5039e4993cd90db1ab234cff39"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "c49aebd5d150f011f5482bf7c0dd915a838e1bdbf7a393b95424b2e3795c68c1"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -1922,9 +2696,9 @@
    "gnd": "03",
    "valor": "200000.00",
    "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "a71caec5c50d7a74a3b099bfc59fbb07ce76e09a14b8d71bb5939018e55cfe28"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "586d3d9c9c34971df51f2bf13993dfab40da794786ed9491ed011622424981fd"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -1938,9 +2712,9 @@
    "gnd": "03",
    "valor": "200000.00",
    "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "ae38cbd05b4da05c15d6dd34fa5ab1906bdef181244873813ad18d815a5124ad"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "50cb2512c5cfb565a0224032c92c7e361d563ed0af5e0e061bba2635d8285a23"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -1954,9 +2728,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "b4726f01742e324d5993b564d6c92dbdda2a4188bcfb06a34c30b76dc622ea16"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "10426cc1c2f934ada67facf4a011c647c7913e4089642ca93f0ab31a15b838b5"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -1970,9 +2744,57 @@
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "90c40083459fd4678f3af7853f873f3d20ca088e82856bb376ac92a1fe2fcb93"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "b8ccc546513fa25e61590615a9ed75e109dd1b464c050b18c5452b5bb207ba1d"
+  },
+  {
+   "autor": "DEP. BIA DE LIMA",
+   "numero": "265",
+   "beneficiario": "MUNICIPIO DE GOIANIA",
+   "cnpj_fonte": "01.612.092/0001-23",
+   "cnpj": "01612092000123",
+   "area": "EDUCAÇÃO",
+   "objeto": "Investimento na educação, para atender as necessidades da EM Frei Nazareno Confaloni.",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "200000.00",
+   "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "4d60bafd243d9f660a7cd18df76be51279e022e8a825bee4df1754ccd5abb592"
+  },
+  {
+   "autor": "DEP. BIA DE LIMA",
+   "numero": "610",
+   "beneficiario": "FUNDACAO DE APOIO A PESQUISA",
+   "cnpj_fonte": "00.799.205/0001-89",
+   "cnpj": "00799205000189",
+   "area": "EDUCAÇÃO",
+   "objeto": "Reforma de Unidade Escolar",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "300000.00",
+   "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "469130c12b7edeb40d4f01006d9463a5207c40c2932474f79591f8121ea62e22"
+  },
+  {
+   "autor": "DEP. BIA DE LIMA",
+   "numero": "614",
+   "beneficiario": "FUNDACAO DE APOIO A PESQUISA",
+   "cnpj_fonte": "00.799.205/0001-89",
+   "cnpj": "00799205000189",
+   "area": "EDUCAÇÃO",
+   "objeto": "Investimento na Área da Educação",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "200000.00",
+   "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "f574ab374b803d9cf27987235d09736b3735efeb0fdde6acc5ed312af0d86a85"
   },
   {
    "autor": "DEP. RICARDO QUIRINO",
@@ -1986,9 +2808,9 @@
    "gnd": "04",
    "valor": "200000.00",
    "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "b06600dd06edbd902a6ec3ebebae23f2ce70f0fed234842353fb0355d1362f00"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "26269618fbde6037879a2429ddaa02c49d40f58d0657b08578b181c115368189"
   },
   {
    "autor": "DEP. WAGNER NETO",
@@ -2002,9 +2824,9 @@
    "gnd": "04",
    "valor": "50000.00",
    "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "0cb2d5d7ce178100f5099d6ff7624e53f171d0089c8fbbe250c28d335f32c925"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "d6fbb5eb2dd834c4d2a3f4c6aab2bab7dd1f0b65bb95db1e2616bfcd11017e93"
   },
   {
    "autor": "DEP. WILDE CAMBÃO",
@@ -2018,121 +2840,9 @@
    "gnd": "04",
    "valor": "400000.00",
    "unidade": "2401 - Gabinete do Secretário de Estado da Educação",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "df87f573366ac2234d49ce5b27ca18fa2004cfef53535f5760e5ab18aa217966"
-  },
-  {
-   "autor": "DEP. AMAURI RIBEIRO",
-   "numero": "31",
-   "beneficiario": "HOSPITAL ESPIRITA EURIPEDES BARSANULFO",
-   "cnpj_fonte": "01.269.083/0001-81",
-   "cnpj": "01269083000181",
-   "area": "SAÚDE",
-   "objeto": "Custeio",
-   "localizacao": "GOIANIA",
-   "gnd": "03",
-   "valor": "100000.00",
-   "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "ff628dbf6030a033bb1bddb35130392361c9212817ea098abbfbde1df664f350"
-  },
-  {
-   "autor": "DEP. AMAURI RIBEIRO",
-   "numero": "180",
-   "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
-   "cnpj_fonte": "00.544.963/0001-56",
-   "cnpj": "00544963000156",
-   "area": "SAÚDE",
-   "objeto": "DOAÇÃO DE CADEIRAS DE RODAS MOTORIZADAS AO CENTRO MATERNO INFANTIL DE ANÁPOLIS - CNPJ nº 05.465.131/0001-68",
-   "localizacao": "GOIANIA",
-   "gnd": "04",
-   "valor": "200000.00",
-   "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "e51502fd2500cbe1aa8a268200f453637b7dd96b66b773e989b557c6a5f756f1"
-  },
-  {
-   "autor": "DEP. AMAURI RIBEIRO",
-   "numero": "184",
-   "beneficiario": "SANTA CASA DE MISERICORDIA DE GOIANIA",
-   "cnpj_fonte": "01.619.790/0001-50",
-   "cnpj": "01619790000150",
-   "area": "SAÚDE",
-   "objeto": "Investimento",
-   "localizacao": "GOIANIA",
-   "gnd": "04",
-   "valor": "100000.00",
-   "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "8052a9fe2e250ef0250fcaeea624fdc1a422bdfc118149a1c0b0a5f1f1c98ba9"
-  },
-  {
-   "autor": "DEP. ANTONIO GOMIDE",
-   "numero": "719",
-   "beneficiario": "SANTA CASA DE MISERICORDIA DE GOIANIA",
-   "cnpj_fonte": "01.619.790/0001-50",
-   "cnpj": "01619790000150",
-   "area": "SAÚDE",
-   "objeto": "Custeio - entidade privada",
-   "localizacao": "GOIANIA",
-   "gnd": "03",
-   "valor": "150000.00",
-   "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "8f2073d6e70c9f51cd340e0983bc8e3a96b105bca1178ce5832644afdfc3e892"
-  },
-  {
-   "autor": "DEP. ANTONIO GOMIDE",
-   "numero": "722",
-   "beneficiario": "ASSOCIACAO DE COMBATE AO CANCER EM GOIAS",
-   "cnpj_fonte": "01.585.595/0001-57",
-   "cnpj": "01585595000157",
-   "area": "SAÚDE",
-   "objeto": "Custeio - entidade privada",
-   "localizacao": "GOIANIA",
-   "gnd": "03",
-   "valor": "200000.00",
-   "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "e8b7f48a40579ddc238a3b6f27d957cbf33321e605f29e11be99d5788813f78f"
-  },
-  {
-   "autor": "DEP. ANTONIO GOMIDE",
-   "numero": "724",
-   "beneficiario": "ASSOCIACAO DE COMBATE AO CANCER EM GOIAS",
-   "cnpj_fonte": "01.585.595/0001-57",
-   "cnpj": "01585595000157",
-   "area": "SAÚDE",
-   "objeto": "Equipamentos ou mobiliário",
-   "localizacao": "GOIANIA",
-   "gnd": "04",
-   "valor": "200000.00",
-   "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "2a24f5673b23b8a495483dbd6129c675c44e77cdde7bec7c0c84c24a70a4ad38"
-  },
-  {
-   "autor": "DEP. CLÉCIO ALVES",
-   "numero": "251",
-   "beneficiario": "FUNDACAO BANCO DE OLHOS DE GOIAS",
-   "cnpj_fonte": "02.600.740/0001-94",
-   "cnpj": "02600740000194",
-   "area": "SAÚDE",
-   "objeto": "Custeio",
-   "localizacao": "GOIANIA",
-   "gnd": "03",
-   "valor": "300000.00",
-   "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "0b5c1f2001ba3ecd69424d80cf5a1e4bee8f872f890aa5e1839c1dbbeae69bbf"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "80ea1f36c38ad6d6c2079bd2689f74174e37ba2d9f48ea7eee99b9dac6bd5e9f"
   },
   {
    "autor": "DEP. CORONEL ADAILTON",
@@ -2146,9 +2856,121 @@
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "64a8e030b1c38a5a9ac20fb50b7d3f53c984bbbfbbda824760e2762610739676"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "cd3d3dacc70775bd8b6c4ed76c31b0c6871a7e1806512eb2e2a69b12fda7c478"
+  },
+  {
+   "autor": "DEP. AMAURI RIBEIRO",
+   "numero": "31",
+   "beneficiario": "HOSPITAL ESPIRITA EURIPEDES BARSANULFO",
+   "cnpj_fonte": "01.269.083/0001-81",
+   "cnpj": "01269083000181",
+   "area": "SAÚDE",
+   "objeto": "Custeio",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "100000.00",
+   "unidade": "2850 - Fundo Estadual de Saúde - FES",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "504eec9e6ca2fa3b212f1b8ac39fbbf30d0e99db892674aecca3537afd604f5d"
+  },
+  {
+   "autor": "DEP. AMAURI RIBEIRO",
+   "numero": "180",
+   "beneficiario": "FUNDACAO DE APOIO A GESTAO DE SERVICOS E PROJETOS EM SAUDE - FAGEP",
+   "cnpj_fonte": "02.918.347/0001-43",
+   "cnpj": "02918347000143",
+   "area": "SAÚDE",
+   "objeto": "CUSTEIO",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "200000.00",
+   "unidade": "2850 - Fundo Estadual de Saúde - FES",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "db7cfc0eb2618827bfc53d0b673918b222f346833fa2f3c4194a87a741c93211"
+  },
+  {
+   "autor": "DEP. AMAURI RIBEIRO",
+   "numero": "184",
+   "beneficiario": "SANTA CASA DE MISERICORDIA DE GOIANIA",
+   "cnpj_fonte": "01.619.790/0001-50",
+   "cnpj": "01619790000150",
+   "area": "SAÚDE",
+   "objeto": "Investimento",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "100000.00",
+   "unidade": "2850 - Fundo Estadual de Saúde - FES",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "99e14c74b864a56c0caac2d412a43b403b845934f543ab459d379efb85847cd4"
+  },
+  {
+   "autor": "DEP. ANTÔNIO GOMIDE",
+   "numero": "719",
+   "beneficiario": "SANTA CASA DE MISERICORDIA DE GOIANIA",
+   "cnpj_fonte": "01.619.790/0001-50",
+   "cnpj": "01619790000150",
+   "area": "SAÚDE",
+   "objeto": "Custeio - entidade privada",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "150000.00",
+   "unidade": "2850 - Fundo Estadual de Saúde - FES",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "d30198d4eab45b02e3fbc9a0ce05331c356855453d1c8a73b75552667234ef03"
+  },
+  {
+   "autor": "DEP. ANTÔNIO GOMIDE",
+   "numero": "722",
+   "beneficiario": "ASSOCIACAO DE COMBATE AO CANCER EM GOIAS",
+   "cnpj_fonte": "01.585.595/0001-57",
+   "cnpj": "01585595000157",
+   "area": "SAÚDE",
+   "objeto": "Custeio - entidade privada",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "200000.00",
+   "unidade": "2850 - Fundo Estadual de Saúde - FES",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "ba8cf39f919aa8847e822c18a002e3fc276ba2239a4580a8f5a3040a0e8ba9b0"
+  },
+  {
+   "autor": "DEP. ANTÔNIO GOMIDE",
+   "numero": "724",
+   "beneficiario": "ASSOCIACAO DE COMBATE AO CANCER EM GOIAS",
+   "cnpj_fonte": "01.585.595/0001-57",
+   "cnpj": "01585595000157",
+   "area": "SAÚDE",
+   "objeto": "Equipamentos ou mobiliário",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "200000.00",
+   "unidade": "2850 - Fundo Estadual de Saúde - FES",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "a6125752017a8a5125ce0eff393480ccbc32f80dc64e4f3621e3a93dfbb948ac"
+  },
+  {
+   "autor": "DEP. CLÉCIO ALVES",
+   "numero": "251",
+   "beneficiario": "FUNDACAO BANCO DE OLHOS DE GOIAS",
+   "cnpj_fonte": "02.600.740/0001-94",
+   "cnpj": "02600740000194",
+   "area": "SAÚDE",
+   "objeto": "Custeio",
+   "localizacao": "GOIANIA",
+   "gnd": "03",
+   "valor": "300000.00",
+   "unidade": "2850 - Fundo Estadual de Saúde - FES",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "7868beeec32e6c8639536a1abe83688d51c08ac237a61ba07991f3b5d1e4c766"
   },
   {
    "autor": "DEP. CRISTIANO GALINDO",
@@ -2162,9 +2984,9 @@
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "d56d5d7d9dca8690082f61171dd73b32070c481e7d84bfaecc3ed8283fa8781e"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "ee70e4dfae2ac05f1f508b7d367aca67e307b921e5158a70cf00ce14de6b43d6"
   },
   {
    "autor": "DEP. DR. GEORGE MORAIS",
@@ -2178,9 +3000,57 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "785cecf252e92cb0f69a0ed11dd8bc2ced8e8add037195827a949059832a7a19"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "7a12782de4923ef1de7aa347a6adc1b36f51eb10ac0dd5ab139d24aa159c4adc"
+  },
+  {
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "numero": "319",
+   "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
+   "cnpj_fonte": "00.544.963/0001-56",
+   "cnpj": "00544963000156",
+   "area": "SAÚDE",
+   "objeto": "Investimento",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "150000.00",
+   "unidade": "2850 - Fundo Estadual de Saúde - FES",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "03fb742e9aed68ca9e4c0ce8c7728dc71b5832cf22409b5b5151dfa543b0714f"
+  },
+  {
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "numero": "325",
+   "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
+   "cnpj_fonte": "00.544.963/0001-56",
+   "cnpj": "00544963000156",
+   "area": "SAÚDE",
+   "objeto": "Investimento",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "500000.00",
+   "unidade": "2850 - Fundo Estadual de Saúde - FES",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "f55d27696bf66fb9db0b6b68158b0e9f60eb1935a35075fd1c677bcabc258f12"
+  },
+  {
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "numero": "535",
+   "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
+   "cnpj_fonte": "00.544.963/0001-56",
+   "cnpj": "00544963000156",
+   "area": "SAÚDE",
+   "objeto": "investimento",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "100000.00",
+   "unidade": "2850 - Fundo Estadual de Saúde - FES",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "3a5f8b51307e5105aee71bc94f6369d05f12b9d9203c36c7f87b2b4b8d6bd34d"
   },
   {
    "autor": "DEP. DR. GEORGE MORAIS",
@@ -2189,14 +3059,46 @@
    "cnpj_fonte": "00.544.963/0001-56",
    "cnpj": "00544963000156",
    "area": "SAÚDE",
-   "objeto": "01 Aparelho de ultrassom, e 04 cadeiras de rodas elétricas.",
+   "objeto": "Investimento",
    "localizacao": "GOIANIA",
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "49c2d30434c3625f1035d34399f5f639a0cab29b54c51f40ae0d3b974a4b44c1"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "6e3707b96d6b836f118579978fd97bcbfb40e37ce34d96db0d62421e592836b2"
+  },
+  {
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "numero": "538",
+   "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
+   "cnpj_fonte": "00.544.963/0001-56",
+   "cnpj": "00544963000156",
+   "area": "SAÚDE",
+   "objeto": "investimento",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "100000.00",
+   "unidade": "2850 - Fundo Estadual de Saúde - FES",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "9b68a2c1bf09640debd16957a7f9b6d1c588aede911037e4f50237f4af1ef19e"
+  },
+  {
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "numero": "539",
+   "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
+   "cnpj_fonte": "00.544.963/0001-56",
+   "cnpj": "00544963000156",
+   "area": "SAÚDE",
+   "objeto": "investimento",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "100000.00",
+   "unidade": "2850 - Fundo Estadual de Saúde - FES",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "b9514049f0fdaf625d02e05bc2b94e96ac1d6c69e1cdbee95981f98cef022ded"
   },
   {
    "autor": "DEP. DR. GEORGE MORAIS",
@@ -2205,14 +3107,14 @@
    "cnpj_fonte": "00.544.963/0001-56",
    "cnpj": "00544963000156",
    "area": "SAÚDE",
-   "objeto": "18 bicicletas elétricas.",
+   "objeto": "Investimento",
    "localizacao": "GOIANIA",
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "085f73a607531f447f9766ad43718ac48e75c646f06231c68facecb3d7f8e05e"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "352a5b2acdc9392d74a921db65c9571c8f53447fe9d41784371dde8dd7e86247"
   },
   {
    "autor": "DEP. DR. GEORGE MORAIS",
@@ -2221,30 +3123,46 @@
    "cnpj_fonte": "00.544.963/0001-56",
    "cnpj": "00544963000156",
    "area": "SAÚDE",
-   "objeto": "18 Bicicletas Elétrica.",
+   "objeto": "Investimento",
    "localizacao": "GOIANIA",
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "d35ea65be09d89105edb087c20c15e8f6186c5880bd79f7c279f6258e42bf56b"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "a9fcb695d0b05359c32b40a86e1ba4793051a5199a237c9c41030d1cf5c14425"
   },
   {
    "autor": "DEP. DR. GEORGE MORAIS",
    "numero": "548",
-   "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
-   "cnpj_fonte": "00.544.963/0001-56",
-   "cnpj": "00544963000156",
+   "beneficiario": "ASSOCIACAO DOS DEFICIENTES FISICOS DO ESTADO DE GOIAS",
+   "cnpj_fonte": "02.917.870/0001-55",
+   "cnpj": "02917870000155",
    "area": "SAÚDE",
-   "objeto": "20 cadeiras de rodas elétricas.",
+   "objeto": "Aquisição de Cadeiras de Rodas Elétricas",
    "localizacao": "GOIANIA",
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "f149650753c048581b09e544d97df7a183935a34c1a632323cd888dfb222e292"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "3a8b18e656f5c315aa9d52777352e9b5d4276c86da2a9eae84da84eb0c32dda2"
+  },
+  {
+   "autor": "DEP. DR. GEORGE MORAIS",
+   "numero": "553",
+   "beneficiario": "FUNDO ESTADUAL DE SAUDE - FES",
+   "cnpj_fonte": "00.544.963/0001-56",
+   "cnpj": "00544963000156",
+   "area": "SAÚDE",
+   "objeto": "investimento",
+   "localizacao": "GOIANIA",
+   "gnd": "04",
+   "valor": "100000.00",
+   "unidade": "2850 - Fundo Estadual de Saúde - FES",
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "96f0f2254a87a7c5da8d39707482d2ae54f221d6c8ab16e3793a9f0e9890262a"
   },
   {
    "autor": "DEP. JAMIL CALIFE",
@@ -2253,14 +3171,14 @@
    "cnpj_fonte": "33.638.099/0001-00",
    "cnpj": "33638099000100",
    "area": "SAÚDE",
-   "objeto": "Equipamentos ou mobiliário",
+   "objeto": "Mobiliário para SIATE e BSE/CBMGO.",
    "localizacao": "GOIANIA",
    "gnd": "04",
    "valor": "50000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "1eff842a335cab3a4ffcf87091aa9039181bed73e355cf746b0408bde9536b9c"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "e77634cddf51bf980498597d23b40412f14ff3c1edc8f1720d789c5aba14335c"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -2269,14 +3187,14 @@
    "cnpj_fonte": "33.638.099/0001-00",
    "cnpj": "33638099000100",
    "area": "SAÚDE",
-   "objeto": "Veículo para resgate e salvamento de vítimas CBM-GO",
+   "objeto": "Veículo para resgate e salvamento de vítimas CBM- GO",
    "localizacao": "GOIANIA",
    "gnd": "04",
    "valor": "500000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "26ff54a5c5a9a9e9c919a76911eef2a0c4bb882ce4288c4a1c35cc2089df0d7f"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "3aa60eff159042e5d2bb47315da5cd05c07be770b336b2809d5b222729017c2d"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -2285,14 +3203,14 @@
    "cnpj_fonte": "33.638.099/0001-00",
    "cnpj": "33638099000100",
    "area": "SAÚDE",
-   "objeto": "Veículo para resgate e salvamento de vítimas CBM-GO",
+   "objeto": "Veículo para resgate e salvamento de vítimas CBM- GO",
    "localizacao": "GOIANIA",
    "gnd": "04",
    "valor": "500000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "d2e33f9af195c6083a1b8e80bb9742e37ec4b249681c520ffc757c249ca73f0b"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "cf47101fce8f4475341c7b75e5e01e9b2412b00c00d3daa2df22b9385b6dbfc5"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -2301,14 +3219,14 @@
    "cnpj_fonte": "33.638.099/0001-00",
    "cnpj": "33638099000100",
    "area": "SAÚDE",
-   "objeto": "Veículo para resgate e salvamento de vítimas CBM-GO",
+   "objeto": "Veículo para resgate e salvamento de vítimas CBM- GO",
    "localizacao": "GOIANIA",
    "gnd": "04",
    "valor": "500000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "4e795a7990c9f4889aec5e0b31a6ec9d9e5b6293af164cf7d8b28cc779fc36f2"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "0bae0b763c9ce7466a891ebb817180dca27b8f540fa1631cf3ec65a742ef2c90"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -2322,9 +3240,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "d0e78af6375d47ff762fe3fe59f15d337bb6c89a7b4326428032f49cf252b7ac"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "1e744b4e9f7b6714d3f2345fa322c00bfdb7ed00a898d51c17e1d64846b47985"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -2338,9 +3256,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "e34bda541f45492ecc1fa79ae33642e5278ca3a259bef540f1f0d7bcfff6e9e5"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "ab8113505a683da703531009bd15e54ffbad203575971dba416cd0ecc9e2bf45"
   },
   {
    "autor": "DEP. MAJOR ARAÚJO",
@@ -2354,9 +3272,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "5dd7ee393f46d48ed67f3756dcde0ff6bd0c56bb4f4ea13bea7fef8e9f60aba0"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "88b875ee7560e73a3ece826e9809fedc867e88330a2a272785c790acda7e4d74"
   },
   {
    "autor": "DEP. RICARDO QUIRINO",
@@ -2370,9 +3288,9 @@
    "gnd": "03",
    "valor": "100000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "587f57c2c90cf390d4c986943d12572d2bdaa699b2df990a84b9c67e75427a48"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "b1d534667f32843437e3e7144d8bab69cc093a3914337660f522347df8779a38"
   },
   {
    "autor": "DEP. RICARDO QUIRINO",
@@ -2386,9 +3304,9 @@
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "7cdc7313b8f71add936b67a1e1668fb648148f290d07c2158f7a881f0e3f5558"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "79cd3d758afa892c6f0101bf809670095f4a3759a00782601ad95d4fb0c81ddf"
   },
   {
    "autor": "DEP. RICARDO QUIRINO",
@@ -2402,9 +3320,9 @@
    "gnd": "03",
    "valor": "150000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "4b04b760ec1749c4bd18fcb1508d0522c8d7c69a70c93e2ddfecbcf17c9c905a"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "f3654332992a8e13426f4650d09ccff1c0b7c05d1c296fb8b62a18b098db1f9f"
   },
   {
    "autor": "DEP. RICARDO QUIRINO",
@@ -2413,19 +3331,19 @@
    "cnpj_fonte": "33.638.099/0001-00",
    "cnpj": "33638099000100",
    "area": "SAÚDE",
-   "objeto": "Veículo para resgate e salvamento de vítimas CBM-GO em Goiânia GO e região Metropolitana",
+   "objeto": "Veículo para resgate e salvamento de vítimas CBM- GO em Goiânia GO e região Metropolitana",
    "localizacao": "GOIANIA",
    "gnd": "04",
    "valor": "500000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "ff2c3b055e866cb0eda1bedef0c497a285c5fc00409e3185b0e693a75a1c1a71"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "9aaada23b6911dff31890ee422fe06fd87228f6f4e7e45daa7bba81f1d3a903e"
   },
   {
    "autor": "DEP. ROSÂNGELA REZENDE",
    "numero": "970",
-   "beneficiario": "FUNDACAO DE APOIO AO HOSPITAL DAS CLINICAS DA UNIVERSIDADE FEDERAL DE GOIAS",
+   "beneficiario": "FUNDACAO DE APOIO A GESTAO DE SERVICOS E PROJETOS EM SAUDE - FAGEP",
    "cnpj_fonte": "02.918.347/0001-43",
    "cnpj": "02918347000143",
    "area": "SAÚDE",
@@ -2434,30 +3352,14 @@
    "gnd": "04",
    "valor": "100000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "486ffab5e5c0341234f04995e1b522ab3b518936ae71fb9e7df8568a3797a92d"
-  },
-  {
-   "autor": "DEP. WAGNER NETO",
-   "numero": "523",
-   "beneficiario": "INSTITUTO PATRIS",
-   "cnpj_fonte": "37.678.845/0001-40",
-   "cnpj": "37678845000140",
-   "area": "SAÚDE",
-   "objeto": "Investimento - entidade privada",
-   "localizacao": "GOIANIA",
-   "gnd": "04",
-   "valor": "300000.00",
-   "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "e71a5075adb88115da9d3811438727897b489649b01e5e483c2905529f1cd636"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "2d5c3601393c80a3476fa6b89d9cf8272e1f0ec78546ca66e71fb090efd30b1c"
   },
   {
    "autor": "DEP. WILDE CAMBÃO",
    "numero": "120",
-   "beneficiario": "FUNDACAO DE APOIO AO HOSPITAL DAS CLINICAS DA UNIVERSIDADE FEDERAL DE GOIAS",
+   "beneficiario": "FUNDACAO DE APOIO A GESTAO DE SERVICOS E PROJETOS EM SAUDE - FAGEP",
    "cnpj_fonte": "02.918.347/0001-43",
    "cnpj": "02918347000143",
    "area": "SAÚDE",
@@ -2466,9 +3368,9 @@
    "gnd": "03",
    "valor": "300000.00",
    "unidade": "2850 - Fundo Estadual de Saúde - FES",
-   "versao": "2ª atualização - Portaria nº 049/2026 (18/03/2026)",
-   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf",
-   "sha256": "115885924407012d18035f68f7f12f7489b3fcfce936a6f7168f716fce4fb60e"
+   "versao": "5ª atualização - Portaria Economia nº 345/2026 (10/12/2026)",
+   "url": "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf",
+   "sha256": "211c0d25bc5e3b1ea8b4c752be28be042c66cbd5752e2db6bfef76e32c0c2439"
   }
  ],
  "portal_do_municipio": {

@@ -507,6 +507,7 @@ def _numero_estadual(t) -> str:
 
 def estaduais(anexo: dict) -> dict[str, Emenda]:
     out: dict[str, Emenda] = {}
+    mudou = {_numero_estadual(x["numero"]): x for x in anexo.get("mudancas") or []}
     for x in anexo.get("linhas") or []:
         n = _numero_estadual(x.get("numero"))
         cnpj = so_cnpj(x.get("cnpj"))
@@ -519,6 +520,10 @@ def estaduais(anexo: dict) -> dict[str, Emenda]:
                         situacao="Na lei do orçamento do Estado",
                         recorte="Repasse ao Município" if proprio else "Entidade indicada, localização Goiânia",
                         processo="", notas=[f"Unidade do Estado que executa: {x.get('unidade')}."])
+        if n in mudou:
+            a = mudou[n]["antes"]
+            cidade = "" if a["localizacao"] == x.get("localizacao") else f", com localização {a['localizacao']}"
+            out[n].notas.append(f"A lista de {'/'.join(reversed(anexo['mudancas_desde'].split('-')))} trazia {a['beneficiario']}{cidade}.")
     for x in (anexo.get("portal_do_municipio") or {}).get("linhas") or []:
         n = _numero_estadual(x.get("numero"))
         if n in out:

@@ -126,7 +126,7 @@ def dados(ctx) -> dict:
                     for k, (g, t, d) in sorted(M.ALERTAS.items(), key=lambda kv: (_GRUPO_GRAVE[kv[1][0]], -alertas.get(kv[0], 0)))],
         "atualizado": {"painel": _dia(r["painel"].get("atualizado_em")), "estado": _dia(an.get("lida_em"))},
         "faltas": _faltas(r, resumo),
-        "quadro": TT.quadro(resumo, {"recebido": round(sum(e.recebido or 0 for e in antes), 2)}),
+        "quadro": TT.quadro(resumo, {"recebido": round(sum(e.recebido or 0 for e in antes), 2)}, r["anexo"]),
     }
 
 
@@ -184,7 +184,7 @@ def _faltas(r: dict, resumo: dict) -> list[dict]:
     for e in ems:
         for a in e.alertas:
             n[(e.esfera, a)] += 1
-    m = resumo["municipal"]
+    m, est = resumo["municipal"], r["anexo"]["versoes"][-1]
     out = [
         {"t": "Prestação de contas de cada emenda", "n": len(ems),
          "p": "Nenhuma das três esferas publica, junto da emenda, o relatório de cumprimento do objeto. O pedido está pronto na aba Dados sem Publicação."},
@@ -194,8 +194,8 @@ def _faltas(r: dict, resumo: dict) -> list[dict]:
          "p": "Nenhum empenho do Portal da Transparência cita o número delas; quase todas ainda estão em análise de documento no painel."},
         {"t": "Entidade municipal sem CNPJ", "n": n[("municipal", "sem_cnpj")],
          "p": "O painel da Prefeitura deixa o CNPJ em branco ou com erro nestas linhas, e ainda não há empenho que o diga."},
-        {"t": "Emendas estaduais ainda sem entidade e sem cidade", "n": 443,
-         "p": "Na lista do Estado que o sistema leu, de 18/03/2026, 443 linhas, no total de R$ 400,5 milhões, estão como A DEFINIR: sem entidade, sem CNPJ e sem cidade. O Estado publicou depois a 3ª, a 4ª e a 5ª atualizações, de outubro a dezembro, que ainda não foram lidas."},
+        {"t": "Linhas da lista do Estado sem entidade e sem cidade", "n": est["a_definir"]["linhas"],
+         "p": f"A lista de {_dia(est['data'])} soma {TT.milhoes(est['a_definir']['valor'])} como A DEFINIR, o mesmo valor das três anteriores. Isso não quer dizer que nada foi indicado: o portal da Prefeitura mostra as emendas 815, 747 e 396 já divididas, e a lista do Estado as mantém numa linha só. O destino de cada parte está no sistema das emendas do Estado (sislog.go.gov.br), que recusou o acesso."},
         {"t": "Emenda de comissão do Congresso com destino a Goiás", "n": None,
          "p": "A lei da União traz as emendas de comissão como Nacional, sem dizer o estado. Só se sabe o que chegou a Goiás depois do pagamento, pelo Portal da União."},
         {"t": "Empenho e pagamento do Estado em 2026", "n": resumo["estadual"]["n"],
