@@ -146,3 +146,20 @@ Em partes, o mesmo rastreio ocupa cerca de 48 MB em arquivos de cerca de 3 MB.
 confere as partes e pula o `rastreio.db`, o envio tira o `rastreio.db` do índice e adiciona a pasta,
 o artefato leva a pasta), `testes/test_tamanho_dos_arquivos.py` (nenhum arquivo versionado acima de 95
 MB e o `rastreio.db` fora do git) e `testes/test_rastreio_partes.py` (ida e volta linha por linha).
+
+## 24/12/2026, 21:01Z: nenhuma consulta paga (G-01)
+
+**O titular escreveu.** "Remova as consultas que são pagas / Todas informações devem ser gratuitas e deve ser
+pesquisado na internet estas informações / Cartórios e juceg não vão ser pagos e geram custo"
+
+**O que muda.**
+
+* A tela JUCEG e procurações passa a se chamar Procurações e representantes. Sai a tabela das certidões pagas
+  da JUCEG; cada empresa leva a fonte gratuita onde o motivo se confere (documentos do contrato no PNCP, quadro
+  de sócios da Receita, folha e despesa publicadas, pedido gratuito pela Lei de Acesso).
+* A conferência das procurações e o registro do CPF incompleto da fonte não indicam mais certidão da Junta,
+  busca da CENSEC, cartório nem registro civil.
+* Os requisitos 277 e 315 passam ao alcance gratuito e deixam de depender do titular.
+
+**Trava.** `testes/test_gratuidade.py` falha se uma consulta paga voltar a uma tela, requisito, ofício ou
+configuração.

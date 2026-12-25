@@ -1,8 +1,8 @@
 # Propostas da Frente Q (procurações) para config/requisitos_ampliacao.yml. Pedido da titular de 01/12/2026:
 # "Veja se tem como validar se existem procurações de administrador de alguma destas empresas". O estudo de
 # viabilidade está em relatorios/onisciente/procuracoes_viabilidade.md. A numeração (270 a 277) é provisória:
-# o coordenador pode renumerar ao aplicar. "cumprido" só com trava; o que depende de serviço pago ou de pessoa
-# identificada (JUCEG, CENSEC) fica como "ausente" com o motivo, fora do alcance automático.
+# o coordenador pode renumerar ao aplicar. "cumprido" só com trava. Decisão G-01 do titular (24/12/2026): nenhuma
+# consulta paga; o 277 passou ao alcance gratuito, como em config/requisitos_ampliacao.yml.
 - id: 270
   bloco: 'Q: procurações, 03/12/2026'
   requisito: "Os documentos dos contratos de 2024 a 2026 no PNCP são listados e o termo de cada contrato é baixado, com o
@@ -70,11 +70,14 @@
   trava: "testes/test_procuracoes.py::test_painel_das_empresas_mostra_os_indicios_com_fonte_e_hash"
 - id: 277
   bloco: 'Q: procurações, 03/12/2026'
-  requisito: "Confirmar a procuração na fonte que a guarda: a certidão de atos arquivados da JUCEG (procuração arquivada pela
-    sociedade) e a busca na Central de Escrituras e Procurações (CENSEC, procuração pública em cartório)."
-  situacao: ausente
-  evidencia: "relatorios/onisciente/procuracoes_viabilidade.md: não há índice público e gratuito de procurações; a JUCEG e
-    a CENSEC respondem só por pedido pago de pessoa identificada."
-  falta: "Fora do alcance automático: a certidão da JUCEG e a busca da CENSEC são pagas e pedidas por pessoa identificada (conta
-    gov.br ou certificado digital), sem interface aberta; o robô não paga nem se identifica. O caminho gratuito é o ofício da
-    Lei de Acesso ao órgão contratante (requisito 276); a titular pode pedir a certidão de uma empresa apontada, se quiser."
+  requisito: 'Confirmar a procuração em fonte gratuita da internet: os documentos que a contratada apresentou no contrato
+    publicado no PNCP e, se faltarem, o pedido gratuito pela Lei de Acesso da cópia entregue ao órgão (decisão G-01 do titular,
+    24/12/2026: nenhuma consulta paga).'
+  situacao: cumprido
+  evidencia: 'Decisão G-01 (config/decisoes_usuario.yml): a certidão paga da JUCEG e a busca paga da CENSEC saíram do requisito.
+    ConferenciasProcuracoes lê os documentos dos contratos no PNCP (3.763 documentos de 2.110 contratações) e aponta quem
+    assina fora do quadro de sócios; o ofício gratuito sai por órgão (requisito 276), e a tela Procurações e representantes
+    indica a fonte gratuita de cada empresa.'
+  falta: A procuração lavrada em cartório que a contratada não juntou ao contrato não aparece em fonte gratuita; fica o
+    pedido pela Lei de Acesso.
+  trava: testes/test_gratuidade.py::test_tela_das_procuracoes_indica_so_fonte_gratuita

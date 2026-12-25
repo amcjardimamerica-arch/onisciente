@@ -13,14 +13,14 @@ no_banco:
     forma: "***NNNNNN** (os seis dígitos do meio)"
     fonte_que_publica_inteiro:
       - "Cruzamento no próprio banco: a mesma pessoa (nome e seis do meio) com o CPF inteiro no PNCP, na despesa de Goiânia, nas sanções ou no FNS"
-      - "JUCEG: contrato social e alterações arquivados trazem o CPF inteiro do sócio (cópia de ato pode ser paga; só com o sim do usuário)"
+      - "PNCP: os documentos do contrato (contrato social e procuração apresentados) trazem o CPF inteiro, de graça"
   - tabela: cnpj_socios
     coluna: representante_cpf
     fonte: Receita Federal, quadro de sócios do CNPJ (representante legal do sócio)
     forma: "***NNNNNN** (***000000** quando não há representante)"
     fonte_que_publica_inteiro:
       - "Cruzamento no próprio banco, como no sócio"
-      - "JUCEG: o ato arquivado que nomeia o representante (pode ser pago; só com o sim do usuário)"
+      - "PNCP: a procuração ou o ato apresentado na contratação, de graça"
   - tabela: cnpj_empresas
     coluna: razao
     fonte: Receita Federal, razão social do MEI (o CPF do titular no fim do nome vem mascarado)

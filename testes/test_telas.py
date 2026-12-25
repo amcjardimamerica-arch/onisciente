@@ -1134,9 +1134,10 @@ def test_a_juceg_leva_so_a_empresa_e_o_motivo_nunca_o_nome_da_pessoa():
     for nome in ("FULANO", "BELTRANO", "CICRANO", "123456"):
         assert nome not in texto, nome
     assert [e["razao"] for e in d["empresas"]] == ["EMPRESA DOIS SA", "EMPRESA UM LTDA"]   # procurador antes de laranja
-    assert d["empresas"][1]["pago"]["v"] == 10.0 and d["empresas"][1]["certidao"] == "Específica"
+    # decisão G-01 do titular (24/12/2026): sem certidão paga; o motivo leva a fonte gratuita onde se confere
+    assert d["empresas"][1]["pago"]["v"] == 10.0 and d["empresas"][1]["onde"] == "Folha e despesa publicadas"
     assert "33333333" not in texto                                                     # o indício fraco não entra
-    assert J.contagem(d) == {"n": 2, "semdado": 1, "rotulo": "empresa(s) a confirmar na Junta Comercial"}
+    assert J.contagem(d) == {"n": 2, "semdado": 1, "rotulo": "empresa(s) a conferir nas fontes gratuitas"}
 
 
 # ---------------------------------------------------------------------------------------------
