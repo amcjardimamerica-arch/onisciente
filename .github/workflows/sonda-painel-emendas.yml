@@ -3,13 +3,13 @@ on: {push: {branches: [claude/sonda-painel-emendas], paths-ignore: ["sonda/saida
 permissions: {contents: write}
 jobs:
   sondar:
-    strategy: {fail-fast: false, matrix: {i: ["0","3"]}}
+    strategy: {fail-fast: false, matrix: {i: ["0"]}}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "sonda\nonisciente"}
-      - run: mkdir -p sonda/saida; if [ "${{ matrix.i }}" = osc ]; then python3 sonda/osc.py; else python3 sonda/receita.py ${{ matrix.i }}; fi
+      - run: mkdir -p sonda/saida; df -h /tmp | tail -1; python3 sonda/partes.py
       - run: |
           git config user.name "vigilancia-bot"; git config user.email "bot@users.noreply.github.com"
           git add --sparse -f sonda/saida; git commit -qm "saida da sonda"
