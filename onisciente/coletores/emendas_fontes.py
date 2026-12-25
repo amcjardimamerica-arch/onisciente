@@ -111,8 +111,8 @@ def ler_dsr(resposta: dict) -> list[list]:
                         atual.append(antes[i])
                     elif vazio >> i & 1:
                         atual.append(None)
-                    else:
-                        v = next(valores)
+                    else:                      # linha de uma coluna só traz o valor com o nome dela, sem a lista
+                        v = l[col["N"]] if col["N"] in l else next(valores)
                         atual.append(dic[col["DN"]][v] if "DN" in col and isinstance(v, int) else v)
                 saida.append(atual)
                 antes = atual
