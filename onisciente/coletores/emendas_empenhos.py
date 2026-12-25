@@ -25,6 +25,8 @@ import io
 import json
 import re
 import sys
+import time
+import urllib.error
 import zipfile
 from collections import defaultdict
 from datetime import datetime
@@ -38,6 +40,20 @@ PRIMEIRO_ANO = 2019                 # as emendas pagas em 2026 a quem é daqui v
 IBGE = "520870"
 ESTADO = "https://dadosabertos.go.gov.br/"
 EXERCICIO = 2026
+
+
+def insistir(url: str) -> bytes:
+    """O portal do Estado às vezes não atende na primeira: três tentativas. Recusa (403, 404) não se repete."""
+    for n in range(3):
+        try:
+            return abrir(url, tempo=90)
+        except urllib.error.HTTPError:
+            raise
+        except OSError:
+            if n == 2:
+                raise
+            time.sleep(10 * (n + 1))
+    raise AssertionError
 
 
 def _dia(t: str) -> str:
@@ -158,7 +174,7 @@ def recursos(html: str) -> dict[str, tuple[str, str]]:
     return out
 
 
-def ler_estado(antes: dict, ler=abrir) -> dict:
+def ler_estado(antes: dict, ler=insistir) -> dict:
     agora = datetime.now(FUSO)
     emp = {x["empenho"]: x for x in antes.get("empenhos") or []}
     meses = {"empenhos": dict((antes.get("meses") or {}).get("empenhos") or {}), "pagamentos": {}}
