@@ -1,0 +1,11 @@
+name: Sonda do painel de emendas da Prefeitura
+on: {push: {branches: [claude/sonda-painel-emendas]}}
+permissions: {contents: read}
+jobs:
+  sondar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: sonda}
+      - run: python3 sonda/painel.py
