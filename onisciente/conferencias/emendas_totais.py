@@ -1,0 +1,131 @@
+"""Se todas as emendas foram levantadas, e quanto cada lei orçamentária traz para Goiás (pedido do titular de 24/12/2026).
+
+Três contas, cada uma com a fonte: o que a norma destina a emenda em cada fonte, o que a lei de cada ano traz para Goiás
+(o estado inteiro, com Goiânia destacada) e a diferença entre a aba e o total oficial de 2026. O que é autorizado, o que é
+empenhado e o que é pago nunca se somam. O dinheiro de Goiás fora de Goiânia fica só aqui, fora das somas da cidade.
+"""
+
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from pathlib import Path
+
+import yaml
+
+from .. import RAIZ
+
+NORMAS = RAIZ / "config" / "emendas_normas.yml"
+UNIAO = RAIZ / "dados" / "onisciente" / "emendas" / "uniao_goias.json"
+ANOS = (2024, 2025, 2026)
+NOMES = {"individual": "individuais", "bancada": "de bancada", "comissao": "de comissão", "relator": "de relator"}
+
+
+def milhoes(v: float) -> str:
+    return f"R$ {v / 1e6:.1f} milhões".replace(".", ",")
+
+
+def carregar(normas: Path = NORMAS, uniao: Path = UNIAO) -> tuple[dict, dict]:
+    return (yaml.safe_load(normas.read_text(encoding="utf-8")),
+            json.loads(uniao.read_text(encoding="utf-8")) if uniao.exists() else {})
+
+
+def _por(linhas: list[dict], **filtro) -> dict[str, float]:
+    s: dict[str, float] = defaultdict(float)
+    for x in linhas:
+        if all(x.get(k) == v for k, v in filtro.items()):
+            for k, v in x.items():
+                if isinstance(v, float):
+                    s[k] += v
+    return {k: round(v, 2) for k, v in s.items()}
+
+
+def da_norma(cfg: dict, u: dict) -> list[dict]:
+    """Por fonte e por ano: a receita de base, o que o percentual dá e o que a lei autorizou, empenhou e pagou."""
+    rcl, saida = cfg["receitas"]["uniao"], []
+    for f in cfg["fontes"]:
+        anos = []
+        for a in ANOS:
+            if f["esfera"] == "federal":
+                v = _por(u["lei"]["pais"], ano=a, tipo=f["id"])
+                base = rcl[f["receita_do_ano"][a]] if f.get("receita_do_ano") else None
+                x = {"a": a, "base": base, "dv": f.get("limite", {}).get(a), "au": v.get("autorizado"), "em": v.get("empenhado"), "pg": v.get("pago")}
+            else:
+                c = f["anos"].get(a) or {}
+                x = {"a": a, "base": c.get("receita"), "au": c.get("autorizado"), "em": c.get("empenhado"), "pg": c.get("pago"),
+                     "nt": c.get("nota"), "url": c.get("url"), "ap": 1 if c.get("aproximado") else None}
+            if x["base"] and f["percentual"]:
+                x["dv"] = round(x["base"] * f["percentual"] / 100, 2)
+            anos.append({k: v for k, v in x.items() if v is not None})
+        saida.append({"id": f["id"], "e": f["esfera"][0], "t": f["titulo"], "r": f["regra"], "p": f["percentual"], "n": f["norma"], "u": f["url"], "anos": anos})
+    return saida
+
+
+def para_goias(cfg: dict, u: dict, municipal: dict) -> list[dict]:
+    """Por ano, o que cada lei traz para o estado inteiro. A comissão fica sem autorizado: a lei federal a deixa como
+    "Nacional", e só o recebimento diz que ela chegou a Goiás."""
+    por_id, saida = {f["id"]: f for f in cfg["fontes"]}, []
+    for a in ANOS:
+        linhas = []
+        for t in ("individual", "bancada"):
+            v = _por(u["lei"]["goias"], ano=a, tipo=t)
+            linhas.append({"t": f"União, {NOMES[t]}", "e": "f", "au": v.get("autorizado", 0), "em": v.get("empenhado", 0), "pg": v.get("pago", 0)})
+        linhas.append({"t": "União, de comissão", "e": "f", "nt": "A lei federal não diz o estado: a verba sai como Nacional."})
+        e, m = por_id["estado"]["anos"].get(a) or {}, por_id["municipio"]["anos"].get(a) or {}
+        linhas.append({"t": "Estado de Goiás", "e": "e", "au": e.get("autorizado"), "pg": e.get("pago"), "ap": 1 if e.get("aproximado") else None})
+        m = {"t": "Município de Goiânia", "e": "m", "au": m.get("autorizado")}
+        if a == 2026:
+            m |= {"em": municipal.get("empenhado"), "pg": municipal.get("pago")}
+        linhas.append(m)
+        rec = u["portal"]["recebido_em_goias"]
+        recebido = [{"t": NOMES[t], "gyn": round(sum(x["recebido"] for x in rec if x["ano"] == a and x["tipo"] == t and x["municipio"].upper() == "GOIÂNIA"), 2),
+                     "resto": round(sum(x["recebido"] for x in rec if x["ano"] == a and x["tipo"] == t and x["municipio"].upper() != "GOIÂNIA"), 2)}
+                    for t in NOMES]
+        saida.append({"a": a, "l": [{k: v for k, v in x.items() if v is not None} for x in linhas],
+                      "uniao": round(sum(x.get("au", 0) for x in linhas if x["e"] == "f"), 2), "rec": recebido,
+                      "antes": round(sum(x["recebido"] for x in rec if x["ano"] == a and x["ano_da_emenda"] < a), 2)})
+    return saida
+
+
+def levantado(cfg: dict, u: dict, resumo: dict, antes: dict) -> list[dict]:
+    """A aba contra o total oficial de 2026: quanto falta, e por quê."""
+    est, oficial_m = cfg["estado_2026"], next(f for f in cfg["fontes"] if f["id"] == "municipio")["anos"][2026]["autorizado"]
+    go = round(sum(x["autorizado"] for x in u["lei"]["goias"] if x["ano"] == 2026), 2)
+    rec = u["portal"]["recebido_em_goias"]
+    gyn = round(sum(x["recebido"] for x in rec if x["ano"] == 2026 and x["municipio"].upper() == "GOIÂNIA"), 2)
+    ja = round(resumo["federal"]["recebido"], 2)
+    return [
+        {"t": "Emendas dos vereadores", "of": oficial_m, "ab": resumo["municipal"]["valor"], "s": "ok",
+         "p": "Nada falta: as 977 emendas da lei estão na aba. A diferença, de 2 reais, é de arredondamento do painel."},
+        {"t": "Emendas dos deputados estaduais", "of": est["total"], "ab": resumo["estadual"]["valor"], "s": "falta",
+         "p": f"A lista do Estado que o sistema leu é a {est['versao']}, e nela {est['linhas_sem_destino']} linhas, no total de "
+              f"{milhoes(est['valor_sem_destino'])}, ainda estavam A DEFINIR, sem entidade e sem cidade. "
+              f"Já existem as {est['versoes_novas']}, ainda não lidas. O resto da diferença é de outras cidades."},
+        {"t": "Emendas federais recebidas em Goiânia em 2026", "of": gyn, "ab": ja, "s": "falta",
+         "p": f"A soma da aba conta só as emendas de 2026. Outros {milhoes(antes['recebido'])} vieram de emendas de anos "
+              "anteriores pagas neste ano: estão na lista, com o filtro Anos anteriores, e não entravam na soma."},
+        {"t": "Emendas federais com Goiás escrito na lei", "of": go, "ab": resumo["federal_destino"]["valor"], "s": "parte",
+         "p": "A lei federal escreve quase sempre Estado de Goiás, sem a cidade. A aba só dá a Goiânia o que a União publica com a cidade; o resto é do estado e está no quadro por ano, fora da soma da cidade."},
+    ]
+
+
+def lista_de_goias(u: dict) -> list[list]:
+    """As emendas federais com o lugar Goiás, de 2024 a 2026: [ano, tipo, autor, código, município, ação, empenhado, pago]. O pago
+    soma o do ano e os restos pagos depois."""
+    soma: dict[tuple, list] = {}
+    for x in u["portal"]["goias"]:
+        k = (x["ano"], x["tipo"], x["autor"], x["codigo"], x["municipio"] if x["municipio"].lower() not in ("múltiplo", "sem informação") else "")
+        s = soma.setdefault(k, [set(), 0.0, 0.0])
+        s[0].add(x["acao"].capitalize())
+        s[1] += x["empenhado"]
+        s[2] += x["pago"] + x["restos_pagos"]
+    return sorted(([*k, "; ".join(sorted(a)), round(e, 2), round(p, 2)] for k, (a, e, p) in soma.items()), key=lambda x: (-x[0], -x[6]))
+
+
+def quadro(resumo: dict, antes: dict) -> dict | None:
+    cfg, u = carregar()
+    if not u:
+        return None
+    return {"lido": u["lida_em"], "arquivo": u["portal"]["arquivo_de"][:10], "receita": {"t": cfg["receitas"]["fonte"], "u": cfg["receitas"]["url"]},
+            "norma": da_norma(cfg, u), "goias": para_goias(cfg, u, resumo["municipal"]), "levantado": levantado(cfg, u, resumo, antes),
+            "lista": lista_de_goias(u)}

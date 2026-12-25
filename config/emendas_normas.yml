@@ -1,0 +1,71 @@
+# Quanto a norma destina a emenda parlamentar em cada fonte, e o que foi autorizado (pedido do titular de 24/12/2026:
+# "Veja o percentual anual destinado para cada fonte, inclusive de bancadas e comissões do congresso nacional").
+# O autorizado, o empenhado e o pago da União saem da leitura diária (coletores/emendas_fontes.py) e não ficam aqui.
+# ``origem`` diz de onde veio cada número: oficial, calculo (conta sobre número oficial) ou imprensa.
+lido_em: "2026-12-24"
+receitas:                       # Receita Corrente Líquida do RREO, Anexo 03, 6º bimestre (Tesouro, API do SICONFI)
+  fonte: "Tesouro Nacional, SICONFI: RREO, Anexo 03, 6º bimestre"
+  url: "https://siconfi.tesouro.gov.br/siconfi/pages/public/consulta_finbra/finbra_list.jsf"
+  uniao: {2022: 1253427306532.63, 2023: 1233714884820.18, 2024: 1430035654401.57, 2025: 1517735496759.09}
+fontes:
+  - id: individual
+    esfera: federal
+    titulo: "União, emendas individuais"
+    regra: "2% da receita corrente líquida da União no ano anterior ao do envio do projeto: 1,55% para os deputados e 0,45% para os senadores. Metade vai para a saúde. Desde 2026 o total só cresce pela correção do limite de despesa."
+    percentual: 2.0
+    norma: "Constituição, art. 166, §§ 9º, 9º-A e 11; Lei Complementar 210/2024, art. 11"
+    url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp210.htm"
+    receita_do_ano: {2024: 2022, 2025: 2023, 2026: 2024}
+  - id: bancada
+    esfera: federal
+    titulo: "União, emendas de bancada estadual"
+    regra: "Até 1% da receita corrente líquida da União no ano anterior. É o mínimo de execução obrigatória; parte desse espaço pode ir para o fundo das eleições em ano eleitoral. Desde 2026 segue a mesma trava das individuais."
+    percentual: 1.0
+    norma: "Constituição, art. 166, § 12; Lei Complementar 210/2024, arts. 3º e 11"
+    url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp210.htm"
+    receita_do_ano: {2024: 2023, 2025: 2024, 2026: 2025}
+  - id: comissao
+    esfera: federal
+    titulo: "União, emendas de comissão da Câmara, do Senado e mistas"
+    regra: "Não há percentual da receita. O limite é em valor: R$ 11,5 bilhões em 2025 e, desde 2026, o do ano anterior corrigido pelo IPCA. Não é de pagamento obrigatório, e metade vai para a saúde."
+    percentual: null
+    norma: "Lei Complementar 210/2024, arts. 4º e 11"
+    url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp210.htm"
+    limite: {2025: 11500000000.0}
+  - id: estado
+    esfera: estadual
+    titulo: "Estado de Goiás, emendas dos deputados estaduais"
+    regra: "1,2% da receita corrente líquida prevista no projeto da lei orçamentária, com 70% para saúde e educação. A lei só prevê emendas individuais: não há de bancada nem de comissão."
+    percentual: 1.2
+    norma: "Constituição de Goiás, art. 111, § 8º; Lei estadual 23.570/2025 (diretrizes de 2026), arts. 31 e 63"
+    url: "https://goias.gov.br/social/wp-content/uploads/sites/24/2026/09/Lei-Ordinaria-23.570.pdf"
+    anos:
+      2024: {autorizado: 473800000.0, pago: 449200000.0, aproximado: true, origem: calculo,
+             nota: "O Tribunal de Contas do Estado publicou o pago (R$ 449,2 milhões) e que 2025 cresceu 12,2%; o autorizado sai dessa conta. A receita prevista não foi achada.",
+             url: "https://www.tce.go.gov.br/imprensa/noticias/observatorio-traz-dados-sobre-emendas-parlamentares-em-goias/"}
+      2025: {autorizado: 531638040.0, pago: 398200000.0, aproximado: true, origem: oficial,
+             nota: "Autorizado publicado pelo Tribunal de Contas do Estado; o pago é a conta sobre os 74,9% que ele informou.",
+             url: "https://www.tce.go.gov.br/imprensa/noticias/tce-go-conclui-afericao-do-nivel-de-transparencia-de-emendas-estaduais/"}
+      2026: {autorizado: 567891000.0, origem: oficial,
+             nota: "Soma das quatro unidades do anexo de emendas da lei de 2026. O empenhado e o pago de 2026 não estão no painel do Estado.",
+             url: "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf"}
+  - id: municipio
+    esfera: municipal
+    titulo: "Município de Goiânia, emendas dos vereadores"
+    regra: "Até 2% da receita corrente líquida prevista no projeto da lei orçamentária. A execução obrigatória é medida sobre a receita realizada no ano anterior. A lei só prevê emendas individuais."
+    percentual: 2.0
+    norma: "Lei Orgânica de Goiânia, art. 138, §§ 8º e 10 (2% desde a Emenda à Lei Orgânica 84/2023)"
+    url: "https://transparencia.camaragyn.go.gov.br/files/Legislacao-compilada/Lei-Organica-do-Municipio-de-Goiania_redacao-compilada.htm"
+    anos:
+      2024: {receita: 7802211003.95, origem: calculo,
+             nota: "O repositório não tem o texto da lei de 2024. A receita prevista está no anexo da lei de 2025, e o valor devido é a conta sobre ela."}
+      2025: {receita: 8808986302.73, autorizado: 176179726.0, emendas: 703, origem: oficial,
+             nota: "Soma das 703 emendas do texto da Lei 11.315/2025. O empenhado e o pago de cada uma ainda não foram ligados."}
+      2026: {receita: 9255953671.62, autorizado: 185117064.44, emendas: 977, origem: oficial,
+             nota: "Soma das 977 emendas do texto da Lei 11.590/2026, com 37 vereadores."}
+estado_2026:                    # a lista das emendas estaduais que o sistema leu (Anexo IV da Lei 24.019/2026)
+  versao: "2ª atualização, de 18/03/2026"
+  total: 567891000.0
+  linhas_sem_destino: 443
+  valor_sem_destino: 400517246.25
+  versoes_novas: "3ª, 4ª e 5ª atualizações, de outubro a dezembro de 2026"
