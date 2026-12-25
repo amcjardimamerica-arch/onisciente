@@ -7,9 +7,15 @@ ARQ={'base':'download/20260806_MOSC_baseDivulgacao.csv','dic':'arquivos/subitems
 alvo=set(json.load(open('sonda/alvo.json')))
 k=sys.argv[1]; t=time.time()
 p=Path('/tmp/a'+Path(ARQ[k]).suffix)
-with urllib.request.urlopen(urllib.request.Request(B+ARQ[k],headers={'User-Agent':'Mozilla/5.0 (compatible; dados-abertos)'}),timeout=120) as r, open(p,'wb') as f:
-    lm=r.headers.get('Last-Modified')
-    while (b:=r.read(1<<20)): f.write(b)
+for n in range(6):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(B+ARQ[k],headers={'User-Agent':'Mozilla/5.0 (compatible; dados-abertos)'}),timeout=90) as r, open(p,'wb') as f:
+            lm=r.headers.get('Last-Modified')
+            while (b:=r.read(1<<20)): f.write(b)
+        break
+    except Exception as e:
+        print(n,repr(e),flush=True); time.sleep(10*(n+1))
+else: sys.exit(1)
 print(k,p.stat().st_size,lm,round(time.time()-t))
 def cel(v):
     if v is None: return ''
