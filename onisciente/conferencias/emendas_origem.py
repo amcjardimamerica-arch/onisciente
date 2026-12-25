@@ -21,8 +21,8 @@ from . import emendas as M
 PASTA = M.RAIZ / "dados" / "onisciente" / "emendas"
 
 
-def ler(nome: str, pasta: Path = PASTA) -> dict:
-    p = Path(pasta) / f"empenhos_{nome}.json"
+def ler(nome: str, pasta: Path = PASTA, prefixo: str = "empenhos") -> dict:
+    p = Path(pasta) / f"{prefixo}_{nome}.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
@@ -30,7 +30,7 @@ def ler(nome: str, pasta: Path = PASTA) -> dict:
 
 _CIDADE = re.compile(r"\b(?:MUNICIPIO|MUN|CIDADE UF|CIDADE) (?:DE |DO |DA )?([A-Z]{3,}(?: [A-Z]+){0,4})")
 _CREDOR_CIDADE = re.compile(r"(?:FUNDO MUNICIPAL DE SAUDE|PREFEITURA MUNICIPAL|MUNICIPIO|SECRETARIA MUNICIPAL DE SAUDE)(?: DE| DO| DA)? ([A-Z]{3,}.*)")
-_OBJETO = re.compile(r"\bobj(?:eto|\.)(?: da emenda)?(?: é| e)?\s*[:\-–.,]*\s*(.+)", re.I | re.S)
+_OBJETO = re.compile(r"\bobj(?:eto|\.)(?: da emenda)?(?: [ée]\b)?\s*[:\-–.,]*\s*(.+)", re.I | re.S)
 _SEM_ROTULO = re.compile(r"(?:tem por finalidade|, para)\s+(.+)", re.I | re.S)
 _FIM = re.compile(r"[.,;\s]*(?:\bconforme;|\b(?:despacho|parecer) n?[º°]?\s?\d|\bconforme (?:manifesta|parecer|plano de trabalho|despacho|requisi)|\bmodalidade\b|\btermo de (?:fomento|colabora\w+|conv\w+) n|"
                   r"\bpagamento conforme|\brequisi[çc][ãa]o de despesa|\brd n?[º°]?\s?\d|\bvl:|\bautorizo da despesa|, na modalidade transfer).*$", re.I | re.S)

@@ -44,6 +44,7 @@ def test_a_cidade_e_a_primeira_que_o_empenho_cita_e_aparecida_nao_e_goiania():
 
 def test_o_objeto_sai_sem_os_numeros_de_parecer():
     assert O.objeto("emenda nº 1 deputado x objeto da emenda custeio de festa popular. conforme manifestação favorável no parecer 40 (862)") == "Custeio de festa popular"
+    assert O.objeto("emenda nº 1 deputado x objeto da emenda emenda visa custear a saúde") == "Emenda visa custear a saúde"
     assert O.objeto("emenda nº 1, de autoria do deputado x, para custeio de ação social. epi 1") .startswith("Custeio de ação social")
 
 

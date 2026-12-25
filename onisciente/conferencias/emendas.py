@@ -70,8 +70,11 @@ ALERTAS: dict[str, tuple[str, str, str]] = {
     "autor_diverge": ("alta", "O empenho cita outro parlamentar",
                       "O número é o desta emenda, mas o histórico do empenho traz o nome de outro parlamentar."),
     "cidade_diverge": ("media", "O empenho escreve outra cidade",
-                       "A lista da lei do Estado põe esta emenda em Goiânia, e o empenho do Estado escreve outro município. Pode ser "
-                       "entidade com sede num lugar e ação em outro."),
+                       "O Estado registra esta emenda em Goiânia, onde fica a sede de quem recebe, e o empenho do Estado escreve outro "
+                       "município. Pode ser entidade com sede num lugar e ação em outro."),
+    "estado_pagou_acima": ("media", "Pagamentos do Estado acima do valor da emenda",
+                           "Os dados abertos do Estado somam mais pagamento do que o valor desta emenda. Pode ser ordem que o banco "
+                           "devolveu e foi refeita, o que os dados não dizem. É ponto a conferir, não prova de pagamento a mais."),
     "pago_fora_do_painel": ("media", "Pago no Portal, sem pagamento no painel",
                             "O Portal da Transparência traz pagamento e o painel das emendas mostra zero ou outro valor."),
     "painel_sem_pagamento": ("media", "Painel diz pago, sem valor pago",
@@ -235,6 +238,8 @@ class Emenda:
     notas: list[str] = field(default_factory=list)
     origem_empenhos: list[dict] = field(default_factory=list)   # o empenho do Estado ou da União (emendas_origem.py); não soma com o do Município
     indicou: list[str] = field(default_factory=list)        # comissão: quem apoiou o pedido (União); bancada: quem o empenho do Município cita
+    cidades: list[str] = field(default_factory=list)        # estaduais e federais: os municípios de Goiás que recebem
+    lugar: str = ""                 # estaduais do sistema do Estado: orgao, goiania (sede aqui) ou fora (sede em outra cidade)
     sancoes: list[dict] = field(default_factory=list)       # as sanções que coincidem com o dinheiro (sancoes_da_emenda)
 
     @property
@@ -245,8 +250,13 @@ class Emenda:
 
 def _captura(prefixo: str, pasta: Path = CAPTURAS) -> dict:
     """A captura mais nova com esse prefixo (o nome termina com a data da leitura)."""
-    arqs = sorted(Path(pasta).glob(f"{prefixo}_*.json"))
-    return json.loads(arqs[-1].read_text(encoding="utf-8")) if arqs else {}
+    return next(iter(_capturas(prefixo, pasta)), {})
+
+
+def _capturas(prefixo: str, pasta: Path = CAPTURAS):
+    """Todas as capturas com esse prefixo, da mais nova para a mais antiga."""
+    for a in sorted(Path(pasta).glob(f"{prefixo}_*.json"), reverse=True):
+        yield json.loads(a.read_text(encoding="utf-8"))
 
 
 def painel_municipal() -> dict:
@@ -713,7 +723,8 @@ def federais_no_empenho(out: dict[str, Emenda], emps: dict[str, Empenho], usados
             sem_numero.append(emp.numero)
             continue
         out[cod].empenhos.append((emp.numero, emp.valor))
-        out[cod].recorte = "Destinada a Goiânia" if out[cod].origem == "portal_uniao" else out[cod].recorte
+        if out[cod].origem == "portal_uniao" and not out[cod].cidades:       # sem a leitura do estado inteiro
+            out[cod].recorte = "Destinada a Goiânia"
         usados.add(emp.numero)
     return sem_numero
 
@@ -790,6 +801,8 @@ def cnpjs_das_emendas(con) -> list[str]:
                               for t in ("despesa_eventos", "emendas_municipio")):
         return []
     achados: set[str] = set()
+    # A fila do robô é a de Goiânia: do resto do estado, o cadastro já lido nas capturas basta (25/12/2026).
+    lidos = {x["cnpj"] for k in _capturas("cadastro_emendas") for x in k.get("linhas") or [] if x.get("municipio") != "GOIANIA"}
     try:
         r = montar(con)
     except Exception:  # noqa: BLE001 - a lista das emendas nunca derruba o robô do cadastro
@@ -798,7 +811,7 @@ def cnpjs_das_emendas(con) -> list[str]:
         docs = [e.cnpj, *(f["cnpj"] for f in e.favorecidos), *(x["cnpj"] for x in e.origem_empenhos if x["fonte"] == "estado"), *(r["empenhos"][n].documento for n, _v in e.empenhos)]
         for d in docs:
             c = so_cnpj(d)
-            if len(c) == 14 and cnpj_valido(c):
+            if len(c) == 14 and cnpj_valido(c) and c not in lidos:
                 achados.add(c)
     return sorted(achados)
 
@@ -823,8 +836,8 @@ def cadastros(con, cnpjs) -> dict[str, dict]:
                         q = [nome, qual or "", ent or "", doc or ""]
                         if q not in out[c]["qsa"]:
                             out[c]["qsa"].append(q)
-    cap = _captura("cadastro_emendas")
-    for x in cap.get("linhas") or []:
+    # Cada leitura traz só as entidades que faltavam na anterior: valem todas, a mais nova primeiro.
+    for cap, x in ((k, x) for k in _capturas("cadastro_emendas") for x in k.get("linhas") or []):
         c = x.get("cnpj")
         if c in alvo and c not in out:
             out[c] = {k: x.get(k) for k in ("cnpj", "razao", "nome_fantasia", "situacao", "data_situacao", "motivo",
@@ -1097,9 +1110,15 @@ def quem_recebeu(e: Emenda, emps: dict[str, Empenho]) -> dict[str, tuple[float, 
 # Tudo junto
 # =============================================================================================
 
-def montar(con, *, painel: dict | None = None, loa: list | None = None, anexo: dict | None = None, origem: dict | None = None) -> dict:
+def montar(con, *, painel: dict | None = None, loa: list | None = None, anexo: dict | None = None, origem: dict | None = None,
+           sislog: dict | None = None) -> dict:
     """As emendas do ano com os empenhos ligados e o CNPJ de quem recebe (sem o cadastro nem os alertas)."""
     from . import emendas_origem as O
+    from . import emendas_goias as G
+    from . import emendas_sislog as S
+    goias = O.ler("goias", prefixo="uniao") if origem is None and anexo is None else {}
+    if sislog is None:
+        sislog = _captura("emendas_sislog") if anexo is None else {}
     origem = {k: O.ler(k) for k in ("estado", "uniao")} if origem is None else origem
     painel = painel_municipal() if painel is None else painel
     anexo = _captura("emendas_estaduais") if anexo is None else anexo
@@ -1109,20 +1128,25 @@ def montar(con, *, painel: dict | None = None, loa: list | None = None, anexo: d
     mun = municipais(painel, loa)
     usados = ligar_municipais(mun, emps)
     antes = municipais_de_antes(emps, usados, mun)
-    est = estaduais(anexo)
-    destino = O.estado(est, anexo, origem.get("estado") or {})
+    if sislog:
+        est, destino = S.estado(sislog, anexo, origem.get("estado") or {})
+    else:
+        est = estaduais(anexo)
+        destino = O.estado(est, anexo, origem.get("estado") or {})
     fed = federais(con)
+    origem["uniao"], federal = G.so_goias(fed, goias, origem.get("uniao") or {}) if goias else (origem.get("uniao") or {}, {})
     sem_numero = federais_no_empenho(fed, emps, usados)
     estaduais_no_empenho(est, emps, usados)
     O.uniao(fed, origem.get("uniao") or {}, emps)
     ems = [*mun.values(), *antes, *est.values(), *fed.values()]
     dar_cnpj(ems, emps, nomes_dos_credores(con))
     return {"emendas": ems, "empenhos": emps, "usados": usados, "federais_sem_numero": sem_numero,
-            "painel": painel, "anexo": anexo, "origem": origem, "destino": destino}
+            "painel": painel, "anexo": anexo, "origem": origem, "destino": destino, "sislog": sislog, "federal": federal}
 
 
 def conferir(con, **kw) -> dict:
     """O retrato completo: as emendas com os alertas, as entidades com cadastro e impedimentos, e as contas."""
+    from . import emendas_sislog as S
     r = montar(con, **kw)
     ems, emps = r["emendas"], r["empenhos"]
     cnpjs = {e.cnpj for e in ems if e.cnpj}
@@ -1131,6 +1155,7 @@ def conferir(con, **kw) -> dict:
         cnpjs |= {c for n, _v in e.empenhos if len(c := so_cnpj(emps[n].documento)) == 14}
     r["cadastros"] = cadastros(con, cnpjs)
     r["impedimentos"] = impedidos(con, cnpjs)
+    S.sedes(ems, r["cadastros"])
     for e in ems:
         alertar(e, emps, r["cadastros"].get(e.cnpj), r["impedimentos"])
     r["cnpjs"] = sorted(cnpjs)

@@ -430,6 +430,9 @@ ul.lista{margin:8px 0 4px;padding-left:18px}ul.lista li{margin:4px 0}
 .em-esf.municipal,.em-e.municipal{--cor:var(--municipal)} .em-esf.estadual,.em-e.estadual{--cor:var(--estadual)} .em-esf.federal,.em-e.federal{--cor:var(--federal)}
 .em-esf h3{font-size:19px} .em-n{color:var(--ink-2);font-size:14px} .em-n b{font:500 26px var(--f-mono);color:var(--ink);margin-right:4px}
 .em-esf dl{display:grid;gap:4px;margin:0} .em-esf dl div{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13.5px} .em-esf dt{color:var(--ink-2)} .em-esf dd{margin:0;font-weight:600;white-space:nowrap}
+.em-sd-t{margin:0;font-size:12.5px;font-weight:600;color:var(--ink)}
+.em-sd{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:12.5px}
+.em-sd li{display:grid;grid-template-columns:1fr auto;gap:1px 10px;align-items:baseline} .em-sd li>button{text-align:left;font-size:inherit} .em-sd small{grid-column:1/-1;color:var(--ink-2)}
 .em-cob{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:12.5px;color:var(--ink-2)}
 .em-cob li{display:grid;grid-template-columns:92px 1fr 44px;gap:8px;align-items:center} .em-cob li>:last-child{text-align:right;color:var(--ink)}
 .em-cob .tr{display:block;height:7px;border-radius:4px;background:var(--surface-3);overflow:hidden} .em-cob .tr b{display:block;height:100%;background:var(--cor);border-radius:4px}

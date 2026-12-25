@@ -970,10 +970,31 @@
   trava: testes/test_emendas_origem.py::test_a_data_do_pagamento_nunca_vira_data_do_empenho
 - id: 346
   bloco: 'U: emendas parlamentares'
-  requisito: As partes de Goiânia das emendas estaduais que a lista da lei deixa A DEFINIR entram na aba pelo empenho do Estado, e a aba
-    diz quanto do valor a definir já tem destino.
+  requisito: As partes de Goiânia das emendas estaduais que a lista da lei deixa A DEFINIR entram na aba, e a aba diz quanto do valor a
+    definir já tem destino.
   situacao: cumprido
-  evidencia: "conferencias/emendas_origem.py, estado: só com o número e o deputado, ou o CNPJ da entidade, iguais aos da lista. Em
-    25/12/2026, R$ 318,6 milhões dos 400,5 têm destino, 35,3 em Goiânia; o empenho de outra cidade só entra na conta do estado."
+  evidencia: "Em 25/12/2026, pelo sistema de emendas do Estado, R$ 400,0 milhões dos 400,5 têm beneficiário e local, 86,8 deles em
+    Goiânia. Sem essa leitura, conferencias/emendas_origem.py usa só os empenhos do Estado, com o número e o deputado, ou o CNPJ da
+    entidade, iguais aos da lista."
   falta: ''
   trava: testes/test_emendas_origem.py::test_so_a_parte_de_goiania_entra_na_aba_e_cada_uma_com_a_sua_entidade
+- id: 347
+  bloco: 'U: emendas parlamentares'
+  requisito: As emendas dos deputados estaduais entram todas na aba, de todos os municípios de Goiás, com o valor de cada parte, sem contar
+    duas vezes o empenho que o sistema do Estado mostra em mais de uma; as de Goiânia saem separadas pela sede de quem recebe.
+  situacao: cumprido
+  evidencia: "conferencias/emendas_sislog.py sobre capturas/emendas_sislog_2026-12-25.json: 2.963 indicações, R$ 567.419.905,00, em 244
+    municípios, lidas uma vez no navegador do titular, porque o sistema recusa o robô. Em Goiânia, 775, R$ 116.775.801,24. A sede é a do
+    cadastro da Receita; o empenho e o pago são os dos dados abertos do Estado, e o do sistema só completa o que eles não trazem."
+  falta: ''
+  trava: testes/test_emendas_sislog.py::test_o_empenho_que_o_sistema_repete_so_vale_na_emenda_dele
+- id: 348
+  bloco: 'U: emendas parlamentares'
+  requisito: As emendas federais da aba são só as que vão para Goiás, do estado inteiro, com quem recebeu em cada município; as de outros
+    estados que só pagaram alguém com sede em Goiânia ficam fora, e a aba mostra quanto vai para cada município.
+  situacao: cumprido
+  evidencia: "conferencias/emendas_goias.py sobre emendas/uniao_goias.json e empenhos_uniao.json: 194 emendas de 2026 com lugar Goiás, R$
+    1.232.949.148,48 empenhados, e 20 de comissão só com a parte que veio para Goiás. O quadro por município conta a parte de quem
+    recebeu, nunca a emenda inteira."
+  falta: ''
+  trava: testes/test_emendas_goias.py::test_so_ficam_as_federais_de_goias_e_a_de_comissao_so_com_a_parte_daqui

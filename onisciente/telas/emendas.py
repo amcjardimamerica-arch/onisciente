@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 from ..coletores.cnpj import so_cnpj
 from ..conferencias import emendas as M
 from ..conferencias import emendas_origem as O
+from ..conferencias import emendas_sislog as S
 from ..conferencias import emendas_totais as TT
 from .base import limpa
 
@@ -43,6 +44,9 @@ def _fontes(o, r: dict) -> dict[str, str]:
         "empenho_estadual": o.externo("emd:empenho_estado", eo.get("fonte") or "Dados abertos de Goiás: empenhos e pagamentos",
                                       eo.get("pagina") or "https://dadosabertos.go.gov.br/dataset/empenhos", quando=eo.get("lida_em", ""),
                                       nota="A data do empenho vem dos meses em que o Estado publica a tabela dos empenhos; nos outros, só o pagamento."),
+        "sislog": o.externo("emd:sislog", (r.get("sislog") or {}).get("fonte") or "Sistema das emendas parlamentares do Estado de Goiás (SISLOG)",
+                            "https://sislog.go.gov.br/EmendasParlamentares/RelatorioIndicacaoAlteracao", quando=(r.get("sislog") or {}).get("lida_em", ""),
+                            nota=f"Relatório de {_dia((r.get('sislog') or {}).get('atualizado_em'))}. O endereço recusa o robô: a leitura foi feita uma vez, no navegador, e não se repete todo dia."),
         "empenho_uniao": o.externo("emd:empenho_uniao", uo.get("fonte") or "Portal da Transparência da União: emendas por documentos de despesa",
                                    uo.get("pagina") or "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares-documentos",
                                    quando=uo.get("lida_em", ""), nota="Só os empenhos para quem tem sede em Goiânia ou com aplicação aqui."),
@@ -107,7 +111,7 @@ def dados(ctx) -> dict:
             if len(c) == 14:
                 nomes.setdefault(c, emps[n].credor)
         for x in e.origem_empenhos:
-            if x["fonte"] == "estado" and len(x["cnpj"]) == 14:
+            if len(x["cnpj"]) == 14 and (x["fonte"] == "estado" or x["cnpj"] == e.cnpj):
                 nomes.setdefault(x["cnpj"], x["credor"])
         if e.cnpj:
             nomes.setdefault(e.cnpj, e.entidade)
@@ -121,9 +125,9 @@ def dados(ctx) -> dict:
                 for n, e in emps.items() if n in usados or n in sem_lig}
     do_ano = [e for e in ems if e.ano == M.EXERCICIO]
     resumo = {s: _resumo([e for e in do_ano if e.esfera == s], r) for s in M.ESFERAS}
-    # As federais em dois grupos que não se somam: o que a União destina a Goiânia e o que só foi pago a quem tem sede aqui.
-    resumo["federal_destino"] = _resumo([e for e in do_ano if e.esfera == "federal" and not e.so_sede], r)
-    resumo["federal_sede"] = _resumo([e for e in do_ano if e.so_sede], r)
+    # Só as federais que vão para Goiás (pedido do titular de 25/12/2026). A chave antiga fica: outro sistema lê o arquivo.
+    resumo["federal_destino"], resumo["federal_sede"] = resumo["federal"], _resumo([], r)
+    resumo["estadual"]["sedes"] = S.lugares([e for e in do_ano if e.esfera == "estadual"])
     antes = [e for e in ems if e.ano != M.EXERCICIO]
     alertas = Counter(a for e in ems if e.ano == M.EXERCICIO for a in e.alertas)
     an = r["anexo"]
@@ -135,10 +139,29 @@ def dados(ctx) -> dict:
         "emendas": lista, "empenhos": empenhos, "entidades": entidades, "sem_ligacao": sem_lig,
         "alertas": [{"id": k, "g": g, "t": t, "d": d, "n": alertas.get(k, 0)}
                     for k, (g, t, d) in sorted(M.ALERTAS.items(), key=lambda kv: (_GRUPO_GRAVE[kv[1][0]], -alertas.get(kv[0], 0)))],
-        "atualizado": {"painel": _dia(r["painel"].get("atualizado_em")), "estado": _dia(an.get("lida_em"))},
+        "atualizado": {"painel": _dia(r["painel"].get("atualizado_em")), "estado": _dia(an.get("lida_em")), "sistema_do_estado": _dia((r.get("sislog") or {}).get("atualizado_em"))},
         "faltas": _faltas(r, resumo),
-        "quadro": TT.quadro(resumo, {"recebido": round(sum(e.recebido or 0 for e in antes), 2)}, r["anexo"], r.get("destino")),
+        "municipios": _municipios(do_ano),
+        "quadro": TT.quadro(resumo, r["anexo"], r.get("destino"), r.get("federal")),
     }
+
+
+def _municipios(ems: list) -> list[list]:
+    """Cada município de Goiás: [nome, estaduais, valor, pago pelo Estado, federais que chegaram, recebido]. A federal conta para a
+    cidade de quem recebeu, com a parte dela; a estadual, para o município em que o Estado a registra."""
+    m: dict[str, list] = defaultdict(lambda: [0, 0.0, 0.0, 0, 0.0])
+    for e in ems:
+        if e.esfera == "estadual" and e.cidades:
+            x = m[e.cidades[0]]
+            x[0], x[1], x[2] = x[0] + 1, x[1] + (e.valor or 0), x[2] + sum(r["pago"] for r in e.origem_empenhos)
+        elif e.esfera == "federal":
+            por: dict[str, float] = defaultdict(float)
+            for f in e.favorecidos:
+                if f["tipo"] == "recebido" and f.get("cidade"):
+                    por[f["cidade"]] += f["v"]
+            for c, v in por.items():
+                m[c][3], m[c][4] = m[c][3] + 1, m[c][4] + v
+    return sorted(([k, a, round(b, 2), round(c, 2), d, round(e, 2)] for k, (a, b, c, d, e) in m.items()), key=lambda x: -(x[2] + x[5]))
 
 
 def _linha(e: M.Emenda, emps: dict, f: dict[str, str]) -> dict:
@@ -162,12 +185,18 @@ def _linha(e: M.Emenda, emps: dict, f: dict[str, str]) -> dict:
         d["cp"] = e.cnpj_painel
     d["ob"], d["rd"] = limpa(e.objeto_painel), limpa(e.redestinacao)
     d["oe"] = [[x["numero"], x["data"], x["valor"], limpa(x["credor"]), x["cnpj"], limpa(x["objeto"]), x["pago"], x["primeiro"], x["ultimo"], x["sha256"],
-                limpa(x.get("orgao")), limpa(x["texto"])] for x in e.origem_empenhos]
+                limpa(x.get("orgao")),
+                # O texto inteiro do empenho só nas de Goiânia: no estado todo ele dobraria a página, e o objeto já sai dele.
+                "" if e.lugar == S.DEMAIS else limpa(x["texto"])] for x in e.origem_empenhos]
     if e.esfera == "estadual" and e.origem_empenhos:
         d["op"] = round(sum(x["pago"] for x in e.origem_empenhos), 2)
     d["da"], d["sd"], d["ic"] = O.datas(e, emps), limpa(O.por_que_sem_data(e, emps)), [limpa(x) for x in e.indicou]
     if e.so_sede:
         d["g"] = "s"
+    if e.lugar:
+        d["lu"] = e.lugar[0]
+    if e.cidades:
+        d["ci"] = e.cidades
     if e.substituida:
         d["su"] = 1
     d["qr"] = [[c, v, p] for c, (v, p) in M.quem_recebeu(e, emps).items()]
@@ -203,6 +232,27 @@ def _meses(ms: list[str]) -> str:
     return ", ".join(n[:-1]) + " e " + n[-1] if len(n) > 1 else "".join(n)
 
 
+def _do_sistema(r: dict, est: dict, lista: dict, de: dict) -> list[dict]:
+    """O que o sistema de emendas do Estado ainda não resolve: o que segue sem indicação e o local que não é a cidade de quem recebe."""
+    if not de.get("inteiro"):
+        return [{"t": "Emendas do Estado ainda sem destino conhecido", "n": None,
+                 "p": f"A lista de {_dia(lista['data'])} soma {TT.milhoes(lista['a_definir']['valor'])} como A DEFINIR."}]
+    fora = (est.get("sedes") or {}).get("fora") or {"n": 0, "valor": 0.0}
+    return [
+        {"t": "Emendas do Estado ainda sem indicação completa", "n": None,
+         "p": f"Dos {TT.milhoes(de['total'])} que a lista da lei de {_dia(lista['data'])} deixa A DEFINIR, o sistema do Estado já dá beneficiário e local a "
+              f"{TT.milhoes(de['com_destino'])}. Restam {TT.milhoes(de['falta'])}."},
+        {"t": "Local Goiânia com entidade de outra cidade", "n": fora["n"],
+         "p": f"O Estado registra em Goiânia {TT.milhoes(fora['valor'])} de entidades que, na Receita, têm sede em outro município. O sistema não diz por quê. "
+              "Elas estão na aba, com a cidade da sede em cada linha, e têm filtro próprio."
+              + (f" No sentido contrário, {TT.milhoes(de['fora_com_sede_aqui'])} de entidade com sede em Goiânia estão registrados em outra cidade."
+                 if de.get("fora_com_sede_aqui") else "")},
+        {"t": "Emendas do Estado lidas uma vez, sem atualização diária", "n": None,
+         "p": f"O sistema das emendas do Estado (sislog.go.gov.br) recusa o robô. Beneficiário, local e valor são os do relatório de {_dia(de['de'])}, lido no navegador "
+              f"em {_dia(de['lida_em'])}. Os empenhos e pagamentos do Estado continuam lidos pelo robô, todo sábado."},
+    ]
+
+
 def _faltas(r: dict, resumo: dict) -> list[dict]:
     """O que não tem dado e por quê, em palavras diretas."""
     ems = [e for e in r["emendas"] if e.ano == M.EXERCICIO]
@@ -221,16 +271,12 @@ def _faltas(r: dict, resumo: dict) -> list[dict]:
          "p": "Nenhum empenho do Portal da Transparência cita o número delas; quase todas ainda estão em análise de documento no painel."},
         {"t": "Entidade municipal sem CNPJ", "n": n[("municipal", "sem_cnpj")],
          "p": "O painel da Prefeitura deixa o CNPJ em branco ou com erro nestas linhas, e ainda não há empenho que o diga."},
-        {"t": "Emendas do Estado ainda sem destino conhecido", "n": None,
-         "p": f"A lista de {_dia(est['data'])} soma {TT.milhoes(est['a_definir']['valor'])} como A DEFINIR, o mesmo valor das três anteriores. "
-              f"Os empenhos e pagamentos que o Estado publica já mostram o destino de {TT.milhoes(de['com_destino'])}: {TT.milhoes(de['goiania']['v'])} "
-              f"em Goiânia, que entram nesta aba, e {TT.milhoes(de['outras']['v'])} em outras cidades. De {TT.milhoes(de['total'] - de['com_destino'])} "
-              "não há empenho publicado, e o destino só está no sistema das emendas do Estado (sislog.go.gov.br), que recusou o acesso."},
+        *_do_sistema(r, resumo["estadual"], est, de),
         {"t": "Emenda de comissão do Congresso com destino a Goiás", "n": None,
-         "p": "A lei da União traz as emendas de comissão como Nacional, sem dizer o estado. Só se sabe o que chegou a Goiás depois do pagamento, pelo Portal da União."},
+         "p": "A lei da União traz as emendas de comissão como Nacional, sem dizer o estado. Entra na aba a parte empenhada ou paga a prefeitura, fundo ou entidade sem fins lucrativos de Goiás; o que ainda não foi empenhado não aparece."},
         {"t": "Data do empenho das emendas do Estado", "n": resumo["estadual"]["n"] - resumo["estadual"]["com_data"],
          "p": f"Os arquivos de empenho do Estado de {_meses(trocados)} trazem a tabela de pagamentos no lugar da de empenhos. Nas emendas desses "
-              "meses a aba mostra a data do primeiro pagamento e diz que a do empenho não está publicada. As demais não têm empenho nos dados de 2026."},
+              "meses a data vem do sistema das emendas, quando ele a traz; sem ela, a aba mostra a do primeiro pagamento. As demais ainda não têm empenho."},
         {"t": "Quem indicou cada emenda de bancada", "n": sum(e.esfera == "federal" and "BANCADA" in e.autor.upper() and not e.indicou for e in ems),
          "p": "A União publica só o nome da bancada. O parlamentar que pediu aparece nas emendas de comissão, na planilha de apoiamento, e quando o empenho do Município o escreve."},
         {"t": "Empenhos com dinheiro de emenda federal sem o número da emenda", "n": len(r["federais_sem_numero"]),
@@ -261,7 +307,7 @@ CAMPOS = {
     "id": "identificador da linha; emendas.html#<id> abre a emenda no painel",
     "esfera": "municipal, estadual ou federal",
     "ano": "o exercício da emenda; fica de fora quando a fonte não o escreve",
-    "grupo": "sede: federal paga a quem só tem sede em Goiânia, que não se soma ao dinheiro da cidade; destino: as demais",
+    "grupo": "sempre destino desde 25/12/2026: as federais pagas a quem só tem sede em Goiânia saíram do arquivo",
     "valor": "o valor da emenda, quando a fonte publica",
     "empenhado, liquidado, pago": "a parte da emenda na despesa do Município, já sem o que foi anulado",
     "recebido": "o que o Portal da União diz que os favorecidos receberam",
@@ -273,12 +319,15 @@ CAMPOS = {
     "quadro": "percentual da norma, total por lei para Goiás e o que falta; as emendas de Goiás fora de Goiânia não entram em resumo",
     "parlamentar": "quem enviou a emenda; na de bancada ou de comissão, o nome dela",
     "indicada_por": "comissão: os parlamentares que apoiaram o pedido, na planilha da União; bancada: o parlamentar que o empenho do Município cita",
-    "finalidade": "o objeto na lei do orçamento; na estadual A DEFINIR, o do empenho do Estado; na federal, o da parceria ou a ação do empenho",
+    "finalidade": "o objeto na lei do orçamento; na estadual, o da indicação no sistema do Estado; na federal, o da parceria ou a ação do empenho",
     "datas_de_empenho": "todos os dias em que a emenda foi empenhada, pelo Município, pelo Estado ou pela União",
     "sem_data_de_empenho": "por que a data do empenho não aparece",
     "empenhos": "os empenhos do Município; historico é o que o empenho escreve",
     "empenhos_na_origem": "os empenhos do Estado ou da União; não se somam aos do Município, porque é o mesmo dinheiro em outra etapa",
     "pago_pelo_estado": "a soma dos pagamentos do Estado que citam a emenda",
+    "sede_de_quem_recebe": "nas estaduais que o Estado registra em Goiânia, pelo cadastro da Receita: Goiânia, órgão do Estado ou outra cidade; nas demais, registrada em outro município",
+    "municipios": "nas estaduais, o município em que o Estado registra a emenda; nas federais, os de Goiás que receberam ou tiveram empenho",
+    "por_municipio": "cada município de Goiás com as emendas estaduais e federais do ano; não se soma às municipais, que são só de Goiânia",
     "alertas": "os códigos estão em alertas, com o texto de cada um",
 }
 
@@ -301,6 +350,10 @@ def exportar(d: dict, gerado_em: str) -> dict:
         x["esfera"], x["grupo"] = esfera[e["e"]], "sede" if e.get("g") == "s" else "destino"
         if e.get("su"):
             x["fora_da_soma"] = True
+        if e.get("lu"):
+            x["sede_de_quem_recebe"] = {"g": "Goiânia", "o": "órgão do Estado", "f": "outra cidade", "d": "registrada em outro município"}[e["lu"]]
+        if e.get("ci"):
+            x["municipios"] = e["ci"]
         x["empenhos"] = [{"numero": n, "parte": v} | dict(zip(
             ("data", "orgao", "credor", "documento", "valor", "anulado", "liquidado", "pago", "ultimo_pagamento"), d["empenhos"][n])) | {"historico": d["empenhos"][n][11]}
             for n, v in e.get("em", [])]
@@ -315,4 +368,6 @@ def exportar(d: dict, gerado_em: str) -> dict:
             "exercicio": d["ano"], "atualizado": d["atualizado"], "campos": CAMPOS, "resumo": d["resumo"],
             "alertas": {a["id"]: {"titulo": a["t"], "texto": a["d"], "gravidade": a["g"]} for a in d["alertas"]},
             "faltas": [{"titulo": f["t"], "quantas": f["n"], "motivo": f["p"]} for f in d["faltas"]],
-            "quadro": d.get("quadro"), "emendas": emendas, "entidades": entidades}
+            "quadro": d.get("quadro"),
+            "por_municipio": [dict(zip(("municipio", "estaduais", "valor_estaduais", "pago_pelo_estado", "federais", "recebido_da_uniao"), x)) for x in d.get("municipios") or []],
+            "emendas": emendas, "entidades": entidades}

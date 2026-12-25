@@ -22,6 +22,8 @@ NOMES = {"individual": "individuais", "bancada": "de bancada", "comissao": "de c
 
 
 def milhoes(v: float) -> str:
+    if 0 < abs(v) < 1e6:
+        return f"R$ {v / 1e3:.0f} mil"
     return f"R$ {v / 1e6:.1f} milhões".replace(".", ",")
 
 
@@ -99,27 +101,40 @@ def lista_do_estado(anexo: dict, destino: dict | None = None) -> dict | None:
                    x["agora"]["beneficiario"], x["agora"]["localizacao"]] for x in anexo.get("mudancas") or []]}
 
 
-def levantado(cfg: dict, u: dict, resumo: dict, antes: dict, anexo: dict, destino: dict | None = None) -> list[dict]:
+def _deputados(est: dict, resumo: dict, d: dict) -> dict:
+    """As estaduais do estado inteiro: a lista da lei contra o que o sistema do Estado já indica; sem a leitura dele, a lista da lei."""
+    if not d.get("inteiro"):
+        return {"t": "Emendas dos deputados estaduais", "of": est["total"]["valor"], "ab": resumo["valor"], "s": "falta",
+                "p": f"A lista mais nova do Estado ainda traz {milhoes(est['a_definir']['valor'])} como A DEFINIR."}
+    sd = {k: v["valor"] for k, v in (resumo.get("sedes") or {}).items()}
+    falta = f"Restam {milhoes(d['falta'])} de emendas ainda sem indicação completa." if d["falta"] >= 50000 else "Nada falta."
+    return {"t": "Emendas dos deputados estaduais, estado inteiro", "of": est["total"]["valor"], "ab": resumo["valor"], "s": "ok",
+            "p": f"O sistema de emendas do Estado, lido em {'/'.join(reversed(d['lida_em'].split('-')))}, traz {milhoes(d['inteiro']['tudo'])} com beneficiário e município, em "
+                 f"{d['cidades']} cidades, e tudo está nesta aba. {falta} Em Goiânia estão registrados {milhoes(d['inteiro']['goiania'])}: "
+                 f"{milhoes(sd.get('goiania', 0))} de entidade com sede na capital, {milhoes(sd.get('orgao', 0))} de órgão do Estado e {milhoes(sd.get('fora', 0))} "
+                 f"de entidade com sede em outra cidade."}
+
+
+def _da_uniao(u: dict, resumo: dict, f: dict | None) -> list[dict]:
+    """As federais: o que a lei autoriza com lugar Goiás contra o que a União já empenhou, e a parte das comissões."""
+    go = round(sum(x["autorizado"] for x in u["lei"]["goias"] if x["ano"] == 2026), 2)
+    if not f:
+        return [{"t": "Emendas federais com Goiás escrito na lei", "of": go, "ab": resumo["federal"]["valor"], "s": "parte",
+                 "p": "A lei federal escreve quase sempre Estado de Goiás, sem a cidade."}]
+    return [{"t": "Emendas federais com lugar Goiás", "of": go, "ab": f["lugar"]["v"], "s": "ok",
+             "p": f"As {f['lugar']['n']} emendas individuais e de bancada que a União publica com lugar Goiás estão na aba, com o valor empenhado. A diferença é o que a lei autoriza e "
+                  f"a União ainda não empenhou. Somam-se a elas {f['comissao']['n']} emendas de comissão, com {milhoes(f['comissao']['v'])}: a lei as traz como nacionais, e aqui entra só "
+                  f"a parte que veio para prefeitura, fundo ou entidade sem fins lucrativos de Goiás. Saíram da aba {f['fora']['n']} emendas de outros estados, que só pagaram alguém com sede em Goiânia."}]
+
+
+def levantado(cfg: dict, u: dict, resumo: dict, anexo: dict, destino: dict | None = None, federal: dict | None = None) -> list[dict]:
     """A aba contra o total oficial de 2026: quanto falta, e por quê."""
     est, oficial_m = anexo["versoes"][-1], next(f for f in cfg["fontes"] if f["id"] == "municipio")["anos"][2026]["autorizado"]
-    go = round(sum(x["autorizado"] for x in u["lei"]["goias"] if x["ano"] == 2026), 2)
-    rec = u["portal"]["recebido_em_goias"]
-    gyn = round(sum(x["recebido"] for x in rec if x["ano"] == 2026 and x["municipio"].upper() == "GOIÂNIA"), 2)
-    d = destino or {"com_destino": 0.0, "goiania": {"v": 0.0}, "outras": {"v": 0.0}}
-    ja = round(resumo["federal"]["recebido"], 2)
     return [
         {"t": "Emendas dos vereadores", "of": oficial_m, "ab": resumo["municipal"]["valor"], "s": "ok",
          "p": "Nada falta: as 977 emendas da lei estão na aba. A diferença, de 2 reais, é de arredondamento do painel."},
-        {"t": "Emendas dos deputados estaduais", "of": est["total"]["valor"], "ab": resumo["estadual"]["valor"], "s": "falta",
-         "p": f"A lista mais nova do Estado, a {est['nome']}, de {'/'.join(reversed(est['data'].split('-')))}, ainda traz {milhoes(est['a_definir']['valor'])} "
-              f"como A DEFINIR. Os empenhos do Estado já mostram o destino de {milhoes(d['com_destino'])}: {milhoes(d['goiania']['v'])} em Goiânia, que "
-              f"estão nesta aba, e {milhoes(d['outras']['v'])} em outras cidades. Faltam {milhoes(est['a_definir']['valor'] - d['com_destino'])}. "
-              f"Outros {milhoes(est['outras']['valor'])} a própria lista já dá a outras cidades."},
-        {"t": "Emendas federais recebidas em Goiânia em 2026", "of": gyn, "ab": ja, "s": "falta",
-         "p": f"A soma da aba conta só as emendas de 2026. Outros {milhoes(antes['recebido'])} vieram de emendas de anos "
-              "anteriores pagas neste ano: estão na lista, com o filtro Anos anteriores, e não entravam na soma."},
-        {"t": "Emendas federais com Goiás escrito na lei", "of": go, "ab": resumo["federal_destino"]["valor"], "s": "parte",
-         "p": "A lei federal escreve quase sempre Estado de Goiás, sem a cidade. A aba só dá a Goiânia o que a União publica com a cidade; o resto é do estado e está no quadro por ano, fora da soma da cidade."},
+        _deputados(est, resumo["estadual"], destino or {}),
+        *_da_uniao(u, resumo, federal),
     ]
 
 
@@ -136,11 +151,11 @@ def lista_de_goias(u: dict) -> list[list]:
     return sorted(([*k, "; ".join(sorted(a)), round(e, 2), round(p, 2)] for k, (a, e, p) in soma.items()), key=lambda x: (-x[0], -x[6]))
 
 
-def quadro(resumo: dict, antes: dict, anexo: dict, destino: dict | None = None) -> dict | None:
+def quadro(resumo: dict, anexo: dict, destino: dict | None = None, federal: dict | None = None) -> dict | None:
     cfg, u = carregar()
     if not u:
         return None
     return {"lido": u["lida_em"], "arquivo": u["portal"]["arquivo_de"][:10], "receita": {"t": cfg["receitas"]["fonte"], "u": cfg["receitas"]["url"]},
-            "norma": da_norma(cfg, u), "goias": para_goias(cfg, u, resumo["municipal"]), "levantado": levantado(cfg, u, resumo, antes, anexo, destino),
+            "norma": da_norma(cfg, u), "goias": para_goias(cfg, u, resumo["municipal"]), "levantado": levantado(cfg, u, resumo, anexo, destino, federal),
             "estado": lista_do_estado(anexo, destino),
             "lista": lista_de_goias(u)}

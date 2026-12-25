@@ -328,14 +328,12 @@ def test_o_credor_do_empenho_citado_na_finalidade_basta():
     assert M.finalidade_de_outra(e, {"E1": _emp("E1", 5.0, ACCG, credor="ASSOCIACAO COMUNIDADE BATISTA")}, None) == "entidade"
 
 
-def test_as_federais_pagas_so_a_quem_tem_sede_aqui_ficam_a_parte():
+def test_a_federal_paga_so_a_quem_tem_sede_aqui_e_reconhecida():
     e = _federal()
     e.recorte = "Recebida por quem tem sede em Goiânia"
     assert e.so_sede
     e.recorte = "Destinada a Goiânia"
     assert not e.so_sede
-    js = APP.read_text(encoding="utf-8")
-    assert "federal_destino" in js and "federal_sede" in js and "Federal paga a quem tem sede aqui" in js
 
 
 def test_os_telefones_do_cadastro_saem_separados():
