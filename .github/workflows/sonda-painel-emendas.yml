@@ -12,4 +12,4 @@ jobs:
       - run: python3 sonda/dif.py
       - run: |
           git config user.name "vigilancia-bot"; git config user.email "bot@users.noreply.github.com"
-          git add --sparse sonda/saida; git commit -qm "saida da sonda"; git push -q
+          git add --sparse -f sonda/saida; git commit -qm "saida da sonda"; git push -q
