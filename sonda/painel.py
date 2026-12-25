@@ -1,12 +1,13 @@
 """Sonda: os dados que o painel público de emendas da Prefeitura mostra a qualquer visitante. Só lê."""
-import base64, html, json, re, urllib.request, uuid
+import base64, gzip, html, json, re, urllib.request, uuid
 from urllib.parse import urlparse, parse_qs, unquote
 PAGINA = "https://www.goiania.go.gov.br/sing_transparencia/painel-emendas-parlamentares-2026/"
 UA = {"User-Agent": "Mozilla/5.0 (Onisciente; leitura de dados publicos)"}
 def abrir(url, cab=None, corpo=None):
     r = urllib.request.Request(url, headers={**UA, **(cab or {})}, data=corpo)
     with urllib.request.urlopen(r, timeout=90) as x:
-        return x.status, x.read()
+        b = x.read()
+        return x.status, gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b
 st, b = abrir(PAGINA); t = html.unescape(b.decode("utf-8", "replace"))
 print("pagina", st, len(b))
 links = re.findall(r"https://app\.powerbi\.com/view\?r=[^\"'\s<>]+", t)
