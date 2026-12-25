@@ -108,3 +108,9 @@ def test_leitura_que_falha_nao_apaga_a_anterior(tmp_path):
 
 def test_o_certificado_diz_a_data_da_lista():
     assert N.cebas() and all("na lista de 04/12/2024" in t and "até" in t for ts in N.cebas().values() for t in ts)
+
+
+def test_a_aba_das_entidades_nao_mostra_contador_de_indicios():
+    """A tela não tem fichas de indício: o zero ao lado do nome parecia dizer que ninguém recebeu."""
+    js = (RAIZ / "onisciente/telas/estatico/app.js").read_text(encoding="utf-8")
+    assert "'entidades'" in js.split("var SEM_CONTA = [", 1)[1].split("]", 1)[0]
