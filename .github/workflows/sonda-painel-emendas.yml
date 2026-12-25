@@ -8,9 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "sonda\nonisciente"}
-      - run: pip install -q PyYAML && (which pdftotext || sudo apt-get install -y -q poppler-utils >/dev/null)
       - run: |
-          python3 -m onisciente.coletores.emendas_empenhos --so estado --pasta sonda/saida & python3 -m onisciente.coletores.emendas_empenhos --so uniao --pasta sonda/saida; a=$?; wait $! || true; ls -la sonda/saida
+          for i in 0 1 2 3; do python3 sonda/cnpjs.py $i & done; wait; ls -la sonda/saida
       - run: |
           git config user.name "vigilancia-bot"; git config user.email "bot@users.noreply.github.com"
           git add --sparse -f sonda/saida; git commit -qm "saida da sonda"; git push -q
