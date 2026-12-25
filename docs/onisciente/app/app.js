@@ -1407,6 +1407,16 @@
     return h;
   };
   // --- Emendas parlamentares (24/12/2026, pedido do titular) ------------------------------------
+  // O CNPJ, o telefone, a data e a busca sem acento, iguais nas telas das emendas, das entidades e dos portais.
+  function doc(c) {
+    c = String(c || '');
+    if (c.length === 14) return c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+    if (/^\d{11}$/.test(c)) return c.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
+    return c;
+  }
+  function fone(t) { t = t.replace(/\D/g, ''); return t.length < 10 ? t : '(' + t.slice(0, 2) + ') ' + t.slice(2, -4) + '-' + t.slice(-4); }
+  function dt(x) { return x ? L.data(x) : ''; }
+  function chato(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
   // Cada emenda do ano, de quem indicou até quem recebeu: a emenda, o empenho, a liquidação, o pagamento, a entidade
   // com o cadastro e o contato dela, os impedimentos e o que falta publicar. O detalhe só é desenhado quando abre.
   T.emendas = function () {
@@ -1417,15 +1427,6 @@
     var DESP = K.despesa, PASSO = 40;
     function nd(t) { return '<span class="nd">' + esc(t) + '</span>'; }
     function n(v, f) { return v === undefined || v === null ? nd('sem dado') : num({ v: v, f: f }, 'brl'); }
-    function doc(c) {
-      c = String(c || '');
-      if (c.length === 14) return c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
-      if (/^\d{11}$/.test(c)) return c.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
-      return c;
-    }
-    function fone(t) { t = t.replace(/\D/g, ''); return t.length < 10 ? t : '(' + t.slice(0, 2) + ') ' + t.slice(2, -4) + '-' + t.slice(-4); }
-    function dt(x) { return x ? L.data(x) : ''; }
-    function chato(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
     function nomeEnt(c, reserva) { var x = EN[c] || {}; return x.r || x.n || reserva || ''; }
     // O nome que a emenda traz e o do credor do empenho falam da mesma entidade? (uma palavra própria em comum)
     function parecido(a, b) {
@@ -1617,7 +1618,7 @@
       l('Cadastros de impedidos', im.length ? '<ul class="em-q">' + im.map(function (i) {
         return '<li>' + selo(i[6] && (!i[2] || i[2] >= D.ano + '-01-01') ? 'alerta' : 'cinza', i[0]) + ' ' + esc(i[4]) + (i[6] ? '' : ' (não impede contratar)') + ', ' + esc(i[3]) + (i[1] ? ', de ' + dt(i[1]) : '') + (i[2] ? ' a ' + dt(i[2]) : i[0] === 'CEPIM' ? '' : ', sem data de fim') + (i[7] && i[7] !== 'Sem Informação' ? '. Vale: ' + esc(i[7].toLowerCase()) : '') + (i[8] ? '. Base: ' + esc(i[8]) : '') + (i[5] ? '' : ' (outro estabelecimento do mesmo CNPJ raiz)') + '</li>';
       }).join('') + '</ul>' + origem(K.impedimentos, 'ver o cadastro') : selo('verde', 'nada consta') + ' em CEIS, CNEP, CEPIM e TCU. ' + origem(K.impedimentos, 'ver o cadastro'));
-      return '<div class="em-ent"><p class="em-pp">' + esc(papel) + '</p><h5>' + esc(nomeEnt(c)) + '</h5><dl>' + linhas.join('') + '</dl>' +
+      return '<div class="em-ent"><p class="em-pp">' + esc(papel) + '</p><h5><a href="entidades.html#c' + esc(c) + '">' + esc(nomeEnt(c)) + '</a></h5><dl>' + linhas.join('') + '</dl>' +
         (x.r ? '<p class="nota">' + origem(K.cadastro, 'Cadastro da Receita') + (x.lido ? ', lido em ' + dt(x.lido) : '') + (x.h ? ' · hash ' + hashCurto(x.h, 'hash do cadastro lido') : '') + '</p>' : '<p>' + selo('cinza', 'cadastro da Receita ainda não lido') + ' O CNPJ já está na lista do robô e entra na próxima coleta.</p>') + '</div>';
     }
     // O empenho do Estado ou da União: é o mesmo dinheiro em etapa anterior e não se soma ao empenho do Município.
@@ -1709,7 +1710,7 @@
       '<div class="rola"><table class="t cartoes" id="em-t-mun"><thead><tr><th>Município</th><th class="num">Estaduais</th><th class="num">Valor das estaduais</th><th class="num">Pago pelo Estado</th><th class="num">Recebido de federais</th></tr></thead><tbody>' + D.municipios.map(function (x, i) {
         return '<tr' + (i >= 15 ? ' hidden' : '') + '><td data-r="Município"><button type="button" class="em-lk" data-em-mun="' + esc(x[0]) + '"><b>' + esc(x[0]) + '</b></button></td><td class="num" data-r="Estaduais">' + L.int(x[1]) + '</td><td class="num" data-r="Valor das estaduais">' + L.brl(x[2]) + '</td><td class="num" data-r="Pago pelo Estado">' + L.brl(x[3]) + '</td><td class="num" data-r="Recebido de federais">' + L.brl(x[5]) + '</td></tr>';
       }).join('') + '</tbody></table></div>' + (D.municipios.length > 15 ? '<p class="em-pe"><button type="button" class="bt" data-em-tudo="em-t-mun">Mostrar os ' + D.municipios.length + ' municípios</button></p>' : ''));
-    h += painel('entidades', 'Quem recebeu', 'Cada entidade, prefeitura ou fornecedor com a parte dela nas emendas do ano; o que um fundo recebeu e repassou aparece nos dois. O nome filtra a lista de cima.',
+    h += painel('entidades', 'Quem recebeu', 'Cada entidade, prefeitura ou fornecedor com a parte dela nas emendas do ano; o que um fundo recebeu e repassou aparece nos dois. O nome filtra a lista de cima. A ficha de cada uma, com presidente e contato, está em <a href="' + esc(link('entidades')) + '">Entidades que receberam</a>.',
       tabela('em-t-ent', 'Entidade', porEnt, celEnt));
     h += painel('autores', 'Quem indicou', 'Vereadores, deputados estaduais, deputados federais, senadores, bancadas e comissões. O nome filtra a lista de cima.',
       tabela('em-t-aut', 'Parlamentar', porAutor, function (x) { return '<button type="button" class="em-lk" data-em-aut="' + esc(x.k) + '"><b>' + esc(x.k) + '</b></button> ' + esfs(x); }));
@@ -1787,11 +1788,173 @@
     return h;
   };
 
+  // --- Entidades que receberam emendas (25/12/2026): uma ficha por entidade -----------------------------
+  T.entidades = function () {
+    var K = D.chaves || {}, TP = D.tipos || {}, EN = D.entidades || [], R = D.resumo || {}, TS = D.terceiro_setor || {}, AV = D.alertas || {}, PASSO = 40, TERCEIRO = ['osc', 'esc', 'sin'];
+    var ESF = { m: ['Municipal', 'municipal'], e: ['Estadual', 'estadual'], f: ['Federal', 'federal'] };
+    var PAPEL = { i: 'indicada na emenda', u: 'recebeu da União', m: 'recebeu pelo Município', o: 'recebeu pelo Estado', c: 'empenho da União em nome dela' };
+    function nd(t) { return '<span class="nd">' + esc(t) + '</span>'; }
+    function nome(x) { return x.r || x.n || doc(x.c); }
+    function fones(x) { return (x.te || '').split('/').map(function (t) { return t.trim(); }).filter(Boolean); }
+    // Quem responde pela entidade: o presidente; sem esse cargo na Receita, o diretor ou administrador.
+    function chefes(x) {
+      var q = x.q || [], p = q.filter(function (y) { return /presidente/i.test(y[1] || ''); });
+      return p.length ? p : q;
+    }
+    function esfs(x) { var o = {}; x.l.forEach(function (y) { if (y[2] === D.ano) o[y[1]] = 1; }); return Object.keys(o); }
+    function objetosDe(x, max) {
+      var ja = {}, o = [];
+      x.l.forEach(function (y) { var k = chato(y[5]).replace(/[^a-z0-9]+/g, ' ').trim(); if (k && !ja[k]) { ja[k] = 1; o.push(y[5]); } });
+      return { t: o.slice(0, max), n: o.length };
+    }
+    function restrita(x) { return (x.im || []).some(function (i) { return i[6] && (!i[2] || i[2] >= D.ano + '-01-01'); }); }
+    EN.forEach(function (x, i) {
+      x._i = i; x._e = esfs(x); x._m = x.mu ? x.mu + (x.uf && x.uf !== 'GO' ? ' (' + x.uf + ')' : '') : '';
+      x._b = chato([nome(x), x.f, x.n, x.c, doc(x.c), x.em, x.te, x.mu, (x.q || []).map(function (q) { return q[0]; }).join(' '), (x.ar || []).join(' '), x.l.map(function (y) { return [y[3], y[4], y[5], (y[11] || []).join(' ')].join(' '); }).join(' ')].join(' '));
+    });
+    var doAno = EN.filter(function (x) { return x.no; });
+
+    // 1. O retrato: quantas são, quanto receberam e o que se sabe de cada uma.
+    function medida(rot, k, tot) {
+      return '<li><span>' + esc(rot) + '</span><i class="tr"><b style="width:' + (tot ? 100 * k / tot : 0).toFixed(1) + '%"></b></i><span class="mono">' + L.int(k) + '</span></li>';
+    }
+    var h = painel('resumo', 'Quem recebeu emendas em ' + D.ano, 'Uma ficha para cada entidade que as emendas municipais, estaduais e federais de ' + D.ano + ' indicaram ou pagaram. O pago é outra etapa do mesmo dinheiro: não some um com o outro.',
+      '<div class="grade gk">' + kpi('Associações e outras entidades', L.int(TS.n || 0), 'sem fins lucrativos, sindicatos e cooperativas') + kpi('Destinado a elas', L.brlCurto(TS.valor || 0), 'em ' + L.int(TS.emendas || 0) + ' participações em emendas') +
+      kpi('Já pago a elas', L.brlCurto(TS.pago || 0), 'pelo Município, pelo Estado ou pela União') + kpi('Cidades', L.int(TS.cidades || 0), 'pela sede na Receita') + '</div>' +
+      '<div class="en-dois"><div class="em-esf municipal"><h3>O que se sabe delas</h3><ul class="em-cob">' + medida('presidente', TS.presidente, TS.n) + medida('telefone', TS.telefone, TS.n) + medida('e-mail', TS.email, TS.n) + medida('endereço', TS.endereco, TS.n) + (TS.site ? medida('site', TS.site, TS.n) : '') + '</ul></div>' +
+      '<div class="rola"><table class="t cartoes"><thead><tr><th>Tipo</th><th class="num">Entidades</th><th class="num">Destinado</th><th class="num">Pago ou recebido</th></tr></thead><tbody>' + Object.keys(TP).filter(function (t) { return R[t] && R[t].n; }).map(function (t) {
+        return '<tr><td data-r="Tipo"><button type="button" class="em-lk" data-en-tipo="' + t + '"><b>' + esc(TP[t]) + '</b></button></td><td class="num" data-r="Entidades">' + L.int(R[t].n) + '</td><td class="num" data-r="Destinado">' + L.brl(R[t].valor) + '</td><td class="num" data-r="Pago ou recebido">' + L.brl(R[t].pago) + '</td></tr>';
+      }).join('') + '</tbody></table></div></div><p class="nota" style="margin-top:10px">O que um fundo recebeu e repassou a uma entidade aparece nas duas linhas.' + ((D.sem_cnpj || {}).n ? ' Mais ' + L.int(D.sem_cnpj.n) + ' emendas não trazem o CNPJ de quem recebe: são órgãos da própria Prefeitura ou linhas sem beneficiário.' : '') + '</p>', { eyebrow: 'Emendas parlamentares' });
+
+    // 2. A lista, com os filtros.
+    function conta(f) { var o = {}; doAno.forEach(function (x) { f(x).forEach(function (k) { if (k) o[k] = (o[k] || 0) + 1; }); }); return o; }
+    function sel(id, rot, todos, lista, texto) {
+      return '<label for="' + id + '" class="em-f"><span>' + rot + '</span><select id="' + id + '">' + (todos === null ? '' : '<option value="">' + todos + '</option>') + lista.map(function (x) { return '<option value="' + esc(x) + '">' + esc(texto(x)) + '</option>'; }).join('') + '</select></label>';
+    }
+    function alfa(a, b) { return a.localeCompare(b); }
+    var muns = conta(function (x) { return [x._m]; }), areas = conta(function (x) { return x.ar || []; }), auts = conta(function (x) { var o = {}; x.l.forEach(function (y) { if (y[4] && y[2] === D.ano) o[y[4]] = 1; }); return Object.keys(o); });
+    function rot(o) { return function (x) { return x + ' (' + o[x] + ')'; }; }
+    var SIT = { pago: 'com pagamento', nao_pago: 'sem pagamento localizado', restrita: 'com sanção registrada', irregular: 'situação na Receita diferente de ativa', sem_contato: 'sem telefone nem e-mail', sem_resp: 'sem dirigente na Receita', alerta: 'com alerta a conferir em alguma emenda' };
+    h += painel('lista', 'Cada entidade e as emendas dela', 'Toque na entidade para ver todas as emendas, o contato, os dirigentes e o cadastro.',
+      '<div class="filtros em-filtros"><label for="en-busca" class="em-f em-larga"><span>Buscar</span><input type="search" id="en-busca" placeholder="Entidade, CNPJ, presidente, parlamentar, objeto ou cidade"></label>' +
+      sel('en-tipo', 'Tipo', null, ['terceiro', 'todas'].concat(Object.keys(TP).filter(function (t) { return R[t] && R[t].n; })), function (t) { return t === 'terceiro' ? 'Associações e outras entidades' : t === 'todas' ? 'Todos os tipos' : TP[t]; }) +
+      sel('en-mun', 'Cidade da sede', 'Todas', Object.keys(muns).sort(alfa), rot(muns)) +
+      sel('en-esf', 'Esfera', 'Todas', ['m', 'e', 'f'], function (x) { return ESF[x][0]; }) +
+      sel('en-aut', 'Parlamentar', 'Todos', Object.keys(auts).sort(alfa), rot(auts)) +
+      (Object.keys(areas).length ? sel('en-area', 'Área de atuação', 'Todas', Object.keys(areas).sort(alfa), rot(areas)) : '') +
+      sel('en-sit', 'Situação', 'Todas', Object.keys(SIT), function (x) { return SIT[x]; }) +
+      sel('en-ord', 'Ordem', null, ['v', 'pg', 'no', 'nome'], function (x) { return { v: 'maior valor destinado', pg: 'maior valor pago', no: 'mais emendas', nome: 'nome' }[x]; }) +
+      '<button type="button" class="bt" id="en-limpa">Limpar</button></div><p class="em-cont" id="en-cont" aria-live="polite"></p><div id="en-res"></div>' +
+      '<p class="em-pe"><button type="button" class="bt" id="en-mais" hidden>Mostrar mais ' + PASSO + '</button> <button type="button" class="bt" id="en-csv">Baixar as entidades (planilha CSV)</button> <button type="button" class="bt" id="en-csv2">Baixar cada emenda delas (planilha CSV)</button></p>', { lamina: false });
+
+    function quem(x) {
+      var q = chefes(x);
+      return q.length ? q.slice(0, 2).map(function (y) { return '<b>' + esc(y[0]) + '</b>' + (y[1] ? ', ' + esc(y[1].toLowerCase()) : ''); }).join('; ') + (q.length > 2 ? ' e mais ' + (q.length - 2) : '') : nd(x.t === 'pub' ? 'órgão público: a Receita não traz o dirigente' : 'a Receita não traz');
+    }
+    function contato(x) {
+      if (x.ind) return nd('empresário individual: o contato pode ser o da casa da pessoa');
+      var p = fones(x).map(function (t) { return esc(fone(t)); }); if (x.em) p.push(esc(x.em));
+      return p.length ? p.join(' · ') : nd('a Receita não traz telefone nem e-mail');
+    }
+    function linha(x) {
+      var o = objetosDe(x, 2);
+      return '<details class="em" id="c' + x.c + '" data-en="' + x._i + '"><summary><span class="en-es">' + x._e.map(function (s) { return '<span class="em-e ' + ESF[s][1] + '">' + ESF[s][0] + '</span>'; }).join('') + '</span>' +
+        '<span class="em-t"><b>' + esc(nome(x)) + '</b><small>' + esc([doc(x.c), x._m, TP[x.t]].filter(Boolean).join(' · ')) + '</small><span class="em-3"><span><i>Presidente</i><span>' + quem(x) + '</span></span><span><i>Contato</i><span>' + contato(x) + '</span></span>' +
+        '<span><i>' + (o.n > 1 ? L.int(o.n) + ' objetos' : 'Objeto') + '</i><span>' + (o.t.map(function (t) { return '<span class="em-fi">' + esc(t) + '</span>'; }).join('') || nd('nenhuma fonte lida publica')) + '</span></span></span></span>' +
+        '<span class="em-v"><b class="mono">' + L.brl(x.v || 0) + '</b><small>' + L.int(x.no) + (x.no === 1 ? ' emenda' : ' emendas') + '</small>' + (x.pg ? selo('verde', 'pago ' + L.brl(x.pg)) : selo('cinza', 'sem pagamento localizado')) +
+        (x.s && x.s !== 'ATIVA' ? selo('critica', x.s.toLowerCase()) : '') + (restrita(x) ? selo('alerta', 'sanção registrada') : '') + '</span></summary><div class="em-d"></div></details>';
+    }
+    function ficha1(x) {
+      var ls = [];
+      function l(r, t) { if (t) ls.push('<div><dt>' + r + '</dt><dd>' + t + '</dd></div>'); }
+      l('CNPJ', '<span class="mono">' + esc(doc(x.c)) + '</span> <button type="button" class="copiar" data-copiar="' + esc(x.c) + '" aria-label="Copiar o CNPJ">copiar</button>');
+      l('Nome fantasia', esc(x.f || ''));
+      l('Dirigentes', (x.q || []).length ? '<ul class="em-q">' + x.q.map(function (q) { return '<li><b>' + esc(q[0]) + '</b>' + (q[1] ? ', ' + esc(q[1]) : '') + (q[2] ? ', desde ' + dt(q[2]) : '') + '</li>'; }).join('') + '</ul>' : nd(x.t === 'pub' ? 'órgão público: a Receita não traz o dirigente' : 'a Receita não traz'));
+      if (x.ind) l('Contato', nd('é empresário individual: o endereço e o telefone podem ser os da casa da pessoa e ficam fora desta tela'));
+      else {
+        l('Telefone', fones(x).map(function (t) { return '<a href="tel:+55' + esc(t.replace(/\D/g, '')) + '">' + esc(fone(t)) + '</a>'; }).join(' ou ') || nd('a Receita não traz'));
+        l('E-mail', x.em ? '<a href="mailto:' + esc(x.em) + '">' + esc(x.em) + '</a>' : nd('a Receita não traz'));
+        l('Site', x.si ? '<a href="' + esc(x.si) + '" target="_blank" rel="noopener">' + esc(x.si.replace(/^https?:\/\//, '')) + '</a>' : '');
+        l('Endereço', x.en ? esc(x.en) : nd('a Receita não traz'));
+      }
+      l('Situação na Receita', x.s ? selo(x.s === 'ATIVA' ? 'verde' : 'critica', x.s.toLowerCase()) + (x.ds ? ' desde ' + dt(x.ds) : '') : nd('cadastro ainda não lido'));
+      l('Aberta em', dt(x.ab)); l('Natureza jurídica', esc(x.na || '')); l('Atividade principal', x.cn ? esc(x.cd || '') + ' <span class="mono nota">' + esc(x.cn) + '</span>' : '');
+      l('Área de atuação', (x.ar || []).length ? esc(x.ar.join('; ')) + ' ' + origem(K.mapa_oscs, 'Mapa das OSCs') : '');
+      l('Certificações', (x.ce || []).length ? '<ul class="em-q">' + x.ce.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' + origem(K.mapa_oscs, 'Mapa das OSCs') : '');
+      var im = x.im || [];
+      if (x.r) l('Cadastros de impedidos', im.length ? '<ul class="em-q">' + im.map(function (i) { return '<li>' + selo(i[6] ? 'alerta' : 'cinza', i[0]) + ' ' + esc(i[4]) + (i[6] ? '' : ' (não impede contratar)') + ', ' + esc(i[3]) + (i[1] ? ', de ' + dt(i[1]) : '') + (i[2] ? ' a ' + dt(i[2]) : ', sem data de fim') + (i[5] ? '' : ' (outro estabelecimento do mesmo CNPJ raiz)') + '</li>'; }).join('') + '</ul>' + origem(K.impedimentos, 'ver o cadastro') : selo('verde', 'nada consta') + ' em CEIS, CNEP, CEPIM e TCU. ' + origem(K.impedimentos, 'ver o cadastro'));
+      return '<div class="em-ent"><dl>' + ls.join('') + '</dl><p class="nota">' + origem(K.cadastro, 'Cadastro da Receita') + (x.lido ? ', lido em ' + dt(x.lido) : '') + '</p></div>';
+    }
+    function detalhe(x) {
+      return ficha1(x) + '<h4 class="en-h">As emendas dela</h4><ul class="em-emp en-l">' + x.l.map(function (y) {
+        return '<li><span class="em-e ' + ESF[y[1]][1] + '">' + ESF[y[1]][0] + '</span> <a href="emendas.html#' + encodeURIComponent(y[0]) + '"><b>' + esc(y[3] ? 'nº ' + y[3] : 'sem número') + '</b></a>' + (y[2] !== D.ano ? ' <span class="nota">' + (y[2] ? 'de ' + y[2] : 'ano não escrito') + '</span>' : '') + ' <span class="nota">' + PAPEL[y[8]] + '</span>' +
+          '<dl class="em-dl"><div><dt>Objeto</dt><dd>' + (y[5] ? esc(y[5]) : nd('não publicado')) + '</dd></div><div><dt>Enviou</dt><dd>' + (y[4] ? '<b>' + esc(y[4]) + '</b>' + ((y[11] || []).length ? ', com ' + esc(y[11].join(', ')) : '') : nd('a fonte não diz')) + '</dd></div>' +
+          '<div><dt>Empenho</dt><dd>' + ((y[9] || []).length ? y[9].slice(0, 6).map(dt).join(', ') + (y[9].length > 6 ? ' e mais ' + (y[9].length - 6) : '') : nd('data não localizada')) + '</dd></div>' +
+          '<div><dt>Valor para ela</dt><dd class="mono">' + (y[10] ? nd('fora da soma: já está em outra emenda') : y[6] ? L.brl(y[6]) : nd('a fonte não separa')) + '</dd></div><div><dt>Pago ou recebido</dt><dd class="mono">' + (y[7] ? L.brl(y[7]) : nd('nenhum pagamento localizado')) + '</dd></div>' + ((y[12] || []).length ? '<div><dt>A conferir</dt><dd>' + y[12].map(function (a) { return selo('alerta', AV[a][0]); }).join(' ') + '</dd></div>' : '') + '</dl></li>';
+      }).join('') + '</ul>';
+    }
+
+    // 3. O que falta e de onde vem.
+    h += painel('fontes', 'De onde vem cada dado', '', '<ul class="em-als en-f">' + [
+      ['Valor, objeto e parlamentar', 'Da aba Emendas: painel e lei da Prefeitura, sistema de emendas do Estado e Portal da Transparência da União.'],
+      ['Presidente, contato e cadastro', 'Do CNPJ na Receita Federal' + (D.contato_lido ? ', base de ' + esc(D.contato_lido) : '') + '. É o que a entidade declarou; pode estar desatualizado.'],
+      ['Área e certificações', D.mapa_lido ? 'Do Mapa das Organizações da Sociedade Civil, do Ipea, base de ' + esc(D.mapa_lido) + '.' : 'Ainda não lidas.'],
+      ['Sem publicação', 'As certidões, o plano de trabalho e a prestação de contas de cada entidade não estão publicados junto da emenda. O pedido está pronto em <a href="' + esc(link('sem_publicacao', null, 'pedidos')) + '">Dados sem Publicação</a>.']
+    ].map(function (x) { return '<li><b>' + x[0] + '</b><p class="sub">' + x[1] + '</p></li>'; }).join('') + '</ul>');
+
+    depois.push(function () {
+      var $ = function (id) { return document.getElementById(id); }, ids = ['en-busca', 'en-tipo', 'en-mun', 'en-esf', 'en-aut', 'en-area', 'en-sit', 'en-ord'], lim = PASSO, atual = [];
+      function val(id) { return $(id) ? $(id).value : ''; }
+      var TESTE = { pago: function (x) { return x.pg > 0; }, nao_pago: function (x) { return !x.pg; }, restrita: restrita, irregular: function (x) { return x.s && x.s !== 'ATIVA'; }, sem_contato: function (x) { return !x.te && !x.em; }, sem_resp: function (x) { return !(x.q || []).length && x.t !== 'pub'; }, alerta: function (x) { return x.l.some(function (y) { return y[2] === D.ano && (y[12] || []).length; }); } };
+      function filtrar() {
+        var t = chato(val('en-busca')).split(/\s+/).filter(Boolean), tp = val('en-tipo'), m = val('en-mun'), s = val('en-esf'), a = val('en-aut'), ar = val('en-area'), st = val('en-sit'), o = val('en-ord');
+        atual = doAno.filter(function (x) {
+          return (tp === 'todas' || (tp === 'terceiro' ? TERCEIRO.indexOf(x.t) >= 0 : x.t === tp)) && (!m || x._m === m) && (!s || x._e.indexOf(s) >= 0) && (!a || x.l.some(function (y) { return y[4] === a && y[2] === D.ano; })) && (!ar || (x.ar || []).indexOf(ar) >= 0) && (!st || TESTE[st](x)) && t.every(function (y) { return x._b.indexOf(y) >= 0; });
+        }).sort(function (x, y) { return o === 'nome' ? alfa(nome(x), nome(y)) : (y[o] || 0) - (x[o] || 0) || (y.v || 0) - (x.v || 0); });
+        lim = PASSO; desenha();
+      }
+      function desenha() {
+        var v = 0, p = 0; atual.forEach(function (x) { v += x.v || 0; p += x.pg || 0; });
+        $('en-cont').innerHTML = '<b>' + L.int(atual.length) + '</b> ' + (atual.length === 1 ? 'entidade' : 'entidades') + ', ' + L.brl(v) + ' destinados e ' + L.brl(p) + ' pagos ou recebidos em ' + D.ano + '.';
+        $('en-res').innerHTML = atual.length ? atual.slice(0, lim).map(linha).join('') : vazio('Nenhuma entidade com esses filtros', 'Tire um filtro ou busque por outro nome.', false);
+        $('en-mais').hidden = atual.length <= lim;
+      }
+      function abrir(d) { var c = d.querySelector('.em-d'); if (d.open && !c.innerHTML) c.innerHTML = detalhe(EN[+d.dataset.en]); }
+      $('en-res').addEventListener('toggle', function (ev) { if (ev.target.dataset && ev.target.dataset.en !== undefined) abrir(ev.target); }, true);
+      ids.slice(1).forEach(function (id) { if ($(id)) $(id).onchange = filtrar; });
+      var espera; $('en-busca').oninput = function () { clearTimeout(espera); espera = setTimeout(filtrar, 160); };
+      $('en-mais').onclick = function () { lim += PASSO; desenha(); };
+      function limpar() { ids.forEach(function (id) { if ($(id)) $(id).value = id === 'en-tipo' ? 'terceiro' : id === 'en-ord' ? 'v' : ''; }); }
+      $('en-limpa').onclick = function () { limpar(); filtrar(); };
+      document.querySelectorAll('[data-en-tipo]').forEach(function (b) { b.onclick = function () { limpar(); $('en-tipo').value = b.dataset.enTipo; filtrar(); $('lista').scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
+      function planilha(arq, cab, ls) {
+        function q(x) { return '"' + String(x === undefined || x === null ? '' : x).replace(/"/g, '""') + '"'; }
+        var u = URL.createObjectURL(new Blob(['\ufeff' + [cab].concat(ls).map(function (l) { return l.map(q).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' })), a = document.createElement('a');
+        a.href = u; a.download = arq; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+      }
+      function r(x) { return String(x || 0).replace('.', ','); }
+      $('en-csv').onclick = function () {
+        planilha('entidades_emendas_' + D.ano + '.csv', ['Entidade', 'Nome fantasia', 'CNPJ', 'Tipo', 'Cidade', 'Presidente ou responsável', 'Todos os dirigentes', 'Telefone', 'E-mail', 'Site', 'Endereço', 'Situação na Receita', 'Aberta em', 'Natureza jurídica', 'Atividade principal', 'Área de atuação', 'Certificações', 'Sanções registradas', 'Emendas em ' + D.ano, 'Esferas', 'Destinado', 'Pago ou recebido', 'Parlamentares', 'Objetos'],
+          atual.map(function (x) {
+            var au = {}; x.l.forEach(function (y) { if (y[4] && y[2] === D.ano) au[y[4]] = 1; });
+            return [nome(x), x.f, doc(x.c), TP[x.t], x._m, chefes(x).map(function (y) { return y[0]; }).join(', '), (x.q || []).map(function (y) { return y[0] + (y[1] ? ' (' + y[1] + ')' : ''); }).join(', '), x.ind ? '' : fones(x).map(fone).join(' / '), x.ind ? '' : x.em, x.si, x.ind ? '' : x.en, x.s, dt(x.ab), x.na, x.cd, (x.ar || []).join('; '), (x.ce || []).join('; '), (x.im || []).map(function (i) { return i[0] + ': ' + i[4]; }).join('; '), x.no, x._e.map(function (s) { return ESF[s][0]; }).join(', '), r(x.v), r(x.pg), Object.keys(au).join(', '), objetosDe(x, 99).t.join(' | ')];
+          }));
+      };
+      $('en-csv2').onclick = function () {
+        var ls = []; atual.forEach(function (x) { x.l.forEach(function (y) { if (y[2] === D.ano) ls.push([nome(x), doc(x.c), x._m, chefes(x).map(function (z) { return z[0]; }).join(', '), ESF[y[1]][0], y[2], y[3], y[4], y[5], (y[9] || []).map(dt).join(', '), r(y[6]), r(y[7]), PAPEL[y[8]]]); }); });
+        planilha('entidades_e_emendas_' + D.ano + '.csv', ['Entidade', 'CNPJ', 'Cidade', 'Presidente ou responsável', 'Esfera', 'Ano', 'Número da emenda', 'Parlamentar', 'Objeto', 'Datas de empenho', 'Valor para a entidade', 'Pago ou recebido', 'Como aparece'], ls);
+      };
+      if (U.get('q')) { $('en-busca').value = U.get('q'); $('en-tipo').value = 'todas'; }
+      filtrar();
+      var alvo = location.hash.slice(2), x = EN.filter(function (e) { return e.c === alvo; })[0];
+      if (x) { atual = [x]; desenha(); var d = $('c' + x.c); d.open = true; abrir(d); d.scrollIntoView({ block: 'start' }); }
+    });
+    return h;
+  };
+
   // --- Portais públicos (24/12/2026): as listas inteiras que o portal publica -------------------------
   T.portal = function () {
     var M = D.modulos || [], TL = D.telas || {}, AN = D.anos || [], PASSO = 50;
-    function dt(x) { return x ? L.data(x) : ''; }
-    function chato(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
     function total(m) { return Object.keys(m.anos).reduce(function (s, a) { return s + m.anos[a].n; }, 0); }
     var regs = M.reduce(function (s, m) { return s + (m.resumo ? 0 : total(m)); }, 0);
     var docs = (D.documentos || []).reduce(function (s, d) { return s + d.itens.length; }, 0);

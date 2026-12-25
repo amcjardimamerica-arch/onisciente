@@ -42,6 +42,7 @@ PAGINAS = ("panorama", "origem", "leis", "trilha", "secretarias", "pisos", "pess
            "juceg",  # 03/12/2026: a etapa do cruzamento com a JUCEG e o CPF das empresas, pedida pela titular em 03/12/2026
            "sem_publicacao",  # 06/12/2026: os dados sem publicação e os ofícios de acesso à informação, pedidos pela titular
            "emendas",  # 24/12/2026: as emendas parlamentares do ano, pedidas pelo titular
+           "entidades",  # 25/12/2026: a ficha de cada entidade que recebeu emenda, pedida pelo titular
            "portal",  # 24/12/2026: as listas do portal da Prefeitura, pedidas pelo titular
            "indicios", "transparencia", "tempo")
 
@@ -822,7 +823,7 @@ def test_nenhuma_metafora_nas_telas_nem_no_app(site, site_com_entradas):
     for raiz in (site, site_com_entradas):
         for p in PAGINAS:
             html = (raiz / f"{p}.html").read_text(encoding="utf-8")
-            if p == "emendas":
+            if p in ("emendas", "entidades"):
                 html = sem_texto_da_fonte(html)
             assert metaforas(html) == [], (raiz.name, p, metaforas(html))
             for recorte, s in _desenhar(raiz / f"{p}.html", "2026-02|", f"2026-02|{FMAS}").items():

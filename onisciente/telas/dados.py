@@ -67,6 +67,9 @@ PAGINAS = (
     # Pedido do titular de 24/12/2026: todas as emendas parlamentares do ano, da indicação a quem recebeu.
     ("emendas", "Emendas parlamentares", "Cruzamento de dados",
      "Quem indicou, quanto foi empenhado e pago, quem recebeu e como falar com a entidade"),
+    # Pedido do titular de 25/12/2026: a ficha de cada associação e entidade que recebeu emenda.
+    ("entidades", "Entidades que receberam", "Cruzamento de dados",
+     "Cada associação e entidade com as emendas dela, o objeto, o valor, o presidente e o contato"),
     ("trilha", "Execução", "Liquidação e pagamento", "Em quais das nove etapas da despesa o dinheiro tem documento"),
     ("pessoal", "Pessoal", "Liquidação e pagamento", "A despesa com pessoal perto do limite e o que deixou de ser pago"),
     ("contas", "Contas", "Prestação de contas", "As contas entregues e julgadas no prazo"),

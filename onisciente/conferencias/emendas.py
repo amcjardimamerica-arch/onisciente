@@ -845,6 +845,13 @@ def cadastros(con, cnpjs) -> dict[str, dict]:
                                             "endereco", "cep", "telefone", "email")}
             out[c] |= {"qsa": x.get("qsa") or [], "fonte": cap.get("fonte"), "consultado_em": cap.get("lida_em"),
                        "data_base": "", "sha256": x.get("sha256")}
+    # O e-mail só vem na base mensal da Receita: a consulta de um CNPJ por vez deixa o campo vazio (25/12/2026).
+    from .entidades import contatos
+    lidos = contatos()
+    for c, d in out.items():
+        for campo in ("email", "telefone"):
+            if not d.get(campo) and lidos.get(c, {}).get(campo):
+                d[campo] = lidos[c][campo]
     return out
 
 
@@ -1073,7 +1080,8 @@ def alertar(e: Emenda, emps: dict[str, Empenho], cad: dict | None, imp: dict[str
 
 def quem_recebeu(e: Emenda, emps: dict[str, Empenho]) -> dict[str, tuple[float, float]]:
     """CNPJ -> (destinado, pago ou recebido) desta emenda, cada um com a sua parte. O destinado é o da parceria ou do
-    plano com a entidade; na emenda com um só credor, o valor dela; repartida entre credores, o empenhado a cada um."""
+    plano com a entidade; na emenda com um só credor, o valor dela; repartida entre credores, o empenhado a cada um, pelo
+    Município ou, na federal, pela União."""
     destinado: dict[str, float] = defaultdict(float)
     recebido: dict[str, float] = defaultdict(float)
     pago: dict[str, float] = defaultdict(float)
@@ -1099,8 +1107,18 @@ def quem_recebeu(e: Emenda, emps: dict[str, Empenho]) -> dict[str, tuple[float, 
             destinado |= {c: empenhado[c] for c in vivos}
         elif vivos or e.cnpj:
             destinado[vivos[0] if vivos else e.cnpj] += e.valor or 0
-    elif not destinado and e.cnpj:
-        destinado[e.cnpj] += e.valor or 0
+    else:
+        # A federal que vai a muitos: cada um com o empenhado em nome dele pela União, nunca a emenda inteira no primeiro da lista
+        # (25/12/2026: o Sindicato Rural de Anápolis aparecia com os R$ 21,9 milhões de uma emenda de 18 municípios).
+        da_uniao: dict[str, float] = defaultdict(float)
+        for r in e.origem_empenhos:
+            if r["fonte"] == "uniao" and len(r["cnpj"]) == 14:
+                da_uniao[r["cnpj"]] += r["valor"] or 0
+        vivos = {c: v for c, v in da_uniao.items() if v > 0.01}
+        if len(vivos) > 1 or (vivos and set(vivos) != {e.cnpj}):
+            destinado |= vivos
+        elif not destinado and e.cnpj and (vivos or not set(recebido) - {e.cnpj}):
+            destinado[e.cnpj] += e.valor or 0
     # Quem recebeu da União e também é credor do empenho recebeu o mesmo dinheiro uma vez só: vale o maior.
     todos = sorted({c for c in (*destinado, *recebido, *pago, e.cnpj) if c and len(c) == 14})
     return {c: (round(destinado.get(c, 0), 2), round(max(recebido.get(c, 0), pago.get(c, 0)), 2)) for c in todos}
@@ -1151,7 +1169,7 @@ def conferir(con, **kw) -> dict:
     ems, emps = r["emendas"], r["empenhos"]
     cnpjs = {e.cnpj for e in ems if e.cnpj}
     for e in ems:
-        cnpjs |= {f["cnpj"] for f in e.favorecidos if f["cnpj"]} | {r["cnpj"] for r in e.origem_empenhos if r["fonte"] == "estado" and len(r["cnpj"]) == 14}
+        cnpjs |= {f["cnpj"] for f in e.favorecidos if f["cnpj"]} | {r["cnpj"] for r in e.origem_empenhos if len(r["cnpj"]) == 14}
         cnpjs |= {c for n, _v in e.empenhos if len(c := so_cnpj(emps[n].documento)) == 14}
     r["cadastros"] = cadastros(con, cnpjs)
     r["impedimentos"] = impedidos(con, cnpjs)

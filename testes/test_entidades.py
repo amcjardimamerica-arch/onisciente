@@ -1,0 +1,110 @@
+"""A ficha das entidades que receberam emendas (pedido do titular de 25/12/2026)."""
+
+from __future__ import annotations
+
+import json
+import re
+
+import pytest
+
+from onisciente import RAIZ
+from onisciente.coletores import emendas_contatos as C
+from onisciente.conferencias import emendas as M
+from onisciente.conferencias import entidades as N
+from onisciente.telas import dados as D
+from onisciente.telas import entidades as E
+from onisciente.telas import pagina as P
+
+OSC, ACCG = "13592558000155", "01585595000157"
+APP = RAIZ / "docs" / "onisciente" / "app"
+
+
+def _tela() -> dict:
+    m = re.search(r'<script type="application/json" id="d-tela">(.*?)</script>', (APP / "entidades.html").read_text(encoding="utf-8"), re.S)
+    return json.loads(m[1])
+
+
+@pytest.fixture(scope="module")
+def tela() -> dict:
+    return _tela()
+
+
+def test_a_tela_fica_na_aba_das_emendas():
+    assert any(p[0] == "entidades" for p in D.PAGINAS)
+    assert next(a for a in P.ABAS if a[0] == "emendas")[4] == ("emendas", "entidades")
+    assert P.aba_da_tela("entidades") == "emendas"
+
+
+def test_a_federal_repartida_nao_fica_inteira_com_o_primeiro():
+    def emp(c, v):
+        return {"fonte": "uniao", "cnpj": c, "valor": v, "pago": 0.0}
+    e = M.Emenda(id="F-1", esfera="federal", ano=2026, numero="1", autor="A", cnpj=OSC, valor=100.0, origem_empenhos=[emp(OSC, 10.0), emp(ACCG, 90.0)],
+                 favorecidos=[{"tipo": "recebido", "cnpj": ACCG, "nome": "x", "v": 80.0, "mes": "202608"}])
+    assert M.quem_recebeu(e, {}) == {OSC: (10.0, 0), ACCG: (90.0, 80.0)}
+    um = M.Emenda(id="F-2", esfera="federal", ano=2026, numero="2", autor="A", cnpj=OSC, valor=100.0, origem_empenhos=[emp(OSC, 60.0), emp(OSC, 40.0)])
+    assert M.quem_recebeu(um, {}) == {OSC: (100.0, 0)}
+    # Sem empenho lido e com outro recebedor, a emenda inteira não vai para quem a fonte nomeia primeiro.
+    outro = M.Emenda(id="F-3", esfera="federal", ano=2026, numero="3", autor="A", cnpj=OSC, valor=100.0,
+                     favorecidos=[{"tipo": "recebido", "cnpj": ACCG, "nome": "x", "v": 5.0, "mes": "202608"}])
+    assert M.quem_recebeu(outro, {}) == {OSC: (0, 0), ACCG: (0, 5.0)}
+
+
+def test_cada_entidade_tem_uma_ficha_com_a_parte_dela(tela):
+    ents = tela["entidades"]
+    assert len({x["c"] for x in ents}) == len(ents) > 1000
+    for x in ents:
+        do_ano = [y for y in x["l"] if y[2] == tela["ano"]]
+        assert x.get("no", 0) == len(do_ano)
+        assert x.get("v", 0) == pytest.approx(sum(y[6] for y in do_ano), abs=0.02)
+        assert x.get("pg", 0) == pytest.approx(sum(y[7] for y in do_ano), abs=0.02)
+    t = tela["terceiro_setor"]
+    assert t["n"] == sum(tela["resumo"][k]["n"] for k in ("osc", "esc", "sin")) and t["presidente"] > 0.9 * t["n"]
+    # As municipais fecham com o total da lei: cada emenda conta uma vez só.
+    municipais = sum(y[6] for x in ents for y in x["l"] if y[1] == "m" and y[2] == tela["ano"])
+    assert municipais <= 185_117_062.44 + 1
+
+
+def test_a_tela_e_o_arquivo_de_dados_dizem_o_mesmo(tela):
+    arq = json.loads((APP / "emendas.json").read_text(encoding="utf-8"))
+    ids = {e["id"] for e in arq["emendas"]}
+    for x in tela["entidades"]:
+        a = arq["entidades"][x["c"]]
+        assert a["destinado"] == x.get("v", 0) and a["pago_ou_recebido"] == x.get("pg", 0) and set(a["emendas"]) <= ids
+
+
+def test_o_empresario_individual_sai_sem_o_contato(tela):
+    ind = [x for x in tela["entidades"] if x.get("ind")]
+    assert ind and not any(x.get("em") or x.get("te") or x.get("en") for x in ind)
+
+
+def test_o_tipo_vem_da_natureza_e_o_conselho_escolar_sai_a_parte():
+    assert E.tipo("Associacao Privada", "ASSOCIACAO DOS MORADORES") == "osc"
+    assert E.tipo("Associacao Privada", "CONSELHO ESCOLAR NAZIR SAFATLE") == E.tipo("Associacao Privada", "CONS ESC X") == "esc"
+    assert E.tipo("Entidade Sindical", "SINDICATO") == E.tipo("Cooperativa", "X") == "sin"
+    assert E.tipo("Fundo Publico da Administracao Direta Municipal", "FMS") == E.tipo("Municipio", "X") == E.tipo("Autarquia Federal", "X") == "pub"
+    assert E.tipo("Fundacao Publica de Direito Publico Municipal", "X") == "pub" and E.tipo("Fundacao Privada", "X") == "osc"
+    assert E.tipo("Sociedade Empresaria Limitada", "X") == "emp" and E.tipo("", "X") == "nd"
+
+
+def test_o_email_da_base_completa_o_cadastro_sem_trocar_o_que_ja_havia(monkeypatch):
+    monkeypatch.setattr(M, "_capturas", lambda p, *a: iter([{"linhas": [{"cnpj": OSC, "razao": "A", "telefone": "6232000000", "email": ""}]}]) if p == "cadastro_emendas" else iter([]))
+    monkeypatch.setattr(N, "contatos", lambda: {OSC: {"cnpj": OSC, "email": "a@b.org", "telefone": "6299999999"}})
+    c = M.cadastros(None, [OSC])[OSC]
+    assert c["email"] == "a@b.org" and c["telefone"] == "6232000000"
+
+
+def test_o_mapa_das_oscs_so_traz_a_area_marcada():
+    linhas = [{"cnpj": "1585595000157", "Area_Saude": "1", "Area_Religiao": "0"}, {"cnpj": OSC, "Area_Saude": "0"}, {"cnpj": "99999999000191", "Area_Saude": "1"}]
+    assert C.linhas_do_mapa(linhas, {OSC, ACCG}) == [{"cnpj": ACCG, "ar": ["Saúde"]}]
+
+
+def test_leitura_que_falha_nao_apaga_a_anterior(tmp_path):
+    assert C.gravar("x.json", "f", "p", "2026-12", [{"cnpj": OSC}], [], tmp_path)
+    antes = (tmp_path / "x.json").read_text(encoding="utf-8")
+    assert not C.gravar("x.json", "f", "p", "2027-01", [{"cnpj": ACCG}], ["Estabelecimentos3.zip: HTTP 503"], tmp_path)
+    assert not C.gravar("x.json", "f", "p", "2027-01", [], [], tmp_path)
+    assert (tmp_path / "x.json").read_text(encoding="utf-8") == antes
+
+
+def test_o_certificado_diz_a_data_da_lista():
+    assert N.cebas() and all("na lista de 04/12/2024" in t and "até" in t for ts in N.cebas().values() for t in ts)

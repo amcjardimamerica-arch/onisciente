@@ -158,7 +158,7 @@ ABAS = (
     ("cruzamento", "Cruzamento", None, "cruzamento", ("grupos", "juceg")),
     # 24/12/2026 (pedido do titular): as emendas parlamentares do ano; como os Dados sem Publicação, não é uma lente da
     # Constelação e leva direto à tela.
-    ("emendas", "Emendas", None, "emendas", ("emendas",)),
+    ("emendas", "Emendas", None, "emendas", ("emendas", "entidades")),
     # 24/12/2026 (pedido do titular): as listas inteiras do portal da Prefeitura, também com ligação direta.
     ("portal", "Portais públicos", None, "portal", ("portal",)),
     ("desconf", "Desconformidades", None, "alerta", ("indicios",)),

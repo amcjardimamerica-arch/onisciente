@@ -1,0 +1,34 @@
+name: Onisciente — contato e área de atuação de quem recebeu emenda
+# Pedido do titular de 25/12/2026: mapear as entidades que receberam emendas, com o contato. No dia 20 de cada mês, depois
+# que a Receita publica a base do mês, lê o e-mail e os telefones; no mesmo dia, as áreas de atuação no Mapa das OSCs.
+# Só grava em dados/onisciente/emendas, sem tocar nos bancos. Leitura que falha deixa a anterior e o fluxo fica vermelho.
+on:
+  schedule: [{cron: "10 9 20 * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: onisciente-emendas-contatos, cancel-in-progress: false}
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {base: [mapa, receita]}}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            onisciente
+            config
+            dados/onisciente/emendas
+            docs/onisciente/app/emendas.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --quiet PyYAML
+      - run: python -m onisciente.coletores.emendas_contatos --so ${{ matrix.base }}
+      - name: Gravar
+        run: |
+          git config user.name "vigilancia-bot"; git config user.email "bot@users.noreply.github.com"
+          git add dados/onisciente/emendas
+          git diff --staged --quiet && exit 0
+          git commit -qm "Onisciente: contato de quem recebeu emenda em $(date -u +%F)"
+          for n in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep $((n * 5)); done; exit 1
