@@ -3,13 +3,13 @@ on: {push: {branches: [claude/sonda-mapa-osc], paths-ignore: ["sonda/saida/**"]}
 permissions: {contents: write}
 jobs:
   sondar:
-    strategy: {fail-fast: false, matrix: {i: [ficha]}}
+    strategy: {fail-fast: false, matrix: {i: ["0"]}}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "sonda\nonisciente"}
-      - run: mkdir -p sonda/saida; python3 sonda/ficha.py
+      - run: mkdir -p sonda/saida; for i in 0 1 2 3; do python3 sonda/cnpjs.py $i \& done; wait
       - run: |
           git config user.name "vigilancia-bot"; git config user.email "bot@users.noreply.github.com"
           git add --sparse -f sonda/saida; git commit -qm "saida da sonda"
