@@ -293,3 +293,43 @@ decisoes:
       - testes/test_telas.py::test_o_fluxo_das_etapas_esta_em_todas_as_telas_com_o_cruzamento
       - testes/test_telas.py::test_o_fluxo_nao_tem_rolagem_lateral
       - testes/test_telas.py::test_gera_as_treze_telas_com_seletores_e_regua
+
+  - id: G-01
+    data: "2026-12-24T21:01Z"
+    texto_do_usuario: >-
+      Remova as consultas que são pagas / Todas informações devem ser gratuitas e deve ser pesquisado na internet
+      estas informações / Cartórios e juceg não vão ser pagos e geram custo
+    regra: >-
+      Nenhuma consulta paga entra no Onisciente: nem certidão da JUCEG, nem busca da Central de Escrituras e
+      Procurações (CENSEC), nem cartório ou registro civil. Toda informação vem de fonte gratuita, pesquisada na
+      internet (dados abertos, PNCP, portais da transparência, diários oficiais e o pedido gratuito pela Lei de Acesso
+      que a aba Dados sem Publicação prepara). Nenhuma tela, requisito, ofício ou relatório indica consulta paga como
+      caminho, nem a deixa para o titular pedir.
+    revoga:
+      - o_que: >-
+          A tabela das certidões pagas da JUCEG, com os preços DARE 2026, e a coluna da certidão que responde cada
+          empresa, na tela JUCEG e procurações (onisciente/telas/juceg.py e app.js); a tela passa a se chamar
+          Procurações e representantes e a indicar a fonte gratuita de cada motivo.
+      - o_que: >-
+          A certidão de atos arquivados da JUCEG e a busca na CENSEC como resposta da conferência das procurações
+          (onisciente/conferencias/procuracoes.py) e como fonte do CPF inteiro (config/cpf_incompleto_da_fonte.yml).
+      - o_que: >-
+          Os requisitos 277 e 315 pela certidão da Junta, pela busca no cartório e pelo registro civil, que ficavam
+          para o titular pedir, e a trava que exigia o 277 ausente à espera da certidão paga
+          (testes/test_procuracoes.py::test_propostas_de_requisitos_da_frente_q_tem_trava_que_existe), que passa a
+          exigir que nenhuma proposta peça consulta paga.
+    cumprida_em:
+      - onisciente/telas/juceg.py e onisciente/telas/estatico/app.js (fontes gratuitas por motivo)
+      - onisciente/telas/dados.py (o nome da tela)
+      - onisciente/conferencias/procuracoes.py (a providência é o pedido gratuito)
+      - config/cpf_incompleto_da_fonte.yml (o CPF inteiro pelos documentos do PNCP)
+      - config/requisitos_ampliacao.yml (requisitos 277 e 315 no alcance gratuito)
+      - config/dados_sem_publicacao.yml (o pedido gratuito das procurações, procuracoes_das_contratadas)
+    travas:
+      - testes/test_gratuidade.py
+    travas_detalhe:
+      - testes/test_gratuidade.py::test_decisao_g01_registrada
+      - testes/test_gratuidade.py::test_nenhuma_consulta_paga_no_sistema
+      - testes/test_gratuidade.py::test_tela_das_procuracoes_indica_so_fonte_gratuita
+      - testes/test_gratuidade.py::test_requisitos_nao_pedem_consulta_paga
+      - testes/test_gratuidade.py::test_o_pedido_gratuito_das_procuracoes_esta_na_aba_dados_sem_publicacao

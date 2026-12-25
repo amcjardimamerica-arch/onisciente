@@ -20,8 +20,7 @@ O que o sistema não leu (PDF sem camada de texto, download que falhou, contrata
 de leitura do próprio sistema, em cinza, nunca culpa do Município e nunca palpite. Cada indício leva a fonte (o
 endereço do documento no PNCP), o SHA-256 do arquivo e o hash do registro no formato do rastreio, e a
 providência é o pedido pela Lei de Acesso da cópia da procuração apresentada na habilitação e na assinatura
-(``oficios``). A certidão da JUCEG e a busca na Central de Escrituras e Procurações (CENSEC) respondem o resto,
-mas são pagas e pedidas por pessoa identificada: ficam fora do alcance automático.
+(``oficios``), que é gratuito. Consulta paga não entra (decisão G-01 do titular, 24/12/2026).
 
     python -m onisciente procuracoes
 """
@@ -71,9 +70,7 @@ NORMA_LAI = ("Lei 14.133/2021, arts. 62, I, 66 e 89, § 1º; Lei 12.527/2011, ar
 PROVIDENCIA = ("Pedir ao órgão contratante, pela Lei de Acesso à Informação, a cópia da procuração (ou do ato que "
                "deu poderes ao representante) e dos atos constitutivos que a contratada apresentou na habilitação "
                "e na assinatura do contrato; o ofício pronto sai em relatorios/onisciente/oficios_procuracoes.txt. "
-               "Sem resposta, a certidão de atos arquivados da JUCEG e a busca na Central de Escrituras e "
-               "Procurações respondem, mas são pagas e pedidas por pessoa identificada (fora do alcance "
-               "automático).")
+               "O pedido é gratuito.")
 _BASE = {
     "assinante_fora_do_qsa": (
         "Lei 14.133/2021, art. 89, § 1º; Código Civil, arts. 1.060 a 1.062",

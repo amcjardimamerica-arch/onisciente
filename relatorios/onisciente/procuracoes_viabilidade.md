@@ -1,5 +1,7 @@
 # Procurações de administradores e sócios: o que o Onisciente consegue validar
 
+> Superado em parte pela decisão G-01 do titular (24/12/2026): nenhuma consulta paga. As certidões da JUCEG e a busca da CENSEC descritas abaixo não são caminho do Onisciente; vale só o que é gratuito.
+
 Pesquisa de 03/12/2026, em resposta ao pedido de 01/12/2026: "Veja se tem como validar se existem procurações de administrador de alguma destas empresas".
 
 O objetivo é descobrir se alguém, por procuração, age no lugar do administrador ou do sócio de uma empresa que contrata com a Prefeitura de Goiânia. Esse é um sinal clássico de "laranja": o nome registrado não é o de quem de fato manda.

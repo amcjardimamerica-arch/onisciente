@@ -1375,34 +1375,34 @@
   };
 
   // --- Contas -------------------------------------------------------------------------------
-  // --- JUCEG e procurações (03/12/2026, pedido da titular) -----------------------------------
-  // O que o CPF dos sócios (Receita) e o contrato no PNCP já validam de graça, e o que só a certidão da Junta
-  // Comercial confirma, empresa por empresa. Só a empresa e o motivo: os nomes das pessoas ficam na tela dos grupos.
+  // --- Procurações e representantes (03/12/2026, pedido da titular; sem consulta paga desde 24/12/2026, G-01) -------
+  // O que o CPF dos sócios (Receita) e o contrato no PNCP já validam de graça, e a fonte gratuita da internet onde se
+  // confere cada empresa. Só a empresa e o motivo: os nomes das pessoas ficam na tela dos grupos.
   T.juceg = function () {
     var v = D.validado || {}, es = D.empresas || [], pm = D.por_motivo || [];
-    var h = painel('resumo-juceg', 'O que já se valida e o que só a Junta confirma', esc(D.aviso || ''),
+    var h = painel('resumo-juceg', 'O que já se valida e onde conferir de graça', esc(D.aviso || ''),
       '<div class="grade g3">' +
       kpi('CPF dos sócios na Receita', L.int(v.empresas_receita || 0), L.int(v.pessoas_receita || 0) + ' pessoas no quadro de sócios; ' + L.int(v.grupos || 0) + ' grupos formados') +
       kpi('Quem assina no PNCP', v.procuracoes === 'lida' ? 'lido' : 'aguardando', v.procuracoes === 'lida' ? L.int(v.contratos_pncp || 0) + ' contratos conferidos' : 'a coleta dos documentos dos contratos ainda não rodou') +
-      kpi('A confirmar na JUCEG', L.int(D.total || 0), 'empresa(s) em que só a certidão da Junta responde', D.total ? 'alerta' : '') + '</div>' +
+      kpi('A conferir', L.int(D.total || 0), 'empresa(s) com procurador, representante ou indício de laranja', D.total ? 'alerta' : '') + '</div>' +
       (pm.length ? '<ul class="lista">' + pm.map(function (m) {
-        return '<li><b>' + L.int(m.n) + '</b> ' + esc(m.motivo) + ' <span class="nota">(certidão ' + esc(m.certidao.toLowerCase()) + ')</span></li>';
+        return '<li><b>' + L.int(m.n) + '</b> ' + esc(m.motivo) + ' <span class="nota">(' + esc(m.onde) + ')</span></li>';
       }).join('') + '</ul>' : ''), { eyebrow: 'Cruzamento de dados' });
-    h += painel('lista-juceg', 'Empresas a confirmar na Junta Comercial', 'Primeiro as que têm procurador ou representante em jogo, depois as de indício de laranja; dentro de cada motivo, do maior volume para o menor. A certidão indicada é a que responde o motivo principal.',
-      es.length ? '<div class="rola"><table class="t cartoes"><thead><tr><th>Empresa</th><th>Motivo</th><th>Certidão</th><th class="num">Pago</th><th class="num">Contratado</th></tr></thead><tbody>' +
+    h += painel('lista-juceg', 'Empresas a conferir', 'Primeiro as que têm procurador ou representante em jogo, depois as de indício de laranja; dentro de cada motivo, do maior volume para o menor. A fonte indicada é a gratuita onde se confere o motivo principal.',
+      es.length ? '<div class="rola"><table class="t cartoes"><thead><tr><th>Empresa</th><th>Motivo</th><th>Onde conferir</th><th class="num">Pago</th><th class="num">Contratado</th></tr></thead><tbody>' +
         es.map(function (e) {
           return '<tr><td data-r="Empresa"><b>' + esc(e.razao) + '</b><br><span class="nota mono">' + esc((e.cnpjs && e.cnpjs[0]) || ('raiz ' + e.raiz)) + '</span>' +
             (e.grupo ? '<br><a class="nota" href="' + esc(link('grupos', { g: e.grupo }, 'g-' + e.grupo)) + '">grupo ' + esc(e.grupo_nome || e.grupo) + '</a>' : '') + '</td>' +
-            '<td data-r="Motivo">' + e.motivos.map(esc).join('<br>') + '</td><td data-r="Certidão">' + esc(e.certidao) + '</td>' +
+            '<td data-r="Motivo">' + e.motivos.map(esc).join('<br>') + '</td><td data-r="Onde conferir">' + esc(e.onde) + '</td>' +
             '<td class="num" data-r="Pago">' + (e.pago ? num(e.pago) : '<span class="nota">fora dos grupos</span>') + '</td>' +
             '<td class="num" data-r="Contratado">' + (e.contratado ? num(e.contratado) : '<span class="nota">fora dos grupos</span>') + '</td></tr>';
-        }).join('') + '</tbody></table></div>' : vazio('Nenhuma empresa a confirmar', 'O cruzamento com o CPF dos sócios não deixou empresa que só a Junta responda.', false),
+        }).join('') + '</tbody></table></div>' : vazio('Nenhuma empresa a conferir', 'O cruzamento com o CPF dos sócios não deixou empresa com procurador, representante ou indício de laranja.', false),
       { eyebrow: 'Cruzamento de dados' });
-    h += painel('certidoes-juceg', 'As certidões da JUCEG', 'Pela tabela de preços DARE 2026. A certidão é paga, pedida com conta gov.br e paga por DARE: o Onisciente não pede nem paga nada sozinho.' +
-      (D.oficio ? ' O caminho gratuito é o pedido pela Lei de Acesso à Informação à Prefeitura, com a cópia da procuração apresentada na contratação; o texto do ofício está pronto nos relatórios.' : ''),
-      '<div class="rola"><table class="t cartoes"><thead><tr><th>Certidão</th><th>O que traz</th><th>Preço</th><th>Prazo</th></tr></thead><tbody>' +
-        (D.certidoes || []).map(function (c) {
-          return '<tr><td data-r="Certidão"><b>' + esc(c.nome) + '</b></td><td data-r="O que traz">' + esc(c.traz) + '</td><td data-r="Preço">' + esc(c.preco) + '</td><td data-r="Prazo">' + esc(c.prazo) + '</td></tr>';
+    h += painel('fontes-juceg', 'As fontes gratuitas', 'Toda conferência é feita em fonte gratuita da internet. O Onisciente não usa consulta paga.',
+      '<div class="rola"><table class="t cartoes"><thead><tr><th>Fonte</th><th>O que traz</th></tr></thead><tbody>' +
+        (D.fontes || []).map(function (c) {
+          var nome = c.endereco ? '<a href="' + esc(c.endereco) + '" target="_blank" rel="noopener">' + esc(c.nome) + '</a>' : esc(c.nome);
+          return '<tr><td data-r="Fonte"><b>' + nome + '</b></td><td data-r="O que traz">' + esc(c.traz) + '</td></tr>';
         }).join('') + '</tbody></table></div>', { eyebrow: 'Cruzamento de dados' });
     return h;
   };

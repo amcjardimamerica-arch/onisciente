@@ -501,15 +501,17 @@
   trava: testes/test_procuracoes.py::test_painel_das_empresas_mostra_os_indicios_com_fonte_e_hash
 - id: 277
   bloco: 'Q: procurações, 03/12/2026'
-  requisito: 'Confirmar a procuração na fonte que a guarda: a certidão de atos arquivados da JUCEG (procuração arquivada pela
-    sociedade) e a busca na Central de Escrituras e Procurações (CENSEC, procuração pública em cartório).'
-  situacao: ausente
-  evidencia: 'relatorios/onisciente/procuracoes_viabilidade.md: não há índice público e gratuito de procurações; a JUCEG e
-    a CENSEC respondem só por pedido pago de pessoa identificada.'
-  falta: 'Fora do alcance automático: a certidão da JUCEG e a busca da CENSEC são pagas e pedidas por pessoa identificada
-    (conta gov.br ou certificado digital), sem interface aberta; o robô não paga nem se identifica. O caminho gratuito é o
-    ofício da Lei de Acesso ao órgão contratante (requisito 276); a titular pode pedir a certidão de uma empresa apontada,
-    se quiser.'
+  requisito: 'Confirmar a procuração em fonte gratuita da internet: os documentos que a contratada apresentou no contrato
+    publicado no PNCP e, se faltarem, o pedido gratuito pela Lei de Acesso da cópia entregue ao órgão (decisão G-01 do
+    titular, 24/12/2026: nenhuma consulta paga).'
+  situacao: cumprido
+  evidencia: 'Decisão G-01 (config/decisoes_usuario.yml): a certidão paga da JUCEG e a busca paga da CENSEC saíram do
+    requisito. ConferenciasProcuracoes lê os documentos dos contratos no PNCP (3.763 documentos de 2.110 contratações) e
+    aponta quem assina fora do quadro de sócios; o ofício gratuito sai por órgão (requisito 276), e a tela Procurações e
+    representantes indica a fonte gratuita de cada empresa.'
+  falta: 'A procuração lavrada em cartório que a contratada não juntou ao contrato não aparece em fonte gratuita; fica o
+    pedido pela Lei de Acesso.'
+  trava: testes/test_gratuidade.py::test_tela_das_procuracoes_indica_so_fonte_gratuita
 - id: 300
   bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
   requisito: A pessoa do quadro societário é o nome inteiro com os seis dígitos do meio do CPF que a Receita publica, nunca
@@ -643,12 +645,16 @@
   trava: testes/test_grupos.py::test_tela_grupos_com_numeros_com_fonte_e_a_dois_cliques
 - id: 315
   bloco: 'S: pessoas, grupos e parentesco, 03/12/2026'
-  requisito: Procurador nomeado por instrumento particular ou público e o parentesco declarado.
-  situacao: ausente
-  evidencia: 'grupos.py, limites: a única representação aberta e automática é a do QSA; a tela lista o limite.'
-  falta: Procuração fora do QSA só aparece na Junta Comercial, no cartório ou nos documentos do contrato (os signatários dos
-    PDFs do PNCP são de outra frente, que pode usar papeis_da_pessoa). Parentesco declarado precisa do registro civil.
-  trava: testes/test_grupos.py::test_real_grupos_sem_homonimos_e_com_hash
+  requisito: Procurador nomeado por instrumento particular ou público e o parentesco, pelo que as fontes gratuitas mostram
+    (decisão G-01 do titular, 24/12/2026, sem cartório nem registro civil pagos).
+  situacao: cumprido
+  evidencia: 'Decisão G-01 (config/decisoes_usuario.yml). O procurador aparece de graça no quadro de sócios da Receita (o
+    representante legal do sócio no exterior ou menor, grupos.py, representacoes) e nos documentos do contrato no PNCP
+    (quem assina fora do quadro, ConferenciasProcuracoes); o parentesco é o indício por sobrenome de peso e pelos sinais
+    que o corroboram, na tela dos grupos, sempre como indício a conferir.'
+  falta: O parentesco declarado só existe no registro civil, que é pago; pela decisão G-01 ele fica de fora, e o sistema
+    mostra o indício pelo sobrenome.
+  trava: testes/test_gratuidade.py::test_requisitos_nao_pedem_consulta_paga
 - id: 316
   bloco: 'T: tela Constelação e Mosaico, 21/12/2026'
   requisito: Implantar o modelo de layout "Onisciente · Constelação e Mosaico" no painel, com as configurações e informações
