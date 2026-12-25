@@ -47,8 +47,8 @@ fontes:
              nota: "Autorizado publicado pelo Tribunal de Contas do Estado; o pago é a conta sobre os 74,9% que ele informou.",
              url: "https://www.tce.go.gov.br/imprensa/noticias/tce-go-conclui-afericao-do-nivel-de-transparencia-de-emendas-estaduais/"}
       2026: {autorizado: 567891000.0, origem: oficial,
-             nota: "Soma das quatro unidades do anexo de emendas da lei de 2026. O empenhado e o pago de 2026 não estão no painel do Estado.",
-             url: "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/03/Portaria-49-e-anexo-unico.pdf"}
+             nota: "Soma das quatro unidades da lista de emendas da lei de 2026, a mesma nas quatro atualizações lidas. O empenhado e o pago de 2026 não estão no painel do Estado.",
+             url: "https://goias.gov.br/economia/wp-content/uploads/sites/45/2026/12/ANEXO-UNICO-5a-Atualizacao-do-Anexo-IV-da-LOA-2026.pdf"}
   - id: municipio
     esfera: municipal
     titulo: "Município de Goiânia, emendas dos vereadores"
@@ -63,9 +63,3 @@ fontes:
              nota: "Soma das 703 emendas do texto da Lei 11.315/2025. O empenhado e o pago de cada uma ainda não foram ligados."}
       2026: {receita: 9255953671.62, autorizado: 185117064.44, emendas: 977, origem: oficial,
              nota: "Soma das 977 emendas do texto da Lei 11.590/2026, com 37 vereadores."}
-estado_2026:                    # a lista das emendas estaduais que o sistema leu (Anexo IV da Lei 24.019/2026)
-  versao: "2ª atualização, de 18/03/2026"
-  total: 567891000.0
-  linhas_sem_destino: 443
-  valor_sem_destino: 400517246.25
-  versoes_novas: "3ª, 4ª e 5ª atualizações, de outubro a dezembro de 2026"

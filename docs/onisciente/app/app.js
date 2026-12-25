@@ -1479,15 +1479,28 @@
 
     // 1b. Falta alguma? O total oficial contra a aba, o que a norma destina e o que cada lei traz para Goiás (24/12/2026).
     var Q = D.quadro;
-    function mi(v) { return v === undefined || v === null ? nd('sem dado') : v >= 1e9 ? 'R$ ' + (v / 1e9).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' bi' : 'R$ ' + (v / 1e6).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mi'; }
+    function mi(v) { return v === undefined || v === null ? nd('sem dado') : v >= 1e9 ? 'R$\u00a0' + (v / 1e9).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u00a0bi' : 'R$\u00a0' + (v / 1e6).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '\u00a0mi'; }
     function cel(rot, v, ap) { return '<td class="num" data-r="' + rot + '"' + (v ? ' title="' + esc(L.brl(v)) + '"' : '') + '>' + (ap ? 'cerca de ' : '') + mi(v) + '</td>'; }
     function fora(u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>'; }
+    // A lista do Estado é refeita por portaria: o retrato de cada atualização e o que mudou para Goiânia (24/12/2026).
+    function listaEstado(S) {
+      if (!S) return '';
+      var u = S.v[S.v.length - 1], TIPO = { entrou: ['azul', 'veio para Goiânia'], saiu: ['cinza', 'saiu de Goiânia'], trocou: ['cinza', 'mudou de entidade'] };
+      function lugar(n, l) { return esc(n) + (l && l !== 'GOIANIA' ? '<br><span class="nota">' + esc(l) + '</span>' : ''); }
+      return '<h3 class="em-anoh">A lista do Estado em 2026 <small>' + L.int(u.q) + ' linhas, ' + mi(u.to) + '</small></h3><p class="sub">O Estado refaz a lista por portaria. A que vale nesta aba é a de ' + dt(u.d) + '.</p>' +
+        '<div class="rola"><table class="t cartoes"><thead><tr><th>Atualização</th><th class="num">Goiânia</th><th class="num">Outras cidades</th><th class="num">A definir</th></tr></thead><tbody>' + S.v.slice().reverse().map(function (x) {
+          return '<tr><td data-r="Atualização"><b>' + dt(x.d) + '</b><br><span class="nota">' + esc(x.t) + ', ' + fora(x.u, x.n) + '. ' + L.int(x.ng) + ' emendas para Goiânia.</span></td>' + cel('Goiânia', x.gy) + cel('Outras cidades', x.ou) + cel('A definir', x.ad) + '</tr>';
+        }).join('') + '</tbody></table></div>' +
+        (S.m.length ? '<details class="em-goias"><summary>As ' + L.int(S.m.length) + ' mudanças para Goiânia desde ' + dt(S.desde) + '</summary><p class="sub">Trocar a entidade ou a cidade é permitido dentro do prazo do Estado. A lista não publica o motivo.</p><div class="rola"><table class="t cartoes" id="em-t-mud"><thead><tr><th>Emenda</th><th>O que houve</th><th>Antes</th><th>Agora</th><th class="num">Valor</th></tr></thead><tbody>' + S.m.map(function (x) {
+          return '<tr><td data-r="Emenda"><b>' + esc(x[0]) + '</b><br><span class="nota">' + esc(x[1]) + '</span></td><td data-r="O que houve">' + selo(TIPO[x[3]][0], TIPO[x[3]][1]) + '</td><td data-r="Antes">' + lugar(x[4], x[5]) + '</td><td data-r="Agora">' + lugar(x[6], x[7]) + '</td><td class="num" data-r="Valor">' + L.brl(x[2]) + '</td></tr>';
+        }).join('') + '</tbody></table></div></details>' : '');
+    }
     if (Q) {
       h += painel('falta', 'Falta alguma emenda?', 'O total oficial de 2026 contra o que esta aba soma. União lida em ' + dt(Q.lido) + ', com o arquivo do Portal de ' + dt(Q.arquivo) + '.',
         '<div class="rola"><table class="t cartoes"><thead><tr><th>O quê</th><th class="num">Total oficial</th><th class="num">Nesta aba</th><th class="num">Diferença</th></tr></thead><tbody>' + Q.levantado.map(function (x) {
           var df = x.of - x.ab;
           return '<tr><td data-r="O quê"><b>' + esc(x.t) + '</b> ' + selo(x.s === 'ok' ? 'verde' : x.s === 'falta' ? 'alerta' : 'azul', x.s === 'ok' ? 'completo' : x.s === 'falta' ? 'incompleto' : 'outro recorte') + '<br><span class="nota">' + esc(x.p) + '</span></td>' + cel('Total oficial', x.of) + cel('Nesta aba', x.ab) + '<td class="num" data-r="Diferença">' + (Math.abs(df) < 100 ? 'nenhuma' : mi(df)) + '</td></tr>';
-        }).join('') + '</tbody></table></div>');
+        }).join('') + '</tbody></table></div>' + listaEstado(Q.estado));
       h += painel('goias', 'Quanto cada lei traz para Goiás', 'O estado inteiro, por ano, do que a lei autoriza ao que foi pago no próprio ano. É outro recorte: não soma com o dinheiro de Goiânia lá de cima.',
         Q.goias.slice().reverse().map(function (g) {
           return '<h3 class="em-anoh">' + g.a + ' <small>emendas da União com Goiás na lei: ' + mi(g.uniao) + '</small></h3><div class="rola"><table class="t cartoes"><thead><tr><th>De onde vem</th><th class="num">Autorizado</th><th class="num">Empenhado</th><th class="num">Pago</th></tr></thead><tbody>' +

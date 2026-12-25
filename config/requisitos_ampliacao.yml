@@ -951,8 +951,9 @@
 - id: 344
   bloco: 'U: emendas parlamentares'
   requisito: A aba compara o que levantou com o total oficial de cada fonte e diz quanto falta e por quê.
-  situacao: parcial
-  evidencia: "conferencias/emendas_totais.py, levantado: os vereadores fecham com a lei; as federais de anos anteriores pagas em
-    2026 entram na conta. A lista do Estado lida é a de 18/03/2026."
-  falta: "Ler a 3ª, a 4ª e a 5ª atualizações da lista de emendas do Estado, de outubro a dezembro de 2026."
+  situacao: cumprido
+  evidencia: "conferencias/emendas_totais.py, levantado e lista_do_estado: os vereadores fecham com a lei; as federais de anos
+    anteriores pagas em 2026 entram na conta; a lista do Estado é a de 10/12/2026, com as quatro atualizações lidas e o que
+    mudou para Goiânia desde março. O que ela deixa A DEFINIR aparece como falta, com o valor."
+  falta: ''
   trava: testes/test_emendas_totais.py::test_o_quadro_nao_soma_goias_na_cidade_nem_autorizado_com_pago

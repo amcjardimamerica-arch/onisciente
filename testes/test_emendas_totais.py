@@ -9,6 +9,7 @@ import pytest
 import yaml
 
 from onisciente import RAIZ
+from onisciente.coletores import emendas_estado as S
 from onisciente.coletores import emendas_fontes as F
 from onisciente.conferencias import emendas as M
 from onisciente.conferencias import emendas_totais as T
@@ -117,3 +118,42 @@ def test_o_quadro_nao_soma_goias_na_cidade_nem_autorizado_com_pago():
     assert abs(mun["of"] - mun["ab"]) < 5 and est["of"] > est["ab"] and fed["of"] > fed["ab"]
     assert not {x[3] for x in q["lista"]} <= {e.get("numero") for e in d["emendas"]}, "as de fora de Goiânia ficam só no quadro"
     assert d["resumo"]["municipal"]["valor"] == mun["ab"]
+
+
+# A lista do Estado (24/12/2026): cada atualização vem inteira, e a soma fecha com o subtotal do documento
+def _cel(n, benef, local, valor, cnpj="11.111.111/0001-11"):
+    return (2, "2850", ["DEP. FULANO", n, benef, cnpj, "Saúde", "Custeio", local, "03", valor])
+
+
+def test_a_lista_do_estado_so_vale_quando_fecha_com_o_subtotal_dela():
+    corpo = [(2, "2850", ["AUTOR", "NÚMERO", *[""] * 7]), _cel("7", "OSC", "GOIANIA", "R$ 1.000,50"), _cel("8", "A DEFINIR", "A DEFINIR", "2.000,00")]
+    fim = (2, "2850", [""] * 8 + ["3.000,50"])
+    ls = S.linhas([*corpo, fim])
+    assert [x["valor"] for x in ls] == ["1000.50", "2000.00"] and ls[0]["unidade"].startswith("2850 - Fundo Estadual")
+    assert S.retrato(ls)["a_definir"] == {"linhas": 1, "valor": 2000.0} and S.retrato(ls)["goiania"]["valor"] == 1000.5
+    for ruim in ([*corpo, (2, "2850", [""] * 8 + ["3.000,00"])], corpo):
+        with pytest.raises(S.Leitura):
+            S.linhas(ruim)
+
+
+def test_o_que_mudou_para_goiania_entre_duas_listas():
+    def lista(*cs):
+        return S.linhas([*cs, (2, "2850", [""] * 8 + [f"{len(cs)}.000,00"])])
+    antes = lista(_cel("1", "A", "GOIANIA", "1.000,00"), _cel("2", "B", "GOIANIA", "1.000,00"), _cel("3", "C", "IPORA", "1.000,00"), _cel("4", "D", "GOIANIA", "1.000,00"))
+    agora = lista(_cel("1", "Z", "GOIANIA", "1.000,00", "2"), _cel("2", "B", "JATAI", "1.000,00"), _cel("3", "C", "GOIANIA", "1.000,00"), _cel("4", "D.", "GOIANIA", "1.000,00"))
+    m = {x["numero"]: x for x in S.mudancas(antes, agora)}
+    assert {n: x["tipo"] for n, x in m.items()} == {"1": "trocou", "2": "saiu", "3": "entrou"}
+    assert m["1"]["antes"]["beneficiario"] == "A" and m["2"]["agora"]["localizacao"] == "JATAI" and m["3"]["antes"]["localizacao"] == "IPORA"
+
+
+def test_a_captura_do_estado_e_a_lista_mais_nova_e_fecha_com_a_lei():
+    c = M._captura("emendas_estaduais")
+    autorizado = next(f for f in T.carregar()[0]["fontes"] if f["id"] == "estado")["anos"][2026]["autorizado"]
+    assert [v["data"] for v in c["versoes"]] == sorted(v["data"] for v in S.VERSOES.values())
+    for v in c["versoes"]:
+        assert v["total"]["valor"] == autorizado == round(sum(v[k]["valor"] for k in ("a_definir", "goiania", "outras")), 2)
+    ultima = c["versoes"][-1]
+    assert ultima["goiania"] == {"linhas": len(c["linhas"]), "valor": round(sum(float(x["valor"]) for x in c["linhas"]), 2)}
+    assert {x["url"] for x in c["linhas"]} == {ultima["url"]}
+    saiu = {x["numero"] for x in c["mudancas"] if x["tipo"] == "saiu"}
+    assert saiu and not saiu & {x["numero"] for x in c["linhas"]}
