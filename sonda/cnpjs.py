@@ -9,5 +9,5 @@ for c in lista[i::n]:
         except Exception as e:  # noqa: BLE001
             erro[c] = str(e); time.sleep(4 * (t + 1))
     time.sleep(0.6)
-json.dump({"ok": out, "erro": erro}, open(f"sonda/saida/cnpj_{i}.json", "w"), ensure_ascii=False)
+json.dump({"ok": out, "erro": erro}, open(f"sonda/saida/cnpjb_{i}.json", "w"), ensure_ascii=False)
 print(len(out), erro)
