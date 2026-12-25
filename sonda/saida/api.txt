@@ -1,0 +1,89 @@
+detalhar 200 200141
+/api/api/documentation
+https://mapaosc.ipea.gov.br/api/api/
+https://www.googletagmanager.com/gtag/js?id=G-KX3DW5V6TJ
+https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit
+https://cdn.jsdelivr.net/npm/apexcharts
+https://unpkg.com/leaflet@1.6.0/dist/leaflet.js
+//barra.brasil.gov.br/barra.js
+js/app.js
+js/utils.js
+js/rotas.js
+js/react/react.development.js
+js/react/react-dom.development.js
+js/components/login/menuUsuario.js
+js/components/login/menuUsuarioMobile.js
+https://cdn.jsdelivr.net/npm/apexcharts
+js/components/osc/polar-simple.js
+js/components/osc/selo.js
+https://unpkg.com/leaflet@1.6.0/dist/leaflet.js 200 142601 
+https://mapaosc.ipea.gov.br/barra.brasil.gov.br/barra.js 404 200 
+https://mapaosc.ipea.gov.br/js/app.js 200 1732213 
+https://mapaosc.ipea.gov.br/js/utils.js 200 7738 
+https://mapaosc.ipea.gov.br/js/rotas.js 404 200 
+https://mapaosc.ipea.gov.br/js/react/react.development.js 200 121850 
+https://mapaosc.ipea.gov.br/js/react/react-dom.development.js 200 819787 api/webview-tag
+https://mapaosc.ipea.gov.br/js/components/login/menuUsuario.js 200 5469 
+https://mapaosc.ipea.gov.br/js/components/login/menuUsuarioMobile.js 200 4353 
+https://mapaosc.ipea.gov.br/js/components/osc/polar-simple.js 200 4208 
+https://mapaosc.ipea.gov.br/js/components/osc/selo.js 200 1923 
+== cabecalho 200
+{"cd_identificador_osc":"3832178000197","ft_identificador_osc":"CNPJ\/SRF\/MF\/2026_05","tx_razao_social_osc":"FUNDACAO DE APOIO AO DESENVOLVIMENTO DA CIENCIA E TECNOLOGIA-FACTO","ft_razao_social_osc":"CNPJ\/SRF\/MF\/2026_05","im_logo":null,"ft_logo":"Representante de OSC","cd_natureza_juridica_osc":"3069","tx_nome_natureza_juridica_osc":"Funda\u00e7\u00e3o Privada","ft_natureza_juridica_osc":"CNPJ\/SRF\/MF\/2026_05","dt_atualizacao":null}
+== dados_gerais 200
+{"tx_sigla_osc":null,"ft_sigla_osc":"Representante de OSC","tx_nome_fantasia_osc":"FACTO","ft_nome_fantasia_osc":"CNPJ\/SRF\/MF\/2026_05","tx_resumo_osc":null,"ft_resumo_osc":"Representante de OSC","cd_classe_atividade_economica_osc":"85503","tx_nome_classe_atividade_economica":"Atividades de apoio \u00e0 educa\u00e7\u00e3o","ft_classe_atividade_economica_osc":"CNPJ\/SRF\/MF\/2026_05","tx_nome_responsavel_legal":null,"ft_nome_responsavel_legal":"Representante de OSC","cd_situacao_imovel_osc":null,"tx_nome_situacao_imovel_osc":"","ft_situacao_imovel_osc":"Representante de OSC","dt_ano_cadastro_cnpj":"2000-05-25","ft_ano_cadastro_cnpj":"CNPJ\/SRF\/MF\/2026_05","dt_fundacao_osc":"2000-05-25","ft_fundacao_osc":"CNPJ\/SRF\/MF\/2026_05","cd_situacao_cadastral":2,"tx_endereco":"RUA JUIZ ALEXANDRE MARTINS DE CASTRO FILHO","ft_endereco":"CNPJ\/SRF\/MF\/2025_01","nr_localizacao":"65","ft_localizac
+== descricao 200
+{"id_osc":548498,"tx_finalidades_estatutarias":null,"tx_historico":null,"tx_link_estatuto_osc":null,"tx_missao_osc":null,"tx_visao_osc":null}
+== areas_atuacao 200
+[{"id_area_atuacao":883269,"id_osc":548498,"cd_area_atuacao":4,"cd_subarea_atuacao":44,"ft_area_atuacao":"AreaAtuacaoOSC.R_2026_05","bo_oficial":true,"tx_nome_outra":null,"dc_area_atuacao":{"cd_area_atuacao":4,"tx_nome_area_atuacao":"Educa\u00e7\u00e3o e pesquisa"},"dc_subarea_atuacao":{"cd_subarea_atuacao":44,"tx_nome_subarea_atuacao":"Atividades de apoio \u00e0 educa\u00e7\u00e3o","cd_area_atuacao":4}},{"id_area_atuacao":596649,"id_osc":548498,"cd_area_atuacao":4,"cd_subarea_atuacao":null,"ft_area_atuacao":"CNPJ\/SRF\/MF 2016","bo_oficial":true,"tx_nome_outra":null,"dc_area_atuacao":{"cd_area_atuacao":4,"tx_nome_area_atuacao":"Educa\u00e7\u00e3o e pesquisa"},"dc_subarea_atuacao":null}]
+== certificados 200
+{"Resposta":"Nenhum Certificado foi encontrado para essa OSC!"}
+== certificado 200
+{"Resposta":"Certificado n\u00e3o encontrado!"}
+== relacoes_trabalho 404
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="robots" content="noindex,nofollow" />
+        <style>
+            /* Copyright (c) 2010, Yahoo! Inc. All rights reserved. Code licensed under the 
+== relacoes_trabalho_governanca 404
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="robots" content="noindex,nofollow" />
+        <style>
+            /* Copyright (c) 2010, Yahoo! Inc. All rights reserved. Code licensed under the 
+== governanca 200
+{"Resposta":"Governan\u00e7a n\u00e3o encontrada!"}
+== quadro_societario 404
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="robots" content="noindex,nofollow" />
+        <style>
+            /* Copyright (c) 2010, Yahoo! Inc. All rights reserved. Code licensed under the 
+== contato 404
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="robots" content="noindex,nofollow" />
+        <style>
+            /* Copyright (c) 2010, Yahoo! Inc. All rights reserved. Code licensed under the 
+== localizacao 404
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="robots" content="noindex,nofollow" />
+        <style>
+            /* Copyright (c) 2010, Yahoo! Inc. All rights reserved. Code licensed under the 
+== participacao_social 200
+{"conselhos_politicas_publicas":[],"conferencias_politicas_publicas":[],"outros_espacos_participacao_social":[]}
+== objetivos 200
+[]
+== recursos 405
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="robots" content="noindex,nofollow" />
+        <style>
+            /* Copyright (c) 2010, Yahoo! Inc. All rights reserved. Code licensed under the 
