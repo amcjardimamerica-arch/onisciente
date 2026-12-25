@@ -8,4 +8,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: sonda}
-      - run: python3 sonda/painel.py
+      - run: python3 sonda/federal.py
