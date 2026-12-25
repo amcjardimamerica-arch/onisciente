@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-24T20:03:06+00:00",
+ "rodada": "2026-12-25T08:56:01+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -76,12 +76,12 @@
   {
    "motor": "execucao_goiania",
    "nome": "Execução item a item no portal de Goiânia (TransWeb)",
-   "chamadas": 1865,
-   "ok": 1865,
+   "chamadas": 1973,
+   "ok": 1973,
    "falhas": 0,
-   "tentativas": 1865,
+   "tentativas": 1974,
    "http_429": 0,
-   "segundos": 688.7,
+   "segundos": 764.1,
    "erros": {}
   },
   {
@@ -200,12 +200,12 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 3466,
-   "ok": 3466,
+   "chamadas": 3573,
+   "ok": 3573,
    "falhas": 0,
-   "tentativas": 3664,
+   "tentativas": 3771,
    "http_429": 0,
-   "segundos": 63635.4,
+   "segundos": 64602.4,
    "erros": {}
   },
   {
@@ -233,18 +233,18 @@
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 19778,
-   "ok": 19714,
+   "chamadas": 19847,
+   "ok": 19783,
    "falhas": 64,
-   "tentativas": 19901,
+   "tentativas": 19970,
    "http_429": 0,
-   "segundos": 100281.2,
+   "segundos": 100923.2,
    "erros": {
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T17:17:34.513964775-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T17:17:34.562966924-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T17:17:36.027018871-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T17:17:35.297994918-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-24T17:17:37.157608438-03:00\",\"status\":\"40": 1
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-25T06:14:04.589027880-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-25T06:14:04.592712042-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-25T06:14:07.112332725-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-25T06:14:10.244411802-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-25T06:14:13.264268767-03:00\",\"status\":\"40": 1
    }
   },
   {
@@ -255,7 +255,7 @@
    "falhas": 186,
    "tentativas": 40,
    "http_429": 0,
-   "segundos": 780.8,
+   "segundos": 760.4,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 174,
     "HTTP 503": 10,
@@ -271,7 +271,7 @@
    "falhas": 0,
    "tentativas": 6,
    "http_429": 0,
-   "segundos": 2.0,
+   "segundos": 2.8,
    "erros": {}
   },
   {
@@ -306,7 +306,7 @@
    "falhas": 0,
    "tentativas": 72,
    "http_429": 0,
-   "segundos": 25.6,
+   "segundos": 25.2,
    "erros": {}
   },
   {
@@ -420,7 +420,7 @@
    "entregue": 27
   },
   "edicoes_diario": {
-   "querido_diario": 34,
+   "querido_diario": 36,
    "sileg": 750
   },
   "repasses_fnas": [
