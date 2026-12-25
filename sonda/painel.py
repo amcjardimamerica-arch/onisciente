@@ -26,9 +26,10 @@ for l in dict.fromkeys(links):
     j = json.loads(b); print("modelo", st, len(b), list(j))
     for mm in j["models"]: print("MODELO", {k: mm.get(k) for k in ("id", "dbName", "LastRefreshTime", "lastRefreshTime", "displayName")})
     for s in j["exploration"]["sections"]:
-        print("== PAGINA", s.get("displayName"), s.get("filters", "")[:300])
+        print("== PAGINA", s.get("displayName"), {k: (v if isinstance(v, (int, str)) and len(str(v)) < 200 else type(v).__name__) for k, v in s.items()})
         for vc in s["visualContainers"]:
-            q = vc.get("query")
-            if q: print("  V", json.dumps(json.loads(q), ensure_ascii=False)[:3000])
-            c = json.loads(vc["config"]).get("singleVisual", {})
-            if not q and c.get("prototypeQuery"): print("  P", c.get("visualType"), json.dumps(c["prototypeQuery"], ensure_ascii=False)[:2500])
+            print("  K", list(vc), flush=True)
+            for k in ("query", "singleVisual", "visual", "config"):
+                q = vc.get(k)
+                if isinstance(q, str): q = json.loads(q)
+                if q: print("  V", k, json.dumps(q, ensure_ascii=False)[:1800])
