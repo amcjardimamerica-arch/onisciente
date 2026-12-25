@@ -25,11 +25,11 @@ for l in dict.fromkeys(links):
     st, b = abrir(f"{api}/public/reports/{d['k']}/modelsAndExploration?preferReadOnlySession=true", cab)
     j = json.loads(b); print("modelo", st, len(b), list(j))
     for mm in j["models"]: print("MODELO", {k: mm.get(k) for k in ("id", "dbName", "LastRefreshTime", "lastRefreshTime", "displayName")})
-    for s in j["exploration"]["sections"]:
-        print("== PAGINA", s.get("displayName"), {k: (v if isinstance(v, (int, str)) and len(str(v)) < 200 else type(v).__name__) for k, v in s.items()})
-        for vc in s["visualContainers"]:
-            print("  K", list(vc), flush=True)
-            for k in ("query", "singleVisual", "visual", "config"):
-                q = vc.get(k)
-                if isinstance(q, str): q = json.loads(q)
-                if q: print("  V", k, json.dumps(q, ensure_ascii=False)[:1800])
+    def forma(x, n=0, nome=""):
+        if n > 4: return
+        if isinstance(x, dict):
+            for k, v in list(x.items())[:12]:
+                print("  " * n + str(k)[:80], type(v).__name__, len(v) if hasattr(v, "__len__") else v, (v[:160] if isinstance(v, str) else "")); forma(v, n + 1)
+        elif isinstance(x, list) and x: forma(x[0], n + 1)
+    print("PACOTE"); forma(j["package"])
+    print("EXPL"); forma({k: v for k, v in j["exploration"].items() if k != "sections"})
