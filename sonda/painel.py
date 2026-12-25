@@ -25,11 +25,25 @@ for l in dict.fromkeys(links):
     st, b = abrir(f"{api}/public/reports/{d['k']}/modelsAndExploration?preferReadOnlySession=true", cab)
     j = json.loads(b); print("modelo", st, len(b), list(j))
     for mm in j["models"]: print("MODELO", {k: mm.get(k) for k in ("id", "dbName", "LastRefreshTime", "lastRefreshTime", "displayName")})
-    def forma(x, n=0, nome=""):
-        if n > 4: return
+    doc = json.loads(j["exploration"]["explorationContent"]["explorationDocument"])
+    print("DOC", {k: type(v).__name__ for k, v in doc.items()})
+    def campos(x, ac):
         if isinstance(x, dict):
-            for k, v in list(x.items())[:12]:
-                print("  " * n + str(k)[:80], type(v).__name__, len(v) if hasattr(v, "__len__") else v, (v[:160] if isinstance(v, str) else "")); forma(v, n + 1)
-        elif isinstance(x, list) and x: forma(x[0], n + 1)
-    print("PACOTE"); forma(j["package"])
-    print("EXPL"); forma({k: v for k, v in j["exploration"].items() if k != "sections"})
+            if "Property" in x and "Expression" in x:
+                e = x["Expression"].get("SourceRef", {}); ac.append((e.get("Entity") or e.get("Source"), x["Property"]))
+            for v in x.values(): campos(v, ac)
+        elif isinstance(x, list):
+            for v in x: campos(v, ac)
+        return ac
+    def anda(x, cam=""):
+        """As paginas e os quadros, onde estiverem."""
+        if isinstance(x, dict):
+            if "visual" in x and isinstance(x["visual"], dict) and "visualType" in x["visual"]:
+                v = x["visual"]; f = list(dict.fromkeys(campos(v.get("query", {}), [])))
+                if f: print("  V", v["visualType"], "oculto" if x.get("isHidden") else "", f, "FILTRO", list(dict.fromkeys(campos(x.get("filterConfig", {}), [])))[:0])
+                return
+            if "displayName" in x and "height" in x: print("== PAG", x["displayName"], x.get("visibility", "visivel"), json.dumps(x.get("filterConfig", {}), ensure_ascii=False)[:400])
+            for v in x.values(): anda(v)
+        elif isinstance(x, list):
+            for v in x: anda(v)
+    anda(doc)
