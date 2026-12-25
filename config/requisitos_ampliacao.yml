@@ -957,3 +957,23 @@
     mudou para Goiânia desde março. O que ela deixa A DEFINIR aparece como falta, com o valor."
   falta: ''
   trava: testes/test_emendas_totais.py::test_o_quadro_nao_soma_goias_na_cidade_nem_autorizado_com_pago
+- id: 345
+  bloco: 'U: emendas parlamentares'
+  requisito: Cada emenda da lista mostra, sem abrir o detalhe, quem a enviou, a data de cada empenho e o objeto, com a fonte de cada
+    objeto quando a lei, o painel e o empenho escrevem diferente; onde a data falta, a linha diz por quê.
+  situacao: cumprido
+  evidencia: "conferencias/emendas_origem.py com as leituras de coletores/emendas_empenhos.py: documentos de despesa e apoiamento da
+    União, e empenhos e pagamentos dos dados abertos do Estado. Em 25/12/2026 as 132 federais de 2026 têm os três dados; nas
+    municipais faltam só as sem empenho; nas estaduais a data depende dos meses em que o Estado publica a tabela certa. A data do
+    pagamento nunca aparece como data do empenho."
+  falta: ''
+  trava: testes/test_emendas_origem.py::test_a_data_do_pagamento_nunca_vira_data_do_empenho
+- id: 346
+  bloco: 'U: emendas parlamentares'
+  requisito: As partes de Goiânia das emendas estaduais que a lista da lei deixa A DEFINIR entram na aba pelo empenho do Estado, e a aba
+    diz quanto do valor a definir já tem destino.
+  situacao: cumprido
+  evidencia: "conferencias/emendas_origem.py, estado: só com o número e o deputado, ou o CNPJ da entidade, iguais aos da lista. Em
+    25/12/2026, R$ 318,6 milhões dos 400,5 têm destino, 35,3 em Goiânia; o empenho de outra cidade só entra na conta do estado."
+  falta: ''
+  trava: testes/test_emendas_origem.py::test_so_a_parte_de_goiania_entra_na_aba_e_cada_uma_com_a_sua_entidade

@@ -1,7 +1,8 @@
 name: Onisciente — painel de emendas da Prefeitura e emendas da União para Goiás
 # Pedido do titular de 24/12/2026 ("Ler todo dia"). Todo dia às 21h30 de Goiânia, depois da atualização da noite do painel
 # e antes da rodada diária (23h), que refaz as telas com o que foi lido. Aos sábados lê também a União: a lei
-# orçamentária dos três anos e o arquivo único de emendas (onisciente/coletores/emendas_fontes.py).
+# orçamentária dos três anos e o arquivo único de emendas (onisciente/coletores/emendas_fontes.py), e os empenhos das emendas
+# federais e estaduais na origem, com a data e o objeto (onisciente/coletores/emendas_empenhos.py).
 # Só grava em dados/onisciente/emendas, sem tocar nos bancos. Leitura que falha deixa a anterior e o fluxo fica vermelho.
 on:
   schedule: [{cron: "30 0 * * *"}]
@@ -13,7 +14,7 @@ concurrency: {group: onisciente-emendas, cancel-in-progress: false}
 jobs:
   ler:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,6 +34,12 @@ jobs:
         run: |
           [ "$(date -u +%u)" = 7 ] || [ "$PEDIDA" = true ] || exit 0
           python -m onisciente.coletores.emendas_fontes --so uniao
+      - name: Empenhos na União e no Estado
+        if: ${{ !cancelled() }}
+        env: {PEDIDA: "${{ inputs.uniao }}"}
+        run: |
+          [ "$(date -u +%u)" = 7 ] || [ "$PEDIDA" = true ] || exit 0
+          python -m onisciente.coletores.emendas_empenhos
       - name: Gravar
         if: ${{ !cancelled() }}
         run: |

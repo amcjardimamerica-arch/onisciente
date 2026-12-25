@@ -69,6 +69,9 @@ ALERTAS: dict[str, tuple[str, str, str]] = {
                           "alcance sobre este dinheiro não está provado."),
     "autor_diverge": ("alta", "O empenho cita outro parlamentar",
                       "O número é o desta emenda, mas o histórico do empenho traz o nome de outro parlamentar."),
+    "cidade_diverge": ("media", "O empenho escreve outra cidade",
+                       "A lista da lei do Estado põe esta emenda em Goiânia, e o empenho do Estado escreve outro município. Pode ser "
+                       "entidade com sede num lugar e ação em outro."),
     "pago_fora_do_painel": ("media", "Pago no Portal, sem pagamento no painel",
                             "O Portal da Transparência traz pagamento e o painel das emendas mostra zero ou outro valor."),
     "painel_sem_pagamento": ("media", "Painel diz pago, sem valor pago",
@@ -230,6 +233,8 @@ class Emenda:
     favorecidos: list[dict] = field(default_factory=list)
     alertas: list[str] = field(default_factory=list)
     notas: list[str] = field(default_factory=list)
+    origem_empenhos: list[dict] = field(default_factory=list)   # o empenho do Estado ou da União (emendas_origem.py); não soma com o do Município
+    indicou: list[str] = field(default_factory=list)        # comissão: quem apoiou o pedido (União); bancada: quem o empenho do Município cita
     sancoes: list[dict] = field(default_factory=list)       # as sanções que coincidem com o dinheiro (sancoes_da_emenda)
 
     @property
@@ -790,7 +795,7 @@ def cnpjs_das_emendas(con) -> list[str]:
     except Exception:  # noqa: BLE001 - a lista das emendas nunca derruba o robô do cadastro
         return []
     for e in r["emendas"]:
-        docs = [e.cnpj, *(f["cnpj"] for f in e.favorecidos), *(r["empenhos"][n].documento for n, _v in e.empenhos)]
+        docs = [e.cnpj, *(f["cnpj"] for f in e.favorecidos), *(x["cnpj"] for x in e.origem_empenhos if x["fonte"] == "estado"), *(r["empenhos"][n].documento for n, _v in e.empenhos)]
         for d in docs:
             c = so_cnpj(d)
             if len(c) == 14 and cnpj_valido(c):
@@ -919,6 +924,10 @@ def sancoes_da_emenda(e: Emenda, emps: dict[str, Empenho], imp: dict[str, list[d
     for n, _v in e.empenhos:
         if emps[n].data and emps[n].liquido > 0:
             datas[so_cnpj(emps[n].documento)].add((emps[n].data[:10], emps[n].data[:10]))
+    for r in e.origem_empenhos:
+        d = r["data"] or r["primeiro"]
+        if r["fonte"] == "estado" and r["cnpj"] and d and (r["valor"] or r["pago"]):
+            datas[r["cnpj"]].add((d, d))
     # O dinheiro que saiu do Município é o da despesa; o que veio direto da União é o da União.
     out = []
     for c, ds in sorted(datas.items()):
@@ -1064,7 +1073,14 @@ def quem_recebeu(e: Emenda, emps: dict[str, Empenho]) -> dict[str, tuple[float, 
         if len(c) == 14:
             pago[c] += emps[n].pago * p
             empenhado[c] += emps[n].liquido * p
-    if e.esfera != "federal":
+    for r in e.origem_empenhos:
+        if r["fonte"] == "estado" and len(r["cnpj"]) == 14:
+            recebido[r["cnpj"]] += r["pago"]
+            if e.origem == "empenho_estadual":
+                destinado[r["cnpj"]] += r["valor"] if r["valor"] is not None else r["pago"]
+    if e.origem == "empenho_estadual":
+        pass
+    elif e.esfera != "federal":
         vivos = [c for c, v in empenhado.items() if v > 0.01]
         if len(vivos) > 1:
             destinado |= {c: empenhado[c] for c in vivos}
@@ -1081,8 +1097,10 @@ def quem_recebeu(e: Emenda, emps: dict[str, Empenho]) -> dict[str, tuple[float, 
 # Tudo junto
 # =============================================================================================
 
-def montar(con, *, painel: dict | None = None, loa: list | None = None, anexo: dict | None = None) -> dict:
+def montar(con, *, painel: dict | None = None, loa: list | None = None, anexo: dict | None = None, origem: dict | None = None) -> dict:
     """As emendas do ano com os empenhos ligados e o CNPJ de quem recebe (sem o cadastro nem os alertas)."""
+    from . import emendas_origem as O
+    origem = {k: O.ler(k) for k in ("estado", "uniao")} if origem is None else origem
     painel = painel_municipal() if painel is None else painel
     anexo = _captura("emendas_estaduais") if anexo is None else anexo
     if loa is None:
@@ -1092,13 +1110,15 @@ def montar(con, *, painel: dict | None = None, loa: list | None = None, anexo: d
     usados = ligar_municipais(mun, emps)
     antes = municipais_de_antes(emps, usados, mun)
     est = estaduais(anexo)
+    destino = O.estado(est, anexo, origem.get("estado") or {})
     fed = federais(con)
     sem_numero = federais_no_empenho(fed, emps, usados)
     estaduais_no_empenho(est, emps, usados)
+    O.uniao(fed, origem.get("uniao") or {}, emps)
     ems = [*mun.values(), *antes, *est.values(), *fed.values()]
     dar_cnpj(ems, emps, nomes_dos_credores(con))
     return {"emendas": ems, "empenhos": emps, "usados": usados, "federais_sem_numero": sem_numero,
-            "painel": painel, "anexo": anexo}
+            "painel": painel, "anexo": anexo, "origem": origem, "destino": destino}
 
 
 def conferir(con, **kw) -> dict:
@@ -1107,7 +1127,7 @@ def conferir(con, **kw) -> dict:
     ems, emps = r["emendas"], r["empenhos"]
     cnpjs = {e.cnpj for e in ems if e.cnpj}
     for e in ems:
-        cnpjs |= {f["cnpj"] for f in e.favorecidos if f["cnpj"]}
+        cnpjs |= {f["cnpj"] for f in e.favorecidos if f["cnpj"]} | {r["cnpj"] for r in e.origem_empenhos if r["fonte"] == "estado" and len(r["cnpj"]) == 14}
         cnpjs |= {c for n, _v in e.empenhos if len(c := so_cnpj(emps[n].documento)) == 14}
     r["cadastros"] = cadastros(con, cnpjs)
     r["impedimentos"] = impedidos(con, cnpjs)

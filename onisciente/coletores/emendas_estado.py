@@ -98,6 +98,15 @@ def retrato(ls: list[dict]) -> dict:
     return {k: {"linhas": n, "valor": v} for k, (n, v) in s.items()}
 
 
+def numeros(ls: list[dict]) -> list[dict]:
+    """Cada emenda da lista inteira, com o deputado, a cidade e o valor: a chave para ligar o empenho do Estado à lei."""
+    out: dict[str, dict] = {}
+    for x in ls:
+        d = out.setdefault(x["numero"], {"numero": x["numero"], "autor": x["autor"], "cidade": x["localizacao"], "valor": 0.0})
+        d["valor"] = round(d["valor"] + float(x["valor"]), 2)
+    return [out[n] for n in sorted(out, key=float)]
+
+
 def _goiania(ls: list[dict]) -> dict[str, dict]:
     return {x["numero"]: x for x in ls if x["localizacao"] == "GOIANIA"}
 
@@ -152,6 +161,7 @@ def montar(listas: dict[int, tuple[list[dict], str]], dia: str, anterior: dict) 
         "mudancas_desde": VERSOES[ns[0]]["data"],
         "mudancas": mudancas(listas[ns[0]][0], nova),
         "linhas": corpo,
+        "numeros": numeros(nova),
         "portal_do_municipio": anterior["portal_do_municipio"],
         "execucao_estadual": anterior["execucao_estadual"],
     }

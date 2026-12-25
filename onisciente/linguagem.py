@@ -102,12 +102,13 @@ def metaforas(texto: str) -> list[str]:
 
 
 _FINALIDADE = re.compile(r'"(fi|ob|rd)":"(?:[^"\\]|\\.)*"')
+_NA_ORIGEM = re.compile(r'"oe":\[(?:\[(?:"(?:[^"\\]|\\.)*"|[^\]"])*\],?)*\]')      # os empenhos do Estado e da União, com o texto deles
 
 
 def sem_texto_da_fonte(html: str) -> str:
     """A página das emendas sem a finalidade, o objeto e a redestinação de cada uma, para as travas.
 
-    São o texto da lei e o do painel da Prefeitura, palavra por palavra: "recuperação de nascentes" ali é a nascente mesmo, e o texto da
+    São o texto da lei, o do painel da Prefeitura e o dos empenhos do Estado, palavra por palavra: "recuperação de nascentes" ali é a nascente mesmo, e o texto da
     fonte não se troca. A trava segue valendo para tudo o que o sistema escreve.
     """
-    return _FINALIDADE.sub(r'"\1":""', html)
+    return _NA_ORIGEM.sub('"oe":[]', _FINALIDADE.sub(r'"\1":""', html))
