@@ -1,11 +1,16 @@
 name: Sonda do painel de emendas da Prefeitura
-on: {push: {branches: [claude/sonda-painel-emendas]}}
-permissions: {contents: read}
+on: {push: {branches: [claude/sonda-painel-emendas], paths-ignore: ["sonda/saida/**"]}}
+permissions: {contents: write}
 jobs:
   sondar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: sonda}
-      - run: python3 sonda/federal2.py
+        with: {sparse-checkout: "sonda\nonisciente"}
+      - run: pip install -q PyYAML && (which pdftotext || sudo apt-get install -y -q poppler-utils >/dev/null)
+      - run: python3 -m onisciente.coletores.emendas_fontes --pasta sonda/saida || true
+      - run: python3 sonda/estado.py || true
+      - run: |
+          git config user.name "vigilancia-bot"; git config user.email "bot@users.noreply.github.com"
+          git add --sparse sonda/saida; git commit -qm "saida da sonda"; git push -q
