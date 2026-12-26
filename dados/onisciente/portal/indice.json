@@ -267,7 +267,7 @@
      "com_data_de_outro_periodo": 99
     },
     "2026-10": {
-     "lido_em": "2026-12-24T15:50:30+00:00",
+     "lido_em": "2026-12-26T15:46:36+00:00",
      "sha256": "1f1308d540fcda5dec79f170cdc637e70c4b871fefad30fddd21f5110e81c68a",
      "bytes": 1868514,
      "linhas_na_fonte": 2807,
@@ -275,7 +275,7 @@
      "com_data_de_outro_periodo": 232
     },
     "2026-11": {
-     "lido_em": "2026-12-24T15:50:34+00:00",
+     "lido_em": "2026-12-26T15:46:42+00:00",
      "sha256": "bd1bba1eeb09e4929c4e51ddafeb52cfed731057fda49ceb1441ee64f2c76a18",
      "bytes": 2087646,
      "linhas_na_fonte": 3136,
@@ -283,11 +283,11 @@
      "com_data_de_outro_periodo": 216
     },
     "2026-12": {
-     "lido_em": "2026-12-24T15:50:38+00:00",
-     "sha256": "c3117cba49f091a6f1763866cc824edbab4da5479bf788c20f2de7029271ae14",
-     "bytes": 1750530,
-     "linhas_na_fonte": 2629,
-     "linhas": 2629,
+     "lido_em": "2026-12-26T15:46:47+00:00",
+     "sha256": "aa6e1451e2dce34fa12236592a83ca4568c8452edf52deb2ae0811fbba9d84af",
+     "bytes": 1751869,
+     "linhas_na_fonte": 2631,
+     "linhas": 2631,
      "com_data_de_outro_periodo": 82
     }
    },
@@ -312,8 +312,8 @@
      "sha256": "0ad80079ce61766285ad6e848b5c65a8fafbc7392a385a29e795ada85207c3ec"
     },
     "ordem_cronologica_2026.jsonl.gz": {
-     "linhas": 34870,
-     "sha256": "d117288366c7ecae7175418306f0f360ef4f8926434a591d3a6e0257f6f145ef"
+     "linhas": 34872,
+     "sha256": "52ffb1e14af2869b122b30aa7adb4a0abe6ce347e16f99121485bc3564a454b5"
     }
    }
   },
@@ -336,9 +336,9 @@
      "linhas": 453
     },
     "2026": {
-     "lido_em": "2026-12-24T15:50:44+00:00",
-     "sha256": "01cbeee404d77dbbfeb7d27ad1ff44e248f5cef4ce20d5076df6507a32cdbbd8",
-     "bytes": 196794,
+     "lido_em": "2026-12-26T15:46:52+00:00",
+     "sha256": "0f75b6c09bc20a70c394f3c6c55c0519030cd954282bc1392419ba7bcea5679f",
+     "bytes": 196776,
      "linhas_na_fonte": 521,
      "linhas": 521
     }
@@ -365,7 +365,7 @@
     },
     "transferencias_2026.jsonl.gz": {
      "linhas": 521,
-     "sha256": "e68e4f0268d1ed51a00cb727683efd916581c2bca6288af95be2089fb28e0b5c"
+     "sha256": "fb44bc5e6cd396e72520b18c602856b1bf813d49d749c102e66a4834a6924520"
     }
    }
   },
@@ -390,7 +390,7 @@
      "com_data_de_outro_periodo": 76
     },
     "2026": {
-     "lido_em": "2026-12-24T15:51:43+00:00",
+     "lido_em": "2026-12-26T15:47:53+00:00",
      "sha256": "8416ab91b93af5f44a0fe2ad536d4ed73c1d61c03b79de2e5a5c08d14845fccb",
      "bytes": 19178,
      "linhas_na_fonte": 35,
@@ -430,7 +430,7 @@
    "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_ContratoseConvenios.aspx",
    "recortes": {
     "tudo": {
-     "lido_em": "2026-12-24T15:51:49+00:00",
+     "lido_em": "2026-12-26T15:47:58+00:00",
      "sha256": "f79b596211c1e1845b55e9b7e5d4c6e60a46ba5f2263793bd43d194a51db5763",
      "bytes": 10830692,
      "linhas_na_fonte": 23385,
@@ -480,8 +480,8 @@
      "linhas": 333
     },
     "2026": {
-     "lido_em": "2026-12-24T15:51:57+00:00",
-     "sha256": "4252b92d677de1e144e37decdb859f38a946bcc3a617a3f20c5e7b57f8a02386",
+     "lido_em": "2026-12-26T15:48:06+00:00",
+     "sha256": "f9f5b650ead7de88ad25a3cc2ff70ff04fd84d567cf0c1ed50a5442b24880ec6",
      "bytes": 223688,
      "linhas_na_fonte": 391,
      "linhas": 391
@@ -503,7 +503,7 @@
     },
     "fiscais_2026.jsonl.gz": {
      "linhas": 391,
-     "sha256": "6bc5386d6b40b50b1d1cc54903b2a713e76f765a7af797ded63d238156bd0886"
+     "sha256": "69bab8acb8607d66b8a71dffc50728891890ce82bf4dcb142093cb8c18db8a89"
     }
    }
   },
@@ -528,7 +528,7 @@
      "com_data_de_outro_periodo": 54
     },
     "2026": {
-     "lido_em": "2026-12-24T15:52:04+00:00",
+     "lido_em": "2026-12-26T15:48:14+00:00",
      "sha256": "ef8b7f0995c5465654134f06ab965cdae620b6c530770c006fdbbaaf5b3140f0",
      "bytes": 315097,
      "linhas_na_fonte": 633,
@@ -591,7 +591,7 @@
      "linhas": 0
     },
     "2026": {
-     "lido_em": "2026-12-24T15:52:20+00:00",
+     "lido_em": "2026-12-26T15:48:26+00:00",
      "sha256": "c501485afce09d4c9bf5ffa796350e3bc7febcf498006358d2c6ac054a7aeadb",
      "bytes": 52,
      "linhas_na_fonte": 0,
@@ -625,7 +625,7 @@
    "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_ListaSancoes.aspx",
    "recortes": {
     "tudo": {
-     "lido_em": "2026-12-24T15:52:22+00:00",
+     "lido_em": "2026-12-26T15:48:29+00:00",
      "sha256": "513c2c129891248509faed9af9187746292ae95b09f3e62c2225a47bfafd0f17",
      "bytes": 1109,
      "linhas_na_fonte": 2,
@@ -668,7 +668,7 @@
      "linhas": 201
     },
     "2026": {
-     "lido_em": "2026-12-24T15:52:24+00:00",
+     "lido_em": "2026-12-26T15:48:31+00:00",
      "sha256": "881277837ab7f0c88ab70a9a87849b46a310552731b57865cfd3d8d9cc755cea",
      "bytes": 21262,
      "linhas_na_fonte": 52,
@@ -939,21 +939,21 @@
      "linhas": 188
     },
     "2026-10": {
-     "lido_em": "2026-12-24T15:52:27+00:00",
+     "lido_em": "2026-12-26T15:48:34+00:00",
      "sha256": "9137d774f1aa0e6e1c8d02c33ae439a4ec88f6903946462eec16e4b34237fd34",
      "bytes": 46238,
      "linhas_na_fonte": 188,
      "linhas": 188
     },
     "2026-11": {
-     "lido_em": "2026-12-24T15:52:50+00:00",
+     "lido_em": "2026-12-26T15:48:56+00:00",
      "sha256": "69de106df73c84da69bc4b4a597ed1881cff9a3fb6d36ab092cebed8dce0eedc",
      "bytes": 46212,
      "linhas_na_fonte": 188,
      "linhas": 188
     },
     "2026-12": {
-     "lido_em": "2026-12-24T15:53:12+00:00",
+     "lido_em": "2026-12-26T15:49:18+00:00",
      "sha256": "e7f29de573ff66e05f8551b3e4be5d10d2e5bd4f62ee941704368a07f06b438a",
      "bytes": 46105,
      "linhas_na_fonte": 188,
@@ -991,7 +991,7 @@
    "url": "https://www10.goiania.go.gov.br/TransWeb/Portal_DespesasEmergencial.aspx",
    "recortes": {
     "tudo": {
-     "lido_em": "2026-12-24T15:53:34+00:00",
+     "lido_em": "2026-12-26T15:49:40+00:00",
      "sha256": "d36e831a5dc3b63da827adaad1e3c129fb75348a5f56008606bb84bfc80a2360",
      "bytes": 110593,
      "linhas_na_fonte": 564,
@@ -1147,7 +1147,7 @@
    "avisos": [
     "Relatório de Serviços: a página não oferece 2024, 2025, 2026"
    ],
-   "lido_em": "2026-12-24T15:53:37+00:00",
+   "lido_em": "2026-12-26T15:49:42+00:00",
    "itens": [
     {
      "grupo": "Relatório Resumido da Execução Orçamentária",
@@ -2411,7 +2411,7 @@
    "avisos": [
     "PPA - Plano Plurianual: a página não oferece 2024, 2025"
    ],
-   "lido_em": "2026-12-24T15:53:41+00:00",
+   "lido_em": "2026-12-26T15:49:46+00:00",
    "itens": [
     {
      "grupo": "PPA - Plano Plurianual",
@@ -2715,7 +2715,7 @@
    "avisos": [
     "Balanço Geral: a página não oferece 2026"
    ],
-   "lido_em": "2026-12-24T15:53:44+00:00",
+   "lido_em": "2026-12-26T15:49:49+00:00",
    "itens": [
     {
      "grupo": "Balanço Geral",
@@ -2977,7 +2977,7 @@
    "avisos": [
     "Comurg: a página não oferece 2024, 2025, 2026"
    ],
-   "lido_em": "2026-12-24T15:53:45+00:00",
+   "lido_em": "2026-12-26T15:49:50+00:00",
    "itens": [
     {
      "grupo": "Secretaria Municipal de Finanças",
@@ -3354,5 +3354,5 @@
    ]
   }
  },
- "atualizado_em": "2026-12-24T15:53:46+00:00"
+ "atualizado_em": "2026-12-26T15:49:53+00:00"
 }
