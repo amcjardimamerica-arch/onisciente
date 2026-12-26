@@ -346,9 +346,11 @@ def execucao(con: sqlite3.Connection) -> dict:
         if estacao == "empenho":
             e["valor"] += valor
             e["data"] = min(filter(None, [e["data"], ev.get("data") or ""]), default="")
+        # O endereço e o dia da leitura só vão ao evento quando não são os do próprio empenho: repetidos nos mais de
+        # 300 mil eventos, eles levaram o arquivo acima de 95 MB em 26/12/2026.
+        proprio = {k: v for k, v in (("url", ev.get("url") or ""), ("lido_em", ev.get("coletado_em") or "")) if v != e[k]}
         e["eventos"].append({"estacao": estacao, "data": ev.get("data") or "", "valor": valor,
-                             "documento": texto(ev.get("ordem") or ev.get("tipo"), 60), "url": ev.get("url") or "",
-                             "lido_em": ev.get("coletado_em") or "", "sha256": ev.get("sha256") or ""})
+                             "documento": texto(ev.get("ordem") or ev.get("tipo"), 60), **proprio, "sha256": ev.get("sha256") or ""})
     for e in por_empenho.values():
         if len(e["credor_cnpj"]) == 14:
             e["contrato"] = contrato_do_empenho(e["credor_cnpj"], e["data"], contratos, e["orgao_cnpj"])

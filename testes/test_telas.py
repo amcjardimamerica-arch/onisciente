@@ -723,6 +723,9 @@ def test_entrada_da_execucao_vazia_sai_como_coleta_nao_feita(entradas_reais, ban
     con.commit()
     y = ent.execucao(con)
     con.close()
+    # O endereço do evento só aparece quando não é o do empenho; o dia da leitura, igual, não se repete.
+    empenho, liquidacao = next(e for e in y["empenhos"] if e["numero"] == "2026NE1")["eventos"]
+    assert "url" not in empenho and liquidacao["url"] == "https://exemplo.gov.br/l" and "lido_em" not in liquidacao
     assert y["situacao"] == "dado"
     por = {e["numero"]: e for e in y["empenhos"]}
     assert [ev["estacao"] for ev in por["2026NE1"]["eventos"]] == ["empenho", "liquidacao"]
