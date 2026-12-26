@@ -76,12 +76,12 @@
   {
    "motor": "execucao_goiania",
    "nome": "Execução item a item no portal de Goiânia (TransWeb)",
-   "chamadas": 1869,
-   "ok": 1869,
+   "chamadas": 1865,
+   "ok": 1865,
    "falhas": 0,
-   "tentativas": 1869,
+   "tentativas": 1865,
    "http_429": 0,
-   "segundos": 751.1,
+   "segundos": 747.0,
    "erros": {}
   },
   {
