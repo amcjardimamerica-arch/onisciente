@@ -1,10 +1,10 @@
 {
   "fontes": {
     "agenda-diaria": {
-      "ultima_tentativa": "2026-12-25T10:07:00+00:00",
+      "ultima_tentativa": "2026-12-26T09:43:21+00:00",
       "url": "agenda:diaria",
       "ciclo_dias": 1,
-      "ultimo_sucesso": "2026-12-25T10:07:00+00:00",
+      "ultimo_sucesso": "2026-12-26T09:43:21+00:00",
       "sha256": null
     },
     "agenda-parecer": {
@@ -85,8 +85,8 @@
       },
       {
         "dia": "2026-12-26",
-        "pendentes": 12480,
-        "feitos": 15398
+        "pendentes": 10979,
+        "feitos": 16898
       }
     ],
     "cadastro_cnpj": [

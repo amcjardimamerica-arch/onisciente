@@ -1,6 +1,6 @@
 # Diagnóstico da coleta histórica (2024-01 a 2026-12)
 
-Rodada de 2026-12-25T08:56:01+00:00. Banco: `dados/onisciente/historico.db`.
+Rodada de 2026-12-26T08:42:01+00:00. Banco: `dados/onisciente/historico.db`.
 
 Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (ela respondeu e o dado não estava lá). As duas nunca se misturam.
 
@@ -11,7 +11,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Cadastro das empresas na Receita Federal (CNPJ e QSA) | 38 | 38 | 0 | 0 | 0 |
 | Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 3.3 |
 | Cota-parte do Estado (Secretaria da Economia de Goiás) | 7 | 7 | 0 | 0 | 56.2 |
-| Execução item a item no portal de Goiânia (TransWeb) | 1869 | 1869 | 0 | 0 | 753.8 |
+| Execução item a item no portal de Goiânia (TransWeb) | 1869 | 1869 | 0 | 0 | 768.4 |
 | Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 130.6 |
 | FNDE (liberações da educação) | 1231 | 1231 | 0 | 0 | 937.1 |
 | Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 100.0 |
@@ -21,15 +21,15 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | indicadores | 11 | 9 | 2 | 0 | 177.9 |
 | ipca | 2 | 2 | 0 | 0 | 6.6 |
 | Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.5 |
-| Contratações (PNCP) | 3573 | 3573 | 0 | 0 | 64602.4 |
+| Contratações (PNCP) | 3680 | 3679 | 1 | 0 | 65235.6 |
 | Documentos dos contratos no PNCP (quem assina pela contratada) | 4094 | 4094 | 0 | 0 | 6581.1 |
 | Documentos das contratações no PNCP (edital, termo de referência, estudo técnico) | 6951 | 6951 | 0 | 0 | 7373.1 |
-| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 19847 | 19783 | 64 | 0 | 100923.2 |
-| Diário Oficial pelo Querido Diário | 190 | 4 | 186 | 0 | 760.4 |
-| Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 2.8 |
+| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 19916 | 19852 | 64 | 0 | 101678.1 |
+| Diário Oficial pelo Querido Diário | 190 | 2 | 188 | 0 | 1275.8 |
+| Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 3.2 |
 | SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 23.4 |
 | SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 0.9 |
-| Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 25.2 |
+| Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 26.1 |
 | Leis de Goiânia baixadas do SILEG | 48 | 47 | 1 | 0 | 94.3 |
 | Procura das leis não localizadas no SILEG | 15 | 15 | 0 | 0 | 20.3 |
 | Demonstrativo da educação (SIOPE) | 17 | 17 | 0 | 0 | 34.2 |
@@ -51,9 +51,10 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 ## Onde o sistema falha
 
 1. **Repasses federais (FNAS): 1 de 4 chamadas falharam.** Erro mais comum: planilha do ano não publicada na página do FNAS (1 vezes). *Proposta:* Ver a tabela coletas do banco para os endereços exatos.
-2. **O Querido Diário não respondeu em 34 de 36 meses.** Meses: 2024-01 a 2026-10. Erro: HTTP 503. *Proposta:* Conferir o endereço da API e manter a outra via como reserva.
-3. **5 de 25 endereços configurados não abriram.** Painel de preenchimento de prestação de contas (HTTP 404); Tribunal de Contas dos Municípios do Estado de Goiás (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); TCM-GO — Diário Oficial de Contas (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); CNAS — Resoluções (Participa + Brasil) (TimeoutError: The read operation timed out); MDS — Índice de Gestão Descentralizada (HTTP 404) *Proposta:* Marcar cada um como morto em config/portais.yml com o substituto, ou corrigir o endereço.
-4. **O coletor antigo do PNCP consulta o Brasil inteiro.** cadeoqueijo/coleta_pncp.py tira os CNPJs do Município de dados/destinatarios_2026.json, que não tem nenhum; sem CNPJ, pede todos os contratos do país e filtra por “GOIANIA” só nas 20 primeiras páginas. Por isso recebeu 429 e achou zero contratos. *Proposta:* Usar os órgãos descobertos pela coleta histórica (código IBGE) e consultar por CNPJ, mês a mês.
+2. **Contratações (PNCP): 1 de 3680 chamadas falharam.** Erro mais comum: RemoteDisconnected: Remote end closed connection without response (1 vezes). *Proposta:* Ver a tabela coletas do banco para os endereços exatos.
+3. **O Querido Diário não respondeu em 34 de 36 meses.** Meses: 2024-01 a 2026-10. Erro: HTTP 503. *Proposta:* Conferir o endereço da API e manter a outra via como reserva.
+4. **5 de 25 endereços configurados não abriram.** Painel de preenchimento de prestação de contas (HTTP 404); Tribunal de Contas dos Municípios do Estado de Goiás (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); TCM-GO — Diário Oficial de Contas (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); CNAS — Resoluções (Participa + Brasil) (TimeoutError: The read operation timed out); MDS — Índice de Gestão Descentralizada (HTTP 404) *Proposta:* Marcar cada um como morto em config/portais.yml com o substituto, ou corrigir o endereço.
+5. **O coletor antigo do PNCP consulta o Brasil inteiro.** cadeoqueijo/coleta_pncp.py tira os CNPJs do Município de dados/destinatarios_2026.json, que não tem nenhum; sem CNPJ, pede todos os contratos do país e filtra por “GOIANIA” só nas 20 primeiras páginas. Por isso recebeu 429 e achou zero contratos. *Proposta:* Usar os órgãos descobertos pela coleta histórica (código IBGE) e consultar por CNPJ, mês a mês.
 
 ## Onde a fonte respondeu sem o dado
 
