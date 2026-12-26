@@ -114,3 +114,41 @@ def test_a_aba_das_entidades_nao_mostra_contador_de_indicios():
     """A tela não tem fichas de indício: o zero ao lado do nome parecia dizer que ninguém recebeu."""
     js = (RAIZ / "onisciente/telas/estatico/app.js").read_text(encoding="utf-8")
     assert "'entidades'" in js.split("var SEM_CONTA = [", 1)[1].split("]", 1)[0]
+
+
+# --- o contato do espelho da emenda, no SEI da Prefeitura (pedido do titular de 26/12/2026) ---------------------------
+
+def test_o_contato_do_espelho_traz_de_onde_saiu():
+    d = json.loads(N.ESPELHO.read_text(encoding="utf-8"))
+    ls = d["linhas"]
+    assert len({x["cnpj"] for x in ls}) == len(ls) == d["entidades_com_contato"] > 250
+    assert d["processos_com_espelho"] <= d["processos_abertos"]
+    for x in ls:
+        assert re.fullmatch(r"\d{14}", x["cnpj"]) and re.fullmatch(r"\d\d\.\d+\.\d{9}-\d", x["processo"]) and re.fullmatch(r"\d{7,9}", x["documento"])
+        assert re.fullmatch(r"202[5-7]-\d\d-\d\d", x["data"])
+        assert x["telefones"] or x["emails"]
+        assert all(re.fullmatch(r"[1-9]\d(?:9?\d{8})", t) for t in x["telefones"])
+        assert all(re.fullmatch(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", e) and e == e.lower() for e in x["emails"])
+
+
+def test_o_espelho_nao_publica_dado_particular():
+    t = N.ESPELHO.read_text(encoding="utf-8")
+    assert not re.search(r"\b\d{3}\.\d{3}\.\d{3}-\d\d\b", t)                    # CPF
+    assert not re.search(r"\bOAB\b|ag[eê]ncia|conta corrente", t, re.I)          # advogado e banco
+
+
+def test_a_divergencia_com_a_receita():
+    assert N.difere_da_receita(["62999782925"], [], "(62) 9978-2925", "") == []          # o nono dígito que falta na Receita
+    assert N.difere_da_receita(["62999782925"], ["a@x.org"], "62 32911032", "b@x.org") == ["telefone", "e-mail"]
+    assert N.difere_da_receita(["62999782925"], ["a@x.org"], "", "") == []               # a Receita não traz: não é divergência
+
+
+def test_a_ficha_mostra_o_espelho(tela):
+    com = [x for x in tela["entidades"] if x.get("es")]
+    assert len(com) > 250 and all(x["es"]["p"] and x["es"]["d"] and x["es"]["dt"] for x in com)
+    assert not any(x.get("ind") for x in com)
+    t = tela["terceiro_setor"]
+    assert t["espelho"] > 200 and t["telefone"] >= sum(1 for x in com if x["t"] in ("osc", "esc", "sin") and x.get("no") and x["es"].get("te"))
+    arq = json.loads((APP / "emendas.json").read_text(encoding="utf-8"))["entidades"]
+    for x in com[:40]:
+        assert arq[x["c"]]["contato_no_espelho"]["processo_sei"] == x["es"]["p"]

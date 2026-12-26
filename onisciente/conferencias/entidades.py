@@ -2,11 +2,16 @@
 
 Pedido do titular de 25/12/2026. O espelho da Receita que o robô consulta um CNPJ por vez não traz o e-mail; a base mensal
 traz. A leitura dela é de ``coletores.emendas_contatos``. O Mapa das OSCs traz a área de atuação e as certificações.
+
+Pedido do titular de 26/12/2026: o contato que a própria entidade declarou no espelho da emenda, no processo do SEI da
+Prefeitura. A pesquisa pública do SEI pede o código da imagem, então a leitura é feita com ele no navegador e o resultado
+fica em ``contatos_espelho.json``: só o contato da entidade, com o processo, o documento e a data de onde saiu.
 """
 
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -14,6 +19,9 @@ from .. import RAIZ
 
 CONTATOS = RAIZ / "dados" / "onisciente" / "emendas" / "contatos_receita.json"
 MAPA = RAIZ / "dados" / "onisciente" / "emendas" / "mapa_oscs.json"
+ESPELHO = RAIZ / "dados" / "onisciente" / "emendas" / "contatos_espelho.json"
+PAGINA_DO_SEI = ("https://sei.goiania.go.gov.br/sei/modulos/pesquisa/md_pesq_processo_pesquisar.php"
+                 "?acao_externa=protocolo_pesquisar&acao_origem_externa=protocolo_pesquisar&id_orgao_acesso_externo=0")
 PAGINA_DO_MAPA = "https://mapaosc.ipea.gov.br/base-dados"
 
 
@@ -35,6 +43,33 @@ def contatos() -> dict[str, dict]:
 def contato_lido_em() -> str:
     b = str(_ler(CONTATOS).get("data_base") or "")
     return f"{b[5:7]}/{b[:4]}" if b else ""
+
+
+def espelhos() -> dict[str, dict]:
+    """CNPJ -> o contato que a entidade declarou no espelho mais novo da emenda dela, no SEI da Prefeitura."""
+    return {x["cnpj"]: x for x in _ler(ESPELHO).get("linhas") or []}
+
+
+def consulta_ao_sei() -> dict:
+    """Quantos processos foram abertos, quantos têm espelho e o que ficou de fora, com a data da leitura."""
+    d = _ler(ESPELHO)
+    return {k: v for k, v in d.items() if k != "linhas"}
+
+
+def _digitos(t) -> str:
+    return re.sub(r"\D", "", str(t or ""))
+
+
+def difere_da_receita(telefones: list[str], email: list[str], da_receita: str, email_da_receita: str) -> list[str]:
+    """O que o espelho traz e a Receita traz diferente. Telefone igual é o que termina nos mesmos oito números: a base
+    da Receita guarda parte dos celulares sem o nono dígito. Se um dos dois lados está vazio, não há divergência."""
+    out = []
+    r = {_digitos(t)[-8:] for t in str(da_receita or "").split("/") if _digitos(t)}
+    if telefones and r and not r & {_digitos(t)[-8:] for t in telefones}:
+        out.append("telefone")
+    if email and email_da_receita and email_da_receita.strip().lower() not in {e.lower() for e in email}:
+        out.append("e-mail")
+    return out
 
 
 def _dia(iso: str) -> str:

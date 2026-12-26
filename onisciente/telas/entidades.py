@@ -92,7 +92,7 @@ def dados(ctx, em: dict) -> dict:
     return {"ano": ano, "chaves": em["chaves"] | {"mapa_oscs": f}, "tipos": TIPOS,
             "alertas": avisos, "entidades": out, "resumo": por_tipo, "terceiro_setor": _resumo([d for d in com_ano if d["t"] in ("osc", "esc", "sin")]),
             "sem_cnpj": {"n": len(sem), "nomes": sorted({e["en"] for e in sem if e.get("en")})},
-            "contato_lido": N.contato_lido_em(), "mapa_lido": N.mapa_lido_em()}
+            "espelho": N.consulta_ao_sei(), "contato_lido": N.contato_lido_em(), "mapa_lido": N.mapa_lido_em()}
 
 
 def _cnaes(con) -> dict[str, str]:
@@ -116,7 +116,8 @@ def para_o_arquivo(d: dict) -> dict[str, dict]:
 def _resumo(ds: list[dict]) -> dict:
     return {"n": len(ds), "emendas": sum(d["no"] for d in ds), "valor": round(sum(d.get("v", 0) for d in ds), 2),
             "pago": round(sum(d.get("pg", 0) for d in ds), 2), "presidente": sum(_presidente(d) for d in ds),
-            "telefone": sum(bool(d.get("te")) for d in ds), "email": sum(bool(d.get("em")) for d in ds),
+            "telefone": sum(bool(d.get("te") or d.get("es", {}).get("te")) for d in ds),
+            "email": sum(bool(d.get("em") or d.get("es", {}).get("em")) for d in ds), "espelho": sum(bool(d.get("es")) for d in ds),
             "endereco": sum(bool(d.get("en")) for d in ds),
             "irregular": sum(d.get("s", "ATIVA") != "ATIVA" for d in ds),
             "cidades": len(Counter(d.get("mu") for d in ds if d.get("mu")))}

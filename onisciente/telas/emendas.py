@@ -16,6 +16,7 @@ from ..conferencias import emendas as M
 from ..conferencias import emendas_origem as O
 from ..conferencias import emendas_sislog as S
 from ..conferencias import emendas_totais as TT
+from ..conferencias import entidades as N
 from .base import limpa
 
 _INDIVIDUAL = re.compile(r"empres[aá]rio \(?individual|microempreendedor|pessoa f[ií]sica", re.I)
@@ -30,6 +31,10 @@ def _fontes(o, r: dict) -> dict[str, str]:
     port = a.get("portal_do_municipio") or {}
     eo, uo = (r.get("origem") or {}).get("estado") or {}, (r.get("origem") or {}).get("uniao") or {}
     return {
+        "espelho": o.externo("emd:espelho", "Espelhos das emendas no SEI da Prefeitura de Goiânia (pesquisa pública)", N.PAGINA_DO_SEI,
+                             quando=N.consulta_ao_sei().get("lida_em", ""),
+                             nota="Pesquise pelo número do processo. O contato é o que a entidade declarou no espelho; a leitura foi feita no navegador, "
+                                  "porque a pesquisa pede o código da imagem, e não se repete todo dia."),
         "painel_municipal": o.externo("emd:painel", p.get("fonte") or "Painel das emendas da Prefeitura",
                                       p.get("pagina", ""), quando=p.get("lida_em", ""),
                                       nota=f"Painel atualizado em {_dia(p.get('atualizado_em'))}. Lido "
@@ -75,7 +80,7 @@ def _entidade(c: str, cad: dict | None, imp: list[dict], nome: str) -> dict:
         d["im"] = [[i["cadastro"], i["inicio"], i["fim"], limpa(i["orgao"]), limpa(i["tipo"]), 1 if i["mesmo"] else 0,
                     1 if M.restringe(i) else 0, limpa(i.get("abrangencia")), limpa(i.get("fundamento"))] for i in imp]
     if not cad:
-        return d
+        return d | ({"es": es} if (es := do_espelho(c, d)) else {})
     d |= {"r": limpa(cad.get("razao")), "f": limpa(cad.get("nome_fantasia")), "s": cad.get("situacao") or "",
           "ds": cad.get("data_situacao") or "", "ab": cad.get("data_abertura") or "", "na": limpa(cad.get("natureza")),
           "cn": str(cad.get("cnae_principal") or ""), "mu": limpa(cad.get("municipio")), "uf": cad.get("uf") or "",
@@ -88,7 +93,20 @@ def _entidade(c: str, cad: dict | None, imp: list[dict], nome: str) -> dict:
         d["em"] = ""
     else:
         d["en"], d["te"] = limpa(cad.get("endereco")), telefones(cad.get("telefone"))
+    if not d.get("ind") and (es := do_espelho(c, d)):
+        d["es"] = es
     return {k: v for k, v in d.items() if v not in ("", None, [])}
+
+
+def do_espelho(c: str, d: dict) -> dict:
+    """O contato declarado no espelho da emenda (SEI da Prefeitura), com o processo e o documento de onde saiu."""
+    x = N.espelhos().get(c)
+    if not x:
+        return {}
+    es = {"te": x["telefones"], "em": x["emails"], "en": limpa(x.get("endereco")), "rs": limpa(x.get("representante")), "p": x["processo"],
+          "d": x["documento"], "dt": x["data"], "im": 1 if x.get("lido_por_imagem") else 0,
+          "df": N.difere_da_receita(x["telefones"], x["emails"], d.get("te", ""), d.get("em", ""))}
+    return {k: v for k, v in es.items() if v not in ("", None, [], 0)}
 
 
 def telefones(texto) -> str:
@@ -330,8 +348,13 @@ CAMPOS = {
     "por_municipio": "cada município de Goiás com as emendas estaduais e federais do ano; não se soma às municipais, que são só de Goiânia",
     "alertas": "os códigos estão em alertas, com o texto de cada um",
     "entidades": "por CNPJ, o cadastro, o contato e os dirigentes da Receita; destinado e pago_ou_recebido são a parte dela nas emendas do exercício, "
-                 "duas etapas do mesmo dinheiro, que não se somam; emendas traz os id das emendas dela",
+                 "duas etapas do mesmo dinheiro, que não se somam; emendas traz os id das emendas dela; contato_no_espelho é o que a "
+                 "entidade declarou no espelho da emenda municipal, com o processo, o documento e a data no SEI da Prefeitura",
 }
+
+
+_ESPELHO = {"te": "telefones", "em": "emails", "en": "endereco", "rs": "representante", "p": "processo_sei", "d": "documento_sei", "dt": "data",
+            "df": "diferente_da_receita"}
 
 
 def exportar(d: dict, gerado_em: str, por_entidade: dict[str, dict] | None = None) -> dict:
@@ -365,6 +388,7 @@ def exportar(d: dict, gerado_em: str, por_entidade: dict[str, dict] | None = Non
         emendas.append(x)
     entidades = {c: {n: e[k] for k, n in cad.items() if k in e} | {"responsaveis": [{"nome": q[0], "cargo": q[1], "desde": q[2]}
                                                                                      for q in e.get("q", [])]}
+                 | ({"contato_no_espelho": {n: e["es"][k] for k, n in _ESPELHO.items() if k in e["es"]}} if e.get("es") else {})
                  for c, e in d["entidades"].items()}
     for c, x in (por_entidade or {}).items():
         entidades.setdefault(c, {"responsaveis": []}).update({k: v for k, v in x.items() if v not in ("", [])})
