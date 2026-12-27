@@ -15,8 +15,8 @@
    "ultimo_sucesso": "2026-12-11T07:58:12+00:00"
   },
   "diaria": {
-   "ultima_tentativa": "2026-12-26T09:43:21+00:00",
-   "inicio": "2026-12-26T08:29:31+00:00",
+   "ultima_tentativa": "2026-12-27T09:36:26+00:00",
+   "inicio": "2026-12-27T08:36:17+00:00",
    "ok": true,
    "erro": null,
    "resumo": {
@@ -25,12 +25,12 @@
     "recorte": 0,
     "progresso": {
      "ordens_de_pagamento": {
-      "pendentes": 10979,
-      "feitos": 16898
+      "pendentes": 3479,
+      "feitos": 24398
      },
      "cadastro_cnpj": {
       "pendentes": 0,
-      "feitos": 2105
+      "feitos": 2104
      }
     },
     "grupos": [
@@ -41,7 +41,7 @@
       ],
       "modo": "janela",
       "janela": "2026-11 a 2026-12",
-      "rastreio": "f38aa9fe96d89c344bb5aaa46615887e3ddb90733bf843544233b113982e0256",
+      "rastreio": "632cb98d2e22fb46eabe74064dec5eb3285eb88c36fa2cb170be40836661b3ee",
       "quebrados": {}
      },
      {
@@ -66,7 +66,7 @@
       ],
       "modo": "janela",
       "janela": "2026-12 a 2026-12",
-      "rastreio": "35b8abf2efeb08a00c7ff4eac68ab9278585d07e491ecdf4e5fd0f772f86956f",
+      "rastreio": "8c8e1a7cdc4c1730f85d54b74ecb36cfbac7a4c035409263280571b1bace2fb4",
       "quebrados": {}
      },
      {
@@ -75,12 +75,12 @@
       ],
       "modo": "janela",
       "janela": "2026-01 a 2026-12",
-      "rastreio": "a074960f880093cca89b02d0465a0d74d23360a3dcd5f946f09b6dbd8ba15616",
+      "rastreio": "757ebaaf29d4f935666cf31c8161e65d63daef55319ad56d1347918b4a17b8db",
       "quebrados": {}
      }
     ]
    },
-   "ultimo_sucesso": "2026-12-26T09:43:21+00:00"
+   "ultimo_sucesso": "2026-12-27T09:36:26+00:00"
   },
   "parecer": {
    "ultima_tentativa": "2026-12-20T18:58:24+00:00",
