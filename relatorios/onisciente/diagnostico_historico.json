@@ -43,13 +43,15 @@
   {
    "motor": "cnpj",
    "nome": "Cadastro das empresas na Receita Federal (CNPJ e QSA)",
-   "chamadas": 38,
-   "ok": 38,
-   "falhas": 0,
-   "tentativas": 38,
+   "chamadas": 39,
+   "ok": 37,
+   "falhas": 2,
+   "tentativas": 39,
    "http_429": 0,
    "segundos": 0,
-   "erros": {}
+   "erros": {
+    "URLError: timed out": 2
+   }
   },
   {
    "motor": "ctresb",
@@ -81,7 +83,7 @@
    "falhas": 0,
    "tentativas": 1865,
    "http_429": 0,
-   "segundos": 747.0,
+   "segundos": 700.2,
    "erros": {}
   },
   {
