@@ -1429,6 +1429,17 @@
     return p.join('<br>') + ((es.df || []).length ? '<br>' + selo('cinza', es.df.join(' e ') + ' diferente' + (es.df.length > 1 ? 's' : '') + ' da Receita') : '') +
       '<br><span class="nota">Declarado pela entidade no espelho da emenda: processo <span class="mono">' + esc(es.p) + '</span>, documento <span class="mono">' + esc(es.d) + '</span>, de ' + dt(es.dt) + (es.im ? ', lido da imagem do documento' : '') + '. ' + origem(fonte, 'SEI da Prefeitura') + '</span>';
   }
+  // O contato e o presidente que outra página pública traz, com a página de onde saíram (26/12/2026).
+  function pagina(u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + '</a>'; }
+  function emOutra(of) {
+    if (!of || !(of.te || of.em)) return '';
+    var p = (of.te || []).map(function (t) { return '<a href="tel:+55' + esc(t) + '">' + esc(fone(t)) + '</a>'; }).concat((of.em || []).map(function (t) { return '<a href="mailto:' + esc(t) + '">' + esc(t) + '</a>'; }));
+    return p.join('<br>') + (of.cf ? '<br>' + selo('cinza', 'a conferir') : '') + '<br><span class="nota">' + (of.nt ? esc(of.nt) + ' ' : '') + 'Publicado em ' + pagina(of.u, of.fo) + ', lido em ' + dt(of.dt) + '.</span>';
+  }
+  function presidenteEmOutra(of) {
+    var p = of && of.pr; if (!p) return '';
+    return '<b>' + esc(p[0]) + '</b>, ' + esc(p[1]) + (p[2] ? ', ' + (/^\d{4}-/.test(p[2]) ? 'desde ' + dt(p[2]) : /^\d/.test(p[2]) ? 'desde ' + esc(p[2]) : esc(p[2])) : '') + '<br><span class="nota">Publicado em ' + pagina(p[4], p[3]) + '.</span>';
+  }
   // Cada emenda do ano, de quem indicou até quem recebeu: a emenda, o empenho, a liquidação, o pagamento, a entidade
   // com o cadastro e o contato dela, os impedimentos e o que falta publicar. O detalhe só é desenhado quando abre.
   T.emendas = function () {
@@ -1626,6 +1637,7 @@
         l('Endereço da entidade', x.en ? esc(x.en) : nd('a Receita não traz'));
       }
       l('Contato no espelho da emenda', noEspelho(x.es, K.espelho));
+      l('Contato em outra fonte pública', emOutra(x.of)); l('Presidente em outra fonte pública', presidenteEmOutra(x.of));
       l('Responsáveis', (x.q || []).length ? '<ul class="em-q">' + x.q.map(function (q) { return '<li><b>' + esc(q[0]) + '</b>' + (q[1] ? ', ' + esc(q[1]) : '') + (q[2] ? ', desde ' + dt(q[2]) : '') + (q[3] ? ' <span class="nota mono">' + esc(q[3]) + '</span>' : '') + '</li>'; }).join('') + '</ul>' : x.r ? nd('sem quadro de dirigentes na Receita') : '');
       var im = (x.im || []);
       l('Cadastros de impedidos', im.length ? '<ul class="em-q">' + im.map(function (i) {
@@ -1808,13 +1820,14 @@
     var PAPEL = { i: 'indicada na emenda', u: 'recebeu da União', m: 'recebeu pelo Município', o: 'recebeu pelo Estado', c: 'empenho da União em nome dela' };
     function nd(t) { return '<span class="nd">' + esc(t) + '</span>'; }
     function nome(x) { return x.r || x.n || doc(x.c); }
-    // O contato mais novo: o que a entidade declarou no espelho; sem ele, o da Receita.
-    function telsDe(x) { return x.es && x.es.te ? x.es.te : fones(x); }
-    function mailsDe(x) { return x.es && x.es.em ? x.es.em : x.em ? [x.em] : []; }
+    // O contato mais novo: o que a entidade declarou no espelho; sem ele, o da Receita; sem os dois, o de outra fonte pública.
+    function telsDe(x) { var f = fones(x); return x.es && x.es.te ? x.es.te : f.length ? f : (x.of && x.of.te) || []; }
+    function mailsDe(x) { return x.es && x.es.em ? x.es.em : x.em ? [x.em] : (x.of && x.of.em) || []; }
     function fones(x) { return (x.te || '').split('/').map(function (t) { return t.trim(); }).filter(Boolean); }
     // Quem responde pela entidade: o presidente; sem esse cargo na Receita, o diretor ou administrador.
     function chefes(x) {
       var q = x.q || [], p = q.filter(function (y) { return /presidente/i.test(y[1] || ''); });
+      if (!q.length && x.of && x.of.pr) return [x.of.pr];
       return p.length ? p : q;
     }
     function esfs(x) { var o = {}; x.l.forEach(function (y) { if (y[2] === D.ano) o[y[1]] = 1; }); return Object.keys(o); }
@@ -1826,7 +1839,7 @@
     function restrita(x) { return (x.im || []).some(function (i) { return i[6] && (!i[2] || i[2] >= D.ano + '-01-01'); }); }
     EN.forEach(function (x, i) {
       x._i = i; x._e = esfs(x); x._m = x.mu ? x.mu + (x.uf && x.uf !== 'GO' ? ' (' + x.uf + ')' : '') : '';
-      x._b = chato([nome(x), x.f, x.n, x.c, doc(x.c), x.em, x.te, x.es ? (x.es.te || []).concat(x.es.em || [], x.es.rs || []).join(' ') : '', x.mu, (x.q || []).map(function (q) { return q[0]; }).join(' '), (x.ar || []).join(' '), x.l.map(function (y) { return [y[3], y[4], y[5], (y[11] || []).join(' ')].join(' '); }).join(' ')].join(' '));
+      x._b = chato([nome(x), x.f, x.n, x.c, doc(x.c), x.em, x.te, x.es ? (x.es.te || []).concat(x.es.em || [], x.es.rs || []).join(' ') : '', x.of ? (x.of.te || []).concat(x.of.em || [], (x.of.pr || []).slice(0, 1)).join(' ') : '', x.mu, (x.q || []).map(function (q) { return q[0]; }).join(' '), (x.ar || []).join(' '), x.l.map(function (y) { return [y[3], y[4], y[5], (y[11] || []).join(' ')].join(' '); }).join(' ')].join(' '));
     });
     var doAno = EN.filter(function (x) { return x.no; });
 
@@ -1850,7 +1863,7 @@
     function alfa(a, b) { return a.localeCompare(b); }
     var muns = conta(function (x) { return [x._m]; }), areas = conta(function (x) { return x.ar || []; }), auts = conta(function (x) { var o = {}; x.l.forEach(function (y) { if (y[4] && y[2] === D.ano) o[y[4]] = 1; }); return Object.keys(o); });
     function rot(o) { return function (x) { return x + ' (' + o[x] + ')'; }; }
-    var SIT = { pago: 'com pagamento', nao_pago: 'sem pagamento localizado', restrita: 'com sanção registrada', irregular: 'situação na Receita diferente de ativa', espelho: 'com contato lido no espelho da emenda', difere: 'contato do espelho diferente da Receita', sem_contato: 'sem telefone nem e-mail', sem_resp: 'sem dirigente na Receita', alerta: 'com alerta a conferir em alguma emenda' };
+    var SIT = { pago: 'com pagamento', nao_pago: 'sem pagamento localizado', restrita: 'com sanção registrada', irregular: 'situação na Receita diferente de ativa', espelho: 'com contato lido no espelho da emenda', difere: 'contato do espelho diferente da Receita', outra: 'com contato em outra fonte pública', sem_contato: 'sem telefone nem e-mail', sem_resp: 'sem dirigente publicado', alerta: 'com alerta a conferir em alguma emenda' };
     h += painel('lista', 'Cada entidade e as emendas dela', 'Toque na entidade para ver todas as emendas, o contato, os dirigentes e o cadastro.',
       '<div class="filtros em-filtros"><label for="en-busca" class="em-f em-larga"><span>Buscar</span><input type="search" id="en-busca" placeholder="Entidade, CNPJ, presidente, parlamentar, objeto ou cidade"></label>' +
       sel('en-tipo', 'Tipo', null, ['terceiro', 'todas'].concat(Object.keys(TP).filter(function (t) { return R[t] && R[t].n; })), function (t) { return t === 'terceiro' ? 'Associações e outras entidades' : t === 'todas' ? 'Todos os tipos' : TP[t]; }) +
@@ -1886,12 +1899,14 @@
       l('CNPJ', '<span class="mono">' + esc(doc(x.c)) + '</span> <button type="button" class="copiar" data-copiar="' + esc(x.c) + '" aria-label="Copiar o CNPJ">copiar</button>');
       l('Nome fantasia', esc(x.f || ''));
       l('Dirigentes', (x.q || []).length ? '<ul class="em-q">' + x.q.map(function (q) { return '<li><b>' + esc(q[0]) + '</b>' + (q[1] ? ', ' + esc(q[1]) : '') + (q[2] ? ', desde ' + dt(q[2]) : '') + '</li>'; }).join('') + '</ul>' : nd(x.t === 'pub' ? 'órgão público: a Receita não traz o dirigente' : 'a Receita não traz'));
+      l('Presidente em outra fonte pública', presidenteEmOutra(x.of));
       if (x.ind) l('Contato', nd('é empresário individual: o endereço e o telefone podem ser os da casa da pessoa e ficam fora desta tela'));
       else {
         l('Telefone', fones(x).map(function (t) { return '<a href="tel:+55' + esc(t.replace(/\D/g, '')) + '">' + esc(fone(t)) + '</a>'; }).join(' ou ') || nd('a Receita não traz'));
         l('E-mail', x.em ? '<a href="mailto:' + esc(x.em) + '">' + esc(x.em) + '</a>' : nd('a Receita não traz'));
         l('Endereço', x.en ? esc(x.en) : nd('a Receita não traz'));
         l('Contato no espelho da emenda', noEspelho(x.es, K.espelho));
+        l('Contato em outra fonte pública', emOutra(x.of));
       }
       l('Situação na Receita', x.s ? selo(x.s === 'ATIVA' ? 'verde' : 'critica', x.s.toLowerCase()) + (x.ds ? ' desde ' + dt(x.ds) : '') : nd('cadastro ainda não lido'));
       l('Aberta em', dt(x.ab)); l('Natureza jurídica', esc(x.na || '')); l('Atividade principal', x.cn ? esc(x.cd || '') + ' <span class="mono nota">' + esc(x.cn) + '</span>' : '');
@@ -1914,7 +1929,7 @@
     h += painel('fontes', 'De onde vem cada dado', '', '<ul class="em-als en-f">' + [
       ['Valor, objeto e parlamentar', 'Da aba Emendas: painel e lei da Prefeitura, sistema de emendas do Estado e Portal da Transparência da União.'],
       ['Presidente, contato e cadastro', 'Do CNPJ na Receita Federal' + (D.contato_lido ? ', base de ' + esc(D.contato_lido) : '') + '. É o que a entidade declarou; pode estar desatualizado.'],
-    ].concat(D.espelho && D.espelho.processos_abertos ? [['Contato no espelho da emenda', 'Do espelho que está no processo de cada emenda municipal, no SEI da Prefeitura: ' + L.int(D.espelho.processos_abertos) + ' processos abertos em ' + dt(D.espelho.lida_em) + ', ' + L.int(D.espelho.processos_com_espelho) + ' com espelho. É o que a entidade declarou. E-mail que parece conta particular de uma pessoa e endereço que parece residencial ficam fora, salvo quando a Receita já os publica. ' + origem(K.espelho, 'SEI da Prefeitura')]] : []).concat([
+    ].concat(D.espelho && D.espelho.processos_abertos ? [['Contato no espelho da emenda', 'Do espelho que está no processo de cada emenda municipal, no SEI da Prefeitura: ' + L.int(D.espelho.processos_abertos) + ' processos abertos em ' + dt(D.espelho.lida_em) + ', ' + L.int(D.espelho.processos_com_espelho) + ' com espelho. É o que a entidade declarou. E-mail que parece conta particular de uma pessoa e endereço que parece residencial ficam fora, salvo quando a Receita já os publica. ' + origem(K.espelho, 'SEI da Prefeitura')]] : []).concat(D.outras && D.outras.entidades ? [['Contato em outra fonte pública', 'De ' + L.int(D.outras.entidades) + ' entidades, buscado em ' + dt(D.outras.lida_em) + ' em sites oficiais, federações, listas do governo e guias; na escola estadual, é o e-mail da escola. A ficha traz a página de cada um, e o selo "a conferir" marca o que veio de guia ou não bateu por inteiro.']] : []).concat([
       ['Área e certificações', D.mapa_lido ? 'Do Mapa das Organizações da Sociedade Civil, do Ipea, base de ' + esc(D.mapa_lido) + '.' : 'Ainda não lidas.'],
       ['Sem publicação', 'As certidões, o plano de trabalho e a prestação de contas de cada entidade não estão publicados junto da emenda. O pedido está pronto em <a href="' + esc(link('sem_publicacao', null, 'pedidos')) + '">Dados sem Publicação</a>.']
     ]).map(function (x) { return '<li><b>' + x[0] + '</b><p class="sub">' + x[1] + '</p></li>'; }).join('') + '</ul>');
@@ -1922,7 +1937,7 @@
     depois.push(function () {
       var $ = function (id) { return document.getElementById(id); }, ids = ['en-busca', 'en-tipo', 'en-mun', 'en-esf', 'en-aut', 'en-area', 'en-sit', 'en-ord'], lim = PASSO, atual = [];
       function val(id) { return $(id) ? $(id).value : ''; }
-      var TESTE = { pago: function (x) { return x.pg > 0; }, nao_pago: function (x) { return !x.pg; }, restrita: restrita, irregular: function (x) { return x.s && x.s !== 'ATIVA'; }, espelho: function (x) { return !!x.es; }, difere: function (x) { return !!(x.es && (x.es.df || []).length); }, sem_contato: function (x) { return !telsDe(x).length && !mailsDe(x).length; }, sem_resp: function (x) { return !(x.q || []).length && x.t !== 'pub'; }, alerta: function (x) { return x.l.some(function (y) { return y[2] === D.ano && (y[12] || []).length; }); } };
+      var TESTE = { pago: function (x) { return x.pg > 0; }, nao_pago: function (x) { return !x.pg; }, restrita: restrita, irregular: function (x) { return x.s && x.s !== 'ATIVA'; }, espelho: function (x) { return !!x.es; }, difere: function (x) { return !!(x.es && (x.es.df || []).length); }, outra: function (x) { return !!(x.of && (x.of.te || x.of.em)); }, sem_contato: function (x) { return !telsDe(x).length && !mailsDe(x).length; }, sem_resp: function (x) { return !(x.q || []).length && !(x.of && x.of.pr) && x.t !== 'pub'; }, alerta: function (x) { return x.l.some(function (y) { return y[2] === D.ano && (y[12] || []).length; }); } };
       function filtrar() {
         var t = chato(val('en-busca')).split(/\s+/).filter(Boolean), tp = val('en-tipo'), m = val('en-mun'), s = val('en-esf'), a = val('en-aut'), ar = val('en-area'), st = val('en-sit'), o = val('en-ord');
         atual = doAno.filter(function (x) {
@@ -1951,10 +1966,10 @@
       }
       function r(x) { return String(x || 0).replace('.', ','); }
       $('en-csv').onclick = function () {
-        planilha('entidades_emendas_' + D.ano + '.csv', ['Entidade', 'Nome fantasia', 'CNPJ', 'Tipo', 'Cidade', 'Presidente ou responsável', 'Todos os dirigentes', 'Telefone', 'E-mail', 'Endereço', 'Telefone no espelho', 'E-mail no espelho', 'Processo do espelho', 'Data do espelho', 'Situação na Receita', 'Aberta em', 'Natureza jurídica', 'Atividade principal', 'Área de atuação', 'Certificações', 'Sanções registradas', 'Emendas em ' + D.ano, 'Esferas', 'Destinado', 'Pago ou recebido', 'Parlamentares', 'Objetos'],
+        planilha('entidades_emendas_' + D.ano + '.csv', ['Entidade', 'Nome fantasia', 'CNPJ', 'Tipo', 'Cidade', 'Presidente ou responsável', 'Todos os dirigentes', 'Telefone', 'E-mail', 'Endereço', 'Telefone no espelho', 'E-mail no espelho', 'Processo do espelho', 'Data do espelho', 'Contato em outra fonte', 'Outra fonte', 'Situação na Receita', 'Aberta em', 'Natureza jurídica', 'Atividade principal', 'Área de atuação', 'Certificações', 'Sanções registradas', 'Emendas em ' + D.ano, 'Esferas', 'Destinado', 'Pago ou recebido', 'Parlamentares', 'Objetos'],
           atual.map(function (x) {
             var au = {}; x.l.forEach(function (y) { if (y[4] && y[2] === D.ano) au[y[4]] = 1; });
-            return [nome(x), x.f, doc(x.c), TP[x.t], x._m, chefes(x).map(function (y) { return y[0]; }).join(', '), (x.q || []).map(function (y) { return y[0] + (y[1] ? ' (' + y[1] + ')' : ''); }).join(', '), x.ind ? '' : fones(x).map(fone).join(' / '), x.ind ? '' : x.em, x.ind ? '' : x.en, x.es ? (x.es.te || []).map(fone).join(' / ') : '', x.es ? (x.es.em || []).join(' / ') : '', x.es ? x.es.p : '', x.es ? dt(x.es.dt) : '', x.s, dt(x.ab), x.na, x.cd, (x.ar || []).join('; '), (x.ce || []).join('; '), (x.im || []).map(function (i) { return i[0] + ': ' + i[4]; }).join('; '), x.no, x._e.map(function (s) { return ESF[s][0]; }).join(', '), r(x.v), r(x.pg), Object.keys(au).join(', '), objetosDe(x, 99).t.join(' | ')];
+            return [nome(x), x.f, doc(x.c), TP[x.t], x._m, chefes(x).map(function (y) { return y[0]; }).join(', '), (x.q || []).map(function (y) { return y[0] + (y[1] ? ' (' + y[1] + ')' : ''); }).join(', '), x.ind ? '' : fones(x).map(fone).join(' / '), x.ind ? '' : x.em, x.ind ? '' : x.en, x.es ? (x.es.te || []).map(fone).join(' / ') : '', x.es ? (x.es.em || []).join(' / ') : '', x.es ? x.es.p : '', x.es ? dt(x.es.dt) : '', x.of ? (x.of.te || []).map(fone).concat(x.of.em || []).join(' / ') : '', x.of ? x.of.u || '' : '', x.s, dt(x.ab), x.na, x.cd, (x.ar || []).join('; '), (x.ce || []).join('; '), (x.im || []).map(function (i) { return i[0] + ': ' + i[4]; }).join('; '), x.no, x._e.map(function (s) { return ESF[s][0]; }).join(', '), r(x.v), r(x.pg), Object.keys(au).join(', '), objetosDe(x, 99).t.join(' | ')];
           }));
       };
       $('en-csv2').onclick = function () {

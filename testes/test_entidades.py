@@ -159,3 +159,27 @@ def test_cada_fonte_da_tela_abre_o_original(tela):
     fontes = json.loads(m[1])
     assert set(tela["chaves"].values()) <= set(fontes)
     assert fontes[tela["chaves"]["espelho"]]["u"].startswith("https://sei.goiania.go.gov.br/")
+
+
+# --- o contato que outra página pública traz (pedido do titular de 26/12/2026: completar o que faltou) -----------------
+
+def test_o_contato_de_outra_fonte_diz_a_pagina():
+    d = json.loads(N.OUTRAS.read_text(encoding="utf-8"))
+    ls = d["linhas"]
+    assert len({x["cnpj"] for x in ls}) == len(ls) == d["entidades"] > 200
+    for x in ls:
+        assert re.fullmatch(r"\d{14}", x["cnpj"]) and (x["telefones"] or x["emails"] or x.get("presidente"))
+        assert not (x["telefones"] or x["emails"]) or (x["fonte"] and re.match(r"https?://", x["pagina"]))
+        assert all(re.fullmatch(r"[1-9]\d(?:9?\d{8})", t) for t in x["telefones"])
+        assert all(re.fullmatch(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", e) and e == e.lower() for e in x["emails"])
+        assert not x.get("presidente") or x["presidente"]["pagina"].startswith("https://")
+    assert not re.search(r"\b\d{3}\.\d{3}\.\d{3}-\d\d\b", N.OUTRAS.read_text(encoding="utf-8"))
+
+
+def test_a_ficha_mostra_o_contato_de_outra_fonte(tela):
+    ts = [x for x in tela["entidades"] if x.get("no") and x["t"] in ("osc", "esc", "sin")]
+    sem = [x for x in ts if not any(o.get("te") or o.get("em") for o in (x, x.get("es", {}), x.get("of", {})))]
+    assert sum(1 for x in ts if x.get("of")) > 200 and len(sem) < 25
+    arq = json.loads((APP / "emendas.json").read_text(encoding="utf-8"))["entidades"]
+    for x in [x for x in ts if x.get("of", {}).get("u")][:40]:
+        assert arq[x["c"]]["contato_em_outra_fonte"]["pagina"] == x["of"]["u"]

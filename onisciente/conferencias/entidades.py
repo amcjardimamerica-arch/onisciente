@@ -19,6 +19,7 @@ from .. import RAIZ
 
 CONTATOS = RAIZ / "dados" / "onisciente" / "emendas" / "contatos_receita.json"
 MAPA = RAIZ / "dados" / "onisciente" / "emendas" / "mapa_oscs.json"
+OUTRAS = RAIZ / "dados" / "onisciente" / "emendas" / "contatos_outras_fontes.json"
 ESPELHO = RAIZ / "dados" / "onisciente" / "emendas" / "contatos_espelho.json"
 PAGINA_DO_SEI = ("https://sei.goiania.go.gov.br/sei/modulos/pesquisa/md_pesq_processo_pesquisar.php"
                  "?acao_externa=protocolo_pesquisar&acao_origem_externa=protocolo_pesquisar&id_orgao_acesso_externo=0")
@@ -48,6 +49,16 @@ def contato_lido_em() -> str:
 def espelhos() -> dict[str, dict]:
     """CNPJ -> o contato que a entidade declarou no espelho mais novo da emenda dela, no SEI da Prefeitura."""
     return {x["cnpj"]: x for x in _ler(ESPELHO).get("linhas") or []}
+
+
+def outras_fontes() -> dict[str, dict]:
+    """CNPJ -> o contato ou o presidente que outra página pública traz, com o endereço da página (pedido do titular de 26/12/2026:
+    completar o que faltou na Receita e no espelho)."""
+    return {x["cnpj"]: x for x in _ler(OUTRAS).get("linhas") or []}
+
+
+def leitura_das_outras() -> dict:
+    return {k: v for k, v in _ler(OUTRAS).items() if k != "linhas"}
 
 
 def consulta_ao_sei() -> dict:
