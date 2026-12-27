@@ -53,6 +53,14 @@ def test_o_tipo_do_recurso():
     assert t("SECRETARIA MUNICIPAL DE EDUCACAO", "335041", "101", "TERMO DE COLABORACAO") == "educacao"
 
 
+def test_a_emenda_sai_da_transferencia_da_mesma_acao():
+    ls = [[500_000.0, "20ZG", "Fomento à Cultura", "MinC", "X"], [337_500.0, "20ZF", "Promoção da Cultura", "MinC", "X"], [900_000.0, "0515", "Dinheiro Direto na Escola", "FNDE", "X"]]
+    fora = H._sem_as_emendas(ls, {M.chato("Promoção da Cultura"): 300_000.0, M.chato("Fomento à Cultura"): 500_000.0})
+    assert {x[1]: x[0] for x in fora} == {"20ZF": 37_500.0, "0515": 900_000.0}
+    # Sem a ação, sai da transferência de mesmo valor, e não da maior.
+    assert {x[1]: x[0] for x in H._sem_as_emendas(ls, {"": 337_500.0})} == {"20ZG": 500_000.0, "0515": 900_000.0}
+
+
 def test_o_objeto_vai_sem_dado_de_pessoa_nem_de_conta():
     s = H.limpo("REPASSE A FULANO CPF 123.456.789-09, AG. 1234-5 CONTA CORRENTE 98765-4, FONE (62) 99999-8888, a@b.com PARA O PROJETO")
     assert not re.search(r"123\.456|1234-5|98765|99999|@", s) and s.endswith("PARA O PROJETO")

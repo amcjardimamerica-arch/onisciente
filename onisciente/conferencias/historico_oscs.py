@@ -278,7 +278,7 @@ M_PAINEL = "https://www.goiania.go.gov.br/sing_transparencia/painel-emendas-parl
 E_EMENDAS = "https://dadosabertos.go.gov.br/dataset/pagamentos"
 
 
-def da_uniao(con, liv: Livro, goias: dict, empenhos: dict) -> dict[tuple, float]:
+def da_uniao(con, liv: Livro, goias: dict, empenhos: dict) -> dict[tuple, dict[str, float]]:
     """As emendas federais: quem recebeu em Goiás em cada ano (2024 em diante) e o empenhado em nome dele desde 2019."""
     autor = empenhos.get("autores") or {}
     recebeu: dict[tuple, dict] = defaultdict(dict)
@@ -293,7 +293,11 @@ def da_uniao(con, liv: Livro, goias: dict, empenhos: dict) -> dict[tuple, float]
     for x in {y["documento"]: y for y in empenhos.get("empenhos") or []}.values():
         emp[x["cnpj"], x["emenda"]].append(x)
     fonte = dict(fonte="Portal da Transparência da União, emendas parlamentares", pagina=P_EMENDA, esfera="federal", tipo="emenda")
-    por_ano: dict[tuple, float] = defaultdict(float)
+    # O recebido de cada ano, pela ação da emenda ("" quando o empenho não diz ou diz mais de uma).
+    por_ano: dict[tuple, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    acoes = defaultdict(set)
+    for x in (goias.get("portal") or {}).get("goias") or []:
+        acoes[x["codigo"]].add(M.chato(x["acao"]))
     for c, cod in sorted({*recebeu, *emp}):
         es, rs = emp.get((c, cod), []), recebeu.get((c, cod), {})
         quem = next(iter(rs.values()))["x"]["autor"] if rs else autor.get(cod[4:8], "")
@@ -301,9 +305,10 @@ def da_uniao(con, liv: Livro, goias: dict, empenhos: dict) -> dict[tuple, float]
         base = dict(ano=int(cod[:4]) if re.fullmatch(r"20\d{10}", cod) else None, enviou="" if M.chato(quem).startswith("SEM INFO") else quem, numero=cod if cod[:2] == "20" else "", objeto=ob,
                     orgao=next((e["orgao"] for e in es if e.get("orgao")), ""), nome=es[0]["nome"] if es else "", **fonte)
         total = round(sum(e["valor"] or 0 for e in es), 2) if es else None
+        suas = {M.chato(e["acao"]) for e in es if e.get("acao")} or acoes.get(cod) or set()
         if rs:
             for j, (a, y) in enumerate(sorted(rs.items())):
-                por_ano[c, a] += y["v"]
+                por_ano[c, a][next(iter(suas)) if len(suas) == 1 else ""] += y["v"]
                 liv.soma(c, f"F-{cod}", a, destinado=total if not j else None, empenhado=total if not j else None, pago=round(y["v"], 2), **base)
                 for e in es if not j else []:
                     liv.soma(c, f"F-{cod}", a, empenho=e["empenho"], **base)
@@ -320,7 +325,25 @@ def da_uniao(con, liv: Livro, goias: dict, empenhos: dict) -> dict[tuple, float]
     return por_ano
 
 
-def dos_programas(con, liv: Livro, emendas_por_ano: dict[tuple, float]) -> None:
+def _sem_as_emendas(ls: list[list], recebido: dict[str, float]) -> list[list]:
+    """As transferências de um ano sem a parte que já é emenda: cada emenda sai primeiro da ação dela; o que a ação não explica
+    sai da transferência de mesmo valor e, por fim, da maior. O PDDE nunca é emenda."""
+    ls = [list(x) for x in sorted(ls, key=lambda x: -x[0]) if x[1] != "0515"] + [list(x) for x in ls if x[1] == "0515"]
+    livres = [x for x in ls if x[1] != "0515"]
+    falta = 0.0
+    for acao, v in recebido.items():
+        for x in livres:
+            if acao and M.chato(x[2]) == acao:
+                tira = min(x[0], v)
+                x[0], v = x[0] - tira, v - tira
+        falta += v
+    for x in sorted(livres, key=lambda x: (abs(x[0] - falta) >= 1, -x[0])):
+        tira = min(x[0], falta)
+        x[0], falta = x[0] - tira, falta - tira
+    return [[round(x[0], 2), *x[1:]] for x in ls if x[0] >= 1]
+
+
+def dos_programas(con, liv: Livro, emendas_por_ano: dict[tuple, dict[str, float]]) -> None:
     """O que a União repassou às entidades com sede em Goiânia fora das emendas: a transferência menos a emenda do mesmo ano."""
     if con is None or not _partes.tem_tabela(con, "transferencias_federais"):
         return
@@ -330,18 +353,11 @@ def dos_programas(con, liv: Livro, emendas_por_ano: dict[tuple, float]) -> None:
             "WHERE tipo_favorecido LIKE '%Sem Fins%' GROUP BY 1, acao, favorecido"):
         por[c, int(a)].append([v, acao, nome_acao or "", orgao or "", nome or ""])
     for (c, a), ls in por.items():
-        falta = emendas_por_ano.get((c, a), 0.0)
-        exatas = [x for x in ls if abs(x[0] - falta) < 1]
-        ls.sort(key=lambda x: (x[1] == "0515", x not in exatas[:1], -x[0]))
-        for v, acao, nome_acao, orgao, nome in ls:
-            tira = min(v, falta) if acao != "0515" else 0.0
-            falta -= tira
-            if v - tira < 1:
-                continue
+        for v, acao, nome_acao, orgao, nome in _sem_as_emendas(ls, emendas_por_ano.get((c, a)) or {}):
             liv.naturezas[c] = liv.naturezas.get(c) or "Entidade sem fins lucrativos"
             liv.cidades.setdefault(c, "GOIÂNIA")
             liv.soma(c, f"T-{acao}-{a}", a, ano=a, esfera="federal", tipo=tipo_do_programa(nome_acao, orgao), enviou="", orgao=orgao, objeto=nome_acao.capitalize(),
-                     numero="", termo=f"ação {acao}", pago=round(v - tira, 2), fonte="Portal da Transparência da União, transferências", pagina=P_TRANSF, nome=nome)
+                     numero="", termo=f"ação {acao}", pago=v, fonte="Portal da Transparência da União, transferências", pagina=P_TRANSF, nome=nome)
 
 
 def dos_convenios(con, liv: Livro) -> None:
