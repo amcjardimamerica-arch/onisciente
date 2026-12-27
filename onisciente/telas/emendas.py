@@ -364,7 +364,7 @@ CAMPOS = {
     "entidades": "por CNPJ, o cadastro, o contato e os dirigentes da Receita; destinado e pago_ou_recebido são a parte dela nas emendas do exercício, "
                  "duas etapas do mesmo dinheiro, que não se somam; emendas traz os id das emendas dela; contato_no_espelho é o que a "
                  "entidade declarou no espelho da emenda municipal, com o processo, o documento e a data no SEI da Prefeitura; contato_em_outra_fonte é o que outra página pública traz, "
-                 "com o endereço da página, e a_conferir marca o que veio de guia ou não bateu por inteiro; osc diz se é organização da sociedade civil (Lei 13.019/2014)",
+                 "com o endereço da página, e a_conferir marca o que veio de guia ou não bateu por inteiro; osc diz se é organização da sociedade civil (Lei 13.019/2014) e na_lista, se está na página das entidades, que tem também as cooperativas e o Sistema S",
 }
 
 

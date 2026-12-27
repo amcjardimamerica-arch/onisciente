@@ -72,14 +72,15 @@ def test_a_tela_e_o_arquivo_de_dados_dizem_o_mesmo(tela):
         assert a["destinado"] == x.get("v", 0) and a["pago_ou_recebido"] == x.get("pg", 0) and set(a["emendas"]) <= ids
 
 
-def test_a_lista_e_so_de_oscs_e_o_arquivo_de_dados_segue_com_todas(tela):
-    """Pedido do titular de 27/12/2026: "Deve ser OSCs apenas. Remova sindicatos também"."""
-    assert tela["entidades"] and all(x["t"] == "osc" for x in tela["entidades"]) and "todas" not in tela
+def test_a_lista_tem_oscs_cooperativas_e_sistema_s_e_o_arquivo_de_dados_segue_com_todas(tela):
+    """Pedidos do titular de 27/12/2026: "Remova sindicatos também" e, depois, "Volte as cooperativas e sistema S"."""
+    assert tela["entidades"] and {x["t"] for x in tela["entidades"]} == set(E.NA_LISTA) and "todas" not in tela
     assert not any(re.match(r"SINDICATO|CONSELHO ESCOLAR|CAIXA ESCOLAR|MUNICIPIO D|FUNDO MUNICIPAL", x.get("r") or x["n"]) for x in tela["entidades"])
     fora = dict(tela["fora"])
     assert fora["órgãos públicos"] > 500 and fora["sindicatos"] > 20 and fora["conselhos escolares e unidades executoras de órgão público"] > 200
+    assert not {"cooperativas", "serviços sociais autônomos"} & set(fora)
     arq = json.loads((APP / "emendas.json").read_text(encoding="utf-8"))["entidades"]
-    assert {c for c, a in arq.items() if a.get("osc")} == {x["c"] for x in tela["entidades"]}
+    assert {c for c, a in arq.items() if a.get("na_lista")} == {x["c"] for x in tela["entidades"]}
     assert {a["tipo"] for a in arq.values() if a.get("tipo")} >= {E.TIPOS["pub"], E.TIPOS["sin"], E.TIPOS["esc"]}
     em = json.loads(re.search(r'<script type="application/json" id="d-tela">(.*?)</script>', (APP / "emendas.html").read_text(encoding="utf-8"), re.S)[1])
     assert {c for c, x in em["entidades"].items() if x.get("oc")} == {x["c"] for x in tela["entidades"]}

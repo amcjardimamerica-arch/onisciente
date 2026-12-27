@@ -19,6 +19,7 @@ from datetime import date
 from pathlib import Path
 
 from .. import RAIZ
+from ..conferencias import entidades as N, historico_oscs as H
 from ..config import carregar_alvo
 from ..legal.mapa import carregar as carregar_mapa
 from . import dados as D
@@ -163,9 +164,11 @@ def gerar(destino: Path = DESTINO, *, banco: Path = BANCO, alvo: str = "goiania"
         comum, paginas, indice = montar(ctx)
         # 21/12/2026: a tela Constelação e Mosaico (modelo de layout da titular), com os mesmos dados das telas.
         constelacao = C.dados(comum, paginas, (paginas.get("indicios") or {}).get("fichas") or [], con)
+        # 27/12/2026: o histórico de recursos de cada entidade, por ano, esfera e tipo (pedido do titular, para a tela do Eldorado).
+        historico = H.exportar(con, H.dados(con, paginas["emendas"]["emendas"], paginas["entidades"]["todas"], N.mapa())) if "entidades" in paginas else ""
     finally:
         con.close()
-    # A tela das entidades mostra só as OSCs; o arquivo de dados das emendas leva todas.
+    # A tela das entidades mostra só as OSCs, as cooperativas e o Sistema S; o arquivo de dados das emendas leva todas.
     por_entidade = EE.para_o_arquivo({"todas": paginas["entidades"].pop("todas")}) if "entidades" in paginas else {}
     escritos = []
     for nome in ("app.css", "app.js", "escudo.webp"):
@@ -188,5 +191,9 @@ def gerar(destino: Path = DESTINO, *, banco: Path = BANCO, alvo: str = "goiania"
         arq = destino / E.ARQUIVO
         arq.write_text(json.dumps(pronto_para_tela(E.exportar(paginas["emendas"], (hoje or date.today()).isoformat(), por_entidade)),
                                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        escritos.append(arq)
+    if historico:
+        arq = destino / H.ARQUIVO
+        arq.write_text(historico, encoding="utf-8")
         escritos.append(arq)
     return escritos
