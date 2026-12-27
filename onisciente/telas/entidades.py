@@ -4,6 +4,9 @@ Pedido do titular de 25/12/2026: mapear as associações e entidades que receber
 presidente, o contato e os outros dados públicos. Nenhuma conta nova: a tela parte da aba Emendas (``telas.emendas``) e
 junta por CNPJ o que lá está por emenda. O valor de cada entidade é a parte dela (``conferencias.emendas.quem_recebeu``).
 Pago ou recebido é outra etapa do mesmo dinheiro, e os dois nunca se somam.
+
+Pedido do titular de 27/12/2026: a lista é só das organizações da sociedade civil. Órgão público, sindicato, cooperativa,
+conselho escolar e empresa ficam fora dela e seguem na aba Emendas e no ``emendas.json``, que contam todo o dinheiro.
 """
 
 from __future__ import annotations
@@ -15,21 +18,36 @@ from .. import partes as _partes
 from ..conferencias import entidades as N
 from ..conferencias.emendas_sislog import nome_da_cidade
 
-ESCOLA = re.compile(r"\b(CONS(?:ELHO)?\.? ESC(?:OLAR)?|CAIXA ESCOLAR|CONSELHO GESTOR|UNIDADE EXECUTORA|ASSOCIACAO DE PAIS E MESTRES)\b")
-_TIPOS = (("osc", re.compile(r"associa|funda[cç][aã]o privada|religios|organiza[cç][aã]o social|servi[cç]o social aut|sindical|cooperativa|partido", re.I)),
-          ("pub", re.compile(r"municipio|p[uú]blic|autarquia|estado ou|orgao", re.I)))
-TIPOS = {"osc": "Associação, fundação ou instituto", "esc": "Conselho ou caixa escolar", "sin": "Sindicato ou cooperativa",
-         "pub": "Prefeitura, fundo ou órgão público", "emp": "Empresa que vendeu ou prestou serviço", "nd": "Natureza não lida"}
+# O braço da escola pública: o conselho, a caixa escolar, a associação de pais e mestres, a coordenação regional de educação.
+ESCOLA = re.compile(r"\b(CONS(?:ELHO)?\.? ESC(?:OLAR)?|CAIXA ESCOLAR|CONSELHO GESTOR|UNIDADE EXECUTORA|ASSOCIACAO DE PAIS E MESTRES"
+                    r"|COLEGIO ESTADUAL|ESCOLA ESTADUAL|ESCOLA MUNICIPAL|COORDENACAO REGIONAL DE EDUCACAO)\b")
+_OSC = re.compile(r"associa|funda[cç][aã]o privada|religios|organiza[cç][aã]o social", re.I)
+_PUB = re.compile(r"municipio|p[uú]blic|autarquia|estado ou|orgao", re.I)
+TIPOS = {"osc": "Associação, fundação ou instituto", "esc": "Conselho escolar ou unidade executora de órgão público", "sin": "Sindicato", "coo": "Cooperativa",
+         "ssa": "Serviço social autônomo", "pub": "Prefeitura, fundo ou órgão público", "emp": "Empresa que vendeu ou prestou serviço", "nd": "Natureza não lida"}
+# O que fica fora da lista, no plural, na ordem em que a tela diz.
+FORA = {"pub": "órgãos públicos", "sin": "sindicatos", "coo": "cooperativas", "esc": "conselhos escolares e unidades executoras de órgão público", "ssa": "serviços sociais autônomos",
+        "emp": "empresas", "nd": "sem natureza jurídica lida"}
 
 
-def tipo(natureza: str, nome: str) -> str:
-    """O tipo pela natureza jurídica da Receita; o conselho escolar é associação privada e aparece à parte pelo nome."""
+def tipo(natureza: str, nome: str, fantasia: str = "") -> str:
+    """O tipo pela natureza jurídica da Receita e, onde ela não basta, pelo nome.
+
+    Pedido do titular de 27/12/2026 ("Deve ser OSCs apenas. Remova sindicatos também"): "osc" é a entidade privada sem fins
+    lucrativos da Lei 13.019/2014, artigo 2º, I. O sindicato registrado como associação é sindicato; o conselho escolar é
+    associação privada só no registro; da cooperativa, só a social conta como OSC."""
     if not natureza:
         return "nd"
-    if re.search(r"sindical|cooperativa", natureza, re.I):
+    n = N.chato(nome).upper()
+    if re.search(r"sindical", natureza, re.I) or re.match(r"SINDICATO\b", n):
         return "sin"
-    t = next((k for k, r in _TIPOS if r.search(natureza)), "emp")
-    return "esc" if t == "osc" and ESCOLA.search(N.chato(nome)) else t
+    if re.search(r"cooperativa", natureza, re.I):
+        return "osc" if "COOPERATIVA SOCIAL" in n else "coo"
+    if re.search(r"servi[cç]o social aut", natureza, re.I):
+        return "ssa"
+    if _OSC.search(natureza):
+        return "esc" if ESCOLA.search(n) or re.match(r"(COLEGIO|ESCOLA) (ESTADUAL|MUNICIPAL)\b", N.chato(fantasia).upper()) else "osc"
+    return "pub" if _PUB.search(natureza) else "emp"
 
 
 def _papel(e: dict, c: str, emps: dict) -> str:
@@ -78,22 +96,31 @@ def dados(ctx, em: dict) -> dict:
         do_ano = [y for y in ls if y[2] == ano]
         ls.sort(key=lambda y: (y[2] != ano, -max(y[6], y[7])))
         d = {k: v for k, v in x.items() if k != "h"} | {
-            "c": c, "t": tipo(x.get("na", ""), x.get("r") or x.get("n", "")), "l": ls, "no": len(do_ano),
+            "c": c, "t": tipo(x.get("na", ""), x.get("r") or x.get("n", ""), x.get("f", "")), "l": ls, "no": len(do_ano),
             "v": round(sum(y[6] for y in do_ano), 2), "pg": round(sum(y[7] for y in do_ano), 2), "cd": cnaes.get(x.get("cn", ""), "")}
         d |= mapa.get(c, {})
         d["q"] = [q[:3] for q in d.get("q", [])]       # o CPF do dirigente, mesmo com asteriscos, não ajuda a falar com a entidade
         if d.get("mu"):
             d["mu"] = nome_da_cidade(d["mu"])
+        if d["t"] == "osc":
+            x["oc"] = 1             # a aba Emendas só leva à ficha de quem está nesta lista
         out.append({k: v for k, v in d.items() if v not in ("", None, [])})
     out.sort(key=lambda d: (-d.get("v", 0), -d.get("pg", 0), d["c"]))
-    com_ano = [d for d in out if d["no"]]
-    por_tipo = {t: _resumo([d for d in com_ano if d["t"] == t]) for t in TIPOS}
+    oscs = [d for d in out if d["t"] == "osc"]
+    com_ano = [d for d in oscs if d["no"]]
+    fora = Counter(d["t"] for d in out if d["no"] and d["t"] != "osc")
+    por_area: dict[str, list[dict]] = defaultdict(list)
+    for d in com_ano:
+        for a in d.get("ar") or ["Sem área no Mapa das OSCs"]:
+            por_area[a].append(d)
+    areas = [[a, len(ds), round(sum(d.get("v", 0) for d in ds), 2), round(sum(d.get("pg", 0) for d in ds), 2)] for a, ds in por_area.items()]
     sem = [e for e in em["emendas"] if e.get("a") == ano and not e.get("qr")]
     chaves = em["chaves"] | {"mapa_oscs": f}
-    return {"ano": ano, "chaves": chaves, "fontes": [{"fonte": k} for k in chaves.values()], "tipos": TIPOS,
-            "alertas": avisos, "entidades": out, "resumo": por_tipo, "terceiro_setor": _resumo([d for d in com_ano if d["t"] in ("osc", "esc", "sin")]),
+    return {"ano": ano, "chaves": chaves, "fontes": [{"fonte": k} for k in chaves.values()], "alertas": avisos,
+            "entidades": oscs, "resumo": _resumo(com_ano), "areas": sorted(areas, key=lambda a: (-a[2], a[0])),
+            "fora": [[FORA[t], fora[t]] for t in FORA if fora[t]], "todas": out,
             "sem_cnpj": {"n": len(sem), "nomes": sorted({e["en"] for e in sem if e.get("en")})},
-            "espelho": N.consulta_ao_sei(), "outras": N.leitura_das_outras(), "contato_lido": N.contato_lido_em(), "mapa_lido": N.mapa_lido_em()}
+            "espelho": N.consulta_ao_sei(), "outras": N.leitura_das_outras() | {"entidades": sum(bool(d.get("of")) for d in oscs)}, "contato_lido": N.contato_lido_em(), "mapa_lido": N.mapa_lido_em()}
 
 
 def _cnaes(con) -> dict[str, str]:
@@ -108,10 +135,10 @@ def _presidente(d: dict) -> bool:
 
 
 def para_o_arquivo(d: dict) -> dict[str, dict]:
-    """O que o arquivo ``emendas.json`` ganha por entidade: a parte dela, as emendas e o que o Mapa das OSCs diz."""
-    return {x["c"]: {"tipo": TIPOS[x["t"]], "emendas_no_ano": x.get("no", 0), "destinado": x.get("v", 0), "pago_ou_recebido": x.get("pg", 0),
+    """O que o arquivo ``emendas.json`` ganha por entidade, inclusive as que não são OSC: a parte dela, as emendas e o que o Mapa das OSCs diz."""
+    return {x["c"]: {"tipo": TIPOS[x["t"]], "osc": x["t"] == "osc", "emendas_no_ano": x.get("no", 0), "destinado": x.get("v", 0), "pago_ou_recebido": x.get("pg", 0),
                      "emendas": [y[0] for y in x["l"]], "atividade": x.get("cd", ""), "areas_de_atuacao": x.get("ar", []), "certificacoes": x.get("ce", [])}
-            for x in d["entidades"]}
+            for x in d["todas"]}
 
 
 def _resumo(ds: list[dict]) -> dict:

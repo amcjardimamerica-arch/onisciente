@@ -165,6 +165,8 @@ def gerar(destino: Path = DESTINO, *, banco: Path = BANCO, alvo: str = "goiania"
         constelacao = C.dados(comum, paginas, (paginas.get("indicios") or {}).get("fichas") or [], con)
     finally:
         con.close()
+    # A tela das entidades mostra só as OSCs; o arquivo de dados das emendas leva todas.
+    por_entidade = EE.para_o_arquivo({"todas": paginas["entidades"].pop("todas")}) if "entidades" in paginas else {}
     escritos = []
     for nome in ("app.css", "app.js", "escudo.webp"):
         shutil.copyfile(ESTATICO / nome, destino / nome)
@@ -184,7 +186,7 @@ def gerar(destino: Path = DESTINO, *, banco: Path = BANCO, alvo: str = "goiania"
     # 24/12/2026: as emendas também como arquivo de dados, para outro sistema do titular (o Farol) ler sempre a última coleta.
     if "emendas" in paginas:
         arq = destino / E.ARQUIVO
-        arq.write_text(json.dumps(pronto_para_tela(E.exportar(paginas["emendas"], (hoje or date.today()).isoformat(), EE.para_o_arquivo(paginas["entidades"]))),
+        arq.write_text(json.dumps(pronto_para_tela(E.exportar(paginas["emendas"], (hoje or date.today()).isoformat(), por_entidade)),
                                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         escritos.append(arq)
     return escritos

@@ -51,14 +51,14 @@ def test_a_federal_repartida_nao_fica_inteira_com_o_primeiro():
 
 def test_cada_entidade_tem_uma_ficha_com_a_parte_dela(tela):
     ents = tela["entidades"]
-    assert len({x["c"] for x in ents}) == len(ents) > 1000
+    assert len({x["c"] for x in ents}) == len(ents) > 700
     for x in ents:
         do_ano = [y for y in x["l"] if y[2] == tela["ano"]]
         assert x.get("no", 0) == len(do_ano)
         assert x.get("v", 0) == pytest.approx(sum(y[6] for y in do_ano), abs=0.02)
         assert x.get("pg", 0) == pytest.approx(sum(y[7] for y in do_ano), abs=0.02)
-    t = tela["terceiro_setor"]
-    assert t["n"] == sum(tela["resumo"][k]["n"] for k in ("osc", "esc", "sin")) and t["presidente"] > 0.9 * t["n"]
+    t = tela["resumo"]
+    assert t["n"] == sum(1 for x in ents if x.get("no")) and t["presidente"] > 0.9 * t["n"]
     # As municipais fecham com o total da lei: cada emenda conta uma vez só.
     municipais = sum(y[6] for x in ents for y in x["l"] if y[1] == "m" and y[2] == tela["ano"])
     assert municipais <= 185_117_062.44 + 1
@@ -72,15 +72,28 @@ def test_a_tela_e_o_arquivo_de_dados_dizem_o_mesmo(tela):
         assert a["destinado"] == x.get("v", 0) and a["pago_ou_recebido"] == x.get("pg", 0) and set(a["emendas"]) <= ids
 
 
-def test_o_empresario_individual_sai_sem_o_contato(tela):
-    ind = [x for x in tela["entidades"] if x.get("ind")]
-    assert ind and not any(x.get("em") or x.get("te") or x.get("en") for x in ind)
+def test_a_lista_e_so_de_oscs_e_o_arquivo_de_dados_segue_com_todas(tela):
+    """Pedido do titular de 27/12/2026: "Deve ser OSCs apenas. Remova sindicatos também"."""
+    assert tela["entidades"] and all(x["t"] == "osc" for x in tela["entidades"]) and "todas" not in tela
+    assert not any(re.match(r"SINDICATO|CONSELHO ESCOLAR|CAIXA ESCOLAR|MUNICIPIO D|FUNDO MUNICIPAL", x.get("r") or x["n"]) for x in tela["entidades"])
+    fora = dict(tela["fora"])
+    assert fora["órgãos públicos"] > 500 and fora["sindicatos"] > 20 and fora["conselhos escolares e unidades executoras de órgão público"] > 200
+    arq = json.loads((APP / "emendas.json").read_text(encoding="utf-8"))["entidades"]
+    assert {c for c, a in arq.items() if a.get("osc")} == {x["c"] for x in tela["entidades"]}
+    assert {a["tipo"] for a in arq.values() if a.get("tipo")} >= {E.TIPOS["pub"], E.TIPOS["sin"], E.TIPOS["esc"]}
+    em = json.loads(re.search(r'<script type="application/json" id="d-tela">(.*?)</script>', (APP / "emendas.html").read_text(encoding="utf-8"), re.S)[1])
+    assert {c for c, x in em["entidades"].items() if x.get("oc")} == {x["c"] for x in tela["entidades"]}
 
 
 def test_o_tipo_vem_da_natureza_e_o_conselho_escolar_sai_a_parte():
+    assert E.tipo("Associacao Privada", "SINDICATO RURAL DE IPORA") == "sin"            # registrado como associação, segue sindicato
+    assert E.tipo("Cooperativa", "COOPERATIVA SOCIAL DE TRABALHO PARA AUTISTA") == "osc" and E.tipo("Cooperativa", "X") == "coo"
+    assert E.tipo("Servico Social Autonomo", "SENAC") == "ssa" and E.tipo("Organizacao Social (OS)", "X") == E.tipo("Organizacao Religiosa", "X") == "osc"
+    assert E.tipo("Associacao Privada", "CONSELHO TOBIAS BARRETO", "COLEGIO ESTADUAL OZIEL ALVES PEREIRA") == "esc"
+    assert E.tipo("Associacao Privada", "COLEGIO ALICERCE") == E.tipo("Associacao Privada", "CONSELHO COMUNITARIO DE SEGURANCA") == "osc"
     assert E.tipo("Associacao Privada", "ASSOCIACAO DOS MORADORES") == "osc"
     assert E.tipo("Associacao Privada", "CONSELHO ESCOLAR NAZIR SAFATLE") == E.tipo("Associacao Privada", "CONS ESC X") == "esc"
-    assert E.tipo("Entidade Sindical", "SINDICATO") == E.tipo("Cooperativa", "X") == "sin"
+    assert E.tipo("Entidade Sindical", "FEDERACAO DOS TRABALHADORES") == "sin"
     assert E.tipo("Fundo Publico da Administracao Direta Municipal", "FMS") == E.tipo("Municipio", "X") == E.tipo("Autarquia Federal", "X") == "pub"
     assert E.tipo("Fundacao Publica de Direito Publico Municipal", "X") == "pub" and E.tipo("Fundacao Privada", "X") == "osc"
     assert E.tipo("Sociedade Empresaria Limitada", "X") == "emp" and E.tipo("", "X") == "nd"
@@ -145,10 +158,9 @@ def test_a_divergencia_com_a_receita():
 
 def test_a_ficha_mostra_o_espelho(tela):
     com = [x for x in tela["entidades"] if x.get("es")]
-    assert len(com) > 250 and all(x["es"]["p"] and x["es"]["d"] and x["es"]["dt"] for x in com)
-    assert not any(x.get("ind") for x in com)
-    t = tela["terceiro_setor"]
-    assert t["espelho"] > 200 and t["telefone"] >= sum(1 for x in com if x["t"] in ("osc", "esc", "sin") and x.get("no") and x["es"].get("te"))
+    assert len(com) > 200 and all(x["es"]["p"] and x["es"]["d"] and x["es"]["dt"] for x in com)
+    t = tela["resumo"]
+    assert t["espelho"] > 200 and t["telefone"] >= sum(1 for x in com if x.get("no") and x["es"].get("te"))
     arq = json.loads((APP / "emendas.json").read_text(encoding="utf-8"))["entidades"]
     for x in com[:40]:
         assert arq[x["c"]]["contato_no_espelho"]["processo_sei"] == x["es"]["p"]
@@ -177,9 +189,9 @@ def test_o_contato_de_outra_fonte_diz_a_pagina():
 
 
 def test_a_ficha_mostra_o_contato_de_outra_fonte(tela):
-    ts = [x for x in tela["entidades"] if x.get("no") and x["t"] in ("osc", "esc", "sin")]
+    ts = [x for x in tela["entidades"] if x.get("no")]
     sem = [x for x in ts if not any(o.get("te") or o.get("em") for o in (x, x.get("es", {}), x.get("of", {})))]
-    assert sum(1 for x in ts if x.get("of")) > 200 and len(sem) < 25
+    assert sum(1 for x in ts if x.get("of")) > 20 and len(sem) < 25
     arq = json.loads((APP / "emendas.json").read_text(encoding="utf-8"))["entidades"]
     for x in [x for x in ts if x.get("of", {}).get("u")][:40]:
         assert arq[x["c"]]["contato_em_outra_fonte"]["pagina"] == x["of"]["u"]
