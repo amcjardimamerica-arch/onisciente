@@ -1,7 +1,7 @@
 {
 "fonte": "Portal da Transparência da União: emendas por documentos de despesa e apoiamento",
 "pagina": "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares-documentos",
-"lida_em": "2026-12-25",
+"lida_em": "2026-12-27",
 "provas": {
 "2019": {"url": "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares-documentos/2019", "sha256": "d7f801dd53b96f12387d7b174c663c99906dee1f8a827d18a91325c5f1700c36", "lida_em": "2026-12-25", "empenhos": 621},
 "2020": {"url": "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares-documentos/2020", "sha256": "97660e4701fbc64fb23acdc941e0cc72d6086b735acc8dbeabaefde2821ce53e", "lida_em": "2026-12-25", "empenhos": 2610},
@@ -10,7 +10,7 @@
 "2023": {"url": "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares-documentos/2023", "sha256": "2cd16423d326b86269a4b107bb3c8f264ec5a36c4b373c7cc62402ce33262dd0", "lida_em": "2026-12-25", "empenhos": 663},
 "2024": {"url": "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares-documentos/2024", "sha256": "1011cec0068a864fd80f42f325d263bcbaafd83a4804a24d3ad089739ffb32c2", "lida_em": "2026-12-25", "empenhos": 899},
 "2025": {"url": "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares-documentos/2025", "sha256": "b5249ba1e6aa789c5c314eed53babebe60388a3cc55c7470ab6f15c4d939d40c", "lida_em": "2026-12-25", "empenhos": 886},
-"2026": {"url": "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares-documentos/2026", "sha256": "501e8a85f4d7918547172810ba9b7a7820070f32ffb010b038b7d4114f8f76c4", "lida_em": "2026-12-25", "empenhos": 3818}
+"2026": {"url": "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares-documentos/2026", "sha256": "501e8a85f4d7918547172810ba9b7a7820070f32ffb010b038b7d4114f8f76c4", "lida_em": "2026-12-27", "empenhos": 3818}
 },
 "autores": {
 "S/I": "Sem informação",
