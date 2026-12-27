@@ -152,3 +152,10 @@ def test_a_ficha_mostra_o_espelho(tela):
     arq = json.loads((APP / "emendas.json").read_text(encoding="utf-8"))["entidades"]
     for x in com[:40]:
         assert arq[x["c"]]["contato_no_espelho"]["processo_sei"] == x["es"]["p"]
+
+
+def test_cada_fonte_da_tela_abre_o_original(tela):
+    m = re.search(r'<script type="application/json" id="d-fontes">(.*?)</script>', (APP / "entidades.html").read_text(encoding="utf-8"), re.S)
+    fontes = json.loads(m[1])
+    assert set(tela["chaves"].values()) <= set(fontes)
+    assert fontes[tela["chaves"]["espelho"]]["u"].startswith("https://sei.goiania.go.gov.br/")

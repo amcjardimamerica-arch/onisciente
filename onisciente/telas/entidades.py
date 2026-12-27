@@ -89,7 +89,8 @@ def dados(ctx, em: dict) -> dict:
     com_ano = [d for d in out if d["no"]]
     por_tipo = {t: _resumo([d for d in com_ano if d["t"] == t]) for t in TIPOS}
     sem = [e for e in em["emendas"] if e.get("a") == ano and not e.get("qr")]
-    return {"ano": ano, "chaves": em["chaves"] | {"mapa_oscs": f}, "tipos": TIPOS,
+    chaves = em["chaves"] | {"mapa_oscs": f}
+    return {"ano": ano, "chaves": chaves, "fontes": [{"fonte": k} for k in chaves.values()], "tipos": TIPOS,
             "alertas": avisos, "entidades": out, "resumo": por_tipo, "terceiro_setor": _resumo([d for d in com_ano if d["t"] in ("osc", "esc", "sin")]),
             "sem_cnpj": {"n": len(sem), "nomes": sorted({e["en"] for e in sem if e.get("en")})},
             "espelho": N.consulta_ao_sei(), "contato_lido": N.contato_lido_em(), "mapa_lido": N.mapa_lido_em()}
