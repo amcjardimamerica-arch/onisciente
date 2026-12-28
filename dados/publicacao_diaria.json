@@ -759,18 +759,50 @@
       "situacao": "INEXISTENTE",
       "util": true,
       "nota": "nenhuma edição indexada para o dia"
+    },
+    "2026-12-22": {
+      "situacao": "INEXISTENTE",
+      "util": true,
+      "nota": "nenhuma edição indexada para o dia"
+    },
+    "2026-12-23": {
+      "situacao": "INEXISTENTE",
+      "util": true,
+      "nota": "nenhuma edição indexada para o dia"
+    },
+    "2026-12-24": {
+      "situacao": "INEXISTENTE",
+      "util": true,
+      "nota": "nenhuma edição indexada para o dia"
+    },
+    "2026-12-25": {
+      "situacao": "NAO_UTIL",
+      "util": false
+    },
+    "2026-12-26": {
+      "situacao": "NAO_UTIL",
+      "util": false
+    },
+    "2026-12-27": {
+      "situacao": "NAO_UTIL",
+      "util": false
+    },
+    "2026-12-28": {
+      "situacao": "INEXISTENTE",
+      "util": true,
+      "nota": "nenhuma edição indexada para o dia"
     }
   },
-  "gerado_em": "2026-12-21T18:39:29.975132+00:00",
+  "gerado_em": "2026-12-28T19:47:59.197421+00:00",
   "resumo": {
-    "dias_uteis": 103,
+    "dias_uteis": 107,
     "contagem": {
       "SEM_ATO": 8,
       "PUBLICOU": 11,
-      "INEXISTENTE": 84
+      "INEXISTENTE": 88
     },
     "ultima_publicacao": "2026-12-17",
-    "dias_desde_ultima": 4,
-    "inexistentes": 84
+    "dias_desde_ultima": 11,
+    "inexistentes": 88
   }
 }
