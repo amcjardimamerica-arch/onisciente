@@ -59,7 +59,7 @@
    "falhas": 0,
    "tentativas": 21,
    "http_429": 0,
-   "segundos": 3.3,
+   "segundos": 2.2,
    "erros": {}
   },
   {
@@ -157,7 +157,7 @@
    "falhas": 3,
    "tentativas": 5,
    "http_429": 0,
-   "segundos": 4.4,
+   "segundos": 3.5,
    "erros": {
     "HTTP 403: <?xml version=\"1.0\" encoding=\"UTF-8\"?> <Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>": 3
    }
@@ -317,7 +317,7 @@
    "falhas": 1,
    "tentativas": 49,
    "http_429": 0,
-   "segundos": 94.3,
+   "segundos": 41.0,
    "erros": {
     "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)": 1
    }
@@ -330,7 +330,7 @@
    "falhas": 0,
    "tentativas": 15,
    "http_429": 0,
-   "segundos": 20.3,
+   "segundos": 6.1,
    "erros": {}
   },
   {
@@ -363,7 +363,7 @@
    "falhas": 8,
    "tentativas": 18,
    "http_429": 0,
-   "segundos": 126.5,
+   "segundos": 120.0,
    "erros": {
     "HTTP 403: <html>\r <head><title>403 Forbidden</title></head>\r <body>\r <center><h1>403 Forbidden</h1></center>\r </body>\r </html>": 5,
     "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)": 3
@@ -372,13 +372,15 @@
   {
    "motor": "tcu",
    "nome": "Decisões do TCU",
-   "chamadas": 9,
+   "chamadas": 10,
    "ok": 9,
-   "falhas": 0,
-   "tentativas": 9,
-   "http_429": 0,
-   "segundos": 26.0,
-   "erros": {}
+   "falhas": 1,
+   "tentativas": 12,
+   "http_429": 1,
+   "segundos": 131.3,
+   "erros": {
+    "HTTP 429: <html>\r <head><title>429 Too Many Requests</title></head>\r <body>\r <center><h1>429 Too Many Requests</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>": 1
+   }
   },
   {
    "motor": "tesouro",
@@ -771,6 +773,13 @@
    "titulo": "Repasses federais (FNAS): 1 de 4 chamadas falharam",
    "detalhe": "Erro mais comum: planilha do ano não publicada na página do FNAS (1 vezes).",
    "proposta": "Ver a tabela coletas do banco para os endereços exatos."
+  },
+  {
+   "tipo": "melhoria",
+   "motor": "tcu",
+   "titulo": "Decisões do TCU pediu para ir mais devagar",
+   "detalhe": "1 respostas 429 (muitas requisições).",
+   "proposta": "Aumentar a pausa entre chamadas e coletar em janelas menores, todo dia, em vez de tudo de uma vez."
   },
   {
    "tipo": "melhoria",

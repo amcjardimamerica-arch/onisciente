@@ -9,7 +9,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Motor | Chamadas | Certas | Falhas | 429 | Tempo (s) |
 |---|---:|---:|---:|---:|---:|
 | Cadastro das empresas na Receita Federal (CNPJ e QSA) | 38 | 38 | 0 | 0 | 0 |
-| Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 3.3 |
+| Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 2.2 |
 | Cota-parte do Estado (Secretaria da Economia de Goiás) | 7 | 7 | 0 | 0 | 56.2 |
 | Execução item a item no portal de Goiânia (TransWeb) | 870 | 870 | 0 | 0 | 409.9 |
 | Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 130.6 |
@@ -17,7 +17,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 100.0 |
 | folha_goiania | 1723 | 1722 | 1 | 0 | 6176.3 |
 | Portais e endereços configurados | 25 | 17 | 8 | 0 | 334.7 |
-| Impedimentos (CEPIM e inidôneos do TCU) | 5 | 2 | 3 | 0 | 4.4 |
+| Impedimentos (CEPIM e inidôneos do TCU) | 5 | 2 | 3 | 0 | 3.5 |
 | indicadores | 11 | 9 | 2 | 0 | 177.9 |
 | ipca | 2 | 2 | 0 | 0 | 6.6 |
 | Matriz de Saldos Contábeis (SICONFI) | 35 | 35 | 0 | 0 | 58.5 |
@@ -30,12 +30,12 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 23.4 |
 | SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 0.9 |
 | Diário Oficial pelo índice do SILEG | 72 | 72 | 0 | 0 | 24.9 |
-| Leis de Goiânia baixadas do SILEG | 48 | 47 | 1 | 0 | 94.3 |
-| Procura das leis não localizadas no SILEG | 15 | 15 | 0 | 0 | 20.3 |
+| Leis de Goiânia baixadas do SILEG | 48 | 47 | 1 | 0 | 41.0 |
+| Procura das leis não localizadas no SILEG | 15 | 15 | 0 | 0 | 6.1 |
 | Demonstrativo da educação (SIOPE) | 17 | 17 | 0 | 0 | 34.2 |
 | Demonstrativo da saúde (SIOPS) | 18 | 18 | 0 | 0 | 25.9 |
-| Decisões do TCM-GO | 12 | 4 | 8 | 0 | 126.5 |
-| Decisões do TCU | 9 | 9 | 0 | 0 | 26.0 |
+| Decisões do TCM-GO | 12 | 4 | 8 | 0 | 120.0 |
+| Decisões do TCU | 10 | 9 | 1 | 1 | 131.3 |
 | Transferências constitucionais (Tesouro) | 2 | 2 | 0 | 0 | 38.2 |
 | Transferegov (transferências especiais e convênios) | 1 | 1 | 0 | 0 | 5.5 |
 | Transferências federais (Portal da Transparência) | 35 | 35 | 0 | 0 | 36.5 |
@@ -62,13 +62,14 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 
 ## Onde o sistema pode melhorar
 
-1. **O domínio educacao procura o anexo “RREO-Anexo 8”, que não veio do SICONFI.** Nenhum período coletado traz um anexo com esse número; a consulta volta vazia e a segunda via do piso fica sem dado. Provavelmente porque esse anexo nasce no SIOPE (educação, FNDE) e não chega à base de dados abertos do SICONFI (a conferir). *Proposta:* Ler o piso direto do SIOPE (educação, FNDE) e manter o SICONFI como conferência.
-2. **O domínio saude procura o anexo “RREO-Anexo 12”, que não veio do SICONFI.** Nenhum período coletado traz um anexo com esse número; a consulta volta vazia e a segunda via do piso fica sem dado. Provavelmente porque esse anexo nasce no SIOPS (saúde, Ministério da Saúde) e não chega à base de dados abertos do SICONFI (a conferir). *Proposta:* Ler o piso direto do SIOPS (saúde, Ministério da Saúde) e manter o SICONFI como conferência.
-3. **As duas vias do Diário Oficial contam edições diferentes em 36 meses.** Querido Diário × SILEG: 2024-01 (0 × 25); 2024-02 (0 × 20); 2024-03 (0 × 21); 2024-04 (0 × 25); 2024-05 (0 × 21); 2024-06 (0 × 21); 2024-07 (0 × 27); 2024-08 (0 × 22); 2024-09 (0 × 22); 2024-10 (0 × 22); 2024-11 (0 × 20); 2024-12 (0 × 20)… *Proposta:* Conferir edição a edição: a que falta numa via é lida pela outra, e a diferença persistente vira alerta de publicação incompleta.
-4. **Sem repasse federal registrado em 12 meses.** Meses sem nenhuma linha de repasse para o município: 2026-01 a 2026-12. *Proposta:* Para os meses do ano corrente, usar o Portal da Transparência da União (transferências) como segunda via enquanto a planilha anual não sai.
-5. **O Tesouro ainda não publicou 2026-11 a 2026-12.** A planilha mensal das transferências constitucionais sai depois do mês. *Proposta:* A coleta mensal confere de novo.
-6. **Não há verificação mensal em 1 dos 36 meses.** Meses sem verificação do Cadê o Queijo: 2026-12. *Proposta:* Com o banco histórico, refazer as verificações retroativas desses meses (o motor antigo só roda o exercício corrente).
-7. **O coletor antigo do FNAS só conhece as planilhas até 2025.** cadeoqueijo/coleta_federal.py tem os endereços escritos à mão e roda com anos=(2024, 2025) fixos. *Proposta:* Achar as planilhas na própria página do FNAS, como faz a coleta histórica.
+1. **Decisões do TCU pediu para ir mais devagar.** 1 respostas 429 (muitas requisições). *Proposta:* Aumentar a pausa entre chamadas e coletar em janelas menores, todo dia, em vez de tudo de uma vez.
+2. **O domínio educacao procura o anexo “RREO-Anexo 8”, que não veio do SICONFI.** Nenhum período coletado traz um anexo com esse número; a consulta volta vazia e a segunda via do piso fica sem dado. Provavelmente porque esse anexo nasce no SIOPE (educação, FNDE) e não chega à base de dados abertos do SICONFI (a conferir). *Proposta:* Ler o piso direto do SIOPE (educação, FNDE) e manter o SICONFI como conferência.
+3. **O domínio saude procura o anexo “RREO-Anexo 12”, que não veio do SICONFI.** Nenhum período coletado traz um anexo com esse número; a consulta volta vazia e a segunda via do piso fica sem dado. Provavelmente porque esse anexo nasce no SIOPS (saúde, Ministério da Saúde) e não chega à base de dados abertos do SICONFI (a conferir). *Proposta:* Ler o piso direto do SIOPS (saúde, Ministério da Saúde) e manter o SICONFI como conferência.
+4. **As duas vias do Diário Oficial contam edições diferentes em 36 meses.** Querido Diário × SILEG: 2024-01 (0 × 25); 2024-02 (0 × 20); 2024-03 (0 × 21); 2024-04 (0 × 25); 2024-05 (0 × 21); 2024-06 (0 × 21); 2024-07 (0 × 27); 2024-08 (0 × 22); 2024-09 (0 × 22); 2024-10 (0 × 22); 2024-11 (0 × 20); 2024-12 (0 × 20)… *Proposta:* Conferir edição a edição: a que falta numa via é lida pela outra, e a diferença persistente vira alerta de publicação incompleta.
+5. **Sem repasse federal registrado em 12 meses.** Meses sem nenhuma linha de repasse para o município: 2026-01 a 2026-12. *Proposta:* Para os meses do ano corrente, usar o Portal da Transparência da União (transferências) como segunda via enquanto a planilha anual não sai.
+6. **O Tesouro ainda não publicou 2026-11 a 2026-12.** A planilha mensal das transferências constitucionais sai depois do mês. *Proposta:* A coleta mensal confere de novo.
+7. **Não há verificação mensal em 1 dos 36 meses.** Meses sem verificação do Cadê o Queijo: 2026-12. *Proposta:* Com o banco histórico, refazer as verificações retroativas desses meses (o motor antigo só roda o exercício corrente).
+8. **O coletor antigo do FNAS só conhece as planilhas até 2025.** cadeoqueijo/coleta_federal.py tem os endereços escritos à mão e roda com anos=(2024, 2025) fixos. *Proposta:* Achar as planilhas na própria página do FNAS, como faz a coleta histórica.
 
 ## Cobertura mês a mês
 
