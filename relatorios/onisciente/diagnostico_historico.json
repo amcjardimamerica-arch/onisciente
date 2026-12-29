@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-28T09:48:38+00:00",
+ "rodada": "2026-12-29T09:27:17+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -81,7 +81,7 @@
    "falhas": 0,
    "tentativas": 870,
    "http_429": 0,
-   "segundos": 409.9,
+   "segundos": 511.4,
    "erros": {}
   },
   {
@@ -200,67 +200,69 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 3893,
-   "ok": 3893,
-   "falhas": 0,
-   "tentativas": 4091,
+   "chamadas": 3999,
+   "ok": 3998,
+   "falhas": 1,
+   "tentativas": 4197,
    "http_429": 0,
-   "segundos": 67019.1,
-   "erros": {}
+   "segundos": 68800.0,
+   "erros": {
+    "RemoteDisconnected: Remote end closed connection without response": 1
+   }
   },
   {
    "motor": "pncp_arquivos",
    "nome": "Documentos dos contratos no PNCP (quem assina pela contratada)",
-   "chamadas": 4094,
-   "ok": 4094,
+   "chamadas": 4096,
+   "ok": 4096,
    "falhas": 0,
-   "tentativas": 4094,
+   "tentativas": 4096,
    "http_429": 0,
-   "segundos": 6581.1,
+   "segundos": 6584.1,
    "erros": {}
   },
   {
    "motor": "pncp_compras_arquivos",
    "nome": "Documentos das contratações no PNCP (edital, termo de referência, estudo técnico)",
-   "chamadas": 6951,
-   "ok": 6951,
+   "chamadas": 6952,
+   "ok": 6952,
    "falhas": 0,
-   "tentativas": 6951,
+   "tentativas": 6952,
    "http_429": 0,
-   "segundos": 7373.1,
+   "segundos": 7373.8,
    "erros": {}
   },
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 20055,
-   "ok": 19990,
+   "chamadas": 20127,
+   "ok": 20062,
    "falhas": 65,
-   "tentativas": 20178,
+   "tentativas": 20250,
    "http_429": 0,
-   "segundos": 104868.3,
+   "segundos": 106082.6,
    "erros": {
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-28T07:12:05.216113847-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-28T07:12:05.217557375-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-28T07:12:10.300585606-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-28T07:12:12.016822819-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-28T07:12:17.416613891-03:00\",\"status\":\"40": 1
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-29T06:58:55.972241017-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-29T06:58:53.095098609-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-29T06:59:01.437813919-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-29T06:59:02.224958634-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-29T06:59:07.472395834-03:00\",\"status\":\"40": 1
    }
   },
   {
    "motor": "qd",
    "nome": "Diário Oficial pelo Querido Diário",
-   "chamadas": 192,
-   "ok": 3,
-   "falhas": 189,
-   "tentativas": 49,
+   "chamadas": 190,
+   "ok": 4,
+   "falhas": 186,
+   "tentativas": 41,
    "http_429": 0,
-   "segundos": 1176.2,
+   "segundos": 845.9,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 174,
-    "HTTP 503": 11,
-    "TimeoutError: The read operation timed out": 2,
-    "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 2
+    "HTTP 503": 10,
+    "TimeoutError: The read operation timed out": 1,
+    "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)": 1
    }
   },
   {
@@ -271,7 +273,7 @@
    "falhas": 0,
    "tentativas": 6,
    "http_429": 0,
-   "segundos": 2.6,
+   "segundos": 3.3,
    "erros": {}
   },
   {
@@ -306,7 +308,7 @@
    "falhas": 0,
    "tentativas": 72,
    "http_429": 0,
-   "segundos": 24.9,
+   "segundos": 25.1,
    "erros": {}
   },
   {
@@ -422,7 +424,7 @@
    "entregue": 27
   },
   "edicoes_diario": {
-   "querido_diario": 36,
+   "querido_diario": 37,
    "sileg": 750
   },
   "repasses_fnas": [
@@ -430,9 +432,9 @@
    26680069.8
   ],
   "repasses_fnas_arquivo": 0,
-  "contratacoes_pncp": 2802,
+  "contratacoes_pncp": 2803,
   "contratos_pncp": [
-   2308,
+   2309,
    62
   ],
   "fontes": [
@@ -754,8 +756,8 @@
    "pncp": "✓"
   },
   "2026-11": {
-   "querido_diario": "✓",
    "sileg": "✓",
+   "querido_diario": "✓",
    "fnas": "·",
    "pncp": "✓"
   },
@@ -772,6 +774,13 @@
    "motor": "fnas",
    "titulo": "Repasses federais (FNAS): 1 de 4 chamadas falharam",
    "detalhe": "Erro mais comum: planilha do ano não publicada na página do FNAS (1 vezes).",
+   "proposta": "Ver a tabela coletas do banco para os endereços exatos."
+  },
+  {
+   "tipo": "falha",
+   "motor": "pncp",
+   "titulo": "Contratações (PNCP): 1 de 3999 chamadas falharam",
+   "detalhe": "Erro mais comum: RemoteDisconnected: Remote end closed connection without response (1 vezes).",
    "proposta": "Ver a tabela coletas do banco para os endereços exatos."
   },
   {

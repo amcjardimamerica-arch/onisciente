@@ -1,10 +1,10 @@
 {
   "fontes": {
     "agenda-diaria": {
-      "ultima_tentativa": "2026-12-28T10:33:23+00:00",
+      "ultima_tentativa": "2026-12-29T10:21:58+00:00",
       "url": "agenda:diaria",
       "ciclo_dias": 1,
-      "ultimo_sucesso": "2026-12-28T10:33:23+00:00",
+      "ultimo_sucesso": "2026-12-29T10:21:58+00:00",
       "sha256": null
     },
     "agenda-parecer": {
@@ -100,7 +100,7 @@
       },
       {
         "dia": "2026-12-29",
-        "pendentes": 0,
+        "pendentes": 70,
         "feitos": 27877
       }
     ],
@@ -132,8 +132,8 @@
       },
       {
         "dia": "2026-12-29",
-        "pendentes": 0,
-        "feitos": 2105
+        "pendentes": 7,
+        "feitos": 2104
       }
     ]
   }
