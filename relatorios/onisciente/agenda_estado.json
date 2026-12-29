@@ -275,8 +275,8 @@
    "ultimo_sucesso": "2026-12-23T18:59:16+00:00"
   },
   "filas": {
-   "ultima_tentativa": "2026-12-29T13:03:22+00:00",
-   "inicio": "2026-12-29T12:56:02+00:00",
+   "ultima_tentativa": "2026-12-29T22:23:59+00:00",
+   "inicio": "2026-12-29T22:19:25+00:00",
    "ok": true,
    "erro": null,
    "resumo": {
@@ -300,7 +300,7 @@
       ],
       "modo": "janela",
       "janela": "2026-12 a 2026-12",
-      "rastreio": "199f1c6e87f02d4269b5834c7fdce050a1558f744daa8b592fe1e75bc7a85ede",
+      "rastreio": "447515e80422c3fcc5d3671ec672467ad8eb3ec015b6b4208362de281d450caf",
       "quebrados": {}
      },
      {
@@ -309,12 +309,12 @@
       ],
       "modo": "janela",
       "janela": "2026-12 a 2026-12",
-      "rastreio": "4b0c84c9d33da445b9833e5eb1cc2926803e74930e8068684ebf51819825c3b4",
+      "rastreio": "20a2e1242123ab6b5c1063d513a90f3a2e4816a8654e6af8c2796492a476d3a4",
       "quebrados": {}
      }
     ]
    },
-   "ultimo_sucesso": "2026-12-29T13:03:22+00:00"
+   "ultimo_sucesso": "2026-12-29T22:23:59+00:00"
   }
  }
 }
