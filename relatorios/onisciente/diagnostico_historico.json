@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-30T09:17:29+00:00",
+ "rodada": "2026-12-30T18:59:02+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -105,18 +105,18 @@
    "falhas": 0,
    "tentativas": 1231,
    "http_429": 0,
-   "segundos": 937.1,
+   "segundos": 941.7,
    "erros": {}
   },
   {
    "motor": "fns",
    "nome": "Fundo Nacional de Saúde (repasses fundo a fundo)",
-   "chamadas": 53,
-   "ok": 53,
+   "chamadas": 56,
+   "ok": 56,
    "falhas": 0,
-   "tentativas": 53,
+   "tentativas": 56,
    "http_429": 0,
-   "segundos": 100.0,
+   "segundos": 143.7,
    "erros": {}
   },
   {
@@ -233,19 +233,13 @@
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 20221,
-   "ok": 20150,
-   "falhas": 71,
-   "tentativas": 20362,
+   "chamadas": 20683,
+   "ok": 20683,
+   "falhas": 0,
+   "tentativas": 20830,
    "http_429": 0,
-   "segundos": 113908.9,
-   "erros": {
-    "HTTP 400: {\"type\":\"about:blank\",\"title\":\"Requisição Inválida\",\"status\":400,\"detail\":\"Erro ao efetuar a consulta \",\"instance\":\"/modulo-contratacoes/2_consultarItensContratacoes_PNCP_14133\",\"timestamp\":\"2026-1": 6,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-30T06:41:00.032566230-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-30T06:40:58.561976815-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-30T06:41:13.237034101-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-30T06:41:12.162480350-03:00\",\"status\":\"40": 1
-   }
+   "segundos": 113548.7,
+   "erros": {}
   },
   {
    "motor": "qd",
@@ -401,7 +395,7 @@
    "falhas": 0,
    "tentativas": 1,
    "http_429": 0,
-   "segundos": 5.5,
+   "segundos": 5.9,
    "erros": {}
   },
   {

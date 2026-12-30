@@ -1,6 +1,6 @@
 # Diagnóstico da coleta histórica (2024-01 a 2026-12)
 
-Rodada de 2026-12-30T09:17:29+00:00. Banco: `dados/onisciente/historico.db`.
+Rodada de 2026-12-30T18:59:02+00:00. Banco: `dados/onisciente/historico.db`.
 
 Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (ela respondeu e o dado não estava lá). As duas nunca se misturam.
 
@@ -13,8 +13,8 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Cota-parte do Estado (Secretaria da Economia de Goiás) | 7 | 7 | 0 | 0 | 56.2 |
 | Execução item a item no portal de Goiânia (TransWeb) | 448 | 448 | 0 | 0 | 336.0 |
 | Repasses federais (FNAS) | 4 | 3 | 1 | 0 | 130.6 |
-| FNDE (liberações da educação) | 1231 | 1231 | 0 | 0 | 937.1 |
-| Fundo Nacional de Saúde (repasses fundo a fundo) | 53 | 53 | 0 | 0 | 100.0 |
+| FNDE (liberações da educação) | 1231 | 1231 | 0 | 0 | 941.7 |
+| Fundo Nacional de Saúde (repasses fundo a fundo) | 56 | 56 | 0 | 0 | 143.7 |
 | folha_goiania | 1723 | 1722 | 1 | 0 | 6176.3 |
 | Portais e endereços configurados | 25 | 17 | 8 | 0 | 334.7 |
 | Impedimentos (CEPIM e inidôneos do TCU) | 5 | 2 | 3 | 0 | 3.5 |
@@ -24,7 +24,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Contratações (PNCP) | 4106 | 4106 | 0 | 0 | 70071.2 |
 | Documentos dos contratos no PNCP (quem assina pela contratada) | 4109 | 4109 | 0 | 0 | 6602.1 |
 | Documentos das contratações no PNCP (edital, termo de referência, estudo técnico) | 6952 | 6952 | 0 | 0 | 7373.8 |
-| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 20221 | 20150 | 71 | 0 | 113908.9 |
+| Detalhe das compras e contratos (PNCP e Compras.gov.br) | 20683 | 20683 | 0 | 0 | 113548.7 |
 | Diário Oficial pelo Querido Diário | 190 | 4 | 186 | 0 | 863.8 |
 | Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 4.6 |
 | SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 23.4 |
@@ -37,7 +37,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Decisões do TCM-GO | 12 | 4 | 8 | 0 | 120.0 |
 | Decisões do TCU | 10 | 9 | 1 | 1 | 131.3 |
 | Transferências constitucionais (Tesouro) | 2 | 2 | 0 | 0 | 38.2 |
-| Transferegov (transferências especiais e convênios) | 1 | 1 | 0 | 0 | 5.5 |
+| Transferegov (transferências especiais e convênios) | 1 | 1 | 0 | 0 | 5.9 |
 | Transferências federais (Portal da Transparência) | 35 | 35 | 0 | 0 | 36.5 |
 
 ## O que entrou no banco
