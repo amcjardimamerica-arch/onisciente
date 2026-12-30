@@ -43,12 +43,12 @@
   {
    "motor": "cnpj",
    "nome": "Cadastro das empresas na Receita Federal (CNPJ e QSA)",
-   "chamadas": 38,
-   "ok": 38,
+   "chamadas": 39,
+   "ok": 39,
    "falhas": 0,
-   "tentativas": 38,
+   "tentativas": 39,
    "http_429": 0,
-   "segundos": 0,
+   "segundos": 0.1,
    "erros": {}
   },
   {
@@ -76,12 +76,12 @@
   {
    "motor": "execucao_goiania",
    "nome": "Execução item a item no portal de Goiânia (TransWeb)",
-   "chamadas": 435,
-   "ok": 435,
+   "chamadas": 448,
+   "ok": 448,
    "falhas": 0,
-   "tentativas": 435,
+   "tentativas": 448,
    "http_429": 0,
-   "segundos": 335.7,
+   "segundos": 336.0,
    "erros": {}
   },
   {
