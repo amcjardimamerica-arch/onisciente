@@ -2,7 +2,7 @@
 # Só as páginas do TransWeb, que abrem ao robô. Os nomes dos campos e dos botões são os da própria página,
 # lidos em 24/12/2026; quando a página mudar, a coleta falha às claras e o nome novo entra aqui.
 base: https://www10.goiania.go.gov.br/TransWeb/
-anos: [2024, 2025, 2026]
+# Os anos lidos vêm de onisciente/escopo.py (de 2024 ao ano corrente, decisão R-02 de 31/12/2026).
 
 modulos:
   - id: ordem_cronologica

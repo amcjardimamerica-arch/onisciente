@@ -32,16 +32,16 @@ import urllib.request
 import uuid
 import zipfile
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from .. import RAIZ
+from .. import RAIZ, escopo
 from .base import AGENTE
 
 PASTA = RAIZ / "dados" / "onisciente" / "emendas"
-ANOS = (2024, 2025, 2026)
 FUSO = timezone(timedelta(hours=-3))
+ULTIMO_ANO_PUBLICADO = 2026     # até aqui o arquivo do SIOP existe: se faltar, é falha, não espera
 
 PAINEL = "https://www.goiania.go.gov.br/sing_transparencia/painel-emendas-parlamentares-2026/"
 SIOP = "https://www1.siop.planejamento.gov.br/downloads/rdf/loa{ano}.csv.gz"
@@ -242,7 +242,7 @@ def emendas_do_portal(arquivo: bytes) -> dict:
     def planilha(nome: str):
         return csv.DictReader(io.TextIOWrapper(z.open(nome), "cp1252"), delimiter=";")
 
-    pais, goias, recebido, anos = {}, {}, {}, {str(a) for a in ANOS}
+    pais, goias, recebido, anos = {}, {}, {}, {str(a) for a in anos_do_escopo()}
     for l in planilha("EmendasParlamentares.csv"):
         ano = l["Ano da Emenda"].strip()
         if ano not in anos:
@@ -277,11 +277,25 @@ def emendas_do_portal(arquivo: bytes) -> dict:
             "recebido_por_pessoa_fisica": _lista(fisicas, ("ano", "tipo"))}
 
 
+def anos_do_escopo(hoje: date | None = None) -> tuple[int, ...]:
+    """Os exercícios lidos: de 2024 ao ano corrente em Goiânia (decisão R-02, 2027 continua)."""
+    return tuple(escopo.exercicios(hoje or datetime.now(FUSO).date()))
+
+
 def ler_uniao(ler=abrir) -> dict:
     leis, provas = [], []
-    for ano in ANOS:
-        b = ler(SIOP.format(ano=ano))
-        leis.append(lei_da_uniao(ano, b.decode("utf-8-sig")))
+    anos = anos_do_escopo()
+    for ano in anos:
+        try:
+            b = ler(SIOP.format(ano=ano))
+            lei = lei_da_uniao(ano, b.decode("utf-8-sig"))
+        except Exception as e:  # noqa: BLE001
+            # O arquivo do ano corrente só sai depois da sanção da lei; os anteriores são obrigatórios.
+            if ano != anos[-1] or ano <= ULTIMO_ANO_PUBLICADO:
+                raise
+            print(f"SIOP {ano}: ainda sem o arquivo do ano ({type(e).__name__}); os anteriores seguem", file=sys.stderr)
+            continue
+        leis.append(lei)
         provas.append({"url": SIOP.format(ano=ano), "sha256": hashlib.sha256(b).hexdigest(), "linhas": leis[-1]["linhas"]})
     b = ler(PORTAL)
     portal = emendas_do_portal(b)

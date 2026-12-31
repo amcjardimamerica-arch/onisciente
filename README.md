@@ -69,7 +69,8 @@ o SICONFI, e o fluxo **Qualidade** roda os testes a cada envio.
 - **Verificação** diz o que a prova permite: confirmado só com duas fontes de
   níveis distintos; um nome igual nunca passa de indiciário; documento faltante
   é inconclusivo e vira ofício. O sistema nunca imputa crime.
-- Dados pessoais (CPF, matrícula) nunca aparecem nas telas públicas.
+- Dado de pessoa aparece como a fonte pública o divulgou: aberto quando ela publicou aberto, mascarado quando ela
+  mascarou. O sistema não oculta nem altera (decisões P-01, P-03 e P-04).
 
 ---
 

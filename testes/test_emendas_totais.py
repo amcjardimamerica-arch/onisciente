@@ -115,7 +115,10 @@ def test_o_quadro_nao_soma_goias_na_cidade_nem_autorizado_com_pago():
         assert g["uniao"] == round(sum(x.get("au", 0) for x in g["l"] if x["e"] == "f"), 2)
         assert next(x for x in g["l"] if x["t"] == "União, de comissão").get("au") is None
     mun, est, fed = q["levantado"]
-    assert abs(mun["of"] - mun["ab"]) < 5 and 0 <= est["of"] - est["ab"] < 0.001 * est["of"] and fed["of"] > fed["ab"]
+    # 31/12/2026: a Prefeitura mudou o valor de três emendas no painel; a diferença pode existir, desde que pequena e dita.
+    dif = abs(mun["of"] - mun["ab"])
+    assert dif < 0.001 * mun["of"] and ("arredondamento" if dif < 5 else "valores de emendas foram mudados") in mun["p"]
+    assert 0 <= est["of"] - est["ab"] < 0.001 * est["of"] and fed["of"] > fed["ab"]
     assert not {x[3] for x in q["lista"]} <= {e.get("numero") for e in d["emendas"]}, "as de 2024 e 2025 ficam só no quadro"
     assert d["resumo"]["municipal"]["valor"] == mun["ab"]
 

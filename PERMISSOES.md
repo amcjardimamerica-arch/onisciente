@@ -131,6 +131,6 @@ LIMITE_TOKENS_JANELA=0 python cadeoqueijo/run_diario.py
   da Lei 8.906/1994 responsabiliza o advogado por dolo ou culpa no exercício
   profissional, e delegar a subscrição a uma rotina automatizada seria culpa.
 - **Não decido severidade final.** O rótulo é triagem, não parecer.
-- **Não guardo dado de pessoa natural.** CPF, NIS, RG, telefone, e-mail e nome
-  de beneficiário são suprimidos na ingestão, antes de qualquer gravação. CNPJ
-  é preservado: é dado de pessoa jurídica e chave do controle social.
+- **Não oculto nem altero dado público.** O que a fonte divulgou aberto entra
+  aberto; o que ela divulgou mascarado fica mascarado. Quem decide mascarar é a
+  fonte, na divulgação (decisões P-01, P-03 e P-04).

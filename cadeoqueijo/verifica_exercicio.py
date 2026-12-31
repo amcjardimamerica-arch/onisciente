@@ -13,18 +13,35 @@ def a(bloco,cod,sev,selo,tit,det,norma,dados=None):
                     detalhe=det,norma=norma,dados=dados or {}))
 def brl(v): return f"R$ {float(v):,.2f}".replace(',','X').replace('.',',').replace('X','.')
 
+def ultima_edicao_do_banco():
+    """O último dia com edição do Diário no índice do SILEG lido pelo Onisciente; '' sem o banco."""
+    from verifica_mensal import dias_do_banco
+    hoje=date.today(); meses=[f"{hoje:%Y-%m}"]
+    for _ in range(3):
+        a_,m_=int(meses[-1][:4]),int(meses[-1][5:]); meses.append(f"{a_-(m_==1)}-{(m_-2)%12+1:02d}")
+    return max((d for m in meses for d in dias_do_banco(m)),default='')
+def dias_uteis_desde(iso):
+    from datetime import timedelta
+    from verifica_mensal import FERIADOS_GOIANIA
+    d,n=date.fromisoformat(iso),0
+    while d<date.today():
+        d+=timedelta(days=1); n+=d.weekday()<5 and d.isoformat() not in FERIADOS_GOIANIA.get(d.year,())
+    return n
 # ---------------- ADMINISTRATIVO ----------------
 det26=[x for x in fin.get('detalhe',[]) if (x.get('data') or '').startswith('2026')]
 tri26=[x for x in tri.get('detalhe',[]) if (x.get('data') or '').startswith('2026')]
 v26=sum(x.get('valor') or 0 for x in det26)
 
-a("ADM","PUB-01","critica","CONFIRMADO",
-  "Diário Oficial sem edição desde 29/07/2026",
-  f"Última publicação: {pub['resumo']['ultima_publicacao']} ({pub['resumo']['dias_desde_ultima']} dias corridos). "
+# 31/12/2026: o título trazia a data escrita à mão e o achado saía sempre. Agora sai só quando a última edição
+# conhecida, pela leitura semanal e pelo índice do SILEG no banco, tem mais de quinze dias úteis (o índice do SILEG atrasa).
+ultima_edicao=max([pub['resumo'].get('ultima_publicacao') or '']+[ultima_edicao_do_banco()])
+if ultima_edicao and dias_uteis_desde(ultima_edicao)>15: a("ADM","PUB-01","critica","CONFIRMADO",
+  f"Diário Oficial sem edição desde {'/'.join(reversed(ultima_edicao.split('-')))}",
+  f"Última publicação: {ultima_edicao} ({pub['resumo']['dias_desde_ultima']} dias corridos). "
   f"Dos {pub['resumo']['dias_uteis']} dias úteis da janela, {pub['resumo']['contagem'].get('INEXISTENTE',0)} sem edição. Sondagem com controle exclui falha do coletor.",
   "Artigo 37, caput, da Constituicao Federal; Artigo 8º, § 3º, III e VI da Lei 12.527/2011; "
   "Artigo 10, § 2º, da Lei municipal 9.009/2010",
-  {"ultima":pub['resumo']['ultima_publicacao'],"dias_sem_edicao":pub['resumo']['contagem'].get('INEXISTENTE',0)})
+  {"ultima":ultima_edicao,"dias_sem_edicao":pub['resumo']['contagem'].get('INEXISTENTE',0)})
 
 nc=dup.get('nao_publicados_confirmados') or dup.get('confirmados')
 ex=dup.get('atos_verificados')
@@ -49,8 +66,9 @@ a("ADM","CTA-01","alta","CONFIRMADO",
   "Artigo 2º, inciso IV, alínea b, da Lei municipal 9.009/2010",
   {"competencias_esperadas":meses26,"com_registro":0})
 
-pc=cq['extraidos']['periodicidade_prestacao_contas_meses']['valor_vigente']
-a("ADM","CTA-02","alta","CONFIRMADO",
+# Sem o prazo extraído do corpus não há critério a aplicar (antes o texto saía "a cada None meses").
+pc=(cq['extraidos'].get('periodicidade_prestacao_contas_meses') or {}).get('valor_vigente')
+if pc: a("ADM","CTA-02","alta","CONFIRMADO",
   f"Prestação de contas quadrimestral ao Conselho não demonstrada",
   f"Critério extraído do corpus: a cada {pc} meses. Em 2026 seriam devidas duas prestações "
   f"(janeiro a abril e maio a agosto). Nenhuma localizada.",

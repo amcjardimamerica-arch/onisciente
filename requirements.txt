@@ -5,3 +5,4 @@ lxml>=5.2
 pypdf>=5.0
 PyYAML>=6.0
 ocrmypdf>=16.0
+openpyxl>=3.1

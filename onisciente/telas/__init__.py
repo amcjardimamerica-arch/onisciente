@@ -168,10 +168,10 @@ def gerar(destino: Path = DESTINO, *, banco: Path = BANCO, alvo: str = "goiania"
     # A tela das entidades mostra só as OSCs; o arquivo de dados das emendas leva todas.
     por_entidade = EE.para_o_arquivo({"todas": paginas["entidades"].pop("todas")}) if "entidades" in paginas else {}
     escritos = []
-    for nome in ("app.css", "app.js", "escudo.webp"):
+    for nome in ("app.css", "topo.css", "app.js", "escudo.webp"):
         shutil.copyfile(ESTATICO / nome, destino / nome)
         escritos.append(destino / nome)
-    versao = _versao(ESTATICO / "app.css", ESTATICO / "app.js")
+    versao = _versao(ESTATICO / "app.css", ESTATICO / "topo.css", ESTATICO / "app.js")
     chaves_comum = chaves_de_fonte(comum)
     chaves = {p["id"]: chaves_comum | chaves_de_fonte(paginas[p["id"]]) for p in comum["paginas"]}
     if "indicios" in paginas:

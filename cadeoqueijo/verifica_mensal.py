@@ -33,10 +33,26 @@ SAIDA = RAIZ / "relatorios" / "mensal"
 # nacional desde 2024), Carnaval, Sexta-feira Santa e Corpus Christi (datas móveis), aniversário da cidade (24/10) e
 # N. S. Auxiliadora (24/05). 23/12/2026: o escopo passou a ser 2024 a 2026 e o 20 de novembro entrou.
 _FIXOS = ("01-01", "04-21", "05-01", "05-24", "09-07", "10-12", "10-24", "11-02", "11-15", "11-20", "12-25")
-_MOVEIS = {2024: ("02-12", "02-13", "03-29", "05-30"),
-           2025: ("03-03", "03-04", "04-18", "06-19"),
-           2026: ("02-16", "02-17", "04-03", "06-04")}
-FERIADOS_GOIANIA = {ano: {f"{ano}-{d}" for d in _FIXOS + moveis} for ano, moveis in _MOVEIS.items()}
+PRIMEIRO_EXERCICIO = 2024          # decisão R-01; sem fim, pela R-02 (31/12/2026: 2027 continua)
+
+
+def _pascoa(ano):
+    """O domingo de Páscoa (calendário gregoriano, algoritmo de Meeus)."""
+    a, b, c = ano % 19, ano // 100, ano % 100
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    k = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    m = (a + 11 * h + 22 * k) // 451
+    mes, dia = divmod(h + k - 7 * m + 114, 31)
+    return date(ano, mes, dia + 1)
+
+
+def feriados_de_goiania(ano):
+    """Os feriados do ano. Os móveis saem da Páscoa: Carnaval (segunda e terça), Sexta-feira Santa e Corpus Christi."""
+    moveis = {(_pascoa(ano) + timedelta(days=n)).isoformat() for n in (-48, -47, -2, 60)}
+    return {f"{ano}-{d}" for d in _FIXOS} | moveis
+
+
+FERIADOS_GOIANIA = {ano: feriados_de_goiania(ano) for ano in range(PRIMEIRO_EXERCICIO, 2100)}
 FERIADOS_GOIANIA_2026 = FERIADOS_GOIANIA[2026]
 
 MESES = {1: "janeiro", 2: "fevereiro", 3: "março", 4: "abril", 5: "maio",
@@ -120,7 +136,7 @@ def analisa_mes(competencia: str) -> dict:
     achados = []
 
     if ano not in FERIADOS_GOIANIA:
-        raise ValueError(f"competência {competencia} fora do escopo de 2024 a 2026 (decisão R-01)")
+        raise ValueError(f"competência {competencia} anterior ao escopo, que começa em 2024 (decisão R-01)")
     # A receita mensal com o IGD por competência existe só para 2026 (dados/receita_mensal_2026.json). Nos demais
     # exercícios REC-M e IGD-M não são aplicados aqui, e a verificação diz isso (nao_aplicados), em vez de calar:
     # a receita e o IGD desses anos são conferidos pelo banco do Onisciente (matriz contábil e repasses do FNAS).

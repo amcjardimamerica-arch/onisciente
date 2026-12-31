@@ -140,9 +140,6 @@ decisoes:
       - testes/test_escopo.py::test_recorte_registra_rodada_propria_e_a_cadeia_continua_integra
     pendente_do_usuario:
       - >-
-        Em janeiro de 2027 a coleta segue (2027 entra) ou para em 2026? Hoje o escopo tem começo (2024-01) e
-        não tem fim; se for para parar em 2026, basta um ultimo_exercicio no alvo e uma linha em escopo.py.
-      - >-
         Os casos de fronteira (onisciente/recorte.py, FRONTEIRA) ficam no banco até a decisão: emendas de
         exercícios anteriores com restos a pagar pagos, convênios de emendas anteriores a 2024, acórdãos do TCU
         de 2022 e 2023 sobre Goiânia, contas irregulares julgadas antes de 2024 e sanções encerradas antes
@@ -333,3 +330,76 @@ decisoes:
       - testes/test_gratuidade.py::test_tela_das_procuracoes_indica_so_fonte_gratuita
       - testes/test_gratuidade.py::test_requisitos_nao_pedem_consulta_paga
       - testes/test_gratuidade.py::test_o_pedido_gratuito_das_procuracoes_esta_na_aba_dados_sem_publicacao
+
+  - id: R-02
+    data: "2026-12-31T18:44Z"
+    texto_do_usuario: >-
+      1 continua
+    regra: >-
+      Resposta à pergunta "em 2027 a coleta segue ou para em 2026?": segue. O escopo começa em 2024 (R-01) e não tem
+      fim. 2027 entra em janeiro sem mexer em código: os anos lidos, os feriados e o último mês do intervalo saem do
+      calendário (onisciente/escopo.py, exercicios), e nenhum módulo de coleta escreve os anos um a um.
+    cumprida_em:
+      - onisciente/escopo.py (exercicios, do primeiro exercício ao ano corrente)
+      - onisciente/coletores/portal_goiania.py e emendas_fontes.py (os anos vêm do escopo)
+      - cadeoqueijo/verifica_mensal.py (os feriados de qualquer ano e o fim da trava em 2026)
+      - .github/workflows/onisciente-historico.yml (o último mês vazio é o mês corrente)
+    travas:
+      - testes/test_decisoes_31_12.py
+    pendente_do_usuario:
+      - >-
+        A aba Emendas mostra as emendas da lei orçamentária de 2026. As de 2027 entram quando a lei orçamentária de
+        2027 for publicada e o texto dela for guardado em corpus/orcamento.
+
+  - id: P-04
+    data: "2026-12-31T18:44Z"
+    texto_do_usuario: >-
+      2 se o dado é público e não mascarou mantenha como está. O critério de mascarar é na divulgação e não na
+      coleta, pois tratam-se de dados públicos
+    regra: >-
+      Confirma P-01 e P-03. Quem decide mascarar é a fonte, quando divulga. O que ela publicou aberto entra e aparece
+      aberto; o que ela publicou mascarado fica mascarado. Nenhum texto do sistema promete ocultar dado de pessoa.
+    revoga:
+      - o_que: >-
+          As frases que prometiam o contrário: "CPF e matrícula nunca aparecem nas telas públicas" (README.md), "Não
+          guardo dado de pessoa natural" (PERMISSOES.md) e "Pessoas físicas aparecem sem documento" (tela Contratos).
+    cumprida_em:
+      - README.md, PERMISSOES.md e onisciente/telas/estatico/app.js
+    travas:
+      - testes/test_decisoes_31_12.py
+      - testes/test_dado_integral.py
+
+  - id: A-01
+    data: "2026-12-31T18:44Z"
+    texto_do_usuario: >-
+      3 não. avaliação deve ser feita de forma externa no duet
+    regra: >-
+      O Onisciente não avalia com inteligência artificial. Ele coleta, confere por regra fixa e publica o dossiê; a
+      avaliação é feita fora dele, no Duet. O dossiê de domingo sai pronto para essa avaliação e não aparece mais como
+      pendência do sistema. Nenhum fluxo chama modelo para julgar, mesmo que exista uma chave no repositório.
+    cumprida_em:
+      - cadeoqueijo/avaliacao_dominical.py e .github/workflows/domingo-avaliacao.yml (só o dossiê)
+      - onisciente/conferencias/heranca.py (a situação de cada dossiê)
+    travas:
+      - testes/test_decisoes_31_12.py
+
+  - id: L-03
+    data: "2026-12-31T18:44Z"
+    texto_do_usuario: >-
+      Melhore a aba superior de navegação do onisciente. Quero as opções sem a barra de rolagem horizontal e não ocupe
+      mais espaço do que ja está. Coloque a logomarca do onisciente em um fundo branco que destaque o escudo, asas e
+      olho da logomarca. no azul ela está apagada. A logomarca deve ocupar a parte esquerda da barra superior de
+      navegação, componto verticalmente toda a extensão dela e deixando espaço à direita para os icones e botões de
+      navegação. estes botões de navegação devem ser criativos e com UX de fácil navegação pelo sistema
+    regra: >-
+      O topo é um só, na entrada e em toda tela: a marca no painel branco à esquerda, da altura da barra; à direita, o
+      Início, as seis etapas do gasto como setas encaixadas, cada uma com a sua cor, as ferramentas e o Menu; embaixo,
+      os alertas (entrada) ou as telas da aba e o recorte (detalhe). Nada rola para o lado e a altura não passa da que
+      havia. O tema de alerta que não cabe na linha fica em "Todos os temas".
+    cumprida_em:
+      - onisciente/telas/pagina.py (topo e trilha, usados também por constelacao.py)
+      - onisciente/telas/estatico/topo.css
+      - onisciente/telas/estatico/constelacao/constelacao.js (faixa e abas)
+    travas:
+      - testes/test_telas.py
+      - testes/test_constelacao.py

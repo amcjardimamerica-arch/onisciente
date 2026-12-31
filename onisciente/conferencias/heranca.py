@@ -639,18 +639,22 @@ def aplicar_gato(fichas: list[Ficha], corpus: dict[tuple, Norma]) -> ReguaDoGato
 
 # --- O Fogo: o julgamento dominical ligado às fichas ---------------------------------------------------
 
+# A marca dos dossiês sem avaliação: a de hoje e a dos arquivos anteriores a 31/12/2026.
+SEM_AVALIACAO = ("AVALIACAO_EXTERNA", "AVALIACAO_PENDENTE_DE_MODELO")
+
+
 @dataclass
 class Julgamento:
     dia: date
     consolida: str | None   # a competência consolidada naquele domingo, se houver
-    julgado: bool           # o modelo julgou (senão, só o dossiê determinístico)
+    julgado: bool           # o arquivo traz a avaliação (senão, só o dossiê; decisão A-01)
     arquivo: str
     sha256: str
     texto: str
 
     @property
     def situacao(self) -> str:
-        return "julgado pelo modelo" if self.julgado else "pendente de modelo, só com o dossiê determinístico"
+        return "com avaliação" if self.julgado else "dossiê pronto, avaliação feita fora do sistema"
 
 
 def julgamentos(raiz: Path) -> list[Julgamento]:
@@ -664,7 +668,7 @@ def julgamentos(raiz: Path) -> list[Julgamento]:
         bruto = arq.read_bytes()
         texto = bruto.decode("utf-8", "replace")
         m = re.search(r"Competência consolidada neste domingo:\s*(\d{4}-\d{2})", texto)
-        saida.append(Julgamento(dia, m[1] if m else None, "AVALIACAO_PENDENTE_DE_MODELO" not in texto,
+        saida.append(Julgamento(dia, m[1] if m else None, not any(m in texto for m in SEM_AVALIACAO),
                                 str(arq.relative_to(raiz)), hashlib.sha256(bruto).hexdigest(), texto))
     return saida
 

@@ -127,12 +127,20 @@ def _da_uniao(u: dict, resumo: dict, f: dict | None) -> list[dict]:
                   f"a parte que veio para prefeitura, fundo ou entidade sem fins lucrativos de Goiás. Saíram da aba {f['fora']['n']} emendas de outros estados, que só pagaram alguém com sede em Goiânia."}]
 
 
+def _diferenca_do_painel(d: float) -> str:
+    """O que separa o painel da Prefeitura do total da lei, no dia da leitura."""
+    if abs(d) < 5:
+        return f"A diferença, de {abs(d):.0f} reais, é de arredondamento do painel."
+    return (f"O painel da Prefeitura soma {milhoes(abs(d))} {'a mais' if d > 0 else 'a menos'} do que a lei: valores de emendas "
+            "foram mudados no painel depois da lei.")
+
+
 def levantado(cfg: dict, u: dict, resumo: dict, anexo: dict, destino: dict | None = None, federal: dict | None = None) -> list[dict]:
     """A aba contra o total oficial de 2026: quanto falta, e por quê."""
     est, oficial_m = anexo["versoes"][-1], next(f for f in cfg["fontes"] if f["id"] == "municipio")["anos"][2026]["autorizado"]
     return [
         {"t": "Emendas dos vereadores", "of": oficial_m, "ab": resumo["municipal"]["valor"], "s": "ok",
-         "p": "Nada falta: as 977 emendas da lei estão na aba. A diferença, de 2 reais, é de arredondamento do painel."},
+         "p": "Nada falta: as 977 emendas da lei estão na aba. " + _diferenca_do_painel(resumo["municipal"]["valor"] - oficial_m)},
         _deputados(est, resumo["estadual"], destino or {}),
         *_da_uniao(u, resumo, federal),
     ]

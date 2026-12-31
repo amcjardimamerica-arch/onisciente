@@ -64,6 +64,8 @@ ICONES = {
     # 24/12/2026: o portal da Prefeitura (a janela com as linhas publicadas).
     "portal": ('<rect x="3.5" y="4.5" width="17" height="15" rx="1.6"/><path d="M3.5 8.8h17"/><path d="M6.2 6.7h.01M8.4 6.7h.01"/>'
                '<path d="M7 12.2h10M7 15.6h6.5"/>'),
+    "menu": '<path d="M4 7h16M4 12h16M4 17h10"/>',
+    "guia": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/>',
     "consulta": '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/><path d="M8 10.5h5"/>',
     "secretarias": ('<path d="M4 21V5.5L12 3v18M12 8.5l8 2V21M3 21h18"/>'
                     '<path d="M7 8.5h2M7 12h2M7 15.5h2M15 13.5h2M15 17h2"/>'),
@@ -177,6 +179,16 @@ NOME_LONGO = {"inicio": "Início", "origem": "Origem do dinheiro", "orcamento": 
               "sempub": "Dados sem Publicação"}
 
 
+# O nome curto que cabe no botão do topo e a cor de cada etapa (as mesmas da Constelação: ETC em constelacao.js).
+NOME_CURTO = {"sempub": "Sem publicação", "portal": "Portais"}
+COR_DA_ETAPA = {"origem": "#0E9FB5", "orcamento": "#6366F1", "contratacao": "#E2580F", "liquidacao": "#8B3FD9",
+                "pagamento": "#D6336C", "prestacao": "#B57C05"}
+
+
+def _destino(aid: str) -> str:
+    return f"{ABA_DIRETA[aid]}.html" if aid in ABA_DIRETA else f"index.html#{aid}"
+
+
 def aba_da_tela(pid: str) -> str:
     """A aba de uma tela de detalhe (a primeira que a lista, na ordem do gasto)."""
     return next((a[0] for a in ABAS if pid in a[4]), "inicio")
@@ -195,42 +207,68 @@ def menu_telas(paginas: list[dict], atual: str = "") -> str:
             itens.append(f'<a href="{t}.html" data-pagina="{t}"{" aria-current=\"page\"" if t == atual else ""}>'
                          f'{escape(tit[t])}</a>')
         if itens:
-            blocos.append(f'<div><b>{escape(NOME_LONGO[aid])}</b>{"".join(itens)}</div>')
+            cor = f' style="--c:{COR_DA_ETAPA[aid]}"' if aid in COR_DA_ETAPA else ""
+            blocos.append(f'<div{cor}><b><a href="{_destino(aid)}" data-aba="{aid}">{escape(NOME_LONGO[aid])}</a></b>'
+                          f'{"".join(itens)}</div>')
     resto = [p for p in paginas if p["id"] not in vistas]
     if resto:
         blocos.append('<div><b>Outras</b>' + "".join(f'<a href="{p["id"]}.html" data-pagina="{p["id"]}">'
                                                     f'{escape(p["titulo"])}</a>' for p in resto) + '</div>')
-    return (f'<details class="menu-telas" id="menu-telas"><summary>Telas</summary>'
+    return (f'<details class="menu-telas" id="menu-telas"><summary>{icone("menu")}Menu</summary>'
             f'<nav aria-label="Todas as telas de detalhe">{"".join(blocos)}</nav></details>')
 
 
-def regua(paginas: list[dict], atual: str) -> str:
-    """O topo de cada tela de detalhe, no desenho novo: a marca (que leva à Constelação e Mosaico), a trilha das
-    abas com o total de alertas do recorte em cada uma (app.js), o menu de todas as telas e, logo abaixo, a faixa
-    da aba com as telas de detalhe dela e o recorte."""
+def trilha(paginas: list[dict], aba: str) -> str:
+    """Os botões do topo, iguais na entrada e nas telas de detalhe: o Início, as seis etapas do gasto como setas
+    encaixadas e as ferramentas. Cada um com o ícone, o nome e o total de alertas do recorte."""
+    ids = {p["id"] for p in paginas}
+    casa, etapas, ferramentas = [], [], []
+    for aid, nome, passo, ic, telas in ABAS:
+        corrente = ' aria-current="step"' if aid == aba else ""
+        num = f'<span class="num">{passo}</span>' if passo else ""
+        classe = "tp-etapa" if passo else "casa" if aid == "inicio" else "ferr"
+        cor = f' style="--c:{COR_DA_ETAPA[aid]}"' if passo else ""
+        botao = (f'<a href="{_destino(aid)}" data-aba="{aid}" data-telas="{" ".join(t for t in telas if t in ids)}"'
+                 f'{corrente} class="{classe}"{cor} title="{escape(NOME_LONGO[aid])}"><span class="cima">{num}{icone(ic)}'
+                 f'<span class="cnt" data-total="{aid}"></span></span>'
+                 f'<span class="rotulo">{escape(NOME_CURTO.get(aid, nome))}</span></a>')
+        (etapas if passo else casa if aid == "inicio" else ferramentas).append(botao)
+    sep = '<span class="sep" aria-hidden="true"></span>'
+    return (f'<nav class="trilha" id="fluxo" aria-label="Trilha do dinheiro e ferramentas">{"".join(casa)}'
+            f'<span class="tp-etapas">{"".join(etapas)}</span>{sep}{"".join(ferramentas)}</nav>')
+
+
+# Os menus do topo fecham ao clicar fora, ao escolher um item e com Esc.
+_FECHA_MENUS = ("<script>(function(){var q='.topo details[open]';function f(e){if(e&&!e.target.isConnected)return;document.querySelectorAll(q).forEach("
+                "function(d){if(!e||!d.contains(e.target)||(e.target.closest&&e.target.closest('nav a')))d.open=false})}"
+                "document.addEventListener('click',f);document.addEventListener('keydown',function(e){if(e.key!=='Escape')"
+                "return;var d=document.querySelector(q);if(d){d.open=false;d.querySelector('summary').focus()}})})()</script>")
+
+
+def topo(paginas: list[dict], aba: str, segunda_linha: str, *, atual: str = "", acoes: str = "") -> str:
+    """O topo inteiro (decisão L-03, 31/12/2026): a marca no painel branco, da altura da barra, e à direita as duas
+    linhas, os botões e o que é próprio da tela. Uma função só, para a entrada e o detalhe nunca se separarem."""
+    return f"""<header class="topo">
+  <a class="marca" href="index.html" aria-label="Onisciente: a Constelação e Mosaico, entrada do painel">
+    <img src="escudo.webp" alt="" width="240" height="180"><span class="nm">Onisci<span>ente</span></span>
+  </a>
+  <div class="topo-corpo">
+    <div class="topo-nav">{trilha(paginas, aba)}<div class="acoes">{menu_telas(paginas, atual)}{acoes}</div></div>
+    {segunda_linha}
+  </div>
+</header>{_FECHA_MENUS}"""
+
+
+def telas_da_aba(paginas: list[dict], atual: str) -> tuple[str, str, str]:
+    """A aba da tela, o ícone dela e as telas de detalhe que ela tem, em botões."""
     aba = aba_da_tela(atual)
     tit = {p["id"]: p for p in paginas}
-    partes = []
-    for aid, nome, passo, _ic, telas in ABAS:
-        if aid == "cruzamento":
-            partes.append('<span class="sep" aria-hidden="true"></span>')
-        num = f'<span class="num">{passo}</span>' if passo else ""
-        corrente = ' aria-current="step"' if aid == aba else ""
-        destino = f"{ABA_DIRETA[aid]}.html" if aid in ABA_DIRETA else f"index.html#{aid}"
-        partes.append(f'<a href="{destino}" data-aba="{aid}" data-telas="{" ".join(t for t in telas if t in tit)}"'
-                      f'{corrente} title="{escape(NOME_LONGO[aid])}">{num}{escape(nome)}'
-                      f'<span class="cnt" data-total="{aid}"></span></a>')
-        if aid == "inicio":
-            partes.append('<span class="sep" aria-hidden="true"></span>')
-        elif passo and passo < 6:
-            partes.append('<span class="seta" aria-hidden="true">›</span>')
     _a, _n, _p, ic, telas = next(a for a in ABAS if a[0] == aba)
     chips = "".join(
         f'<a href="{t}.html" data-pagina="{t}"{" aria-current=\"page\"" if t == atual else ""}>'
         f'<span class="tela-nome">{escape(tit[t]["titulo"])}</span><span class="cont" data-cont="{t}"></span></a>'
         for t in telas if t in tit)
-    return (f'<nav class="trilha" id="fluxo" aria-label="Trilha do dinheiro e ferramentas">{"".join(partes)}</nav>'
-            f'{menu_telas(paginas, atual)}', aba, ic, chips)
+    return aba, ic, chips
 
 
 _ICONE_DA_CONSULTA = {"indicios": "alerta", "secretarias": "secretarias", "leis": "normas", "sem_publicacao": "oficio"}
@@ -240,9 +278,24 @@ def html(pagina: dict, comum: dict, dados: dict, fontes: dict, indice: list, *, 
     """Uma página completa. ``pagina`` é a entrada de ``comum['paginas']``."""
     pid = pagina["id"]
     titulo = f"{pagina['titulo']} · Onisciente"
-    topo, aba, ic_aba, chips = regua(comum["paginas"], pid)
+    aba, ic_aba, chips = telas_da_aba(comum["paginas"], pid)
     alvo = comum["alvo"]
     descricao = f"{pagina['pergunta']}. {alvo['nome']}."
+    faixa = f"""<div class="faixa-aba" id="faixa-aba" aria-label="Telas da aba e recorte dos dados">
+  <span class="rot">{icone(ic_aba)}{escape(NOME_LONGO[aba])}</span>
+  <nav class="telas-aba" aria-label="Telas de detalhe da aba">{chips}</nav>
+  <form class="recorte" id="recorte" data-aberto="false" aria-label="Recorte dos dados" onsubmit="return false">
+    <p class="resumo-recorte" id="resumo-recorte" aria-live="polite"></p>
+    <label>Alvo<select id="sel-alvo" aria-label="Alvo" title="Alvo" name="alvo"></select></label>
+    <label>Período<select id="sel-periodo" aria-label="Período" title="Período" name="c"></select></label>
+    <label>Secretaria<select id="sel-secretaria" aria-label="Secretaria" title="Secretaria" name="s"></select></label>
+    <div class="botoes">
+      <button type="button" class="bt" id="bt-recorte" aria-expanded="false" hidden>Recorte</button>
+      <button type="button" class="bt primario" id="bt-apresentar" title="Modo apresentação (tecla P)">▶ <span class="longo">Apresentar</span></button>
+      <button type="button" class="bt" id="bt-tema" aria-label="Alternar tema claro e escuro">◐</button>
+    </div>
+  </form>
+</div>"""
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -255,32 +308,13 @@ def html(pagina: dict, comum: dict, dados: dict, fontes: dict, indice: list, *, 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTES_GOOGLE}">
 <link rel="stylesheet" href="app.css?v={versao_estatico}">
+<link rel="stylesheet" href="topo.css?v={versao_estatico}">
 <script>try{{var t=localStorage.getItem('onisciente.tema');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head>
 <body data-pagina="{pid}">
 {simbolos()}
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="topo">
-  <a class="marca" href="index.html" aria-label="Onisciente: a Constelação e Mosaico, entrada do painel">
-    <img src="escudo.webp" alt="" width="30" height="34"><span class="nm">Onisci<span>ente</span></span>
-  </a>
-  {topo}
-</header>
-<div class="faixa-aba" id="faixa-aba" aria-label="Telas da aba e recorte dos dados">
-  <span class="rot">{icone(ic_aba)}{escape(NOME_LONGO[aba])}</span>
-  <nav class="telas-aba" aria-label="Telas de detalhe da aba">{chips}</nav>
-  <form class="recorte" id="recorte" data-aberto="false" aria-label="Recorte dos dados" onsubmit="return false">
-    <p class="resumo-recorte" id="resumo-recorte" aria-live="polite"></p>
-    <label>Alvo<select id="sel-alvo" name="alvo"></select></label>
-    <label>Período<select id="sel-periodo" name="c"></select></label>
-    <label>Secretaria<select id="sel-secretaria" name="s"></select></label>
-    <div class="botoes">
-      <button type="button" class="bt" id="bt-recorte" aria-expanded="false" hidden>Recorte</button>
-      <button type="button" class="bt primario" id="bt-apresentar" title="Modo apresentação (tecla P)">▶ <span class="longo">Apresentar</span></button>
-      <button type="button" class="bt" id="bt-tema" aria-label="Alternar tema claro e escuro">◐</button>
-    </div>
-  </form>
-</div>
+{topo(comum["paginas"], aba, faixa, atual=pid)}
 <main id="conteudo" class="wrap" tabindex="-1">
   <header class="cabeca">
     <div>

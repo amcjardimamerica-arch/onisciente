@@ -146,7 +146,7 @@ def main():
       {"consultoria":0,"pessoal_proprio":0})
 
     a("CMAS-FIN-05","critica","CONFIRMADO",
-      "Piso federal do Índice cumprido em 22,6%",
+      f"Piso federal do Índice cumprido em {str(igd['afericao']['cumprimento_percentual']).replace('.', ',')}%",
       f"Dos {brl(total)} da ação, apenas "
       f"{brl(igd['dotacao_do_conselho']['federal_fonte_do_indice'])} vêm da fonte 1660, "
       f"onde trafega o Índice de Gestão Descentralizada. O devido é "

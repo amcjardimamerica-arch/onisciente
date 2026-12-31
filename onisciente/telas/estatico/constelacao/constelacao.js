@@ -394,20 +394,26 @@ function lista(fs){const el=$('#lista');const l=(S.lista||fs||fichasFoco()).filt
  el.querySelectorAll('.ficha').forEach(x=>x.onclick=()=>x.classList.toggle('on'));const m=$('#maisL');if(m)m.onclick=()=>{S.lim+=60;lista(fs)}}
 
 /* =================== faixa de alertas, abas, tempo =================== */
-function faixa(){const el=$('#alertas');const base=F.filter(f=>S.grav.has(f.gr)&&S.cond.has(f.cd)&&(!f.ms.length||f.ms.some(m=>m>=S.a&&m<=S.b)));const cT=d3.rollup(base,v=>v.length,f=>f.tema);
- const porEt=[0,1,2,3,4,5].map(e=>Object.keys(TEMA).filter(t=>TEMA_ET[t]===e&&fTema.has(t)));
- el.innerHTML=`<span class="rot">Trilha de alertas</span>`+porEt.map((ts,e)=>`<div class="chips" title="${ETN[e]}">${ts.map(t=>`<button class="chip ${S.temas.has(t)?'on':''} ${cT.get(t)?'':'zero'}" data-t="${t}"><i style="background:${ETC[e]}"></i>${TEMA[t]}<b>${N(cT.get(t)||0)}</b></button>`).join('')}</div>`).join('<span class="div"></span>')+
-  `<span class="div"></span><div class="chips">${GN.map((g,i)=>`<button class="chip ${S.grav.has(i)?'on':''}" data-g="${i}"><i style="background:${GC[i]}"></i>${g}</button>`).join('')}<button class="chip ${S.cond.has(0)?'on':''}" data-c="0"><i style="background:#E07B00;border-radius:2px"></i>alerta</button><button class="chip ${S.cond.has(1)?'on':''}" data-c="1"><i style="background:${SDC};border-radius:2px"></i>sem dado</button></div>`+
-  (filtroAtivo()?'<button class="limpar" id="limpa">limpar filtro</button>':'');
+// A linha dos alertas (31/12/2026, sem barra de rolagem): mostra os temas que cabem, os de mais fichas e os
+// escolhidos primeiro; todos os temas, por etapa, ficam na caixa "todos". A gravidade e a condição ficam à direita.
+function faixa(){const el=$('#alertas');const aberta=!!el.querySelector('.tp-mais[open]'),foco=el.contains(document.activeElement)?['t','g','c'].map(k=>document.activeElement.dataset[k]!=null&&`${document.activeElement.closest('.caixa')?'.caixa ':''}[data-${k}="${document.activeElement.dataset[k]}"]`).find(Boolean):null;
+ const base=F.filter(f=>S.grav.has(f.gr)&&S.cond.has(f.cd)&&(!f.ms.length||f.ms.some(m=>m>=S.a&&m<=S.b)));const cT=d3.rollup(base,v=>v.length,f=>f.tema);
+ const temas=Object.keys(TEMA).filter(t=>fTema.has(t)).sort((a,b)=>TEMA_ET[a]-TEMA_ET[b]);
+ const chip=t=>`<button type="button" class="chip ${S.temas.has(t)?'on':''} ${cT.get(t)?'':'zero'}" aria-pressed="${S.temas.has(t)}" data-t="${t}" title="${ETN[TEMA_ET[t]]}"><i style="background:${ETC[TEMA_ET[t]]}"></i>${TEMA[t]}<b>${N(cT.get(t)||0)}</b></button>`;
+ const gc=GN.map((g,i)=>`<button type="button" class="chip ${S.grav.has(i)?'on':''}" aria-pressed="${S.grav.has(i)}" data-g="${i}"><i style="background:${GC[i]}"></i>${g}</button>`).join('')+`<button type="button" class="chip ${S.cond.has(0)?'on':''}" aria-pressed="${S.cond.has(0)}" data-c="0"><i style="background:#E07B00;border-radius:2px"></i>alerta</button><button type="button" class="chip ${S.cond.has(1)?'on':''}" aria-pressed="${S.cond.has(1)}" data-c="1"><i style="background:${SDC};border-radius:2px"></i>sem dado</button>`;
+ el.innerHTML=`<span class="rot">Alertas</span><details class="tp-mais"${aberta?' open':''}><summary>${S.temas.size?S.temas.size+' de ':'Todos os '}${temas.length} temas</summary><div class="caixa">${[0,1,2,3,4,5].map(e=>[e,temas.filter(t=>TEMA_ET[t]===e)]).filter(x=>x[1].length).map(([e,ts])=>`<div style="--c:${ETC[e]}"><b class="tit">${ETN[e]}</b><div class="chips">${ts.map(chip).join('')}</div></div>`).join('')}<div><b class="tit">Gravidade e condição</b><div class="chips">${gc}</div></div></div></details><div class="chips temas">${temas.map(chip).join('')}</div><span class="div"></span><div class="chips gc">${gc}</div>`+
+  (filtroAtivo()?'<button type="button" class="limpar" id="limpa">limpar filtro</button>':'');
+ const sai=temas.slice().sort((a,b)=>S.temas.has(a)-S.temas.has(b)||(cT.get(a)||0)-(cT.get(b)||0)),faixaT=el.querySelector('.temas');
+ while(sai.length&&el.scrollWidth>el.clientWidth+1){const b=faixaT.querySelector(`[data-t="${sai.shift()}"]`);if(b)b.remove()}
  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;S.temas.has(t)?S.temas.delete(t):S.temas.add(t);tudo(false)});
  el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;if(S.grav.has(g)&&S.grav.size>1)S.grav.delete(g);else S.grav.add(g);tudo(false)});
  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=+b.dataset.c;if(S.cond.has(c)&&S.cond.size>1)S.cond.delete(c);else S.cond.add(c);tudo(false)});
- const l=$('#limpa');if(l)l.onclick=()=>{S.temas.clear();S.grav=new Set([0,1,2]);S.cond=new Set([0,1]);tudo(false)}}
-function abas(){const el=$('#abas');const cnt=a=>{const fi=a.et!=null?fEt.get(a.et)||[]:a.id==='inicio'||a.id==='desconf'?F.map(f=>f.i):a.id==='cruzamento'?uniq(...D.grupos.map((g,gi)=>NO.grupo(gi).fi)):a.id==='secretarias'?F.filter(f=>f.secs.length).map(f=>f.i):F.map(f=>f.i);return fi.filter(passa).length};
- el.innerHTML=ABAS.map((a,i)=>{const sel=S.aba===a.id;const pre=a.et!=null?`<span class="num">${a.et+1}</span>`:'';const seta=a.et!=null&&a.et<5?'<span class="seta">›</span>':'';const sep=(a.id==='cruzamento')?'<span class="sep"></span>':'';
-  return`${sep}<button role="tab" aria-selected="${sel}" data-a="${a.id}">${pre}${a.id==='prestacao'?'Prestação':a.id==='origem'?'Origem':a.nome}<span class="cnt">${N(cnt(a))}</span></button>${a.id==='inicio'?'<span class="sep"></span>':seta}`}).join('')
-  +[...((D.telas||{}).emendas||[]),...((D.telas||{}).sempub||[])].map(([t,nome,q])=>`<a class="aba-pag" href="${E(t)}.html" title="${E(q)}">${E(nome)}</a>`).join('');
- el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>trocaAba(b.dataset.a))}
+ const l=$('#limpa');if(l)l.onclick=()=>{S.temas.clear();S.grav=new Set([0,1,2]);S.cond=new Set([0,1]);tudo(false)};
+ const f=foco&&el.querySelector(foco);if(f)f.focus()}
+// Os botões do topo já vêm prontos na página (pagina.trilha, em Python): aqui só a aba atual e as contagens.
+function abas(){const cnt=a=>{const fi=a.et!=null?fEt.get(a.et)||[]:a.id==='inicio'||a.id==='desconf'?F.map(f=>f.i):a.id==='cruzamento'?uniq(...D.grupos.map((g,gi)=>NO.grupo(gi).fi)):null;return fi?fi.filter(passa).length:null};
+ document.querySelectorAll('#fluxo [data-aba]').forEach(b=>{const a=ABA(b.dataset.aba);if(!a)return;S.aba===a.id?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');const n=cnt(a);b.querySelector('.cnt').innerHTML=n==null?'':N(n)+'<span class="sr"> alertas no período</span>'})}
+document.querySelectorAll('.topo a[data-aba]').forEach(b=>{if(ABA(b.dataset.aba))b.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();trocaAba(b.dataset.aba)}});
 function trocaAba(id){if(!ABA(id))return;S.aba=id;try{history.replaceState(null,'','#'+id)}catch(e){}S.sel=null;S.pilha=[];S.lista=null;S.lim=60;tr=d3.zoomIdentity;d3.select(cv).call(zoom.transform,tr);nodes=[];abas();montarConst();mosaico()}
 function tudo(reconst){S.lista=null;abas();faixa();if(reconst)montarConst(false);else desenhar();mosaico()}
 let tl,brushG,brush,xT,tocando=null;
@@ -435,7 +441,7 @@ $('#abreCons').onclick=()=>$('#gav').classList.add('on');$('#fechaCons').onclick
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||!D.meses.length)return;if(e.key==='Escape'){if(S.sel)selecionar(null);$('#gav').classList.remove('on')}const k=+e.key;if(k>=1&&k<=6)trocaAba(ABAS.find(a=>a.et===k-1).id);if(e.key==='0')trocaAba('inicio')});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-copiar]');if(b&&navigator.clipboard)navigator.clipboard.writeText(b.dataset.copiar).then(()=>{b.textContent='copiado'}).catch(()=>{})});
 addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(D.meses.length&&ABA(h)&&h!==S.aba)trocaAba(h)});
-let rz;addEventListener('resize',()=>{if(!D.meses.length)return;clearTimeout(rz);rz=setTimeout(()=>{tamanho();tempo();montarConst(false);mosaico()},150)});
+let rz;addEventListener('resize',()=>{if(!D.meses.length)return;clearTimeout(rz);rz=setTimeout(()=>{faixa();tamanho();tempo();montarConst(false);mosaico()},150)});
 
 /* início */
 // Sem nenhum mês no banco (site gerado antes da primeira coleta), a tela diz isso e não desenha (revisão de 22/12/2026).

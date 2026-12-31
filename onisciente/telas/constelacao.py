@@ -242,11 +242,15 @@ def _consulta(comum: dict | None) -> str:
 
 def html(d: dict, comum: dict | None = None) -> str:
     """A página inteira: o desenho do modelo, a biblioteca D3 e os dados embutidos."""
-    from .pagina import menu_telas
+    from .pagina import icone, simbolos, topo
     corpo = (ESTATICO / "corpo.html").read_text(encoding="utf-8")
-    corpo = corpo.replace("<!--TELAS-->", menu_telas((comum or {}).get("paginas") or []))
+    guia = f'<button type="button" class="bt-esc" id="abreCons">{icone("guia")}Guia</button>'
+    corpo = simbolos() + corpo.replace("<!--TOPO-->", topo(
+        (comum or {}).get("paginas") or [], "inicio",
+        '<div class="alertas" id="alertas" role="group" aria-label="Filtro dos alertas"></div>', acoes=guia))
     corpo = corpo.replace("<!--CONSULTA-->", _consulta(comum))
-    css = (ESTATICO / "constelacao.css").read_text(encoding="utf-8")
+    css = ((ESTATICO / "constelacao.css").read_text(encoding="utf-8")
+           + (ESTATICO.parent / "topo.css").read_text(encoding="utf-8"))
     js = (ESTATICO / "constelacao.js").read_text(encoding="utf-8")
     d3 = (ESTATICO / "d3.v7.min.js").read_text(encoding="utf-8")
     dados_js = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

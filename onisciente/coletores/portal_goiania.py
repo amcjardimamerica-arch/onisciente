@@ -29,7 +29,7 @@ from urllib.parse import urljoin
 
 import yaml
 
-from .. import RAIZ
+from .. import RAIZ, escopo
 from . import goiania_transweb as tw
 from .base import Leitura, ler as ler_url
 
@@ -40,7 +40,10 @@ MESES = ("Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "A
 
 
 def carregar_config(caminho: Path = CONFIG) -> dict:
-    return yaml.safe_load(caminho.read_text(encoding="utf-8"))
+    """A configuração, com ``anos`` acompanhando o calendário: de 2024 ao ano corrente (decisão R-02)."""
+    cfg = yaml.safe_load(caminho.read_text(encoding="utf-8"))
+    cfg.setdefault("anos", escopo.exercicios())
+    return cfg
 
 
 # --- O CSV do portal ------------------------------------------------------------------------------
