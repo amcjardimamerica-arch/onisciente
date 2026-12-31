@@ -1128,8 +1128,9 @@ def test_o_topo_cabe_na_janela_em_toda_largura(site):
     pw = pytest.importorskip("playwright.sync_api", reason="sem navegador neste ambiente")
     ruins = []
     with pw.sync_playwright() as p:
+        local = Path("/opt/pw-browsers/chromium")
         try:
-            b = p.chromium.launch()
+            b = p.chromium.launch(executable_path=str(local)) if local.exists() else p.chromium.launch(channel="chrome")
         except pw.Error as e:
             pytest.skip(f"sem navegador neste ambiente: {str(e)[:80]}")
         pg = b.new_page()
