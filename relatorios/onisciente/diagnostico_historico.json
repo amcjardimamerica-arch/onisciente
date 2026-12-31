@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2026-12",
- "rodada": "2026-12-30T18:59:02+00:00",
+ "rodada": "2026-12-31T09:16:30+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -81,7 +81,7 @@
    "falhas": 0,
    "tentativas": 448,
    "http_429": 0,
-   "segundos": 336.0,
+   "segundos": 437.9,
    "erros": {}
   },
   {
@@ -200,12 +200,12 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 4106,
-   "ok": 4106,
+   "chamadas": 4214,
+   "ok": 4214,
    "falhas": 0,
-   "tentativas": 4305,
+   "tentativas": 4413,
    "http_429": 0,
-   "segundos": 70071.2,
+   "segundos": 71808.6,
    "erros": {}
   },
   {
@@ -233,13 +233,19 @@
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 20683,
-   "ok": 20683,
-   "falhas": 0,
-   "tentativas": 20830,
+   "chamadas": 20818,
+   "ok": 20754,
+   "falhas": 64,
+   "tentativas": 20965,
    "http_429": 0,
-   "segundos": 113548.7,
-   "erros": {}
+   "segundos": 114157.9,
+   "erros": {
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-31T06:47:27.322317861-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-31T06:47:27.655604923-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-31T06:47:35.586321508-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-31T06:47:36.524277968-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-31T06:47:45.983166127-03:00\",\"status\":\"40": 1
+   }
   },
   {
    "motor": "qd",
@@ -247,9 +253,9 @@
    "chamadas": 190,
    "ok": 4,
    "falhas": 186,
-   "tentativas": 41,
+   "tentativas": 40,
    "http_429": 0,
-   "segundos": 863.8,
+   "segundos": 758.9,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 174,
     "HTTP 503": 10,
@@ -265,7 +271,7 @@
    "falhas": 0,
    "tentativas": 6,
    "http_429": 0,
-   "segundos": 4.6,
+   "segundos": 5.8,
    "erros": {}
   },
   {
@@ -300,7 +306,7 @@
    "falhas": 0,
    "tentativas": 72,
    "http_429": 0,
-   "segundos": 25.1,
+   "segundos": 25.6,
    "erros": {}
   },
   {
@@ -416,7 +422,7 @@
    "entregue": 27
   },
   "edicoes_diario": {
-   "querido_diario": 37,
+   "querido_diario": 38,
    "sileg": 750
   },
   "repasses_fnas": [
@@ -424,7 +430,7 @@
    26680069.8
   ],
   "repasses_fnas_arquivo": 0,
-  "contratacoes_pncp": 2805,
+  "contratacoes_pncp": 2806,
   "contratos_pncp": [
    2317,
    62
