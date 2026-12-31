@@ -14,10 +14,6 @@ Regra de ouro: nunca mandar para o modelo o que pode ser decidido por regex,
 comparação numérica ou consulta a tabela. A IA entra onde há juízo.
 """
 import os, json, re, sys
-import urllib.request
-
-API = "https://api.anthropic.com/v1/messages"
-CHAVE = os.environ.get("ANTHROPIC_API_KEY")
 
 # Q4: triagens não urgentes vão pela Batch API (50% de custo, latência ok)
 MODO_BATCH = {"triar_precedente_transparencia", "classificar_ato",
@@ -40,7 +36,7 @@ SEM_IA = {
     "conferir_data_anterior_a_data", "calcular_10_por_cento_do_igd",
     "conciliar_receita_com_despesa", "detectar_fan_out", "normalizar_cnpj",
     "verificar_se_edicao_existe", "contar_dias_uteis", "aplicar_lista_negra",
-    "primeiro_nome_apenas", "classificar_natureza_por_prefixo",
+    "classificar_natureza_por_prefixo",
     "detectar_mencao_a_lei_revogada", "medir_gap_de_publicacao",
 }
 
@@ -66,7 +62,7 @@ HAIKU = {
         "sobre transparência pública, Diário Oficial ou conselho de política pública? "
         "Responda apenas ALTA, MEDIA ou BAIXA.",
     "extrair_linha_de_folha":
-        "Extraia {primeiro_nome, cargo, valor, vinculo}. Apenas o PRIMEIRO NOME da pessoa. JSON puro.",
+        "Extraia {nome, cargo, valor, vinculo}, como publicado. JSON puro.",
 }
 
 # ---------------------------------------------------------------------------
@@ -144,21 +140,9 @@ def chamar(tarefa: str, conteudo: str, sistema: str = "", ancoras=None) -> str |
     modelo = rotear(tarefa)
     if modelo is None:
         raise ValueError(f"'{tarefa}' é determinística. Resolva em código, não na IA.")
-    if not CHAVE:
-        print(f"[sem chave] {tarefa} iria para {modelo}", file=sys.stderr); return None
-    instrucao = {**HAIKU, **SONNET, **OPUS}[tarefa]
-    corpo = json.dumps({
-        "model": MODELOS[modelo],
-        "max_tokens": LIMITES[modelo]["max_tokens"],
-        "system": sistema or instrucao,
-        "messages": [{"role": "user", "content": recortar(conteudo, tarefa, ancoras)}],
-    }).encode()
-    req = urllib.request.Request(API, data=corpo, headers={
-        "content-type": "application/json", "x-api-key": CHAVE,
-        "anthropic-version": "2023-06-01"})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        d = json.loads(r.read())
-    return "".join(b.get("text", "") for b in d.get("content", []))
+    # Decisão A-01 (31/12/2026): o sistema não chama modelo, com chave ou sem ela; a avaliação é feita fora dele.
+    print(f"[avaliação externa, A-01] {tarefa} não é feita pelo sistema", file=sys.stderr)
+    return None
 
 # ---------------------------------------------------------------------------
 # Orçamento por ciclo

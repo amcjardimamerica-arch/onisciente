@@ -2,8 +2,8 @@ name: Domingo — avaliação das contas
 # 6h da manhã em Goiânia (UTC-3) = 9h UTC, todo domingo.
 # Todo domingo: avaliação do que foi lançado na semana.
 # Primeiro domingo após o fim do mês: consolidação da competência encerrada.
-# Levantamento determinístico; julgamento no modelo avançado (Fable 5,
-# fallback Opus). Sem chave, publica dossiê com AVALIACAO_PENDENTE_DE_MODELO.
+# Levantamento determinístico: o fluxo publica o dossiê, e a avaliação é feita fora
+# do sistema, no Duet (decisão A-01, config/decisoes_usuario.yml).
 on:
   schedule: [{cron: "0 9 * * 0"}]
   workflow_dispatch:
@@ -21,8 +21,7 @@ jobs:
       - run: pip install --quiet -r requirements.txt
       - name: Enriquecer cadastro de CNPJs pendentes (camada 0)
         run: python cadeoqueijo/enriquece_cnpj.py --limite 60 || true
-      - name: Capturar precedentes de transparência (camada 0 + Haiku opcional)
-        env: {ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
+      - name: Capturar precedentes de transparência
         run: python cadeoqueijo/captura_precedentes.py || true
       - name: Sonda de 2ª etapa — fontes oficiais alternativas
         run: python cadeoqueijo/valida_segunda_etapa.py || true
@@ -40,12 +39,13 @@ jobs:
           if h.weekday() == 6 and h.day <= 7:
               import subprocess, sys
               c = f"{(h.replace(day=1)-timedelta(days=1)):%Y-%m}"
-              subprocess.run([sys.executable, "cadeoqueijo/run_mensal.py", c])
+              r = subprocess.run([sys.executable, "cadeoqueijo/run_mensal.py", c])
+              if r.returncode:          # aparece na página da execução, sem perder o resto da semana
+                  print(f"::error::verificação mensal de {c} falhou")
           PY
       # O parecer do Onisciente saiu daqui: roda no fluxo próprio onisciente-agenda-parecer.yml,
       # onde a falha não é engolida e fica registrada como falha do sistema.
-      - name: Avaliação dominical (julgamento — modelo avançado)
-        env: {ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
+      - name: Dossiê dominical para a avaliação externa
         run: python cadeoqueijo/avaliacao_dominical.py
       - name: Parâmetro de qualidade — só fonte oficial fundamenta dado
         run: python cadeoqueijo/valida_fontes.py || true

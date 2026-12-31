@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       desde: {description: "Primeiro mês (AAAA-MM)", default: "2024-01"}
-      ate: {description: "Último mês (AAAA-MM)", default: "2026-11"}
+      ate: {description: "Último mês (AAAA-MM; vazio = o mês corrente)", default: ""}
       motores: {description: "Motores, separados por vírgula (vazio = todos)", default: ""}
       # Uma rodada da agenda (onisciente/agenda.py), como a serie, que estende o banco para trás.
       # Os fluxos da agenda só podem ser pedidos quando estão na main; até lá, este fluxo os roda (28/11/2026).
@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 300
     env:
       DESDE: ${{ inputs.desde || '2024-01' }}
-      ATE: ${{ inputs.ate || '2026-11' }}
+      ATE: ${{ inputs.ate || '' }}
       MOTORES: ${{ inputs.motores || '' }}
       RODADA: ${{ inputs.rodada || '' }}
       RELEITURA: ${{ inputs.releitura || '' }}
@@ -37,6 +37,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install --quiet PyYAML openpyxl pypdf
+      - name: Último mês do intervalo (vazio = o mês corrente em Goiânia)
+        run: '[ -n "$ATE" ] || echo "ATE=$(TZ=America/Sao_Paulo date +%Y-%m)" >> "$GITHUB_ENV"'
       - name: Conferir as duas vias do Querido Diário
         # O subdomínio antigo recusou o TLS do robô nas duas rodadas de novembro; o motor agora
         # tenta primeiro a API no próprio domínio (queridodiario.ok.org.br/api). Isto só grava no

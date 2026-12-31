@@ -106,7 +106,7 @@ def montar(ctx: D.Contexto) -> tuple[dict, dict[str, dict], list[dict]]:
     comum["fixas"] = {
         "grupos": {"n": int((pf.get("forte") or 0) + (pf.get("medio") or 0) + (lf.get("forte") or 0) + (lf.get("medio") or 0)),
                    "critica": int((pf.get("forte") or 0) + (lf.get("forte") or 0)),
-                   "rotulo": "indício(s) forte(s) e médio(s) de parentesco e de laranja, 2024 a 2026"},
+                   "rotulo": "indício(s) forte(s) e médio(s) de parentesco e de laranja, desde 2024"},
         "juceg": J.contagem(paginas["juceg"]),
         "emendas": E.contagem(paginas["emendas"]),
         "portal": Q.contagem(paginas["portal"]),
@@ -168,10 +168,10 @@ def gerar(destino: Path = DESTINO, *, banco: Path = BANCO, alvo: str = "goiania"
     # A tela das entidades mostra só as OSCs; o arquivo de dados das emendas leva todas.
     por_entidade = EE.para_o_arquivo({"todas": paginas["entidades"].pop("todas")}) if "entidades" in paginas else {}
     escritos = []
-    for nome in ("app.css", "app.js", "escudo.webp"):
+    for nome in ("app.css", "topo.css", "app.js", "escudo.webp"):
         shutil.copyfile(ESTATICO / nome, destino / nome)
         escritos.append(destino / nome)
-    versao = _versao(ESTATICO / "app.css", ESTATICO / "app.js")
+    versao = _versao(ESTATICO / "app.css", ESTATICO / "topo.css", ESTATICO / "app.js")
     chaves_comum = chaves_de_fonte(comum)
     chaves = {p["id"]: chaves_comum | chaves_de_fonte(paginas[p["id"]]) for p in comum["paginas"]}
     if "indicios" in paginas:

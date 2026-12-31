@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import calendar
 import json
+import sqlite3
 from datetime import date, datetime
 from pathlib import Path
 
@@ -26,6 +27,7 @@ from ..panorama import Panorama
 from ..pisos import medir
 from ..rio.afluentes import Afluente, Rio
 from ..rio.fontes import Esfera, classificar
+from . import atualidade
 
 ORGAO_LAI = "Controladoria Geral do Município de Goiânia"
 
@@ -128,11 +130,59 @@ def _fim_da_competencia(competencia: str) -> date:
     return date(a, m, calendar.monthrange(a, m)[1])
 
 
-# O que o índice de transparência chama de execução da despesa, item a item.
-EXECUCAO_INDIVIDUALIZADA = ("Empenhos", "Liquidações", "Pagamentos")
-
-
 _CACHE_COMPRAS: dict[tuple, "compras_mod.Conferencias"] = {}
+
+
+_CACHE_TRILHA: dict[tuple, tuple] = {}
+
+
+def _dominio_da_assistencia():
+    from ..config import carregar_alvo
+    return carregar_alvo().dominios["assistencia"]
+
+
+def _trilha_do_banco(banco: Path, dominio, ano: int, ate_mes: int) -> tuple[float | None, float | None]:
+    """(cobertura, vínculo) do pago da pasta no ano até o mês, item a item, pela mesma conta das outras
+    secretarias. A leitura da despesa inteira é feita uma vez por banco."""
+    from ..conferencias.execucao import conferir_execucao, ler_eventos
+    from ..rio import secretarias as S
+    chave = (str(banco), banco.stat().st_mtime_ns)
+    if chave not in _CACHE_TRILHA:
+        con = _partes.conectar_leitura(banco)
+        try:
+            lidos = (conferir_execucao(con).percursos, ler_eventos(con))
+        except Exception as e:  # noqa: BLE001 - banco sem as tabelas da execução: a cobertura fica sem medida
+            print(f"execução item a item não lida: {type(e).__name__}: {e}", flush=True)
+            lidos = ([], [])
+        finally:
+            con.close()
+        _CACHE_TRILHA.clear()
+        _CACHE_TRILHA[chave] = lidos
+    percursos, eventos = _CACHE_TRILHA[chave]
+    return S.trilha_da_secretaria(percursos, eventos, dominio, exercicio=ano, ate_mes=ate_mes)
+
+
+def _mes_lido(banco: Path, competencia: str) -> bool:
+    """O banco leu pagamento de algum órgão no mês: a falta de pagamento da pasta é do Município, não da leitura."""
+    con = _partes.conectar_leitura(banco)
+    try:
+        return con.execute("SELECT 1 FROM despesa_eventos WHERE tipo = 'pagamento' AND substr(data, 1, 7) = ? LIMIT 1",
+                           (competencia,)).fetchone() is not None
+    except sqlite3.OperationalError:
+        return False
+    finally:
+        con.close()
+
+
+def _pct(v: float) -> str:
+    return f"{100 * v:.1f}%".replace(".", ",")
+
+
+def _data(iso: str | None) -> str:
+    try:
+        return f"{date.fromisoformat((iso or '')[:10]):%d/%m/%Y}"
+    except ValueError:
+        return "data não registrada"
 
 
 def _compras_do_banco(banco: Path, mapa: MapaLegal) -> "compras_mod.Conferencias":
@@ -159,6 +209,12 @@ def montar(competencia: str, *, raiz: Path = RAIZ, mapa: MapaLegal | None = None
     rio = Rio(competencia)
     panorama = Panorama(competencia=competencia, alvo=alvo, dominio="Assistência Social", rio=rio)
 
+    # O que o banco já leu no exercício: a afirmação antiga de "não publicado" que ele desmente não vai ao parecer.
+    banco = banco or (raiz / "dados" / "onisciente" / "historico.db")
+    dominio = _dominio_da_assistencia()
+    tem = atualidade.provas(banco, ano, ("ASSISTENCIA SOCIAL", "DESENVOLVIMENTO HUMANO E SOCIAL"))
+    retirados: list[str] = []
+
     # 1. Fichas do mês e do exercício, sem repetir código.
     vistos = set()
     for a in verif.get("achados", []):
@@ -167,8 +223,12 @@ def montar(competencia: str, *, raiz: Path = RAIZ, mapa: MapaLegal | None = None
     consolidados = _ler(raiz / "relatorios" / f"achados_consolidados_{ano}.json") or {}
     for a in consolidados.get("achados", []):
         if a["codigo"] not in vistos:
+            prova = atualidade.desmentido(a, tem)
+            if prova:
+                retirados.append(f"{a['titulo']} ({prova})")
+                continue
             ficha = ficha_do_legado(a, None)
-            ficha.observacao = "achado do exercício"
+            ficha.observacao = f"achado do exercício, apurado em {_data(consolidados.get('gerado_em'))}"
             panorama.fichas.append(ficha)
             vistos.add(a["codigo"])
 
@@ -203,6 +263,9 @@ def montar(competencia: str, *, raiz: Path = RAIZ, mapa: MapaLegal | None = None
     transp = _ler(raiz / "dados" / "nivel_transparencia.json") or {}
     for bloco, info in (transp.get("blocos") or {}).items():
         for item in info.get("falta", []):
+            if item in tem:
+                retirados.append(f"{item} ({tem[item]})")
+                continue
             panorama.ausencias.append(Ausencia(
                 o_que_falta=item, periodo=f"exercício {ano}",
                 conferencia_impedida=IMPEDIMENTOS.get(bloco, bloco),
@@ -216,6 +279,12 @@ def montar(competencia: str, *, raiz: Path = RAIZ, mapa: MapaLegal | None = None
                 onde_deveria_estar=_texto_publico(a.get("onde_obter")) or "Portal da Transparência",
                 fundamento=_texto_publico(a.get("norma")) or Ausencia.__dataclass_fields__["fundamento"].default,
                 orgao=ORGAO_LAI, bloco="competência"))
+    if transp:
+        panorama.notas.append("As ausências do exercício vêm da conferência do portal feita em "
+                              f"{_data(transp.get('gerado_em'))}, menos o que o banco já leu depois dela.")
+    if retirados:
+        panorama.notas.append("O banco já tem o que a conferência antiga dava como não publicado, e por isso não entra "
+                              "como achado nem como ausência: " + "; ".join(retirados) + ".")
     unicas, chaves = [], set()
     for a in panorama.ausencias:
         chave = (a.o_que_falta.lower(), a.periodo)
@@ -226,7 +295,6 @@ def montar(competencia: str, *, raiz: Path = RAIZ, mapa: MapaLegal | None = None
 
     # 4b. O Município pelo RGF e pelo RREO do banco histórico (tetos, duas vias, liquidado).
     fim = _fim_da_competencia(competencia)
-    banco = banco or (raiz / "dados" / "onisciente" / "historico.db")
     liquidado_funcao, rreo_funcao = None, None
     if banco.exists():
         panorama.fiscal = fiscal_mod.medir_municipio(fim, banco=banco, mapa=mapa)
@@ -278,7 +346,7 @@ def montar(competencia: str, *, raiz: Path = RAIZ, mapa: MapaLegal | None = None
     dias_lidos = pub.get("dias_com_edicao", 0)
     tempestividade: float | None = (dias_lidos / dias_uteis) if dias_uteis else None
     # Segunda via da tempestividade: o índice do próprio SILEG guardado no banco histórico.
-    sileg = _sileg_do_mes(banco or (raiz / "dados" / "onisciente" / "historico.db"), competencia)
+    sileg = _sileg_do_mes(banco, competencia)
     motivo_tempo = None
     if dias_uteis and sileg is not None:
         estimados = min(sileg, dias_uteis)
@@ -301,28 +369,25 @@ def montar(competencia: str, *, raiz: Path = RAIZ, mapa: MapaLegal | None = None
     motivos: dict[str, str] = {}
 
     # Cobertura: do liquidado na função (RREO), quanto atravessa as nove estações com documento.
-    execucao = (transp.get("blocos") or {}).get("Execução da despesa", {})
-    nao_publicada = [i for i in EXECUCAO_INDIVIDUALIZADA if i in (execucao.get("falta") or [])]
-    cobertura: float | None
-    if liquidado_funcao is None:
-        cobertura = None
-        motivos["cobertura"] = ("sem o liquidado da função no RREO do banco histórico, não há base para "
-                                "medir quanto do gasto atravessa a trilha")
-    elif liquidado_funcao <= 0:
-        cobertura = None
+    # A conta é a mesma das outras secretarias: a fração do pago que o portal publica item a item e que cruza as nove.
+    medida = _trilha_do_banco(banco, dominio, int(ano), int(competencia[5:7]))[0] if banco.exists() else None
+    cobertura: float | None = medida
+    if medida is not None:
+        base = (f"; {_moeda(liquidado_funcao)} liquidados na Assistência Social até o {rreo_funcao.rotulo}"
+                if liquidado_funcao else "")
+        motivos["cobertura"] = (f"{_pct(medida)} do pago da função em {ano}, até {competencia}, cruza as nove estações "
+                                f"com documento, item a item, pelo portal da transparência{base}")
+    elif not banco.exists():
+        motivos["cobertura"] = ("sem o banco histórico, não há base para medir quanto do gasto atravessa a trilha")
+    elif liquidado_funcao is not None and liquidado_funcao <= 0:
         motivos["cobertura"] = f"nada liquidado na função até o {rreo_funcao.rotulo}"
-    elif nao_publicada:
-        cobertura = 0.0  # medido: o Município não publica o gasto item a item
-        motivos["cobertura"] = (
-            f"{_moeda(liquidado_funcao)} liquidados na Assistência Social até o {rreo_funcao.rotulo}; "
-            f"nenhum real com {', '.join(i.lower() for i in nao_publicada)} publicados item a item "
-            f"(conferência do portal em {transp.get('gerado_em', 'data não registrada')}), então nenhum "
-            "atravessa as nove estações")
+    elif _mes_lido(banco, competencia):
+        motivos["cobertura"] = (f"nenhum pagamento da função em {ano}, até {competencia}; o banco leu a despesa do "
+                                "Município no período, então não há pago para medir")
     else:
-        cobertura = None
-        motivos["cobertura"] = ("a execução da despesa consta como publicada, mas o Onisciente ainda não "
-                                "a lê item a item: falha do sistema, não do Município")
-        panorama.leitura_falhou.append("Execução da despesa item a item: publicada, mas ainda não lida; "
+        motivos["cobertura"] = (f"nenhum pagamento da função em {ano}, até {competencia}, lido item a item no banco: "
+                                "falta de leitura do sistema, não do Município")
+        panorama.leitura_falhou.append("Execução da despesa item a item: nenhum pagamento da função lido no período; "
                                        "a cobertura da trilha fica sem medida.")
 
     # Coerência: dos valores com duas vias independentes, quantos dizem o mesmo.

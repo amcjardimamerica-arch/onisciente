@@ -68,7 +68,9 @@ def eh_igd(x):
     s = (str(x["bloco"]) + " " + str(x["programa"])).upper()
     return "IGD" in s
 
-def main(anos=(2024, 2025)):
+def main(anos=None):
+    from datetime import date
+    anos = anos or range(2024, date.today().year + 1)
     tudo = []
     for a in anos:
         p = baixar(a)

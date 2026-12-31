@@ -29,7 +29,7 @@ from urllib.parse import urljoin
 
 import yaml
 
-from .. import RAIZ
+from .. import RAIZ, escopo
 from . import goiania_transweb as tw
 from .base import Leitura, ler as ler_url
 
@@ -40,7 +40,10 @@ MESES = ("Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "A
 
 
 def carregar_config(caminho: Path = CONFIG) -> dict:
-    return yaml.safe_load(caminho.read_text(encoding="utf-8"))
+    """A configuração, com ``anos`` acompanhando o calendário: de 2024 ao ano corrente (decisão R-02)."""
+    cfg = yaml.safe_load(caminho.read_text(encoding="utf-8"))
+    cfg.setdefault("anos", escopo.exercicios())
+    return cfg
 
 
 # --- O CSV do portal ------------------------------------------------------------------------------
@@ -310,7 +313,9 @@ def _a_ler(mod: dict, rots: list[tuple[str, dict]], guardado: dict, hoje: date, 
     for rot, f in rots:
         g = guardado.get(rot)
         novo = not g or g.get("erro")
-        vivo = rot == "tudo" or rot == str(hoje.year) or (len(rot) == 7 and rot in meses)
+        # Nos três primeiros meses o ano anterior também volta: a fonte ainda lança e corrige dezembro.
+        anos_vivos = {str(hoje.year)} | ({str(hoje.year - 1)} if hoje.month <= 3 else set())
+        vivo = rot == "tudo" or rot in anos_vivos or (len(rot) == 7 and rot in meses)
         if novo or vivo:
             fica.append((rot, f))
     return fica

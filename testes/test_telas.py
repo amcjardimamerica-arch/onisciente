@@ -1108,17 +1108,62 @@ def test_o_fluxo_das_etapas_esta_em_todas_as_telas_com_o_cruzamento(site):
 
 
 def test_o_fluxo_nao_tem_rolagem_lateral():
-    css = (APP_JS.parent / "app.css").read_text(encoding="utf-8")
-    regras = [r for r in css.split("}") if any(k in r for k in (".topo{", ".trilha{", ".trilha a{", ".faixa-aba{", ".telas-aba{"))]
-    assert len(regras) >= 5
+    """Decisão L-03 do titular (31/12/2026): os botões do topo sem barra de rolagem horizontal, na entrada e no
+    detalhe. A folha do topo é uma só (topo.css); o que não cabe na linha vai para a caixa de temas ou o Menu."""
+    css = (APP_JS.parent / "topo.css").read_text(encoding="utf-8")
+    regras = [r for r in css.split("}") if any(k in r for k in (".topo{", ".trilha{", ".trilha a{", ".faixa-aba{",
+                                                                ".telas-aba{", ".alertas{", ".topo-nav{"))]
+    assert len(regras) >= 7
     for r in regras:
-        assert "overflow-x" not in r and "nowrap;overflow" not in r, r
-    for r in regras:
-        if ".trilha{" in r or ".faixa-aba{" in r or ".telas-aba{" in r or ".topo{" in r:
-            assert "flex-wrap:wrap" in r, r                              # quebra de linha, não rolagem
-    const = (APP_JS.parent / "constelacao" / "constelacao.css").read_text(encoding="utf-8")
-    trilha = const.split(".trilha{", 1)[1].split("}", 1)[0]
-    assert "flex-wrap:wrap" in trilha and "overflow-x" not in trilha
+        assert "overflow-x" not in r and "nowrap;overflow" not in r and "scrollbar" not in r, r
+    for outra in (APP_JS.parent / "app.css", APP_JS.parent / "constelacao" / "constelacao.css"):
+        antigo = outra.read_text(encoding="utf-8")
+        for k in (".trilha", ".menu-telas", ".faixa-aba{", ".alertas{", ".marca{"):
+            assert k not in antigo, (outra.name, k)                       # uma folha só manda no topo
+
+
+def test_o_topo_cabe_na_janela_em_toda_largura(site):
+    """A medida no navegador (revisão de 31/12/2026): a página não rola de lado, nada do topo cobre o vizinho e os
+    seletores continuam legíveis, também logo acima e logo abaixo de cada troca de desenho."""
+    pw = pytest.importorskip("playwright.sync_api", reason="sem navegador neste ambiente")
+    ruins = []
+    with pw.sync_playwright() as p:
+        local = Path("/opt/pw-browsers/chromium")
+        try:
+            b = p.chromium.launch(executable_path=str(local)) if local.exists() else p.chromium.launch(channel="chrome")
+        except pw.Error as e:
+            pytest.skip(f"sem navegador neste ambiente: {str(e)[:80]}")
+        pg = b.new_page()
+        pg.route("http*://**", lambda r: r.abort())
+        pg.goto((site / "precos.html").as_uri())
+        for w in (360, 640, 767, 768, 940, 1019, 1020, 1100, 1159, 1160, 1259, 1260, 1439, 1440, 1680, 1920):
+            pg.set_viewport_size({"width": w, "height": 800})
+            pg.wait_for_timeout(200)
+            ruins += [(w, x) for x in pg.evaluate("""() => { const o = [];
+              if (document.documentElement.scrollWidth > innerWidth) o.push('a página rola de lado');
+              const v = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent).map(e => e.getBoundingClientRect());
+              const it = [...v('.tp-etapas'), ...v('.trilha .ferr'), ...v('.acoes')];
+              it.forEach((r, i) => { if (i && r.left < it[i - 1].right - 1) o.push('um cobre o outro'); });
+              if (v('.tp-etapa').at(-1).right > v('.tp-etapas')[0].right + 1) o.push('etapa fora do lugar');
+              v('.recorte select').forEach(r => { if (r.width < 85) o.push('seletor ilegível'); });
+              return o; }""")]
+        b.close()
+    assert not ruins, ruins
+
+
+def test_a_marca_fica_no_painel_branco_da_altura_do_topo(site):
+    """Decisão L-03: a marca num fundo branco, à esquerda, da altura inteira da barra; e as seis etapas em ordem."""
+    css = (APP_JS.parent / "topo.css").read_text(encoding="utf-8")
+    marca = css.split("\n.marca{", 1)[1].split("}", 1)[0]
+    assert "background:#fff" in marca
+    topo = css.split("\n.topo{", 1)[1].split("}", 1)[0]
+    assert "align-items:stretch" in topo and "flex-wrap:nowrap" in topo
+    html = (site / f"{PAGINAS[0]}.html").read_text(encoding="utf-8")
+    cabeca = html.split('<header class="topo">', 1)[1].split("</header>", 1)[0]
+    assert cabeca.index('class="marca"') < cabeca.index('class="topo-corpo"') < cabeca.index('id="fluxo"') \
+        < cabeca.index('id="faixa-aba"')
+    assert cabeca.count('class="tp-etapa"') == 6 and 'href="topo.css?v=' in html
+    assert (site / "topo.css").exists()
 
 
 def test_a_juceg_leva_so_a_empresa_e_o_motivo_nunca_o_nome_da_pessoa():

@@ -303,7 +303,10 @@ def refazer_se_preciso(principal) -> bool:
         return False
     if atualizado(principal):
         return False
-    refazer(principal)
+    with partes.trava(_rastreio_db(principal)):
+        if atualizado(principal):
+            return False
+        refazer(principal)
     return True
 
 

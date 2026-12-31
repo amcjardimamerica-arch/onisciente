@@ -1,0 +1,145 @@
+/* O topo do Onisciente, igual na entrada e em toda tela de detalhe (pedido do titular de 31/12/2026, decisão L-03).
+   À esquerda, a marca num painel branco da altura inteira da barra: o escudo, as asas e o olho aparecem com a cor
+   deles. À direita, em cima, os botões; embaixo, os alertas (entrada) ou as telas da aba e o recorte (detalhe).
+   As seis etapas do gasto se encaixam como setas, cada uma com a sua cor. Nada aqui rola para o lado. */
+.topo{position:sticky;top:0;z-index:30;display:flex;flex-wrap:nowrap;align-items:stretch;flex:none;background:#08102E;border-bottom:1px solid #24346F;color:#E9EDFB;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.3}
+.topo .ic{width:20px;height:20px;flex:none;display:block}
+.topo .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.topo :focus-visible{outline:3px solid #F5B82E;outline-offset:-3px;border-radius:8px}
+
+.marca{flex:none;box-sizing:border-box;width:138px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 8px 4px;background:#fff;color:#0E1C52;text-decoration:none;border-right:4px solid #F5B82E;position:relative}
+.marca img{display:block;width:auto;height:70px;max-width:100%;object-fit:contain;transition:transform .25s ease}
+.marca:hover img{transform:scale(1.05)}
+.marca .nm{font:700 20px/1 "Zilla Slab",Georgia,serif;color:#0E1C52;white-space:nowrap}
+.marca .nm span{color:#B57C05}
+.marca:focus-visible{outline-color:#1D4ED8}
+
+.topo-corpo{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.topo-nav{display:flex;align-items:stretch;gap:8px;padding:5px 12px 4px;min-width:0}
+.trilha{display:flex;flex-wrap:nowrap;align-items:stretch;gap:2px 3px;flex:1;min-width:0}
+.trilha a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;box-sizing:border-box;padding:3px 6px;border-radius:9px;color:#C9D2F0;text-decoration:none;font-weight:600;font-size:11.5px;white-space:nowrap;transition:background .15s,color .15s}
+.trilha .cima{display:flex;align-items:center;justify-content:center;gap:4px;height:22px}
+.trilha .rotulo{line-height:1.15}
+.trilha .num{font:700 10.5px/15px "IBM Plex Mono",ui-monospace,monospace;width:15px;height:15px;text-align:center;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;flex:none}
+.trilha .cnt{font:600 10.5px/1 "IBM Plex Mono",ui-monospace,monospace;color:#FFB4A8}
+.trilha .cnt:empty{display:none}
+.trilha .cnt.ok{color:#6FE39B}.trilha .cnt.semdado{color:#D5B4FF}
+.trilha a:hover{background:#1A2866;color:#fff}
+
+/* as seis etapas: setas encaixadas, na ordem em que o dinheiro anda */
+.tp-etapas{display:flex;flex:6 1 auto;min-width:0}
+.trilha .tp-etapa{flex:1 1 auto;position:relative;color:#fff;border-radius:0;padding:4px 10px 4px 17px;margin-left:-8px;background:#1B2A66;background:color-mix(in srgb,var(--c) 52%,#0B1440);clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%,11px 50%)}
+.trilha .tp-etapa:first-child{margin-left:0;padding-left:9px;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%)}
+.trilha .tp-etapa:hover{background:#2A3C8A;background:color-mix(in srgb,var(--c) 78%,#0B1440)}
+.trilha .tp-etapa:not([aria-current]) .cnt{color:#FFE9E4}
+.trilha .casa{padding-inline:10px}
+.trilha .ferr{flex:1 1 auto;padding-inline:3px}
+.trilha .sep{width:1px;margin:8px 3px;background:#2A3A78;flex:none}
+
+/* onde estou: o botão branco repete o painel da marca */
+.trilha a[aria-current]{background:#fff;color:#0E1C52}
+.trilha a[aria-current] .ic{color:var(--c,#1D4ED8)}
+.trilha a[aria-current] .num{background:#0E1C52;color:#fff}
+.trilha a[aria-current] .cnt{color:#B3140A}
+.trilha a[aria-current] .cnt.ok{color:#15803D}.trilha a[aria-current] .cnt.semdado{color:#7E22CE}
+.trilha a.ferr[aria-current],.trilha a.casa[aria-current]{box-shadow:inset 0 -3px 0 #F5B82E}
+
+/* Menu (todas as telas) e Guia, um sobre o outro para não tomar largura */
+.acoes{flex:none;display:flex;flex-direction:column;justify-content:center;gap:4px;position:relative}
+.bt-esc,.menu-telas>summary{display:flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;width:100%;min-height:24px;border:1px solid #3A4C93;background:transparent;color:#E9EDFB;border-radius:8px;padding:2px 9px;cursor:pointer;font:600 12px/1.2 inherit;font-family:inherit;font-size:12px;font-weight:600;white-space:nowrap;list-style:none;text-decoration:none}
+.acoes .ic{width:14px;height:14px}
+.bt-esc:hover,.menu-telas>summary:hover,.menu-telas[open]>summary{border-color:#F5B82E;color:#F5B82E}
+.menu-telas>summary::-webkit-details-marker{display:none}
+.menu-telas nav{position:absolute;right:0;top:calc(100% + 8px);width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 130px);overflow-y:auto;background:#0A1233;border:1px solid #3A4C93;border-radius:12px;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px 18px;z-index:40;box-shadow:0 18px 40px -10px rgba(0,0,0,.7)}
+.menu-telas nav b{display:block;border-left:3px solid var(--c,#F5B82E);padding-left:8px;margin-bottom:4px;font-size:13px}
+.menu-telas nav b a{color:#fff;padding:0}
+.menu-telas nav a{display:block;color:#C9D2F0;text-decoration:none;font-size:13px;padding:3px 0 3px 11px}
+.menu-telas nav a:hover,.menu-telas nav a[aria-current="page"]{color:#F5B82E}
+
+/* a segunda linha: alertas (entrada) */
+.alertas{display:flex;align-items:center;gap:6px;padding:4px 12px 6px;min-width:0;min-height:34px;color:#E9EDFB}
+.alertas .rot{font-size:11.5px;color:#AEB9DD;white-space:nowrap;font-weight:600;flex:none}
+.alertas .chips{display:flex;gap:5px;flex:none}
+.alertas .chip{border:1px solid #2A3A78;background:#0F1A45;color:#C9D2F0;border-radius:999px;padding:2px 9px 2px 8px;font:inherit;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.alertas .chip:hover{border-color:#F5B82E}
+.alertas .chip i{width:8px;height:8px;border-radius:50%;flex:none}
+.alertas .chip b{font:600 11px "IBM Plex Mono",ui-monospace,monospace;color:#fff}
+.alertas .chip.on{background:#E9EDFB;color:#0E1C52;border-color:#E9EDFB}
+.alertas .chip.on b{color:#0E1C52}
+.alertas .chip.zero{opacity:.55}
+.alertas .div{width:1px;height:20px;background:#2A3A78;flex:none}
+.alertas .limpar{border:0;background:transparent;color:#F5B82E;cursor:pointer;font:inherit;font-size:12px;font-weight:600;white-space:nowrap;flex:none}
+.tp-mais{position:relative;flex:none}
+.tp-mais>summary{list-style:none;cursor:pointer;border:1px dashed #5A6CB4;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap;color:#E9EDFB}
+.tp-mais>summary::-webkit-details-marker{display:none}
+.tp-mais>summary:hover,.tp-mais[open]>summary{border-color:#F5B82E;color:#F5B82E}
+.tp-mais .caixa{position:absolute;left:0;top:calc(100% + 8px);z-index:41;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 150px);overflow-y:auto;background:#0A1233;border:1px solid #3A4C93;border-radius:12px;padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 16px;box-shadow:0 18px 40px -10px rgba(0,0,0,.7)}
+.tp-mais .caixa b.tit{display:block;font-size:12px;color:#fff;margin-bottom:6px;border-left:3px solid var(--c,#F5B82E);padding-left:7px}
+.tp-mais .caixa .chips{flex-wrap:wrap}
+
+/* a segunda linha: as telas da aba e o recorte (detalhe) */
+.faixa-aba{display:flex;flex-wrap:nowrap;align-items:center;gap:5px 10px;padding:2px 12px 6px;color:#E9EDFB}
+.faixa-aba .telas-aba{flex:0 0 auto}
+.faixa-aba .recorte{flex:1 1 0;min-width:0;flex-wrap:nowrap;justify-content:flex-end}
+.faixa-aba .recorte label{min-width:96px;flex:0 1 auto}
+.faixa-aba .recorte select{min-width:0;width:100%;text-overflow:ellipsis;padding:3px 6px;font-size:12px}
+.faixa-aba .recorte label:has(#sel-periodo){flex-shrink:.2}
+.faixa-aba .botoes{flex:none}
+.faixa-aba .botoes .bt{padding:3px 10px;font-size:12px}
+.faixa-aba .rot{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#AEB9DD;font-weight:600;white-space:nowrap}
+.faixa-aba .rot .ic{width:16px;height:16px;color:#F5B82E}
+.telas-aba{display:flex;flex-wrap:wrap;gap:5px}
+.telas-aba a{border:1px solid #2A3A78;background:#0F1A45;color:#C9D2F0;border-radius:999px;padding:2px 10px;font-size:12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+.telas-aba a:hover{border-color:#F5B82E}
+.telas-aba a[aria-current="page"]{background:#E9EDFB;color:#0E1C52;border-color:#E9EDFB}
+
+@media (max-width:1679px){
+  .faixa-aba .recorte label{font-size:0;gap:0}         /* os seletores já dizem o que são; o nome fica no aria-label */
+  .faixa-aba .rot{font-size:0;gap:0}
+}
+@media (max-width:1439px){
+  .trilha a{font-size:10.5px}.trilha .cnt{font-size:10px}
+  .trilha .ic{width:18px;height:18px}
+  .topo-nav{gap:5px;padding-inline:8px}.trilha{gap:2px 1px}.trilha .sep{margin-inline:1px}
+  .bt-esc,.menu-telas>summary{padding-inline:7px}
+}
+/* tela média: as ferramentas ficam só com o ícone e a contagem (o nome aparece ao passar o mouse e no Menu) */
+@media (max-width:1259px){
+  .trilha a{font-size:11px}
+  .trilha .ferr .rotulo{display:none}
+  .trilha .ferr .cima{flex-direction:column;gap:2px;height:auto}
+  .marca{width:120px}.marca .nm{font-size:17px}
+  .alertas .rot,.faixa-aba .bt .longo{display:none}
+}
+@media (max-width:1159px){            /* o recorte desce para a linha de baixo antes de ficar ilegível */
+  .faixa-aba{flex-wrap:wrap}.faixa-aba .telas-aba{flex:0 1 auto}.faixa-aba .recorte{flex:1 1 420px}
+}
+@media (max-width:1019px){
+  .trilha .ic{width:17px;height:17px}
+  .trilha a{padding-inline:4px}
+  .trilha .ferr,.trilha .sep{display:none}          /* no celular as ferramentas ficam no Menu, a um toque */
+  .topo-nav{padding:5px 6px 4px;gap:5px}
+  .alertas,.faixa-aba{padding-inline:6px}
+  .alertas>.gc,.alertas>.div{display:none}
+}
+@media (max-width:767px){
+  .marca{width:76px;padding:4px 5px;border-right-width:3px}.marca img{height:auto;width:100%}.marca .nm{font-size:12.5px}
+  .tp-etapas{flex:1 1 auto}.trilha .ic{width:17px;height:17px}
+  .faixa-aba .rot{display:none}
+  .faixa-aba .recorte{flex-wrap:wrap}.faixa-aba .recorte label{font-size:11px;gap:5px}
+  .trilha .casa .rotulo,.trilha .tp-etapa .rotulo,.trilha .tp-etapa .cnt,.trilha .casa .cnt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .trilha a{min-height:44px;padding-inline:4px}
+  .trilha .tp-etapa{padding:3px 6px 3px 12px;margin-left:-7px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%,8px 50%)}
+  .trilha .tp-etapa:first-child{padding-left:5px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%)}
+  .trilha .tp-etapa .cima{flex-direction:column-reverse;gap:0;height:auto}
+  .trilha .tp-etapa .num{background:none;height:12px;line-height:12px}
+  .trilha a[aria-current].tp-etapa .num{background:none;color:#0E1C52}
+  .acoes .bt-esc,.menu-telas>summary{padding-inline:6px;font-size:11.5px}
+  .acoes{position:static}.menu-telas nav{position:fixed;left:8px;right:8px;top:auto;width:auto;margin-top:6px}
+  .tp-mais .caixa{position:fixed;left:8px;right:8px;top:auto;width:auto;margin-top:6px}
+}
+@media (max-width:760px){.faixa-aba .recorte{flex:1 1 300px}}
+@media (max-width:379px){.marca{width:68px}.marca .nm{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.marca img,.trilha a{transition:none}}
+@media print{body[data-pagina] .topo{display:none}}
+@media (forced-colors:active){.trilha .tp-etapa{clip-path:none;border:1px solid}.trilha a[aria-current]{border:2px solid Highlight}}

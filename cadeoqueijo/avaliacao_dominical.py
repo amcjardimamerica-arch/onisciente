@@ -1,34 +1,27 @@
 #!/usr/bin/env python3
-"""Avaliação dominical das contas — o julgamento sai no domingo, 6h de
-Goiânia (9h UTC).
+"""Dossiê dominical das contas, às 6h de domingo em Goiânia (9h UTC).
 
-Divisão rígida de trabalho, pela regra de ouro do roteador:
-  - todo o levantamento é determinístico (este script monta o dossiê
-    compacto por recortes, sem mandar documento inteiro a modelo algum);
-  - o julgamento — e só ele — vai ao modelo avançado (Fable 5; na falta,
-    Opus), porque avaliação consolidada de contas é juízo, não extração.
+O sistema levanta e confere por regra fixa; a avaliação é feita fora dele, no Duet (decisão A-01 do usuário,
+31/12/2026: "avaliação deve ser feita de forma externa no duet"). Este script não chama modelo nenhum: ele monta o
+dossiê e o roteiro da avaliação, prontos para levar.
 
 Regra de calendário:
-  - todo domingo: avaliação do que foi lançado na semana;
-  - primeiro domingo após o encerramento de um mês com verificação mensal
-    concluída: avaliação consolidada daquela competência, além da semanal.
-
-Sem ANTHROPIC_API_KEY, o script degrada limpo: publica o dossiê
-determinístico com a marca AVALIACAO_PENDENTE_DE_MODELO — dado faltante
-é achado, não silêncio, e a pendência P1 fica registrada no próprio
-relatório.
+  - todo domingo: o que foi lançado na semana;
+  - primeiro domingo após o encerramento de um mês com verificação mensal concluída: a competência consolidada,
+    além da semana.
 
 Uso: python3 cadeoqueijo/avaliacao_dominical.py [AAAA-MM-DD simulada]
 Saída: relatorios/avaliacao_dominical/AAAA-MM-DD.md
 """
 from __future__ import annotations
-import json, os, sys
+import json, sys
 from datetime import date, timedelta
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 REL = RAIZ / "relatorios"
 SAIDA = REL / "avaliacao_dominical"
+MARCA_EXTERNA = "AVALIACAO_EXTERNA"      # onisciente/conferencias/heranca.py lê esta marca
 sys.path.insert(0, str(RAIZ / "cadeoqueijo"))
 from util import ler_json
 
@@ -95,7 +88,7 @@ def dossie(hoje: date) -> tuple[str, dict]:
                                  "precedentes_novos": len(novos_prec)}
 
 
-INSTRUCAO = """Você é assessor jurídico de fiscalização da assistência \
+ROTEIRO = """Você é assessor jurídico de fiscalização da assistência \
 social de Goiânia, com rigor de auditor de tribunal de contas e de promotor. \
 Avalie o dossiê e produza a AVALIAÇÃO DOMINICAL em markdown, com:
 1. Juízo consolidado da semana (e do mês, se houver consolidação devida) — \
@@ -114,58 +107,21 @@ peça processual sem revisão de advogado, Artigo 32 da Lei 8.906/1994; \
 trilhas SEMASDH e CMASGyn sempre separadas."""
 
 
-def julgar(texto: str) -> tuple[str, str]:
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        return ("AVALIACAO_PENDENTE_DE_MODELO", "")
-    from roteador_ia import MODELOS, PARAMETROS  # type: ignore
-    import urllib.request
-    modelos = [MODELOS.get("fable", "claude-fable-5"),
-               MODELOS.get("opus")]
-    for m in [x for x in modelos if x]:
-        try:
-            corpo = json.dumps({
-                "model": m, "max_tokens": 3000,
-                "system": INSTRUCAO,
-                "messages": [{"role": "user", "content": texto}],
-            }).encode()
-            req = urllib.request.Request(
-                "https://api.anthropic.com/v1/messages", data=corpo,
-                headers={"content-type": "application/json",
-                         "x-api-key": os.environ["ANTHROPIC_API_KEY"],
-                         "anthropic-version": "2023-06-01"})
-            with urllib.request.urlopen(req, timeout=180) as r:
-                d = json.loads(r.read())
-            return ("OK", "".join(b.get("text", "")
-                                  for b in d.get("content", [])) or "")
-        except Exception as e:
-            print(f"  [aviso] modelo {m} indisponível: {e}", file=sys.stderr)
-    return ("AVALIACAO_PENDENTE_DE_MODELO", "")
-
-
 def main():
     hoje = (date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1
             else date.today())
     texto, meta = dossie(hoje)
-    situacao, avaliacao = julgar(texto)
     SAIDA.mkdir(parents=True, exist_ok=True)
     destino = SAIDA / f"{hoje.isoformat()}.md"
     cab = (f"# Avaliação dominical — {hoje.isoformat()}\n\n"
            f"Competência consolidada neste domingo: "
            f"{meta['competencia_consolidada'] or 'nenhuma (domingo comum)'} · "
            f"precedentes novos na semana: {meta['precedentes_novos']}\n\n")
-    if situacao == "OK":
-        corpo = avaliacao + ("\n\n---\n*Julgamento por modelo avançado; "
-                             "levantamento 100% determinístico. Nada aqui é "
-                             "peça processual sem revisão de advogado — "
-                             "Artigo 32 da Lei 8.906/1994.*\n")
-    else:
-        corpo = ("**AVALIACAO_PENDENTE_DE_MODELO** — `ANTHROPIC_API_KEY` "
-                 "ausente ou modelos indisponíveis (pendência P1). O dossiê "
-                 "determinístico segue abaixo; o julgamento será emitido no "
-                 "primeiro domingo após o suprimento da chave.\n\n```\n"
-                 + texto + "\n```\n")
+    corpo = (f"**{MARCA_EXTERNA}**: dossiê pronto. A avaliação é feita fora do sistema, no Duet "
+             "(decisão A-01).\n\n## Dossiê\n\n```\n" + texto + "\n```\n\n## Roteiro da avaliação\n\n"
+             + ROTEIRO + "\n")
     destino.write_text(cab + corpo, encoding="utf-8")
-    print(f"  avaliação dominical: {destino.relative_to(RAIZ)} [{situacao}]")
+    print(f"  dossiê dominical: {destino.relative_to(RAIZ)}")
     return 0
 
 

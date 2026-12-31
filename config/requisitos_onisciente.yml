@@ -45,7 +45,7 @@
   bloco: Premissas
   requisito: Regras determinísticas primeiro, IA só no fim
   situacao: cumprido
-  evidencia: Núcleo é Python puro; a avaliação por modelo vem depois, no passo dominical
+  evidencia: Núcleo é Python puro; a avaliação é feita fora do sistema (decisão A-01)
   falta: ''
 - id: 7
   bloco: Premissas
@@ -78,7 +78,7 @@
     mesma pessoa em várias empresas, 3 deles com empresa sancionada), em fichas VIN-RATO por coincidência de nome, nunca confirmadas,
     com o original do quadro de sócios e da página da folha. O Gato confere a norma de cada ficha no corpus normativo (a lei
     e o artigo no texto publicado, com o sha256 do texto; em 2026-11, 1.200 de 1.221 fichas), e a norma fora do corpus vira
-    nota. O Fogo liga o julgamento dominical da competência às fichas que ele cita (06/12/2026, 12 fichas, pendente de modelo).
+    nota. O Fogo liga o julgamento dominical da competência às fichas que ele cita (06/12/2026, 12 fichas; a avaliação é feita fora do sistema, decisão A-01).
     O Mato dá o caso semelhante e o Queijo são as conferências do panorama.'
   falta: ''
   trava: testes/test_heranca_trilhas.py::test_rato_no_banco_gera_os_tres_alertas_por_coincidencia_de_nome

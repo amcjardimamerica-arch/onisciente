@@ -109,7 +109,7 @@
   };
 
   // 03/12/2026: o fluxo das etapas. A contagem de uma tela: a do recorte pelas fichas, ou a fixa das telas que
-  // não seguem o mês (grupos e JUCEG, de 2024 a 2026). A etapa soma as suas telas e leva a pior condição.
+  // não seguem o mês (grupos e JUCEG, desde 2024). A etapa soma as suas telas e leva a pior condição.
   L.contarTela = function (contagem, temas, pagina, fixas) {
     var f = fixas && fixas[pagina];
     if (f) return { n: f.n || 0, critica: f.critica || 0, semdado: f.semdado ? (f.n || 0) : 0, rotulo: f.rotulo || '' };
@@ -1216,7 +1216,7 @@
       var cs = f.contratos.filter(function (x) { return x[1] >= jan[0] && x[1] <= jan[1] && (!S.s || x[2] === S.s); });
       return { f: f, cs: cs, v: cs.reduce(function (t, x) { return t + x[3].v; }, 0) };
     }).filter(function (x) { return x.cs.length; }).sort(function (a, b) { return b.v - a.v; });
-    var h = painel('fornecedores', 'Quem recebeu', forn.length + ' fornecedor(es) com contrato assinado de ' + esc(L.mes(jan[0])) + ' a ' + esc(L.mes(jan[1])) + (S.s ? ' em ' + esc(nomeSec(S.s)) : '') + '. Pessoas físicas aparecem sem documento.',
+    var h = painel('fornecedores', 'Quem recebeu', forn.length + ' fornecedor(es) com contrato assinado de ' + esc(L.mes(jan[0])) + ' a ' + esc(L.mes(jan[1])) + (S.s ? ' em ' + esc(nomeSec(S.s)) : '') + '. O documento aparece como a fonte o divulgou.',
       '<div class="rola"><table class="t cartoes"><thead><tr><th>Fornecedor</th><th class="num">Contratos</th><th class="num">Valor</th><th>Receita Federal</th></tr></thead><tbody>' +
       forn.slice(0, 80).map(function (x) {
         var r = x.f.receita, alertas = r ? (r.alertas || []).slice(0, 3).map(function (a) {
@@ -1249,7 +1249,7 @@
     if (pq) {
       var pqi = (pq.indicios || []).filter(function (a) { return !S.s || !a.orgao || a.orgao === S.s; }), pqc = pq.cobertura || {};
       h += painel('procuracoes', 'Quem assina pela empresa', 'O termo do contrato publicado no PNCP nomeia quem representa a contratada (Lei 14.133/2021, art. 89, § 1º). Quem assina sem estar no quadro de sócios e administradores da Receita pode agir por procuração: é indício a conferir, não acusação, e a providência é pedir a cópia da procuração pela Lei de Acesso à Informação.',
-        '<div class="grade g3">' + kpi('Termos lidos', L.int(pqc.documentos_lidos || 0), 'documentos do PNCP dos ' + L.int(pqc.contratos || 0) + ' contratos de 2024 a 2026') +
+        '<div class="grade g3">' + kpi('Termos lidos', L.int(pqc.documentos_lidos || 0), 'documentos do PNCP dos ' + L.int(pqc.contratos || 0) + ' contratos desde 2024') +
         kpi('Indícios a conferir', L.int(pqi.length), pqi.length ? 'representante fora do quadro, procuração citada ou termo sem representante' : 'nenhum no recorte', pqi.length ? 'ruim' : 'bom') +
         kpi('Documentos não lidos', L.int(pq.falhas || 0), pq.falhas ? selo('cinza', 'falha de leitura do sistema') : 'todos os baixados foram lidos', pq.falhas ? 'ruim' : '') + '</div>' +
         (pqi.length ? '<ul class="lista">' + pqi.slice(0, 40).map(function (a) {
@@ -1273,7 +1273,7 @@
 
   // --- Grupos e parentesco ------------------------------------------------------------------
   // Empresas ligadas por sócio, administrador, endereço, telefone ou correio em comum; quanto cada grupo
-  // recebeu de 2024 a 2026, de quem e por quê; os sobrenomes em comum a conferir e a nota de possível laranja.
+  // recebeu desde 2024, de quem e por quê; os sobrenomes em comum a conferir e a nota de possível laranja.
   // Cada ligação, sinal, indício e motivo traz as linhas de origem com o hash do registro.
   var FAIXA_NOME = { forte: 'forte', medio: 'médio', fraco: 'fraco' };
   var FAIXA_SELO = { forte: 'critica', medio: 'indicio', fraco: 'alerta' };
@@ -1309,7 +1309,7 @@
       kpi('Indícios de parentesco', L.int((pf.forte || 0) + (pf.medio || 0) + (pf.fraco || 0)), 'forte ' + L.int(pf.forte || 0) + ', médio ' + L.int(pf.medio || 0) + ', fraco ' + L.int(pf.fraco || 0), pf.forte ? 'ruim' : '') +
       kpi('Possível laranja', L.int(D.total_laranjas || 0), 'forte ' + L.int(lf.forte || 0) + ', médio ' + L.int(lf.medio || 0) + ', fraco ' + L.int(lf.fraco || 0), lf.forte ? 'ruim' : '') + '</div>' +
       '<p class="nota">A pessoa é o nome inteiro com os seis dígitos do meio do CPF que a Receita publica: dois homônimos com dígitos diferentes nunca viram a mesma pessoa. ' +
-      'Os valores são de 2024 a 2026. O recorte de secretaria não se aplica a esta tela: cada grupo mostra todos os órgãos que o pagam.</p>', { eyebrow: 'Cruzamento de dados' });
+      'Os valores são de 2024 em diante. O recorte de secretaria não se aplica a esta tela: cada grupo mostra todos os órgãos que o pagam.</p>', { eyebrow: 'Cruzamento de dados' });
     h += painel('lista-grupos', 'Os grupos, do maior volume para o menor', 'Volume é o maior entre o que foi pago e o que foi contratado, para não somar duas vezes o mesmo dinheiro. Abra um grupo para ver as empresas, as ligações com as linhas de origem, os totais por ano e por fonte, quem paga e os sinais.',
       gs.length ? '<div class="rola"><table class="t cartoes"><thead><tr><th>Grupo</th><th class="num">Empresas</th><th class="num">Pago</th><th class="num">Contratado</th><th>Sinais</th><th class="num">Parentesco</th></tr></thead><tbody>' +
         gs.map(function (g) {
@@ -1317,7 +1317,7 @@
             '</td><td class="num" data-r="Pago">' + num(g.pago) + '</td><td class="num" data-r="Contratado">' + num(g.contratado) + '</td><td data-r="Sinais">' +
             (g.sinais.length ? selo('indicio', g.sinais.length + ' sinal(is)') : selo('ok', 'nenhum')) + '</td><td class="num" data-r="Parentesco">' + g.parentes.length + '</td></tr>';
         }).join('') + '</tbody></table></div>' : vazio('Nenhum grupo no banco', 'Nenhuma empresa com cadastro da Receita está ligada a outra por sócio, endereço, telefone ou correio em comum.'));
-    var anosT = ['2024', '2025', '2026'];
+    var anosT = Object.keys(gs.reduce(function (o, x) { Object.keys(x.anos || {}).forEach(function (a) { o[a] = 1; }); return o; }, { 2024: 1, 2025: 1, 2026: 1 })).sort();
     h += painel('detalhe-grupos', 'Cada grupo por dentro', '', gs.map(function (g) {
       var fontes = {};
       anosT.forEach(function (a) { Object.keys((g.anos || {})[a] || {}).forEach(function (f) { fontes[f] = 1; }); });
@@ -1573,7 +1573,7 @@
             g.l.map(function (x) { return '<tr><td data-r="De onde vem"><span class="em-e ' + ESF[x.e][1] + '">' + ESF[x.e][0] + '</span> ' + esc(x.t) + (x.nt ? '<br><span class="nota">' + esc(x.nt) + '</span>' : '') + '</td>' + cel('Autorizado', x.au, x.ap && x.au % 1e5 === 0) + cel('Empenhado', x.em) + cel('Pago', x.pg, x.ap) + '</tr>'; }).join('') + '</tbody></table></div>' +
             '<p class="nota">Recebido em ' + g.a + ' por quem tem sede em Goiás, de emendas de qualquer ano: ' + g.rec.map(function (r) { return esc(r.t) + ' ' + mi(r.gyn + r.resto) + ' (' + mi(r.gyn) + ' em Goiânia)'; }).join('; ') + '. Desse total, ' + mi(g.antes) + ' são de emendas de anos anteriores.</p>';
         }).join('') +
-        '<details class="em-goias"><summary>As ' + L.int(Q.lista.length) + ' emendas federais com destino a Goiás, de 2024 a 2026</summary><div class="rola"><table class="t cartoes" id="em-t-go"><thead><tr><th>Ano</th><th>Quem indicou</th><th>Para quê</th><th class="num">Empenhado</th><th class="num">Pago até hoje</th></tr></thead><tbody id="em-go-l"></tbody></table></div><p class="em-pe"><button type="button" class="bt" id="em-go-mais">Mostrar mais</button></p></details>');
+        '<details class="em-goias"><summary>As ' + L.int(Q.lista.length) + ' emendas federais com destino a Goiás, desde 2024</summary><div class="rola"><table class="t cartoes" id="em-t-go"><thead><tr><th>Ano</th><th>Quem indicou</th><th>Para quê</th><th class="num">Empenhado</th><th class="num">Pago até hoje</th></tr></thead><tbody id="em-go-l"></tbody></table></div><p class="em-pe"><button type="button" class="bt" id="em-go-mais">Mostrar mais</button></p></details>');
       h += painel('norma', 'Quanto a norma destina a emendas', 'O percentual de cada fonte, a receita que serve de base, o que a conta dá e o que a lei autorizou, em todo o país no caso da União.',
         Q.norma.map(function (f) {
           var ESFN = { f: 'f', e: 'e', m: 'm' }[f.e];
@@ -2462,7 +2462,7 @@
     document.getElementById('sel-periodo').value = S.c; document.getElementById('sel-secretaria').value = S.s;
     desenhar();
   }
-  // As normas não têm contagem; os grupos e a JUCEG têm a fixa de 2024 a 2026 (C.fixas).
+  // As normas não têm contagem; os grupos e a JUCEG têm a fixa, desde 2024 (C.fixas).
   // 03/12/2026: as Desconformidades contam todas as fichas do recorte; Secretarias e Normas não têm contagem
   // própria (o zero com a bolinha verde dava a entender "tudo conforme").
   // 06/12/2026: os Dados sem Publicação têm a contagem própria de pedidos (C.fixas), não a das fichas.

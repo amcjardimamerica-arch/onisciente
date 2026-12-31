@@ -1,3 +1,4 @@
+# DESLIGADO pela decisão A-01 (31/12/2026): o sistema não chama modelo. Fica como registro do desenho antigo.
 # ROTEAMENTO DE MODELOS E ORÇAMENTO DE TOKENS
 #
 # Princípio: o trabalho sobe de nível apenas quando o nível anterior o aprova.
@@ -97,8 +98,7 @@ economia:
   R9_teto_de_50_por_cento: >
     Interrompe ao atingir metade do limite da janela e retoma na renovação.
   R10_retencao_30_dias: >
-    Edição do Diário Oficial sem acerto no léxico é apagada após 30 dias.
-    Só permanece o que referencia o CMASGyn, suas entidades ou o FMAS.
+    REVOGADA (decisão P-05, 31/12/2026): nada do que foi coletado é apagado.
   R11_ocr_condicional: >
     OCR só quando a extração de texto nativo retorna menos de 200 caracteres por
     página. OCR é a operação mais cara do fluxo em CPU.

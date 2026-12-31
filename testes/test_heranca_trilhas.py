@@ -206,13 +206,13 @@ def test_fogo_liga_o_julgamento_dominical_da_competencia_as_fichas(tmp_path):
                      como_esta="e", niveis=["B"]) for c in ("PUB-01", "PUB-012", "VIN-RATO-A1-1-X")]
     assert heranca.aplicar_fogo(feitas, j) == 2
     assert heranca.MARCA_FOGO in feitas[0].observacao and "06/12/2026" in feitas[0].observacao
-    assert "julgado pelo modelo" in feitas[0].observacao and not feitas[1].observacao
+    assert "com avaliação" in feitas[0].observacao and not feitas[1].observacao
     assert "2 fichas" in heranca.nota_do_fogo(j, "2026-11", 2)
     # Sem consolidação, o último domingo dentro da competência, com a situação pendente.
     j2 = heranca.julgamento_da_competencia(tmp_path, "2026-12")
     assert j2.dia == date(2026, 12, 6)
     j3 = heranca.julgamentos(tmp_path)[0]
-    assert not j3.julgado and "pendente de modelo" in j3.situacao
+    assert not j3.julgado and "fora do sistema" in j3.situacao
 
 
 def test_panorama_completo_leva_mato_gato_e_fogo_nas_fichas():

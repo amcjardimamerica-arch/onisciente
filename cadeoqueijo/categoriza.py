@@ -18,12 +18,6 @@ def yml(p):
     import yaml
     return yaml.safe_load((RAIZ / p).read_text(encoding="utf-8"))
 
-def primeiro_nome(t):
-    t = re.sub(r"\s+", " ", (t or "").strip())
-    if not t: return ""
-    p = t.split(" ")[0]
-    return p.capitalize()
-
 def bate(nat, lista):
     n = str(nat or "")
     return any(n.startswith(x[:-1]) if x.endswith("*") else n == x for x in lista)
@@ -92,9 +86,9 @@ def main():
     for dia in pes.get("diarias", []):
         itens.append({"tipo": "sem_vinculo", "categoria": "PESSOAL", "subcategoria": "diarias",
             "base_classificacao": "texto do ato", "cor": cat["PESSOAL"]["cor"],
-            "beneficiario_pf": dia.get("primeiro_nome"), "valor": None,
+            "beneficiario_pf": dia.get("nome"), "valor": None,
             "data": dia.get("data_do_ato"), "edicao": dia.get("edicao"),
-            "objeto": f"Concessão de diária a {dia.get('primeiro_nome')}"
+            "objeto": f"Concessão de diária a {dia.get('nome')}"
                       + (f", destino {dia['destino']}" if dia.get("destino") else ""),
             "vinculo": [], "falta": "Ato com destino, período, finalidade, quantidade e valor; "
                                     "prestação de contas do deslocamento"})

@@ -67,7 +67,7 @@ def _fonte_soma(ctx, chave: str, rotulo: str, rs: list[G.Recebimento]) -> str:
             achada = _coleta(o, motor, maior.cnpj if motor in ("fnde", "fns") else "") if motor else None
             if achada:
                 url, sha, quando = achada[1], achada[2], achada[3]
-    nota = (f"Soma de {len(rs)} linha(s) de 2024 a 2026. O clique abre o original da linha de maior valor; o hash "
+    nota = (f"Soma de {len(rs)} linha(s) desde 2024. O clique abre o original da linha de maior valor; o hash "
             f"do registro é a raiz de Merkle dos hashes das linhas somadas (python -m onisciente rastreio --hash "
             f"confere cada linha).")
     return o.externo(chave, rotulo, url, nota=nota, sha256=sha, quando=quando, registro=raiz)

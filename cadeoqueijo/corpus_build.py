@@ -7,11 +7,10 @@ deliberada, e a rotina diária nunca busca norma nova.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
-
-from bs4 import BeautifulSoup
 
 from cliente_http import ClienteHTTP
 from util import (CORPUS, RELATORIOS, agora, carregar_yaml, extrair_texto_pdf,
@@ -23,6 +22,7 @@ def _texto_de(conteudo: bytes, tipo: str, destino: Path) -> str:
         destino.write_bytes(conteudo)
         texto, _ = extrair_texto_pdf(destino)
         return texto
+    from bs4 import BeautifulSoup       # só aqui: a conferência do corpus roda sem a biblioteca
     sopa = BeautifulSoup(conteudo.decode("utf-8", errors="ignore"), "html.parser")
     for tag in sopa(["script", "style", "nav", "header", "footer"]):
         tag.decompose()
@@ -47,6 +47,18 @@ def _recortar_artigos(texto: str, artigos: list[str]) -> str:
     return "\n\n".join(blocos)
 
 
+def blocos_anteriores(texto: str) -> dict[str, str]:
+    """As normas do corpus já gravado, por id: ``## [id] nome`` até a próxima norma ou bloco."""
+    marca = re.compile(r"^## \[([^\]\n]+)\] ", re.M)
+    inicios = list(marca.finditer(texto))
+    saida = {}
+    for i, m in enumerate(inicios):
+        fim = inicios[i + 1].start() if i + 1 < len(inicios) else len(texto)
+        bloco = re.search(r"\n\n={78}\n# BLOCO: ", texto[m.start():fim])
+        saida[m.group(1)] = texto[m.start():m.start() + bloco.start() if bloco else fim].rstrip()
+    return saida
+
+
 def construir() -> dict:
     cfg = carregar_yaml("corpus.yml")
     padrao = carregar_yaml("fontes.yml")["defaults"]
@@ -59,6 +71,20 @@ def construir() -> dict:
 
     brutos = CORPUS / "brutos"
     brutos.mkdir(parents=True, exist_ok=True)
+
+    # 31/12/2026: uma fonte fora do ar não tira do corpus a norma que já estava nele; o texto anterior fica e a
+    # falha segue nas pendências.
+    corpus_md = CORPUS / "corpus.md"
+    anteriores = blocos_anteriores(corpus_md.read_text(encoding="utf-8")) if corpus_md.exists() else {}
+    manifesto_velho = CORPUS / "manifesto.json"
+    indice_velho = {i["id"]: i for i in (json.loads(manifesto_velho.read_text(encoding="utf-8")).get("indice") or [])
+                    } if manifesto_velho.exists() else {}
+
+    def manter(item) -> None:
+        if item["id"] in anteriores:
+            partes.append("\n\n" + anteriores[item["id"]] + "\n")
+            if item["id"] in indice_velho:
+                indice.append(indice_velho[item["id"]])
 
     partes: list[str] = []
     indice: list[dict] = []
@@ -77,6 +103,7 @@ def construir() -> dict:
                 pendencias.append(
                     f"- **{item['id']}** — {item['nome']} — falha HTTP {r.status} em {url}"
                 )
+                manter(item)
                 continue
 
             destino = brutos / f"{item['id']}{'.pdf' if url.lower().endswith('.pdf') else '.html'}"
@@ -89,6 +116,7 @@ def construir() -> dict:
                     f"- **{item['id']}** — {item['nome']} — texto extraído insuficiente "
                     f"({len(texto)} caracteres)"
                 )
+                manter(item)
                 continue
 
             partes.append(f"\n\n## [{item['id']}] {item['nome']}\nFonte: {url}\n\n{texto}\n")

@@ -245,6 +245,8 @@ def _resumo(ems: list, r: dict) -> dict:
     contato = [e for e in ems if (c := cad.get(e.cnpj)) and (c.get("telefone") or c.get("email") or c.get("endereco"))]
     return {"n": len(ems), "valor": round(sum(e.valor or 0 for e in ems if not e.substituida), 2),
             "substituidas": sum(e.substituida for e in ems),
+            "sumidas": [{"n": e.numero, "v": e.valor} for e in ems
+                        if e.esfera == "municipal" and "fora_do_painel" in e.alertas and not e.substituida],
             "sem_valor": sum(e.valor is None for e in ems),
             "empenhado": round(sum(emps[n].liquido for n in nums), 2),
             "liquidado": round(sum(emps[n].liquidado for n in nums), 2), "pago": round(sum(emps[n].pago for n in nums), 2),

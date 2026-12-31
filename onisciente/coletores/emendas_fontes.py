@@ -28,20 +28,21 @@ import json
 import re
 import sys
 import unicodedata
+import urllib.error
 import urllib.request
 import uuid
 import zipfile
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from .. import RAIZ
+from .. import RAIZ, escopo
 from .base import AGENTE
 
 PASTA = RAIZ / "dados" / "onisciente" / "emendas"
-ANOS = (2024, 2025, 2026)
 FUSO = timezone(timedelta(hours=-3))
+ULTIMO_ANO_PUBLICADO = 2026     # até aqui o arquivo do SIOP existe: se faltar, é falha, não espera
 
 PAINEL = "https://www.goiania.go.gov.br/sing_transparencia/painel-emendas-parlamentares-2026/"
 SIOP = "https://www1.siop.planejamento.gov.br/downloads/rdf/loa{ano}.csv.gz"
@@ -235,14 +236,14 @@ def lei_da_uniao(ano: int, texto: str) -> dict:
 def emendas_do_portal(arquivo: bytes) -> dict:
     """Do arquivo único: as emendas com o lugar Goiás, o total do país por ano e tipo, e quem recebeu com sede em Goiás.
 
-    Pessoa física não é guardada: entra só no total."""
+    A pessoa física entra com o nome e o documento como a União publicou, numa lista própria (P-05); as contas usam o total dela."""
     csv.field_size_limit(10 ** 9)
     z = zipfile.ZipFile(io.BytesIO(arquivo))
 
     def planilha(nome: str):
         return csv.DictReader(io.TextIOWrapper(z.open(nome), "cp1252"), delimiter=";")
 
-    pais, goias, recebido, anos = {}, {}, {}, {str(a) for a in ANOS}
+    pais, goias, recebido, anos = {}, {}, {}, {str(a) for a in anos_do_escopo()}
     for l in planilha("EmendasParlamentares.csv"):
         ano = l["Ano da Emenda"].strip()
         if ano not in anos:
@@ -255,7 +256,7 @@ def emendas_do_portal(arquivo: bytes) -> dict:
         if chato(l["UF"]) == "GOIAS":
             _soma(goias, (int(ano), t, l["Código da Emenda"].strip(), l["Nome do Autor da Emenda"].strip(), l["Tipo de Emenda"].strip(),
                           l["Município"].strip(), l["Nome Função"].strip(), l["Nome Ação"].strip()), v)
-    fisicas: dict = {}
+    fisicas, pessoas = {}, {}
     for l in planilha("EmendasParlamentares_PorFavorecido.csv"):
         ano = l["Ano/Mês"][:4]
         if l["UF Favorecido"].strip() != "GO" or ano not in anos:
@@ -265,6 +266,8 @@ def emendas_do_portal(arquivo: bytes) -> dict:
         v = {"recebido": numero(l["Valor Recebido"])}
         if chato(l["Tipo Favorecido"]) == "PESSOA FISICA":
             _soma(fisicas, (int(ano), t), v)
+            _soma(pessoas, (l["Ano/Mês"].strip(), t, de, cod, l["Nome do Autor da Emenda"].strip(), l["Código do Favorecido"].strip(),
+                            l["Favorecido"].strip(), l["Município Favorecido"].strip()), v)
             continue
         _soma(recebido, (int(ano), t, de, cod, l["Nome do Autor da Emenda"].strip(), l["Código do Favorecido"].strip(),
                          l["Favorecido"].strip(), l["Natureza Jurídica"].strip(), l["Município Favorecido"].strip()), v)
@@ -274,14 +277,37 @@ def emendas_do_portal(arquivo: bytes) -> dict:
             "pais": _lista(pais, ("ano", "tipo")),
             "goias": _lista(goias, ("ano", "tipo", "codigo", "autor", "modalidade", "municipio", "area", "acao")),
             "recebido_em_goias": _lista(recebido, ("ano", "tipo", "ano_da_emenda", "codigo", "autor", "cnpj", "nome", "natureza", "municipio")),
-            "recebido_por_pessoa_fisica": _lista(fisicas, ("ano", "tipo"))}
+            "recebido_por_pessoa_fisica": _lista(fisicas, ("ano", "tipo")),
+            "pessoas_fisicas": _lista(pessoas, ("mes", "tipo", "ano_da_emenda", "codigo", "autor", "documento", "nome", "municipio"))}
+
+
+def anos_do_escopo(hoje: date | None = None) -> tuple[int, ...]:
+    """Os exercícios lidos: de 2024 ao ano corrente em Goiânia (decisão R-02, 2027 continua)."""
+    return tuple(escopo.exercicios(hoje or datetime.now(FUSO).date()))
+
+
+def _ultimo_ano_guardado() -> int:
+    """O último ano da lei federal na leitura guardada: ano que já foi lido não some por um 404."""
+    p = PASTA / "uniao_goias.json"
+    d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    return max((x["ano"] for x in (d.get("lei") or {}).get("pais") or []), default=0)
 
 
 def ler_uniao(ler=abrir) -> dict:
     leis, provas = [], []
-    for ano in ANOS:
-        b = ler(SIOP.format(ano=ano))
-        leis.append(lei_da_uniao(ano, b.decode("utf-8-sig")))
+    anos = anos_do_escopo()
+    for ano in anos:
+        try:
+            b = ler(SIOP.format(ano=ano))
+            lei = lei_da_uniao(ano, b.decode("utf-8-sig"))
+        except urllib.error.HTTPError as e:
+            # O arquivo do ano corrente só sai depois da sanção da lei: até lá a fonte responde que ele não existe.
+            # Queda de rede, arquivo cortado ou ano que já foi lido não entram aqui: a leitura anterior fica.
+            if e.code not in (403, 404) or ano != anos[-1] or ano <= max(ULTIMO_ANO_PUBLICADO, _ultimo_ano_guardado()):
+                raise
+            print(f"SIOP {ano}: ainda sem o arquivo do ano ({type(e).__name__}); os anteriores seguem", file=sys.stderr)
+            continue
+        leis.append(lei)
         provas.append({"url": SIOP.format(ano=ano), "sha256": hashlib.sha256(b).hexdigest(), "linhas": leis[-1]["linhas"]})
     b = ler(PORTAL)
     portal = emendas_do_portal(b)

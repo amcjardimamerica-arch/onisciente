@@ -13,7 +13,8 @@ O painel da Prefeitura só diz o que o Município empenhou. As duas leituras daq
 
 Em dezembro de 2026 parte dos arquivos "Empenhos" do Estado trazia a tabela de pagamentos no lugar. A tabela certa ainda
 estava na consulta do próprio portal em seis meses; nos outros a data do empenho não está publicada, e vale só o
-pagamento. O mês lido certo uma vez não se perde se o Estado o trocar depois. Pessoa física não é guardada.
+pagamento. O mês lido certo uma vez não se perde se o Estado o trocar depois. A pessoa física fica com o nome e o
+documento como o Estado publicou (P-04).
 """
 
 from __future__ import annotations
@@ -102,11 +103,11 @@ def documentos_da_uniao(b: bytes, estado_inteiro: bool = False) -> tuple[list[di
             continue
         if not _de_goias(l, c, estado_inteiro):
             continue
-        if chato(l[c["Tipo Favorecido"]]).startswith("PESSOA FISICA"):
-            continue
+        fisica = chato(l[c["Tipo Favorecido"]]).startswith("PESSOA FISICA")
         acao, plano = l[c["Ação"]].strip(), l[c["Plano Orçamentário"]].strip()
         out.append({"emenda": l[c["Código da Emenda"]], "empenho": l[c["Código Documento"]][-12:], "documento": l[c["Código Documento"]],
-                    "data": _dia(l[c["Data Documento"]]), "valor": numero(l[c["Valor Empenhado"]]), "cnpj": _digitos(l[c["Código favorecido"]]),
+                    "data": _dia(l[c["Data Documento"]]), "valor": numero(l[c["Valor Empenhado"]]), "cnpj": "" if fisica else _digitos(l[c["Código favorecido"]]),
+                    **({"pessoa_fisica": True, "documento_do_favorecido": l[c["Código favorecido"]].strip()} if fisica else {}),
                     "nome": l[c["Favorecido"]].strip(), "municipio": l[c["Município Favorecido"]].strip(), "orgao": l[c["Órgão Superior"]].strip(), "acao": acao,
                     "plano": "" if chato(plano) == chato(acao) or "DESPESAS DIVERSAS" in chato(plano) else plano})
     if n < 1000:
@@ -129,22 +130,32 @@ def ler_uniao(antes: dict, ler=abrir) -> dict:
     agora = datetime.now(FUSO)
     d = {"fonte": "Portal da Transparência da União: emendas por documentos de despesa e apoiamento", "pagina": UNIAO + "emendas-parlamentares-documentos",
          "lida_em": agora.date().isoformat(), "provas": dict(antes.get("provas") or {}), "autores": dict(antes.get("autores") or {})}
-    empenhos, apoio = (defaultdict(list) for _ in range(2))
-    for nome, x in (("empenhos", empenhos), ("apoio", apoio)):
+    empenhos, apoio, fisicas = (defaultdict(list) for _ in range(3))
+    for nome, x in (("empenhos", empenhos), ("apoio", apoio), ("empenhos_pessoa_fisica", fisicas)):
         for l in antes.get(nome) or []:
             x[str(l["ano"])].append(l)
     for ano in range(PRIMEIRO_ANO, agora.year + 1):
         a = str(ano)
-        if ano < agora.year and a in d["provas"]:
+        # O ano fechado só para de voltar quando foi lido depois de fevereiro do seguinte: até lá a União ainda o corrige.
+        if ano < agora.year and (d["provas"].get(a) or {}).get("lida_em", "") >= f"{ano + 1}-03-01" and "pessoas_fisicas" in d["provas"][a]:
             continue
-        b = ler(DOCUMENTOS.format(ano=ano))
+        try:
+            b = ler(DOCUMENTOS.format(ano=ano))
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404) and ano == agora.year and a not in d["provas"]:
+                print(f"União {ano}: ainda sem o arquivo do ano ({e.code}); os anteriores seguem", file=sys.stderr)
+                continue
+            raise
         docs, autores = documentos_da_uniao(b, ano >= ESTADO_INTEIRO)
-        empenhos[a] = [{"ano": ano} | x for x in docs]
-        d["autores"] |= {k: v for k, v in autores.items() if ano == agora.year or k not in d["autores"]}
-        d["provas"][a] = {"url": DOCUMENTOS.format(ano=ano), "sha256": hashlib.sha256(b).hexdigest(), "lida_em": d["lida_em"], "empenhos": len(docs)}
+        empenhos[a] = [{"ano": ano} | x for x in docs if not x.get("pessoa_fisica")]
+        # A pessoa física vai numa lista própria: a análise das emendas é de entidade, empresa e órgão (P-05: nada fica de fora).
+        fisicas[a] = [{"ano": ano} | x for x in docs if x.get("pessoa_fisica")]
+        d["autores"] |= {k: v for k, v in autores.items() if ano >= agora.year - 1 or k not in d["autores"]}
+        d["provas"][a] = {"url": DOCUMENTOS.format(ano=ano), "sha256": hashlib.sha256(b).hexdigest(), "lida_em": d["lida_em"], "empenhos": len(empenhos[a]), "pessoas_fisicas": len(fisicas[a])}
         if ano >= 2020:             # o apoiamento começa em 2020
             apoio[a] = [{"ano": ano} | x for x in apoio_da_uniao(ler(APOIO.format(ano=ano)), ano >= ESTADO_INTEIRO)]
     d["empenhos"] = [x for a in sorted(empenhos) for x in empenhos[a]]
+    d["empenhos_pessoa_fisica"] = [x for a in sorted(fisicas) for x in fisicas[a]]
     d["apoio"] = [x for a in sorted(apoio) for x in apoio[a]]
     return d
 
@@ -175,10 +186,10 @@ def _tabela(ler, ident: str, arquivo: str, coluna: str) -> list[dict]:
     raise Leitura(motivo)
 
 
-def recursos(html: str) -> dict[str, tuple[str, str]]:
+def recursos(html: str, exercicio: int = EXERCICIO) -> dict[str, tuple[str, str]]:
     """Os arquivos do ano na página do conjunto: mês -> (identificador, endereço). O último de cada mês é o que vale."""
     out = {}
-    for url, i, mes in re.findall(rf'(https?://[^"]+/resource/([0-9a-f-]{{36}})/download/[^"]*_{EXERCICIO}(\d\d)\.csv)', html):
+    for url, i, mes in re.findall(rf'(https?://[^"]+/resource/([0-9a-f-]{{36}})/download/[^"]*_{exercicio}(\d\d)\.csv)', html):
         out.setdefault(mes, (i, url))
     return out
 
@@ -187,17 +198,21 @@ def ler_estado(antes: dict, ler=insistir) -> dict:
     agora = datetime.now(FUSO)
     emp = {x["empenho"]: x for x in antes.get("empenhos") or []}
     meses = {"empenhos": dict((antes.get("meses") or {}).get("empenhos") or {}), "pagamentos": {}}
-    paginas = {c: recursos(ler(f"{ESTADO}dataset/{c}").decode("utf-8", "replace")) for c in ("empenhos", "pagamentos")}
+    html = {c: ler(f"{ESTADO}dataset/{c}").decode("utf-8", "replace") for c in ("empenhos", "pagamentos")}
+    paginas = {c: recursos(h) for c, h in html.items()}
     if not paginas["empenhos"] or not paginas["pagamentos"]:
         raise Leitura("a página dos dados abertos do Estado não lista os arquivos do ano")
+    # A emenda empenhada em 2026 pode ser paga nos anos seguintes: os pagamentos seguem até o ano corrente.
+    for ano in range(EXERCICIO + 1, agora.year + 1):
+        paginas["pagamentos"] |= {f"{ano}-{m}": x for m, x in recursos(html["pagamentos"], ano).items()}
 
     def registro(num: str, texto: str, l: dict, credor: str, doc: str) -> dict | None:
         n = numero_no_texto(texto)
         if not n or not num.startswith(str(EXERCICIO)):     # empenho de outro ano é de emenda de outra lei
             return None
         fisica = "*" in doc
-        return {"empenho": num, "emenda": n, "data": "", "valor": None, "credor": "pessoa física" if fisica else credor.strip().upper(),
-                "cnpj": "" if fisica else _digitos(doc), "orgao": l["CODG_ORGAO"], "texto": " ".join(texto.split())}
+        return {"empenho": num, "emenda": n, "data": "", "valor": None, "credor": credor.strip(),
+                "cnpj": "" if fisica else _digitos(doc), **({"documento": doc.strip()} if fisica else {}), "orgao": l["CODG_ORGAO"], "texto": " ".join(texto.split())}
 
     for mes, (i, url) in sorted(paginas["empenhos"].items()):
         try:

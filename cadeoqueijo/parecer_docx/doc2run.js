@@ -29,7 +29,7 @@ c.push(P('Cada irregularidade é apresentada em cinco campos: o valor envolvido,
 c.push(V());
 c.push(P('Três selos indicam o grau de prova. Confirmado significa que duas vias independentes convergem. Indiciário significa uma única via. Sem documento para avaliar significa que a regra existe, foi aplicada, e o dado necessário não está público — o que é, em si, a irregularidade.'));
 c.push(V());
-c.push(P('Advertências que se repetem a cada uso. Indício de sobrepreço é indício: sobrepreço se demonstra por perícia com preço de mercado. A lista de inscrições no cadastro nacional capta também o cadastro do próprio Município. Dotação e empenho não comprovam saída de dinheiro. Pessoa física aparece apenas pelo primeiro nome.'));
+c.push(P('Advertências que se repetem a cada uso. Indício de sobrepreço é indício: sobrepreço se demonstra por perícia com preço de mercado. A lista de inscrições no cadastro nacional capta também o cadastro do próprio Município. Dotação e empenho não comprovam saída de dinheiro. O dado de pessoa aparece como a fonte pública o divulgou.'));
 c.push(V());
 
 // II PREVISAO ORCAMENTARIA

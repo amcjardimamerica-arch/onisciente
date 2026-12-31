@@ -397,6 +397,8 @@ def linha_exercicio_svg(trilha, comp):
         g.append(f'<line x1="{PAD}" y1="{y:.0f}" x2="{W-PAD}" y2="{y:.0f}" '
                  f'stroke="#e6e1d8"/><text x="{PAD-8}" y="{y+4:.0f}" '
                  f'text-anchor="end" style="font:11px Arial;fill:#6b6660">{v}</text>')
+    if comp not in meses:            # a receita mensal só existe para o exercício do arquivo lido
+        return ""
     idx = meses.index(comp)
     xm, _ = xy(idx, 0)
     g.append(f'<rect x="{xm-26:.0f}" y="{PAD-18}" width="52" '
@@ -934,7 +936,7 @@ def folha_gabinete_resumo(nome_mes):
          "inciso III, da Lei 12.527/2011"),
         ("Horas extras — serviço extraordinário",
          "quantidade e valor de horas extraordinárias por servidor "
-         "(primeiro nome apenas, minimizado na extração)",
+         "(nome como a fonte publicou)",
          "folha analítica e atos de autorização do serviço extraordinário — "
          "Artigo 48-A, inciso I, da Lei Complementar 101/2000"),
         ("Pagamentos acima do teto municipal",
@@ -1537,7 +1539,7 @@ def tabelas_dados_html(comp_receita, evs, fluxo, mapa):
     t1 = (f'<table><tr><th>Competência</th><th class="num">Base mensal '
           f'estimada</th><th class="num">Devido ao Conselho (10%)</th>'
           f'<th class="num">Aplicação publicada</th><th>Situação</th></tr>'
-          f'<tr{ruim}><td>{comp_receita["competencia"]}</td>'
+          f'<tr{ruim}><td>{(comp_receita or {}).get("competencia", "sem receita mensal publicada")}</td>'
           f'<td class="num">{fmt(igd.get("base_mensal_estimada"))}</td>'
           f'<td class="num">{fmt(igd.get("devido_ao_conselho_10"))}</td>'
           f'<td class="num">{fmt(igd.get("aplicado_publicado"))}</td>'

@@ -42,7 +42,14 @@ import json
 import os
 import re
 import sqlite3
+import tempfile
+from contextlib import contextmanager
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:                       # Windows: sem a trava, um processo por vez
+    fcntl = None
 
 PARTES: dict[str, tuple[str, ...]] = {
     "precos": ("precos_referencia",),
@@ -394,6 +401,19 @@ def _de_volta(v):
     return bytes.fromhex(v["$hex"]) if isinstance(v, dict) and "$hex" in v else v
 
 
+@contextmanager
+def trava(arquivo: Path):
+    """Um processo por vez refaz o mesmo banco; quem chega depois espera e o encontra pronto. Sem ela, dois gravavam o
+    mesmo provisório e um caía com "disk I/O error" (31/12/2026)."""
+    if fcntl is None:
+        yield
+        return
+    nome = hashlib.sha256(str(Path(arquivo).resolve()).encode()).hexdigest()[:16]
+    with open(Path(tempfile.gettempdir()) / f"onisciente_{nome}.trava", "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
 def refazer_se_preciso(principal, parte: str) -> bool:
     """Refaz o SQLite de trabalho de uma parte comprimida a partir dos .gz quando ele falta ou foi feito
     de outros arquivos (outra rodada gravou no ramo). Devolve se refez."""
@@ -403,6 +423,13 @@ def refazer_se_preciso(principal, parte: str) -> bool:
     feito = _de_que_foi_feito(cache)
     if feito == atual or (feito is None and not atual):
         return False
+    with trava(cache):
+        if _de_que_foi_feito(cache) == atual:
+            return False
+        return _refazer(gz, cache, atual)
+
+
+def _refazer(gz: list[Path], cache: Path, atual: dict[str, str]) -> bool:
     tmp = Path(str(cache) + ".tmp")
     if tmp.exists():
         tmp.unlink()

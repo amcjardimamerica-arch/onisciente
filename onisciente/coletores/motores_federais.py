@@ -28,6 +28,7 @@ import urllib.parse
 import zlib
 from collections import Counter
 from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
 
 from .. import partes as _partes
 from . import base, economia_go, emendas, fnde, fns, sancoes, tcm, tcu, transferegov
@@ -575,6 +576,26 @@ def cnpjs_do_municipio(banco, extras=()) -> list[str]:
     except sqlite3.OperationalError:
         pass
     return sorted(achados)
+
+
+def _cnpjs_da_rodada(ctx) -> list[str]:
+    """Os CNPJs do Município para a rodada. Na janela o banco do motor nasce vazio, e a lista vinha vazia: de 03/12 a
+    30/12/2026 três módulos do Transferegov registraram "nenhum CNPJ do Município para consultar". Sem lista no banco
+    do motor, ela vem do banco principal, só leitura."""
+    achados = cnpjs_do_municipio(ctx.banco)
+    caminho = getattr(ctx, "banco_principal", None)
+    if achados or not caminho or not Path(caminho).exists():
+        return achados
+    from .. import partes
+
+    class _Leitura:
+        def __init__(self, con):
+            self.consultar = lambda sql, args=(): con.execute(sql, args).fetchall()
+    con = partes.conectar_leitura(Path(caminho))
+    try:
+        return cnpjs_do_municipio(_Leitura(con))
+    finally:
+        con.close()
 
 
 def _ibge7(ibge) -> str:
@@ -1266,7 +1287,7 @@ def chamadas(ctx, alvo, cnpjs=None) -> dict:
                         motor_fns(ctx, alvo.ibge), motor_fns_repasse_dia(ctx)),
         "fnde": lambda: motor_fnde(ctx, alvo.uf, str(alvo.ibge)[:6]),
         "transferegov": lambda: motor_transferegov(
-            ctx, cnpjs if cnpjs is not None else cnpjs_do_municipio(ctx.banco, ()),
+            ctx, cnpjs if cnpjs is not None else _cnpjs_da_rodada(ctx),
             municipio=alvo.municipio, uf=alvo.uf, ibge=alvo.ibge),
         "sancoes": lambda: motor_sancoes(ctx),
         "economia_go": lambda: motor_economia_go(ctx, alvo.municipio, alvo.ibge),

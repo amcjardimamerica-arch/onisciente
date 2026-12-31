@@ -1,9 +1,8 @@
 name: Retomada após renovação do limite
 
+# DESLIGADO pela decisão A-01 (31/12/2026): a fila só servia para mandar trechos a um modelo, e a avaliação é feita
+# fora do sistema. Sem agenda e sem chave; llm.py recusa a chamada. O arquivo fica como registro.
 on:
-  schedule:
-    # De hora em hora. O roteiro decide sozinho se já é hora de retomar.
-    - cron: "35 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -49,7 +48,6 @@ jobs:
       - name: Drenar a fila
         if: steps.checar.outputs.prosseguir == 'sim'
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           LIMITE_TOKENS_JANELA: ${{ vars.LIMITE_TOKENS_JANELA }}
         run: python cadeoqueijo/run_fila.py
 

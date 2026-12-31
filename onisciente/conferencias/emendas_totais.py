@@ -17,7 +17,7 @@ from .. import RAIZ
 
 NORMAS = RAIZ / "config" / "emendas_normas.yml"
 UNIAO = RAIZ / "dados" / "onisciente" / "emendas" / "uniao_goias.json"
-ANOS = (2024, 2025, 2026)
+PRIMEIROS = (2024, 2025, 2026)
 NOMES = {"individual": "individuais", "bancada": "de bancada", "comissao": "de comissão", "relator": "de relator"}
 
 
@@ -42,15 +42,21 @@ def _por(linhas: list[dict], **filtro) -> dict[str, float]:
     return {k: round(v, 2) for k, v in s.items()}
 
 
+def anos_lidos(u: dict) -> tuple[int, ...]:
+    """Os três primeiros exercícios e os que a leitura da União já trouxe depois deles (R-02, 2027 continua)."""
+    lidos = {x["ano"] for x in (u.get("lei") or {}).get("pais") or []}
+    return tuple(sorted(set(PRIMEIROS) | {a for a in lidos if a > PRIMEIROS[-1]}))
+
+
 def da_norma(cfg: dict, u: dict) -> list[dict]:
     """Por fonte e por ano: a receita de base, o que o percentual dá e o que a lei autorizou, empenhou e pagou."""
     rcl, saida = cfg["receitas"]["uniao"], []
     for f in cfg["fontes"]:
         anos = []
-        for a in ANOS:
+        for a in anos_lidos(u):
             if f["esfera"] == "federal":
                 v = _por(u["lei"]["pais"], ano=a, tipo=f["id"])
-                base = rcl[f["receita_do_ano"][a]] if f.get("receita_do_ano") else None
+                base = rcl.get((f.get("receita_do_ano") or {}).get(a))
                 x = {"a": a, "base": base, "dv": f.get("limite", {}).get(a), "au": v.get("autorizado"), "em": v.get("empenhado"), "pg": v.get("pago")}
             else:
                 c = f["anos"].get(a) or {}
@@ -67,7 +73,7 @@ def para_goias(cfg: dict, u: dict, municipal: dict) -> list[dict]:
     """Por ano, o que cada lei traz para o estado inteiro. A comissão fica sem autorizado: a lei federal a deixa como
     "Nacional", e só o recebimento diz que ela chegou a Goiás."""
     por_id, saida = {f["id"]: f for f in cfg["fontes"]}, []
-    for a in ANOS:
+    for a in anos_lidos(u):
         linhas = []
         for t in ("individual", "bancada"):
             v = _por(u["lei"]["goias"], ano=a, tipo=t)
@@ -127,12 +133,29 @@ def _da_uniao(u: dict, resumo: dict, f: dict | None) -> list[dict]:
                   f"a parte que veio para prefeitura, fundo ou entidade sem fins lucrativos de Goiás. Saíram da aba {f['fora']['n']} emendas de outros estados, que só pagaram alguém com sede em Goiânia."}]
 
 
+def _sumidas(l: list[dict]) -> str:
+    """As emendas da lei que saíram do painel da Prefeitura sem que outra do mesmo vereador recebesse o valor."""
+    if not l:
+        return ""
+    quais = ", ".join(f"{x['n']} ({milhoes(x['v'])})" for x in l)
+    return f"Saíram do painel da Prefeitura, sem o valor aparecer em outra emenda do mesmo vereador: {quais}. "
+
+
+def _diferenca_do_painel(d: float) -> str:
+    """O que separa o painel da Prefeitura do total da lei, no dia da leitura."""
+    if abs(d) < 5:
+        return f"A diferença, de {abs(d):.0f} reais, é de arredondamento do painel."
+    return (f"A aba soma {milhoes(abs(d))} {'a mais' if d > 0 else 'a menos'} do que a lei: valores de emendas "
+            "foram mudados depois da lei.")
+
+
 def levantado(cfg: dict, u: dict, resumo: dict, anexo: dict, destino: dict | None = None, federal: dict | None = None) -> list[dict]:
     """A aba contra o total oficial de 2026: quanto falta, e por quê."""
     est, oficial_m = anexo["versoes"][-1], next(f for f in cfg["fontes"] if f["id"] == "municipio")["anos"][2026]["autorizado"]
     return [
         {"t": "Emendas dos vereadores", "of": oficial_m, "ab": resumo["municipal"]["valor"], "s": "ok",
-         "p": "Nada falta: as 977 emendas da lei estão na aba. A diferença, de 2 reais, é de arredondamento do painel."},
+         "p": "As 977 emendas da lei estão na aba. " + _sumidas(resumo["municipal"].get("sumidas") or [])
+              + _diferenca_do_painel(resumo["municipal"]["valor"] - oficial_m)},
         _deputados(est, resumo["estadual"], destino or {}),
         *_da_uniao(u, resumo, federal),
     ]

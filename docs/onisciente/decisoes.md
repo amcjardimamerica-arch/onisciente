@@ -163,3 +163,52 @@ pesquisado na internet estas informações / Cartórios e juceg não vão ser pa
 
 **Trava.** `testes/test_gratuidade.py` falha se uma consulta paga voltar a uma tela, requisito, ofício ou
 configuração.
+
+## 31/12/2026: 2027 continua, dado público fica como a fonte divulgou, avaliação fora do sistema (R-02, P-04, A-01)
+
+**O titular escreveu.** "1 continua / 2 se o dado é público e não mascarou mantenha como está. O critério de mascarar é
+na divulgação e não na coleta, pois tratam-se de dados públicos / 3 não. avaliação deve ser feita de forma externa no
+duet / Atualize os demais dados"
+
+**O que muda.**
+
+* **2027 (R-02).** O escopo começa em 2024 e não tem fim. Os anos lidos, os feriados de Goiânia e o último mês do
+  intervalo saem do calendário. Antes, a verificação mensal de janeiro de 2027 parava com erro.
+* **Dado de pessoa (P-04).** Confirma P-01 e P-03. Saem as frases do README, do PERMISSOES e da tela Contratos que
+  prometiam ocultar o que a fonte divulgou.
+* **Dado integral (P-05).** Dado encontrado é dado coletado, inteiro e sem alteração, também no motor do Cadê o Queijo.
+  Saíram a troca de NIS, RG, telefone, e-mail e nome por marcas, a redução do servidor ao primeiro nome, o apagamento em
+  30 dias e a pessoa física deixada de fora das emendas da União. Só um requerimento do interessado leva a anonimizar.
+* **Avaliação (A-01).** O domingo publica o dossiê e o roteiro da avaliação; nenhum modelo é chamado em lugar nenhum, a
+  retomada de hora em hora parou, e o dossiê deixa de aparecer como pendência.
+* **Fotos de agosto.** O parecer repetia, como fato do dia, duas fotos do motor antigo de 26 e 27/08/2026 ("Diário
+  Oficial sem edição desde 29/07/2026", "empenhos não publicados", "folha invisível"). Agora o banco desmente a foto: o
+  que ele já leu não entra como achado nem como ausência, com a contagem e a data do que foi lido
+  (`onisciente/adaptadores/atualidade.py`). A cobertura da trilha, que era zero fixo, é medida item a item pela mesma
+  conta das outras secretarias.
+
+**Trava.** `testes/test_decisoes_31_12.py`.
+
+## 31/12/2026: o topo com a marca no painel branco e os botões sem rolagem (L-03)
+
+**O titular escreveu.** "Quero as opções sem a barra de rolagem horizontal e não ocupe mais espaço do que ja está.
+Coloque a logomarca do onisciente em um fundo branco (...) A logomarca deve ocupar a parte esquerda da barra superior de
+navegação, componto verticalmente toda a extensão dela"
+
+**O que muda.**
+
+* A marca fica num painel branco à esquerda, da altura inteira da barra, com o escudo de 70 px no computador (eram 22 px sobre o azul).
+* As seis etapas do gasto viram setas encaixadas, numeradas, cada uma com a cor que já tem na Constelação. As
+  ferramentas vêm depois. Todo botão tem ícone, nome e o total de alertas; o da tela atual fica branco.
+* A linha de alertas mostra os temas que cabem. Todos os 14, por etapa, abrem em "Todos os temas".
+* A entrada ganhou o botão dos Portais, que só existia no detalhe.
+* Abaixo de 1.260 px as ferramentas mostram só o ícone e a contagem; abaixo de 1.020 px, ficam no Menu.
+
+| Largura | Entrada, antes | Entrada, agora | Contratos, antes | Contratos, agora |
+|---|---|---|---|---|
+| 1440 px | 105 px | 101 px | 162 px | 101 px |
+| 1280 px | 138 px | 101 px | 162 px | 101 px |
+| 1100 px | 138 px | 98 px | 196 px | 98 px |
+| 390 px | 500 px | 96 px | 537 px | 174 px |
+
+**Trava.** `testes/test_telas.py` e `testes/test_constelacao.py`.

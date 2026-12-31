@@ -1,4 +1,4 @@
-"""O escopo do Onisciente: só os exercícios de 2024, 2025 e 2026.
+"""O escopo do Onisciente: os exercícios de 2024 em diante.
 
 Decisão do usuário, 28/11/2026, 12:10Z (``config/decisoes_usuario.yml``, R-01), nas palavras dele:
 "Quero somente dados de 2024, 2025 e 2026". Substitui a série histórica desde 2019.
@@ -8,8 +8,8 @@ piso: a decisão. Um alvo que pedir ano anterior ao piso fica no piso (a trava e
 também falha). Quem precisa do começo lê daqui: a agenda (a série e cada janela), o ``historico`` (o
 intervalo dos motores e o padrão do ``--desde``), o recorte do banco, a Máquina do tempo e a projeção.
 
-O escopo não tem fim: o que vier depois de 2026 continua entrando até o usuário dizer o contrário (a
-pergunta está em ``config/decisoes_usuario.yml``, ``pendente_do_usuario``).
+O escopo não tem fim: em 31/12/2026 o usuário decidiu que 2027 continua (``config/decisoes_usuario.yml``, R-02).
+Quem precisa da lista de exercícios lê ``exercicios()``, que acompanha o calendário; nenhum módulo escreve os anos.
 """
 
 from __future__ import annotations
@@ -40,6 +40,12 @@ def primeiro_exercicio(alvo: Path | None = None) -> int:
 def inicio(alvo: Path | None = None) -> str:
     """O primeiro mês do escopo (``AAAA-MM``): janeiro do primeiro exercício."""
     return f"{primeiro_exercicio(alvo):04d}-01"
+
+
+def exercicios(hoje: date | None = None, alvo: Path | None = None) -> list[int]:
+    """Os exercícios do escopo até o ano corrente (decisão R-02: 2027 entra em janeiro, sem mexer em código)."""
+    comeco = primeiro_exercicio(alvo)
+    return list(range(comeco, max(comeco, (hoje or date.today()).year) + 1))
 
 
 def no_escopo(mes_ou_ano, alvo: Path | None = None) -> bool:

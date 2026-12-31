@@ -108,9 +108,9 @@ def test_a_constelacao_e_a_entrada_e_toda_tela_leva_a_ela(tmp_path):
     clique (o menu Telas e as telas da aba no cabeçalho do mosaico). Revoga a ligação de 21/12/2026, que só
     punha a Constelação como mais uma tela no rodapé da Consulta."""
     pagina = (Path(C.__file__).parent / "pagina.py").read_text(encoding="utf-8")
-    assert '<a class="marca" href="index.html"' in pagina and 'f"index.html#{aid}"' in pagina
+    assert '<a class="marca" href="index.html"' in pagina and 'f"index.html#{aid}"' in pagina and 'src="escudo.webp"' in pagina
     corpo = (ESTATICO / "corpo.html").read_text(encoding="utf-8")
-    assert "<!--TELAS-->" in corpo and "<!--CONSULTA-->" in corpo and 'src="escudo.webp"' in corpo
+    assert "<!--TOPO-->" in corpo and "<!--CONSULTA-->" in corpo          # o topo é o de pagina.topo (L-03)
     assert "Painel completo" not in corpo                                   # nada leva ao desenho antigo
     comum, paginas, fichas = _paginas()
     comum["paginas"] = [{"id": i, "titulo": i.title(), "grupo": "x", "pergunta": "y"} for i in
@@ -263,8 +263,9 @@ def test_toda_variavel_de_cor_usada_nas_telas_existe():
     variável de cor que não existe mais (--agua, do tempo da metáfora do rio); e o botão Recorte, escondido no
     computador, aparecia porque .bt passava por cima do hidden."""
     est = Path(C.__file__).parent / "estatico"
-    css, js = (est / "app.css").read_text(encoding="utf-8"), (est / "app.js").read_text(encoding="utf-8")
-    definidas = set(re.findall(r"(--[a-z0-9-]+)\s*:", css)) | {"--alto-topo"}      # --alto-topo vem do app.js
+    css = "".join((est / f).read_text(encoding="utf-8") for f in ("app.css", "topo.css"))
+    js = (est / "app.js").read_text(encoding="utf-8")
+    definidas = set(re.findall(r"(--[a-z0-9-]+)\s*:", css)) | {"--alto-topo", "--c"}   # do app.js; --c, a cor da etapa, de pagina.py
     usadas = set(re.findall(r"var\((--[a-z0-9-]+)", css + js))
     assert usadas <= definidas, usadas - definidas
     assert ".bt[hidden]{display:none}" in css
