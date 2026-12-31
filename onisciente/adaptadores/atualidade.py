@@ -13,6 +13,7 @@ linha nele, a afirmação antiga fica, com a data em que foi apurada.
 from __future__ import annotations
 
 import sqlite3
+import unicodedata
 from pathlib import Path
 
 from .. import partes as _partes
@@ -42,6 +43,17 @@ def _linha(con: sqlite3.Connection, sql: str, args: tuple) -> tuple:
         return 0, None
 
 
+def _linhas(con: sqlite3.Connection, sql: str, args: tuple) -> list[tuple]:
+    try:
+        return con.execute(sql, args).fetchall()
+    except sqlite3.OperationalError:
+        return []
+
+
+def _chato(t: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", t or "") if unicodedata.category(c) != "Mn").upper()
+
+
 def provas(banco: Path, ano: str, orgaos: tuple[str, ...]) -> dict[str, str]:
     """O que o banco leu no exercício, item a item, em palavras. ``orgaos`` são os nomes da pasta no portal."""
     if not Path(banco).exists():
@@ -59,10 +71,12 @@ def provas(banco: Path, ano: str, orgaos: tuple[str, ...]) -> dict[str, str]:
         for tipo, n, ultima in por_tipo:
             if tipo in _TIPOS and n:
                 saida[_TIPOS[tipo]] = f"{_mil(n)} da pasta no portal da transparência, até {ultima}"
-        n, ultima = _linha(con, "SELECT count(DISTINCT competencia), max(competencia) FROM folha_planilhas "
-                                "WHERE linhas > 0 AND substr(competencia, 1, 4) = ?", (ano,))
-        if n:
-            saida[FOLHA] = f"{n} competência(s) da folha por servidor, até {ultima}"
+        # A folha é a da pasta: a de outra secretaria não prova que a dela foi publicada (o portal acentua os nomes).
+        meses = _linhas(con, "SELECT competencia, orgao FROM folha_planilhas WHERE linhas > 0 AND "
+                             "substr(competencia, 1, 4) = ?", (ano,))
+        da_pasta = sorted({c for c, o in meses if any(_chato(p) in _chato(o) for p in orgaos)})
+        if da_pasta:
+            saida[FOLHA] = f"{len(da_pasta)} competência(s) da folha por servidor da pasta, até {da_pasta[-1]}"
         n, ultima = _linha(con, "SELECT count(DISTINCT competencia), max(competencia) FROM repasses_fnas "
                                 "WHERE substr(competencia, 1, 4) = ?", (ano,))
         if n:

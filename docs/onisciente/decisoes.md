@@ -176,8 +176,8 @@ duet / Atualize os demais dados"
   intervalo saem do calendário. Antes, a verificação mensal de janeiro de 2027 parava com erro.
 * **Dado de pessoa (P-04).** Confirma P-01 e P-03. Saem as frases do README, do PERMISSOES e da tela Contratos que
   prometiam ocultar o que a fonte divulgou.
-* **Avaliação (A-01).** O domingo publica o dossiê e o roteiro da avaliação; nenhum modelo é chamado, e o dossiê deixa
-  de aparecer como pendência.
+* **Avaliação (A-01).** O domingo publica o dossiê e o roteiro da avaliação; nenhum modelo é chamado em lugar nenhum, a
+  retomada de hora em hora parou, e o dossiê deixa de aparecer como pendência.
 * **Fotos de agosto.** O parecer repetia, como fato do dia, duas fotos do motor antigo de 26 e 27/08/2026 ("Diário
   Oficial sem edição desde 29/07/2026", "empenhos não publicados", "folha invisível"). Agora o banco desmente a foto: o
   que ele já leu não entra como achado nem como ausência, com a contagem e a data do que foi lido
@@ -194,12 +194,12 @@ navegação, componto verticalmente toda a extensão dela"
 
 **O que muda.**
 
-* A marca fica num painel branco à esquerda, da altura inteira da barra, com o escudo de 73 px (eram 34 px sobre o azul).
+* A marca fica num painel branco à esquerda, da altura inteira da barra, com o escudo de 70 px no computador (eram 22 px sobre o azul).
 * As seis etapas do gasto viram setas encaixadas, numeradas, cada uma com a cor que já tem na Constelação. As
   ferramentas vêm depois. Todo botão tem ícone, nome e o total de alertas; o da tela atual fica branco.
 * A linha de alertas mostra os temas que cabem. Todos os 14, por etapa, abrem em "Todos os temas".
 * A entrada ganhou o botão dos Portais, que só existia no detalhe.
-* Abaixo de 1.240 px as ferramentas mostram só o ícone e a contagem; abaixo de 900 px, ficam no Menu.
+* Abaixo de 1.260 px as ferramentas mostram só o ícone e a contagem; abaixo de 1.020 px, ficam no Menu.
 
 | Largura | Entrada, antes | Entrada, agora | Contratos, antes | Contratos, agora |
 |---|---|---|---|---|

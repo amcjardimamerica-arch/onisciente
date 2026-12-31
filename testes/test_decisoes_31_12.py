@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 import sqlite3
 import sys
+import urllib.error
 from datetime import date
 from pathlib import Path
 
@@ -62,7 +63,7 @@ def test_lei_do_ano_novo_ainda_sem_arquivo_nao_derruba_as_outras(monkeypatch):
     def ler(falta):
         def f(url):
             if str(falta) in url:
-                raise OSError("404")
+                raise urllib.error.HTTPError(url, 404, "não existe", {}, None)
             return b"x"
         return f
     assert [x["ano"] for x in emendas_fontes.ler_uniao(ler(2027))["lei"]["pais"]] == [2026]
@@ -93,12 +94,46 @@ def test_transferegov_acha_os_cnpjs_no_banco_principal_quando_a_janela_nasce_vaz
 # --- P-04: nenhum texto promete ocultar --------------------------------------------------------------------
 
 def test_nenhum_texto_promete_ocultar_dado_publico():
-    assert "nunca aparecem nas telas" not in _ler("README.md")
-    assert "suprimidos na ingestão" not in _ler("PERMISSOES.md")
-    assert "aparecem sem documento" not in _ler("onisciente/telas/estatico/app.js")
+    """Nos textos que o titular e o público leem. O registro do que já foi revogado fica em decisoes_usuario.yml."""
+    promessa = re.compile(r"nunca aparecem nas telas|suprimid[oa]s? na ingestão|suprime dados de pessoa|aparecem sem documento"
+                          r"|não expõe\s+CPF|não\s+guardo dado de pessoa", re.I)
+    for nome in ("README.md", "PERMISSOES.md", "regras/mapa_legal.yml", "onisciente/telas/estatico/app.js",
+                 "onisciente/telas/estatico/constelacao/corpo.html"):
+        assert not promessa.search(" ".join(_ler(nome).split())), nome
+
+
+def test_o_empenho_do_estado_guarda_o_credor_como_foi_publicado():
+    fonte = _ler("onisciente/coletores/emendas_empenhos.py")
+    assert '"pessoa física" if' not in fonte and '"documento": doc.strip()' in fonte
 
 
 # --- A-01: a avaliação é externa ---------------------------------------------------------------------------
+
+def test_nenhum_fluxo_nem_script_chama_modelo():
+    for f in sorted((RAIZ / ".github" / "workflows").glob("*.yml")):
+        t = f.read_text(encoding="utf-8")
+        assert "secrets.ANTHROPIC" not in t and "api.anthropic" not in t, f.name
+    assert "cron:" not in _ler(".github/workflows/retomada.yml")
+    for f in sorted((RAIZ / "cadeoqueijo").glob("*.py")) + sorted((RAIZ / "onisciente").rglob("*.py")):
+        t = f.read_text(encoding="utf-8")
+        assert not re.search(r"api\.anthropic\.com|^\s*import anthropic|environ[^\n]*ANTHROPIC", t, re.M), f
+        compile(t, str(f), "exec")
+    import llm
+    import roteador_ia
+    with pytest.raises(RuntimeError, match="A-01"):
+        llm.chamar("validacao", "x")
+    assert roteador_ia.chamar("triar_precedente_transparencia", "x") is None
+
+
+def test_a_pergunta_ao_dossie_sai_para_a_avaliacao_externa(monkeypatch, tmp_path):
+    import pergunte_ao_dossie as P
+    (tmp_path / "relatorios").mkdir()
+    monkeypatch.setattr(P, "RAIZ", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["x", "Qual o piso?"])
+    assert P.main() == 0
+    [arq] = (tmp_path / "relatorios" / "perguntas").glob("*.md")
+    assert "Qual o piso?" in arq.read_text(encoding="utf-8")
+
 
 def test_o_domingo_so_publica_o_dossie(monkeypatch, tmp_path):
     import avaliacao_dominical as A
@@ -119,11 +154,11 @@ def _banco(tmp_path) -> Path:
     con = sqlite3.connect(p)
     con.executescript("""
         CREATE TABLE despesa_eventos (tipo TEXT, data TEXT, orgao TEXT);
-        CREATE TABLE folha_planilhas (competencia TEXT, linhas INTEGER);
+        CREATE TABLE folha_planilhas (competencia TEXT, orgao TEXT, linhas INTEGER);
         CREATE TABLE diario_oficial_dias (data TEXT, edicoes INTEGER);
         INSERT INTO despesa_eventos VALUES ('empenho','2026-09-01','SEC. DE ASSISTENCIA SOCIAL'),
             ('pagamento','2026-09-03','SEC. DE ASSISTENCIA SOCIAL'), ('liquidacao','2026-09-02','SEC. DE SAUDE');
-        INSERT INTO folha_planilhas VALUES ('2026-08', 10), ('2026-09', 0);
+        INSERT INTO folha_planilhas VALUES ('2026-08', '509 - ASSISTÊNCIA SOCIAL', 10), ('2026-09', '509 - ASSISTÊNCIA SOCIAL', 0);
         INSERT INTO diario_oficial_dias VALUES ('2026-07-29', 1), ('2026-09-10', 1);""")
     con.commit()
     con.close()
@@ -160,3 +195,60 @@ def test_corpus_nao_perde_norma_quando_a_fonte_cai():
     texto = f"# CORPUS{sep}A\n\n\n## [x1] Norma um\nFonte: u\n\nArt. 1º{sep}B\n\n\n## [x2] Norma dois\n\nArt. 2º\n"
     b = blocos_anteriores(texto)
     assert set(b) == {"x1", "x2"} and b["x1"].endswith("Art. 1º") and "BLOCO" not in b["x1"]
+
+
+def test_a_folha_de_outra_pasta_nao_desmente_a_da_assistencia(tmp_path):
+    from onisciente.adaptadores import atualidade
+    p = tmp_path / "f.db"
+    con = sqlite3.connect(p)
+    con.executescript("""CREATE TABLE folha_planilhas (competencia TEXT, orgao TEXT, linhas INTEGER);
+        INSERT INTO folha_planilhas VALUES ('2027-01','8 - SAÚDE',9000), ('2027-01','509 - ASSISTÊNCIA SOCIAL',0);""")
+    con.commit()
+    assert atualidade.FOLHA not in atualidade.provas(p, "2027", ("ASSISTENCIA SOCIAL",))
+    con.execute("UPDATE folha_planilhas SET linhas = 5")
+    con.commit(); con.close()
+    assert atualidade.FOLHA in atualidade.provas(p, "2027", ("ASSISTENCIA SOCIAL",))
+
+
+# --- A virada do ano nos coletores (revisão de 31/12/2026) -------------------------------------------------
+
+def test_em_janeiro_o_ano_anterior_ainda_volta():
+    from onisciente.coletores import portal_goiania as G
+    mod, rots = {"id": "x"}, [("2025", {}), ("2026", {}), ("2027", {})]
+    guardado = {r: {"lido_em": "2026-12-26"} for r, _ in rots}
+    assert [r for r, _ in G._a_ler(mod, rots, guardado, date(2027, 1, 9), False, 3)] == ["2026", "2027"]
+    assert [r for r, _ in G._a_ler(mod, rots, guardado, date(2027, 6, 5), False, 3)] == ["2027"]
+    assert "last month" in _ler(".github/workflows/mensal-contas-e-leis.yml")
+
+
+def test_a_uniao_so_tolera_o_arquivo_do_ano_que_ainda_nao_existe(monkeypatch):
+    from onisciente.coletores import emendas_fontes as F
+    monkeypatch.setattr(F, "anos_do_escopo", lambda *a: (2026, 2027))
+    monkeypatch.setattr(F, "lei_da_uniao", lambda ano, t: {"linhas": 1, "pais": [{"ano": ano}], "goias": []})
+    monkeypatch.setattr(F, "emendas_do_portal", lambda b: {"arquivo_de": "x"})
+    def ler(erro):
+        def f(url):
+            if url == F.SIOP.format(ano=2027):
+                raise erro
+            return b"x"
+        return f
+    ausente = urllib.error.HTTPError("u", 404, "x", {}, None)
+    assert [x["ano"] for x in F.ler_uniao(ler(ausente))["lei"]["pais"]] == [2026]
+    with pytest.raises(TimeoutError):
+        F.ler_uniao(ler(TimeoutError()))
+    monkeypatch.setattr(F, "_ultimo_ano_guardado", lambda: 2027)
+    with pytest.raises(urllib.error.HTTPError):
+        F.ler_uniao(ler(ausente))
+
+
+def test_o_pagamento_de_2027_da_emenda_de_2026_e_procurado():
+    from onisciente.coletores import emendas_empenhos as E
+    i = "0" * 8 + "-0000-0000-0000-" + "0" * 12
+    pagina = "".join(f'<a href="https://x.go.gov.br/resource/{i}/download/pagamentos_{m}.csv">' for m in ("202612", "202701"))
+    assert list(E.recursos(pagina)) == ["12"] and list(E.recursos(pagina, 2027)) == ["01"]
+
+
+def test_os_grupos_somam_o_exercicio_corrente():
+    fonte = _ler("onisciente/conferencias/grupos.py")
+    assert "escopo.exercicios()" in fonte
+    assert "['2024', '2025', '2026']" not in _ler("onisciente/telas/estatico/app.js")

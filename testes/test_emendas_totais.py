@@ -73,6 +73,14 @@ def test_o_painel_e_lido_todo_dia_antes_da_rodada_que_refaz_as_telas():
     assert "--so painel" in passos and "git add dados/onisciente/emendas" in passos and "historico.db" not in passos
 
 
+def test_o_aumento_de_um_vereador_nao_esconde_o_sumico_da_emenda_de_outro():
+    """31/12/2026: a 10.07 saiu do painel sem substituta e o total fechava com o aumento da emenda de outro vereador."""
+    loa = [{"item": n, "vereador": "A", "objeto": "x", "valor": v} for n, v in (("1.01", 60.0), ("1.02", 40.0), ("2.01", 50.0), ("2.02", 10.0))]
+    linha = {"parlamentar": "A", "instituicao": "OSC", "pago": "0", "situacao": ""}
+    out = M.municipais({"linhas": [linha | {"emenda": n, "valor": v} for n, v in (("1.01", "60"), ("2.01", "50"), ("2.02", "50"))]}, loa)
+    assert not out["1.02"].substituida and "fora_do_painel" in out["1.02"].alertas
+
+
 def test_a_emenda_que_saiu_do_painel_nao_conta_duas_vezes():
     loa = [{"item": "1.01", "vereador": "A", "objeto": "x", "valor": 60.0}, {"item": "1.02", "vereador": "A", "objeto": "y", "valor": 40.0}]
     linha = {"emenda": "1.01", "parlamentar": "A", "instituicao": "OSC", "pago": "0", "situacao": ""}

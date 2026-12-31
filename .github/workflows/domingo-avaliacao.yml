@@ -21,8 +21,7 @@ jobs:
       - run: pip install --quiet -r requirements.txt
       - name: Enriquecer cadastro de CNPJs pendentes (camada 0)
         run: python cadeoqueijo/enriquece_cnpj.py --limite 60 || true
-      - name: Capturar precedentes de transparência (camada 0 + Haiku opcional)
-        env: {ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
+      - name: Capturar precedentes de transparência
         run: python cadeoqueijo/captura_precedentes.py || true
       - name: Sonda de 2ª etapa — fontes oficiais alternativas
         run: python cadeoqueijo/valida_segunda_etapa.py || true

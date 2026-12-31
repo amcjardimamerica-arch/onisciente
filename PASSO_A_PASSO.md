@@ -1,5 +1,8 @@
 # Passo a passo completo
 
+> **31/12/2026 (decisão A-01):** o sistema não chama mais modelo de inteligência artificial. Pule a Fase 5 e o item 8.1:
+> a chave `ANTHROPIC_API_KEY` e a variável `LIMITE_TOKENS_JANELA` não são usadas.
+
 Guia em português, na ordem exata de execução. Os nomes dos menus aparecem em
 português com o termo em inglês entre parênteses, porque o GitHub às vezes
 mistura os dois na mesma tela.

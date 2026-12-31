@@ -106,7 +106,7 @@ def montar(ctx: D.Contexto) -> tuple[dict, dict[str, dict], list[dict]]:
     comum["fixas"] = {
         "grupos": {"n": int((pf.get("forte") or 0) + (pf.get("medio") or 0) + (lf.get("forte") or 0) + (lf.get("medio") or 0)),
                    "critica": int((pf.get("forte") or 0) + (lf.get("forte") or 0)),
-                   "rotulo": "indício(s) forte(s) e médio(s) de parentesco e de laranja, 2024 a 2026"},
+                   "rotulo": "indício(s) forte(s) e médio(s) de parentesco e de laranja, desde 2024"},
         "juceg": J.contagem(paginas["juceg"]),
         "emendas": E.contagem(paginas["emendas"]),
         "portal": Q.contagem(paginas["portal"]),

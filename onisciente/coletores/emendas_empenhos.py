@@ -13,7 +13,8 @@ O painel da Prefeitura só diz o que o Município empenhou. As duas leituras daq
 
 Em dezembro de 2026 parte dos arquivos "Empenhos" do Estado trazia a tabela de pagamentos no lugar. A tabela certa ainda
 estava na consulta do próprio portal em seis meses; nos outros a data do empenho não está publicada, e vale só o
-pagamento. O mês lido certo uma vez não se perde se o Estado o trocar depois. Pessoa física não é guardada.
+pagamento. O mês lido certo uma vez não se perde se o Estado o trocar depois. A pessoa física fica com o nome e o
+documento como o Estado publicou (P-04).
 """
 
 from __future__ import annotations
@@ -135,12 +136,19 @@ def ler_uniao(antes: dict, ler=abrir) -> dict:
             x[str(l["ano"])].append(l)
     for ano in range(PRIMEIRO_ANO, agora.year + 1):
         a = str(ano)
-        if ano < agora.year and a in d["provas"]:
+        # O ano fechado só para de voltar quando foi lido depois de fevereiro do seguinte: até lá a União ainda o corrige.
+        if ano < agora.year and (d["provas"].get(a) or {}).get("lida_em", "") >= f"{ano + 1}-03-01":
             continue
-        b = ler(DOCUMENTOS.format(ano=ano))
+        try:
+            b = ler(DOCUMENTOS.format(ano=ano))
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404) and ano == agora.year and a not in d["provas"]:
+                print(f"União {ano}: ainda sem o arquivo do ano ({e.code}); os anteriores seguem", file=sys.stderr)
+                continue
+            raise
         docs, autores = documentos_da_uniao(b, ano >= ESTADO_INTEIRO)
         empenhos[a] = [{"ano": ano} | x for x in docs]
-        d["autores"] |= {k: v for k, v in autores.items() if ano == agora.year or k not in d["autores"]}
+        d["autores"] |= {k: v for k, v in autores.items() if ano >= agora.year - 1 or k not in d["autores"]}
         d["provas"][a] = {"url": DOCUMENTOS.format(ano=ano), "sha256": hashlib.sha256(b).hexdigest(), "lida_em": d["lida_em"], "empenhos": len(docs)}
         if ano >= 2020:             # o apoiamento começa em 2020
             apoio[a] = [{"ano": ano} | x for x in apoio_da_uniao(ler(APOIO.format(ano=ano)), ano >= ESTADO_INTEIRO)]
@@ -175,10 +183,10 @@ def _tabela(ler, ident: str, arquivo: str, coluna: str) -> list[dict]:
     raise Leitura(motivo)
 
 
-def recursos(html: str) -> dict[str, tuple[str, str]]:
+def recursos(html: str, exercicio: int = EXERCICIO) -> dict[str, tuple[str, str]]:
     """Os arquivos do ano na página do conjunto: mês -> (identificador, endereço). O último de cada mês é o que vale."""
     out = {}
-    for url, i, mes in re.findall(rf'(https?://[^"]+/resource/([0-9a-f-]{{36}})/download/[^"]*_{EXERCICIO}(\d\d)\.csv)', html):
+    for url, i, mes in re.findall(rf'(https?://[^"]+/resource/([0-9a-f-]{{36}})/download/[^"]*_{exercicio}(\d\d)\.csv)', html):
         out.setdefault(mes, (i, url))
     return out
 
@@ -187,17 +195,21 @@ def ler_estado(antes: dict, ler=insistir) -> dict:
     agora = datetime.now(FUSO)
     emp = {x["empenho"]: x for x in antes.get("empenhos") or []}
     meses = {"empenhos": dict((antes.get("meses") or {}).get("empenhos") or {}), "pagamentos": {}}
-    paginas = {c: recursos(ler(f"{ESTADO}dataset/{c}").decode("utf-8", "replace")) for c in ("empenhos", "pagamentos")}
+    html = {c: ler(f"{ESTADO}dataset/{c}").decode("utf-8", "replace") for c in ("empenhos", "pagamentos")}
+    paginas = {c: recursos(h) for c, h in html.items()}
     if not paginas["empenhos"] or not paginas["pagamentos"]:
         raise Leitura("a página dos dados abertos do Estado não lista os arquivos do ano")
+    # A emenda empenhada em 2026 pode ser paga nos anos seguintes: os pagamentos seguem até o ano corrente.
+    for ano in range(EXERCICIO + 1, agora.year + 1):
+        paginas["pagamentos"] |= {f"{ano}-{m}": x for m, x in recursos(html["pagamentos"], ano).items()}
 
     def registro(num: str, texto: str, l: dict, credor: str, doc: str) -> dict | None:
         n = numero_no_texto(texto)
         if not n or not num.startswith(str(EXERCICIO)):     # empenho de outro ano é de emenda de outra lei
             return None
         fisica = "*" in doc
-        return {"empenho": num, "emenda": n, "data": "", "valor": None, "credor": "pessoa física" if fisica else credor.strip().upper(),
-                "cnpj": "" if fisica else _digitos(doc), "orgao": l["CODG_ORGAO"], "texto": " ".join(texto.split())}
+        return {"empenho": num, "emenda": n, "data": "", "valor": None, "credor": credor.strip().upper(),
+                "cnpj": "" if fisica else _digitos(doc), **({"documento": doc.strip()} if fisica else {}), "orgao": l["CODG_ORGAO"], "texto": " ".join(texto.split())}
 
     for mes, (i, url) in sorted(paginas["empenhos"].items()):
         try:

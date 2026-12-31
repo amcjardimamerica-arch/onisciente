@@ -338,7 +338,7 @@ decisoes:
     regra: >-
       Resposta à pergunta "em 2027 a coleta segue ou para em 2026?": segue. O escopo começa em 2024 (R-01) e não tem
       fim. 2027 entra em janeiro sem mexer em código: os anos lidos, os feriados e o último mês do intervalo saem do
-      calendário (onisciente/escopo.py, exercicios), e nenhum módulo de coleta escreve os anos um a um.
+      calendário (onisciente/escopo.py, exercicios). Nos primeiros meses do ano os coletores ainda releem o anterior.
     cumprida_em:
       - onisciente/escopo.py (exercicios, do primeiro exercício ao ano corrente)
       - onisciente/coletores/portal_goiania.py e emendas_fontes.py (os anos vêm do escopo)
@@ -349,7 +349,11 @@ decisoes:
     pendente_do_usuario:
       - >-
         A aba Emendas mostra as emendas da lei orçamentária de 2026. As de 2027 entram quando a lei orçamentária de
-        2027 for publicada e o texto dela for guardado em corpus/orcamento.
+        2027 for publicada e o texto dela for guardado em corpus/orcamento. Os empenhos estaduais de 2027 entram
+        junto; o pagamento de 2027 da emenda de 2026 já é lido.
+      - >-
+        A fiscalização mensal do motor antigo (cadeoqueijo/run_fiscalizacao.py) confere o exercício de 2026, contra a
+        lei orçamentária de 2026. O exercício de 2027 nesse motor também depende da lei de 2027.
 
   - id: P-04
     data: "2026-12-31T18:44Z"
@@ -358,7 +362,12 @@ decisoes:
       coleta, pois tratam-se de dados públicos
     regra: >-
       Confirma P-01 e P-03. Quem decide mascarar é a fonte, quando divulga. O que ela publicou aberto entra e aparece
-      aberto; o que ela publicou mascarado fica mascarado. Nenhum texto do sistema promete ocultar dado de pessoa.
+      aberto; o que ela publicou mascarado fica mascarado. Os textos do sistema deixam de prometer ocultar dado de pessoa.
+    pendente_do_usuario:
+      - >-
+        O motor antigo (cadeoqueijo/filtro.py, pessoal.py e captura_servidores.py) ainda troca NIS, RG, telefone, e-mail
+        e nome de beneficiário no texto do Diário por uma marca, e guarda só o primeiro nome de servidor. Falta dizer se
+        isso também sai, porque o texto alcança quem recebe benefício social.
     revoga:
       - o_que: >-
           As frases que prometiam o contrário: "CPF e matrícula nunca aparecem nas telas públicas" (README.md), "Não
@@ -376,7 +385,8 @@ decisoes:
     regra: >-
       O Onisciente não avalia com inteligência artificial. Ele coleta, confere por regra fixa e publica o dossiê; a
       avaliação é feita fora dele, no Duet. O dossiê de domingo sai pronto para essa avaliação e não aparece mais como
-      pendência do sistema. Nenhum fluxo chama modelo para julgar, mesmo que exista uma chave no repositório.
+      pendência do sistema. Nenhum fluxo chama modelo, mesmo que exista uma chave no repositório: as duas entradas
+      (cadeoqueijo/llm.py e roteador_ia.py) recusam, os fluxos não leem a chave e a retomada de hora em hora parou.
     cumprida_em:
       - cadeoqueijo/avaliacao_dominical.py e .github/workflows/domingo-avaliacao.yml (só o dossiê)
       - onisciente/conferencias/heranca.py (a situação de cada dossiê)

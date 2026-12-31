@@ -45,7 +45,7 @@
   bloco: Premissas
   requisito: Regras determinísticas primeiro, IA só no fim
   situacao: cumprido
-  evidencia: Núcleo é Python puro; a avaliação por modelo vem depois, no passo dominical
+  evidencia: Núcleo é Python puro; a avaliação é feita fora do sistema (decisão A-01)
   falta: ''
 - id: 7
   bloco: Premissas

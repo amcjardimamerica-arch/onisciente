@@ -37,7 +37,7 @@ v26=sum(x.get('valor') or 0 for x in det26)
 ultima_edicao=max([pub['resumo'].get('ultima_publicacao') or '']+[ultima_edicao_do_banco()])
 if ultima_edicao and dias_uteis_desde(ultima_edicao)>15: a("ADM","PUB-01","critica","CONFIRMADO",
   f"Diário Oficial sem edição desde {'/'.join(reversed(ultima_edicao.split('-')))}",
-  f"Última publicação: {ultima_edicao} ({pub['resumo']['dias_desde_ultima']} dias corridos). "
+  f"Última publicação: {ultima_edicao} ({(date.today()-date.fromisoformat(ultima_edicao)).days} dias corridos). "
   f"Dos {pub['resumo']['dias_uteis']} dias úteis da janela, {pub['resumo']['contagem'].get('INEXISTENTE',0)} sem edição. Sondagem com controle exclui falha do coletor.",
   "Artigo 37, caput, da Constituicao Federal; Artigo 8º, § 3º, III e VI da Lei 12.527/2011; "
   "Artigo 10, § 2º, da Lei municipal 9.009/2010",
@@ -66,9 +66,17 @@ a("ADM","CTA-01","alta","CONFIRMADO",
   "Artigo 2º, inciso IV, alínea b, da Lei municipal 9.009/2010",
   {"competencias_esperadas":meses26,"com_registro":0})
 
-# Sem o prazo extraído do corpus não há critério a aplicar (antes o texto saía "a cada None meses").
+# O prazo vem do corpus; quando o corpus.md não traz a norma, vem do texto dela guardado em corpus/cnas. Sem nenhum
+# dos dois, o achado fica como inconclusivo: a falta de leitura não vira ausência de irregularidade.
 pc=(cq['extraidos'].get('periodicidade_prestacao_contas_meses') or {}).get('valor_vigente')
-if pc: a("ADM","CTA-02","alta","CONFIRMADO",
+if not pc and os.path.exists('corpus/cnas/res202_2025.txt'):
+    m=re.search(r'presta[çc][ãa]o\s+de\s+contas\s+a\s+cada\s+(\d+)\s+meses',open('corpus/cnas/res202_2025.txt',encoding='utf-8').read(),re.I)
+    pc=int(m[1]) if m else None
+if not pc: a("ADM","CTA-02","alta","INCONCLUSIVO_POR_DOCUMENTO_FALTANTE",
+  "Prestação de contas ao Conselho: prazo da norma não lido",
+  "O texto da Resolução CNAS/MDS 202/2025 não está no corpus; sem o prazo não se conclui sobre as prestações devidas.",
+  "Artigo 6º, § 5º, da Resolução CNAS/MDS 202/2025")
+else: a("ADM","CTA-02","alta","CONFIRMADO",
   f"Prestação de contas quadrimestral ao Conselho não demonstrada",
   f"Critério extraído do corpus: a cada {pc} meses. Em 2026 seriam devidas duas prestações "
   f"(janeiro a abril e maio a agosto). Nenhuma localizada.",

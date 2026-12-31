@@ -28,6 +28,7 @@ import json
 import re
 import sys
 import unicodedata
+import urllib.error
 import urllib.request
 import uuid
 import zipfile
@@ -282,6 +283,13 @@ def anos_do_escopo(hoje: date | None = None) -> tuple[int, ...]:
     return tuple(escopo.exercicios(hoje or datetime.now(FUSO).date()))
 
 
+def _ultimo_ano_guardado() -> int:
+    """O último ano da lei federal na leitura guardada: ano que já foi lido não some por um 404."""
+    p = PASTA / "uniao_goias.json"
+    d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    return max((x["ano"] for x in (d.get("lei") or {}).get("pais") or []), default=0)
+
+
 def ler_uniao(ler=abrir) -> dict:
     leis, provas = [], []
     anos = anos_do_escopo()
@@ -289,9 +297,10 @@ def ler_uniao(ler=abrir) -> dict:
         try:
             b = ler(SIOP.format(ano=ano))
             lei = lei_da_uniao(ano, b.decode("utf-8-sig"))
-        except Exception as e:  # noqa: BLE001
-            # O arquivo do ano corrente só sai depois da sanção da lei; os anteriores são obrigatórios.
-            if ano != anos[-1] or ano <= ULTIMO_ANO_PUBLICADO:
+        except urllib.error.HTTPError as e:
+            # O arquivo do ano corrente só sai depois da sanção da lei: até lá a fonte responde que ele não existe.
+            # Queda de rede, arquivo cortado ou ano que já foi lido não entram aqui: a leitura anterior fica.
+            if e.code not in (403, 404) or ano != anos[-1] or ano <= max(ULTIMO_ANO_PUBLICADO, _ultimo_ano_guardado()):
                 raise
             print(f"SIOP {ano}: ainda sem o arquivo do ano ({type(e).__name__}); os anteriores seguem", file=sys.stderr)
             continue

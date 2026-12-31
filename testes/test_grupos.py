@@ -183,7 +183,7 @@ def test_totais_do_grupo_por_ano_so_de_2024_a_2026(res):
     assert por_ano[2025]["goiania"] == 400_000.0
     assert g.total("contratado") == 1_200_000.0 and g.total("pago") == 400_000.0
     assert g.volume == 1_200_000.0                       # o maior entre pago e contratado, sem somar os dois
-    assert res.cobertura["fora_do_total"].get("pncp: fora de 2024 a 2026") == 1
+    assert res.cobertura["fora_do_total"].get(f"pncp: fora de 2024 a {date.today().year}") == 1
     pag = g.pagadores()
     assert pag and pag[0][1] == "SECRETARIA MUNICIPAL DE TESTE"
 

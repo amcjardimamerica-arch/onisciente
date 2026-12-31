@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import calendar
 import json
+import sqlite3
 from datetime import date, datetime
 from pathlib import Path
 
@@ -159,6 +160,18 @@ def _trilha_do_banco(banco: Path, dominio, ano: int, ate_mes: int) -> tuple[floa
         _CACHE_TRILHA[chave] = lidos
     percursos, eventos = _CACHE_TRILHA[chave]
     return S.trilha_da_secretaria(percursos, eventos, dominio, exercicio=ano, ate_mes=ate_mes)
+
+
+def _mes_lido(banco: Path, competencia: str) -> bool:
+    """O banco leu pagamento de algum órgão no mês: a falta de pagamento da pasta é do Município, não da leitura."""
+    con = _partes.conectar_leitura(banco)
+    try:
+        return con.execute("SELECT 1 FROM despesa_eventos WHERE tipo = 'pagamento' AND substr(data, 1, 7) = ? LIMIT 1",
+                           (competencia,)).fetchone() is not None
+    except sqlite3.OperationalError:
+        return False
+    finally:
+        con.close()
 
 
 def _pct(v: float) -> str:
@@ -368,6 +381,9 @@ def montar(competencia: str, *, raiz: Path = RAIZ, mapa: MapaLegal | None = None
         motivos["cobertura"] = ("sem o banco histórico, não há base para medir quanto do gasto atravessa a trilha")
     elif liquidado_funcao is not None and liquidado_funcao <= 0:
         motivos["cobertura"] = f"nada liquidado na função até o {rreo_funcao.rotulo}"
+    elif _mes_lido(banco, competencia):
+        motivos["cobertura"] = (f"nenhum pagamento da função em {ano}, até {competencia}; o banco leu a despesa do "
+                                "Município no período, então não há pago para medir")
     else:
         motivos["cobertura"] = (f"nenhum pagamento da função em {ano}, até {competencia}, lido item a item no banco: "
                                 "falta de leitura do sistema, não do Município")

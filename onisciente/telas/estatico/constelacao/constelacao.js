@@ -196,7 +196,7 @@ const REFAZ={esp:n=>NO.esp(+n.id.slice(3)),cat:n=>NO.cat(+n.id.slice(3)),fonte:n
 
 /* =================== CONSTELAÇÃO =================== */
 const cv=$('#cv'),ctx=cv.getContext('2d');let W=0,H=0,dpr=1,tr=d3.zoomIdentity,sim=null,nodes=[],links=[],byId=new Map(),modelo=null;const TL=96;
-function tamanho(){const r=$('#const').getBoundingClientRect();const top=$('#cartao').offsetHeight||84;dpr=devicePixelRatio||1;W=r.width;H=r.height-TL-top;cv.style.top=top+'px';cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr}
+function tamanho(){document.documentElement.style.setProperty('--alto-topo',document.querySelector('.topo').offsetHeight+'px');const r=$('#const').getBoundingClientRect();const top=$('#cartao').offsetHeight||84;dpr=devicePixelRatio||1;W=r.width;H=r.height-TL-top;cv.style.top=top+'px';cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr}
 function montarConst(reaquece=true){
  const aba=ABA(S.aba);const keep=new Map(nodes.map(n=>[n.id,n]));modelo=aba.const();nodes=[];byId=new Map();
  const left=10,right=10;const aw=W-left-right;

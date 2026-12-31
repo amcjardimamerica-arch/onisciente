@@ -91,7 +91,7 @@ button,input{font:inherit;color:inherit}
 .tip{position:fixed;pointer-events:none;z-index:60;background:#0A1233;color:#E9EDFB;border:1px solid #2A3A78;border-radius:10px;padding:8px 11px;font-size:12.3px;max-width:320px;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);display:none;line-height:1.4}
 .tip b{color:#fff}.tip .n{color:var(--gold)}
 
-.gaveta{position:fixed;top:58px;right:0;bottom:0;width:min(540px,100%);background:#fff;z-index:50;transform:translateX(105%);transition:transform .3s ease;overflow:auto;padding:22px;box-shadow:-20px 0 40px -20px rgba(0,0,0,.5)}
+.gaveta{position:fixed;top:var(--alto-topo,102px);right:0;bottom:0;width:min(540px,100%);background:#fff;z-index:50;transform:translateX(105%);transition:transform .3s ease;overflow:auto;padding:22px;box-shadow:-20px 0 40px -20px rgba(0,0,0,.5)}
 .gaveta.on{transform:none}
 .gaveta h2{font:700 22px var(--f-d);margin:0 0 6px}
 .gaveta h3{font:700 16px var(--f-d);margin:16px 0 6px}

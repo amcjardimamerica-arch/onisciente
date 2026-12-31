@@ -49,7 +49,7 @@ import yaml
 
 from .. import RAIZ
 from .. import partes as _partes
-from .. import rastreio
+from .. import escopo, rastreio
 from ..coletores.impedimentos import documento, miolo_cpf
 from .compras import _norm, _tabela
 
@@ -569,7 +569,7 @@ def ler_recebimentos(con, raizes: set[str], anos: set[int]) -> tuple[list[Recebi
             return
         ano = _ano(data)
         if ano not in anos:
-            fora[f"{fonte}: fora de 2024 a 2026"] += 1
+            fora[f"{fonte}: fora de {min(anos)} a {max(anos)}"] += 1
             return
         try:
             v = float(valor or 0)
@@ -762,7 +762,7 @@ def conferir(banco: Path | sqlite3.Connection, *, limiares: dict | None = None, 
 class _Cruzamento:
     def __init__(self, con, cfg, nomeacoes, vereadores, achados_empresas):
         self.con, self.cfg = con, cfg
-        self.anos = {int(a) for a in _v(cfg, "anos")}
+        self.anos = {a for a in escopo.exercicios() if a >= min(int(x) for x in _v(cfg, "anos"))}
         self.membros, self.cadastros = ler_empresas(con)
         self.pessoas = ler_pessoas(con)
         self.receb, self.fora = ler_recebimentos(con, set(self.membros), self.anos)

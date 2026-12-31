@@ -337,14 +337,19 @@ def municipais(painel: dict, loa: list[dict]) -> dict[str, Emenda]:
     # da lei; bastou a Prefeitura mudar o valor de três emendas e devolver uma ao painel (R$ 100 mil no total) para as sete voltarem a contar em
     # dobro. Agora elas ficam fora da soma quando o painel sem elas está mais perto do total da lei do que com elas.
     faltam = {n: x for n, x in da_loa.items() if n not in out and not any(m.startswith(n + ".") for m in out)}
-    lei, painel_ = (sum(reais(x.get("valor")) or 0 for x in loa), sum(e.valor or 0 for e in out.values()))
-    fecha = bool(out) and abs(painel_ - lei) < abs(painel_ + sum(reais(x.get("valor")) or 0 for x in faltam.values()) - lei)
+    # A conta é por vereador (o número antes do primeiro ponto): o aumento da emenda de um não paga o sumiço da de outro.
+    fecha: dict[str, bool] = {}
+    for g in {n.split(".")[0] for n in faltam}:
+        lei = sum(reais(x.get("valor")) or 0 for n, x in da_loa.items() if n.split(".")[0] == g)
+        no_painel = sum(e.valor or 0 for n, e in out.items() if n.split(".")[0] == g)
+        fora = sum(reais(x.get("valor")) or 0 for n, x in faltam.items() if n.split(".")[0] == g)
+        fecha[g] = no_painel > 0 and abs(no_painel - lei) < abs(no_painel + fora - lei)
     for n, x in faltam.items():
         out[n] = Emenda(id=f"M-{n}", esfera="municipal", ano=EXERCICIO, numero=str(x.get("item")),
                         autor=str(x.get("vereador") or ""), finalidade=_objeto(x.get("objeto")),
                         area=str(x.get("area") or ""), valor=reais(x.get("valor")), valor_loa=reais(x.get("valor")),
                         origem="loa_municipal", sha256=sha(x), tipo="Emenda impositiva municipal",
-                        recorte="Orçamento de Goiânia", alertas=["fora_do_painel"], substituida=fecha)
+                        recorte="Orçamento de Goiânia", alertas=["fora_do_painel"], substituida=fecha[n.split(".")[0]])
     return out
 
 

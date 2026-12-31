@@ -12,11 +12,11 @@ versao: "2026-12-03"
 
 limiares:
   anos:
-    valor: [2024, 2025, 2026]
+    valor: [2024]
     justificativa: >-
-      Só entram nos totais os valores de 2024, 2025 e 2026 (decisão da titular R-01); o que é mais antigo no
-      banco não é somado.
-    base: "Decisão da titular: só 2024, 2025 e 2026 (R-01, registrada pela frente do recorte)."
+      O primeiro exercício somado; os seguintes, até o corrente, saem do calendário (onisciente/escopo.py). O que é
+      mais antigo no banco não é somado.
+    base: "Decisões R-01 (de 2024 em diante) e R-02 (2027 continua)."
   max_empresas_por_contato:
     valor: 6
     justificativa: >-

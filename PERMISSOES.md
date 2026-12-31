@@ -33,20 +33,10 @@ Em **Settings → Actions → General → Workflow permissions**, marque:
 
 ---
 
-## 2. Chave da API da Anthropic
+## 2. Chave de inteligência artificial: não é usada
 
-1. Acesse `https://platform.claude.com`, crie uma organização e gere uma chave.
-2. No repositório: **Settings → Secrets and variables → Actions → New repository secret**
-
-| Tipo | Nome | Conteúdo |
-|---|---|---|
-| Secret | `ANTHROPIC_API_KEY` | a chave gerada |
-
-**Não** use a assinatura do Claude.ai: ela não expõe API. É crédito de API
-avulso, separado, e é o que o orçamento de 50% controla.
-
-Defina também um **limite de gasto** no painel da Anthropic. É a sua rede de
-proteção independente do código.
+O sistema não chama modelo (decisão A-01, 31/12/2026). Se houver um secret
+`ANTHROPIC_API_KEY` no repositório, ele pode ser apagado: nenhum fluxo o lê.
 
 ---
 
@@ -56,7 +46,6 @@ Mesma tela, aba **Variables**:
 
 | Nome | Valor | Para quê |
 |---|---|---|
-| `LIMITE_TOKENS_JANELA` | ex.: `400000` | Limite de tokens da sua janela na API. Consulte o painel; o agente usará no máximo metade. |
 | `CONTATO_EMAIL` | seu e-mail | Vai no cabeçalho `User-Agent` das requisições. Cortesia técnica: o administrador do portal sabe quem está coletando e a quem reclamar antes de bloquear. |
 
 ---

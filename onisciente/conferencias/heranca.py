@@ -26,7 +26,7 @@
   tem vira nota do panorama, porque a régua dela não pôde ser conferida (``aplicar_gato``).
 * **Fogo (o julgamento dominical).** O julgamento de domingo (``relatorios/avaliacao_dominical``) que
   consolida a competência, ou o último dela, é lido: cada ficha que ele cita leva a data e a situação
-  do julgamento (julgado pelo modelo ou pendente, só com o dossiê determinístico) (``aplicar_fogo``).
+  do julgamento (o dossiê determinístico; a avaliação é externa, decisão A-01) (``aplicar_fogo``).
 """
 
 from __future__ import annotations

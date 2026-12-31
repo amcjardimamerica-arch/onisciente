@@ -10,9 +10,8 @@ Tribunal de Contas por piso de conselho descumprido.
 
 Custo de tokens: zero na coleta. A captura é por RSS do Google Notícias
 (consulta determinística), a triagem primária é por palavra-chave (camada 0).
-Quando ANTHROPIC_API_KEY existir, uma única passada de Haiku pontua a
-relevância dos itens novos (tarefa triar_precedente_transparencia do
-roteador) — e nada mais: julgamento de mérito fica com o ciclo dominical.
+Nenhum modelo pontua a relevância: a avaliação é feita fora do sistema
+(decisão A-01, config/decisoes_usuario.yml).
 
 Uso: python3 cadeoqueijo/captura_precedentes.py
 Saída: referencias/transparencia/precedentes.json e AAAA-MM.md
@@ -86,26 +85,6 @@ def triagem_camada0(itens: list[dict]) -> list[dict]:
     return saida
 
 
-def triagem_haiku(itens: list[dict]) -> list[dict]:
-    """Opcional: só roda com chave presente, e só sobre itens novos."""
-    try:
-        sys.path.insert(0, str(RAIZ / "cadeoqueijo"))
-        from roteador_ia import chamar  # type: ignore
-    except Exception:
-        return itens
-    import os
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        return itens
-    for it in itens:
-        try:
-            r = chamar("triar_precedente_transparencia", it["titulo"])
-            it["relevancia_haiku"] = (r or "").strip()[:40]
-        except Exception:
-            break
-        time.sleep(0.3)
-    return itens
-
-
 def main():
     PASTA.mkdir(parents=True, exist_ok=True)
     arq = PASTA / "precedentes.json"
@@ -117,15 +96,14 @@ def main():
         novos += rss(q)
         time.sleep(1.0)
     novos = [i for i in triagem_camada0(novos) if i["url"] not in conhecidos]
-    novos = triagem_haiku(novos)
     for i in novos:
         i["capturado_em"] = date.today().isoformat()
         i["situacao"] = "A_AVALIAR"
     base["itens"] = novos + base["itens"]
     base["gerado_em"] = date.today().isoformat()
     base["nota"] = ("Precedente direciona pesquisa; não fundamenta parecer. "
-                    "Avaliação de aplicabilidade a Goiânia é do ciclo "
-                    "dominical (modelo avançado) ou de revisão humana.")
+                    "Avaliação de aplicabilidade a Goiânia é feita "
+                    "fora do sistema (decisão A-01) ou por revisão humana.")
     arq.write_text(json.dumps(base, ensure_ascii=False, indent=1),
                    encoding="utf-8")
     mes = PASTA / f"{date.today():%Y-%m}.md"

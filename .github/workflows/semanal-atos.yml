@@ -24,7 +24,6 @@ jobs:
       - name: Enriquecer cadastro de CNPJs pendentes (camada 0, cirúrgico)
         run: python cadeoqueijo/enriquece_cnpj.py --limite 40 || true
       - name: Parecer dos atos da semana
-        env: {ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
         run: python cadeoqueijo/parecer.py --ciclo semanal > /tmp/p.json || true
       - name: Destilar
         run: python cadeoqueijo/consulta.py || true

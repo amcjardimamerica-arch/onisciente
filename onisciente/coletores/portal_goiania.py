@@ -313,7 +313,9 @@ def _a_ler(mod: dict, rots: list[tuple[str, dict]], guardado: dict, hoje: date, 
     for rot, f in rots:
         g = guardado.get(rot)
         novo = not g or g.get("erro")
-        vivo = rot == "tudo" or rot == str(hoje.year) or (len(rot) == 7 and rot in meses)
+        # Nos três primeiros meses o ano anterior também volta: a fonte ainda lança e corrige dezembro.
+        anos_vivos = {str(hoje.year)} | ({str(hoje.year - 1)} if hoje.month <= 3 else set())
+        vivo = rot == "tudo" or rot in anos_vivos or (len(rot) == 7 and rot in meses)
         if novo or vivo:
             fica.append((rot, f))
     return fica

@@ -83,18 +83,17 @@ o SICONFI, e o fluxo **Qualidade** roda os testes a cada envio.
 1. Baixa a edição do Diário Oficial do Município, preservando o PDF assinado.
 2. Varre o acervo do CMASGyn — resoluções, plenárias, atas — versionando cada
    arquivo por SHA-256.
-3. Suprime dados de pessoa natural na ingestão e recorta apenas os trechos que
-   casam no léxico de gatilho.
+3. Recorta apenas os trechos que casam no léxico de gatilho. No texto do Diário,
+   este motor antigo ainda troca NIS, RG, telefone e e-mail por uma marca
+   (`config/termos.yml`); CPF e nome ficam como publicados.
 4. Roda quinze verificações determinísticas sem custo de token.
-5. Escalona ao modelo apenas o que sobrou, em três níveis de custo crescente.
+5. Separa os trechos novos para a avaliação externa. Nenhum modelo é chamado
+   (decisão A-01, `config/decisoes_usuario.yml`).
 6. Expurga o que não referencia o conselho após trinta dias.
 7. Emite boletim e abre issue quando há achado de severidade alta.
 
 **Mensalmente**, no dia 1º: reconsolida o corpus normativo e abre um pull
 request para a sua revisão.
-
-**De hora em hora**: verifica se há fila pendente e se a janela de tokens já
-renovou. Havendo ambos, retoma de onde parou.
 
 ---
 
@@ -130,43 +129,12 @@ conforme o interesse do caso.
 
 ---
 
-## As doze regras de economia de token
+## Avaliação
 
-| | Regra | Efeito |
-|---|---|---|
-| R1 | Portão por expressão regular | Nada sobe ao modelo sem casar no léxico |
-| R2 | Recorte de janela | Envia-se o entorno do acerto, nunca o documento |
-| R3 | Deduplicação por hash | Documento já analisado não retorna |
-| R4 | Cache do corpus, TTL de uma hora | Leitura a 10% do custo de entrada, e fora do limite por minuto |
-| R5 | Escalonamento em três níveis | Só sobe de nível o que o anterior aprovou |
-| R6 | Batch API na triagem e extração | Metade do preço |
-| R7 | GET condicional | HTTP 304 encerra a fonte sem custo algum |
-| R8 | Saída JSON curta | `max_tokens` apertado por nível |
-| R9 | Teto de 50% da janela | Parada planejada com fila e retomada |
-| R10 | Retenção de trinta dias | Só permanece o que referencia o conselho |
-| R11 | OCR condicional | Só quando a camada de texto é pobre |
-| R12 | Corpus congelado | A rotina diária não pesquisa norma nova |
-
-A regra R4 é a de maior alcance. O corpus normativo — algo entre cem e duzentos
-mil tokens — é prefixo estável marcado com `cache_control`. Ele vai sempre no
-início do prompt, o conteúdo variável sempre depois. Sem cache, cada validação
-pagaria o corpus inteiro a preço cheio; com cache, paga um décimo. Por isso a
-atualização normativa é mensal e deliberada: **um byte alterado no corpus
-invalida o cache e decuplica o custo do dia**.
-
----
-
-## Roteamento de modelos
-
-| Nível | Modelo | Tarefa | Volume esperado |
-|---|---|---|---|
-| Triagem | `claude-haiku-4-5` | Decisão binária de relevância | 100% dos trechos filtrados |
-| Extração | `claude-sonnet-5` | Estruturação em JSON | ~15% |
-| Validação | `claude-opus-5` | Confronto jurídico com o corpus | ~3% |
-| Redação | `claude-opus-5` | Minuta de ofício, pedido ou representação | acionamento manual |
-
-Triagem e extração são assíncronas e vão pela Batch API. Validação é síncrona:
-queremos o achado no mesmo dia.
+O sistema não avalia com inteligência artificial (decisão A-01, 31/12/2026). As
+regras de economia de token, o roteamento de modelos e a fila de retomada estão
+desligados. O dossiê de domingo e os trechos da semana saem prontos para a
+avaliação feita fora daqui.
 
 ---
 
