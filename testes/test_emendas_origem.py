@@ -131,7 +131,7 @@ def test_o_mes_trocado_nao_apaga_o_que_ja_foi_lido(monkeypatch):
     assert b["meses"]["empenhos"]["01"] == "lido" and b["empenhos"][0]["data"] == "2026-01-05" and len(b["empenhos"]) == 1001
 
 
-def test_o_arquivo_da_uniao_deixa_a_pessoa_fisica_de_fora():
+def test_o_arquivo_da_uniao_guarda_a_pessoa_fisica_como_publicada():
     cab = ["Código da Emenda", "Nome do Autor da Emenda", "Código do Autor da Emenda", "Fase da despesa", "Município Favorecido", "Tipo Favorecido",
            "Código IBGE do município de aplicação do recurso", "Ação", "Plano Orçamentário", "Código Documento", "Data Documento", "Valor Empenhado",
            "Código favorecido", "Favorecido", "Órgão Superior"]
@@ -144,6 +144,9 @@ def test_o_arquivo_da_uniao_deixa_a_pessoa_fisica_de_fora():
     with zipfile.ZipFile(z, "w") as f:
         f.writestr("a.csv", s.getvalue().encode("cp1252"))
     docs, autores = C.documentos_da_uniao(z.getvalue())
+    pf = [x for x in docs if x.get("pessoa_fisica")]
+    assert len(pf) == 1 and pf[0]["cnpj"] == "" and pf[0]["documento_do_favorecido"] == base[12] and pf[0]["nome"] == "HOSPITAL"
+    docs = [x for x in docs if not x.get("pessoa_fisica")]
     assert len(docs) == 1 and docs[0]["data"] == "2026-03-02" and docs[0]["valor"] == 1000.5 and docs[0]["empenho"] == "2026NE000001" and docs[0]["plano"] == ""
     assert autores == {"7110": "BANCADA DE GOIAS"}
 

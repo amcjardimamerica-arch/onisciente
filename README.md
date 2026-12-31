@@ -83,13 +83,12 @@ o SICONFI, e o fluxo **Qualidade** roda os testes a cada envio.
 1. Baixa a edição do Diário Oficial do Município, preservando o PDF assinado.
 2. Varre o acervo do CMASGyn — resoluções, plenárias, atas — versionando cada
    arquivo por SHA-256.
-3. Recorta apenas os trechos que casam no léxico de gatilho. No texto do Diário,
-   este motor antigo ainda troca NIS, RG, telefone e e-mail por uma marca
-   (`config/termos.yml`); CPF e nome ficam como publicados.
+3. Recorta apenas os trechos que casam no léxico de gatilho. O texto
+   fica como a fonte publicou, sem supressão (decisão P-05).
 4. Roda quinze verificações determinísticas sem custo de token.
 5. Separa os trechos novos para a avaliação externa. Nenhum modelo é chamado
    (decisão A-01, `config/decisoes_usuario.yml`).
-6. Expurga o que não referencia o conselho após trinta dias.
+6. Guarda tudo o que coletou: nada é apagado por prazo.
 7. Emite boletim e abre issue quando há achado de severidade alta.
 
 **Mensalmente**, no dia 1º: reconsolida o corpus normativo e abre um pull
@@ -165,8 +164,7 @@ texto extraído por reconhecimento óptico é conveniência de busca, jamais o
 documento que instrui a inicial.
 
 O registro de estado guarda, para cada arquivo: URL de origem, instante da
-coleta, SHA-256 e o histórico de versões. Mesmo o que é expurgado pela regra de
-retenção deixa lápide — data, endereço e hash —, de modo que se possa provar
-que naquela edição nada havia de relevante.
+coleta, SHA-256 e o histórico de versões. Nada é
+apagado por prazo (decisão P-05).
 
 ---

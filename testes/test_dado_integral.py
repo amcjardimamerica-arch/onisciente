@@ -66,3 +66,33 @@ def test_atos_de_pessoal_do_diario_vao_a_tela_com_o_nome():
     assert 'r.get("nome_completo")' in fonte and '"atos":' in fonte
     js = (RAIZ / "onisciente" / "telas" / "estatico" / "app.js").read_text(encoding="utf-8")
     assert "nm.atos" in js and "<th>Nome</th>" in js
+
+
+# --- P-05 (31/12/2026): dado encontrado é dado coletado, também no motor do Cadê o Queijo ------------------
+
+def test_o_texto_do_diario_fica_como_publicado():
+    import sys
+    sys.path.insert(0, str(RAIZ / "cadeoqueijo"))
+    import filtro
+    texto = ("RESOLUÇÃO CMASGyn nº 045/2026. Beneficiária: Maria de Souza, RG 1234567, NIS 123.45678.90-1, "
+             "(62) 99999-1234, maria@exemplo.com.")
+    [t] = filtro.processar("x", texto, filtro.Lexico())
+    assert t.texto == texto
+
+
+def test_a_diaria_guarda_o_nome_inteiro_do_servidor():
+    import sys
+    sys.path.insert(0, str(RAIZ / "cadeoqueijo"))
+    import pessoal
+    ato = ("Conceder diárias ao servidor FULANO CARDOSO DA ROCHA, matrícula nº 2040, CPF nº ***.111.222-**, em virtude de "
+           "viagem à cidade de Brasília/DF, no dia 11")
+    [d] = pessoal.analisar([{"objeto": ato}], {})["diarias"]
+    assert d["nome"] == "FULANO CARDOSO DA ROCHA" and "matrícula nº 2040" in d["texto_do_ato"]
+
+
+def test_nenhum_codigo_reduz_nem_apaga_o_coletado():
+    for f in sorted((RAIZ / "cadeoqueijo").glob("*.py")) + sorted((RAIZ / "config").glob("*.yml")):
+        t = f.read_text(encoding="utf-8")
+        if f.name == "decisoes_usuario.yml":
+            continue
+        assert "primeiro_nome" not in t and "-SUPRIMIDO]" not in t and "redacao_pessoal" not in t and "expurgar(" not in t, f.name

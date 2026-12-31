@@ -92,25 +92,7 @@ exclusoes:
   - "Conselho Tutelar"
   - "Conselho Municipal dos Direitos da Crian[çc]a"
 
-# LGPD: descarte na ingestão. Nunca persistir nem enviar ao modelo.
-# (Art. 5º, I e II, da Lei 13.709/2018 — foco exclusivo em pessoas jurídicas e atos.)
-redacao_pessoal:
-  # O CPF não é suprimido (decisão do usuário de 03/12/2026, config/decisoes_usuario.yml, P-02).
-  - nome: nis
-    padrao: "\\bNIS ?n?[.º°]? ?\\d[\\d.\\- ]{8,}\\b"
-    substituto: "[NIS-SUPRIMIDO]"
-  - nome: rg
-    padrao: "\\bRG ?n?[.º°]? ?[\\d.\\-]{5,}\\b"
-    substituto: "[RG-SUPRIMIDO]"
-  - nome: telefone
-    padrao: "\\(\\d{2}\\) ?9?\\d{4}-?\\d{4}"
-    substituto: "[TEL-SUPRIMIDO]"
-  - nome: email
-    padrao: "[\\w.+-]+@[\\w-]+\\.[\\w.]+"
-    substituto: "[EMAIL-SUPRIMIDO]"
-  - nome: beneficiario
-    padrao: "benefici[áa]ri[oa]s?:? [A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-zâêôãõáéíóúç]+(?: [A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-zâêôãõáéíóúç]+){1,4}"
-    substituto: "beneficiário [NOME-SUPRIMIDO]"
+# Nenhum dado é suprimido na coleta: o texto fica como a fonte publicou (config/decisoes_usuario.yml, P-05).
 
 # CNPJ é dado de pessoa jurídica: PRESERVAR. Serve de chave das entidades.
 preservar:

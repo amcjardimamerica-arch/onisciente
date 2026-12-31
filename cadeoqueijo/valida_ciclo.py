@@ -12,7 +12,7 @@ CONTRATO = {
  "dados/trilha_dinheiro.json": ["eventos", "detalhe"],
  "dados/receita_mensal_2026.json": ["competencias"],
  "dados/siconfi.json": ["coletado_em", "controle"],
- "referencias/servidores/nomeacoes.json": ["registros", "minimizacao"],
+ "referencias/servidores/nomeacoes.json": ["registros", "dado_integral"],
 }
 falhas = []
 for arq, chaves in CONTRATO.items():

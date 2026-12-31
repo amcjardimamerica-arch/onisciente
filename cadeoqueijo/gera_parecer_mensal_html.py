@@ -936,7 +936,7 @@ def folha_gabinete_resumo(nome_mes):
          "inciso III, da Lei 12.527/2011"),
         ("Horas extras — serviço extraordinário",
          "quantidade e valor de horas extraordinárias por servidor "
-         "(primeiro nome apenas, minimizado na extração)",
+         "(nome como a fonte publicou)",
          "folha analítica e atos de autorização do serviço extraordinário — "
          "Artigo 48-A, inciso I, da Lei Complementar 101/2000"),
         ("Pagamentos acima do teto municipal",

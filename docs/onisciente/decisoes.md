@@ -176,6 +176,9 @@ duet / Atualize os demais dados"
   intervalo saem do calendário. Antes, a verificação mensal de janeiro de 2027 parava com erro.
 * **Dado de pessoa (P-04).** Confirma P-01 e P-03. Saem as frases do README, do PERMISSOES e da tela Contratos que
   prometiam ocultar o que a fonte divulgou.
+* **Dado integral (P-05).** Dado encontrado é dado coletado, inteiro e sem alteração, também no motor do Cadê o Queijo.
+  Saíram a troca de NIS, RG, telefone, e-mail e nome por marcas, a redução do servidor ao primeiro nome, o apagamento em
+  30 dias e a pessoa física deixada de fora das emendas da União. Só um requerimento do interessado leva a anonimizar.
 * **Avaliação (A-01).** O domingo publica o dossiê e o roteiro da avaliação; nenhum modelo é chamado em lugar nenhum, a
   retomada de hora em hora parou, e o dossiê deixa de aparecer como pendência.
 * **Fotos de agosto.** O parecer repetia, como fato do dia, duas fotos do motor antigo de 26 e 27/08/2026 ("Diário

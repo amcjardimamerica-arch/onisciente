@@ -236,7 +236,7 @@ def lei_da_uniao(ano: int, texto: str) -> dict:
 def emendas_do_portal(arquivo: bytes) -> dict:
     """Do arquivo único: as emendas com o lugar Goiás, o total do país por ano e tipo, e quem recebeu com sede em Goiás.
 
-    Pessoa física não é guardada: entra só no total."""
+    A pessoa física entra com o nome e o documento como a União publicou, numa lista própria (P-05); as contas usam o total dela."""
     csv.field_size_limit(10 ** 9)
     z = zipfile.ZipFile(io.BytesIO(arquivo))
 
@@ -256,7 +256,7 @@ def emendas_do_portal(arquivo: bytes) -> dict:
         if chato(l["UF"]) == "GOIAS":
             _soma(goias, (int(ano), t, l["Código da Emenda"].strip(), l["Nome do Autor da Emenda"].strip(), l["Tipo de Emenda"].strip(),
                           l["Município"].strip(), l["Nome Função"].strip(), l["Nome Ação"].strip()), v)
-    fisicas: dict = {}
+    fisicas, pessoas = {}, {}
     for l in planilha("EmendasParlamentares_PorFavorecido.csv"):
         ano = l["Ano/Mês"][:4]
         if l["UF Favorecido"].strip() != "GO" or ano not in anos:
@@ -266,6 +266,8 @@ def emendas_do_portal(arquivo: bytes) -> dict:
         v = {"recebido": numero(l["Valor Recebido"])}
         if chato(l["Tipo Favorecido"]) == "PESSOA FISICA":
             _soma(fisicas, (int(ano), t), v)
+            _soma(pessoas, (l["Ano/Mês"].strip(), t, de, cod, l["Nome do Autor da Emenda"].strip(), l["Código do Favorecido"].strip(),
+                            l["Favorecido"].strip(), l["Município Favorecido"].strip()), v)
             continue
         _soma(recebido, (int(ano), t, de, cod, l["Nome do Autor da Emenda"].strip(), l["Código do Favorecido"].strip(),
                          l["Favorecido"].strip(), l["Natureza Jurídica"].strip(), l["Município Favorecido"].strip()), v)
@@ -275,7 +277,8 @@ def emendas_do_portal(arquivo: bytes) -> dict:
             "pais": _lista(pais, ("ano", "tipo")),
             "goias": _lista(goias, ("ano", "tipo", "codigo", "autor", "modalidade", "municipio", "area", "acao")),
             "recebido_em_goias": _lista(recebido, ("ano", "tipo", "ano_da_emenda", "codigo", "autor", "cnpj", "nome", "natureza", "municipio")),
-            "recebido_por_pessoa_fisica": _lista(fisicas, ("ano", "tipo"))}
+            "recebido_por_pessoa_fisica": _lista(fisicas, ("ano", "tipo")),
+            "pessoas_fisicas": _lista(pessoas, ("mes", "tipo", "ano_da_emenda", "codigo", "autor", "documento", "nome", "municipio"))}
 
 
 def anos_do_escopo(hoje: date | None = None) -> tuple[int, ...]:

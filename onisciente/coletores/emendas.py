@@ -5,8 +5,8 @@ O arquivo (``download-de-dados/emendas-parlamentares/UNICO``) é um zip de uns 4
 cada membro, descompactado aos pedaços e cada linha passa por um filtro barato (o código IBGE, o CNPJ ou
 o nome do Município nos bytes) antes do CSV. Só as linhas do Município chegam ao banco.
 
-Pessoas físicas favorecidas (a planilha ``PorFavorecido`` traz bolsistas e prestadores com CPF mascarado)
-não são guardadas: o que interessa ao parecer é o ente, a entidade e a empresa.
+A pessoa física favorecida (a planilha ``PorFavorecido`` traz bolsistas e prestadores, com o CPF mascarado pela própria
+União) entra como a fonte publica (decisão P-05).
 """
 from __future__ import annotations
 
@@ -243,8 +243,7 @@ class Filtro:
                                                                    f"PREFEITURA MUNICIPAL DE {self.nome}"))
         if planilha == FAVORECIDOS:
             return (normalizar(r.get("UF Favorecido", "")) == self.uf
-                    and normalizar(r.get("Município Favorecido", "")) == self.nome
-                    and normalizar(r.get("Tipo Favorecido", "")) != "PESSOA FISICA")
+                    and normalizar(r.get("Município Favorecido", "")) == self.nome)
         return False
 
 

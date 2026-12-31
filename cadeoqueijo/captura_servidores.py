@@ -4,8 +4,8 @@
 Varre o acervo local de trechos do Diário por atos de NOMEAR, EXONERAR,
 DESIGNAR e CONTRATAR, e registra: NOME COMPLETO — ato de pessoal publicado em Diário Oficial é
 informação pública funcional (Artigo 37, caput e § 3º, da Constituição;
-Artigo 8º da Lei 12.527/2011), e a minimização a primeiro nome fica
-reservada às pessoas físicas SEM vínculo público. Registra ainda: ato, cargo quando
+Artigo 8º da Lei 12.527/2011). O nome fica como o Diário publicou, e o trecho
+do ato vai junto, inteiro (decisão P-05). Registra ainda: ato, cargo quando
 declarado, data, edição, página e o ponteiro verificável (URL e sha256 da
 edição, onde o nome completo permanece no documento oficial).
 
@@ -32,13 +32,6 @@ CARGO = re.compile(r"(?:cargo|fun[çc][ãa]o)\s+(?:em\s+comiss[ãa]o\s+)?(?:de\s
 PARTICULAS = {"DA", "DE", "DO", "DAS", "DOS", "E"}
 
 
-def primeiro_nome(nome_maiusculo: str) -> str:
-    for p in nome_maiusculo.split():
-        if p not in PARTICULAS and len(p) > 1:
-            return p.title()
-    return nome_maiusculo.split()[0].title()
-
-
 def main():
     PASTA.mkdir(parents=True, exist_ok=True)
     registros, vistos = [], set()
@@ -48,7 +41,9 @@ def main():
             d = json.loads(linha)
             texto = d.get("texto") or ""
             anos.add(str(d.get("data", ""))[:4])
-            for m in ATO.finditer(texto.upper()):
+            # Maiúscula letra a letra: "ﬁ".upper() vira duas letras e deslocaria o recorte do nome e do cargo.
+            alto = "".join(c.upper() if len(c.upper()) == 1 else c for c in texto)
+            for m in ATO.finditer(alto):
                 ato, nome = m.group(1), m.group(2)
                 if len(nome.split()) < 2:  # exige nome composto no ato
                     continue
@@ -59,18 +54,19 @@ def main():
                 vistos.add(chave)
                 registros.append({
                     "nome_completo": nome.title(),
-                    "primeiro_nome": primeiro_nome(nome),
+                    "nome_publicado": texto[m.start(2):m.end(2)],
+                    "texto_do_ato": texto[m.start():m.end() + 400],
                     "sobrenomes": [p.title() for p in nome.split()[1:]
                                    if p not in PARTICULAS],
                     "ato": ato.title(),
-                    "cargo": (mc.group(1).strip().title() if mc else None),
+                    "cargo": (mc.group(1).strip() if mc else None),
                     "data": d.get("data"),
                     "edicao": d.get("edicao"),
                     "pagina": d.get("pagina_estimada"),
                     "url_edicao": d.get("url_original"),
                     "sha256_edicao": d.get("sha256_edicao"),
                 })
-    registros.sort(key=lambda r: (r["data"] or "", r["primeiro_nome"]))
+    registros.sort(key=lambda r: (r["data"] or "", r["nome_completo"]))
     alvo = list(range(date.today().year - 4, date.today().year + 1))
     cobertos = sorted(a for a in anos if a.isdigit())
     faltam = [str(a) for a in alvo if str(a) not in cobertos]
@@ -90,10 +86,8 @@ def main():
                              "secretaria; permanecem no histórico para "
                              "cruzamentos retroativos"),
         "quadro_atual": ativos,
-        "minimizacao": ("ato de pessoal é informação pública funcional — nome "
-                        "completo registrado com ponteiro sha256 à edição; "
-                        "pessoas sem vínculo público seguem minimizadas ao "
-                        "primeiro nome nas demais bases"),
+        "dado_integral": ("nome e texto do ato como o Diário publicou, com "
+                          "ponteiro sha256 à edição (decisão P-05)"),
         "alvo_anos": [str(a) for a in alvo],
         "anos_cobertos_pelo_acervo": cobertos,
         "anos_pendentes_de_varredura_retroativa": faltam,
@@ -109,7 +103,7 @@ def main():
         md = [f"# Servidores nomeados/exonerados — {ano} "
               f"({len(do_ano)} atos)\n"]
         for r in do_ano:
-            md.append(f"- **{r['primeiro_nome']}** — {r['ato']}"
+            md.append(f"- **{r['nome_publicado']}** — {r['ato']}"
                       + (f", {r['cargo']}" if r['cargo'] else "")
                       + f" — {r['data']}, edição {r['edicao']}")
         (PASTA / f"nomeacoes_{ano}.md").write_text("\n".join(md) + "\n",

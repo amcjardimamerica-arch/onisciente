@@ -363,11 +363,6 @@ decisoes:
     regra: >-
       Confirma P-01 e P-03. Quem decide mascarar é a fonte, quando divulga. O que ela publicou aberto entra e aparece
       aberto; o que ela publicou mascarado fica mascarado. Os textos do sistema deixam de prometer ocultar dado de pessoa.
-    pendente_do_usuario:
-      - >-
-        O motor antigo (cadeoqueijo/filtro.py, pessoal.py e captura_servidores.py) ainda troca NIS, RG, telefone, e-mail
-        e nome de beneficiário no texto do Diário por uma marca, e guarda só o primeiro nome de servidor. Falta dizer se
-        isso também sai, porque o texto alcança quem recebe benefício social.
     revoga:
       - o_que: >-
           As frases que prometiam o contrário: "CPF e matrícula nunca aparecem nas telas públicas" (README.md), "Não
@@ -377,6 +372,32 @@ decisoes:
     travas:
       - testes/test_decisoes_31_12.py
       - testes/test_dado_integral.py
+
+  - id: P-05
+    data: "2026-12-31"
+    texto_do_usuario: >-
+      guarde todos os nomes e dados de servidores e conforme publiação. a regra máxima é que dado encontrado é dado
+      coletado. Se o poder publico divulta é responsabilidade dele a anonimização e não de quem coleta e verifica. os
+      dados apos publicados são publicos e apenas em caso de requerimento do interessado devem ser anonimizados,
+      observando a transparencia dos atos do poder publico. Tudo que for coletado deve ser integral e sem qualquer
+      alteração. o sistema não comporta alteração de nada, apenas análise dos dados coletados
+    regra: >-
+      Dado encontrado é dado coletado, inteiro e sem alteração, em todos os motores, inclusive o do Cadê o Queijo, e
+      nada do que foi coletado é apagado por prazo. A anonimização é de quem divulga. Só um requerimento do próprio
+      interessado, decidido pelo titular do sistema, leva a anonimizar um dado já publicado.
+    amplia: P-03
+    revoga:
+      - o_que: >-
+          A troca de NIS, RG, telefone, e-mail e nome de beneficiário por uma marca no texto do Diário
+          (config/termos.yml, redacao_pessoal, e cadeoqueijo/filtro.py).
+      - o_que: A redução do servidor ao primeiro nome (cadeoqueijo/pessoal.py, categoriza.py e captura_servidores.py).
+      - o_que: O apagamento, após 30 dias, da edição do Diário sem acerto no léxico (cadeoqueijo/retencao.py, regra R10).
+      - o_que: >-
+          A pessoa física deixada de fora das emendas da União (onisciente/coletores/emendas.py, emendas_fontes.py e
+          emendas_empenhos.py). Entra na próxima leitura semanal.
+    travas:
+      - testes/test_dado_integral.py
+      - testes/test_decisoes_31_12.py
 
   - id: A-01
     data: "2026-12-31T18:44Z"

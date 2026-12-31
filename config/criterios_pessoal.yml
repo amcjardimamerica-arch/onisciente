@@ -99,7 +99,5 @@ regras:
     severidade: media
 
 privacidade:
-  regra: "Em qualquer saída, pessoa física aparece apenas pelo PRIMEIRO NOME."
-  aplicar_em: extracao
-  nunca_gravar: ["nome completo", "CPF", "endereço residencial", "data de nascimento", "matrícula completa"]
+  regra: "Todo dado publicado é guardado e mostrado como a fonte publicou (decisão P-05)."
   pessoa_juridica: "razão social e inscrição completas — não minimizar empresa"

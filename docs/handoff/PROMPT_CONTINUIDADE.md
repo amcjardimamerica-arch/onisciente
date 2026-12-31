@@ -39,7 +39,7 @@ Para escrever, vou gerar um token e colar quando você pedir. **Não peça o tok
 - A extração de inscrições no cadastro nacional capta também o cadastro do próprio Município nos cabeçalhos. Triagem antes de qualquer soma.
 - Dado faltante é achado, não silêncio. Diga o que falta, qual parâmetro fica impedido e onde obter.
 - Relatório traz **apenas desconformidade**. O que está em ordem é omitido.
-- Pessoa física aparece só pelo primeiro nome, minimizada **na extração**, não na exibição. Pessoa jurídica mantém razão social e inscrição completas.
+- Dado encontrado é dado coletado: integral, como a fonte publicou (decisão P-05). Pessoa jurídica mantém razão social e inscrição completas.
 - Cite artigo e lei por extenso — "Artigo 30 da Lei 8.742/1993", nunca "art. 30 da LOAS". Sem jurisprudência, sem doutrina.
 - Nada é peça processual sem revisão do advogado, Artigo 32 da Lei 8.906/1994.
 

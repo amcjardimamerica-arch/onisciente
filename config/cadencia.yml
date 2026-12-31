@@ -60,7 +60,7 @@ ciclos:
         - ente de origem (União, Estado, Município, emenda)
         - cruzamento com a Lei Orçamentária Anual e a Lei de Diretrizes Orçamentárias
       despesa:
-        - folha de pagamento com PRIMEIRO NOME apenas, cargo e valor
+        - folha de pagamento com nome, cargo e valor, como publicada
         - entidade beneficiária, com contrato ou termo que valide o recebimento
         - contratos mensais e despesas correntes discriminados
         - estágios separados: empenho, liquidação, pagamento, movimentação bancária
@@ -90,7 +90,7 @@ ciclos:
     modelo_ia: haiku_para_captura_sem_parecer
 
 privacidade:
-  pessoa_fisica: "exibir apenas o primeiro nome, em qualquer relatório"
+  pessoa_fisica: "o dado como a fonte publicou, integral (decisão P-05)"
   pessoa_juridica: "razão social e inscrição completas"
 
 regras_probatorias:

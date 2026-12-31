@@ -14,14 +14,14 @@ categorias:
       folha:
         rotulo: "Folha de pagamento"
         naturezas: ["31901100","31901101","31900400","31901300","31911300"]
-        exige: [primeiro_nome, cargo, forma_de_provimento, valor_bruto, fonte]
-        privacidade: "pessoa física apenas pelo primeiro nome, minimizada na extração"
+        exige: [nome, cargo, forma_de_provimento, valor_bruto, fonte]
+        privacidade: "o dado como a fonte publicou, integral (decisão P-05)"
       diarias:
         rotulo: "Diárias"
         naturezas: ["33901400","33901500"]
         subitem_necessario: true
         texto: ["conceder diária","diárias ao servidor","diárias à servidora","em virtude de viagem"]
-        exige: [primeiro_nome, destino, periodo, finalidade, quantidade, valor]
+        exige: [nome, destino, periodo, finalidade, quantidade, valor]
         exige_prestacao_contas: true
       reembolso:
         rotulo: "Reembolso e indenização"

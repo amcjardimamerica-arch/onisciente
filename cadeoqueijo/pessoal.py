@@ -5,8 +5,8 @@ A natureza da despesa vem truncada em 8 dígitos no acervo, o que torna a
 diária inatingível por código: 3.3.90.14 exige o subitem. O contorno é o
 texto do próprio ato de concessão, que nomeia servidor, destino e período.
 
-Privacidade: pessoa física é minimizada ao PRIMEIRO NOME na EXTRAÇÃO, nunca
-só na exibição. Nome completo, CPF e matrícula não chegam a ser gravados.
+O nome, a matrícula, o CPF e o texto do ato ficam como o Diário publicou
+(decisão P-05): nada é reduzido nem suprimido na extração.
 """
 from __future__ import annotations
 import json, re, sys, unicodedata
@@ -21,20 +21,13 @@ def _yaml():
     import yaml
     return yaml.safe_load(CFG.read_text(encoding="utf-8"))
 
-def primeiro_nome(txt: str) -> str:
-    """Minimização na extração. Devolve só o primeiro nome, capitalizado."""
-    t = re.sub(r"\s+", " ", (txt or "").strip())
-    if not t: return ""
-    p = t.split(" ")[0]
-    return p.capitalize() if p.isupper() or p.islower() else p
-
 def _sem_acento(s):
     return "".join(c for c in unicodedata.normalize("NFD", s)
                    if unicodedata.category(c) != "Mn").lower()
 
 RE_DIARIA = re.compile(
     r"[Cc]onceder\s+di[áa]ria[s]?\s+(?:ao|à|a)\s+(?:servidor[a]?|Senhor[a]?)?\s*"
-    r"([A-ZÀ-Ú][A-ZÀ-Úa-zà-ú]+)[^,]{0,80}?"          # captura só o primeiro nome
+    r"([A-ZÀ-Ú][A-ZÀ-Úa-zà-ú]+(?:\s+(?:(?:d[aeo]s?|e)\s+)?[A-ZÀ-Ú][A-ZÀ-Úa-zà-ú]+)*)[^,]{0,80}?"   # o nome inteiro
     r"(?:.{0,200}?(?:viagem|deslocamento)\s+(?:à|a|ao|para)\s+(?:cidade\s+de\s+)?"
     r"([A-ZÀ-Ú][\w\s/\-]{2,40}))?", re.S)
 
@@ -73,7 +66,8 @@ def analisar(detalhe: list, por_natureza: dict) -> dict:
         obj = json.dumps(x, ensure_ascii=False)
         for m in RE_DIARIA.finditer(obj):
             nome, destino = m.group(1), (m.group(2) or "").strip()
-            d = {"primeiro_nome": primeiro_nome(nome),
+            d = {"nome": nome,
+                 "texto_do_ato": obj[m.start():m.start() + 600],
                  "destino": re.sub(r"\s+", " ", destino)[:40] or None,
                  "data_do_ato": x.get("data"), "edicao": x.get("edicao"),
                  "processos": x.get("processos", [])[:2],
@@ -108,7 +102,7 @@ def analisar(detalhe: list, por_natureza: dict) -> dict:
             {"concessoes": len(diarias), "prestacoes": 0})
 
     # PES-05 — concentração por servidor
-    c = Counter(d["primeiro_nome"] for d in diarias if d["primeiro_nome"])
+    c = Counter(d["nome"] for d in diarias if d["nome"])
     conc = {k: v for k, v in c.items() if v >= 12}
     if conc:
         ach("PES-05", "media", "INDICIARIO", "Concentração de diárias no mesmo servidor",

@@ -200,12 +200,12 @@ def test_emendas_reais_filtradas_por_goiania_em_fluxo():
     for planilha, linha in achadas:
         por.setdefault(planilha, []).append(linha)
     assert {k: len(v) for k, v in por.items()} == {
-        "emendas": 4, "convenios": 4, "parcerias": 4, "plano_parcerias": 4, "plano_especiais": 4, "favorecidos": 4}
+        "emendas": 4, "convenios": 4, "parcerias": 4, "plano_parcerias": 4, "plano_especiais": 4, "favorecidos": 5}
     # Lido aos pedaços, uma vez só, até o diretório central (que não é preciso).
     assert fluxo.pos >= fluxo.dados.index(b"PK\x01\x02") and fluxo.maior <= 997
-    # Pessoa física fica de fora; Aragoiânia não é Goiânia.
-    assert not any("PESSOA FISICA" in (l["nome"] or "") or "***" in (l["cnpj"] or "")
-                   for l in por["favorecidos"])
+    # A pessoa física entra como a União publica (decisão P-05); Aragoiânia não é Goiânia.
+    pf = [l for l in por["favorecidos"] if "***" in (l["cnpj"] or "")]
+    assert pf and all(l["nome"] for l in pf)
     assert all(l["cnpj"] == "01612092000123" for l in por["plano_especiais"])
     assert all("GOIÂNIA" in l["nome"] for l in por["emendas"])
     assert all(isinstance(l["valor"], float) for _, l in achadas)
@@ -234,7 +234,7 @@ def test_emendas_com_descritor_de_dados_e_membro_desconhecido():
     dados = bytes(saida.b)
     assert zipfile.ZipFile(io.BytesIO(dados)).infolist()[1].flag_bits & 0x08
     achadas = list(emendas.filtrar(_AosPedacos(dados, 513), _filtro()))
-    assert len(achadas) == 24
+    assert len(achadas) == 25
 
 
 def test_emendas_sem_planilha_conhecida_e_formato():
@@ -261,9 +261,9 @@ def test_motor_transferegov_le_as_emendas_e_troca_a_tabela(tmp_path):
     ctx = _ctx(tmp_path, leitor)
     ctx.banco.inserir("emendas_municipio", {"planilha": "velha", "valor": 1.0})
     mf.chamadas(ctx, ALVO, cnpjs=["01612092000123"])["transferegov"]()
-    assert ctx.banco.consultar("select count(*), count(distinct planilha) from emendas_municipio") == [(24, 6)]
+    assert ctx.banco.consultar("select count(*), count(distinct planilha) from emendas_municipio") == [(25, 6)]
     situacao, erro = _situacoes(ctx, "transferegov")["emendas"]
-    assert situacao == "lido" and "favorecidos: 4" in erro
+    assert situacao == "lido" and "favorecidos: 5" in erro
 
 
 def test_motor_emendas_pela_rede_le_em_fluxo_e_registra_a_coleta(tmp_path, monkeypatch):
@@ -278,7 +278,7 @@ def test_motor_emendas_pela_rede_le_em_fluxo_e_registra_a_coleta(tmp_path, monke
     ctx = _ctx(tmp_path, base.ler)                 # o leitor de verdade: o motor usa o fluxo
     mf.motor_transferegov(ctx, [], municipio="Goiânia", uf="GO", ibge=520870)
     assert abertos == [emendas.URL]
-    assert ctx.banco.consultar("select count(*) from emendas_municipio") == [(24,)]
+    assert ctx.banco.consultar("select count(*) from emendas_municipio") == [(25,)]
     assert ctx.banco.consultar("select ok, bytes from coletas where alvo like 'emendas%'") == [(1, len(dados))]
 
 

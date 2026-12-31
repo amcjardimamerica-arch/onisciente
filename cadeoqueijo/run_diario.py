@@ -7,8 +7,7 @@ Ordem obrigatória e não negociável:
   4. verificações determinísticas de conformidade (custo zero)
   5. trechos novos separados para a avaliação externa (decisão A-01: nenhum
      modelo é chamado aqui)
-  6. retenção de 30 dias
-  7. boletim
+  6. boletim (nada do que foi coletado é apagado)
 """
 from __future__ import annotations
 
@@ -115,11 +114,8 @@ def executar() -> int:
 
     gravar_json(ANALISADOS, analisados)
 
-    # ------------------------------------------------------ 7. RETENÇÃO
-    resumo_retencao = retencao.expurgar()
-
     # ------------------------------------------------------- 8. BOLETIM
-    boletim = _boletim(achados, resumo_retencao, len(trechos_do_dia))
+    boletim = _boletim(achados, len(trechos_do_dia))
     (RELATORIOS / f"boletim_{hoje_iso()}.md").write_text(boletim, encoding="utf-8")
     gravar_json(RELATORIOS / f"achados_{hoje_iso()}.json", achados)
     print(boletim)
@@ -127,7 +123,7 @@ def executar() -> int:
     return 2 if any(a.get("severidade") == "alta" for a in achados) else 0
 
 
-def _boletim(achados: list[dict], retencao_: dict, n_trechos: int) -> str:
+def _boletim(achados: list[dict], n_trechos: int) -> str:
     ordem = {"alta": 0, "media": 1, "baixa": 2}
     achados = sorted(achados, key=lambda a: ordem.get(a.get("severidade", "baixa"), 3))
 
@@ -136,8 +132,7 @@ def _boletim(achados: list[dict], retencao_: dict, n_trechos: int) -> str:
         "",
         f"Trechos filtrados: {n_trechos} | Achados: {len(achados)} | "
         "Avaliação: externa (decisão A-01)",
-        f"Retenção: {retencao_['apagados']} edição(ões) expurgada(s), "
-        f"{retencao_['mb_liberados']} MB liberados.",
+        "Retenção: nada do que foi coletado é apagado (decisão P-05).",
         "",
     ]
     if not achados:

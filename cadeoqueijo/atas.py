@@ -15,8 +15,8 @@ Três verificações, todas determinísticas:
           Lei 8.742/1993 e do Regimento Interno.
 
 Nomes de conselheiro são dado funcional de agente público no exercício de
-função de controle social — categoria distinta do dado de usuário do SUAS,
-que segue integralmente suprimido na ingestão.
+função de controle social. Todo dado publicado fica como a fonte o publicou
+(decisão P-05).
 """
 from __future__ import annotations
 

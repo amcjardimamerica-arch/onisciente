@@ -36,7 +36,7 @@ SEM_IA = {
     "conferir_data_anterior_a_data", "calcular_10_por_cento_do_igd",
     "conciliar_receita_com_despesa", "detectar_fan_out", "normalizar_cnpj",
     "verificar_se_edicao_existe", "contar_dias_uteis", "aplicar_lista_negra",
-    "primeiro_nome_apenas", "classificar_natureza_por_prefixo",
+    "classificar_natureza_por_prefixo",
     "detectar_mencao_a_lei_revogada", "medir_gap_de_publicacao",
 }
 
@@ -62,7 +62,7 @@ HAIKU = {
         "sobre transparência pública, Diário Oficial ou conselho de política pública? "
         "Responda apenas ALTA, MEDIA ou BAIXA.",
     "extrair_linha_de_folha":
-        "Extraia {primeiro_nome, cargo, valor, vinculo}. Apenas o PRIMEIRO NOME da pessoa. JSON puro.",
+        "Extraia {nome, cargo, valor, vinculo}, como publicado. JSON puro.",
 }
 
 # ---------------------------------------------------------------------------

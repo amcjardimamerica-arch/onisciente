@@ -1,7 +1,7 @@
 """Filtro determinístico — o portão que antecede qualquer chamada ao modelo.
 
-Regras R1, R2 e supressão LGPD na ingestão. Nenhum caractere sobe ao modelo
-sem casar aqui, e o que sobe é apenas a janela em torno do acerto.
+Regras R1 e R2: só o que casa no léxico vira trecho, com a janela em torno do
+acerto. O texto fica como a fonte publicou, sem supressão (decisão P-05).
 """
 from __future__ import annotations
 
@@ -57,10 +57,6 @@ class Lexico:
             "|".join(f"(?:{p})" for p in cfg.get("exclusoes", [])), re.IGNORECASE
         ) if cfg.get("exclusoes") else None
 
-        self.redacoes = [
-            (re.compile(r["padrao"]), r["substituto"]) for r in cfg.get("redacao_pessoal", [])
-        ]
-
     @staticmethod
     def _carregar_gerado(rel: str) -> list[str]:
         arq = CONFIG.parent / rel
@@ -70,17 +66,6 @@ class Lexico:
         import yaml
         dados = yaml.safe_load(arq.read_text(encoding="utf-8")) or {}
         return dados.get("padroes", [])
-
-    # ------------------------------------------------------------------ LGPD
-    def suprimir_pessoais(self, texto: str) -> str:
-        """Aplicada na ingestão, antes de persistir e antes de enviar ao modelo.
-
-        Pessoa natural é descartada. Pessoa jurídica, inclusive o CNPJ, é
-        preservada: é ela o objeto do controle social.
-        """
-        for regex, substituto in self.redacoes:
-            texto = regex.sub(substituto, texto)
-        return texto
 
     # ---------------------------------------------------------------- acertos
     def localizar(self, texto: str) -> list[Acerto]:
@@ -136,5 +121,5 @@ class Lexico:
 
 
 def processar(documento: str, texto: str, lexico: Lexico) -> list[Trecho]:
-    """Pipeline de ingestão: suprime pessoais, depois recorta."""
-    return lexico.recortar(documento, lexico.suprimir_pessoais(texto))
+    """O texto da fonte, inteiro, recortado nos trechos que casam no léxico."""
+    return lexico.recortar(documento, texto)

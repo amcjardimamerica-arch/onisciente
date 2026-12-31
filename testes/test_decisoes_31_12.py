@@ -102,6 +102,22 @@ def test_nenhum_texto_promete_ocultar_dado_publico():
         assert not promessa.search(" ".join(_ler(nome).split())), nome
 
 
+def test_a_letra_unida_do_pdf_nao_desloca_o_nome_nem_o_cargo(monkeypatch, tmp_path):
+    """31/12/2026: "ﬁ" vira duas letras em maiúscula; o recorte do texto do Diário andava e o cargo saía cortado."""
+    import gzip
+    import json
+    import captura_servidores as C
+    linha = {"texto": "o ﬁnal e o oﬁcio. NOMEAR FULANA DE SOUZA, CPF nº ***.111.222-**, para exercer o cargo de Assessora II, símbolo",
+             "data": "2026-01-02", "edicao": "x.pdf"}
+    monkeypatch.setattr(C, "PASTA", tmp_path / "s")
+    monkeypatch.setattr(C, "TRECHOS", tmp_path)
+    with gzip.open(tmp_path / "a.jsonl.gz", "wt", encoding="utf-8") as f:
+        f.write(json.dumps(linha))
+    C.main()
+    [r] = json.loads((tmp_path / "s" / "nomeacoes.json").read_text(encoding="utf-8"))["registros"]
+    assert (r["nome_publicado"], r["cargo"]) == ("FULANA DE SOUZA", "Assessora II") and "***.111.222-**" in r["texto_do_ato"]
+
+
 def test_o_empenho_do_estado_guarda_o_credor_como_foi_publicado():
     fonte = _ler("onisciente/coletores/emendas_empenhos.py")
     assert '"pessoa física" if' not in fonte and '"documento": doc.strip()' in fonte

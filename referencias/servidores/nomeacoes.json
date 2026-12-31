@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-27",
+ "gerado_em": "2026-12-31",
  "regra_de_analise": "DESLIGADOS ficam fora das análises atuais da secretaria; permanecem no histórico para cruzamentos retroativos",
  "quadro_atual": [
   "Adriana Silva De Oliveira",
@@ -57,7 +57,7 @@
   "Vanesa Sousa Cavalcante Ferreira",
   "Virgínia Gomes Paulino"
  ],
- "minimizacao": "ato de pessoal é informação pública funcional — nome completo registrado com ponteiro sha256 à edição; pessoas sem vínculo público seguem minimizadas ao primeiro nome nas demais bases",
+ "dado_integral": "nome e texto do ato como o Diário publicou, com ponteiro sha256 à edição (decisão P-05)",
  "alvo_anos": [
   "2022",
   "2023",
@@ -78,7 +78,8 @@
  "registros": [
   {
    "nome_completo": "Como Gestores",
-   "primeiro_nome": "Como",
+   "nome_publicado": "como gestores",
+   "texto_do_ato": "Designar, como gestores (as) de parcerias, ﬁrmadas entre o Município de Goiânia, com\ninterveniência da Secretaria Municipal de Políticas para as Mulheres, Assistência Social e Direitos Humanos -\nSEMASDH, eventualmente, do Fundo Municipal de Assistência Social – FMAS, do Fundo Municipal dos Direitos da\nCriança e do Adolescente e do Fundo Municipal do Idoso e as Organizações das Sociedades Civis o banco de\nespecialistas a",
    "sobrenomes": [
     "Gestores"
    ],
@@ -93,13 +94,14 @@
   },
   {
    "nome_completo": "Evanilce Araújo De Queiroz",
-   "primeiro_nome": "Evanilce",
+   "nome_publicado": "EVANILCE ARAÚJO DE QUEIROZ",
+   "texto_do_ato": "NOMEAR\nEVANILCE ARAÚJO DE QUEIROZ, matrícula nº 627887, CPF nº ***.217.081-**,\npara exercer o cargo em comissão de Gerente de Gestão de Feiras Livres , símbolo CDI-1, da\nDiretoria de Gestão de Equipamentos Especiais, da Secretaria Municipal de Gestão de Negócios\ne Parcerias, a partir da data da publicação, \nﬁcando condicionada a eﬁcácia deste provimento ao\ncumprimento do disposto no art. 20-A da Lei Orgânica do Município de Goiân",
    "sobrenomes": [
     "Araújo",
     "Queiroz"
    ],
    "ato": "Nomear",
-   "cargo": "Gerente De Gestão De Feiras Livres",
+   "cargo": "Gerente de Gestão de Feiras Livres",
    "data": "2025-07-04",
    "edicao": "do_20250704_000008571.pdf",
    "pagina": 1,
@@ -109,13 +111,14 @@
   },
   {
    "nome_completo": "Murillo De Araujo Lima",
-   "primeiro_nome": "Murillo",
+   "nome_publicado": "MURILLO DE ARAUJO LIMA",
+   "texto_do_ato": "NOMEAR\nMURILLO DE ARAUJO LIMA , matrícula nº 1532081, CPF nº ***. 201.491-**, para\nexercer o cargo em comissão de Supervisor Administrativo dos Centros de Referência de\nAssistência Social - CRAS Vila Isaura, símbolo CDI-4, da Secretaria Municipal de Políticas para as\nMulheres, Assistência Social e Direitos Humanos , a partir da data da publicação, ﬁcando\ncondicionada a e ﬁcácia deste provimento ao cumprimento do disposto no a",
    "sobrenomes": [
     "Araujo",
     "Lima"
    ],
    "ato": "Nomear",
-   "cargo": "Supervisor Administrativo Dos Centros De Referência De",
+   "cargo": "Supervisor Administrativo dos Centros de Referência de",
    "data": "2025-07-04",
    "edicao": "do_20250704_000008571.pdf",
    "pagina": 1,
@@ -125,14 +128,15 @@
   },
   {
    "nome_completo": "Rosa Ilenes Damasceno Penteado",
-   "primeiro_nome": "Rosa",
+   "nome_publicado": "ROSA ILENES DAMASCENO PENTEADO",
+   "texto_do_ato": "Nomear ROSA ILENES DAMASCENO PENTEADO, matrícula nº 195545, CPF\nnº ***.442.691-**, para exercer o cargo em comissão de Gerente de Gestão e Desenvolvimento\nde Pessoas, símbolo CDI-1, da Secretaria Municipal da Fazenda, em substituição à titular HELEN\nCRISTINE ALVES MOREIRA, matrícula nº 1005782, CPF nº ***. 527.351-**, por motivo de férias\nregulamentares, durante o período de 1º de julho de 2025 a 25 de julho de 2025.\nArt. 2º Este Dec",
    "sobrenomes": [
     "Ilenes",
     "Damasceno",
     "Penteado"
    ],
    "ato": "Nomear",
-   "cargo": "Gerente De Gestão E Desenvolvimento",
+   "cargo": "Gerente de Gestão e Desenvolvimento",
    "data": "2025-07-04",
    "edicao": "do_20250704_000008571.pdf",
    "pagina": 1,
@@ -142,13 +146,14 @@
   },
   {
    "nome_completo": "Gisa Da Silva Quintilhano",
-   "primeiro_nome": "Gisa",
+   "nome_publicado": "GISA DA SILVA QUINTILHANO",
+   "texto_do_ato": "Nomear GISA DA SILVA QUINTILHANO, matrícula nº 773778, CPF nº\n***.678.611 -**, para exercer o cargo em comissão de Gerente Contábil e de Prestação de\nContas, símbolo CDI-1, da Secretaria Municipal da Saúde, em substituição ao titular WANDEIR\nPEREIRA DOURADO\n , matrícula nº 902020, CPF nº ***.027.801-**, por motivo de férias\nregulamentares, durante período de 14 de julho de 2025 a 2 de agosto de 2025. \nArt. 2º Condicionar a e ﬁcá",
    "sobrenomes": [
     "Silva",
     "Quintilhano"
    ],
    "ato": "Nomear",
-   "cargo": "Gerente Contábil E De Prestação De",
+   "cargo": "Gerente Contábil e de Prestação de",
    "data": "2025-07-17",
    "edicao": "do_20250717_000008580.pdf",
    "pagina": 1,
@@ -158,14 +163,15 @@
   },
   {
    "nome_completo": "Nayara Rodrine De Araújo Godinho",
-   "primeiro_nome": "Nayara",
+   "nome_publicado": "NAYARA RODRINE DE ARAÚJO GODINHO",
+   "texto_do_ato": "NOMEAR\nNAYARA RODRINE DE ARAÚJO GODINHO, CPF nº ***.273.501-** , para exercer o\ncargo em comissão de Assessora Técnica II, símbolo AT-2, com lotação no Instituto Municipal de\nAssistência à Saúde dos Servidores de Goiânia - IMAS, a partir da data da publicação , ﬁcando\ncondicionada a e ﬁcácia deste provimento ao cumprimento do disposto no art. 20-A da Lei\nOrgânica do Município de Goiânia, regulamentada pelo Decreto nº 264, de 27 de jane",
    "sobrenomes": [
     "Rodrine",
     "Araújo",
     "Godinho"
    ],
    "ato": "Nomear",
-   "cargo": "Assessora Técnica Ii",
+   "cargo": "Assessora Técnica II",
    "data": "2025-08-21",
    "edicao": "do_20250821_000008605.pdf",
    "pagina": 1,
@@ -175,7 +181,8 @@
   },
   {
    "nome_completo": "Valdivino Eterno Silveira",
-   "primeiro_nome": "Valdivino",
+   "nome_publicado": "VALDIVINO ETERNO SILVEIRA",
+   "texto_do_ato": "NOMEAR\nVALDIVINO ETERNO SILVEIRA, matrícula nº 986410, CPF nº ***. 670.361-**, para\nexercer o cargo, em comissão, de Supervisor Administrativo dos Centros de Referência de\nAssistência Social - CRAS Jardim Guanabara, símbolo CDI-4, da Secretaria Municipal de Políticas\npara as Mulheres, Assistência Social e Direitos Humanos, a partir da data da publicação, ﬁcando\ncondicionada a e ﬁcácia deste provimento ao cumprimento do disposto ",
    "sobrenomes": [
     "Eterno",
     "Silveira"
@@ -191,13 +198,14 @@
   },
   {
    "nome_completo": "Valeria Pacheco Ferreira",
-   "primeiro_nome": "Valeria",
+   "nome_publicado": "VALERIA PACHECO FERREIRA",
+   "texto_do_ato": "DESIGNAR\nVALERIA PACHECO FERREIRA, matrícula nº 647861, CPF nº ***. 656.167-**, para\nexercer a Função de Con ﬁança II, símbolo FC-2, da Secretaria Municipal de Administração, com\na atribuição de prestar assessoramento à Gerência de Apoio Administrativo , a partir da data da\npublicação, ﬁcando condicionada a e ﬁcácia deste Decreto ao cumprimento do disposto no art.\n20-A da Lei Orgânica do Município de Goiânia, regulamentado pelo D",
    "sobrenomes": [
     "Pacheco",
     "Ferreira"
    ],
    "ato": "Designar",
-   "cargo": "Con Fiança Ii",
+   "cargo": "Con ﬁança II",
    "data": "2025-08-21",
    "edicao": "do_20250821_000008605.pdf",
    "pagina": 1,
@@ -207,7 +215,8 @@
   },
   {
    "nome_completo": "Ana Clara Morais Gomides Ferraz",
-   "primeiro_nome": "Ana",
+   "nome_publicado": "ANA CLARA MORAIS GOMIDES FERRAZ",
+   "texto_do_ato": "NOMEAR\nANA CLARA MORAIS GOMIDES FERRAZ , CPF nº ***. 001.661-**, para exercer o\ncargo em comissão de Assessora Técnica I, símbolo AT-1, com lotação na Secretaria Municipal de\nInfraestrutura Urbana, a partir da data da publicação, ﬁcando condicionada a e ﬁcácia deste\nprovimento ao cumprimento do disposto no art. 20-A, da Lei Orgânica do Município de Goiânia,\nregulamentada pelo Decreto nº 264, de 27 de janeiro de 2016.\nGoiânia, data da ",
    "sobrenomes": [
     "Clara",
     "Morais",
@@ -225,13 +234,14 @@
   },
   {
    "nome_completo": "Cecilia Lima Da Silva",
-   "primeiro_nome": "Cecilia",
+   "nome_publicado": "CECILIA LIMA DA SILVA",
+   "texto_do_ato": "DESIGNAR\nCECILIA LIMA DA SILVA , matrícula nº 1526600, CPF nº ***.100.431 -**, para\nexercer a Função de Con ﬁança IV, símbolo FC-4, da Secretaria Municipal de Políticas para as\nMulheres, Assistência Social e Direitos Humanos, com a atribuição de prestar assessoramento à\nDiretoria de Proteção Social Básica , a partir da data da publicação, ﬁcando condicionada a\neﬁcácia deste Decreto ao cumprimento do disposto no art. 20-A da Le",
    "sobrenomes": [
     "Lima",
     "Silva"
    ],
    "ato": "Designar",
-   "cargo": "Con Fiança Iv",
+   "cargo": "Con ﬁança IV",
    "data": "2025-08-22",
    "edicao": "do_20250822_000008606.pdf",
    "pagina": 1,
@@ -241,13 +251,14 @@
   },
   {
    "nome_completo": "Daiane Rodrigues Damasceno",
-   "primeiro_nome": "Daiane",
+   "nome_publicado": "DAIANE RODRIGUES DAMASCENO",
+   "texto_do_ato": "Dispensar DAIANE RODRIGUES DAMASCENO, matrícula nº 1208764, CPF\nnº ***.156.491-**, da função de con ﬁança de Coordenadora do Centro de Referência de\nAssistência Social - CRAS Capuava, símbolo FC-ASSISTÊNCIA-1, da Secretaria Municipal de\nPolíticas para as Mulheres, Assistência Social e Direitos Humanos.\nArt. 2º Designar a servidora mencionada no art. 1º para exercer a Função de\nConﬁança IV, símbolo FC-4, da Secretaria Municipal de Po",
    "sobrenomes": [
     "Rodrigues",
     "Damasceno"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança De Coordenadora Do Centro De Referência De",
+   "cargo": "con ﬁança de Coordenadora do Centro de Referência de",
    "data": "2025-08-22",
    "edicao": "do_20250822_000008606.pdf",
    "pagina": 1,
@@ -257,14 +268,15 @@
   },
   {
    "nome_completo": "João Pedro Amaral Balduino",
-   "primeiro_nome": "João",
+   "nome_publicado": "JOÃO PEDRO AMARAL BALDUINO",
+   "texto_do_ato": "DESIGNAR\nJOÃO PEDRO AMARAL BALDUINO, matrícula nº 1532359, CPF nº ***.539.341-**,\npara exercer a Função de Con ﬁança IV, símbolo FC-4, da Secretaria Municipal de Políticas para\nas Mulheres, Assistência Social e Direitos Humanos, com a atribuição de prestar\nassessoramento à Diretoria de Proteção Social Especial , a partir da data da publicação, ﬁcando\ncondicionada a eﬁcácia deste Decreto ao cumprimento do disposto no art. 20-A da Le",
    "sobrenomes": [
     "Pedro",
     "Amaral",
     "Balduino"
    ],
    "ato": "Designar",
-   "cargo": "Con Fiança Iv",
+   "cargo": "Con ﬁança IV",
    "data": "2025-08-22",
    "edicao": "do_20250822_000008606.pdf",
    "pagina": 1,
@@ -274,14 +286,15 @@
   },
   {
    "nome_completo": "Marina Fernanda Dos Santos De Melo",
-   "primeiro_nome": "Marina",
+   "nome_publicado": "MARINA FERNANDA DOS SANTOS DE MELO",
+   "texto_do_ato": "DISPENSAR\nMARINA FERNANDA DOS SANTOS DE MELO, matrícula nº 1210513, CPF nº\n***.045.911-**, da Função de Con ﬁança IV, símbolo FC-4, da Secretaria Municipal de Políticas\npara as Mulheres, Assistência Social e Direitos Humanos, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 21/08/2025, às 17:18, conforme art. 1º, III, \"b",
    "sobrenomes": [
     "Fernanda",
     "Santos",
     "Melo"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança Iv",
+   "cargo": "Con ﬁança IV",
    "data": "2025-08-22",
    "edicao": "do_20250822_000008606.pdf",
    "pagina": 1,
@@ -291,7 +304,8 @@
   },
   {
    "nome_completo": "Os Servidores Relacionados No Anexo",
-   "primeiro_nome": "Os",
+   "nome_publicado": "os servidores relacionados no Anexo",
+   "texto_do_ato": "Designar os servidores relacionados no Anexo a este Decreto para\nexercerem a Função de Con ﬁança I, símbolo FC-1, da Secretaria Municipal de Políticas para\nas Mulheres, Assistência Social e Direitos Humanos, com a atribuição de prestar\nassessoramento nas unidades ali especiﬁcadas.\nParágrafo único. Condicionar a e ﬁcácia deste Decreto ao cumprimento do\ndisposto no art. 20-A da Lei Orgânica do Município de Goiânia, regulamentado pelo Decreto\n",
    "sobrenomes": [
     "Servidores",
     "Relacionados",
@@ -299,7 +313,7 @@
     "Anexo"
    ],
    "ato": "Designar",
-   "cargo": "Con Fiança I",
+   "cargo": "Con ﬁança I",
    "data": "2025-08-22",
    "edicao": "do_20250822_000008606.pdf",
    "pagina": 1,
@@ -309,13 +323,14 @@
   },
   {
    "nome_completo": "Robson Dos Santos Almeida",
-   "primeiro_nome": "Robson",
+   "nome_publicado": "ROBSON DOS SANTOS ALMEIDA",
+   "texto_do_ato": "DISPENSAR\nROBSON DOS SANTOS ALMEIDA, matrícula nº 1531646, CPF nº ***.633.431-**,\nda Função de Conﬁança IV, símbolo FC-4, da Secretaria Municipal de Políticas para as Mulheres,\nAssistência Social e Direitos Humanos, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 21/08/2025, às 17:18, conforme art. 1º, III, \"b\"",
    "sobrenomes": [
     "Santos",
     "Almeida"
    ],
    "ato": "Dispensar",
-   "cargo": "Conﬁança Iv",
+   "cargo": "Conﬁança IV",
    "data": "2025-08-22",
    "edicao": "do_20250822_000008606.pdf",
    "pagina": 1,
@@ -325,7 +340,8 @@
   },
   {
    "nome_completo": "Os Membros Que Irão Compor",
-   "primeiro_nome": "Os",
+   "nome_publicado": "os membros que irão compor",
+   "texto_do_ato": "Nomear os membros que irão compor a Comissão de Seleção do Edital\n002/2025 – Credenciamento de Ar�stas e designar a seguinte composição para o exercício\ndesta função:\n1 - Izabela Portes Bi�encourt, inscrita no CPF sob o nº ***.662.941-**;\n2 - Edson Fernandes de Santana, inscrito no CPF sob o nº ***.539.431-**;\n3 - Saulo Cris�ano Da Silva, inscrito no CPF sob o nº ***.968.751-**;\n4 - Wender Veloso da Silva, inscrito no CPF sob o n",
    "sobrenomes": [
     "Membros",
     "Que",
@@ -343,14 +359,15 @@
   },
   {
    "nome_completo": "Debora Rodrigues Medeiros Solidade",
-   "primeiro_nome": "Debora",
+   "nome_publicado": "DEBORA RODRIGUES MEDEIROS SOLIDADE",
+   "texto_do_ato": "DESIGNAR\nDEBORA RODRIGUES MEDEIROS SOLIDADE , matrícula nº 1393430, CPF nº\n***.418.441-**, para exercer a função de conﬁança de Coordenadora Geral de Unidade Tipo I e\nII, símbolo FC-SAÚDE-1, da Unidade de Saúde da Família Condomínio das Esmeraldas , da\nSecretaria Municipal de Saúde, a partir da data da publicação , ﬁcando condicionada a e ﬁcácia\ndeste provimento ao cumprimento do disposto no art. 20-A, da Lei Orgânica do Município de\nGoiân",
    "sobrenomes": [
     "Rodrigues",
     "Medeiros",
     "Solidade"
    ],
    "ato": "Designar",
-   "cargo": "Conﬁança De Coordenadora Geral De Unidade Tipo I E",
+   "cargo": "conﬁança de Coordenadora Geral de Unidade Tipo I e",
    "data": "2025-09-09",
    "edicao": "do_20250909_000008618.pdf",
    "pagina": 1,
@@ -360,7 +377,8 @@
   },
   {
    "nome_completo": "Victor Hugo Rodrigues De Sousa",
-   "primeiro_nome": "Victor",
+   "nome_publicado": "VICTOR HUGO RODRIGUES DE SOUSA",
+   "texto_do_ato": "EXONERAR\nVICTOR HUGO RODRIGUES DE SOUSA, matrícula nº 1618571, CPF nº\n***.734.151-**, do cargo",
    "sobrenomes": [
     "Hugo",
     "Rodrigues",
@@ -377,14 +395,15 @@
   },
   {
    "nome_completo": "Denise Correia Matos Magalhães",
-   "primeiro_nome": "Denise",
+   "nome_publicado": "DENISE CORREIA MATOS MAGALHÃES",
+   "texto_do_ato": "EXONERAR\nDENISE CORREIA MATOS MAGALHÃES, matrícula nº 1031481, CPF nº\n***.077.251-**, do cargo em comissão de Gerente de Lançamento e Fechamento da Folha de\nPagamento, símbolo CDI-1, da Diretoria da Folha de Pagamento, da Secretaria Municipal de\nAdministração, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 15/09/2",
    "sobrenomes": [
     "Correia",
     "Matos",
     "Magalhães"
    ],
    "ato": "Exonerar",
-   "cargo": "Gerente De Lançamento E Fechamento Da Folha De",
+   "cargo": "Gerente de Lançamento e Fechamento da Folha de",
    "data": "2025-09-16",
    "edicao": "do_20250916_000008623.pdf",
    "pagina": 1,
@@ -394,7 +413,8 @@
   },
   {
    "nome_completo": "Luseni Carvalho Da Silva",
-   "primeiro_nome": "Luseni",
+   "nome_publicado": "LUSENI CARVALHO DA SILVA",
+   "texto_do_ato": "NOMEAR\nLUSENI CARVALHO DA SILVA, matrícula nº 1034260, CPF nº ***.947.691-**, para\nexercer o cargo em comissão d",
    "sobrenomes": [
     "Carvalho",
     "Silva"
@@ -410,14 +430,15 @@
   },
   {
    "nome_completo": "Rosemar Borges Da Silva Alcântara",
-   "primeiro_nome": "Rosemar",
+   "nome_publicado": "ROSEMAR BORGES DA SILVA ALCÂNTARA",
+   "texto_do_ato": "EXONERAR\nROSEMAR BORGES DA SILVA ALCÂNTARA, matrícula nº 932264, CPF nº\n***.076.721-**, do cargo em comissão de Diretora de Captação e Articulação, símbolo CDS-4 ,\nda Secretaria Municipal de Articulação Institucional e Captação, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 15/09/2025, às 19:00, conforme art. 1º, II",
    "sobrenomes": [
     "Borges",
     "Silva",
     "Alcântara"
    ],
    "ato": "Exonerar",
-   "cargo": "Diretora De Captação E Articulação",
+   "cargo": "Diretora de Captação e Articulação",
    "data": "2025-09-16",
    "edicao": "do_20250916_000008623.pdf",
    "pagina": 1,
@@ -426,15 +447,16 @@
    "situacao_atual": "DESLIGADO"
   },
   {
-   "nome_completo": "Patricia Soares Borges Almeida",
-   "primeiro_nome": "Patricia",
+   "nome_completo": "Patricia Ferreira Neres Vieira",
+   "nome_publicado": "PATRICIA FERREIRA NERES VIEIRA",
+   "texto_do_ato": "Exonerar PATRICIA FERREIRA NERES VIEIRA, matrícula nº 528285, CPF nº\n***.823.361-**, do cargo em comissão de Gerente de Programas Socioassistenciais , símbolo\nCDI-1, da Secretaria Municipal de Políticas para as Mulheres, Assistência Social e Direitos\nHumanos.\nArt. 2º Nomear a servidora mencionada no art. 1º para exercer o cargo em\ncomissão de Gerente de Proteção Social Básica, símbolo CDI-1 , da Diretoria de Proteção Social\nBásica, da ",
    "sobrenomes": [
-    "Soares",
-    "Borges",
-    "Almeida"
+    "Ferreira",
+    "Neres",
+    "Vieira"
    ],
    "ato": "Exonerar",
-   "cargo": "Gerente De Proteção Social Básica",
+   "cargo": "Gerente de Programas Socioassistenciais",
    "data": "2025-09-17",
    "edicao": "do_20250917_000008624.pdf",
    "pagina": 1,
@@ -443,15 +465,16 @@
    "situacao_atual": "DESLIGADO"
   },
   {
-   "nome_completo": "Patricia Ferreira Neres Vieira",
-   "primeiro_nome": "Patricia",
+   "nome_completo": "Patricia Soares Borges Almeida",
+   "nome_publicado": "PATRICIA SOARES BORGES ALMEIDA",
+   "texto_do_ato": "Exonerar PATRICIA SOARES BORGES ALMEIDA , matrícula nº 295884, CPF\nnº ***.615.591-**, do cargo em comissão de Gerente de Proteção Social Básica, símbolo CDI-1,\nda Secretaria Municipal de Políticas para as Mulheres, Assistência Social e Direitos Humanos.\nArt. 2º Nomear a servidora mencionada no art. 1º para exercer o cargo em\ncomissão de Gerente de Programas Socioassistenciais , símbolo CDI-1, da Diretoria de Proteção\nSocial Básica, da ",
    "sobrenomes": [
-    "Ferreira",
-    "Neres",
-    "Vieira"
+    "Soares",
+    "Borges",
+    "Almeida"
    ],
    "ato": "Exonerar",
-   "cargo": "Gerente De Programas Socioassistenciais",
+   "cargo": "Gerente de Proteção Social Básica",
    "data": "2025-09-17",
    "edicao": "do_20250917_000008624.pdf",
    "pagina": 1,
@@ -461,7 +484,8 @@
   },
   {
    "nome_completo": "Rodrigo Santana Santos",
-   "primeiro_nome": "Rodrigo",
+   "nome_publicado": "RODRIGO SANTANA SANTOS",
+   "texto_do_ato": "NOMEAR\nRODRIGO SANTANA SANTOS, CPF nº ***.235.621-**, para exercer o cargo em\ncomissão de Assessor Especial, símbolo AE, com lotação na Secretaria Municipal de Gestão de\nNegócios e Parcerias, a partir da data da publicação, ﬁcando condicionada a e ﬁcácia deste\nprovimento ao cumprimento do disposto no art. 20-A da Lei Orgânica do Município de Goiânia,\nregulamentado pelo Decreto nº 264, de 27 de janeiro de 2016.\nGoiânia, data d",
    "sobrenomes": [
     "Santana",
     "Santos"
@@ -477,7 +501,8 @@
   },
   {
    "nome_completo": "Alex Gomes Gontijo Matrícula",
-   "primeiro_nome": "Alex",
+   "nome_publicado": "ALEX GOMES GONTIJO matrícula",
+   "texto_do_ato": "EXONERAR\nALEX GOMES GONTIJO matrícula nº 527149, CPF nº ***.436.921-**, do cargo em\ncomissão de Assessor Técnico I, símbolo AT-1, com lotação na Secretaria Municipal de Cultura, a\npartir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 18/09/2025, às 09:49, conforme art. 1º, III, \"b\", da Lei\n11.419/2006.\nA autenticidade do",
    "sobrenomes": [
     "Gomes",
     "Gontijo",
@@ -494,7 +519,8 @@
   },
   {
    "nome_completo": "Karlessandro Antônio Soares",
-   "primeiro_nome": "Karlessandro",
+   "nome_publicado": "KARLESSANDRO ANTÔNIO SOARES",
+   "texto_do_ato": "DESIGNAR\nKARLESSANDRO ANTÔNIO SOARES, matrícula nº 697494, CPF nº ***.976.412-**,\npara exercer a funç ão de con ﬁança de Coordenador do Centro de Referência de Assistência\nSocial - CRAS Real Conquista, símbolo FC-ASSISTÊNCIA-1 , da Secretaria Municipal de Políticas\npara as Mulheres, Assistência Social e Direitos Humanos, a partir da data da publicação, ﬁc ando\ncondicionada a e ﬁc ácia deste provimento ao cumprimento do disposto no a",
    "sobrenomes": [
     "Antônio",
     "Soares"
@@ -510,13 +536,14 @@
   },
   {
    "nome_completo": "Renato Martins De Moura",
-   "primeiro_nome": "Renato",
+   "nome_publicado": "RENATO MARTINS DE MOURA",
+   "texto_do_ato": "DESIGNAR\nRENATO MARTINS DE MOURA, matrícula nº 1038605, CPF nº ***.587.701-**,\npara exercer a função de con ﬁanç a de Coordenador do Centro de Referência de Assistência\nSocial - CRAS San to Afonso, símbolo FC-ASSISTÊNCIA-1, da Secretaria Municipal de Políticas para\nas Mulheres, Assistência Social e Direitos Humanos, a partir da data da publicação, ﬁc ando\ncondicionada a e ﬁc ácia deste provimento ao cumprimento do disposto no ar",
    "sobrenomes": [
     "Martins",
     "Moura"
    ],
    "ato": "Designar",
-   "cargo": "Con Fianç A De Coordenador Do Centro De Referência De Assistên",
+   "cargo": "con ﬁanç a de Coordenador do Centro de Referência de Assistên",
    "data": "2025-09-18",
    "edicao": "do_20250918_000008625.pdf",
    "pagina": 1,
@@ -526,7 +553,8 @@
   },
   {
    "nome_completo": "Adriana Silva De Oliveira",
-   "primeiro_nome": "Adriana",
+   "nome_publicado": "ADRIANA SILVA DE OLIVEIRA",
+   "texto_do_ato": "NOMEAR \nADRIANA SILVA DE OLIVEIRA, matrícula nº 1436554, CPF nº *** .257.681**, para\nexercer o cargo em comissão de Assessora Técnica I , símbolo AT-1, com lotação na Secretaria\nMunicipal de Políticas para as Mulheres, Assistência Social e Direitos Humanos , a partir da data\nda publicação, ﬁcando condicionada a eﬁcácia deste provimento ao cumprimento do disposto\nno art. 20-A, da Lei Orgânica do Município de Goiânia, regulamentada",
    "sobrenomes": [
     "Silva",
     "Oliveira"
@@ -542,14 +570,15 @@
   },
   {
    "nome_completo": "Fatima De Jesus Martins Bento",
-   "primeiro_nome": "Fatima",
+   "nome_publicado": "FATIMA DE JESUS MARTINS BENTO",
+   "texto_do_ato": "Nomear FATIMA DE JESUS MARTINS BENTO, matrícula nº 1368125, CPF nº\n***.783.981-**, para exercer o cargo em comissão de Supervisora Administrativa dos Centros\nde Referência de Assistência Social - CRAS Jardim Balneário Meia Ponte, símbolo CDI-4, da\nSecretaria Municipal de Políticas para as Mulheres, Assistência Social e Direitos Humanos -\nSEMASDH.\nParágrafo único. Condicionar a e ﬁcácia deste provimento ao cumprimento do\ndisposto no ",
    "sobrenomes": [
     "Jesus",
     "Martins",
     "Bento"
    ],
    "ato": "Nomear",
-   "cargo": "Supervisora Administrativa Dos Centros",
+   "cargo": "Supervisora Administrativa dos Centros",
    "data": "2025-09-26",
    "edicao": "do_20250926_000008631.pdf",
    "pagina": 1,
@@ -559,14 +588,15 @@
   },
   {
    "nome_completo": "Léia Fernandes Da Silva Araújo",
-   "primeiro_nome": "Léia",
+   "nome_publicado": "LÉIA FERNANDES DA SILVA ARAÚJO",
+   "texto_do_ato": "NOMEAR\nLÉIA FERNANDES DA SILVA ARAÚJO, CPF nº ***.130.411-**, para exercer o cargo\nem comissão de Supervisora Administrativa dos Centros de Referência de Assistência Social -\nCentro de Convivência Esplanada dos Anicuns,\n símbolo CDI-4, da Secretaria Municipal de\nPolíticas para as Mulheres, Assistência Social e Direitos Humanos, a partir da data da publicação,\nﬁcando condicionada a e ﬁcácia deste provimento ao cumprimento do disposto ",
    "sobrenomes": [
     "Fernandes",
     "Silva",
     "Araújo"
    ],
    "ato": "Nomear",
-   "cargo": "Supervisora Administrativa Dos Centros De Referência De Assis",
+   "cargo": "Supervisora Administrativa dos Centros de Referência de Assis",
    "data": "2025-09-26",
    "edicao": "do_20250926_000008631.pdf",
    "pagina": 1,
@@ -576,14 +606,15 @@
   },
   {
    "nome_completo": "Benedita Pereira De Medeiros França",
-   "primeiro_nome": "Benedita",
+   "nome_publicado": "BENEDITA PEREIRA DE MEDEIROS FRANÇA",
+   "texto_do_ato": "EXONERAR\nBENEDITA PEREIRA DE MEDEIROS FRANÇA, matrícula nº 451428, CPF nº\n***.955.821-**, do cargo em comissão de Gerente de Proteção Social de Alta Complexidade,\nsímbolo CDI-1, da Secretaria Municipal de Políticas para as Mulheres, Assistência Social e\nDireitos Humanos, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 0",
    "sobrenomes": [
     "Pereira",
     "Medeiros",
     "França"
    ],
    "ato": "Exonerar",
-   "cargo": "Gerente De Proteção Social De Alta Complexidade",
+   "cargo": "Gerente de Proteção Social de Alta Complexidade",
    "data": "2025-10-01",
    "edicao": "do_20251001_000008634.pdf",
    "pagina": 1,
@@ -593,13 +624,14 @@
   },
   {
    "nome_completo": "Fabrícia Pereira Chagas",
-   "primeiro_nome": "Fabrícia",
+   "nome_publicado": "FABRÍCIA PEREIRA CHAGAS",
+   "texto_do_ato": "Exonerar FABRÍCIA PEREIRA CHAGAS , matrícula nº 2041038 , CPF nº\n***.365.311-**, do cargo em comissão de Diretora de Proteção Social Especial, símbolo CDS-4,\nda Secretaria Municipal de Políticas para as Mulheres, Assistência Social e Direitos Humanos.\nArt. 2º Nomear a servidora mencionada no art. 1º para exercer o cargo em\ncomissão de Superintendente de Políticas para as Mulheres , símbolo CDS-6, da Secretaria\nMunicipal de Polít",
    "sobrenomes": [
     "Pereira",
     "Chagas"
    ],
    "ato": "Exonerar",
-   "cargo": "Diretora De Proteção Social Especial",
+   "cargo": "Diretora de Proteção Social Especial",
    "data": "2025-10-01",
    "edicao": "do_20251001_000008634.pdf",
    "pagina": 1,
@@ -609,13 +641,14 @@
   },
   {
    "nome_completo": "Marcos Maria Do Prado",
-   "primeiro_nome": "Marcos",
+   "nome_publicado": "MARCOS MARIA DO PRADO",
+   "texto_do_ato": "Exonerar MARCOS MARIA DO PRADO, matrícula nº 1443240, CPF nº\n***.604.831-**, do cargo em comissão de Gerente de Proteção Social de Média Complexidade,\nsímbolo CDI-1, da Secretaria Municipal de Políticas para as Mulheres, Assistência Social e\nDireitos Humanos.\nArt. 2º Nomear o servidor mencionado no art. 1º para exercer o cargo em\ncomissão de Diretor de Proteção Social Especial, símbolo CDS-4, da Secretaria Municipal de\nPolític",
    "sobrenomes": [
     "Maria",
     "Prado"
    ],
    "ato": "Exonerar",
-   "cargo": "Gerente De Proteção Social De Média Complexidade",
+   "cargo": "Gerente de Proteção Social de Média Complexidade",
    "data": "2025-10-01",
    "edicao": "do_20251001_000008634.pdf",
    "pagina": 1,
@@ -625,14 +658,15 @@
   },
   {
    "nome_completo": "Paula Carvalho Camarano Câmara",
-   "primeiro_nome": "Paula",
+   "nome_publicado": "PAULA CARVALHO CAMARANO CÂMARA",
+   "texto_do_ato": "Exonerar PAULA CARVALHO CAMARANO CÂMARA , matrícula nº\n2041463, CPF nº ***. 094.851-**, do cargo em comissão de Gerente de Atenção a Populações\nEspecíﬁcas, símbolo CDI-1, da Diretoria de Atenção Primária e Promoção da Saúde, da\nSecretaria Municipal de Saúde.\nArt. 2º Nomear a servidora mencionada no art. 1º para exercer o cargo em\ncomissão de Gerente de Proteção Social de Média Complexidade, símbolo CDI-1, da Diretoria de\nProteção Socia",
    "sobrenomes": [
     "Carvalho",
     "Camarano",
     "Câmara"
    ],
    "ato": "Exonerar",
-   "cargo": "Gerente De Atenção A Populações",
+   "cargo": "Gerente de Atenção a Populações",
    "data": "2025-10-01",
    "edicao": "do_20251001_000008634.pdf",
    "pagina": 1,
@@ -642,13 +676,14 @@
   },
   {
    "nome_completo": "Virgínia Gomes Paulino",
-   "primeiro_nome": "Virgínia",
+   "nome_publicado": "VIRGÍNIA GOMES PAULINO",
+   "texto_do_ato": "NOMEAR \nVIRGÍNIA GOMES PAULINO , matrícula nº 704555 , CPF nº ***. 560.391-**, para\nexercer o cargo em comissão de Gerente de Proteção Social de Alta Complexidade, símbolo CDI-\n1, da Diretoria de Proteção Social Especial, da Secretaria Municipal de Políticas para as\nMulheres, Assistência Social e Direitos Humanos, a partir da data da publicação,\nﬁcando condicionada a eﬁcácia deste provimento ao cumprimento do disposto no art. ",
    "sobrenomes": [
     "Gomes",
     "Paulino"
    ],
    "ato": "Nomear",
-   "cargo": "Gerente De Proteção Social De Alta Complexidade",
+   "cargo": "Gerente de Proteção Social de Alta Complexidade",
    "data": "2025-10-01",
    "edicao": "do_20251001_000008634.pdf",
    "pagina": 1,
@@ -658,14 +693,15 @@
   },
   {
    "nome_completo": "Andreia Cruvinel Dos Santos Gomes",
-   "primeiro_nome": "Andreia",
+   "nome_publicado": "ANDREIA CRUVINEL DOS SANTOS GOMES",
+   "texto_do_ato": "EXONERAR\nANDREIA CRUVINEL DOS SANTOS GOMES , matrícula nº 1132172 , CPF nº\n***.883.611-**, do cargo em comissão de Supervisora Administrativa dos Centros de Referência\nde Assistência Social - CRAS Colorado, símbolo CDI-4, da Secretaria Municipal de Políticas para\nas Mulheres, Assistência Social e Direitos Humanos, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamen",
    "sobrenomes": [
     "Cruvinel",
     "Santos",
     "Gomes"
    ],
    "ato": "Exonerar",
-   "cargo": "Supervisora Administrativa Dos Centros De Referência",
+   "cargo": "Supervisora Administrativa dos Centros de Referência",
    "data": "2025-10-03",
    "edicao": "do_20251003_000008636.pdf",
    "pagina": 1,
@@ -675,13 +711,14 @@
   },
   {
    "nome_completo": "Eva Pires De Carvalho",
-   "primeiro_nome": "Eva",
+   "nome_publicado": "EVA PIRES DE CARVALHO",
+   "texto_do_ato": "EXONERAR\nEVA PIRES DE CARVALHO, matrícula nº 955728 , CPF nº ***.411.401-**, do cargo\nem comissão de Supervisora Administrativa dos Centros de Referência de Assistência Social -\nCRAS Residencial Real Conquista, símbolo CDI-4, da Secretaria Municipal de Políticas para as\nMulheres, Assistência Social e Direitos Humanos, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assina",
    "sobrenomes": [
     "Pires",
     "Carvalho"
    ],
    "ato": "Exonerar",
-   "cargo": "Supervisora Administrativa Dos Centros De Referência De Assis",
+   "cargo": "Supervisora Administrativa dos Centros de Referência de Assis",
    "data": "2025-10-03",
    "edicao": "do_20251003_000008636.pdf",
    "pagina": 1,
@@ -691,14 +728,15 @@
   },
   {
    "nome_completo": "Francineide Rodrigues De Mesquita Santiago",
-   "primeiro_nome": "Francineide",
+   "nome_publicado": "FRANCINEIDE RODRIGUES DE MESQUITA SANTIAGO",
+   "texto_do_ato": "DISPENSAR\nFRANCINEIDE RODRIGUES DE MESQUITA SANTIAGO, matrícula nº 563862, CPF nº\n***.165.822-**, da Função de Con ﬁança V, símbolo FC-5, da Secretaria Municipal de Saúde , a\npartir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 03/10/2025, às 18:13, conforme art. 1º, III, \"b\", da Lei\n11.419/2006.\nA autenticidade do documento pode ser ",
    "sobrenomes": [
     "Rodrigues",
     "Mesquita",
     "Santiago"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança V",
+   "cargo": "Con ﬁança V",
    "data": "2025-10-03",
    "edicao": "do_20251003_000008636.pdf",
    "pagina": 1,
@@ -708,14 +746,15 @@
   },
   {
    "nome_completo": "José Nilton Ribeiro De Sousa",
-   "primeiro_nome": "José",
+   "nome_publicado": "JOSÉ NILTON RIBEIRO DE SOUSA",
+   "texto_do_ato": "EXONERAR\nJOSÉ NILTON RIBEIRO DE SOUSA, matrícula nº 401838, CPF nº ***.083.601-**, do\ncargo em comissão de Supervisor Administrativo dos Centros de Referência de Assistência Social\n- CRAS Jardim Curitiba, símbolo CDI-4, da Secretaria Municipal de Políticas para as Mulheres,\nAssistência Social e Direitos Humanos, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronica",
    "sobrenomes": [
     "Nilton",
     "Ribeiro",
     "Sousa"
    ],
    "ato": "Exonerar",
-   "cargo": "Supervisor Administrativo Dos Centros De Referência De Assist",
+   "cargo": "Supervisor Administrativo dos Centros de Referência de Assist",
    "data": "2025-10-03",
    "edicao": "do_20251003_000008636.pdf",
    "pagina": 1,
@@ -725,7 +764,8 @@
   },
   {
    "nome_completo": "Milaide Clarice Lopes Rodrigues Fonseca",
-   "primeiro_nome": "Milaide",
+   "nome_publicado": "MILAIDE CLARICE LOPES RODRIGUES FONSECA",
+   "texto_do_ato": "DISPENSAR\nMILAIDE CLARICE LOPES RODRIGUES FONSECA, matrícula nº 913634, CPF nº\n***.452.711-**, da função de con ﬁança de Coordenadora Técnica de Unidade Tipo IV, símbolo\nFC-SAÚDE-3, do CAIS Campinas, da Secretaria Municipal de Saúde, a partir da data da\npublicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 03/10/2025, às 18:13, conforme art. 1º, III,",
    "sobrenomes": [
     "Clarice",
     "Lopes",
@@ -733,7 +773,7 @@
     "Fonseca"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança De Coordenadora Técnica De Unidade Tipo Iv",
+   "cargo": "con ﬁança de Coordenadora Técnica de Unidade Tipo IV",
    "data": "2025-10-03",
    "edicao": "do_20251003_000008636.pdf",
    "pagina": 1,
@@ -743,14 +783,15 @@
   },
   {
    "nome_completo": "Paula Cristina Almeida Da Silva",
-   "primeiro_nome": "Paula",
+   "nome_publicado": "PAULA CRISTINA ALMEIDA DA SILVA",
+   "texto_do_ato": "DISPENSAR\nPAULA CRISTINA ALMEIDA DA SILVA, matrícula nº 136557, CPF nº ***.013.841-\n**, da função de con ﬁança de Coordenadora do Centro de Referência de Assistência Social -\nCRAS Vila Canaã, símbolo FC-ASSISTÊNCIA-1, da Secretaria Municipal de Políticas para as\nMulheres, Assistência Social e Direitos Humanos, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente ",
    "sobrenomes": [
     "Cristina",
     "Almeida",
     "Silva"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança De Coordenadora Do Centro De Referência De Assistên",
+   "cargo": "con ﬁança de Coordenadora do Centro de Referência de Assistên",
    "data": "2025-10-03",
    "edicao": "do_20251003_000008636.pdf",
    "pagina": 1,
@@ -760,14 +801,15 @@
   },
   {
    "nome_completo": "Pedro Henrique Eneas Carrijo",
-   "primeiro_nome": "Pedro",
+   "nome_publicado": "PEDRO HENRIQUE ENEAS CARRIJO",
+   "texto_do_ato": "EXONERAR\nPEDRO HENRIQUE ENEAS CARRIJO, matrícula nº 2042034, CPF nº ***.267.241-\n**, do cargo em comissão de Superintendente de Desenvolvimento Econômico, símbolo CDS-6,\nda Secretaria Municipal de Desenvolvimento, Indústria, Comércio, Agricultura e Serviços,\na\n partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 03/10/",
    "sobrenomes": [
     "Henrique",
     "Eneas",
     "Carrijo"
    ],
    "ato": "Exonerar",
-   "cargo": "Superintendente De Desenvolvimento Econômico",
+   "cargo": "Superintendente de Desenvolvimento Econômico",
    "data": "2025-10-03",
    "edicao": "do_20251003_000008636.pdf",
    "pagina": 1,
@@ -777,12 +819,13 @@
   },
   {
    "nome_completo": "Saulo De Oliveira",
-   "primeiro_nome": "Saulo",
+   "nome_publicado": "SAULO DE OLIVEIRA",
+   "texto_do_ato": "EXONERAR\nSAULO DE OLIVEIRA, matrícula nº 2042417, CPF nº ***.081.131-**, do cargo em\ncomissão de Chefe da Advocacia Setorial, símbolo CDS-4, da Secretaria Municipal de\nDesenvolvimento, Indústria, Comércio, Agricultura e Serviços, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 03/10/2025, às 18:13, con",
    "sobrenomes": [
     "Oliveira"
    ],
    "ato": "Exonerar",
-   "cargo": "Chefe Da Advocacia Setorial",
+   "cargo": "Chefe da Advocacia Setorial",
    "data": "2025-10-03",
    "edicao": "do_20251003_000008636.pdf",
    "pagina": 1,
@@ -792,13 +835,14 @@
   },
   {
    "nome_completo": "Valdenor Cabral Dos Santos",
-   "primeiro_nome": "Valdenor",
+   "nome_publicado": "VALDENOR CABRAL DOS SANTOS",
+   "texto_do_ato": "EXONERAR\nVALDENOR CABRAL DOS SANTOS, matrícula nº 2041047, CPF nº ***.520.831-**,\ndo cargo em comissão de Gerente de Fomento de Apoio ao Cooperativismo, símbolo CDI-1, da\nSecretaria Municipal de De",
    "sobrenomes": [
     "Cabral",
     "Santos"
    ],
    "ato": "Exonerar",
-   "cargo": "Gerente De Fomento De Apoio Ao Cooperativismo",
+   "cargo": "Gerente de Fomento de Apoio ao Cooperativismo",
    "data": "2025-10-03",
    "edicao": "do_20251003_000008636.pdf",
    "pagina": 1,
@@ -808,13 +852,14 @@
   },
   {
    "nome_completo": "Avena De Sousa Borges",
-   "primeiro_nome": "Avena",
+   "nome_publicado": "AVENA DE SOUSA BORGES",
+   "texto_do_ato": "DESIGNAR\nAVENA DE SOUSA BORGES , matrícula nº 1706615, CPF nº ***.379.221 -**, para\nexercer a Função de Con ﬁança I, símbolo FC-1, da Secretaria Municipal de Políticas para as\nMulheres, Assistência Social e Direitos Humanos, com a atribuição de prestar assessoramento à\nDiretoria de Proteção Social Básica e acompanhamento da gestão de acessos do Cadastro Único,\na partir da data da publicação, ﬁcando condicionada a e ﬁcácia dest",
    "sobrenomes": [
     "Sousa",
     "Borges"
    ],
    "ato": "Designar",
-   "cargo": "Con Fiança I",
+   "cargo": "Con ﬁança I",
    "data": "2025-10-10",
    "edicao": "do_20251010_000008641.pdf",
    "pagina": 1,
@@ -824,13 +869,14 @@
   },
   {
    "nome_completo": "Colemar Ferreira Correa",
-   "primeiro_nome": "Colemar",
+   "nome_publicado": "COLEMAR FERREIRA CORREA",
+   "texto_do_ato": "DISPENSAR\nCOLEMAR FERREIRA CORREA, matrícula nº 302708, CPF nº ***.038.221-**, da\nFunção de Con ﬁança I, símbolo FC-1, da Secretaria Municipal de Políticas para as Mulheres,\nAssistência Social e Direitos Humanos, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 10/10/2025, às 09:37, conforme art. 1º, III, \"b\",",
    "sobrenomes": [
     "Ferreira",
     "Correa"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança I",
+   "cargo": "Con ﬁança I",
    "data": "2025-10-10",
    "edicao": "do_20251010_000008641.pdf",
    "pagina": 1,
@@ -840,13 +886,14 @@
   },
   {
    "nome_completo": "Danillo Augusto Pereira",
-   "primeiro_nome": "Danillo",
+   "nome_publicado": "DANILLO AUGUSTO PEREIRA",
+   "texto_do_ato": "DESIGNAR\nDANILLO AUGUSTO PEREIRA, matrícula nº 962600 , CPF nº ***.058.971 -**, para\nexercer a Função de Con ﬁança I, símbolo FC-1, da Secretaria Municipal de Políticas para as\nMulheres, Assistência Social e Direitos Humanos, com a atribuição de prestar assessoramento à\nGerência de Proteção Social Básica e Unidades dos Centros de Referência de Assistência Social ,\na partir da data da publicação, ﬁcando condicionada a e ﬁcácia de",
    "sobrenomes": [
     "Augusto",
     "Pereira"
    ],
    "ato": "Designar",
-   "cargo": "Con Fiança I",
+   "cargo": "Con ﬁança I",
    "data": "2025-10-10",
    "edicao": "do_20251010_000008641.pdf",
    "pagina": 1,
@@ -856,13 +903,14 @@
   },
   {
    "nome_completo": "Girlene Lima De Sousa",
-   "primeiro_nome": "Girlene",
+   "nome_publicado": "GIRLENE LIMA DE SOUSA",
+   "texto_do_ato": "DESIGNAR\nGIRLENE LIMA DE SOUSA , matrícula nº 1536907 , CPF nº ***.623.642 -**, para\nexercer a Função de Con ﬁança I, símbolo FC-1, da Secretaria Municipal de Políticas para as\nMulheres, Assistência Social e Direitos Humanos, com a atribuição de Intérprete de Libras , a\npartir da data da publicação, ﬁcando condicionada a eﬁcácia deste Decreto ao cumprimento do\ndisposto no art. 20-A da Lei Orgânica do Município de Goiânia, regu",
    "sobrenomes": [
     "Lima",
     "Sousa"
    ],
    "ato": "Designar",
-   "cargo": "Con Fiança I",
+   "cargo": "Con ﬁança I",
    "data": "2025-10-10",
    "edicao": "do_20251010_000008641.pdf",
    "pagina": 1,
@@ -872,7 +920,8 @@
   },
   {
    "nome_completo": "Jeovany César Garcia Da Silva",
-   "primeiro_nome": "Jeovany",
+   "nome_publicado": "JEOVANY CÉSAR GARCIA DA SILVA",
+   "texto_do_ato": "DISPENSAR\nJEOVANY CÉSAR GARCIA DA SILVA, matrícula nº 183474, CPF",
    "sobrenomes": [
     "César",
     "Garcia",
@@ -889,13 +938,14 @@
   },
   {
    "nome_completo": "Joice Barbosa De Almeida",
-   "primeiro_nome": "Joice",
+   "nome_publicado": "JOICE BARBOSA DE ALMEIDA",
+   "texto_do_ato": "NOMEAR \nJOICE BARBOSA DE ALMEIDA, matrícula nº 1268880, CPF nº ***.404.461-**, para\nexercer o cargo em comissão de Supervisora Administrativa dos Centros de Referência de\nAssistência Social - CRAS Redenção,\n símbolo CDI-4, da Secretaria Municipal de Políticas para as\nMulheres, Assistência Social e Direitos Humanos, a partir da data da publicação,\nﬁcando condicionada a eﬁcácia deste provimento ao cumprimento do disposto no art. 2",
    "sobrenomes": [
     "Barbosa",
     "Almeida"
    ],
    "ato": "Nomear",
-   "cargo": "Supervisora Administrativa Dos Centros De Referência De",
+   "cargo": "Supervisora Administrativa dos Centros de Referência de",
    "data": "2025-10-10",
    "edicao": "do_20251010_000008641.pdf",
    "pagina": 1,
@@ -905,14 +955,15 @@
   },
   {
    "nome_completo": "Giselly Nunes Lucena Borges",
-   "primeiro_nome": "Giselly",
+   "nome_publicado": "GISELLY NUNES LUCENA BORGES",
+   "texto_do_ato": "DESIGNAR\nGISELLY NUNES LUCENA BORGES, matrícula nº 906980, CPF nº ***.768.761-**,\npara exercer a função de con ﬁança de Coordenadora Administrativa do Distrito Sanitário Leste,\nsímbolo FC-SAÚDE-3, da Secretaria Municipal de Saúde, a partir da data da publicação, ﬁcando\ncondicionada a e ﬁcácia deste provimento ao cumprimento do disposto no art. 20-A, da Lei\nOrgânica do Município de Goiânia, regulamentada pelo Decreto nº 264, de 27 de",
    "sobrenomes": [
     "Nunes",
     "Lucena",
     "Borges"
    ],
    "ato": "Designar",
-   "cargo": "Con Fiança De Coordenadora Administrativa Do Distrito Sanitári",
+   "cargo": "con ﬁança de Coordenadora Administrativa do Distrito Sanitári",
    "data": "2025-11-03",
    "edicao": "do_20251103_000008655_edi.pdf",
    "pagina": 1,
@@ -922,13 +973,14 @@
   },
   {
    "nome_completo": "Clebielly Onézia Santos",
-   "primeiro_nome": "Clebielly",
+   "nome_publicado": "CLEBIELLY ONÉZIA SANTOS",
+   "texto_do_ato": "Exonerar CLEBIELLY ONÉZIA SANTOS , matrícula nº 953482 , CPF nº\n***.623.751-**, do cargo em comissão de Supervisora Administrativa dos Centros de Referência\nde Assistência Social - CRAS Jardins do Cerrado, símbolo CDI-4, da Secretaria Municipal de\nPolíticas para as Mulheres, Assistência Social e Direitos Humanos.\nArt. 2º Designar a servidora mencionada no art. 1º para exercer a função de\nconﬁança de Coordenadora do Centro de Ref",
    "sobrenomes": [
     "Onézia",
     "Santos"
    ],
    "ato": "Exonerar",
-   "cargo": "Supervisora Administrativa Dos Centros De Referência",
+   "cargo": "Supervisora Administrativa dos Centros de Referência",
    "data": "2025-12-01",
    "edicao": "do_20251201_000008673.pdf",
    "pagina": 1,
@@ -938,13 +990,14 @@
   },
   {
    "nome_completo": "Geslaine Garcia Monteiro",
-   "primeiro_nome": "Geslaine",
+   "nome_publicado": "GESLAINE GARCIA MONTEIRO",
+   "texto_do_ato": "Dispensar GESLAINE GARCIA MONTEIRO, matrícula nº 660248, CPF nº\n***.731.081-**, da função de con ﬁança de Coordenadora do Centro de Referência de\nAssistência Social - CRAS Jardins do Cerrado, símbolo FC-ASSISTÊNCIA-1, da Secretaria Municipal\nde \nPolíticas para as Mulheres, Assistência Social e Direitos Humanos.\nArt. 2º Nomear a servidora mencionada no art. 1º para exercer o cargo em\ncomissão de Supervisora Administrativa dos Centr",
    "sobrenomes": [
     "Garcia",
     "Monteiro"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança De Coordenadora Do Centro De Referência De",
+   "cargo": "con ﬁança de Coordenadora do Centro de Referência de",
    "data": "2025-12-01",
    "edicao": "do_20251201_000008673.pdf",
    "pagina": 1,
@@ -954,7 +1007,8 @@
   },
   {
    "nome_completo": "Para\nPrestação De Serviços",
-   "primeiro_nome": "Para",
+   "nome_publicado": "para\nprestação de serviços",
+   "texto_do_ato": "contratar, para\nprestação de serviços, servidor/empregado do FMAS ou parente até 2º grau (salvo hipóteses legais); III) pagar despesa com\nfato gerador anterior à vigência.\n9.6. É vedado à Administração ingerência na seleção/contratação de pessoal da OSC.\nCLÁUSULA DÉCIMA – DO MONITORAMENTO E AVALIAÇÃO\n10.1. A execução será acompanhada por monitoramento e avaliação com caráter preventivo e saneador.\n10.2. A Administração: designará ges",
    "sobrenomes": [
     "Prestação",
     "Serviços"
@@ -970,13 +1024,14 @@
   },
   {
    "nome_completo": "Samantha Passos Barbosa",
-   "primeiro_nome": "Samantha",
+   "nome_publicado": "SAMANTHA PASSOS BARBOSA",
+   "texto_do_ato": "NOMEAR\nSAMANTHA PASSOS BARBOSA , matrícula nº 1418602, CPF nº ***.415.391-**,\npara exercer o cargo em comissão de Gestora do Portfólio de Projetos, símbolo CDS-6, da\nSecretaria Particular, do Gabinete do Prefeito, a partir da data da publicação , ﬁcando\ncondicionada a e ﬁcácia deste provimento ao cumprimento do disposto no art. 20-A da Lei\nOrgânica do Município de Goiânia, regulamentada pelo Decreto nº 264, de 27 de janeiro de",
    "sobrenomes": [
     "Passos",
     "Barbosa"
    ],
    "ato": "Nomear",
-   "cargo": "Gestora Do Portfólio De Projetos",
+   "cargo": "Gestora do Portfólio de Projetos",
    "data": "2025-12-01",
    "edicao": "do_20251201_000008673.pdf",
    "pagina": 1,
@@ -986,13 +1041,14 @@
   },
   {
    "nome_completo": "Sônia Márcia De Sena",
-   "primeiro_nome": "Sônia",
+   "nome_publicado": "SÔNIA MÁRCIA DE SENA",
+   "texto_do_ato": "NOMEAR\nSÔNIA MÁRCIA DE SENA, matrícula nº 339202, CPF nº ***.454.261 -**, para\nexercer o cargo em comissão de Supervisora Administrativa dos Centros de Referência de\nAssistência Social - CRAS Jardins do Cerrado, símbolo CDI-4, da Secretaria Municipal de Políticas\npara as Mulheres, Assistência Social e Direitos Humanos, a partir da data da publicação, ﬁcando\ncondicionada a e ﬁcácia deste provimento ao cumprimento do disposto",
    "sobrenomes": [
     "Márcia",
     "Sena"
    ],
    "ato": "Nomear",
-   "cargo": "Supervisora Administrativa Dos Centros De Referência De",
+   "cargo": "Supervisora Administrativa dos Centros de Referência de",
    "data": "2025-12-01",
    "edicao": "do_20251201_000008673.pdf",
    "pagina": 1,
@@ -1002,13 +1058,14 @@
   },
   {
    "nome_completo": "Avena De Sousa Borges",
-   "primeiro_nome": "Avena",
+   "nome_publicado": "AVENA DE SOUSA BORGES",
+   "texto_do_ato": "Dispensar AVENA DE SOUSA BORGES, matrícula nº 1 706615, CPF nº\n***.379.221-**, da Função de Con ﬁança I, símbolo FC-1, da Secretaria Municipal de Políticas\npara as Mulheres, Assistência Social e Direitos Humanos.\nArt. 2º Designar a servidora mencionada no art. 1º para exercer a Função de\nConﬁança IV, símbolo FC-4, da Secretaria Municipal de Políticas para as Mulheres, Assistência\nSocial e Direitos Humanos, com a atribuição de p",
    "sobrenomes": [
     "Sousa",
     "Borges"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança I",
+   "cargo": "Con ﬁança I",
    "data": "2026-01-20",
    "edicao": "do_20260120_000008704.pdf",
    "pagina": 1,
@@ -1018,13 +1075,14 @@
   },
   {
    "nome_completo": "Gilvania Rodrigues Pains",
-   "primeiro_nome": "Gilvania",
+   "nome_publicado": "GILVANIA RODRIGUES PAINS",
+   "texto_do_ato": "EXONERAR\nGILVANIA RODRIGUES PAINS E LIMA OLIVEIRA , matrícula nº 2042601, CPF nº\n***.107.811-**, do cargo em comissão de Gerente de Benefícios Sociais, símbolo CDI-1, da\nSecretaria Municipal de Políticas para as Mulheres, Assistência Social e Direitos Humanos, a\npartir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 1",
    "sobrenomes": [
     "Rodrigues",
     "Pains"
    ],
    "ato": "Exonerar",
-   "cargo": "Gerente De Benefícios Sociais",
+   "cargo": "Gerente de Benefícios Sociais",
    "data": "2026-01-20",
    "edicao": "do_20260120_000008704.pdf",
    "pagina": 1,
@@ -1034,13 +1092,14 @@
   },
   {
    "nome_completo": "Henrique Cardoso Santos",
-   "primeiro_nome": "Henrique",
+   "nome_publicado": "HENRIQUE CARDOSO SANTOS",
+   "texto_do_ato": "Dispensar HENRIQUE CARDOSO SANTOS , matrícula nº 1526030, CPF nº\n***.887.191-**, da Função de Con ﬁança IV, símbolo FC-4, da Secretaria Municipal de Políticas\npara as Mulheres, Assistência Social e Direitos Humanos.\nArt. 2º Designar o servidor mencionado no art. 1º para exercer a Função de\nConﬁança V, símbolo FC-5, da Secretaria Municipal de Políticas para as Mulheres, Assistência\nSocial e Direitos Humanos , com a atribuição de p",
    "sobrenomes": [
     "Cardoso",
     "Santos"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança Iv",
+   "cargo": "Con ﬁança IV",
    "data": "2026-01-20",
    "edicao": "do_20260120_000008704.pdf",
    "pagina": 1,
@@ -1050,7 +1109,8 @@
   },
   {
    "nome_completo": "Karla Angelica De Almeida Lins Silva",
-   "primeiro_nome": "Karla",
+   "nome_publicado": "KARLA ANGELICA DE ALMEIDA LINS SILVA",
+   "texto_do_ato": "DESIGNAR\nKARLA ANGELICA DE ALMEIDA LINS SILVA , matrícula nº 955140 , CPF nº\n***.594.072-**, para exercer a Função de Conﬁança I, símbolo FC-1, da Secretaria Municipal de\nPolíticas para as Mulheres, Assistência Social e Direitos Humanos , com a atribuição de prestar\nassessoramento à Gerência de Proteção Social Básica , a partir da data da publicação , ﬁcando\ncondicionada a e ﬁcácia deste provimento ao cumprimento do disposto no art. 20-A da ",
    "sobrenomes": [
     "Angelica",
     "Almeida",
@@ -1068,13 +1128,14 @@
   },
   {
    "nome_completo": "Larissa Escher Chagas",
-   "primeiro_nome": "Larissa",
+   "nome_publicado": "LARISSA ESCHER CHAGAS",
+   "texto_do_ato": "DESIGNAR\nLARISSA ESCHER CHAGAS, matrícula nº 1526359, CPF nº ***.309.021-**, para\nexercer a função de con ﬁança de Coordenadora do Centro de Referência Especializado de\nAssistência Social - CREAS Centro Sul, símbolo FC-ASSISTÊNCIA-1, da Secretaria Municipal de\nPolíticas para as Mulheres, Assistência Social e Direitos Humanos, a partir da data da publicação,\nﬁcando condicionada a eﬁcácia deste provimento ao cumprimento do dispo",
    "sobrenomes": [
     "Escher",
     "Chagas"
    ],
    "ato": "Designar",
-   "cargo": "Con Fiança De Coordenadora Do Centro De Referência Especializa",
+   "cargo": "con ﬁança de Coordenadora do Centro de Referência Especializa",
    "data": "2026-01-20",
    "edicao": "do_20260120_000008704.pdf",
    "pagina": 1,
@@ -1084,13 +1145,14 @@
   },
   {
    "nome_completo": "Ronny De Souza Esteves",
-   "primeiro_nome": "Ronny",
+   "nome_publicado": "RONNY DE SOUZA ESTEVES",
+   "texto_do_ato": "NOMEAR \nRONNY DE SOUZA ESTEVES, matrícula nº 1113216, CPF nº ***. 413.001-**, para\nexercer o cargo em comissão de Gerente de Benefícios Sociais , símbolo CDI-1, da Diretoria de\nProteção Social Básica, da Secretaria Municipal de Políticas para as Mulheres, Assistência Social\ne Direitos Humanos, a partir da data da publicação, ﬁcando condicionada a eﬁcácia deste\nprovimento ao cumprimento do disposto no art. 20-A, da Lei Orgânica",
    "sobrenomes": [
     "Souza",
     "Esteves"
    ],
    "ato": "Nomear",
-   "cargo": "Gerente De Benefícios Sociais",
+   "cargo": "Gerente de Benefícios Sociais",
    "data": "2026-01-20",
    "edicao": "do_20260120_000008704.pdf",
    "pagina": 1,
@@ -1100,7 +1162,8 @@
   },
   {
    "nome_completo": "Marcia Ribeiro De Alvarenga Marinho",
-   "primeiro_nome": "Marcia",
+   "nome_publicado": "MARCIA RIBEIRO DE ALVARENGA MARINHO",
+   "texto_do_ato": "NOMEAR \nMARCIA RIBEIRO DE ALVARENGA MARINHO, matrícula nº 723444 , CPF nº\n***.849.831-**, para exercer o cargo em comissão de Assessora Especial , símbolo AE, com\nlotação na Secretaria Municipal de Esporte e Lazer, a partir da data da\npublicação, ﬁcando condicionada a eﬁcácia deste provimento ao cumprimento do disposto no\nart. 20-A, da Lei Orgânica do Município de Goiânia, regulamentado pelo Decreto nº 2.787, de\n.\nGoiânia, data da publicaç",
    "sobrenomes": [
     "Ribeiro",
     "Alvarenga",
@@ -1117,7 +1180,8 @@
   },
   {
    "nome_completo": "Como Fiscal Do Contrato",
-   "primeiro_nome": "Como",
+   "nome_publicado": "como Fiscal do Contrato",
+   "texto_do_ato": "Designar como Fiscal do Contrato o servidor FABIO ROCHA DOS SANTOS , matrícula nº\n1042017, e Gestora do Contrato a servidora DANIELE SILVA DE CASTRO , matrícula nº 1317210, para,\nrespectivamente, ﬁscalizar e acompanhar a execução dos contratos empenhos nº 1, 2, 3, 4, 5, 6, 7 e 8, de\n14/01/2026, ﬁrmados entre o GOIANIAPREV (Contratante) e as empresas abaixo especi ﬁcadas, tendo como o\nfornecimento de equipamentos periféricos de i",
    "sobrenomes": [
     "Fiscal",
     "Contrato"
@@ -1133,14 +1197,15 @@
   },
   {
    "nome_completo": "Elisa Nunes Da Silva Marques",
-   "primeiro_nome": "Elisa",
+   "nome_publicado": "ELISA NUNES DA SILVA MARQUES",
+   "texto_do_ato": "DISPENSAR\nELISA NUNES DA SILVA MARQUES, matrícula nº 199605, CPF nº ***.490.511-**,\nda Função de Con ﬁança IV, símbolo FC-4, da Secretaria Municipal de Administração, a partir da\ndata da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 06/03/2026, às 10:25, conforme art. 1º, III, \"b\", da Lei\n11.419/2006.\nA autenticidade do documento p",
    "sobrenomes": [
     "Nunes",
     "Silva",
     "Marques"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança Iv",
+   "cargo": "Con ﬁança IV",
    "data": "2026-03-06",
    "edicao": "do_20260306_000008735.pdf",
    "pagina": 1,
@@ -1150,14 +1215,15 @@
   },
   {
    "nome_completo": "Patricia Ferreira Neres Vieira",
-   "primeiro_nome": "Patricia",
+   "nome_publicado": "PATRICIA FERREIRA NERES VIEIRA",
+   "texto_do_ato": "EXONERAR\nPATRICIA FERREIRA NERES VIEIRA, matrícula nº 528285, CPF nº ***.823.361-**,\ndo cargo em comissão de Gerente de Proteção Social Básica, símbolo CDI-1 , da Diretoria de\nProteção Social Básica, da Secretaria Municipal de Políticas para as Mulheres, Assistência Social\ne Direitos Humanos, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel",
    "sobrenomes": [
     "Ferreira",
     "Neres",
     "Vieira"
    ],
    "ato": "Exonerar",
-   "cargo": "Gerente De Proteção Social Básica",
+   "cargo": "Gerente de Proteção Social Básica",
    "data": "2026-03-06",
    "edicao": "do_20260306_000008735.pdf",
    "pagina": 1,
@@ -1167,13 +1233,14 @@
   },
   {
    "nome_completo": "Valeria Pacheco Ferreira",
-   "primeiro_nome": "Valeria",
+   "nome_publicado": "VALERIA PACHECO FERREIRA",
+   "texto_do_ato": "Dispensar VALERIA PACHECO FERREIRA, matrícula nº 647861, CPF nº\n***.656.167-**, da Função de Con ﬁança II, símbolo FC-2, da Secretaria Municipal de\nAdministração.\nArt. 2º Designar a servidora mencionada no art. 1º para exercer a Funç",
    "sobrenomes": [
     "Pacheco",
     "Ferreira"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança Ii",
+   "cargo": "Con ﬁança II",
    "data": "2026-03-06",
    "edicao": "do_20260306_000008735.pdf",
    "pagina": 1,
@@ -1183,14 +1250,15 @@
   },
   {
    "nome_completo": "Vanesa Sousa Cavalcante Ferreira",
-   "primeiro_nome": "Vanesa",
+   "nome_publicado": "VANESA SOUSA CAVALCANTE FERREIRA",
+   "texto_do_ato": "DESIGNAR\nVANESA SOUSA CAVALCANTE FERREIRA, matrícula nº 642029, CPF nº\n***.906.191-**, para exercer a Função de Con ﬁança I, símbolo FC-1, da Agência Municipal do\nMeio Ambiente - AMMA, com a atribuição de prestar assessoramento na Che ﬁa da Advocacia\nSetorial, a partir da data da publicação, ﬁcando condicionada a e ﬁcácia deste provimento ao\ncumprimento do disposto no art. 20-A, da Lei Orgânica do Município de Goiânia,\nregulamentado pelo",
    "sobrenomes": [
     "Sousa",
     "Cavalcante",
     "Ferreira"
    ],
    "ato": "Designar",
-   "cargo": "Con Fiança I",
+   "cargo": "Con ﬁança I",
    "data": "2026-03-06",
    "edicao": "do_20260306_000008735.pdf",
    "pagina": 1,
@@ -1200,14 +1268,15 @@
   },
   {
    "nome_completo": "Leia Fernandes Da Silva Araujo",
-   "primeiro_nome": "Leia",
+   "nome_publicado": "LEIA FERNANDES DA SILVA ARAUJO",
+   "texto_do_ato": "EXONERAR\nLEIA FERNANDES DA SILVA ARAUJO , matrícula nº 2071584, CPF nº ***. 130.411-\n**, do cargo em comissão de Supervisora Administrativa dos Centros de Referência de\nAssistência Social - CRAS Centro de Convivência Esplanada dos Anicuns, símbolo CDI-4, da\nSecretaria Municipal de Políticas para as Mulheres, Assistência Social e Direitos Humanos , a\npartir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goi",
    "sobrenomes": [
     "Fernandes",
     "Silva",
     "Araujo"
    ],
    "ato": "Exonerar",
-   "cargo": "Supervisora Administrativa Dos Centros De Referência De",
+   "cargo": "Supervisora Administrativa dos Centros de Referência de",
    "data": "2026-03-23",
    "edicao": "do_20260323_000008745.pdf",
    "pagina": 1,
@@ -1217,14 +1286,15 @@
   },
   {
    "nome_completo": "Luciana Graciella Santos De Oliveira",
-   "primeiro_nome": "Luciana",
+   "nome_publicado": "LUCIANA GRACIELLA SANTOS DE OLIVEIRA",
+   "texto_do_ato": "DISPENSAR\nLUCIANA GRACIELLA SANTOS DE OLIVEIRA , matrícula nº 1316800, CPF nº\n***.348.641-**, da função de con ﬁança de Coordenadora Geral de Unidade Tipo I e II, símbolo\nFC-SAÚDE-1, da Unidade de Saúde da Família Vila Mutirão, da Secretaria Municipal de Saúde , a\npartir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 23/03/2026, ",
    "sobrenomes": [
     "Graciella",
     "Santos",
     "Oliveira"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança De Coordenadora Geral De Unidade Tipo I E Ii",
+   "cargo": "con ﬁança de Coordenadora Geral de Unidade Tipo I e II",
    "data": "2026-03-23",
    "edicao": "do_20260323_000008745.pdf",
    "pagina": 1,
@@ -1234,14 +1304,15 @@
   },
   {
    "nome_completo": "Matheus Lucas Iarenko França",
-   "primeiro_nome": "Matheus",
+   "nome_publicado": "MATHEUS LUCAS IARENKO FRANÇA",
+   "texto_do_ato": "NOMEAR \nMATHEUS LUCAS IARENKO FRANÇA, CPF nº ***.906.261-**, para exercer o cargo\nem comissão de Supervisor Administrativo dos Centros de Referência de Assistência Social -\nCRAS Centro de Convivência Esplanada dos Anicuns, símbolo CDI-4, da Secretaria Municipal de\nPolíticas para as Mulheres, Assistência Social e Direitos Humanos,\n a partir da data da\npublicação, ﬁcando condicionada a eﬁcácia deste provimento ao cumprimento do dispos",
    "sobrenomes": [
     "Lucas",
     "Iarenko",
     "França"
    ],
    "ato": "Nomear",
-   "cargo": "Supervisor Administrativo Dos Centros De Referência De Assist",
+   "cargo": "Supervisor Administrativo dos Centros de Referência de Assist",
    "data": "2026-03-23",
    "edicao": "do_20260323_000008745.pdf",
    "pagina": 1,
@@ -1251,13 +1322,14 @@
   },
   {
    "nome_completo": "Osmar Andrade Junior",
-   "primeiro_nome": "Osmar",
+   "nome_publicado": "OSMAR ANDRADE JUNIOR",
+   "texto_do_ato": "NOMEAR\nOSMAR ANDRADE JUNIOR, CPF nº ***. 373.981-**, para exercer o cargo em\ncomissão de Gerente de Assistência Técnica Rural e Fomento à Agricultura Familiar, símbolo CDI-\n1, da Diretoria da Indústria e Agronegócio, da Secretaria Municipal de Desenvolvimento,\nIndústria, Comércio, Agricultura e Serviços\n, a partir da data da publicação, ﬁcando condicionada\na e ﬁcácia deste provimento ao cumprimento do disposto no art. 20-A,",
    "sobrenomes": [
     "Andrade",
     "Junior"
    ],
    "ato": "Nomear",
-   "cargo": "Gerente De Assistência Técnica Rural E Fomento À Agricultura",
+   "cargo": "Gerente de Assistência Técnica Rural e Fomento à Agricultura",
    "data": "2026-03-23",
    "edicao": "do_20260323_000008745.pdf",
    "pagina": 1,
@@ -1267,7 +1339,8 @@
   },
   {
    "nome_completo": "Em Conformidade Com",
-   "primeiro_nome": "Em",
+   "nome_publicado": "em conformidade com",
+   "texto_do_ato": "Designar, em conformidade com o art. 2º, § 1º, da IN nº 02/2018-CGM, o\nservidor FRANCISCO RIBAMAR VITALINO, matrícula nº 774880-01, CPF: *** .099.111-**, lotada na\nGerência de Apoio Administrativo e de Pessoal, da Diretoria Administrativa da SEMASDH, para atuar\ncomo GESTOR do Processo SEI nº 26.10.000002343-2, referente a aquisição de insumos básicos de\nconstrução civil, tais como arruela lisa, disco de corte, óleo lubriﬁc an",
    "sobrenomes": [
     "Conformidade",
     "Com"
@@ -1283,7 +1356,8 @@
   },
   {
    "nome_completo": "Em Conformidade Com",
-   "primeiro_nome": "Em",
+   "nome_publicado": "em conformidade com",
+   "texto_do_ato": "Designar, em conformidade com o art. 2º, § 1º, da IN nº 02/2018-CGM, o servidor\nFRANCISCO RIBAMAR VITALINO, matrícula nº 774880-01, CPF: *** .099.111-**, lotado na Gerência de Apoio\nAdministrativo e de Pessoal da Secretaria Municipal de Políticas para as Mulheres, Assistência Social e Direitos Humanos\n- SEMASDH, para atuar como GESTORA do Processo SEI nº 26.10.000002391-2, referente a aquisição de insumos\nbásicos de construçã",
    "sobrenomes": [
     "Conformidade",
     "Com"
@@ -1299,7 +1373,8 @@
   },
   {
    "nome_completo": "Os Seguintes Membros Para Compor",
-   "primeiro_nome": "Os",
+   "nome_publicado": "os seguintes membros para compor",
+   "texto_do_ato": "Designar os seguintes membros para compor o Conselho Municipal de\nAssistência Social de Goiânia - CMASGyn:\nI - representantes Governamentais:\na)\nSecretaria Municipal de Políticas para as Mulheres, Assistência Social e Direitos\nHumanos:\n1. titular: Vir\ngínia Gomes Paulino, CPF nº ***.560.391-**;\n2. suplen\nte: Dalmiron Oliveira de Jesus, CPF nº ***.018.428-**;\n3. titular: Daiane R\nodrigues Damasceno, CPF nº ***.156.491-**;\n4. suplen\nte: Re",
    "sobrenomes": [
     "Seguintes",
     "Membros",
@@ -1317,7 +1392,8 @@
   },
   {
    "nome_completo": "Amanda Loos Agra",
-   "primeiro_nome": "Amanda",
+   "nome_publicado": "AMANDA LOOS AGRA",
+   "texto_do_ato": "NOMEAR \nAMANDA LOOS AGRA, CPF nº ***.851.168-**, para exercer o cargo em comissão\nde Secretária Executiva, símbolo CDS-8, da Secretaria Municipal de Saúde , a partir da data da\npublicação, ﬁcando condicionada a eﬁcácia deste provimento ao cumprimento do disposto no\nart. 20-A, da Lei Orgânica do Município de Goiânia, regulamentado pelo Decreto nº 2.787, de\n.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDo",
    "sobrenomes": [
     "Loos",
     "Agra"
@@ -1333,13 +1409,14 @@
   },
   {
    "nome_completo": "Juliany Galdino Moura",
-   "primeiro_nome": "Juliany",
+   "nome_publicado": "JULIANY GALDINO MOURA",
+   "texto_do_ato": "NOMEAR \nJULIANY GALDINO MOURA, CPF nº ***.076.561 -**, para exercer o cargo em\ncomissão de Gerente de Proteção Social de Média Complexidade, símbolo CDI-1, da Diretoria de\nProteção Social Especial, da Secretaria Municipal de Políticas para as Mulheres, Assistência\nSocial e Direitos Humanos\n, a partir da data da publicação, ﬁcando condicionada a eﬁcácia deste\nprovimento ao cumprimento do disposto no art. 20-A, da Lei Orgânica ",
    "sobrenomes": [
     "Galdino",
     "Moura"
    ],
    "ato": "Nomear",
-   "cargo": "Gerente De Proteção Social De Média Complexidade",
+   "cargo": "Gerente de Proteção Social de Média Complexidade",
    "data": "2026-04-01",
    "edicao": "do_20260401_000008752.pdf",
    "pagina": 1,
@@ -1349,14 +1426,15 @@
   },
   {
    "nome_completo": "Paula Carvalho Camarano Camara",
-   "primeiro_nome": "Paula",
+   "nome_publicado": "PAULA CARVALHO CAMARANO CAMARA",
+   "texto_do_ato": "Exonerar PAULA CARVALHO CAMARANO CAMARA , matrícula nº\n2041463, CPF nº ***. 094.851-**, do cargo em comissão de Gerente de Proteção Social de\nMédia Complexidade, símbolo CDI-1, da Secretaria Municipal de Políticas para as Mulheres,\nAssistência Social e Direitos Humanos\n.\nArt. 2º Nomear a servidora mencionada no art. 1º para exercer o cargo em\ncomissão de Gerente de Planejamento e Captação de Recursos , símbolo CDI-1, da Diretoria da\nRe",
    "sobrenomes": [
     "Carvalho",
     "Camarano",
     "Camara"
    ],
    "ato": "Exonerar",
-   "cargo": "Gerente De Proteção Social De",
+   "cargo": "Gerente de Proteção Social de",
    "data": "2026-04-01",
    "edicao": "do_20260401_000008752.pdf",
    "pagina": 1,
@@ -1366,7 +1444,8 @@
   },
   {
    "nome_completo": "Em Conformidade Com",
-   "primeiro_nome": "Em",
+   "nome_publicado": "em conformidade com",
+   "texto_do_ato": "Designar, em conformidade com o art. 2º, § 1º, da IN nº 02/2018-CGM, o servidor\nFRANCISCO RIBAMAR VITALINO, matrícula nº 774880-01, CPF: *** .099.111-**, lotado na Gerência de Apoio\nAdministrativo e de Pessoal da Secretaria Municipal de Políticas para as Mulheres, Assistência Social e Direitos\nHumanos - SEMASDH, para atuar como GESTORA do Processo SEI nº 26.10.000002531-1, referente a\naquisição de insumos básicos de construçã",
    "sobrenomes": [
     "Conformidade",
     "Com"
@@ -1382,7 +1461,8 @@
   },
   {
    "nome_completo": "Em Conformidade Com",
-   "primeiro_nome": "Em",
+   "nome_publicado": "em conformidade com",
+   "texto_do_ato": "Designar, em conformidade com o art. 2º, § 1º, da IN nº 02/2018-CGM, o\nservidor FRANCISCO RIBAMAR VITALINO, matrícula nº 774880-01, CPF: *** .099.111-**, lotada na\nGerência de Apoio Administrativo e de Pessoal, da Diretoria Administrativa da SEMASDH, para atuar\ncomo \nGESTOR do Processo SEI nº 26.10.000002595-8, referente a aquisição de insumos básicos de\nconstrução civil, tais como arruela lisa, disco de corte, óleo lubri ﬁca",
    "sobrenomes": [
     "Conformidade",
     "Com"
@@ -1398,7 +1478,8 @@
   },
   {
    "nome_completo": "Em Conformidade Com",
-   "primeiro_nome": "Em",
+   "nome_publicado": "em conformidade com",
+   "texto_do_ato": "Designar, em conformidade com o art. 2º, § 1º, da IN nº 02/2018-CGM, o servidor\nFRANCISCO RIBAMAR VITALINO, matrícula nº 774880-01, CPF: *** .099.111-**, lotada na Gerência de\nApoio Administrativo e de Pessoal, da Diretoria Administrativa da SEMASDH, para atuar como GESTOR do\nProcesso SEI nº 26.10.000002600-8, referente a aquisição de insumos básicos de construção civil, tais\ncomo \npadrão monofásico, terminal de pressão, toma",
    "sobrenomes": [
     "Conformidade",
     "Com"
@@ -1414,7 +1495,8 @@
   },
   {
    "nome_completo": "Em Conformidade Com",
-   "primeiro_nome": "Em",
+   "nome_publicado": "em conformidade com",
+   "texto_do_ato": "Designar, em conformidade com o art. 2º, § 1º, da IN nº 02/2018-CGM, o\nservidor FRANCISCO RIBAMAR VITALINO, matrícula nº 774880-01, CPF: *** .099.111-**, lotado na\nGerência de Apoio Administrativo e de Pessoal, da Diretoria Administrativa da SEMASDH, para atuar\ncomo GESTOR do Processo SEI nº 26.10.000002602-4, referente a aquisição de insumos básicos de\nconstrução civil, tais como padrão monofásico, terminal de pressão, tomad",
    "sobrenomes": [
     "Conformidade",
     "Com"
@@ -1430,7 +1512,8 @@
   },
   {
    "nome_completo": "Em Conformidade Com",
-   "primeiro_nome": "Em",
+   "nome_publicado": "em conformidade com",
+   "texto_do_ato": "Designar, em conformidade com o art. 2º, § 1º, da IN nº 02/2018-CGM, o\nservidor FRANCISCO RIBAMAR VITALINO, matrícula nº 774880-01, CPF: *** .099.111-**, lotado na\nGerência de Apoio Administrativo e de Pessoal, da Diretoria Administrativa da SEMASDH, para atuar\ncomo \nGESTOR do Processo SEI nº 26.10.000002593-1, referente a aquisição de insumos básicos de\nconstrução civil, tais como padrão monofásico, terminal de pressão, toma",
    "sobrenomes": [
     "Conformidade",
     "Com"
@@ -1446,7 +1529,8 @@
   },
   {
    "nome_completo": "Em Conformidade Com",
-   "primeiro_nome": "Em",
+   "nome_publicado": "em conformidade com",
+   "texto_do_ato": "Designar, em conformidade com o art. 2º, § 1º, da IN nº 02/2018-CGM, o\nservidor FRANCISCO RIBAMAR VITALINO, matrícula nº 774880-01, CPF: *** .099.111-**, lotado na\nGerência de Apoio Administrativo e de Pessoal da Secretaria Municipal de Políticas para as Mulheres,\nAssistência Social e Direitos Humanos - SEMASDH, para atuar como GESTOR do Processo SEI nº\n26.10.000002337-8, referente a aquisição de insumos básicos de construção",
    "sobrenomes": [
     "Conformidade",
     "Com"
@@ -1462,7 +1546,8 @@
   },
   {
    "nome_completo": "Em Conformidade Com",
-   "primeiro_nome": "Em",
+   "nome_publicado": "em conformidade com",
+   "texto_do_ato": "Designar, em conformidade com o art. 2º, § 1º, da IN nº 02/2018-CGM, o\nservidor FRANCISCO RIBAMAR VITALINO, matrícula nº 774880-01, CPF: *** .099.111-**, lotado na\nGerência de Apoio Administrativo e de Pessoal da Secretaria Municipal de Políticas para as Mulheres,\nAssistência Social e Direitos Humanos - SEMASDH, para atuar como GESTOR do Processo SEI nº\n26.10.000002589-3, referente a aquisição de insumos básicos de construção",
    "sobrenomes": [
     "Conformidade",
     "Com"
@@ -1478,7 +1563,8 @@
   },
   {
    "nome_completo": "Ou Adquirir Com Recursos Da\nParceria",
-   "primeiro_nome": "Ou",
+   "nome_publicado": "ou adquirir com recursos da\nparceria",
+   "texto_do_ato": "contratar ou adquirir com recursos da\nparceria",
    "sobrenomes": [
     "Adquirir",
     "Com",
@@ -1496,7 +1582,8 @@
   },
   {
    "nome_completo": "Para Prestação De Serviços",
-   "primeiro_nome": "Para",
+   "nome_publicado": "para prestação de serviços",
+   "texto_do_ato": "contratar, para prestação de serviços, servidor/empregado do FMAS ou parente até 2º grau (salvo hipóteses\nlegais);\nIII) pagar despesa com fato gerador anterior à vigência.\n8.6. É vedado à Administração ingerência na seleção/contratação de pessoal da OSC.\nCLÁUSULA NONA – DO MONITORAMENTO E AVALIAÇÃO\n9.1. A execução da presente parceria será acompanhada por monitoramento e avaliação permanentes, com\ncaráter preventivo, orientador e san",
    "sobrenomes": [
     "Prestação",
     "Serviços"
@@ -1512,7 +1599,8 @@
   },
   {
    "nome_completo": "Como Fiscal",
-   "primeiro_nome": "Como",
+   "nome_publicado": "como Fiscal",
+   "texto_do_ato": "Designar como Fiscal e Gestora Administrativa de Contrato a servidora ALEXANDRA ALVES DE\nCARVALHO MAIA, matrícula nº 942910 , para ﬁscalizar e acompanhar a execução d",
    "sobrenomes": [
     "Fiscal"
    ],
@@ -1527,7 +1615,8 @@
   },
   {
    "nome_completo": "Como Gestores",
-   "primeiro_nome": "Como",
+   "nome_publicado": "como gestores",
+   "texto_do_ato": "Designar, como gestores (as) de parcerias, ﬁrmadas entre o Município de Goiânia, com\ninterveniência da Secretaria Municipal de Políticas para as Mulheres, Assistência Social e Direitos Humanos -\nSEMASDH, eventualmente, do Fundo Municipal de Assistência Social – FMAS, do Fundo Municipal dos Direitos\nda Criança e do Adolescente e do Fundo Municipal do Idoso e as Organizações das Sociedades Civis o banco de\nespecialistas a",
    "sobrenomes": [
     "Gestores"
    ],
@@ -1542,7 +1631,8 @@
   },
   {
    "nome_completo": "Maria Nilce Batista De Moraes Carvalho",
-   "primeiro_nome": "Maria",
+   "nome_publicado": "MARIA NILCE BATISTA DE MORAES CARVALHO",
+   "texto_do_ato": "DESIGNAR\nMARIA NILCE BATISTA DE MORAES CARVALHO , matrícula nº 172944, CPF nº\n***.776.271-**, para exercer a Função de Con ﬁança IV, símbolo FC-4 , da Secretaria Municipal\nde Comunicação, com a atribuição de prestar assessoramento à Gerência de\nPlanejamento, Finanças e Contabilidade, a partir da data da publicação , ﬁcando condicionada a\neﬁcácia deste provimento ao cumprimento do disposto no art. 20-A da Lei Orgânica do\nMunicípio de Goiânia, r",
    "sobrenomes": [
     "Nilce",
     "Batista",
@@ -1550,7 +1640,7 @@
     "Carvalho"
    ],
    "ato": "Designar",
-   "cargo": "Con Fiança Iv",
+   "cargo": "Con ﬁança IV",
    "data": "2026-05-26",
    "edicao": "do_20260526_000008786.pdf",
    "pagina": 1,
@@ -1560,14 +1650,15 @@
   },
   {
    "nome_completo": "João Paulo Cardoso Gomides",
-   "primeiro_nome": "João",
+   "nome_publicado": "JOÃO PAULO CARDOSO GOMIDES",
+   "texto_do_ato": "NOMEAR \nJOÃO PAULO CARDOSO GOMIDES, CPF nº ***. 078.511-**, para exercer o cargo\nem comissão de Assessor Especial Técnico III, símbolo AET-3, com lotação na Secretaria\nMunicipal de Governo , a parƟr da data da publicação, ﬁcando condicionada a eﬁcácia deste\nprovimento ao cumprimento do disposto no art. 20-A, da Lei Orgânica do Município de Goiânia,\nregulamentado pelo Decreto nº 2.787, de 2025.\nGoiânia, data da publicação.\nSANDRO M",
    "sobrenomes": [
     "Paulo",
     "Cardoso",
     "Gomides"
    ],
    "ato": "Nomear",
-   "cargo": "Assessor Especial Técnico Iii",
+   "cargo": "Assessor Especial Técnico III",
    "data": "2026-05-27",
    "edicao": "do_20260527_000008787.pdf",
    "pagina": 1,
@@ -1577,7 +1668,8 @@
   },
   {
    "nome_completo": "Ludmilla Pereira De Amorim Silva",
-   "primeiro_nome": "Ludmilla",
+   "nome_publicado": "LUDMILLA PEREIRA DE AMORIM SILVA",
+   "texto_do_ato": "DESIGNAR\nLUDMILLA PEREIRA DE AMORIM SILVA , matrícula nº 1339036, CPF nº\n***.582.906-**, para exercer a Função de Conﬁança V, símbolo FC-5, da Secretaria Municipal de\nEducação, com a atribuição de prestar assessoramento ao Gabinete da Secretária , a parƟr da\ndata da publicação , ﬁcando condicionada a e ﬁcácia deste provimento ao cumprimento do\ndisposto no art. 20-A da Lei Orgânica do Município de Goiânia, regulamentado pelo Decreto nº\n2.",
    "sobrenomes": [
     "Pereira",
     "Amorim",
@@ -1594,14 +1686,15 @@
   },
   {
    "nome_completo": "Paula Cristina Almeida Da Silva",
-   "primeiro_nome": "Paula",
+   "nome_publicado": "PAULA CRISTINA ALMEIDA DA SILVA",
+   "texto_do_ato": "DESIGNAR\nPAULA CRISTINA ALMEIDA DA SILVA , matrícula nº 136557, CPF nº ***. 013.841-\n**, para exercer a função de conﬁança de Coordenadora do Centro de Referência de Assistência\nSocial - CRAS Santo Afonso, símbolo FC-ASSISTÊNCIA-1, da Secretaria Municipal de PolíƟcas para\nas Mulheres, Assistência Social e Direitos Humanos, a parƟr da data da publicação , ﬁcando\ncondicionada a e ﬁcácia deste provimento ao cumprimento do disposto no art. ",
    "sobrenomes": [
     "Cristina",
     "Almeida",
     "Silva"
    ],
    "ato": "Designar",
-   "cargo": "Conﬁança De Coordenadora Do Centro De Referência De Assistênc",
+   "cargo": "conﬁança de Coordenadora do Centro de Referência de Assistênc",
    "data": "2026-05-27",
    "edicao": "do_20260527_000008787.pdf",
    "pagina": 1,
@@ -1611,13 +1704,14 @@
   },
   {
    "nome_completo": "Renato Martins De Moura",
-   "primeiro_nome": "Renato",
+   "nome_publicado": "RENATO MARTINS DE MOURA",
+   "texto_do_ato": "DISPENSAR \nRENATO MARTINS DE MOURA, matrícula nº 1038605, CPF nº ***.587.701-**, da\nfunção de conﬁança de Coordenador do Centro de Referência de Assistência Social - CRAS Santo\nAfonso, símbolo FC-ASSISTÊNCIA-1, da Secretaria Municipal de PolíƟcas para as Mulheres,\nAssistência Social e Direitos Humanos, a parƟr da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente po",
    "sobrenomes": [
     "Martins",
     "Moura"
    ],
    "ato": "Dispensar",
-   "cargo": "Conﬁança De Coordenador Do Centro De Referência De Assistênci",
+   "cargo": "conﬁança de Coordenador do Centro de Referência de Assistênci",
    "data": "2026-05-27",
    "edicao": "do_20260527_000008787.pdf",
    "pagina": 1,
@@ -1627,14 +1721,15 @@
   },
   {
    "nome_completo": "Cinttia Moreira De Medeiros Maciel",
-   "primeiro_nome": "Cinttia",
+   "nome_publicado": "Cinttia Moreira de Medeiros Maciel",
+   "texto_do_ato": "Dispensar Cinttia Moreira de Medeiros Maciel, da Associação Semente\nda Vida - Projeto Semear, da função de representante titular das entidades prestadoras de\nserviços registradas no CMASGyn.\nArt. 4º Este Decreto entra em vigor na data de sua publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 17/06/2026, às 12:39, conforme art. 1º, III, \"b\", d",
    "sobrenomes": [
     "Moreira",
     "Medeiros",
     "Maciel"
    ],
    "ato": "Dispensar",
-   "cargo": "Representante Titular Das Entidades Prestadoras De",
+   "cargo": "representante titular das entidades prestadoras de",
    "data": "2026-06-17",
    "edicao": "do_20260617_000008800.pdf",
    "pagina": 1,
@@ -1644,7 +1739,8 @@
   },
   {
    "nome_completo": "Débora Cristina Israel De Souza Cardoso Da",
-   "primeiro_nome": "Débora",
+   "nome_publicado": "Débora Cristina Israel de Souza Cardoso da",
+   "texto_do_ato": "Dispensar Débora Cristina Israel de Souza Cardoso da função de\nrepresentante titular da Secretaria Municipal da Fazenda no CMASGyn.\nArt. 4º Este Decreto entra em vigor na data de sua publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 21/06/2026, às 23:57, conforme art. 1º, III, \"b\", da Lei\n11.419/2006.\nA autenticidade do documento pode ser conferida ",
    "sobrenomes": [
     "Cristina",
     "Israel",
@@ -1652,7 +1748,7 @@
     "Cardoso"
    ],
    "ato": "Dispensar",
-   "cargo": null,
+   "cargo": "representante titular da Secretaria Municipal da Fazenda no C",
    "data": "2026-06-22",
    "edicao": "do_20260622_000008803.pdf",
    "pagina": 1,
@@ -1662,13 +1758,14 @@
   },
   {
    "nome_completo": "Marcelo Nascimento Lataliza",
-   "primeiro_nome": "Marcelo",
+   "nome_publicado": "MARCELO NASCIMENTO LATALIZA",
+   "texto_do_ato": "NOMEAR \nMARCELO NASCIMENTO LATALIZA, matrícula nº 1157418, CPF nº ***.064.401-**,\npara exercer o cargo em comissão de Coordenador Geral de Unidade Tipo IV, símbolo CDI-1 , da\nUPA Noroeste, da Secretaria Municipal de Saúde , a partir da data da publicação, ﬁcando\ncondicionada a e ﬁcácia deste provimento ao cumprimento do disposto no art. 20-A, da Lei\nOrgânica do Município de Goiânia, regulamentado pelo Decreto nº 2.787, de 2025.\nGoi",
    "sobrenomes": [
     "Nascimento",
     "Lataliza"
    ],
    "ato": "Nomear",
-   "cargo": "Coordenador Geral De Unidade Tipo Iv",
+   "cargo": "Coordenador Geral de Unidade Tipo IV",
    "data": "2026-06-22",
    "edicao": "do_20260622_000008803.pdf",
    "pagina": 1,
@@ -1678,7 +1775,8 @@
   },
   {
    "nome_completo": "Em Conformidade Com",
-   "primeiro_nome": "Em",
+   "nome_publicado": "em conformidade com",
+   "texto_do_ato": "Designar, em conformidade com o art. 2º, § 1º, da Instrução Normativa nº 02/2018-CGM, o\nservidor MARCOS MARIA DO PRADO, matrícula nº 1443240-03, CPF nº ***.604.831-**, lotado na Diretoria de Proteção\nSocial Especial da SEMASDH, para atuar como GESTOR do Processo SEI nº 26.10.000003496-5, referente à aquisição de\nbeliches metálicos solteiro destinados às unidades de acolhimento institucional vinculadas à Diretoria de Proteção\n",
    "sobrenomes": [
     "Conformidade",
     "Com"
@@ -1694,7 +1792,8 @@
   },
   {
    "nome_completo": "Para Atuar Como Fiscal Do Processo Sei",
-   "primeiro_nome": "Para",
+   "nome_publicado": "para atuar como FISCAL do Processo SEI",
+   "texto_do_ato": "Designar, para atuar como FISCAL do Processo SEI nº 26.10.000003496-5, a servidora RENATA\nCARDOSO AZEVEDO, matrícula nº 1208926-01, CPF nº ***.268.141-**, lotada na Diretoria de Proteção Social Especial\nda SEMASDH.\nA referida servidora deverá observar o disposto no art. 7º da Instrução Normativa nº 02/2018-CGM.\nArt. 3º Esta Portaria entra em vigor na data de sua publicação e terá vigência até o encerramento do\ncontrato, de seus eventuais termos",
    "sobrenomes": [
     "Atuar",
     "Como",
@@ -1713,13 +1812,14 @@
   },
   {
    "nome_completo": "Andreia Dias Costa",
-   "primeiro_nome": "Andreia",
+   "nome_publicado": "ANDREIA DIAS COSTA",
+   "texto_do_ato": "DESIGNAR\nANDREIA DIAS COSTA, matrícula nº 690023, CPF nº ***.856.791-**, para exercer\na função de con ﬁança de Coordenadora do Centro de Referência de Assistência Social - CRAS\nRecanto das Minas Gerais, símbolo FC-ASSISTÊNCIA-1, da Secretaria Municipal de Políticas para\nas Mulheres, Assistência Social e Direitos Humanos, a partir da data da publicação, ﬁcando\ncondicionada a e ﬁcácia deste provimento ao cumprimento do dispos",
    "sobrenomes": [
     "Dias",
     "Costa"
    ],
    "ato": "Designar",
-   "cargo": "Con Fiança De Coordenadora Do Centro De Referência De Assistên",
+   "cargo": "con ﬁança de Coordenadora do Centro de Referência de Assistên",
    "data": "2026-07-24",
    "edicao": "do_20260724_000008827.pdf",
    "pagina": 1,
@@ -1729,7 +1829,8 @@
   },
   {
    "nome_completo": "Carlos Eduardo Bernardes Lima",
-   "primeiro_nome": "Carlos",
+   "nome_publicado": "CARLOS EDUARDO BERNARDES LIMA",
+   "texto_do_ato": "DESIGNAR\nCARLOS EDUARDO BERNARDES LIMA , matrícula nº 746630 , CPF nº ***.516.981 -\n**, para exercer a Função de Conﬁança I, símbolo FC-1, da Secretaria Municipal de Políticas para\nas Mulheres, Assistência Social e Direitos Humanos , com a atribuição de prestar\nassessoramento à Gerência de Benefícios Sociais , a partir da data da publicação , ﬁcando\ncondicionada a e ﬁcácia deste provimento ao cumprimento do disposto no art. 20-A da Le",
    "sobrenomes": [
     "Eduardo",
     "Bernardes",
@@ -1746,7 +1847,8 @@
   },
   {
    "nome_completo": "Como Representantes Convidados Do Comitê Gestor Municipal",
-   "primeiro_nome": "Como",
+   "nome_publicado": "como representantes convidados do Comitê Gestor Municipal",
+   "texto_do_ato": "Nomear como representantes convidados do Comitê Gestor Municipal\npela Primeira Infância os membros dos seguintes poderes, órgãos ou entidades:\nI - da Câmara Municipal de Goiânia:\na) titular: F\nernando da Silva Souza, CPF nº ***.983.971-**; e\nb) suplen\nte: Fernanda Aparecida de Morais, CPF nº ***.820.921-**.\nII - do Conselho Municipal de Assistência Social de Goiânia - CMASGyn:\na) titular: Wilian Har\ndtke Kaster, CPF nº ***.225.890-**; e\nb) suplen\nte: Luciana F",
    "sobrenomes": [
     "Representantes",
     "Convidados",
@@ -1765,13 +1867,14 @@
   },
   {
    "nome_completo": "Wellington Heberling De Oliveira",
-   "primeiro_nome": "Wellington",
+   "nome_publicado": "WELLINGTON HEBERLING DE OLIVEIRA",
+   "texto_do_ato": "DISPENSAR\nWELLINGTON HEBERLING DE OLIVEIRA, matrícula nº 555738, CPF nº\n***.980.391-**, da função de conﬁança de Coordenador do Centro de Referência de Assistência\nSocial - CRAS Recanto das Minas Gerais, símbolo FC-ASSISTÊNCIA-1, da Secretaria Municipal de\nPolíticas para as Mulheres, Assistência Social e Direitos Humanos, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletr",
    "sobrenomes": [
     "Heberling",
     "Oliveira"
    ],
    "ato": "Dispensar",
-   "cargo": "Conﬁança De Coordenador Do Centro De Referência De Assistênci",
+   "cargo": "conﬁança de Coordenador do Centro de Referência de Assistênci",
    "data": "2026-07-24",
    "edicao": "do_20260724_000008827.pdf",
    "pagina": 1,
@@ -1781,7 +1884,8 @@
   },
   {
    "nome_completo": "Aparecida Tertuliana Cintra Andrade",
-   "primeiro_nome": "Aparecida",
+   "nome_publicado": "APARECIDA TERTULIANA CINTRA ANDRADE",
+   "texto_do_ato": "DESIGNAR\nAPARECIDA TERTULIANA CINTRA ANDRADE , matrícula nº 1849153 , CPF nº\n***.851.911-**, para exercer a Função de Conﬁança I, símbolo FC-1, da Secretaria Municipal de\nPolíticas para as Mulheres, Assistência Social e Direitos Humanos , com a atribuição de prestar\nassessoramento junto à Diretoria de Proteção Social Básica , a partir da data da publicação ,\nﬁcando condicionada a e ﬁcácia deste provimento ao cumprimento do disposto no art. ",
    "sobrenomes": [
     "Tertuliana",
     "Cintra",
@@ -1798,13 +1902,14 @@
   },
   {
    "nome_completo": "Aristoteles Soares Moreira",
-   "primeiro_nome": "Aristoteles",
+   "nome_publicado": "ARISTOTELES SOARES MOREIRA",
+   "texto_do_ato": "Dispensar ARISTOTELES SOARES MOREIRA, matrícula nº 1215787, CPF nº\n***.705.001-**, da Função de Con ﬁança I, símbolo FC-1, da Secretaria Municipal de Políticas\npara as Mulheres, Assistência Social e Direitos Humanos.\nArt. 2º Designar o servidor mencionado no art. 1º para exercer a função de\nconﬁança de Coordenador do Centro POP , símbolo FC-ASSISTÊNCIA-1, da Secretaria Municipal\nde Políticas para as Mulheres, Assistência Social e Di",
    "sobrenomes": [
     "Soares",
     "Moreira"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança I",
+   "cargo": "Con ﬁança I",
    "data": "2026-07-28",
    "edicao": "do_20260728_000008829.pdf",
    "pagina": 1,
@@ -1814,13 +1919,14 @@
   },
   {
    "nome_completo": "Larissa Escher Chagas",
-   "primeiro_nome": "Larissa",
+   "nome_publicado": "LARISSA ESCHER CHAGAS",
+   "texto_do_ato": "DISPENSAR\nLARISSA ESCHER CHAGAS, matrícula nº 1526359, CPF nº ***.309.021-**, da\nfunção de con ﬁança de Coordenadora do Centro de Referência Especializado de Assistência\nSocial - CREAS Centro Sul, símbolo FC-ASSISTÊNCIA-1, da Secretaria Municipal de Políticas para\nas Mulheres, Assistência Social e Direitos Humanos, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado e",
    "sobrenomes": [
     "Escher",
     "Chagas"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança De Coordenadora Do Centro De Referência Especializa",
+   "cargo": "con ﬁança de Coordenadora do Centro de Referência Especializa",
    "data": "2026-07-28",
    "edicao": "do_20260728_000008829.pdf",
    "pagina": 1,
@@ -1830,14 +1936,15 @@
   },
   {
    "nome_completo": "Maria Rosa Caetano Da Silva",
-   "primeiro_nome": "Maria",
+   "nome_publicado": "MARIA ROSA CAETANO DA SILVA",
+   "texto_do_ato": "DISPENSAR\nMARIA ROSA CAETANO DA SILVA, matrícula nº 1207334, CPF nº ***.021.881-**,\nda função de con ﬁança de Coordenadora do Centro de Referência Especializado de Assistência\nSocial - CREAS Leste, símbolo FC-ASSISTÊNCIA-1, da Secretaria Municipal de Políticas para as\nMulheres, Assistência Social e Direitos Humanos, a partir da data da publicação.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletro",
    "sobrenomes": [
     "Rosa",
     "Caetano",
     "Silva"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança De Coordenadora Do Centro De Referência Especializa",
+   "cargo": "con ﬁança de Coordenadora do Centro de Referência Especializa",
    "data": "2026-07-28",
    "edicao": "do_20260728_000008829.pdf",
    "pagina": 1,
@@ -1847,13 +1954,14 @@
   },
   {
    "nome_completo": "Paula Corrêa Azevedo",
-   "primeiro_nome": "Paula",
+   "nome_publicado": "PAULA CORRÊA AZEVEDO",
+   "texto_do_ato": "DESIGNAR\nPAULA CORRÊA AZEVEDO , matrícula nº 1540190, CPF nº ***.885.501-**, para\nexercer a função de con ﬁança de Coordenador do Centro de Referência Especializado de\nAssistência Social - CREAS Centro Sul, símbolo FC-ASSISTÊNCIA-1, da Secretaria Municipal de\nPolíticas para as Mulheres, Assistência Social e Direitos Humanos, a partir da data da publicação,\nﬁcando condicionada a e ﬁcácia deste provimento ao cumprimento do disp",
    "sobrenomes": [
     "Corrêa",
     "Azevedo"
    ],
    "ato": "Designar",
-   "cargo": "Con Fiança De Coordenador Do Centro De Referência Especializad",
+   "cargo": "con ﬁança de Coordenador do Centro de Referência Especializad",
    "data": "2026-07-28",
    "edicao": "do_20260728_000008829.pdf",
    "pagina": 1,
@@ -1863,7 +1971,8 @@
   },
   {
    "nome_completo": "Pollyana Barbosa Gomes",
-   "primeiro_nome": "Pollyana",
+   "nome_publicado": "POLLYANA BARBOSA GOMES",
+   "texto_do_ato": "DISPENSAR\nPOLLYANA BARBOSA GOMES, matrícula nº 1528270, CPF nº ***.055.121-**, da\nFunção Comissionada de Unidades Descentralizadas, símbolo FC-ASSISTÊNCIA-2, da Secretaria\nMunicipal de Políticas para as Mulheres, Assistência Social e Direitos Humanos, a partir da data\nda publicação\n.\nGoiânia, data da publicação.\nSANDRO MABEL\nPrefeito de Goiânia\nDocumento assinado eletronicamente por Sandro Mabel, Prefeito de\nGoiânia, em 27/07/20",
    "sobrenomes": [
     "Barbosa",
     "Gomes"
@@ -1879,13 +1988,14 @@
   },
   {
    "nome_completo": "Renata Cardoso Azevedo",
-   "primeiro_nome": "Renata",
+   "nome_publicado": "RENATA CARDOSO AZEVEDO",
+   "texto_do_ato": "Dispensar RENATA CARDOSO AZEVEDO , matrícula nº 1208926, CPF nº\n***.268.141-**, da Função de Con ﬁança III, símbolo FC-3, da Secretaria Municipal de Políticas\npara as Mulheres, Assistência Social e Direitos Humanos.\nArt. 2º Designar a servidora mencionada no art. 1º para exercer a Função de\nConﬁanç a IV, símbolo FC-4, da Secretaria Municipal de Políticas para as Mulheres, Assistência\nSocial e Direitos Humanos\n, com a atribuição ",
    "sobrenomes": [
     "Cardoso",
     "Azevedo"
    ],
    "ato": "Dispensar",
-   "cargo": "Con Fiança Iii",
+   "cargo": "Con ﬁança III",
    "data": "2026-07-28",
    "edicao": "do_20260728_000008829.pdf",
    "pagina": 1,
@@ -1895,13 +2005,14 @@
   },
   {
    "nome_completo": "Rudimar Alves Pereira",
-   "primeiro_nome": "Rudimar",
+   "nome_publicado": "RUDIMAR ALVES PEREIRA",
+   "texto_do_ato": "DESIGNAR\nRUDIMAR ALVES PEREIRA , matrícula nº 1207237, CPF nº ***.949.791-**, para\nexercer a função de con ﬁança de Coordenador do Centro de Referência Especializado de\nAssistência Social - CREAS Leste, símbolo FC-ASSISTÊNCIA-1, da Secretaria Municipal de Políticas\npara as Mulheres, Assistência Social e Direitos Humanos, a partir da data da publicação, ﬁcando\ncondicionada a e ﬁcácia deste provimento ao cumprimento do disposto ",
    "sobrenomes": [
     "Alves",
     "Pereira"
    ],
    "ato": "Designar",
-   "cargo": "Con Fiança De Coordenador Do Centro De Referência Especializad",
+   "cargo": "con ﬁança de Coordenador do Centro de Referência Especializad",
    "data": "2026-07-28",
    "edicao": "do_20260728_000008829.pdf",
    "pagina": 1,
@@ -1911,7 +2022,8 @@
   },
   {
    "nome_completo": "Valma Karine Feitosa Braga",
-   "primeiro_nome": "Valma",
+   "nome_publicado": "VALMA KARINE FEITOSA BRAGA",
+   "texto_do_ato": "DESIGNAR\nVALMA KARINE FEITOSA BRAGA, matrícula nº 1530399, CPF nº **",
    "sobrenomes": [
     "Karine",
     "Feitosa",

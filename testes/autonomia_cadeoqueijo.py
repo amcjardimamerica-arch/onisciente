@@ -56,10 +56,11 @@ def filtragem():
     lex = filtro.Lexico()
     a = ("PORTARIA. Designa servidor. RESOLUÇÃO CMASGyn nº 045/2026 aprova plano de "
          "aplicação do IGD-PBF de R$ 480.000,00. CPF 123.456.789-00 do beneficiário "
-         "João da Silva. Entidade 12.345.678/0001-99. Conselho Municipal de Saúde delibera.")
+         "João da Silva, RG 1234567, NIS 123.45678.90-1, (62) 99999-1234, joao@x.com. Entidade 12.345.678/0001-99. Conselho Municipal de Saúde delibera.")
     ts = filtro.processar('t.pdf', a, lex)
     # O CPF fica inteiro (decisão do usuário de 03/12/2026, P-02, revoga a supressão de CPF).
-    assert ts and '123.456.789-00' in ts[0].texto and 'CPF-SUPRIMIDO' not in ts[0].texto
+    assert ts and '123.456.789-00' in ts[0].texto and 'SUPRIMIDO' not in ts[0].texto
+    assert all(x in ts[0].texto for x in ('João da Silva', 'RG 1234567', '123.45678.90-1', '(62) 99999-1234', 'joao@x.com'))
     assert '12.345.678/0001-99' in ts[0].texto
     return f"{len(ts)} trecho, CPF e CNPJ preservados"
 t("filtro sem supressão de CPF", filtragem)

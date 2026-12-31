@@ -103,11 +103,11 @@ def documentos_da_uniao(b: bytes, estado_inteiro: bool = False) -> tuple[list[di
             continue
         if not _de_goias(l, c, estado_inteiro):
             continue
-        if chato(l[c["Tipo Favorecido"]]).startswith("PESSOA FISICA"):
-            continue
+        fisica = chato(l[c["Tipo Favorecido"]]).startswith("PESSOA FISICA")
         acao, plano = l[c["Ação"]].strip(), l[c["Plano Orçamentário"]].strip()
         out.append({"emenda": l[c["Código da Emenda"]], "empenho": l[c["Código Documento"]][-12:], "documento": l[c["Código Documento"]],
-                    "data": _dia(l[c["Data Documento"]]), "valor": numero(l[c["Valor Empenhado"]]), "cnpj": _digitos(l[c["Código favorecido"]]),
+                    "data": _dia(l[c["Data Documento"]]), "valor": numero(l[c["Valor Empenhado"]]), "cnpj": "" if fisica else _digitos(l[c["Código favorecido"]]),
+                    **({"pessoa_fisica": True, "documento_do_favorecido": l[c["Código favorecido"]].strip()} if fisica else {}),
                     "nome": l[c["Favorecido"]].strip(), "municipio": l[c["Município Favorecido"]].strip(), "orgao": l[c["Órgão Superior"]].strip(), "acao": acao,
                     "plano": "" if chato(plano) == chato(acao) or "DESPESAS DIVERSAS" in chato(plano) else plano})
     if n < 1000:
@@ -130,14 +130,14 @@ def ler_uniao(antes: dict, ler=abrir) -> dict:
     agora = datetime.now(FUSO)
     d = {"fonte": "Portal da Transparência da União: emendas por documentos de despesa e apoiamento", "pagina": UNIAO + "emendas-parlamentares-documentos",
          "lida_em": agora.date().isoformat(), "provas": dict(antes.get("provas") or {}), "autores": dict(antes.get("autores") or {})}
-    empenhos, apoio = (defaultdict(list) for _ in range(2))
-    for nome, x in (("empenhos", empenhos), ("apoio", apoio)):
+    empenhos, apoio, fisicas = (defaultdict(list) for _ in range(3))
+    for nome, x in (("empenhos", empenhos), ("apoio", apoio), ("empenhos_pessoa_fisica", fisicas)):
         for l in antes.get(nome) or []:
             x[str(l["ano"])].append(l)
     for ano in range(PRIMEIRO_ANO, agora.year + 1):
         a = str(ano)
         # O ano fechado só para de voltar quando foi lido depois de fevereiro do seguinte: até lá a União ainda o corrige.
-        if ano < agora.year and (d["provas"].get(a) or {}).get("lida_em", "") >= f"{ano + 1}-03-01":
+        if ano < agora.year and (d["provas"].get(a) or {}).get("lida_em", "") >= f"{ano + 1}-03-01" and "pessoas_fisicas" in d["provas"][a]:
             continue
         try:
             b = ler(DOCUMENTOS.format(ano=ano))
@@ -147,12 +147,15 @@ def ler_uniao(antes: dict, ler=abrir) -> dict:
                 continue
             raise
         docs, autores = documentos_da_uniao(b, ano >= ESTADO_INTEIRO)
-        empenhos[a] = [{"ano": ano} | x for x in docs]
+        empenhos[a] = [{"ano": ano} | x for x in docs if not x.get("pessoa_fisica")]
+        # A pessoa física vai numa lista própria: a análise das emendas é de entidade, empresa e órgão (P-05: nada fica de fora).
+        fisicas[a] = [{"ano": ano} | x for x in docs if x.get("pessoa_fisica")]
         d["autores"] |= {k: v for k, v in autores.items() if ano >= agora.year - 1 or k not in d["autores"]}
-        d["provas"][a] = {"url": DOCUMENTOS.format(ano=ano), "sha256": hashlib.sha256(b).hexdigest(), "lida_em": d["lida_em"], "empenhos": len(docs)}
+        d["provas"][a] = {"url": DOCUMENTOS.format(ano=ano), "sha256": hashlib.sha256(b).hexdigest(), "lida_em": d["lida_em"], "empenhos": len(empenhos[a]), "pessoas_fisicas": len(fisicas[a])}
         if ano >= 2020:             # o apoiamento começa em 2020
             apoio[a] = [{"ano": ano} | x for x in apoio_da_uniao(ler(APOIO.format(ano=ano)), ano >= ESTADO_INTEIRO)]
     d["empenhos"] = [x for a in sorted(empenhos) for x in empenhos[a]]
+    d["empenhos_pessoa_fisica"] = [x for a in sorted(fisicas) for x in fisicas[a]]
     d["apoio"] = [x for a in sorted(apoio) for x in apoio[a]]
     return d
 
@@ -208,7 +211,7 @@ def ler_estado(antes: dict, ler=insistir) -> dict:
         if not n or not num.startswith(str(EXERCICIO)):     # empenho de outro ano é de emenda de outra lei
             return None
         fisica = "*" in doc
-        return {"empenho": num, "emenda": n, "data": "", "valor": None, "credor": credor.strip().upper(),
+        return {"empenho": num, "emenda": n, "data": "", "valor": None, "credor": credor.strip(),
                 "cnpj": "" if fisica else _digitos(doc), **({"documento": doc.strip()} if fisica else {}), "orgao": l["CODG_ORGAO"], "texto": " ".join(texto.split())}
 
     for mes, (i, url) in sorted(paginas["empenhos"].items()):
