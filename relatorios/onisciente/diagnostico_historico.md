@@ -1,6 +1,6 @@
 # Diagnóstico da coleta histórica (2024-01 a 2026-12)
 
-Rodada de 2026-12-31T09:16:30+00:00. Banco: `dados/onisciente/historico.db`.
+Rodada de 2026-12-31T19:33:37+00:00. Banco: `dados/onisciente/historico.db`.
 
 Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (ela respondeu e o dado não estava lá). As duas nunca se misturam.
 
@@ -25,7 +25,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | Documentos dos contratos no PNCP (quem assina pela contratada) | 4109 | 4109 | 0 | 0 | 6602.1 |
 | Documentos das contratações no PNCP (edital, termo de referência, estudo técnico) | 6952 | 6952 | 0 | 0 | 7373.8 |
 | Detalhe das compras e contratos (PNCP e Compras.gov.br) | 20818 | 20754 | 64 | 0 | 114157.9 |
-| Diário Oficial pelo Querido Diário | 190 | 4 | 186 | 0 | 758.9 |
+| Diário Oficial pelo Querido Diário | 76 | 26 | 50 | 0 | 722.3 |
 | Empresas punidas (CEIS e CNEP) | 6 | 6 | 0 | 0 | 5.8 |
 | SICONFI (Tesouro Nacional) | 29 | 29 | 0 | 0 | 26.2 |
 | SICONFI pelos endereços antigos | 2 | 0 | 2 | 0 | 1.1 |
@@ -43,7 +43,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 ## O que entrou no banco
 
 - **SICONFI:** 41628 itens; períodos por situação: {"entregue": 27}.
-- **Diário Oficial:** edições somadas por via: {"querido_diario": 38, "sileg": 750}.
+- **Diário Oficial:** edições somadas por via: {"querido_diario": 289, "sileg": 750}.
 - **Repasses do FNAS:** 464 linhas, R$ 26.680.069,80.
 - **PNCP:** 2806 contratações e 2317 contratos de órgãos do Município (62 da pasta da assistência).
 - **Endereços configurados:** 12 de 25 abriram.
@@ -51,7 +51,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 ## Onde o sistema falha
 
 1. **Repasses federais (FNAS): 2 de 5 chamadas falharam.** Erro mais comum: a fonte devolveu uma página de 247 bytes, não a página do FNAS (provável bloqueio do servidor a robôs) (1 vezes). *Proposta:* Ver a tabela coletas do banco para os endereços exatos.
-2. **O Querido Diário não respondeu em 34 de 36 meses.** Meses: 2024-01 a 2026-10. Erro: HTTP 503. *Proposta:* Conferir o endereço da API e manter a outra via como reserva.
+2. **O Querido Diário não respondeu em 23 de 36 meses.** Meses: 2024-12 a 2026-10. Erro: não tentado: tempo do motor nesta rodada esgotado. *Proposta:* A rodada parou de chamar a fonte depois de falhas seguidas; rodar de novo só este motor.
 3. **O site do FNAS devolveu uma página curta no lugar do conteúdo.** pagina (conteúdo): a fonte devolveu uma página de 247 bytes, não a página do FNAS (provável bloqueio do servidor a robôs). *Proposta:* O servidor provavelmente barra robôs de nuvem. Pedir ao MDS a planilha por dados abertos, ou baixá-la pelo coletor diário que já guarda dados/repasses_federais.json.
 4. **Saúde: 6º bimestre de 2026 não foi lido.** sem_periodo: o SIOPS não oferece o bimestre *Proposta:* Rodar de novo só o motor siops; se repetir, conferir a página de consulta do SIOPS.
 5. **10 de 25 endereços configurados não abriram.** Painel de preenchimento de prestação de contas (HTTP 404); Tribunal de Contas dos Municípios do Estado de Goiás (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); Conselho Municipal de Assistência Social (URLError: [Errno -5] No address associated with hostname); CMASGyn — Plenárias e atas (URLError: [Errno -5] No address associated with hostname); CMASGyn — Entidades inscritas (URLError: [Errno -5] No address associated with hostname); CMASGyn — Conselheiros (URLError: [Errno -5] No address associated with hostname); CMASGyn — Legislação e regimento (URLError: [Errno -5] No address associated with hostname); TCM-GO — Diário Oficial de Contas (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); CNAS — Resoluções (Participa + Brasil) (TimeoutError: The read operation timed out); MDS — Índice de Gestão Descentralizada (HTTP 404) *Proposta:* Marcar cada um como morto em config/portais.yml com o substituto, ou corrigir o endereço.
@@ -66,7 +66,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 1. **Decisões do TCU pediu para ir mais devagar.** 1 respostas 429 (muitas requisições). *Proposta:* Aumentar a pausa entre chamadas e coletar em janelas menores, todo dia, em vez de tudo de uma vez.
 2. **O domínio educacao procura o anexo “RREO-Anexo 8”, que não veio do SICONFI.** Nenhum período coletado traz um anexo com esse número; a consulta volta vazia e a segunda via do piso fica sem dado. Provavelmente porque esse anexo nasce no SIOPE (educação, FNDE) e não chega à base de dados abertos do SICONFI (a conferir). *Proposta:* Ler o piso direto do SIOPE (educação, FNDE) e manter o SICONFI como conferência.
 3. **O domínio saude procura o anexo “RREO-Anexo 12”, que não veio do SICONFI.** Nenhum período coletado traz um anexo com esse número; a consulta volta vazia e a segunda via do piso fica sem dado. Provavelmente porque esse anexo nasce no SIOPS (saúde, Ministério da Saúde) e não chega à base de dados abertos do SICONFI (a conferir). *Proposta:* Ler o piso direto do SIOPS (saúde, Ministério da Saúde) e manter o SICONFI como conferência.
-4. **As duas vias do Diário Oficial contam edições diferentes em 36 meses.** Querido Diário × SILEG: 2024-01 (0 × 25); 2024-02 (0 × 20); 2024-03 (0 × 21); 2024-04 (0 × 25); 2024-05 (0 × 21); 2024-06 (0 × 21); 2024-07 (0 × 27); 2024-08 (0 × 22); 2024-09 (0 × 22); 2024-10 (0 × 22); 2024-11 (0 × 20); 2024-12 (0 × 20)… *Proposta:* Conferir edição a edição: a que falta numa via é lida pela outra, e a diferença persistente vira alerta de publicação incompleta.
+4. **As duas vias do Diário Oficial contam edições diferentes em 30 meses.** Querido Diário × SILEG: 2024-03 (22 × 21); 2024-05 (22 × 21); 2024-06 (23 × 21); 2024-07 (25 × 27); 2024-10 (25 × 22); 2024-12 (0 × 20); 2025-01 (0 × 24); 2025-02 (0 × 21); 2025-03 (0 × 20); 2025-04 (0 × 19); 2025-05 (0 × 20); 2025-06 (0 × 20)… *Proposta:* Conferir edição a edição: a que falta numa via é lida pela outra, e a diferença persistente vira alerta de publicação incompleta.
 5. **Sem repasse federal registrado em 12 meses.** Meses sem nenhuma linha de repasse para o município: 2026-01 a 2026-12. *Proposta:* Para os meses do ano corrente, usar o Portal da Transparência da União (transferências) como segunda via enquanto a planilha anual não sai.
 6. **Educação: 6º bimestre de 2026 ainda não publicado no SIOPE.** O prazo de 30 dias depois do bimestre ainda corre. *Proposta:* A próxima coleta confere de novo; passado o prazo, vira lacuna.
 7. **O Tesouro ainda não publicou 2026-11 a 2026-12.** A planilha mensal das transferências constitucionais sai depois do mês. *Proposta:* A coleta mensal confere de novo.
@@ -79,17 +79,17 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 
 | Mês | Diário (QD) | Diário (SILEG) | RREO | RGF | DCA | FNAS | PNCP |
 |---|---|---|---|---|---|---|---|
-| 2024-01 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| 2024-02 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| 2024-03 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| 2024-04 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 2024-05 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 2024-06 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 2024-07 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 2024-08 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 2024-09 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 2024-10 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 2024-11 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-01 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| 2024-02 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| 2024-03 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| 2024-04 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-05 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-06 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-07 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-08 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-09 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-10 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 2024-11 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 2024-12 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 2025-01 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 2025-02 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
