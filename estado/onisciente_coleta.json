@@ -64,10 +64,10 @@
       "sha256": null
     },
     "agenda-filas": {
-      "ultima_tentativa": "2026-12-30T22:23:40+00:00",
+      "ultima_tentativa": "2026-12-31T07:06:57+00:00",
       "url": "agenda:filas",
       "ciclo_dias": 1,
-      "ultimo_sucesso": "2026-12-30T22:23:40+00:00",
+      "ultimo_sucesso": "2026-12-31T07:06:57+00:00",
       "sha256": null
     }
   },
@@ -107,6 +107,11 @@
         "dia": "2026-12-30",
         "pendentes": 0,
         "feitos": 27998
+      },
+      {
+        "dia": "2026-12-31",
+        "pendentes": 0,
+        "feitos": 27998
       }
     ],
     "cadastro_cnpj": [
@@ -142,6 +147,11 @@
       },
       {
         "dia": "2026-12-30",
+        "pendentes": 0,
+        "feitos": 2110
+      },
+      {
+        "dia": "2026-12-31",
         "pendentes": 0,
         "feitos": 2110
       }
