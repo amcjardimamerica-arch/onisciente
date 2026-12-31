@@ -2,7 +2,7 @@
  "competencia": "2024-11",
  "alvo": "Prefeitura de Goiânia",
  "dominio": "Assistência Social",
- "em_uma_frase": "575 indícios: 3 críticos, 322 de gravidade alta, 250 de gravidade média. Integridade da trilha: 22 de 75 pontos medidos (tempestividade, vínculo sem medida nesta competência). 50 documentos que a lei manda publicar não estão publicados.",
+ "em_uma_frase": "575 indícios: 3 críticos, 322 de gravidade alta, 250 de gravidade média. Integridade da trilha: 22 de 75 pontos medidos (tempestividade, vínculo sem medida nesta competência). 44 documentos que a lei manda publicar não estão publicados.",
  "contagem": {
   "critica": 3,
   "alta": 322,
@@ -32,7 +32,7 @@
    "vinculo"
   ],
   "motivos": {
-   "cobertura": "R$ 19.663.293,36 liquidados na Assistência Social até o RREO do 5º bimestre de 2024; nenhum real com empenhos, liquidações, pagamentos publicados item a item (conferência do portal em 2026-08-26), então nenhum atravessa as nove estações",
+   "cobertura": "0,0% do pago da função em 2024, até 2024-11, cruza as nove estações com documento, item a item, pelo portal da transparência; R$ 19.663.293,36 liquidados na Assistência Social até o RREO do 5º bimestre de 2024",
    "coerencia": "34 de 39 valores publicados em duas vias oficiais do mesmo período (no RGF e no RREO; no SIOPS, no SIOPE e no RREO; no RREO e na matriz de saldos contábeis; no SIAFI e na matriz) dizem o mesmo dentro de 1%",
    "tempestividade": "as duas leituras do Diário divergem (6 dias lidos pelo motor semanal, 20 edições no índice do SILEG): a leitura falhou em uma delas e a medida não pesa contra o Município",
    "prestacao": "prestações de contas das parcerias não publicadas",
@@ -2035,21 +2035,21 @@
    "fracionamento": 22,
    "emergencial": 48,
    "aditivo": 0,
-   "concentracao": 13,
-   "preco": 667,
+   "concentracao": 14,
+   "preco": 666,
    "nota_acima": 0,
    "nota_preco": 0,
    "nf_ausente": 28,
-   "sem_licitacao": 150,
-   "licitacao_sem_pncp": 96,
-   "contrato_sem_pncp": 56,
+   "sem_licitacao": 149,
+   "licitacao_sem_pncp": 94,
+   "contrato_sem_pncp": 58,
    "publicacao_atrasada": 118,
    "amparo_fora": 1,
    "amparo_ausente": 0,
    "calamidade": 3,
    "deserta_sem_licitacao": 32,
    "inexigivel_com_concorrencia": 9,
-   "fracionamento_despesa": 19,
+   "fracionamento_despesa": 20,
    "modalidade_extinta": 2,
    "pregao_obra": 0,
    "indenizacao": 21,
@@ -2067,7 +2067,7 @@
    "nota_preco": 0,
    "nf_ausente": 3,
    "sem_licitacao": 8,
-   "licitacao_sem_pncp": 22,
+   "licitacao_sem_pncp": 20,
    "contrato_sem_pncp": 0,
    "publicacao_atrasada": 4,
    "amparo_fora": 0,
@@ -2084,13 +2084,13 @@
   "por_orgao": [
    {
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
-    "achados": 338,
-    "valor": 2685555561.67
+    "achados": 335,
+    "valor": 2684842351.07
    },
    {
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
     "achados": 128,
-    "valor": 852145087.39
+    "valor": 852169105.79
    },
    {
     "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
@@ -2104,8 +2104,8 @@
    },
    {
     "orgao": "SECRETARIA MUNICIPAL DE CULTURA",
-    "achados": 101,
-    "valor": 20595507.87
+    "achados": 102,
+    "valor": 20612957.86
    },
    {
     "orgao": "SECRETARIA MUNICIPAL DE ENGENHARIA DE TRANSITO",
@@ -2115,7 +2115,7 @@
    {
     "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
     "achados": 61,
-    "valor": 15298940333.56
+    "valor": 15266507197.56
    },
    {
     "orgao": "25141524000123",
@@ -2124,8 +2124,8 @@
    },
    {
     "orgao": "SECRETARIA MUNICIPAL DE EDUCACAO",
-    "achados": 40,
-    "valor": 78290863.18
+    "achados": 42,
+    "valor": 77098588.66
    },
    {
     "orgao": "SECRETARIA MUNICIPAL DOS ESPORTES",
@@ -2163,38 +2163,38 @@
    "dispensas_sem_resultado": 147,
    "aditivos_sem_termo_publicado": 0,
    "itens_comparados_com_o_pais": 2556,
-   "itens_sem_referencia_suficiente": 2534,
-   "servicos_contratados_por_lote": 360,
+   "itens_sem_referencia_suficiente": 2539,
+   "servicos_contratados_por_lote": 364,
    "itens_com_unidade_incompativel": 51,
    "contratos_com_nota_fiscal": 0,
    "orgaos_sem_nota_fiscal_publicada": 28,
-   "compras": 2802,
-   "dispensas_e_inexigibilidades": 2359,
-   "amparo_lido": 2359,
-   "contratos": 2308,
-   "contratos_com_detalhe": 2308,
-   "itens": 10800,
-   "itens_com_catalogo": 6333,
+   "compras": 2806,
+   "dispensas_e_inexigibilidades": 2361,
+   "amparo_lido": 2361,
+   "contratos": 2317,
+   "contratos_com_detalhe": 2317,
+   "itens": 10809,
+   "itens_com_catalogo": 6342,
    "termos": 75,
-   "precos_nacionais": 234051,
+   "precos_nacionais": 234721,
    "notas_fiscais": 0,
    "lacunas_da_pasta": [],
    "licitacao": {
     "compras_com_documento_lido": 2114,
-    "contratacoes_no_escopo": 2802,
+    "contratacoes_no_escopo": 2806,
     "amparo_nao_lido": 0,
     "contratos_sem_a_contratacao_no_banco": 26,
     "contratos_de_contratacao_anterior_ao_escopo": 40,
-    "contratos_com_publicacao_exata": 2227,
-    "despesa_fora_por_natureza": 14987,
-    "despesa_dispensas_sem_ramo": 643,
-    "despesa_credor_pessoa_fisica": 538,
-    "despesa_processo_anterior_a_2024": 7263,
-    "despesa_servico_publico_concedido": 524,
-    "despesa_convenios_sem_compra_de_empresa": 1518,
-    "compras_com_documentos_lidos": 2739,
-    "empenhos_no_escopo": 37383,
-    "empenhos_com_modalidade": 37383,
+    "contratos_com_publicacao_exata": 2236,
+    "despesa_fora_por_natureza": 15003,
+    "despesa_dispensas_sem_ramo": 646,
+    "despesa_credor_pessoa_fisica": 536,
+    "despesa_processo_anterior_a_2024": 7272,
+    "despesa_servico_publico_concedido": 522,
+    "despesa_convenios_sem_compra_de_empresa": 1602,
+    "compras_com_documentos_lidos": 2740,
+    "empenhos_no_escopo": 37628,
+    "empenhos_com_modalidade": 37628,
     "desde": 2024,
     "modalidades_lidas_no_pncp": [
      "Concorrência - Eletrônica",
@@ -3641,11 +3641,11 @@
       "selo": "azul",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3660,11 +3660,11 @@
       "selo": "azul",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3679,11 +3679,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3698,11 +3698,11 @@
       "selo": "azul",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3717,11 +3717,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3736,11 +3736,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3755,11 +3755,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3774,11 +3774,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3793,11 +3793,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3812,11 +3812,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3831,11 +3831,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3850,11 +3850,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3869,11 +3869,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3888,11 +3888,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3907,11 +3907,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3926,11 +3926,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3945,11 +3945,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3964,11 +3964,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -3983,11 +3983,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4002,11 +4002,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4021,11 +4021,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4040,11 +4040,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4059,11 +4059,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4078,11 +4078,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4097,11 +4097,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4116,11 +4116,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4135,11 +4135,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4154,11 +4154,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4173,11 +4173,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4192,11 +4192,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4211,11 +4211,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4230,11 +4230,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4249,11 +4249,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      }
     ]
@@ -4300,11 +4300,11 @@
       "selo": "azul",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4319,11 +4319,11 @@
       "selo": "azul",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4338,11 +4338,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4357,11 +4357,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4376,11 +4376,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4395,11 +4395,11 @@
       "selo": "azul",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4414,11 +4414,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4433,11 +4433,11 @@
       "selo": "vermelho",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4452,11 +4452,11 @@
       "selo": "azul",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4471,11 +4471,11 @@
       "selo": "azul",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      },
      {
@@ -4490,11 +4490,11 @@
       "selo": "azul",
       "original": {
        "url": "http://goiania.bsit-br.com.br/portal/employee-transparency-simplified.jsf",
-       "coletado_em": "2026-12-24",
+       "coletado_em": "2026-12-31",
        "sha256": "44d4d6a9928ad693007ac14337e57c688bc3232836ed2a6cb689f8a0f315f31b",
        "fonte": "folha_goiania: 120:2026-10",
-       "registro": "1e37712d431081103c80ad812fc713f78a1881f08b3197fa0e3b683f048a43a3",
-       "requisicao": "41a7562f9fa44cd43e5e3f1907b9208b70c8ebe907f98a4b6c0b90d41c64c4d2"
+       "registro": "c0cd8925d291eb27c1c3837ca91aa9ca6e5aa8aed27991ef4ceac73e679d167b",
+       "requisicao": "d1cd949cff31ee49db906f64763c915c9201d32c2ad7d7cb4b1a02a647be9eeb"
       }
      }
     ]
@@ -4528,11 +4528,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4547,11 +4547,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4566,11 +4566,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4585,11 +4585,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4604,11 +4604,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4623,11 +4623,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4642,11 +4642,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4661,11 +4661,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4680,11 +4680,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4699,11 +4699,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4718,11 +4718,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4737,11 +4737,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4756,11 +4756,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4775,11 +4775,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4794,11 +4794,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4813,11 +4813,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4832,11 +4832,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4851,11 +4851,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4870,11 +4870,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4889,11 +4889,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4908,11 +4908,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4927,11 +4927,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4946,11 +4946,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      },
      {
@@ -4965,11 +4965,11 @@
       "selo": "roxo",
       "original": {
        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261231&codigoModalidadeContratacao=14&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=50",
-       "coletado_em": "2026-12-27",
+       "coletado_em": "2026-12-31",
        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
        "fonte": "pncp: contratacoes m14",
-       "registro": "b629f2ae9b29507f78856351de16600852734597b34597a6e090e79608ac41a8",
-       "requisicao": "5741932d23315b38c848bcf47ae29127e3d36aac730026f90a15215238317c5b"
+       "registro": "a4e64fb6884853b1a6c290d4355117ffb8eee5d1826c8b888d033053cf7d0ca9",
+       "requisicao": "499eb111ca4b531c8adcba1151ec2b38c22601658733554f087751f57c115c03"
       }
      }
     ]
@@ -5426,15 +5426,15 @@
     "motor": "cnpj",
     "leituras": 1,
     "impressao_do_conjunto": "2c1facd1cfd1950239f5ae5d9017065299aa4a6a029dad6161e07ccac964c702",
-    "primeira": "2026-12-27",
-    "ultima": "2026-12-27"
+    "primeira": "2026-12-31",
+    "ultima": "2026-12-31"
    },
    {
     "motor": "ctresb",
     "leituras": 21,
     "impressao_do_conjunto": "1cd2cfbf9f02aab1719c6b6de95654ba90c602b21b05b09a65d5bebded01387a",
-    "primeira": "2026-12-21",
-    "ultima": "2026-12-21"
+    "primeira": "2026-12-28",
+    "ultima": "2026-12-28"
    },
    {
     "motor": "economia_go",
@@ -5445,17 +5445,17 @@
    },
    {
     "motor": "execucao_goiania",
-    "leituras": 1588,
-    "impressao_do_conjunto": "0ed08892443bd8e6bc4df4b1a20b88a24d936af7f15bc21c1f73930e6e69fd2d",
+    "leituras": 101,
+    "impressao_do_conjunto": "4575b0c62c7a7290efa875116693f49a05be13e5383a1d8cd29d12b90d8d7daa",
     "primeira": "2026-12-03",
-    "ultima": "2026-12-27"
+    "ultima": "2026-12-31"
    },
    {
     "motor": "fnas",
     "leituras": 1,
-    "impressao_do_conjunto": "2058537123106de1ac87bb0392a52fe92212e4bfd78cff366acd64cf3a5443cb",
-    "primeira": "2026-12-24",
-    "ultima": "2026-12-24"
+    "impressao_do_conjunto": "9b2646616a466bbc3f830921285432c78b1401c365a3b82416d49aaa9453cb8a",
+    "primeira": "2026-12-31",
+    "ultima": "2026-12-31"
    },
    {
     "motor": "fnde",
@@ -5467,44 +5467,44 @@
    {
     "motor": "fns",
     "leituras": 5,
-    "impressao_do_conjunto": "2a15a94570c95bf77138d7a50adb7c86e5f36c78b0d8d2009200cc0ce1204ab1",
+    "impressao_do_conjunto": "892aaebfec7411edf98ca968b35b717444b2977401d3e28b1cc91a09c844bc52",
     "primeira": "2026-12-03",
-    "ultima": "2026-12-23"
+    "ultima": "2026-12-30"
    },
    {
     "motor": "folha_goiania",
     "leituras": 522,
-    "impressao_do_conjunto": "0ad4c2f1cce8c276cdeec06291ffbaba915a5849d1d944d3cd442c4316b48621",
+    "impressao_do_conjunto": "936de6546fc50a97438d1612c2aebfd25a4571e3821252437f0f463404ea4fd0",
     "primeira": "2026-12-07",
-    "ultima": "2026-12-24"
+    "ultima": "2026-12-31"
    },
    {
     "motor": "fontes",
-    "leituras": 17,
-    "impressao_do_conjunto": "19fe45f6f962752bd209e389147ca2b9cbcf865ea05a040a40bead385df60bf8",
-    "primeira": "2026-12-24",
-    "ultima": "2026-12-24"
+    "leituras": 12,
+    "impressao_do_conjunto": "d0ca9c8a32698882d0df93e8f5824b9d36546b62ec2c70334ff588ff3f6c96f2",
+    "primeira": "2026-12-31",
+    "ultima": "2026-12-31"
    },
    {
     "motor": "impedimentos",
     "leituras": 1,
     "impressao_do_conjunto": "9490543549e50335e56e0047e9fad2bc3b3c8a3b5735b5110819417ecdfdb8ad",
-    "primeira": "2026-12-21",
-    "ultima": "2026-12-21"
+    "primeira": "2026-12-28",
+    "ultima": "2026-12-28"
    },
    {
     "motor": "indicadores",
     "leituras": 9,
     "impressao_do_conjunto": "c3e0f44b9412b645bfc7ee3422996f4185362da37f9e54f60855634af9045875",
-    "primeira": "2026-12-24",
-    "ultima": "2026-12-24"
+    "primeira": "2026-12-31",
+    "ultima": "2026-12-31"
    },
    {
     "motor": "ipca",
     "leituras": 2,
     "impressao_do_conjunto": "3872d4d99a6c1a75650e1204391646a85c36c5ca94b25fbd363f84f6fcb33535",
-    "primeira": "2026-12-24",
-    "ultima": "2026-12-24"
+    "primeira": "2026-12-31",
+    "ultima": "2026-12-31"
    },
    {
     "motor": "msc",
@@ -5536,17 +5536,24 @@
    },
    {
     "motor": "pncp_detalhe",
-    "leituras": 11857,
-    "impressao_do_conjunto": "229845beab3c211fe777136fb7ad4718eac56cc14a20c9e33f1833723f5dbf5e",
+    "leituras": 11880,
+    "impressao_do_conjunto": "37171a3fb4a93d82a3ec55393e737438589a2a9e243b56efb3968f9d0d6a2dfe",
     "primeira": "2026-11-26",
-    "ultima": "2026-12-24"
+    "ultima": "2026-12-31"
+   },
+   {
+    "motor": "qd",
+    "leituras": 22,
+    "impressao_do_conjunto": "38eac9c25a82f3b9903abf43f4ff4977010027fbcbe20f8d7ddc92c9dea8083f",
+    "primeira": "2026-12-31",
+    "ultima": "2026-12-31"
    },
    {
     "motor": "sancoes",
     "leituras": 2,
-    "impressao_do_conjunto": "94288c16e73f759f8e81c81eb19c0d08a4b1deeabab36b7af89f3c4daf1f17e2",
-    "primeira": "2026-12-27",
-    "ultima": "2026-12-27"
+    "impressao_do_conjunto": "639324bba813bc87d231bda90e76ac9f3f6a9e438fdfdec08e2c7c953ef34d4a",
+    "primeira": "2026-12-31",
+    "ultima": "2026-12-31"
    },
    {
     "motor": "siconfi",
@@ -5566,15 +5573,15 @@
     "motor": "sileg-normas",
     "leituras": 47,
     "impressao_do_conjunto": "6d96f27c11342d84eb8e714e3088f29c050c6473eb570fa2437c29ff6b39e3b8",
-    "primeira": "2026-12-21",
-    "ultima": "2026-12-21"
+    "primeira": "2026-12-28",
+    "ultima": "2026-12-28"
    },
    {
     "motor": "sileg-procura",
     "leituras": 15,
-    "impressao_do_conjunto": "963480c66be400d6ca907fa53643cd2b329c7869f9bad20857083a39b92b46e3",
-    "primeira": "2026-12-21",
-    "ultima": "2026-12-21"
+    "impressao_do_conjunto": "1d43971d27b35072e289513dfc5f821d778990a55d3cccfbf48b144d578f40a8",
+    "primeira": "2026-12-28",
+    "ultima": "2026-12-28"
    },
    {
     "motor": "siope",
@@ -5588,35 +5595,35 @@
     "leituras": 6,
     "impressao_do_conjunto": "63102d6fdd353282094dc167e550556131a9a86efb9c471279fcfa0ce0ec2073",
     "primeira": "2026-11-28",
-    "ultima": "2026-12-24"
+    "ultima": "2026-12-31"
    },
    {
     "motor": "tcm",
     "leituras": 2,
-    "impressao_do_conjunto": "e285c2c8accba558dd9418e9aca5db512af1d1f9b0db5a8bf021a57f84963231",
+    "impressao_do_conjunto": "6d734cb338c11c4ebaa6bc58db30c8bb3ae48d35bc73d949bf9bf5fc2fb7b145",
     "primeira": "2026-11-28",
-    "ultima": "2026-12-21"
+    "ultima": "2026-12-28"
    },
    {
     "motor": "tcu",
     "leituras": 9,
-    "impressao_do_conjunto": "b7bb1186fe8c92e0e9828ab0fb8a07e777fcec18c8cf75f0e0347be123b14817",
-    "primeira": "2026-12-21",
-    "ultima": "2026-12-21"
+    "impressao_do_conjunto": "e5662e8711b959ccff5ea7b4b209173457e81c76bc545ea3a115432bea0d5eb0",
+    "primeira": "2026-12-28",
+    "ultima": "2026-12-28"
    },
    {
     "motor": "tesouro",
     "leituras": 1,
     "impressao_do_conjunto": "a47492a742af6a11445ab2d0ec45cc85714e05ee7df4d57fac900aa4ae3468c1",
-    "primeira": "2026-12-24",
-    "ultima": "2026-12-24"
+    "primeira": "2026-12-31",
+    "ultima": "2026-12-31"
    },
    {
     "motor": "transferegov",
     "leituras": 1,
     "impressao_do_conjunto": "e0d986b0340d6756869f5c098389de23ccc6164ff9c01aaea3ee4b3e7f0e65e1",
-    "primeira": "2026-12-23",
-    "ultima": "2026-12-23"
+    "primeira": "2026-12-30",
+    "ultima": "2026-12-30"
    },
    {
     "motor": "transferencias",
@@ -5633,39 +5640,39 @@
   ],
   "rastreio": {
    "rastreado": true,
-   "rodadas": 229,
+   "rodadas": 285,
    "ok": true,
    "ultima": {
-    "id": 229,
-    "modo": "janela",
-    "inicio": "2026-12-27T16:05:04+00:00",
-    "fim": "2026-12-27T16:05:05+00:00",
+    "id": 285,
+    "modo": "somar",
+    "inicio": "2026-12-31T19:33:37+00:00",
+    "fim": "2026-12-31T19:45:39+00:00",
     "motores": [
-     "cnpj"
+     "querido_diario"
     ],
-    "respostas": 1,
+    "respostas": 72,
     "registros": 0,
-    "raiz": "5886ba04af0b9b9c42b3e95c8ea435598a3458f690558d3a5eff6b78bc7ed24e",
-    "hash": "de6894d352fb785e267bdfe9cee3d43be874f97b6cf643cc9b35d648391b5877",
-    "anterior": "dee43af269fa937f989c4691cb3dc09a6fdcc9bcddec67dd5e6b772124a66af3",
+    "raiz": "38931c55a1891b8872c494ac005d90ee562ffe91919a83d188bcbe53d470c5cf",
+    "hash": "bfa58b59928e03116b8961fcc70063075a347e204e1841c53ee6df75aef13f3c",
+    "anterior": "bc92d367cf08656d322f4aa7b2a8ba845327bf2b5f4543e855e7bda191ae4014",
     "herdada": false
    },
    "ultima_com_registros": {
-    "id": 229,
-    "modo": "janela",
-    "inicio": "2026-12-27T16:05:04+00:00",
-    "fim": "2026-12-27T16:05:05+00:00",
+    "id": 285,
+    "modo": "somar",
+    "inicio": "2026-12-31T19:33:37+00:00",
+    "fim": "2026-12-31T19:45:39+00:00",
     "motores": [
-     "cnpj"
+     "querido_diario"
     ],
-    "respostas": 1,
+    "respostas": 72,
     "registros": 0,
-    "raiz": "5886ba04af0b9b9c42b3e95c8ea435598a3458f690558d3a5eff6b78bc7ed24e",
-    "hash": "de6894d352fb785e267bdfe9cee3d43be874f97b6cf643cc9b35d648391b5877",
-    "anterior": "dee43af269fa937f989c4691cb3dc09a6fdcc9bcddec67dd5e6b772124a66af3",
+    "raiz": "38931c55a1891b8872c494ac005d90ee562ffe91919a83d188bcbe53d470c5cf",
+    "hash": "bfa58b59928e03116b8961fcc70063075a347e204e1841c53ee6df75aef13f3c",
+    "anterior": "bc92d367cf08656d322f4aa7b2a8ba845327bf2b5f4543e855e7bda191ae4014",
     "herdada": false
    },
-   "vazias": 32,
+   "vazias": 43,
    "problemas": []
   }
  },
@@ -5675,7 +5682,7 @@
    "fnde_divergencia": 3,
    "emenda_capital_plano": 0,
    "emenda_capital_ano": 0,
-   "contratada_sancionada": 222,
+   "contratada_sancionada": 216,
    "cota_estadual_divergencia": 3,
    "decisao_controle": 467,
    "contas_irregulares_tcm": 10,
@@ -5692,7 +5699,7 @@
      "PRONATEC-Mulheres Mil-Transf. Est. e Municíp (PRONATEC MULHERES MIL TRANSF. ESTADO/MUNICÍP. - OFERTA DE VAGAS - REDE ESTADUAL/MUNICIPAL, POR PACTU)": 1352960.0
     }
    },
-   "contratos_conferidos_com_sancoes": 1381,
+   "contratos_conferidos_com_sancoes": 1390,
    "fontes": {
     "fnde": [
      {
@@ -12078,16 +12085,6 @@
    },
    {
     "tipo": "contratada_sancionada",
-    "chave": "25141524000123-2-000038/2026-CEIS-406468",
-    "mes": "2026-04",
-    "descricao": "o contrato 25141524000123-2-000038/2026 (Aquisição de Medicamentos Orais Psicotrópicos, para o abastecimento das Unidades de Saúde, da\nSecretaria Municipal de Sa), de R$ 114.660,00, com MULTIFARMA COMERCIO E REPRESENTACOES LTDA. (CNPJ 21681325000157), vigente de 06/04/2026 a 06/07/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de São José dos Campos (SP) (MUNICIPAL/SP), vigente de 26/06/2026 a 26/12/2026. A sanção foi aplicada por outro ente; o alcance dela sobre o Município precisa ser conferido",
-    "gravidade": "media",
-    "valor": 114660.0,
-    "limite": 0.0,
-    "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
-   },
-   {
-    "tipo": "contratada_sancionada",
     "chave": "25141524000123-2-000039/2026-CEIS-370397",
     "mes": "2026-04",
     "descricao": "o contrato 25141524000123-2-000039/2026 (quisição de Medicamentos Injetáveis, para o abastecimento das Unidades de Saúde, da Secretaria\nMunicipal de Saúde, por m), de R$ 7.885,00, com INOVAMED HOSPITALAR LTDA (CNPJ 12889035000293), vigente de 06/04/2026 a 06/07/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por PREFEITURA MUNICIPAL DE JARU - RO (MUNICIPAL/RO), vigente de 19/11/2025 a 19/03/2027, lançada no CNPJ 12889035000102 da mesma empresa (mesma raiz). O contrato foi assinado durante a sanção. A sanção foi aplicada por outro ente; o alcance dela sobre o Município precisa ser conferido",
@@ -12273,6 +12270,16 @@
     "descricao": "o contrato 04973965000111-2-000024/2026 (O objeto consiste na aquisição de equipamentos audiovisuais profissionais destinados à Assessoria de Comunicação (ASSCOM), de R$ 3.050,00, com KASA KOMPLETA COMERCIO E SERVICOS LTDA (CNPJ 04932770000123), vigente de 14/07/2026 a 13/07/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por PREFEITURA MUNICIPAL DE JARAGUA DO SUL - SC (MUNICIPAL/SC), vigente de 18/03/2026 a 18/03/2027. O contrato foi assinado durante a sanção. A sanção foi aplicada por outro ente; o alcance dela sobre o Município precisa ser conferido",
     "gravidade": "media",
     "valor": 3050.0,
+    "limite": 0.0,
+    "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO"
+   },
+   {
+    "tipo": "contratada_sancionada",
+    "chave": "04973965000111-2-000025/2026-CEIS-413959",
+    "mes": "2026-07",
+    "descricao": "o contrato 04973965000111-2-000025/2026 (O objeto consiste na aquisição de equipamentos audiovisuais profissionais destinados à Assessoria de Comunicação (ASSCOM), de R$ 323,90, com 57.200.023 PAMELA ELISIANO RODRIGUES MOREIRA (CNPJ 57200023000167), vigente de 14/07/2026 a 13/07/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por PRESIDENCIA DA REPUBLICA (FEDERAL/DF), vigente de 30/12/2026 a 30/12/2027. A sanção foi aplicada por outro ente; o alcance dela sobre o Município precisa ser conferido",
+    "gravidade": "media",
+    "valor": 323.9,
     "limite": 0.0,
     "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO"
    },
@@ -12488,16 +12495,6 @@
    },
    {
     "tipo": "contratada_sancionada",
-    "chave": "04973965000111-2-000056/2026-CEIS-377962",
-    "mes": "2026-09",
-    "descricao": "o contrato 04973965000111-2-000056/2026 (Contratação de empresa para aquisição de equipamentos de refrigeração e cozinha - climatizadores, com o intuito de conte), de R$ 66.300,00, com UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (CNPJ 43881723000150), vigente de 08/09/2026 a 08/09/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO DO EXERCITO (FEDERAL/MG), vigente de 30/12/2025 a 30/12/2026. O contrato foi assinado durante a sanção. A sanção foi aplicada por outro ente; o alcance dela sobre o Município precisa ser conferido",
-    "gravidade": "media",
-    "valor": 66300.0,
-    "limite": 0.0,
-    "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO"
-   },
-   {
-    "tipo": "contratada_sancionada",
     "chave": "04973965000111-2-000056/2026-CEIS-394103",
     "mes": "2026-09",
     "descricao": "o contrato 04973965000111-2-000056/2026 (Contratação de empresa para aquisição de equipamentos de refrigeração e cozinha - climatizadores, com o intuito de conte), de R$ 66.300,00, com UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (CNPJ 43881723000150), vigente de 08/09/2026 a 08/09/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO DA AERONAUTICA (FEDERAL/SP), vigente de 09/07/2026 a 09/07/2028. O contrato foi assinado durante a sanção. A sanção foi aplicada por outro ente; o alcance dela sobre o Município precisa ser conferido",
@@ -12638,16 +12635,6 @@
    },
    {
     "tipo": "contratada_sancionada",
-    "chave": "17577524000142-2-000029/2026-CEIS-377962",
-    "mes": "2026-09",
-    "descricao": "o contrato 17577524000142-2-000029/2026 (item 14 - CORANTE, MATERIAL CORANTE LÍQUIDO COM PIGMENTOS, COR OCRE APLICAÇÃO TINTAS À BASE D' ÀGUA), de R$ 103.470,35, com UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (CNPJ 43881723000150), vigente de 18/03/2026 a 18/06/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO DO EXERCITO (FEDERAL/MG), vigente de 30/12/2025 a 30/12/2026. O contrato foi assinado durante a sanção. A sanção foi aplicada por outro ente; o alcance dela sobre o Município precisa ser conferido",
-    "gravidade": "media",
-    "valor": 103470.35,
-    "limite": 0.0,
-    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO"
-   },
-   {
-    "tipo": "contratada_sancionada",
     "chave": "17577524000142-2-000038/2026-CEIS-377124",
     "mes": "2026-09",
     "descricao": "o contrato 17577524000142-2-000038/2026 (Item 3 - AREIA MÉDIA – POSTO JAZIDA/FORNECEDOR (RETIRADO NA JAZIDA, SEM TRANSPORTE) FABRICANTE: D’LEON MINERADORA LTDA), de R$ 9.888,00, com JL SERVICOS E COMERCIO LTDA (CNPJ 32139770000106), vigente de 17/07/2026 a 17/07/2027, cruza a sanção do CEIS \"Suspensão\" aplicada por EDF-COMPANHIA DE SANEAMENTO AMBIENTAL DO DF (ESTADUAL/DF), vigente de 03/02/2026 a 02/02/2027. O contrato foi assinado durante a sanção. A sanção foi aplicada por outro ente; o alcance dela sobre o Município precisa ser conferido",
@@ -12663,16 +12650,6 @@
     "descricao": "o contrato 17577524000142-2-000045/2026 (Itens 2, 3, 39 e 40.), de R$ 1.100,00, com PARAFUSOS.COM FERRAMENTAS E ACESSORIOS LTDA (CNPJ 50187999000106), vigente de 07/08/2026 a 07/08/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por PREFEITURA MUNICIPAL DE SãO MIGUEL DO IGUAçU (MUNICIPAL/PR), vigente de 08/06/2026 a 08/06/2028. O contrato foi assinado durante a sanção. A sanção foi aplicada por outro ente; o alcance dela sobre o Município precisa ser conferido",
     "gravidade": "media",
     "valor": 1100.0,
-    "limite": 0.0,
-    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO"
-   },
-   {
-    "tipo": "contratada_sancionada",
-    "chave": "17577524000142-2-000049/2026-CEIS-377962",
-    "mes": "2026-09",
-    "descricao": "o contrato 17577524000142-2-000049/2026 ( Contratação de empresa para fornecimento de materiais de construção, conforme condições e especificações estabelecidas ), de R$ 31.292,16, com UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (CNPJ 43881723000150), vigente de 08/09/2026 a 08/09/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO DO EXERCITO (FEDERAL/MG), vigente de 30/12/2025 a 30/12/2026. O contrato foi assinado durante a sanção. A sanção foi aplicada por outro ente; o alcance dela sobre o Município precisa ser conferido",
-    "gravidade": "media",
-    "valor": 31292.16,
     "limite": 0.0,
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO"
    },
@@ -12765,16 +12742,6 @@
     "valor": 55750.5,
     "limite": 0.0,
     "orgao": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL-FMAS"
-   },
-   {
-    "tipo": "contratada_sancionada",
-    "chave": "08931821000153-2-000029/2026-CEIS-377962",
-    "mes": "2026-10",
-    "descricao": "o contrato 08931821000153-2-000029/2026 ( A presente Ata tem por objeto O REGISTRO DE PREÇOS de material de construção, conforme condições e especificações\nestab), de R$ 103.470,35, com UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (CNPJ 43881723000150), vigente de 21/10/2026 a 21/04/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por COMANDO DO EXERCITO (FEDERAL/MG), vigente de 30/12/2025 a 30/12/2026. O contrato foi assinado durante a sanção. A sanção foi aplicada por outro ente; o alcance dela sobre o Município precisa ser conferido",
-    "gravidade": "media",
-    "valor": 103470.35,
-    "limite": 0.0,
-    "orgao": "AGENCIA MUNICIPAL DE MEIO AMBIENTE - AMMA"
    },
    {
     "tipo": "contratada_sancionada",
@@ -12978,16 +12945,6 @@
    },
    {
     "tipo": "contratada_sancionada",
-    "chave": "25141524000123-2-001045/2026-CEIS-406468",
-    "mes": "2026-11",
-    "descricao": "o contrato 25141524000123-2-001045/2026 (2° Pedido “Filho” para aquisição de medicamentos, homologados no Pregão Eletrônico n° 90056/2025,), de R$ 76.070,00, com MULTIFARMA COMERCIO E REPRESENTACOES LTDA. (CNPJ 21681325000157), vigente de 13/11/2026 a 13/12/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de São José dos Campos (SP) (MUNICIPAL/SP), vigente de 26/06/2026 a 26/12/2026. O contrato foi assinado durante a sanção. A sanção foi aplicada por outro ente; o alcance dela sobre o Município precisa ser conferido",
-    "gravidade": "media",
-    "valor": 76070.0,
-    "limite": 0.0,
-    "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
-   },
-   {
-    "tipo": "contratada_sancionada",
     "chave": "25141524000123-2-001055/2026-CEIS-351559",
     "mes": "2026-11",
     "descricao": "o contrato 25141524000123-2-001055/2026 (1° Pedido “Filho” para aquisição de insumos, homologada no Pregão Eletrônico n.° 90006/2026), de R$ 950,00, com L. DE NARDIN LTDA (CNPJ 47363565000105), vigente de 16/11/2026 a 16/12/2026, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por PREFEITURA MUNICIPAL DE CAMPO BELO-MG (MUNICIPAL/MG), vigente de 10/02/2025 a 10/02/2027. O contrato foi assinado durante a sanção. A sanção foi aplicada por outro ente; o alcance dela sobre o Município precisa ser conferido",
@@ -13075,16 +13032,6 @@
     "valor": 527293.0,
     "limite": 0.0,
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
-   },
-   {
-    "tipo": "contratada_sancionada",
-    "chave": "25141524000123-2-001103/2026-CEIS-406468",
-    "mes": "2026-12",
-    "descricao": "o contrato 25141524000123-2-001103/2026 (aquisição de insumos médico-hospitalares, por meio da modalidade Pregão Eletrônico, EM REMESSA ÚNICA, a fim de atender à), de R$ 389.732,00, com MULTIFARMA COMERCIO E REPRESENTACOES LTDA. (CNPJ 21681325000157), vigente de 17/12/2026 a 17/01/2027, cruza a sanção do CEIS \"Impedimento/proibição de contratar com prazo determinado\" aplicada por Prefeitura Municipal de São José dos Campos (SP) (MUNICIPAL/SP), vigente de 26/06/2026 a 26/12/2026. O contrato foi assinado durante a sanção. A sanção foi aplicada por outro ente; o alcance dela sobre o Município precisa ser conferido",
-    "gravidade": "media",
-    "valor": 389732.0,
-    "limite": 0.0,
-    "orgao": "SECRETARIA MUNICIPAL DE SAUDE"
    }
   ]
  },
@@ -13093,12 +13040,12 @@
    "situacao_irregular": 13,
    "pouco_tempo": 65,
    "perto_da_licitacao": 93,
-   "sem_experiencia": 1092,
-   "cnae_incompativel": 231,
+   "sem_experiencia": 1101,
+   "cnae_incompativel": 235,
    "cnae_recente": 1,
    "capital_baixo": 244,
    "porte_acima": 61,
-   "sancionada": 222,
+   "sancionada": 216,
    "socio_sancionado": 0,
    "socio_servidor": 62,
    "folha_ausente": 0,
@@ -13132,20 +13079,20 @@
    "cnpj_nao_encontrado": 0
   },
   "cobertura": {
-   "contratos": 2308,
-   "contratos_pessoa_juridica": 1381,
+   "contratos": 2317,
+   "contratos_pessoa_juridica": 1390,
    "contratos_pessoa_fisica": 927,
-   "cnpjs": 951,
-   "cnpjs_com_cadastro": 951,
-   "cnpjs_com_qsa": 877,
+   "cnpjs": 958,
+   "cnpjs_com_cadastro": 958,
+   "cnpjs_com_qsa": 882,
    "cnpjs_nao_encontrados": 0,
    "fontes": {
-    "Receita Federal, dados abertos do CNPJ (arquivo mensal) (2026-12)": 951
+    "Receita Federal, dados abertos do CNPJ (arquivo mensal) (2026-12)": 958
    },
    "sancoes": {
-    "CEIS": 23524,
-    "CNEP": 1898,
-    "CEPIM": 3469,
+    "CEIS": 23491,
+    "CNEP": 1909,
+    "CEPIM": 3468,
     "TCU-INIDONEOS": 123
    },
    "folha": 87737,
@@ -16003,7 +15950,7 @@
     "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
     "chave": "04973965000111-2-000048/2024-CEIS",
     "mes": "2024-11",
-    "descricao": "a contratada LEGACY DISTRIBUIDORA DE INFORMATICA E ELETROELETRONICOS LTDA (52504817000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSÓRCIO INTERMUN.DE SAÚDE DE PATO BRANCO-PR; de 21/05/2025 a 21/05/2027) durante a vigência do contrato do contrato 04973965000111-2-000048/2024, assinado em 12/11/2024",
+    "descricao": "a contratada LEGACY DISTRIBUIDORA DE INFORMATICA E ELETROELETRONICOS LTDA (52504817000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Município de Matupá/MT; de 17/10/2025 a 17/10/2028) durante a vigência do contrato do contrato 04973965000111-2-000048/2024, assinado em 12/11/2024",
     "valor": 8868.0,
     "da_pasta": false,
     "contratos": [
@@ -16015,7 +15962,7 @@
     "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
     "chave": "04973965000111-2-000048/2024-CEIS",
     "mes": "2024-11",
-    "descricao": "a contratada LEGACY DISTRIBUIDORA DE INFORMATICA E ELETROELETRONICOS LTDA (52504817000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Município de Matupá/MT; de 17/10/2025 a 17/10/2028) durante a vigência do contrato do contrato 04973965000111-2-000048/2024, assinado em 12/11/2024",
+    "descricao": "a contratada LEGACY DISTRIBUIDORA DE INFORMATICA E ELETROELETRONICOS LTDA (52504817000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSÓRCIO INTERMUN.DE SAÚDE DE PATO BRANCO-PR; de 21/05/2025 a 21/05/2027) durante a vigência do contrato do contrato 04973965000111-2-000048/2024, assinado em 12/11/2024",
     "valor": 8868.0,
     "da_pasta": false,
     "contratos": [
@@ -16663,7 +16610,19 @@
     "orgao": "GOIANIA CAMARA MUNICIPAL DE GOIANIA",
     "chave": "00001727000193-2-000003/2025-CEIS",
     "mes": "2025-02",
-    "descricao": "a contratada TEIXEIRA IMPRESSAO DIGITAL E SOLUCOES GRAFICAS LTDA (17615848000128) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CAETITE - BA; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 00001727000193-2-000003/2025, assinado em 11/02/2025",
+    "descricao": "a contratada TEIXEIRA IMPRESSAO DIGITAL E SOLUCOES GRAFICAS LTDA (17615848000128) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Município de Matupá/MT; de 22/07/2025 a 22/07/2028) durante a vigência do contrato do contrato 00001727000193-2-000003/2025, assinado em 11/02/2025",
+    "valor": 217500.0,
+    "da_pasta": false,
+    "contratos": [
+     "00001727000193-2-000003/2025"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "GOIANIA CAMARA MUNICIPAL DE GOIANIA",
+    "chave": "00001727000193-2-000003/2025-CEIS",
+    "mes": "2025-02",
+    "descricao": "a contratada TEIXEIRA IMPRESSAO DIGITAL E SOLUCOES GRAFICAS LTDA (17615848000128) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, SUPERINTENDÊNCIA DA ZONA FRANCA DE MANAUS; de 21/01/2026 a 20/01/2028) durante a vigência do contrato do contrato 00001727000193-2-000003/2025, assinado em 11/02/2025",
     "valor": 217500.0,
     "da_pasta": false,
     "contratos": [
@@ -16687,19 +16646,7 @@
     "orgao": "GOIANIA CAMARA MUNICIPAL DE GOIANIA",
     "chave": "00001727000193-2-000003/2025-CEIS",
     "mes": "2025-02",
-    "descricao": "a contratada TEIXEIRA IMPRESSAO DIGITAL E SOLUCOES GRAFICAS LTDA (17615848000128) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Município de Matupá/MT; de 22/07/2025 a 22/07/2028) durante a vigência do contrato do contrato 00001727000193-2-000003/2025, assinado em 11/02/2025",
-    "valor": 217500.0,
-    "da_pasta": false,
-    "contratos": [
-     "00001727000193-2-000003/2025"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "GOIANIA CAMARA MUNICIPAL DE GOIANIA",
-    "chave": "00001727000193-2-000003/2025-CEIS",
-    "mes": "2025-02",
-    "descricao": "a contratada TEIXEIRA IMPRESSAO DIGITAL E SOLUCOES GRAFICAS LTDA (17615848000128) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, SUPERINTENDÊNCIA DA ZONA FRANCA DE MANAUS; de 21/01/2026 a 20/01/2028) durante a vigência do contrato do contrato 00001727000193-2-000003/2025, assinado em 11/02/2025",
+    "descricao": "a contratada TEIXEIRA IMPRESSAO DIGITAL E SOLUCOES GRAFICAS LTDA (17615848000128) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CAETITE - BA; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 00001727000193-2-000003/2025, assinado em 11/02/2025",
     "valor": 217500.0,
     "da_pasta": false,
     "contratos": [
@@ -22315,18 +22262,6 @@
     "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
     "chave": "17497764000137-2-000010/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Suspensão, COMPANHIA DE SANEAMENTO MUNICIPAL JUIZ FORA; de 02/03/2026 a 02/09/2027) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
-    "valor": 1158.15,
-    "da_pasta": false,
-    "contratos": [
-     "17497764000137-2-000010/2025"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
-    "chave": "17497764000137-2-000010/2025-CEIS",
-    "mes": "2025-10",
     "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE ASSIS - SP; de 13/07/2026 a 12/07/2028) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
     "valor": 1158.15,
     "da_pasta": false,
@@ -22351,6 +22286,18 @@
     "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
     "chave": "17497764000137-2-000010/2025-CEIS",
     "mes": "2025-10",
+    "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 25/08/2026 a 25/08/2027) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
+    "valor": 1158.15,
+    "da_pasta": false,
+    "contratos": [
+     "17497764000137-2-000010/2025"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
+    "chave": "17497764000137-2-000010/2025-CEIS",
+    "mes": "2025-10",
     "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE BELO JARDIM - PE; de 24/08/2026 a 24/08/2029) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
     "valor": 1158.15,
     "da_pasta": false,
@@ -22363,7 +22310,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
     "chave": "17497764000137-2-000010/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Prefeitura Municipal de Itapetininga (SP); de 22/05/2026 a 22/05/2029) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
+    "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Suspensão, COMPANHIA DE SANEAMENTO MUNICIPAL JUIZ FORA; de 02/03/2026 a 02/09/2027) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
     "valor": 1158.15,
     "da_pasta": false,
     "contratos": [
@@ -22375,7 +22322,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
     "chave": "17497764000137-2-000010/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 25/08/2026 a 25/08/2027) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
+    "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Prefeitura Municipal de Itapetininga (SP); de 22/05/2026 a 22/05/2029) durante a vigência do contrato do contrato 17497764000137-2-000010/2025, assinado em 20/10/2025",
     "valor": 1158.15,
     "da_pasta": false,
     "contratos": [
@@ -22459,18 +22406,6 @@
     "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
     "chave": "17497764000137-2-000029/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EES-POLÍCIA CIENTÍFICA E.DO ESPÍRITO SANTO; de 19/06/2026 a 18/06/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
-    "valor": 91569.2,
-    "da_pasta": false,
-    "contratos": [
-     "17497764000137-2-000029/2025"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
-    "chave": "17497764000137-2-000029/2025-CEIS",
-    "mes": "2025-10",
     "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE PRUDENTÓPOLIS - PR; de 19/02/2025 a 19/02/2028) na data da assinatura do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
     "valor": 91569.2,
     "da_pasta": false,
@@ -22483,19 +22418,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
     "chave": "17497764000137-2-000029/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, TRIBUNAL DE CONTAS DO ESTADO DO R. DE JANEIRO; de 31/07/2026 a 31/07/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
-    "valor": 91569.2,
-    "da_pasta": false,
-    "contratos": [
-     "17497764000137-2-000029/2025"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
-    "chave": "17497764000137-2-000029/2025-CEIS",
-    "mes": "2025-10",
-    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSELHO REGION. DE ENGENHARIA E AGRONOMIA/PR; de 12/09/2025 a 11/09/2027) na data da assinatura do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
+    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 19/05/2026 a 18/05/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
     "valor": 91569.2,
     "da_pasta": false,
     "contratos": [
@@ -22519,7 +22442,19 @@
     "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
     "chave": "17497764000137-2-000029/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 19/05/2026 a 18/05/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
+    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSELHO REGION. DE ENGENHARIA E AGRONOMIA/PR; de 12/09/2025 a 11/09/2027) na data da assinatura do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
+    "valor": 91569.2,
+    "da_pasta": false,
+    "contratos": [
+     "17497764000137-2-000029/2025"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
+    "chave": "17497764000137-2-000029/2025-CEIS",
+    "mes": "2025-10",
+    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EES-POLÍCIA CIENTÍFICA E.DO ESPÍRITO SANTO; de 19/06/2026 a 18/06/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
     "valor": 91569.2,
     "da_pasta": false,
     "contratos": [
@@ -22553,13 +22488,13 @@
    {
     "tipo": "sancionada",
     "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
-    "chave": "17497764000137-2-000032/2025-CEIS",
+    "chave": "17497764000137-2-000029/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Suspensão, COMPANHIA DE SANEAMENTO MUNICIPAL JUIZ FORA; de 02/03/2026 a 02/09/2027) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
-    "valor": 764.0,
+    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, TRIBUNAL DE CONTAS DO ESTADO DO R. DE JANEIRO; de 31/07/2026 a 31/07/2027) durante a vigência do contrato do contrato 17497764000137-2-000029/2025, assinado em 29/10/2025",
+    "valor": 91569.2,
     "da_pasta": false,
     "contratos": [
-     "17497764000137-2-000032/2025"
+     "17497764000137-2-000029/2025"
     ]
    },
    {
@@ -22591,6 +22526,18 @@
     "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
     "chave": "17497764000137-2-000032/2025-CEIS",
     "mes": "2025-10",
+    "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 25/08/2026 a 25/08/2027) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
+    "valor": 764.0,
+    "da_pasta": false,
+    "contratos": [
+     "17497764000137-2-000032/2025"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
+    "chave": "17497764000137-2-000032/2025-CEIS",
+    "mes": "2025-10",
     "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE BELO JARDIM - PE; de 24/08/2026 a 24/08/2029) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
     "valor": 764.0,
     "da_pasta": false,
@@ -22603,7 +22550,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
     "chave": "17497764000137-2-000032/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Prefeitura Municipal de Itapetininga (SP); de 22/05/2026 a 22/05/2029) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
+    "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Suspensão, COMPANHIA DE SANEAMENTO MUNICIPAL JUIZ FORA; de 02/03/2026 a 02/09/2027) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
     "valor": 764.0,
     "da_pasta": false,
     "contratos": [
@@ -22615,7 +22562,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
     "chave": "17497764000137-2-000032/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 25/08/2026 a 25/08/2027) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
+    "descricao": "a contratada MORK TELECOM PRODUTOS E SERVICOS PARA TELECOMUNICACOES LTDA (13460002000105) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Prefeitura Municipal de Itapetininga (SP); de 22/05/2026 a 22/05/2029) durante a vigência do contrato do contrato 17497764000137-2-000032/2025, assinado em 20/10/2025",
     "valor": 764.0,
     "da_pasta": false,
     "contratos": [
@@ -22663,7 +22610,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
     "chave": "17497764000137-2-000039/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada RENNOVA COMERCIAL LTDA (04597880000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Ministério Público do Estado de Goiás (MPGO); de 16/07/2026 a 16/01/2027) durante a vigência do contrato do contrato 17497764000137-2-000039/2025, assinado em 23/10/2025",
+    "descricao": "a contratada RENNOVA COMERCIAL LTDA (04597880000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, BASE ADMINISTRATIVA DA BDA DE OP.ESPECIAIS; de 10/09/2026 a 10/09/2027) durante a vigência do contrato do contrato 17497764000137-2-000039/2025, assinado em 23/10/2025",
     "valor": 624.0,
     "da_pasta": false,
     "contratos": [
@@ -22675,23 +22622,11 @@
     "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
     "chave": "17497764000137-2-000039/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada RENNOVA COMERCIAL LTDA (04597880000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, BASE ADMINISTRATIVA DA BDA DE OP.ESPECIAIS; de 10/09/2026 a 10/09/2027) durante a vigência do contrato do contrato 17497764000137-2-000039/2025, assinado em 23/10/2025",
+    "descricao": "a contratada RENNOVA COMERCIAL LTDA (04597880000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Ministério Público do Estado de Goiás (MPGO); de 16/07/2026 a 16/01/2027) durante a vigência do contrato do contrato 17497764000137-2-000039/2025, assinado em 23/10/2025",
     "valor": 624.0,
     "da_pasta": false,
     "contratos": [
      "17497764000137-2-000039/2025"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
-    "chave": "17497764000137-2-000042/2025-CEIS",
-    "mes": "2025-10",
-    "descricao": "a contratada GCM COMERCIAL LTDA (43471316000174) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE TERRA RICA - PR; de 02/07/2025 a 02/01/2027) na data da assinatura do contrato 17497764000137-2-000042/2025, assinado em 23/10/2025",
-    "valor": 1300.8,
-    "da_pasta": false,
-    "contratos": [
-     "17497764000137-2-000042/2025"
     ]
    },
    {
@@ -22712,6 +22647,18 @@
     "chave": "17497764000137-2-000042/2025-CEIS",
     "mes": "2025-10",
     "descricao": "a contratada GCM COMERCIAL LTDA (43471316000174) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Urbanizadora Municipal S/A - URBAM; de 18/03/2026 a 18/09/2026) durante a vigência do contrato do contrato 17497764000137-2-000042/2025, assinado em 23/10/2025",
+    "valor": 1300.8,
+    "da_pasta": false,
+    "contratos": [
+     "17497764000137-2-000042/2025"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA URBANA",
+    "chave": "17497764000137-2-000042/2025-CEIS",
+    "mes": "2025-10",
+    "descricao": "a contratada GCM COMERCIAL LTDA (43471316000174) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE TERRA RICA - PR; de 02/07/2025 a 02/01/2027) na data da assinatura do contrato 17497764000137-2-000042/2025, assinado em 23/10/2025",
     "valor": 1300.8,
     "da_pasta": false,
     "contratos": [
@@ -22771,18 +22718,6 @@
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
     "chave": "17577524000142-2-000010/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 17577524000142-2-000010/2025, assinado em 21/10/2025",
-    "valor": 83160.0,
-    "da_pasta": false,
-    "contratos": [
-     "17577524000142-2-000010/2025"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
-    "chave": "17577524000142-2-000010/2025-CEIS",
-    "mes": "2025-10",
     "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Ministério Público do Estado da Paraíba; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 17577524000142-2-000010/2025, assinado em 21/10/2025",
     "valor": 83160.0,
     "da_pasta": false,
@@ -22796,6 +22731,18 @@
     "chave": "17577524000142-2-000010/2025-CEIS",
     "mes": "2025-10",
     "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, MINISTÉRIO PÚBLICO DO ESTADO DA PARAÍBA; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 17577524000142-2-000010/2025, assinado em 21/10/2025",
+    "valor": 83160.0,
+    "da_pasta": false,
+    "contratos": [
+     "17577524000142-2-000010/2025"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
+    "chave": "17577524000142-2-000010/2025-CEIS",
+    "mes": "2025-10",
+    "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 17577524000142-2-000010/2025, assinado em 21/10/2025",
     "valor": 83160.0,
     "da_pasta": false,
     "contratos": [
@@ -22819,7 +22766,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
     "chave": "17577524000142-2-000013/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 23/09/2025 a 23/09/2027) na data da assinatura do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
+    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 01/12/2025 a 30/11/2027) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
     "valor": 7085.0,
     "da_pasta": false,
     "contratos": [
@@ -22843,19 +22790,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
     "chave": "17577524000142-2-000013/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE ENTRE RIOS DO OESTE; de 02/04/2026 a 02/04/2028) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
-    "valor": 7085.0,
-    "da_pasta": false,
-    "contratos": [
-     "17577524000142-2-000013/2025"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
-    "chave": "17577524000142-2-000013/2025-CEIS",
-    "mes": "2025-10",
-    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 01/12/2025 a 30/11/2027) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
+    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 23/09/2025 a 23/09/2027) na data da assinatura do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
     "valor": 7085.0,
     "da_pasta": false,
     "contratos": [
@@ -22891,7 +22826,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
     "chave": "17577524000142-2-000013/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Justiça Federal da Bahia; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
+    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Tribunal Regional Eleitoral do Espírito Santo (TRE-ES); de 25/03/2026 a 24/06/2026) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
     "valor": 7085.0,
     "da_pasta": false,
     "contratos": [
@@ -22903,7 +22838,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
     "chave": "17577524000142-2-000013/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Tribunal Regional Eleitoral do Espírito Santo (TRE-ES); de 25/03/2026 a 24/06/2026) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
+    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE ENTRE RIOS DO OESTE; de 02/04/2026 a 02/04/2028) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
     "valor": 7085.0,
     "da_pasta": false,
     "contratos": [
@@ -22913,13 +22848,13 @@
    {
     "tipo": "sancionada",
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
-    "chave": "17577524000142-2-000017/2025-CEIS",
+    "chave": "17577524000142-2-000013/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada CENTURION COMERCIO E SERVICOS DE INFORMATICA LTDA (22115618000130) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, UNIVERSIDADE FEDERAL DE CAMPINA GRANDE; de 06/08/2026 a 06/02/2027) durante a vigência do contrato do contrato 17577524000142-2-000017/2025, assinado em 21/10/2025",
-    "valor": 1117.36,
+    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Justiça Federal da Bahia; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000013/2025, assinado em 21/10/2025",
+    "valor": 7085.0,
     "da_pasta": false,
     "contratos": [
-     "17577524000142-2-000017/2025"
+     "17577524000142-2-000013/2025"
     ]
    },
    {
@@ -22949,6 +22884,18 @@
    {
     "tipo": "sancionada",
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
+    "chave": "17577524000142-2-000017/2025-CEIS",
+    "mes": "2025-10",
+    "descricao": "a contratada CENTURION COMERCIO E SERVICOS DE INFORMATICA LTDA (22115618000130) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, UNIVERSIDADE FEDERAL DE CAMPINA GRANDE; de 06/08/2026 a 06/02/2027) durante a vigência do contrato do contrato 17577524000142-2-000017/2025, assinado em 21/10/2025",
+    "valor": 1117.36,
+    "da_pasta": false,
+    "contratos": [
+     "17577524000142-2-000017/2025"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
     "chave": "17577524000142-2-000019/2025-CEIS",
     "mes": "2025-10",
     "descricao": "a contratada SOLUCAO MATERIAIS E SERVICOS LTDA (48920400000141) consta no CEIS (Declaração de Inidoneidade com prazo determinado, EAM-SECRETARIA DE ESTADO JUS.DIREITOS HUMANOS; de 24/07/2025 a 24/07/2028) na data da assinatura do contrato 17577524000142-2-000019/2025, assinado em 21/10/2025",
@@ -22963,7 +22910,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
     "chave": "17577524000142-2-000019/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada SOLUCAO MATERIAIS E SERVICOS LTDA (48920400000141) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, FUNDACAO OSWALDO CRUZ; de 23/09/2025 a 23/09/2028) na data da assinatura do contrato 17577524000142-2-000019/2025, assinado em 21/10/2025",
+    "descricao": "a contratada SOLUCAO MATERIAIS E SERVICOS LTDA (48920400000141) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Secretaria de Estado de Justiça e Cidadania do DF; de 25/08/2025 a 24/08/2028) na data da assinatura do contrato 17577524000142-2-000019/2025, assinado em 21/10/2025",
     "valor": 120.0,
     "da_pasta": false,
     "contratos": [
@@ -22975,7 +22922,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
     "chave": "17577524000142-2-000019/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada SOLUCAO MATERIAIS E SERVICOS LTDA (48920400000141) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Secretaria de Estado de Justiça e Cidadania do DF; de 25/08/2025 a 24/08/2028) na data da assinatura do contrato 17577524000142-2-000019/2025, assinado em 21/10/2025",
+    "descricao": "a contratada SOLUCAO MATERIAIS E SERVICOS LTDA (48920400000141) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, FUNDACAO OSWALDO CRUZ; de 23/09/2025 a 23/09/2028) na data da assinatura do contrato 17577524000142-2-000019/2025, assinado em 21/10/2025",
     "valor": 120.0,
     "da_pasta": false,
     "contratos": [
@@ -23011,7 +22958,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000078/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA DA SEGURANCA PUBLICA; de 19/08/2025 a 20/08/2028) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
+    "descricao": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, TRIBUNAL REGIONAL ELEITORAL/MT; de 12/03/2026 a 12/09/2027) durante a vigência do contrato do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
     "valor": 1380.0,
     "da_pasta": false,
     "contratos": [
@@ -23035,19 +22982,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000078/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, TRIBUNAL REGIONAL ELEITORAL/MT; de 12/03/2026 a 12/09/2027) durante a vigência do contrato do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
-    "valor": 1380.0,
-    "da_pasta": false,
-    "contratos": [
-     "25141524000123-2-000078/2025"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
-    "chave": "25141524000123-2-000078/2025-CEIS",
-    "mes": "2025-10",
-    "descricao": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Suspensão, TRIBUNAL REGIONAL FEDERAL - 3A REGIAO; de 19/02/2025 a 18/02/2027) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
+    "descricao": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA DA SEGURANCA PUBLICA; de 19/08/2025 a 20/08/2028) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
     "valor": 1380.0,
     "da_pasta": false,
     "contratos": [
@@ -23071,7 +23006,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000078/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Tribunal Regional Federal da 3ª Região (TRF-3); de 19/02/2025 a 18/02/2027) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
+    "descricao": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Suspensão, TRIBUNAL REGIONAL FEDERAL - 3A REGIAO; de 19/02/2025 a 18/02/2027) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
     "valor": 1380.0,
     "da_pasta": false,
     "contratos": [
@@ -23093,9 +23028,21 @@
    {
     "tipo": "sancionada",
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
+    "chave": "25141524000123-2-000078/2025-CEIS",
+    "mes": "2025-10",
+    "descricao": "a contratada RRA COMERCIO ELETRO-FONIA LTDA (44307153000151) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Tribunal Regional Federal da 3ª Região (TRF-3); de 19/02/2025 a 18/02/2027) na data da assinatura do contrato 25141524000123-2-000078/2025, assinado em 21/10/2025",
+    "valor": 1380.0,
+    "da_pasta": false,
+    "contratos": [
+     "25141524000123-2-000078/2025"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000080/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 23/09/2025 a 23/09/2027) na data da assinatura do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
+    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 01/12/2025 a 30/11/2027) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
     "valor": 5280.0,
     "da_pasta": false,
     "contratos": [
@@ -23119,19 +23066,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000080/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE ENTRE RIOS DO OESTE; de 02/04/2026 a 02/04/2028) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
-    "valor": 5280.0,
-    "da_pasta": false,
-    "contratos": [
-     "25141524000123-2-000080/2025"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
-    "chave": "25141524000123-2-000080/2025-CEIS",
-    "mes": "2025-10",
-    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 01/12/2025 a 30/11/2027) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
+    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, ESP-SECRETARIA ADMINISTRACAO PENITENCIARIA; de 23/09/2025 a 23/09/2027) na data da assinatura do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
     "valor": 5280.0,
     "da_pasta": false,
     "contratos": [
@@ -23167,7 +23102,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000080/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Justiça Federal da Bahia; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
+    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Tribunal Regional Eleitoral do Espírito Santo (TRE-ES); de 25/03/2026 a 24/06/2026) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
     "valor": 5280.0,
     "da_pasta": false,
     "contratos": [
@@ -23179,7 +23114,19 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000080/2025-CEIS",
     "mes": "2025-10",
-    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Tribunal Regional Eleitoral do Espírito Santo (TRE-ES); de 25/03/2026 a 24/06/2026) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
+    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE ENTRE RIOS DO OESTE; de 02/04/2026 a 02/04/2028) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
+    "valor": 5280.0,
+    "da_pasta": false,
+    "contratos": [
+     "25141524000123-2-000080/2025"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
+    "chave": "25141524000123-2-000080/2025-CEIS",
+    "mes": "2025-10",
+    "descricao": "a contratada 57.842.708 MARIELE BEZERRA MARTINS (57842708000107) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Justiça Federal da Bahia; de 01/07/2026 a 01/07/2027) durante a vigência do contrato do contrato 25141524000123-2-000080/2025, assinado em 21/10/2025",
     "valor": 5280.0,
     "da_pasta": false,
     "contratos": [
@@ -25011,18 +24958,6 @@
     "orgao": "SECRETARIA MUNICIPAL DE INOVACAO, CIENCIA E TECNOLOGIA",
     "chave": "40475427000160-2-000008/2025-CEIS",
     "mes": "2025-11",
-    "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 40475427000160-2-000008/2025, assinado em 12/11/2025",
-    "valor": 11550.0,
-    "da_pasta": false,
-    "contratos": [
-     "40475427000160-2-000008/2025"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE INOVACAO, CIENCIA E TECNOLOGIA",
-    "chave": "40475427000160-2-000008/2025-CEIS",
-    "mes": "2025-11",
     "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Ministério Público do Estado da Paraíba; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 40475427000160-2-000008/2025, assinado em 12/11/2025",
     "valor": 11550.0,
     "da_pasta": false,
@@ -25036,6 +24971,18 @@
     "chave": "40475427000160-2-000008/2025-CEIS",
     "mes": "2025-11",
     "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, MINISTÉRIO PÚBLICO DO ESTADO DA PARAÍBA; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 40475427000160-2-000008/2025, assinado em 12/11/2025",
+    "valor": 11550.0,
+    "da_pasta": false,
+    "contratos": [
+     "40475427000160-2-000008/2025"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "SECRETARIA MUNICIPAL DE INOVACAO, CIENCIA E TECNOLOGIA",
+    "chave": "40475427000160-2-000008/2025-CEIS",
+    "mes": "2025-11",
+    "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) durante a vigência do contrato do contrato 40475427000160-2-000008/2025, assinado em 12/11/2025",
     "valor": 11550.0,
     "da_pasta": false,
     "contratos": [
@@ -28473,18 +28420,6 @@
     "orgao": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL-FMAS",
     "chave": "01393989000103-2-000003/2026-CEIS",
     "mes": "2026-04",
-    "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 01393989000103-2-000003/2026, assinado em 26/03/2026",
-    "valor": 46200.0,
-    "da_pasta": true,
-    "contratos": [
-     "01393989000103-2-000003/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL-FMAS",
-    "chave": "01393989000103-2-000003/2026-CEIS",
-    "mes": "2026-04",
     "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Ministério Público do Estado da Paraíba; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 01393989000103-2-000003/2026, assinado em 26/03/2026",
     "valor": 46200.0,
     "da_pasta": true,
@@ -28498,6 +28433,18 @@
     "chave": "01393989000103-2-000003/2026-CEIS",
     "mes": "2026-04",
     "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, MINISTÉRIO PÚBLICO DO ESTADO DA PARAÍBA; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 01393989000103-2-000003/2026, assinado em 26/03/2026",
+    "valor": 46200.0,
+    "da_pasta": true,
+    "contratos": [
+     "01393989000103-2-000003/2026"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL-FMAS",
+    "chave": "01393989000103-2-000003/2026-CEIS",
+    "mes": "2026-04",
+    "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 01393989000103-2-000003/2026, assinado em 26/03/2026",
     "valor": 46200.0,
     "da_pasta": true,
     "contratos": [
@@ -28545,18 +28492,6 @@
     "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
     "chave": "04973965000111-2-000009/2026-CEIS",
     "mes": "2026-04",
-    "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 04973965000111-2-000009/2026, assinado em 27/04/2026",
-    "valor": 115500.0,
-    "da_pasta": false,
-    "contratos": [
-     "04973965000111-2-000009/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
-    "chave": "04973965000111-2-000009/2026-CEIS",
-    "mes": "2026-04",
     "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, Ministério Público do Estado da Paraíba; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 04973965000111-2-000009/2026, assinado em 27/04/2026",
     "valor": 115500.0,
     "da_pasta": false,
@@ -28570,6 +28505,18 @@
     "chave": "04973965000111-2-000009/2026-CEIS",
     "mes": "2026-04",
     "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Declaração de Inidoneidade com prazo determinado, MINISTÉRIO PÚBLICO DO ESTADO DA PARAÍBA; de 08/05/2026 a 08/05/2029) durante a vigência do contrato do contrato 04973965000111-2-000009/2026, assinado em 27/04/2026",
+    "valor": 115500.0,
+    "da_pasta": false,
+    "contratos": [
+     "04973965000111-2-000009/2026"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
+    "chave": "04973965000111-2-000009/2026-CEIS",
+    "mes": "2026-04",
+    "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 04973965000111-2-000009/2026, assinado em 27/04/2026",
     "valor": 115500.0,
     "da_pasta": false,
     "contratos": [
@@ -28629,7 +28576,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000030/2026-CEIS",
     "mes": "2026-04",
-    "descricao": "a contratada INFINITI EMPREENDIMENTOS LTDA (23829339000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE BELO JARDIM - PE; de 05/12/2025 a 05/12/2028) na data da assinatura do contrato 25141524000123-2-000030/2026, assinado em 06/04/2026",
+    "descricao": "a contratada INFINITI EMPREENDIMENTOS LTDA (23829339000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CAMPO BELO-MG; de 12/06/2026 a 12/06/2028) durante a vigência do contrato do contrato 25141524000123-2-000030/2026, assinado em 06/04/2026",
     "valor": 177840.0,
     "da_pasta": false,
     "contratos": [
@@ -28641,7 +28588,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000030/2026-CEIS",
     "mes": "2026-04",
-    "descricao": "a contratada INFINITI EMPREENDIMENTOS LTDA (23829339000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CAMPO BELO-MG; de 12/06/2026 a 12/06/2028) durante a vigência do contrato do contrato 25141524000123-2-000030/2026, assinado em 06/04/2026",
+    "descricao": "a contratada INFINITI EMPREENDIMENTOS LTDA (23829339000109) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE BELO JARDIM - PE; de 05/12/2025 a 05/12/2028) na data da assinatura do contrato 25141524000123-2-000030/2026, assinado em 06/04/2026",
     "valor": 177840.0,
     "da_pasta": false,
     "contratos": [
@@ -28665,7 +28612,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000031/2026-CNEP",
     "mes": "2026-04",
-    "descricao": "a contratada MEDIC STOCK COMERCIO DE PRODUTOS MEDICOS HOSPITALARES LTDA (05997927000161) consta no CNEP (Multa, Secretaria de Estado de Controle e Transparência - (SECONT/Espírito Santo); de 02/10/2023 a sem prazo) na data da assinatura do contrato 25141524000123-2-000031/2026, assinado em 06/04/2026",
+    "descricao": "a contratada MEDIC STOCK COMERCIO DE PRODUTOS MEDICOS HOSPITALARES LTDA (05997927000161) consta no CNEP (Publicação extraordinária da decisão condenatória, Secretaria de Estado de Controle e Transparência - (SECONT/Espírito Santo); de 02/10/2023 a sem prazo) na data da assinatura do contrato 25141524000123-2-000031/2026, assinado em 06/04/2026",
     "valor": 6264.0,
     "da_pasta": false,
     "contratos": [
@@ -28677,23 +28624,11 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000031/2026-CNEP",
     "mes": "2026-04",
-    "descricao": "a contratada MEDIC STOCK COMERCIO DE PRODUTOS MEDICOS HOSPITALARES LTDA (05997927000161) consta no CNEP (Publicação extraordinária da decisão condenatória, Secretaria de Estado de Controle e Transparência - (SECONT/Espírito Santo); de 02/10/2023 a sem prazo) na data da assinatura do contrato 25141524000123-2-000031/2026, assinado em 06/04/2026",
+    "descricao": "a contratada MEDIC STOCK COMERCIO DE PRODUTOS MEDICOS HOSPITALARES LTDA (05997927000161) consta no CNEP (Multa, Secretaria de Estado de Controle e Transparência - (SECONT/Espírito Santo); de 02/10/2023 a sem prazo) na data da assinatura do contrato 25141524000123-2-000031/2026, assinado em 06/04/2026",
     "valor": 6264.0,
     "da_pasta": false,
     "contratos": [
      "25141524000123-2-000031/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
-    "chave": "25141524000123-2-000038/2026-CEIS",
-    "mes": "2026-04",
-    "descricao": "a contratada MULTIFARMA COMERCIO E REPRESENTACOES LTDA. (21681325000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de São José dos Campos (SP); de 26/06/2026 a 26/12/2026) durante a vigência do contrato do contrato 25141524000123-2-000038/2026, assinado em 06/04/2026",
-    "valor": 114660.0,
-    "da_pasta": false,
-    "contratos": [
-     "25141524000123-2-000038/2026"
     ]
    },
    {
@@ -30431,18 +30366,6 @@
     "orgao": "ESCRITORIO DE PRIORIDADES ESTRATEGICAS",
     "chave": "40489303000134-2-000002/2026-CEIS",
     "mes": "2026-05",
-    "descricao": "a contratada QUANTICA DISTRIBUIDORA E SOLUCOES EM TECNOLOGIA LTDA (10939454000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 23/07/2026 a 23/07/2027) durante a vigência do contrato do contrato 40489303000134-2-000002/2026, assinado em 05/03/2026",
-    "valor": 30600.0,
-    "da_pasta": false,
-    "contratos": [
-     "40489303000134-2-000002/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "ESCRITORIO DE PRIORIDADES ESTRATEGICAS",
-    "chave": "40489303000134-2-000002/2026-CEIS",
-    "mes": "2026-05",
     "descricao": "a contratada QUANTICA DISTRIBUIDORA E SOLUCOES EM TECNOLOGIA LTDA (10939454000186) consta no CEIS (Suspensão, EDF-SECRETARIA DE ADMINISTRAÇÃO PENITENCIÁRIA; de 13/03/2026 a 13/03/2028) durante a vigência do contrato do contrato 40489303000134-2-000002/2026, assinado em 05/03/2026",
     "valor": 30600.0,
     "da_pasta": false,
@@ -30456,6 +30379,18 @@
     "chave": "40489303000134-2-000002/2026-CEIS",
     "mes": "2026-05",
     "descricao": "a contratada QUANTICA DISTRIBUIDORA E SOLUCOES EM TECNOLOGIA LTDA (10939454000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE CANDÓI - PR; de 10/08/2026 a 10/08/2028) durante a vigência do contrato do contrato 40489303000134-2-000002/2026, assinado em 05/03/2026",
+    "valor": 30600.0,
+    "da_pasta": false,
+    "contratos": [
+     "40489303000134-2-000002/2026"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "ESCRITORIO DE PRIORIDADES ESTRATEGICAS",
+    "chave": "40489303000134-2-000002/2026-CEIS",
+    "mes": "2026-05",
+    "descricao": "a contratada QUANTICA DISTRIBUIDORA E SOLUCOES EM TECNOLOGIA LTDA (10939454000186) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 23/07/2026 a 23/07/2027) durante a vigência do contrato do contrato 40489303000134-2-000002/2026, assinado em 05/03/2026",
     "valor": 30600.0,
     "da_pasta": false,
     "contratos": [
@@ -32845,7 +32780,7 @@
     "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
     "chave": "04973965000111-2-000024/2026-CEIS",
     "mes": "2026-07",
-    "descricao": "a contratada KASA KOMPLETA COMERCIO E SERVICOS LTDA (04932770000123) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE SENGES; de 14/08/2025 a 14/08/2027) na data da assinatura do contrato 04973965000111-2-000024/2026, assinado em 14/07/2026",
+    "descricao": "a contratada KASA KOMPLETA COMERCIO E SERVICOS LTDA (04932770000123) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE JARAGUA DO SUL - SC; de 18/03/2026 a 18/03/2027) na data da assinatura do contrato 04973965000111-2-000024/2026, assinado em 14/07/2026",
     "valor": 3050.0,
     "da_pasta": false,
     "contratos": [
@@ -32857,11 +32792,23 @@
     "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
     "chave": "04973965000111-2-000024/2026-CEIS",
     "mes": "2026-07",
-    "descricao": "a contratada KASA KOMPLETA COMERCIO E SERVICOS LTDA (04932770000123) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE JARAGUA DO SUL - SC; de 18/03/2026 a 18/03/2027) na data da assinatura do contrato 04973965000111-2-000024/2026, assinado em 14/07/2026",
+    "descricao": "a contratada KASA KOMPLETA COMERCIO E SERVICOS LTDA (04932770000123) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE SENGES; de 14/08/2025 a 14/08/2027) na data da assinatura do contrato 04973965000111-2-000024/2026, assinado em 14/07/2026",
     "valor": 3050.0,
     "da_pasta": false,
     "contratos": [
      "04973965000111-2-000024/2026"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
+    "chave": "04973965000111-2-000025/2026-CEIS",
+    "mes": "2026-07",
+    "descricao": "a contratada 57.200.023 PAMELA ELISIANO RODRIGUES MOREIRA (57200023000167) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PRESIDENCIA DA REPUBLICA; de 30/12/2026 a 30/12/2027) durante a vigência do contrato do contrato 04973965000111-2-000025/2026, assinado em 14/07/2026",
+    "valor": 323.9,
+    "da_pasta": false,
+    "contratos": [
+     "04973965000111-2-000025/2026"
     ]
    },
    {
@@ -32881,18 +32828,6 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000094/2026-CEIS",
     "mes": "2026-07",
-    "descricao": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 24/11/2026 a 24/03/2027) durante a vigência do contrato do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
-    "valor": 313087.4,
-    "da_pasta": false,
-    "contratos": [
-     "25141524000123-2-000094/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
-    "chave": "25141524000123-2-000094/2026-CEIS",
-    "mes": "2026-07",
     "descricao": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, FUNDO CONSTITUCIONAL DO DISTRITO FEDERAL; de 30/04/2026 a 30/04/2028) na data da assinatura do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
     "valor": 313087.4,
     "da_pasta": false,
@@ -32905,7 +32840,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000094/2026-CEIS",
     "mes": "2026-07",
-    "descricao": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EDF-SECRETARIA DE ESTADO DE ECONOMIA DO DF; de 30/04/2026 a 30/04/2028) na data da assinatura do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
+    "descricao": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 24/11/2026 a 24/03/2027) durante a vigência do contrato do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
     "valor": 313087.4,
     "da_pasta": false,
     "contratos": [
@@ -32917,7 +32852,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000094/2026-CEIS",
     "mes": "2026-07",
-    "descricao": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 03/09/2026 a 03/03/2027) durante a vigência do contrato do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
+    "descricao": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Pinhais (PR); de 11/12/2026 a 11/01/2027) durante a vigência do contrato do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
     "valor": 313087.4,
     "da_pasta": false,
     "contratos": [
@@ -32941,7 +32876,19 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000094/2026-CEIS",
     "mes": "2026-07",
-    "descricao": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Pinhais (PR); de 11/12/2026 a 11/01/2027) durante a vigência do contrato do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
+    "descricao": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 03/09/2026 a 03/03/2027) durante a vigência do contrato do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
+    "valor": 313087.4,
+    "da_pasta": false,
+    "contratos": [
+     "25141524000123-2-000094/2026"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
+    "chave": "25141524000123-2-000094/2026-CEIS",
+    "mes": "2026-07",
+    "descricao": "a contratada LIDER BANDEIRAS E UNIFORMES LTDA (50615423000194) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EDF-SECRETARIA DE ESTADO DE ECONOMIA DO DF; de 30/04/2026 a 30/04/2028) na data da assinatura do contrato 25141524000123-2-000094/2026, assinado em 19/06/2026",
     "valor": 313087.4,
     "da_pasta": false,
     "contratos": [
@@ -32965,7 +32912,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000098/2026-CEIS",
     "mes": "2026-07",
-    "descricao": "a contratada IMEDIATA DISTRIBUIDORA DE PRODUTOS PARA A SAUDE LTDA (36590911000163) consta no CEIS (Suspensão, GRUPO HOSPITALAR CONCEICAO; de 15/09/2026 a 14/09/2027) durante a vigência do contrato do contrato 25141524000123-2-000098/2026, assinado em 03/07/2026",
+    "descricao": "a contratada IMEDIATA DISTRIBUIDORA DE PRODUTOS PARA A SAUDE LTDA (36590911000163) consta no CEIS (Suspensão, EMPRESA BRASILEIRA DE SERVIÇOS HOSPITALARES; de 07/10/2026 a 07/04/2027) durante a vigência do contrato do contrato 25141524000123-2-000098/2026, assinado em 03/07/2026",
     "valor": 106859.0,
     "da_pasta": false,
     "contratos": [
@@ -32977,7 +32924,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-000098/2026-CEIS",
     "mes": "2026-07",
-    "descricao": "a contratada IMEDIATA DISTRIBUIDORA DE PRODUTOS PARA A SAUDE LTDA (36590911000163) consta no CEIS (Suspensão, EMPRESA BRASILEIRA DE SERVIÇOS HOSPITALARES; de 07/10/2026 a 07/04/2027) durante a vigência do contrato do contrato 25141524000123-2-000098/2026, assinado em 03/07/2026",
+    "descricao": "a contratada IMEDIATA DISTRIBUIDORA DE PRODUTOS PARA A SAUDE LTDA (36590911000163) consta no CEIS (Suspensão, GRUPO HOSPITALAR CONCEICAO; de 15/09/2026 a 14/09/2027) durante a vigência do contrato do contrato 25141524000123-2-000098/2026, assinado em 03/07/2026",
     "valor": 106859.0,
     "da_pasta": false,
     "contratos": [
@@ -36462,18 +36409,6 @@
     "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
     "chave": "04973965000111-2-000048/2026-CEIS",
     "mes": "2026-09",
-    "descricao": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, MSC-PREFEITURA MUNICIPAL DE SÃO JOÃO BATISTA; de 11/06/2026 a 11/06/2028) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
-    "valor": 21714.0,
-    "da_pasta": false,
-    "contratos": [
-     "04973965000111-2-000048/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
-    "chave": "04973965000111-2-000048/2026-CEIS",
-    "mes": "2026-09",
     "descricao": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE FERNANDOPOLIS - SP; de 11/05/2026 a 11/05/2027) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
     "valor": 21714.0,
     "da_pasta": false,
@@ -36486,7 +36421,7 @@
     "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
     "chave": "04973965000111-2-000048/2026-CEIS",
     "mes": "2026-09",
-    "descricao": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE CARMO DO RIO CLARO; de 01/04/2026 a 01/04/2029) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
+    "descricao": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, MSC-PREFEITURA MUNICIPAL DE SÃO JOÃO BATISTA; de 11/06/2026 a 11/06/2028) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
     "valor": 21714.0,
     "da_pasta": false,
     "contratos": [
@@ -36510,6 +36445,18 @@
     "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
     "chave": "04973965000111-2-000048/2026-CEIS",
     "mes": "2026-09",
+    "descricao": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de João Pessoa (PB); de 17/07/2026 a 17/07/2027) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
+    "valor": 21714.0,
+    "da_pasta": false,
+    "contratos": [
+     "04973965000111-2-000048/2026"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
+    "chave": "04973965000111-2-000048/2026-CEIS",
+    "mes": "2026-09",
     "descricao": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CONCORDIA - SC; de 08/09/2026 a 08/09/2028) durante a vigência do contrato do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
     "valor": 21714.0,
     "da_pasta": false,
@@ -36522,7 +36469,7 @@
     "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
     "chave": "04973965000111-2-000048/2026-CEIS",
     "mes": "2026-09",
-    "descricao": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de João Pessoa (PB); de 17/07/2026 a 17/07/2027) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
+    "descricao": "a contratada AK INOVACOES LTDA (53696164000161) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE CARMO DO RIO CLARO; de 01/04/2026 a 01/04/2029) na data da assinatura do contrato 04973965000111-2-000048/2026, assinado em 24/08/2026",
     "valor": 21714.0,
     "da_pasta": false,
     "contratos": [
@@ -36534,7 +36481,19 @@
     "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
     "chave": "04973965000111-2-000056/2026-CEIS",
     "mes": "2026-09",
-    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/12/2025 a 30/12/2026) na data da assinatura do contrato 04973965000111-2-000056/2026, assinado em 04/09/2026",
+    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DA AERONAUTICA; de 09/07/2026 a 09/07/2028) na data da assinatura do contrato 04973965000111-2-000056/2026, assinado em 04/09/2026",
+    "valor": 66300.0,
+    "da_pasta": false,
+    "contratos": [
+     "04973965000111-2-000056/2026"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
+    "chave": "04973965000111-2-000056/2026-CEIS",
+    "mes": "2026-09",
+    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/11/2026 a 26/01/2029) durante a vigência do contrato do contrato 04973965000111-2-000056/2026, assinado em 04/09/2026",
     "valor": 66300.0,
     "da_pasta": false,
     "contratos": [
@@ -36568,30 +36527,6 @@
    {
     "tipo": "sancionada",
     "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
-    "chave": "04973965000111-2-000056/2026-CEIS",
-    "mes": "2026-09",
-    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/11/2026 a 26/01/2029) durante a vigência do contrato do contrato 04973965000111-2-000056/2026, assinado em 04/09/2026",
-    "valor": 66300.0,
-    "da_pasta": false,
-    "contratos": [
-     "04973965000111-2-000056/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
-    "chave": "04973965000111-2-000056/2026-CEIS",
-    "mes": "2026-09",
-    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DA AERONAUTICA; de 09/07/2026 a 09/07/2028) na data da assinatura do contrato 04973965000111-2-000056/2026, assinado em 04/09/2026",
-    "valor": 66300.0,
-    "da_pasta": false,
-    "contratos": [
-     "04973965000111-2-000056/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
     "chave": "04973965000111-2-000057/2026-CEIS",
     "mes": "2026-09",
     "descricao": "a contratada UPA CONSTRUCOES E REFORMAS LTDA (32303542000120) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, MINISTERIO PUBLICO DA UNIAO; de 14/12/2026 a 23/02/2027) durante a vigência do contrato do contrato 04973965000111-2-000057/2026, assinado em 09/09/2026",
@@ -36599,6 +36534,18 @@
     "da_pasta": false,
     "contratos": [
      "04973965000111-2-000057/2026"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
+    "chave": "04973965000111-2-000059/2026-CEIS",
+    "mes": "2026-09",
+    "descricao": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CAMARA MUNICIPAL DE PIRACICABA - SP; de 18/11/2025 a 17/11/2027) na data da assinatura do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
+    "valor": 22320.0,
+    "da_pasta": false,
+    "contratos": [
+     "04973965000111-2-000059/2026"
     ]
    },
    {
@@ -36642,18 +36589,6 @@
     "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
     "chave": "04973965000111-2-000059/2026-CEIS",
     "mes": "2026-09",
-    "descricao": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CAMARA MUNICIPAL DE PIRACICABA - SP; de 18/11/2025 a 17/11/2027) na data da assinatura do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
-    "valor": 22320.0,
-    "da_pasta": false,
-    "contratos": [
-     "04973965000111-2-000059/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "FUNDO MUNICIPAL DE MANUTENCAO E DESENVOLVIMENTO DO ENSINO",
-    "chave": "04973965000111-2-000059/2026-CEIS",
-    "mes": "2026-09",
     "descricao": "a contratada ROGER ANDRE BRAUN (29253577000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Câmara Municipal de São José (SC); de 05/05/2026 a 05/05/2027) na data da assinatura do contrato 04973965000111-2-000059/2026, assinado em 15/09/2026",
     "valor": 22320.0,
     "da_pasta": false,
@@ -36667,18 +36602,6 @@
     "chave": "08931821000153-2-000025/2026-CEIS",
     "mes": "2026-09",
     "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, JUSTICA ELEITORAL; de 04/11/2025 a 04/11/2028) na data da assinatura do contrato 08931821000153-2-000025/2026, assinado em 28/11/2025",
-    "valor": 33264.0,
-    "da_pasta": false,
-    "contratos": [
-     "08931821000153-2-000025/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "AGENCIA MUNICIPAL DE MEIO AMBIENTE - AMMA",
-    "chave": "08931821000153-2-000025/2026-CEIS",
-    "mes": "2026-09",
-    "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 08931821000153-2-000025/2026, assinado em 28/11/2025",
     "valor": 33264.0,
     "da_pasta": false,
     "contratos": [
@@ -36711,14 +36634,14 @@
    },
    {
     "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
-    "chave": "17577524000142-2-000029/2026-CEIS",
+    "orgao": "AGENCIA MUNICIPAL DE MEIO AMBIENTE - AMMA",
+    "chave": "08931821000153-2-000025/2026-CEIS",
     "mes": "2026-09",
-    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/12/2025 a 30/12/2026) na data da assinatura do contrato 17577524000142-2-000029/2026, assinado em 18/03/2026",
-    "valor": 103470.35,
+    "descricao": "a contratada CAFE COLISEU LTDA (42619993000124) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPR - MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ; de 26/11/2025 a 26/11/2028) na data da assinatura do contrato 08931821000153-2-000025/2026, assinado em 28/11/2025",
+    "valor": 33264.0,
     "da_pasta": false,
     "contratos": [
-     "17577524000142-2-000029/2026"
+     "08931821000153-2-000025/2026"
     ]
    },
    {
@@ -36750,7 +36673,19 @@
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
     "chave": "17577524000142-2-000049/2026-CEIS",
     "mes": "2026-09",
-    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/12/2025 a 30/12/2026) na data da assinatura do contrato 17577524000142-2-000049/2026, assinado em 04/09/2026",
+    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DA AERONAUTICA; de 09/07/2026 a 09/07/2028) na data da assinatura do contrato 17577524000142-2-000049/2026, assinado em 04/09/2026",
+    "valor": 31292.16,
+    "da_pasta": false,
+    "contratos": [
+     "17577524000142-2-000049/2026"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
+    "chave": "17577524000142-2-000049/2026-CEIS",
+    "mes": "2026-09",
+    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/11/2026 a 26/01/2029) durante a vigência do contrato do contrato 17577524000142-2-000049/2026, assinado em 04/09/2026",
     "valor": 31292.16,
     "da_pasta": false,
     "contratos": [
@@ -36775,30 +36710,6 @@
     "chave": "17577524000142-2-000049/2026-CEIS",
     "mes": "2026-09",
     "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PRESIDENCIA DA REPUBLICA; de 31/07/2026 a 31/07/2028) na data da assinatura do contrato 17577524000142-2-000049/2026, assinado em 04/09/2026",
-    "valor": 31292.16,
-    "da_pasta": false,
-    "contratos": [
-     "17577524000142-2-000049/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
-    "chave": "17577524000142-2-000049/2026-CEIS",
-    "mes": "2026-09",
-    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/11/2026 a 26/01/2029) durante a vigência do contrato do contrato 17577524000142-2-000049/2026, assinado em 04/09/2026",
-    "valor": 31292.16,
-    "da_pasta": false,
-    "contratos": [
-     "17577524000142-2-000049/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
-    "chave": "17577524000142-2-000049/2026-CEIS",
-    "mes": "2026-09",
-    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DA AERONAUTICA; de 09/07/2026 a 09/07/2028) na data da assinatura do contrato 17577524000142-2-000049/2026, assinado em 04/09/2026",
     "valor": 31292.16,
     "da_pasta": false,
     "contratos": [
@@ -38617,7 +38528,19 @@
     "orgao": "AGENCIA MUNICIPAL DE MEIO AMBIENTE - AMMA",
     "chave": "08931821000153-2-000029/2026-CEIS",
     "mes": "2026-10",
-    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/12/2025 a 30/12/2026) na data da assinatura do contrato 08931821000153-2-000029/2026, assinado em 18/03/2026",
+    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DA AERONAUTICA; de 09/07/2026 a 09/07/2028) durante a vigência do contrato do contrato 08931821000153-2-000029/2026, assinado em 18/03/2026",
+    "valor": 103470.35,
+    "da_pasta": false,
+    "contratos": [
+     "08931821000153-2-000029/2026"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "AGENCIA MUNICIPAL DE MEIO AMBIENTE - AMMA",
+    "chave": "08931821000153-2-000029/2026-CEIS",
+    "mes": "2026-10",
+    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/11/2026 a 26/01/2029) durante a vigência do contrato do contrato 08931821000153-2-000029/2026, assinado em 18/03/2026",
     "valor": 103470.35,
     "da_pasta": false,
     "contratos": [
@@ -38642,30 +38565,6 @@
     "chave": "08931821000153-2-000029/2026-CEIS",
     "mes": "2026-10",
     "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PRESIDENCIA DA REPUBLICA; de 31/07/2026 a 31/07/2028) durante a vigência do contrato do contrato 08931821000153-2-000029/2026, assinado em 18/03/2026",
-    "valor": 103470.35,
-    "da_pasta": false,
-    "contratos": [
-     "08931821000153-2-000029/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "AGENCIA MUNICIPAL DE MEIO AMBIENTE - AMMA",
-    "chave": "08931821000153-2-000029/2026-CEIS",
-    "mes": "2026-10",
-    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 30/11/2026 a 26/01/2029) durante a vigência do contrato do contrato 08931821000153-2-000029/2026, assinado em 18/03/2026",
-    "valor": 103470.35,
-    "da_pasta": false,
-    "contratos": [
-     "08931821000153-2-000029/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "AGENCIA MUNICIPAL DE MEIO AMBIENTE - AMMA",
-    "chave": "08931821000153-2-000029/2026-CEIS",
-    "mes": "2026-10",
-    "descricao": "a contratada UNIVERSO ATACADISTA MATERIAIS PARA CONSTRUCAO LTDA (43881723000150) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DA AERONAUTICA; de 09/07/2026 a 09/07/2028) durante a vigência do contrato do contrato 08931821000153-2-000029/2026, assinado em 18/03/2026",
     "valor": 103470.35,
     "da_pasta": false,
     "contratos": [
@@ -40493,18 +40392,6 @@
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
     "chave": "17577524000142-2-000117/2026-CEIS",
     "mes": "2026-11",
-    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EES-POLÍCIA CIENTÍFICA E.DO ESPÍRITO SANTO; de 19/06/2026 a 18/06/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
-    "valor": 91569.2,
-    "da_pasta": false,
-    "contratos": [
-     "17577524000142-2-000117/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
-    "chave": "17577524000142-2-000117/2026-CEIS",
-    "mes": "2026-11",
     "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA DE PRUDENTÓPOLIS - PR; de 19/02/2025 a 19/02/2028) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
     "valor": 91569.2,
     "da_pasta": false,
@@ -40517,19 +40404,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
     "chave": "17577524000142-2-000117/2026-CEIS",
     "mes": "2026-11",
-    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, TRIBUNAL DE CONTAS DO ESTADO DO R. DE JANEIRO; de 31/07/2026 a 31/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
-    "valor": 91569.2,
-    "da_pasta": false,
-    "contratos": [
-     "17577524000142-2-000117/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
-    "chave": "17577524000142-2-000117/2026-CEIS",
-    "mes": "2026-11",
-    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSELHO REGION. DE ENGENHARIA E AGRONOMIA/PR; de 12/09/2025 a 11/09/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
+    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 19/05/2026 a 18/05/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
     "valor": 91569.2,
     "da_pasta": false,
     "contratos": [
@@ -40553,7 +40428,19 @@
     "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
     "chave": "17577524000142-2-000117/2026-CEIS",
     "mes": "2026-11",
-    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, COMANDO DO EXERCITO; de 19/05/2026 a 18/05/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
+    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, CONSELHO REGION. DE ENGENHARIA E AGRONOMIA/PR; de 12/09/2025 a 11/09/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
+    "valor": 91569.2,
+    "da_pasta": false,
+    "contratos": [
+     "17577524000142-2-000117/2026"
+    ]
+   },
+   {
+    "tipo": "sancionada",
+    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
+    "chave": "17577524000142-2-000117/2026-CEIS",
+    "mes": "2026-11",
+    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EES-POLÍCIA CIENTÍFICA E.DO ESPÍRITO SANTO; de 19/06/2026 a 18/06/2027) na data da assinatura do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
     "valor": 91569.2,
     "da_pasta": false,
     "contratos": [
@@ -40586,6 +40473,18 @@
    },
    {
     "tipo": "sancionada",
+    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
+    "chave": "17577524000142-2-000117/2026-CEIS",
+    "mes": "2026-11",
+    "descricao": "a contratada SUL AGUA EQUIPAMENTOS LTDA (46344050000197) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, TRIBUNAL DE CONTAS DO ESTADO DO R. DE JANEIRO; de 31/07/2026 a 31/07/2027) durante a vigência do contrato do contrato 17577524000142-2-000117/2026, assinado em 09/07/2026",
+    "valor": 91569.2,
+    "da_pasta": false,
+    "contratos": [
+     "17577524000142-2-000117/2026"
+    ]
+   },
+   {
+    "tipo": "sancionada",
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-001025/2026-CEIS",
     "mes": "2026-11",
@@ -40601,7 +40500,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-001029/2026-CEIS",
     "mes": "2026-11",
-    "descricao": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPB-SECRETARIA ESTADO D ADMINISTRAÇÃO PARAIBA; de 17/09/2026 a 15/01/2027) na data da assinatura do contrato 25141524000123-2-001029/2026, assinado em 04/11/2026",
+    "descricao": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Bauru - SP; de 06/01/2026 a 29/12/2027) na data da assinatura do contrato 25141524000123-2-001029/2026, assinado em 04/11/2026",
     "valor": 123930.0,
     "da_pasta": false,
     "contratos": [
@@ -40613,7 +40512,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-001029/2026-CEIS",
     "mes": "2026-11",
-    "descricao": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Bauru - SP; de 06/01/2026 a 29/12/2027) na data da assinatura do contrato 25141524000123-2-001029/2026, assinado em 04/11/2026",
+    "descricao": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPB-SECRETARIA ESTADO D ADMINISTRAÇÃO PARAIBA; de 17/09/2026 a 15/01/2027) na data da assinatura do contrato 25141524000123-2-001029/2026, assinado em 04/11/2026",
     "valor": 123930.0,
     "da_pasta": false,
     "contratos": [
@@ -40635,21 +40534,9 @@
    {
     "tipo": "sancionada",
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
-    "chave": "25141524000123-2-001045/2026-CEIS",
-    "mes": "2026-11",
-    "descricao": "a contratada MULTIFARMA COMERCIO E REPRESENTACOES LTDA. (21681325000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de São José dos Campos (SP); de 26/06/2026 a 26/12/2026) na data da assinatura do contrato 25141524000123-2-001045/2026, assinado em 13/11/2026",
-    "valor": 76070.0,
-    "da_pasta": false,
-    "contratos": [
-     "25141524000123-2-001045/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-001055/2026-CEIS",
     "mes": "2026-11",
-    "descricao": "a contratada L. DE NARDIN LTDA (47363565000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, DEPARTAMENTO MUN.DE ÁGUA,ESGOTO E SANEAMENTO; de 22/09/2025 a 21/09/2027) na data da assinatura do contrato 25141524000123-2-001055/2026, assinado em 16/11/2026",
+    "descricao": "a contratada L. DE NARDIN LTDA (47363565000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CAMPO BELO-MG; de 10/02/2025 a 10/02/2027) na data da assinatura do contrato 25141524000123-2-001055/2026, assinado em 16/11/2026",
     "valor": 950.0,
     "da_pasta": false,
     "contratos": [
@@ -40661,7 +40548,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-001055/2026-CEIS",
     "mes": "2026-11",
-    "descricao": "a contratada L. DE NARDIN LTDA (47363565000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, PREFEITURA MUNICIPAL DE CAMPO BELO-MG; de 10/02/2025 a 10/02/2027) na data da assinatura do contrato 25141524000123-2-001055/2026, assinado em 16/11/2026",
+    "descricao": "a contratada L. DE NARDIN LTDA (47363565000105) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, DEPARTAMENTO MUN.DE ÁGUA,ESGOTO E SANEAMENTO; de 22/09/2025 a 21/09/2027) na data da assinatura do contrato 25141524000123-2-001055/2026, assinado em 16/11/2026",
     "valor": 950.0,
     "da_pasta": false,
     "contratos": [
@@ -41829,6 +41716,54 @@
     ]
    },
    {
+    "tipo": "cnae_incompativel",
+    "orgao": "SECRETARIA MUNICIPAL DE INOVACAO, CIENCIA E TECNOLOGIA",
+    "chave": "40475427000160-2-000007/2026",
+    "mes": "2026-12",
+    "descricao": "o objeto do contrato 40475427000160-2-000007/2026 (Aquisição de 15 (quinze) tablets novos, POSITIVO VISION TAB 10, referência T3010, SKU 3801870, destinados à premiação individual dos integrantes das equipes ven) é do ramo sem ramo definido, e nenhuma das 19 atividades da contratada GLOBALI DISTRIBUICAO E COMERCIO LTDA (CNPJ 41826585000180) corresponde a ele: 4751201 Comércio varejista especializado de equipamentos e suprimentos de informática, 4642702 Comércio atacadista de roupas e acessórios para uso profissional e de segurança do trabalho, 4647801 Comércio atacadista de artigos de escritório e de papelaria, 4649402 Comércio atacadista de aparelhos eletrônicos de uso pessoal e doméstico, 4649404 Comércio atacadista de móveis e artigos de colchoaria, 4651601 Comércio atacadista de equipamentos de informática",
+    "valor": 14634.0,
+    "da_pasta": false,
+    "contratos": [
+     "40475427000160-2-000007/2026"
+    ]
+   },
+   {
+    "tipo": "cnae_incompativel",
+    "orgao": "SECRETARIA MUNICIPAL DE INOVACAO, CIENCIA E TECNOLOGIA",
+    "chave": "40475427000160-2-000009/2026",
+    "mes": "2026-12",
+    "descricao": "o objeto do contrato 40475427000160-2-000009/2026 (Aquisição de chaveiros e buttons personalizados destinados à realização de três edições dos Hackathons promovidos pela SIT, vinculadas à Emenda Parlamentar Impo) é do ramo sem ramo definido, e nenhuma das 35 atividades da contratada RMA COMUNICACAO VISUAL TECNOLOGIA E LICITACAO LTDA (CNPJ 43348814000124) corresponde a ele: 4789099 Comércio varejista de outros produtos não especificados anteriormente, 1622602 Fabricação de esquadrias de madeira e de peças de madeira para instalações industriais e comerciais, 1813001 Impressão de material para uso publicitário, 1813099 Impressão de material para outros usos, 1821100 Serviços de pré-impressão, 1822999 Serviços de acabamentos gráficos, exceto encadernação e plastificação",
+    "valor": 2982.0,
+    "da_pasta": false,
+    "contratos": [
+     "40475427000160-2-000009/2026"
+    ]
+   },
+   {
+    "tipo": "cnae_incompativel",
+    "orgao": "SECRETARIA MUNICIPAL DE INOVACAO, CIENCIA E TECNOLOGIA",
+    "chave": "40475427000160-2-000012/2026",
+    "mes": "2026-12",
+    "descricao": "o objeto do contrato 40475427000160-2-000012/2026 (Aquisição de sacolas TNT personalizadas destinadas à realização de três edições dos Hackathons promovidos pela SIT, vinculadas à Emenda Parlamentar Impositiva M) é do ramo sem ramo definido, e nenhuma das 1 atividades da contratada 53.069.329 SABRINA ANDRESSA SOUZA CUNHA (CNPJ 53069329000175) corresponde a ele: 1412601 Confecção de peças de vestuário, exceto roupas íntimas e as confeccionadas sob medida",
+    "valor": 900.0,
+    "da_pasta": false,
+    "contratos": [
+     "40475427000160-2-000012/2026"
+    ]
+   },
+   {
+    "tipo": "cnae_incompativel",
+    "orgao": "SECRETARIA MUNICIPAL DE INOVACAO, CIENCIA E TECNOLOGIA",
+    "chave": "40475427000160-2-000013/2026",
+    "mes": "2026-12",
+    "descricao": "o objeto do contrato 40475427000160-2-000013/2026 (Aquisição de copos plásticos reutilizáveis personalizados destinados à realização de três edições dos Hackathons promovidos pela SIT, vinculadas à Emenda Parlam) é do ramo sem ramo definido, e nenhuma das 70 atividades da contratada BIDS CENTER LTDA (CNPJ 50283826000183) corresponde a ele: 4649499 Comércio atacadista de outros equipamentos e artigos de uso pessoal e doméstico não especificados anteriormente, 1340599 Outros serviços de acabamento em fios, tecidos, artefatos têxteis e peças do vestuário, 1413401 Confecção de roupas profissionais, exceto sob medida, 1413402 Confecção, sob medida, de roupas profissionais, 1813001 Impressão de material para uso publicitário, 2330302 Fabricação de artefatos de cimento para uso na construção",
+    "valor": 1857.0,
+    "da_pasta": false,
+    "contratos": [
+     "40475427000160-2-000013/2026"
+    ]
+   },
+   {
     "tipo": "endereco_comum",
     "orgao": "GOIANIA CAMARA MUNICIPAL DE GOIANIA",
     "chave": "end-22149857001506-26660289000169",
@@ -41961,7 +41896,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-001095/2026-CEIS",
     "mes": "2026-12",
-    "descricao": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPB-SECRETARIA ESTADO D ADMINISTRAÇÃO PARAIBA; de 17/09/2026 a 15/01/2027) na data da assinatura do contrato 25141524000123-2-001095/2026, assinado em 18/12/2026",
+    "descricao": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Bauru - SP; de 06/01/2026 a 29/12/2027) na data da assinatura do contrato 25141524000123-2-001095/2026, assinado em 18/12/2026",
     "valor": 7813.0,
     "da_pasta": false,
     "contratos": [
@@ -41973,7 +41908,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-001095/2026-CEIS",
     "mes": "2026-12",
-    "descricao": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de Bauru - SP; de 06/01/2026 a 29/12/2027) na data da assinatura do contrato 25141524000123-2-001095/2026, assinado em 18/12/2026",
+    "descricao": "a contratada GTMED IMPORTADORA E DISTRIBUIDORA HOSPITALAR LTDA (39707683000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EPB-SECRETARIA ESTADO D ADMINISTRAÇÃO PARAIBA; de 17/09/2026 a 15/01/2027) na data da assinatura do contrato 25141524000123-2-001095/2026, assinado em 18/12/2026",
     "valor": 7813.0,
     "da_pasta": false,
     "contratos": [
@@ -42009,7 +41944,7 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-001099/2026-CEIS",
     "mes": "2026-12",
-    "descricao": "a contratada LIGHT BRASIL LTDA (53557733000198) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EDF-POLÍCIA CIVIL DO DISTRITO FEDERAL; de 08/10/2026 a 05/01/2027) na data da assinatura do contrato 25141524000123-2-001099/2026, assinado em 18/12/2026",
+    "descricao": "a contratada LIGHT BRASIL LTDA (53557733000198) consta no CEIS (Suspensão, COMPANHIA ÁGUAS DE JOINVILLE/SC; de 07/05/2026 a 06/02/2027) na data da assinatura do contrato 25141524000123-2-001099/2026, assinado em 18/12/2026",
     "valor": 527293.0,
     "da_pasta": false,
     "contratos": [
@@ -42021,23 +41956,11 @@
     "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
     "chave": "25141524000123-2-001099/2026-CEIS",
     "mes": "2026-12",
-    "descricao": "a contratada LIGHT BRASIL LTDA (53557733000198) consta no CEIS (Suspensão, COMPANHIA ÁGUAS DE JOINVILLE/SC; de 07/05/2026 a 06/02/2027) na data da assinatura do contrato 25141524000123-2-001099/2026, assinado em 18/12/2026",
+    "descricao": "a contratada LIGHT BRASIL LTDA (53557733000198) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, EDF-POLÍCIA CIVIL DO DISTRITO FEDERAL; de 08/10/2026 a 05/01/2027) na data da assinatura do contrato 25141524000123-2-001099/2026, assinado em 18/12/2026",
     "valor": 527293.0,
     "da_pasta": false,
     "contratos": [
      "25141524000123-2-001099/2026"
-    ]
-   },
-   {
-    "tipo": "sancionada",
-    "orgao": "SECRETARIA MUNICIPAL DE SAUDE",
-    "chave": "25141524000123-2-001103/2026-CEIS",
-    "mes": "2026-12",
-    "descricao": "a contratada MULTIFARMA COMERCIO E REPRESENTACOES LTDA. (21681325000157) consta no CEIS (Impedimento/proibição de contratar com prazo determinado, Prefeitura Municipal de São José dos Campos (SP); de 26/06/2026 a 26/12/2026) na data da assinatura do contrato 25141524000123-2-001103/2026, assinado em 17/12/2026",
-    "valor": 389732.0,
-    "da_pasta": false,
-    "contratos": [
-     "25141524000123-2-001103/2026"
     ]
    },
    {
@@ -42110,6 +42033,18 @@
     "da_pasta": false,
     "contratos": [
      "17577524000142-2-000120/2026"
+    ]
+   },
+   {
+    "tipo": "sem_experiencia",
+    "orgao": "SECRETARIA MUNICIPAL DE ADMINISTRACAO",
+    "chave": "17577524000142-2-000121/2026",
+    "mes": "2026-12",
+    "descricao": "a contratada PLANED COMERCIO E SERVICOS LTDA (20776492000119) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 09/12/2026 no ramo do objeto; contrato 17577524000142-2-000121/2026, de R$ 12.009,20",
+    "valor": 12009.2,
+    "da_pasta": false,
+    "contratos": [
+     "17577524000142-2-000121/2026"
     ]
    },
    {
@@ -42330,6 +42265,90 @@
    },
    {
     "tipo": "sem_experiencia",
+    "orgao": "SECRETARIA MUNICIPAL DE INOVACAO, CIENCIA E TECNOLOGIA",
+    "chave": "40475427000160-2-000007/2026",
+    "mes": "2026-12",
+    "descricao": "a contratada GLOBALI DISTRIBUICAO E COMERCIO LTDA (41826585000180) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 23/12/2026 no ramo do objeto; contrato 40475427000160-2-000007/2026, de R$ 14.634,00",
+    "valor": 14634.0,
+    "da_pasta": false,
+    "contratos": [
+     "40475427000160-2-000007/2026"
+    ]
+   },
+   {
+    "tipo": "sem_experiencia",
+    "orgao": "SECRETARIA MUNICIPAL DE INOVACAO, CIENCIA E TECNOLOGIA",
+    "chave": "40475427000160-2-000008/2026",
+    "mes": "2026-12",
+    "descricao": "a contratada RMA COMUNICACAO VISUAL TECNOLOGIA E LICITACAO LTDA (43348814000124) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 28/12/2026 no ramo do objeto; contrato 40475427000160-2-000008/2026, de R$ 926,85",
+    "valor": 926.85,
+    "da_pasta": false,
+    "contratos": [
+     "40475427000160-2-000008/2026"
+    ]
+   },
+   {
+    "tipo": "sem_experiencia",
+    "orgao": "SECRETARIA MUNICIPAL DE INOVACAO, CIENCIA E TECNOLOGIA",
+    "chave": "40475427000160-2-000009/2026",
+    "mes": "2026-12",
+    "descricao": "a contratada RMA COMUNICACAO VISUAL TECNOLOGIA E LICITACAO LTDA (43348814000124) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 28/12/2026 no ramo do objeto; contrato 40475427000160-2-000009/2026, de R$ 2.982,00",
+    "valor": 2982.0,
+    "da_pasta": false,
+    "contratos": [
+     "40475427000160-2-000009/2026"
+    ]
+   },
+   {
+    "tipo": "sem_experiencia",
+    "orgao": "SECRETARIA MUNICIPAL DE INOVACAO, CIENCIA E TECNOLOGIA",
+    "chave": "40475427000160-2-000010/2026",
+    "mes": "2026-12",
+    "descricao": "a contratada SCLAN MALHAS LTDA (32468738000174) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 22/12/2026 no ramo vestuário; contrato 40475427000160-2-000010/2026, de R$ 5.670,00",
+    "valor": 5670.0,
+    "da_pasta": false,
+    "contratos": [
+     "40475427000160-2-000010/2026"
+    ]
+   },
+   {
+    "tipo": "sem_experiencia",
+    "orgao": "SECRETARIA MUNICIPAL DE INOVACAO, CIENCIA E TECNOLOGIA",
+    "chave": "40475427000160-2-000011/2026",
+    "mes": "2026-12",
+    "descricao": "a contratada IMPERIUM SOLUCOES EM PREMIACOES LTDA (49504744000132) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 28/12/2026 no ramo do objeto; contrato 40475427000160-2-000011/2026, de R$ 3.135,00",
+    "valor": 3135.0,
+    "da_pasta": false,
+    "contratos": [
+     "40475427000160-2-000011/2026"
+    ]
+   },
+   {
+    "tipo": "sem_experiencia",
+    "orgao": "SECRETARIA MUNICIPAL DE INOVACAO, CIENCIA E TECNOLOGIA",
+    "chave": "40475427000160-2-000012/2026",
+    "mes": "2026-12",
+    "descricao": "a contratada 53.069.329 SABRINA ANDRESSA SOUZA CUNHA (53069329000175) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 28/12/2026 no ramo do objeto; contrato 40475427000160-2-000012/2026, de R$ 900,00",
+    "valor": 900.0,
+    "da_pasta": false,
+    "contratos": [
+     "40475427000160-2-000012/2026"
+    ]
+   },
+   {
+    "tipo": "sem_experiencia",
+    "orgao": "SECRETARIA MUNICIPAL DE INOVACAO, CIENCIA E TECNOLOGIA",
+    "chave": "40475427000160-2-000013/2026",
+    "mes": "2026-12",
+    "descricao": "a contratada BIDS CENTER LTDA (50283826000183) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 28/12/2026 no ramo do objeto; contrato 40475427000160-2-000013/2026, de R$ 1.857,00",
+    "valor": 1857.0,
+    "da_pasta": false,
+    "contratos": [
+     "40475427000160-2-000013/2026"
+    ]
+   },
+   {
+    "tipo": "sem_experiencia",
     "orgao": "SECRETARIA MUNICIPAL DOS ESPORTES",
     "chave": "40478763000167-2-000020/2026",
     "mes": "2026-12",
@@ -42362,6 +42381,18 @@
     "da_pasta": false,
     "contratos": [
      "40489303000134-2-000012/2026"
+    ]
+   },
+   {
+    "tipo": "sem_experiencia",
+    "orgao": "ESCRITORIO DE PRIORIDADES ESTRATEGICAS",
+    "chave": "40489303000134-2-000013/2026",
+    "mes": "2026-12",
+    "descricao": "a contratada GUILHERME CHAGAS SILVA (22354085000149) não tem, no banco (contratos e itens do PNCP de todos os órgãos do Município desde 01/01/2024), nenhum contrato ou item ganho antes de 17/12/2026 no ramo material de construção; contrato 40489303000134-2-000013/2026, de R$ 62.900,00",
+    "valor": 62900.0,
+    "da_pasta": false,
+    "contratos": [
+     "40489303000134-2-000013/2026"
     ]
    },
    {
@@ -56424,56 +56455,6 @@
    "selo": "roxo"
   },
   {
-   "o_que_falta": "Repasses do Fundo Nacional por competência",
-   "periodo": "exercício 2024",
-   "conferencia_impedida": "origem do dinheiro e conciliação com os repasses (estação 1)",
-   "onde_deveria_estar": "Portal da Transparência (responsabilidade fiscal) e SICONFI",
-   "fundamento": "LC 101/2000, arts. 48 e 48-A; Lei 12.527/2011, art. 8º; Lei municipal 9.262/2013, art. 7º, § 3º",
-   "orgao": "Controladoria Geral do Município de Goiânia",
-   "bloco": "Receita realizada",
-   "selo": "roxo"
-  },
-  {
-   "o_que_falta": "Empenhos",
-   "periodo": "exercício 2024",
-   "conferencia_impedida": "empenho, liquidação e pagamento (estações 5, 7 e 8)",
-   "onde_deveria_estar": "Portal da Transparência de Goiânia, receitas e despesas",
-   "fundamento": "LC 101/2000, arts. 48 e 48-A; Lei 12.527/2011, art. 8º; Lei municipal 9.262/2013, art. 7º, § 3º",
-   "orgao": "Controladoria Geral do Município de Goiânia",
-   "bloco": "Execução da despesa",
-   "selo": "roxo"
-  },
-  {
-   "o_que_falta": "Liquidações",
-   "periodo": "exercício 2024",
-   "conferencia_impedida": "empenho, liquidação e pagamento (estações 5, 7 e 8)",
-   "onde_deveria_estar": "Portal da Transparência de Goiânia, receitas e despesas",
-   "fundamento": "LC 101/2000, arts. 48 e 48-A; Lei 12.527/2011, art. 8º; Lei municipal 9.262/2013, art. 7º, § 3º",
-   "orgao": "Controladoria Geral do Município de Goiânia",
-   "bloco": "Execução da despesa",
-   "selo": "roxo"
-  },
-  {
-   "o_que_falta": "Pagamentos",
-   "periodo": "exercício 2024",
-   "conferencia_impedida": "empenho, liquidação e pagamento (estações 5, 7 e 8)",
-   "onde_deveria_estar": "Portal da Transparência de Goiânia, receitas e despesas",
-   "fundamento": "LC 101/2000, arts. 48 e 48-A; Lei 12.527/2011, art. 8º; Lei municipal 9.262/2013, art. 7º, § 3º",
-   "orgao": "Controladoria Geral do Município de Goiânia",
-   "bloco": "Execução da despesa",
-   "selo": "roxo"
-  },
-  {
-   "o_que_falta": "Ordens bancárias",
-   "periodo": "exercício 2024",
-   "conferencia_impedida": "empenho, liquidação e pagamento (estações 5, 7 e 8)",
-   "onde_deveria_estar": "Portal da Transparência de Goiânia, receitas e despesas",
-   "fundamento": "LC 101/2000, arts. 48 e 48-A; Lei 12.527/2011, art. 8º; Lei municipal 9.262/2013, art. 7º, § 3º",
-   "orgao": "Controladoria Geral do Município de Goiânia",
-   "bloco": "Execução da despesa",
-   "selo": "roxo"
-  },
-  {
    "o_que_falta": "Restos a pagar",
    "periodo": "exercício 2024",
    "conferencia_impedida": "empenho, liquidação e pagamento (estações 5, 7 e 8)",
@@ -56481,16 +56462,6 @@
    "fundamento": "LC 101/2000, arts. 48 e 48-A; Lei 12.527/2011, art. 8º; Lei municipal 9.262/2013, art. 7º, § 3º",
    "orgao": "Controladoria Geral do Município de Goiânia",
    "bloco": "Execução da despesa",
-   "selo": "roxo"
-  },
-  {
-   "o_que_falta": "Folha de pagamento por competência",
-   "periodo": "exercício 2024",
-   "conferencia_impedida": "folha, diárias e o dinheiro que deveria ter saído (família PES)",
-   "onde_deveria_estar": "Portal da Transparência de Goiânia, recursos humanos",
-   "fundamento": "LC 101/2000, arts. 48 e 48-A; Lei 12.527/2011, art. 8º; Lei municipal 9.262/2013, art. 7º, § 3º",
-   "orgao": "Controladoria Geral do Município de Goiânia",
-   "bloco": "Pessoal e diárias",
    "selo": "roxo"
   },
   {
@@ -56879,9 +56850,11 @@
   "Diário Oficial de 2024-11: o motor semanal leu 6 dia(s) com edição e o índice do SILEG tem 20 edição(ões); a tempestividade fica sem medida até as leituras baterem."
  ],
  "notas": [
+  "As ausências do exercício vêm da conferência do portal feita em 26/08/2026, menos o que o banco já leu depois dela.",
+  "O banco já tem o que a conferência antiga dava como não publicado, e por isso não entra como achado nem como ausência: Repasses do Fundo Nacional por competência (12 competência(s) na planilha do Fundo Nacional, até 2024-12); Empenhos (560 da pasta no portal da transparência, até 2024-12-26); Liquidações (1.108 da pasta no portal da transparência, até 2024-12-26); Pagamentos (1.104 da pasta no portal da transparência, até 2024-12-27); Ordens bancárias (1.235 da pasta no portal da transparência, até 2024-12-30); Folha de pagamento por competência (12 competência(s) da folha por servidor da pasta, até 2024-12).",
   "O Relatório Resumido da Execução Orçamentária está publicado no SICONFI (RREO do 5º bimestre de 2024) e não entra como ausência.",
   "O vínculo é a parte das 0 entidades com lançamento em 2024 que têm contrato, termo ou convênio localizado; a trilha não separa os valores por exercício, então a medida é por entidade, não por real.",
-  "Montado a partir do Cadê o Queijo em 27/12/2026.",
+  "Montado a partir do Cadê o Queijo em 31/12/2026.",
   "Trilha do Gato (a régua): 510 fichas com a norma citada conferida no texto do corpus normativo, 56 com parte das normas fora do corpus; normas citadas que o corpus não tem (a régua delas não foi conferida no texto): Lei 8.429/1992 (28), Lei Orgânica (13), LC 64/1990 (10), Lei 12.846/2013 (10), LC 63/1990 (3), LC 141/2012 (2), LC 335/2021 (2), Lei Orgânica de Goiânia (2) e outras.",
   "Trilha do Fogo: nenhum julgamento dominical da competência 2024-11 em relatorios/avaliacao_dominical."
  ]
