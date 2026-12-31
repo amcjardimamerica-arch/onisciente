@@ -70,7 +70,7 @@
    "falhas": 0,
    "tentativas": 7,
    "http_429": 0,
-   "segundos": 56.2,
+   "segundos": 62.6,
    "erros": {}
   },
   {
@@ -87,14 +87,15 @@
   {
    "motor": "fnas",
    "nome": "Repasses federais (FNAS)",
-   "chamadas": 4,
+   "chamadas": 5,
    "ok": 3,
-   "falhas": 1,
+   "falhas": 2,
    "tentativas": 3,
    "http_429": 0,
-   "segundos": 130.6,
+   "segundos": 130.2,
    "erros": {
-    "planilha do ano não publicada na página do FNAS": 1
+    "a fonte devolveu uma página de 247 bytes, não a página do FNAS (provável bloqueio do servidor a robôs)": 1,
+    "a página do FNAS não abriu; não se sabe se a planilha do ano saiu": 1
    }
   },
   {
@@ -127,7 +128,7 @@
    "falhas": 1,
    "tentativas": 1722,
    "http_429": 0,
-   "segundos": 6176.3,
+   "segundos": 6246.1,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 1
    }
@@ -136,17 +137,17 @@
    "motor": "fontes",
    "nome": "Portais e endereços configurados",
    "chamadas": 25,
-   "ok": 17,
-   "falhas": 8,
-   "tentativas": 30,
+   "ok": 12,
+   "falhas": 13,
+   "tentativas": 34,
    "http_429": 0,
-   "segundos": 334.7,
+   "segundos": 349.0,
    "erros": {
+    "URLError: [Errno -5] No address associated with hostname": 5,
     "TimeoutError: The read operation timed out": 2,
     "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)": 2,
     "HTTP 404: The requested resource cannot be found.": 1,
-    "HTTP 404: <?xml version=\"1.0\" encoding=\"UTF-8\"?> <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"   \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"": 1,
-    "HTTP 404: <html><head><title>JBoss Web/7.2.0.Final-redhat-1 - JBWEB000064: Error report</title><style><!--H1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} H2 {font-f": 1
+    "HTTP 404: <?xml version=\"1.0\" encoding=\"UTF-8\"?> <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"   \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"": 1
    }
   },
   {
@@ -170,7 +171,7 @@
    "falhas": 2,
    "tentativas": 12,
    "http_429": 0,
-   "segundos": 177.9,
+   "segundos": 279.4,
    "erros": {
     "HTTP 404: <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r \r <html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"pt-br\" lang=\"pt-br\"><h": 2
    }
@@ -183,7 +184,7 @@
    "falhas": 0,
    "tentativas": 2,
    "http_429": 0,
-   "segundos": 6.6,
+   "segundos": 1.4,
    "erros": {}
   },
   {
@@ -194,7 +195,7 @@
    "falhas": 0,
    "tentativas": 35,
    "http_429": 0,
-   "segundos": 58.5,
+   "segundos": 59.2,
    "erros": {}
   },
   {
@@ -282,7 +283,7 @@
    "falhas": 0,
    "tentativas": 29,
    "http_429": 0,
-   "segundos": 23.4,
+   "segundos": 26.2,
    "erros": {}
   },
   {
@@ -293,7 +294,7 @@
    "falhas": 2,
    "tentativas": 2,
    "http_429": 0,
-   "segundos": 0.9,
+   "segundos": 1.1,
    "erros": {
     "HTTP 404: <!DOCTYPE html> <html> <head>     <title>Azure Container App - Unavailable</title>     <style type=\"text/css\">         html {             height: 100%;             width: 100%;         }          #fea": 2
    }
@@ -336,13 +337,15 @@
   {
    "motor": "siope",
    "nome": "Demonstrativo da educação (SIOPE)",
-   "chamadas": 17,
+   "chamadas": 18,
    "ok": 17,
-   "falhas": 0,
-   "tentativas": 17,
+   "falhas": 1,
+   "tentativas": 20,
    "http_429": 0,
-   "segundos": 34.2,
-   "erros": {}
+   "segundos": 79.5,
+   "erros": {
+    "URLError: <urlopen error ftp error: error_perm('550 Failed to change directory.')>": 1
+   }
   },
   {
    "motor": "siops",
@@ -352,7 +355,7 @@
    "falhas": 0,
    "tentativas": 18,
    "http_429": 0,
-   "segundos": 25.9,
+   "segundos": 27.0,
    "erros": {}
   },
   {
@@ -390,7 +393,7 @@
    "falhas": 0,
    "tentativas": 2,
    "http_429": 0,
-   "segundos": 38.2,
+   "segundos": 17.6,
    "erros": {}
   },
   {
@@ -412,7 +415,7 @@
    "falhas": 0,
    "tentativas": 35,
    "http_429": 0,
-   "segundos": 36.5,
+   "segundos": 36.8,
    "erros": {}
   }
  ],
@@ -437,17 +440,19 @@
   ],
   "fontes": [
    25,
-   17
+   12
   ],
   "siops_bimestres": {
-   "homologado": 17
+   "homologado": 17,
+   "sem_periodo": 1
   },
   "siope_bimestres": {
-   "homologado": 17
+   "homologado": 17,
+   "no_prazo": 1
   },
   "transferencias_federais": [
    35,
-   5797488649.27
+   5892350128.43
   ],
   "msc_meses": [
    35,
@@ -770,8 +775,8 @@
   {
    "tipo": "falha",
    "motor": "fnas",
-   "titulo": "Repasses federais (FNAS): 1 de 4 chamadas falharam",
-   "detalhe": "Erro mais comum: planilha do ano não publicada na página do FNAS (1 vezes).",
+   "titulo": "Repasses federais (FNAS): 2 de 5 chamadas falharam",
+   "detalhe": "Erro mais comum: a fonte devolveu uma página de 247 bytes, não a página do FNAS (provável bloqueio do servidor a robôs) (1 vezes).",
    "proposta": "Ver a tabela coletas do banco para os endereços exatos."
   },
   {
@@ -810,11 +815,11 @@
    "proposta": "Conferir edição a edição: a que falta numa via é lida pela outra, e a diferença persistente vira alerta de publicação incompleta."
   },
   {
-   "tipo": "lacuna",
+   "tipo": "falha",
    "motor": "fnas",
-   "titulo": "O FNAS ainda não publicou a planilha 2026",
-   "detalhe": "A página de extração de repasses não tem a planilha do ano.",
-   "proposta": "Os repasses do ano ficam sem a via federal até a publicação; a coleta mensal confere de novo."
+   "titulo": "O site do FNAS devolveu uma página curta no lugar do conteúdo",
+   "detalhe": "pagina (conteúdo): a fonte devolveu uma página de 247 bytes, não a página do FNAS (provável bloqueio do servidor a robôs).",
+   "proposta": "O servidor provavelmente barra robôs de nuvem. Pedir ao MDS a planilha por dados abertos, ou baixá-la pelo coletor diário que já guarda dados/repasses_federais.json."
   },
   {
    "tipo": "melhoria",
@@ -822,6 +827,20 @@
    "titulo": "Sem repasse federal registrado em 12 meses",
    "detalhe": "Meses sem nenhuma linha de repasse para o município: 2026-01 a 2026-12.",
    "proposta": "Para os meses do ano corrente, usar o Portal da Transparência da União (transferências) como segunda via enquanto a planilha anual não sai."
+  },
+  {
+   "tipo": "falha",
+   "motor": "siops",
+   "titulo": "Saúde: 6º bimestre de 2026 não foi lido",
+   "detalhe": "sem_periodo: o SIOPS não oferece o bimestre",
+   "proposta": "Rodar de novo só o motor siops; se repetir, conferir a página de consulta do SIOPS."
+  },
+  {
+   "tipo": "melhoria",
+   "motor": "siope",
+   "titulo": "Educação: 6º bimestre de 2026 ainda não publicado no SIOPE",
+   "detalhe": "O prazo de 30 dias depois do bimestre ainda corre.",
+   "proposta": "A próxima coleta confere de novo; passado o prazo, vira lacuna."
   },
   {
    "tipo": "melhoria",
@@ -840,8 +859,8 @@
   {
    "tipo": "falha",
    "motor": "fontes",
-   "titulo": "5 de 25 endereços configurados não abriram",
-   "detalhe": "Painel de preenchimento de prestação de contas (HTTP 404); Tribunal de Contas dos Municípios do Estado de Goiás (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); TCM-GO — Diário Oficial de Contas (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); CNAS — Resoluções (Participa + Brasil) (TimeoutError: The read operation timed out); MDS — Índice de Gestão Descentralizada (HTTP 404)",
+   "titulo": "10 de 25 endereços configurados não abriram",
+   "detalhe": "Painel de preenchimento de prestação de contas (HTTP 404); Tribunal de Contas dos Municípios do Estado de Goiás (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); Conselho Municipal de Assistência Social (URLError: [Errno -5] No address associated with hostname); CMASGyn — Plenárias e atas (URLError: [Errno -5] No address associated with hostname); CMASGyn — Entidades inscritas (URLError: [Errno -5] No address associated with hostname); CMASGyn — Conselheiros (URLError: [Errno -5] No address associated with hostname); CMASGyn — Legislação e regimento (URLError: [Errno -5] No address associated with hostname); TCM-GO — Diário Oficial de Contas (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); CNAS — Resoluções (Participa + Brasil) (TimeoutError: The read operation timed out); MDS — Índice de Gestão Descentralizada (HTTP 404)",
    "proposta": "Marcar cada um como morto em config/portais.yml com o substituto, ou corrigir o endereço."
   },
   {
