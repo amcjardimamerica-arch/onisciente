@@ -1216,7 +1216,7 @@
       var cs = f.contratos.filter(function (x) { return x[1] >= jan[0] && x[1] <= jan[1] && (!S.s || x[2] === S.s); });
       return { f: f, cs: cs, v: cs.reduce(function (t, x) { return t + x[3].v; }, 0) };
     }).filter(function (x) { return x.cs.length; }).sort(function (a, b) { return b.v - a.v; });
-    var h = painel('fornecedores', 'Quem recebeu', forn.length + ' fornecedor(es) com contrato assinado de ' + esc(L.mes(jan[0])) + ' a ' + esc(L.mes(jan[1])) + (S.s ? ' em ' + esc(nomeSec(S.s)) : '') + '. Pessoas físicas aparecem sem documento.',
+    var h = painel('fornecedores', 'Quem recebeu', forn.length + ' fornecedor(es) com contrato assinado de ' + esc(L.mes(jan[0])) + ' a ' + esc(L.mes(jan[1])) + (S.s ? ' em ' + esc(nomeSec(S.s)) : '') + '. O documento aparece como a fonte o divulgou.',
       '<div class="rola"><table class="t cartoes"><thead><tr><th>Fornecedor</th><th class="num">Contratos</th><th class="num">Valor</th><th>Receita Federal</th></tr></thead><tbody>' +
       forn.slice(0, 80).map(function (x) {
         var r = x.f.receita, alertas = r ? (r.alertas || []).slice(0, 3).map(function (a) {

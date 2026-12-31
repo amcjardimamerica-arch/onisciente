@@ -19,34 +19,16 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .n{font-family:var(--f-m);font-variant-numeric:tabular-nums}
 
-/* ---------- topo: marca + trilha (abas) ---------- */
-.topo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:0 14px;min-height:58px;background:var(--noite);border-bottom:1px solid var(--linha-e);color:#E9EDFB;flex:none}
-.topo img{width:30px}
-.topo .nm{font:700 20px var(--f-d);white-space:nowrap}.topo .nm span{color:var(--gold)}
-.trilha{display:flex;flex-wrap:wrap;align-items:center;gap:2px;flex:1;min-width:0}
-.trilha::-webkit-scrollbar{display:none}
-.trilha button{border:0;background:transparent;color:#AEB9DD;padding:6px 9px;border-radius:9px;cursor:pointer;font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap;position:relative}
-.trilha button:hover{background:#121D4D;color:#fff}
-.trilha button .num{font:600 10.5px var(--f-m);width:19px;height:19px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;flex:none}
-.trilha button .cnt{font:600 10.5px var(--f-m);color:#FF8A7A}
-.trilha button[aria-selected=true]{background:var(--gold);color:#1a1200}
-.trilha button[aria-selected=true] .cnt{color:#8A1A0A}
-.trilha .seta{color:#3A4A85;font-size:12px}
-.trilha .sep{width:1px;height:26px;background:#2A3A78;margin:0 8px;flex:none}
-.bt-esc{border:1px solid #2A3A78;background:transparent;color:#E9EDFB;border-radius:10px;padding:6px 11px;cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap}
-.bt-esc:hover{border-color:var(--gold)}
-
-/* ---------- faixa da trilha de alertas ---------- */
-.alertas{display:flex;align-items:center;gap:8px;padding:7px 14px;background:#0C1640;border-bottom:1px solid var(--linha-e);color:#E9EDFB;flex:none;overflow-x:auto;scrollbar-width:thin}
-.alertas .rot{font-size:11.5px;color:#9AA6CF;white-space:nowrap;font-weight:600}
-.chips{display:flex;gap:5px;flex:none}
-.chip{border:1px solid #2A3A78;background:#0F1A45;color:#C9D2F0;border-radius:999px;padding:3px 10px 3px 8px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+/* o topo fica em ../topo.css, igual ao das telas de detalhe */
+/* o corte por valor das empresas usa o mesmo botão dos alertas */
+.chip{border:1px solid #2A3A78;background:#0F1A45;color:#C9D2F0;border-radius:999px;padding:2px 9px 2px 8px;font:inherit;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip:hover{border-color:#F5B82E}
 .chip i{width:8px;height:8px;border-radius:50%;flex:none}
-.chip b{font:600 11px var(--f-m);color:#fff}
-.chip.on{background:#E9EDFB;color:var(--navy);border-color:#E9EDFB}.chip.on b{color:var(--navy)}
-.chip.zero{opacity:.4}
-.alertas .div{width:1px;height:20px;background:#2A3A78;flex:none}
-.limpar{border:0;background:transparent;color:var(--gold);cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap}
+.chip b{font:600 11px "IBM Plex Mono",ui-monospace,monospace;color:#fff}
+.chip.on{background:#E9EDFB;color:#0E1C52;border-color:#E9EDFB}
+.chip.on b{color:#0E1C52}
+.chip.zero{opacity:.55}
+.simbolos{position:absolute;width:0;height:0;overflow:hidden}
 
 /* ---------- palco: constelação | divisor | mosaico ---------- */
 .palco{flex:1;display:flex;min-height:0;position:relative}
@@ -131,7 +113,7 @@ button,input{font:inherit;color:inherit}
 .gaveta table{width:100%;border-collapse:collapse;font-size:12.5px}.gaveta td,.gaveta th{border-bottom:1px solid var(--line);padding:5px;text-align:left;vertical-align:top}
 
 @media (max-width:1000px){
- body{overflow:auto;display:block}.topo .nm{display:none}
+ body{overflow:auto;display:block}
  .palco{flex-direction:column;height:auto}
  .const{height:62vh;flex:none}.divisor{display:none}
  .mos{width:100%!important;min-width:0;height:auto}.mos-mapa{height:420px;flex:none}.lista{height:320px}
@@ -144,16 +126,7 @@ button,input{font:inherit;color:inherit}
 .ct-rol td{padding:4px 6px;border-top:1px solid var(--line);vertical-align:top}.ct-rol tr[data-cn]{cursor:pointer}.ct-rol tr[data-cn]:hover{background:#FFF6E0}
 .ct-rol td small{display:block;color:var(--ink2);font-size:11px}.ct-rol td i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
 .ct-rol .num{text-align:right;white-space:nowrap}
-.topo a.bt-esc{text-decoration:none}
 .pisos-ref{flex-basis:100%;margin:0 0 4px;font-size:12px;color:var(--ink2)}
-.menu-telas{position:relative;flex:none}
-.menu-telas>summary{border:1px solid #2A3A78;background:transparent;color:#E9EDFB;border-radius:10px;padding:6px 11px;cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap;list-style:none}
-.menu-telas>summary::-webkit-details-marker{display:none}
-.menu-telas>summary:hover,.menu-telas[open]>summary{border-color:var(--gold)}
-.menu-telas nav{position:absolute;right:0;top:calc(100% + 6px);width:min(620px,92vw);background:#0A1233;border:1px solid #2A3A78;border-radius:12px;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px 16px;z-index:60;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}
-.menu-telas nav b{display:block;color:var(--gold);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
-.menu-telas nav a{display:block;color:#E9EDFB;text-decoration:none;font-size:13px;padding:2px 0}
-.menu-telas nav a:hover{color:var(--gold)}
 .telas-det{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:6px 0 2px;font-size:12px;color:var(--ink2)}
 .telas-det span{font-weight:600}
 .telas-det a{border:1px solid var(--line);background:#F3F5FB;color:var(--navy);border-radius:999px;padding:2px 10px;text-decoration:none;font-weight:600}
@@ -162,19 +135,160 @@ button,input{font:inherit;color:inherit}
 .gaveta .rastreio-cadeia{font-size:12.5px;color:var(--ink2);margin-top:8px}.gaveta code.hash{font-family:var(--f-m);background:#EEF1F8;border-radius:5px;padding:0 4px}
 .gaveta button.copiar{font:600 11px var(--f-b);border:1px solid var(--line);background:#fff;border-radius:999px;padding:1px 8px;margin-left:4px;cursor:pointer}
 .gaveta svg.ic{width:16px;height:16px;vertical-align:-3px;margin-right:4px;fill:none;stroke:currentColor}
-.trilha a.aba-pag{color:#AEB9DD;padding:6px 9px;border-radius:9px;font-weight:600;font-size:13px;white-space:nowrap;text-decoration:none}.trilha a.aba-pag:hover{background:#121D4D;color:#fff}
+/* O topo do Onisciente, igual na entrada e em toda tela de detalhe (pedido do titular de 31/12/2026, decisão L-03).
+   À esquerda, a marca num painel branco da altura inteira da barra: o escudo, as asas e o olho aparecem com a cor
+   deles. À direita, em cima, os botões; embaixo, os alertas (entrada) ou as telas da aba e o recorte (detalhe).
+   As seis etapas do gasto se encaixam como setas, cada uma com a sua cor. Nada aqui rola para o lado. */
+.topo{position:sticky;top:0;z-index:30;display:flex;flex-wrap:nowrap;align-items:stretch;flex:none;background:#08102E;border-bottom:1px solid #24346F;color:#E9EDFB;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.3}
+.topo .ic{width:20px;height:20px;flex:none;display:block}
+.topo .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.topo :focus-visible{outline:3px solid #F5B82E;outline-offset:-3px;border-radius:8px}
+
+.marca{flex:none;box-sizing:border-box;width:138px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 8px 4px;background:#fff;color:#0E1C52;text-decoration:none;border-right:4px solid #F5B82E;position:relative}
+.marca img{display:block;width:auto;height:70px;max-width:100%;object-fit:contain;transition:transform .25s ease}
+.marca:hover img{transform:scale(1.05)}
+.marca .nm{font:700 20px/1 "Zilla Slab",Georgia,serif;color:#0E1C52;white-space:nowrap}
+.marca .nm span{color:#B57C05}
+.marca:focus-visible{outline-color:#1D4ED8}
+
+.topo-corpo{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.topo-nav{display:flex;align-items:stretch;gap:8px;padding:5px 12px 4px;min-width:0}
+.trilha{display:flex;flex-wrap:nowrap;align-items:stretch;gap:2px 3px;flex:1;min-width:0}
+.trilha a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;box-sizing:border-box;padding:3px 6px;border-radius:9px;color:#C9D2F0;text-decoration:none;font-weight:600;font-size:11.5px;white-space:nowrap;transition:background .15s,color .15s}
+.trilha .cima{display:flex;align-items:center;justify-content:center;gap:4px;height:22px}
+.trilha .rotulo{line-height:1.15}
+.trilha .num{font:700 10.5px/15px "IBM Plex Mono",ui-monospace,monospace;width:15px;height:15px;text-align:center;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;flex:none}
+.trilha .cnt{font:600 10.5px/1 "IBM Plex Mono",ui-monospace,monospace;color:#FFB4A8}
+.trilha .cnt:empty{display:none}
+.trilha .cnt.ok{color:#6FE39B}.trilha .cnt.semdado{color:#D5B4FF}
+.trilha a:hover{background:#1A2866;color:#fff}
+
+/* as seis etapas: setas encaixadas, na ordem em que o dinheiro anda */
+.tp-etapas{display:flex;flex:6 1 auto;min-width:0}
+.trilha .tp-etapa{flex:1 1 auto;position:relative;color:#fff;border-radius:0;padding:4px 10px 4px 17px;margin-left:-8px;background:#1B2A66;background:color-mix(in srgb,var(--c) 52%,#0B1440);clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%,11px 50%)}
+.trilha .tp-etapa:first-child{margin-left:0;padding-left:9px;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%)}
+.trilha .tp-etapa:hover{background:#2A3C8A;background:color-mix(in srgb,var(--c) 78%,#0B1440)}
+.trilha .tp-etapa:not([aria-current]) .cnt{color:#FFE9E4}
+.trilha .casa{padding-inline:10px}
+.trilha .ferr{flex:1 1 auto;padding-inline:3px}
+.trilha .sep{width:1px;margin:8px 3px;background:#2A3A78;flex:none}
+
+/* onde estou: o botão branco repete o painel da marca */
+.trilha a[aria-current]{background:#fff;color:#0E1C52}
+.trilha a[aria-current] .ic{color:var(--c,#1D4ED8)}
+.trilha a[aria-current] .num{background:var(--c,#0E1C52);color:#fff}
+.trilha a[aria-current] .cnt{color:#B3140A}
+.trilha a[aria-current] .cnt.ok{color:#15803D}.trilha a[aria-current] .cnt.semdado{color:#7E22CE}
+.trilha a.ferr[aria-current],.trilha a.casa[aria-current]{box-shadow:inset 0 -3px 0 #F5B82E}
+
+/* Menu (todas as telas) e Guia, um sobre o outro para não tomar largura */
+.acoes{flex:none;display:flex;flex-direction:column;justify-content:center;gap:4px;position:relative}
+.bt-esc,.menu-telas>summary{display:flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;width:100%;min-height:24px;border:1px solid #3A4C93;background:transparent;color:#E9EDFB;border-radius:8px;padding:2px 9px;cursor:pointer;font:600 12px/1.2 inherit;font-family:inherit;font-size:12px;font-weight:600;white-space:nowrap;list-style:none;text-decoration:none}
+.acoes .ic{width:14px;height:14px}
+.bt-esc:hover,.menu-telas>summary:hover,.menu-telas[open]>summary{border-color:#F5B82E;color:#F5B82E}
+.menu-telas>summary::-webkit-details-marker{display:none}
+.menu-telas nav{position:absolute;right:0;top:calc(100% + 8px);width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 130px);overflow-y:auto;background:#0A1233;border:1px solid #3A4C93;border-radius:12px;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px 18px;z-index:40;box-shadow:0 18px 40px -10px rgba(0,0,0,.7)}
+.menu-telas nav b{display:block;border-left:3px solid var(--c,#F5B82E);padding-left:8px;margin-bottom:4px;font-size:13px}
+.menu-telas nav b a{color:#fff;padding:0}
+.menu-telas nav a{display:block;color:#C9D2F0;text-decoration:none;font-size:13px;padding:3px 0 3px 11px}
+.menu-telas nav a:hover,.menu-telas nav a[aria-current="page"]{color:#F5B82E}
+
+/* a segunda linha: alertas (entrada) */
+.alertas{display:flex;align-items:center;gap:6px;padding:4px 12px 6px;min-width:0;min-height:34px;color:#E9EDFB}
+.alertas .rot{font-size:11.5px;color:#AEB9DD;white-space:nowrap;font-weight:600;flex:none}
+.alertas .chips{display:flex;gap:5px;flex:none}
+.alertas .chip{border:1px solid #2A3A78;background:#0F1A45;color:#C9D2F0;border-radius:999px;padding:2px 9px 2px 8px;font:inherit;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.alertas .chip:hover{border-color:#F5B82E}
+.alertas .chip i{width:8px;height:8px;border-radius:50%;flex:none}
+.alertas .chip b{font:600 11px "IBM Plex Mono",ui-monospace,monospace;color:#fff}
+.alertas .chip.on{background:#E9EDFB;color:#0E1C52;border-color:#E9EDFB}
+.alertas .chip.on b{color:#0E1C52}
+.alertas .chip.zero{opacity:.55}
+.alertas .div{width:1px;height:20px;background:#2A3A78;flex:none}
+.alertas .limpar{border:0;background:transparent;color:#F5B82E;cursor:pointer;font:inherit;font-size:12px;font-weight:600;white-space:nowrap;flex:none}
+.tp-mais{position:relative;flex:none}
+.tp-mais>summary{list-style:none;cursor:pointer;border:1px dashed #5A6CB4;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap;color:#E9EDFB}
+.tp-mais>summary::-webkit-details-marker{display:none}
+.tp-mais>summary:hover,.tp-mais[open]>summary{border-color:#F5B82E;color:#F5B82E}
+.tp-mais .caixa{position:absolute;left:0;top:calc(100% + 8px);z-index:41;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 150px);overflow-y:auto;background:#0A1233;border:1px solid #3A4C93;border-radius:12px;padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 16px;box-shadow:0 18px 40px -10px rgba(0,0,0,.7)}
+.tp-mais .caixa b.tit{display:block;font-size:12px;color:#fff;margin-bottom:6px;border-left:3px solid var(--c,#F5B82E);padding-left:7px}
+.tp-mais .caixa .chips{flex-wrap:wrap}
+
+/* a segunda linha: as telas da aba e o recorte (detalhe) */
+.faixa-aba{display:flex;flex-wrap:nowrap;align-items:center;gap:5px 10px;padding:2px 12px 6px;color:#E9EDFB}
+.faixa-aba .telas-aba{flex:0 0 auto}
+.faixa-aba .recorte{flex:1 1 0;min-width:0;flex-wrap:nowrap;justify-content:flex-end}
+.faixa-aba .recorte label{min-width:0;flex:0 1 auto}
+.faixa-aba .recorte select{min-width:0;width:100%;text-overflow:ellipsis;padding:3px 6px;font-size:12px}
+.faixa-aba .recorte label:has(#sel-periodo){flex-shrink:.2}
+.faixa-aba .botoes{flex:none}
+.faixa-aba .botoes .bt{padding:3px 10px;font-size:12px}
+.faixa-aba .rot{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#AEB9DD;font-weight:600;white-space:nowrap}
+.faixa-aba .rot .ic{width:16px;height:16px;color:#F5B82E}
+.telas-aba{display:flex;flex-wrap:wrap;gap:5px}
+.telas-aba a{border:1px solid #2A3A78;background:#0F1A45;color:#C9D2F0;border-radius:999px;padding:2px 10px;font-size:12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+.telas-aba a:hover{border-color:#F5B82E}
+.telas-aba a[aria-current="page"]{background:#E9EDFB;color:#0E1C52;border-color:#E9EDFB}
+
+@media (max-width:1679px){
+  .faixa-aba .recorte label{font-size:0;gap:0}         /* os seletores já dizem o que são; o nome fica no aria-label */
+  .faixa-aba .rot{font-size:0;gap:0}
+}
+@media (max-width:1439px){
+  .trilha a{font-size:10.5px}.trilha .cnt{font-size:10px}
+  .trilha .ic{width:18px;height:18px}
+  .topo-nav{gap:5px;padding-inline:8px}.trilha{gap:2px 1px}.trilha .sep{margin-inline:1px}
+  .bt-esc,.menu-telas>summary{padding-inline:7px}
+}
+/* tela média: as ferramentas ficam só com o ícone e a contagem (o nome aparece ao passar o mouse e no Menu) */
+@media (max-width:1239px){
+  .trilha a{font-size:11px}
+  .trilha .ferr .rotulo{display:none}
+  .trilha .ferr .cima{flex-direction:column;gap:2px;height:auto}
+  .marca{width:120px}.marca .nm{font-size:17px}
+  .alertas .rot,.faixa-aba .bt .longo{display:none}
+}
+@media (max-width:899px){
+  .trilha .ic{width:17px;height:17px}
+  .trilha a{padding-inline:4px}
+  .trilha .ferr,.trilha .sep{display:none}          /* no celular as ferramentas ficam no Menu, a um toque */
+  .topo-nav{padding:5px 6px 4px;gap:5px}
+  .alertas,.faixa-aba{padding-inline:6px}
+  .faixa-aba{flex-wrap:wrap}.faixa-aba .telas-aba{flex:0 1 auto}.faixa-aba .recorte{flex:1 1 300px}
+  .alertas>.gc,.alertas>.div{display:none}
+}
+@media (max-width:620px){
+  .marca{width:76px;padding:4px 5px;border-right-width:3px}.marca img{height:auto;width:100%}.marca .nm{font-size:12.5px}
+  .tp-etapas{flex:1 1 auto}.trilha .ic{width:17px;height:17px}
+  .faixa-aba .rot{display:none}
+  .faixa-aba .recorte{flex-wrap:wrap}.faixa-aba .recorte label{font-size:11px;gap:5px}
+  .trilha .casa .rotulo,.trilha .tp-etapa .rotulo,.trilha .tp-etapa .cnt,.trilha .casa .cnt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .trilha a{min-height:44px;padding-inline:4px}
+  .trilha .tp-etapa{padding:3px 6px 3px 12px;margin-left:-7px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%,8px 50%)}
+  .trilha .tp-etapa:first-child{padding-left:5px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%)}
+  .trilha .tp-etapa .cima{flex-direction:column-reverse;gap:0;height:auto}
+  .trilha .tp-etapa .num{background:none;height:12px;line-height:12px}
+  .trilha a[aria-current].tp-etapa .num{background:none;color:#0E1C52}
+  .acoes .bt-esc,.menu-telas>summary{padding-inline:6px;font-size:11.5px}
+  .acoes{position:static}.menu-telas nav{position:fixed;left:8px;right:8px;top:auto;width:auto;margin-top:6px}
+  .tp-mais .caixa{position:fixed;left:8px;right:8px;top:auto;width:auto;margin-top:6px}
+}
+@media (max-width:379px){.marca{width:68px}.marca .nm{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.marca img,.trilha a{transition:none}}
+@media (forced-colors:active){.trilha .tp-etapa{clip-path:none;border:1px solid}.trilha a[aria-current]{border:2px solid Highlight}}
 
 </style>
 </head>
 <body>
-<header class="topo">
- <img src="escudo.webp" alt="Escudo do Núcleo de Fiscalização">
- <div class="nm">Onis<span>ciente</span></div>
- <nav class="trilha" id="abas" role="tablist" aria-label="Trilha do dinheiro e ferramentas"></nav>
- <details class="menu-telas" id="menu-telas"><summary>Telas</summary><nav aria-label="Todas as telas de detalhe"><div><b>Início</b><a href="panorama.html" data-pagina="panorama">Panorama do mês</a></div><div><b>Origem do dinheiro</b><a href="origem.html" data-pagina="origem">Origem do dinheiro</a></div><div><b>Orçamento</b><a href="pisos.html" data-pagina="pisos">Pisos e tetos</a><a href="tempo.html" data-pagina="tempo">Previsto e realizado</a></div><div><b>Contratação</b><a href="licitacao.html" data-pagina="licitacao">Licitação e modalidade</a><a href="empresas.html" data-pagina="empresas">Contratos e empresas</a><a href="precos.html" data-pagina="precos">Preço e entrega</a></div><div><b>Liquidação</b><a href="trilha.html" data-pagina="trilha">Execução</a></div><div><b>Pagamento</b><a href="pessoal.html" data-pagina="pessoal">Pessoal</a></div><div><b>Prestação de contas</b><a href="contas.html" data-pagina="contas">Contas</a><a href="transparencia.html" data-pagina="transparencia">Transparência</a></div><div><b>Cruzamento de dados</b><a href="grupos.html" data-pagina="grupos">Grupos e parentesco</a><a href="juceg.html" data-pagina="juceg">Procurações e representantes</a></div><div><b>Emendas parlamentares</b><a href="emendas.html" data-pagina="emendas">Emendas parlamentares</a><a href="entidades.html" data-pagina="entidades">OSCs que receberam</a></div><div><b>Portais públicos</b><a href="portal.html" data-pagina="portal">Portais públicos</a></div><div><b>Desconformidades</b><a href="indicios.html" data-pagina="indicios">Desconformidades</a></div><div><b>Secretarias</b><a href="secretarias.html" data-pagina="secretarias">Secretarias</a></div><div><b>Normas</b><a href="leis.html" data-pagina="leis">Normas</a></div><div><b>Dados sem Publicação</b><a href="sem_publicacao.html" data-pagina="sem_publicacao">Dados sem Publicação</a></div></nav></details>
- <button class="bt-esc" id="abreCons">Guia</button>
-</header>
-<div class="alertas" id="alertas" aria-label="Filtro da trilha de alertas"></div>
+<svg xmlns="http://www.w3.org/2000/svg" class="simbolos" aria-hidden="true" focusable="false"><symbol id="i-inicio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></g></symbol><symbol id="i-origem" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v4.5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 10.5V15c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-4.5"/><path d="M12 18v3.5m-2.2-2 2.2 2 2.2-2"/></g></symbol><symbol id="i-orcamento" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 6.5h8v3H8z"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></g></symbol><symbol id="i-contratacao" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M8 12h8M8 15.5h5"/><path d="M13 19c1-1.4 2-1.4 2.6 0 .5-.8 1.2-.9 1.9-.2"/></g></symbol><symbol id="i-liquidacao" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/><path d="m7.5 5.5 8.5 4"/></g></symbol><symbol id="i-pagamento" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></g></symbol><symbol id="i-prestacao" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m8.8 13 2.3 2.3 4.2-4.6"/></g></symbol><symbol id="i-cruzamento" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5.6"/><circle cx="15" cy="12" r="5.6"/><path d="m10.6 12.1 1.2 1.2 2-2.3"/></g></symbol><symbol id="i-juceg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9 12 4.5 20.5 9"/><path d="M5.5 10v7.5M9.5 10v7.5M14.5 10v7.5M18.5 10v7.5"/><path d="M3 20h18"/></g></symbol><symbol id="i-emendas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h9l4 4v5"/><path d="M14 3.5v4h4"/><path d="M5 3.5v17h6.5"/><path d="M8 11h6M8 14.5h3.5"/><circle cx="17" cy="17.5" r="4"/><path d="M17 15.6v3.8"/></g></symbol><symbol id="i-portal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="1.6"/><path d="M3.5 8.8h17"/><path d="M6.2 6.7h.01M8.4 6.7h.01"/><path d="M7 12.2h10M7 15.6h6.5"/></g></symbol><symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></g></symbol><symbol id="i-guia" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></g></symbol><symbol id="i-consulta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/><path d="M8 10.5h5"/></g></symbol><symbol id="i-secretarias" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5L12 3v18M12 8.5l8 2V21M3 21h18"/><path d="M7 8.5h2M7 12h2M7 15.5h2M15 13.5h2M15 17h2"/></g></symbol><symbol id="i-normas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7.5h14"/><path d="m6.5 7.5-3 6.5h6zM17.5 7.5l-3 6.5h6z"/><path d="M3.5 14a3 1.6 0 0 0 6 0M14.5 14a3 1.6 0 0 0 6 0"/></g></symbol><symbol id="i-oficio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.6 7 8.4 6.2L20.4 7"/></g></symbol><symbol id="i-conforme" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m7.8 12.4 2.8 2.8 5.6-6"/></g></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 21.6 20H2.4z"/><path d="M12 9.5v5M12 17.3v.2"/></g></symbol><symbol id="i-semdado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke-dasharray="3.2 2.4"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.3 2.2c-.7.3-1 .8-1 1.5v.5M12 16.6v.2"/></g></symbol><symbol id="i-hash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.2 7.3v9.4L12 21.4l-8.2-4.7V7.3z"/><path d="M10.4 8.2 9.2 15.8M14.8 8.2l-1.2 7.6M8.1 10.4h8.3M7.6 13.6h8.3"/></g></symbol></svg><header class="topo">
+  <a class="marca" href="index.html" aria-label="Onisciente: a Constelação e Mosaico, entrada do painel">
+    <img src="escudo.webp" alt="" width="240" height="180"><span class="nm">Onisci<span>ente</span></span>
+  </a>
+  <div class="topo-corpo">
+    <div class="topo-nav"><nav class="trilha" id="fluxo" aria-label="Trilha do dinheiro e ferramentas"><a href="index.html#inicio" data-aba="inicio" data-telas="panorama" aria-current="step" class="casa" title="Início"><span class="cima"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-inicio"/></svg><span class="cnt" data-total="inicio"></span></span><span class="rotulo">Início</span></a><span class="tp-etapas"><a href="index.html#origem" data-aba="origem" data-telas="origem" class="tp-etapa" style="--c:#0E9FB5" title="Origem do dinheiro"><span class="cima"><span class="num">1</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-origem"/></svg><span class="cnt" data-total="origem"></span></span><span class="rotulo">Origem</span></a><a href="index.html#orcamento" data-aba="orcamento" data-telas="pisos tempo" class="tp-etapa" style="--c:#6366F1" title="Orçamento"><span class="cima"><span class="num">2</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-orcamento"/></svg><span class="cnt" data-total="orcamento"></span></span><span class="rotulo">Orçamento</span></a><a href="index.html#contratacao" data-aba="contratacao" data-telas="licitacao empresas precos" class="tp-etapa" style="--c:#E2580F" title="Contratação"><span class="cima"><span class="num">3</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-contratacao"/></svg><span class="cnt" data-total="contratacao"></span></span><span class="rotulo">Contratação</span></a><a href="index.html#liquidacao" data-aba="liquidacao" data-telas="trilha" class="tp-etapa" style="--c:#8B3FD9" title="Liquidação"><span class="cima"><span class="num">4</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-liquidacao"/></svg><span class="cnt" data-total="liquidacao"></span></span><span class="rotulo">Liquidação</span></a><a href="index.html#pagamento" data-aba="pagamento" data-telas="trilha pessoal" class="tp-etapa" style="--c:#D6336C" title="Pagamento"><span class="cima"><span class="num">5</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pagamento"/></svg><span class="cnt" data-total="pagamento"></span></span><span class="rotulo">Pagamento</span></a><a href="index.html#prestacao" data-aba="prestacao" data-telas="contas transparencia" class="tp-etapa" style="--c:#B57C05" title="Prestação de contas"><span class="cima"><span class="num">6</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-prestacao"/></svg><span class="cnt" data-total="prestacao"></span></span><span class="rotulo">Prestação</span></a></span><span class="sep" aria-hidden="true"></span><a href="index.html#cruzamento" data-aba="cruzamento" data-telas="grupos juceg" class="ferr" title="Cruzamento de dados"><span class="cima"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-cruzamento"/></svg><span class="cnt" data-total="cruzamento"></span></span><span class="rotulo">Cruzamento</span></a><a href="emendas.html" data-aba="emendas" data-telas="emendas entidades" class="ferr" title="Emendas parlamentares"><span class="cima"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-emendas"/></svg><span class="cnt" data-total="emendas"></span></span><span class="rotulo">Emendas</span></a><a href="portal.html" data-aba="portal" data-telas="portal" class="ferr" title="Portais públicos"><span class="cima"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg><span class="cnt" data-total="portal"></span></span><span class="rotulo">Portais</span></a><a href="index.html#desconf" data-aba="desconf" data-telas="indicios" class="ferr" title="Desconformidades"><span class="cima"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-alerta"/></svg><span class="cnt" data-total="desconf"></span></span><span class="rotulo">Desconformidades</span></a><a href="index.html#secretarias" data-aba="secretarias" data-telas="secretarias" class="ferr" title="Secretarias"><span class="cima"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-secretarias"/></svg><span class="cnt" data-total="secretarias"></span></span><span class="rotulo">Secretarias</span></a><a href="index.html#normas" data-aba="normas" data-telas="leis" class="ferr" title="Normas"><span class="cima"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-normas"/></svg><span class="cnt" data-total="normas"></span></span><span class="rotulo">Normas</span></a><a href="sem_publicacao.html" data-aba="sempub" data-telas="sem_publicacao" class="ferr" title="Dados sem Publicação"><span class="cima"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-oficio"/></svg><span class="cnt" data-total="sempub"></span></span><span class="rotulo">Sem publicação</span></a></nav><div class="acoes"><details class="menu-telas" id="menu-telas"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>Menu</summary><nav aria-label="Todas as telas de detalhe"><div><b><a href="index.html#inicio" data-aba="inicio">Início</a></b><a href="panorama.html" data-pagina="panorama">Panorama do mês</a></div><div style="--c:#0E9FB5"><b><a href="index.html#origem" data-aba="origem">Origem do dinheiro</a></b><a href="origem.html" data-pagina="origem">Origem do dinheiro</a></div><div style="--c:#6366F1"><b><a href="index.html#orcamento" data-aba="orcamento">Orçamento</a></b><a href="pisos.html" data-pagina="pisos">Pisos e tetos</a><a href="tempo.html" data-pagina="tempo">Previsto e realizado</a></div><div style="--c:#E2580F"><b><a href="index.html#contratacao" data-aba="contratacao">Contratação</a></b><a href="licitacao.html" data-pagina="licitacao">Licitação e modalidade</a><a href="empresas.html" data-pagina="empresas">Contratos e empresas</a><a href="precos.html" data-pagina="precos">Preço e entrega</a></div><div style="--c:#8B3FD9"><b><a href="index.html#liquidacao" data-aba="liquidacao">Liquidação</a></b><a href="trilha.html" data-pagina="trilha">Execução</a></div><div style="--c:#D6336C"><b><a href="index.html#pagamento" data-aba="pagamento">Pagamento</a></b><a href="pessoal.html" data-pagina="pessoal">Pessoal</a></div><div style="--c:#B57C05"><b><a href="index.html#prestacao" data-aba="prestacao">Prestação de contas</a></b><a href="contas.html" data-pagina="contas">Contas</a><a href="transparencia.html" data-pagina="transparencia">Transparência</a></div><div><b><a href="index.html#cruzamento" data-aba="cruzamento">Cruzamento de dados</a></b><a href="grupos.html" data-pagina="grupos">Grupos e parentesco</a><a href="juceg.html" data-pagina="juceg">Procurações e representantes</a></div><div><b><a href="emendas.html" data-aba="emendas">Emendas parlamentares</a></b><a href="emendas.html" data-pagina="emendas">Emendas parlamentares</a><a href="entidades.html" data-pagina="entidades">OSCs que receberam</a></div><div><b><a href="portal.html" data-aba="portal">Portais públicos</a></b><a href="portal.html" data-pagina="portal">Portais públicos</a></div><div><b><a href="index.html#desconf" data-aba="desconf">Desconformidades</a></b><a href="indicios.html" data-pagina="indicios">Desconformidades</a></div><div><b><a href="index.html#secretarias" data-aba="secretarias">Secretarias</a></b><a href="secretarias.html" data-pagina="secretarias">Secretarias</a></div><div><b><a href="index.html#normas" data-aba="normas">Normas</a></b><a href="leis.html" data-pagina="leis">Normas</a></div><div><b><a href="sem_publicacao.html" data-aba="sempub">Dados sem Publicação</a></b><a href="sem_publicacao.html" data-pagina="sem_publicacao">Dados sem Publicação</a></div></nav></details><button type="button" class="bt-esc" id="abreCons"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-guia"/></svg>Guia</button></div></div>
+    <div class="alertas" id="alertas" role="group" aria-label="Filtro dos alertas"></div>
+  </div>
+</header><script>(function(){var q='.topo details[open]';function f(e){if(e&&!e.target.isConnected)return;document.querySelectorAll(q).forEach(function(d){if(!e||!d.contains(e.target)||(e.target.closest&&e.target.closest('nav a')))d.open=false})}document.addEventListener('click',f);document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var d=document.querySelector(q);if(d){d.open=false;d.querySelector('summary').focus()}})})()</script>
 <main class="palco" id="palco">
  <section class="const" id="const" aria-label="Constelação">
   <canvas id="cv"></canvas>
@@ -196,7 +310,7 @@ button,input{font:inherit;color:inherit}
 <aside class="gaveta" id="gav" aria-label="Guia das duas apresentações">
  <button class="fechar" id="fechaCons">Fechar</button>
  <h2>Como as duas apresentações trabalham juntas</h2>
- <p><b>A trilha é o menu.</b> As abas do topo são as seis etapas do gasto (Origem, Orçamento, Contratação, Liquidação, Pagamento, Prestação de contas) e as quatro ferramentas (Cruzamento, Desconformidades, Secretarias, Normas). Cada aba muda o que os dois painéis mostram.</p>
+ <p><b>A trilha é o menu.</b> Os botões do topo são as seis etapas do gasto (Origem, Orçamento, Contratação, Liquidação, Pagamento, Prestação de contas) e as quatro ferramentas (Cruzamento, Desconformidades, Secretarias, Normas). Cada aba muda o que os dois painéis mostram.</p>
  <p><b>Constelação, à esquerda, mostra as ligações:</b> de onde o dinheiro veio, por onde passou e para quem foi. <b>Mosaico, à direita, mostra a composição</b> do que foi clicado: quanto é cada parte e onde estão os alertas.</p>
  <p><b>A trilha de alertas</b> (faixa abaixo das abas) filtra por tipo, gravidade e condição nos dois painéis ao mesmo tempo: o que não tem alerta do tipo escolhido apaga, o que tem ganha um anel com a cor da gravidade.</p>
  <table><tr><th>Aba</th><th>Constelação</th><th>Mosaico</th></tr>
@@ -212,7 +326,7 @@ button,input{font:inherit;color:inherit}
  <tr><td>Secretarias</td><td>funções e secretarias</td><td>secretarias pelo contratado, cor pelas fichas</td></tr>
  <tr><td>Normas</td><td>áreas, normas e temas que elas conferem</td><td>normas por área, cor pelas fichas</td></tr></table>
  <h3>Telas de detalhe, consultas e documentos</h3>
- <p>Cada aba abre, no cabeçalho do mosaico, as telas de detalhe dela, com o recorte por mês e por secretaria, as fontes de cada número e o modo apresentação. O menu Telas, no topo, lista todas.</p>
+ <p>Cada aba abre, no cabeçalho do mosaico, as telas de detalhe dela, com o recorte por mês e por secretaria, as fontes de cada número e o modo apresentação. O Menu, no topo, lista todas.</p>
  <ul class="consulta"><li><a href="indicios.html#busca-hash">Procurar por hash</a></li><li><a href="../index.html">Pareceres mensais</a></li><li><a href="../banco/index.html">O banco de dados</a></li><li><a href="../ux/estudo_ux.md">Estudo de UX</a></li><li><a href="https://github.com/ctresb/leis" rel="noopener">Acervo de leis</a></li></ul><p class="rastreio-cadeia ok" id="rastreio-cadeia" data-confere="1"><svg class="ic hash ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-hash"/></svg>Topo da cadeia do rastreio: rodada 277 de 2026-12-31, hash <code class="hash" title="hash da rodada: ae29829d1279fbdc9fb09c6b74703d35797bdcf65220697212fdf9ee48077ee1">ae29829d1279</code><button type="button" class="copiar" data-copiar="ae29829d1279fbdc9fb09c6b74703d35797bdcf65220697212fdf9ee48077ee1" aria-label="Copiar por inteiro: hash da rodada">copiar</button>, raiz <code class="hash" title="raiz de Merkle da rodada: 7f07c19d27bbbf2af0d6d0fa0fe8dab5aa144e114c446ea667e8b3ff6de4fa43">7f07c19d27bb</code><button type="button" class="copiar" data-copiar="7f07c19d27bbbf2af0d6d0fa0fe8dab5aa144e114c446ea667e8b3ff6de4fa43" aria-label="Copiar por inteiro: raiz de Merkle da rodada">copiar</button>; 277 rodada(s); <b>a cadeia confere</b>.</p>
 </aside>
 
@@ -623,20 +737,26 @@ function lista(fs){const el=$('#lista');const l=(S.lista||fs||fichasFoco()).filt
  el.querySelectorAll('.ficha').forEach(x=>x.onclick=()=>x.classList.toggle('on'));const m=$('#maisL');if(m)m.onclick=()=>{S.lim+=60;lista(fs)}}
 
 /* =================== faixa de alertas, abas, tempo =================== */
-function faixa(){const el=$('#alertas');const base=F.filter(f=>S.grav.has(f.gr)&&S.cond.has(f.cd)&&(!f.ms.length||f.ms.some(m=>m>=S.a&&m<=S.b)));const cT=d3.rollup(base,v=>v.length,f=>f.tema);
- const porEt=[0,1,2,3,4,5].map(e=>Object.keys(TEMA).filter(t=>TEMA_ET[t]===e&&fTema.has(t)));
- el.innerHTML=`<span class="rot">Trilha de alertas</span>`+porEt.map((ts,e)=>`<div class="chips" title="${ETN[e]}">${ts.map(t=>`<button class="chip ${S.temas.has(t)?'on':''} ${cT.get(t)?'':'zero'}" data-t="${t}"><i style="background:${ETC[e]}"></i>${TEMA[t]}<b>${N(cT.get(t)||0)}</b></button>`).join('')}</div>`).join('<span class="div"></span>')+
-  `<span class="div"></span><div class="chips">${GN.map((g,i)=>`<button class="chip ${S.grav.has(i)?'on':''}" data-g="${i}"><i style="background:${GC[i]}"></i>${g}</button>`).join('')}<button class="chip ${S.cond.has(0)?'on':''}" data-c="0"><i style="background:#E07B00;border-radius:2px"></i>alerta</button><button class="chip ${S.cond.has(1)?'on':''}" data-c="1"><i style="background:${SDC};border-radius:2px"></i>sem dado</button></div>`+
-  (filtroAtivo()?'<button class="limpar" id="limpa">limpar filtro</button>':'');
+// A linha dos alertas (31/12/2026, sem barra de rolagem): mostra os temas que cabem, os de mais fichas e os
+// escolhidos primeiro; todos os temas, por etapa, ficam na caixa "todos". A gravidade e a condição ficam à direita.
+function faixa(){const el=$('#alertas');const aberta=!!el.querySelector('.tp-mais[open]'),foco=el.contains(document.activeElement)?['t','g','c'].map(k=>document.activeElement.dataset[k]!=null&&`${document.activeElement.closest('.caixa')?'.caixa ':''}[data-${k}="${document.activeElement.dataset[k]}"]`).find(Boolean):null;
+ const base=F.filter(f=>S.grav.has(f.gr)&&S.cond.has(f.cd)&&(!f.ms.length||f.ms.some(m=>m>=S.a&&m<=S.b)));const cT=d3.rollup(base,v=>v.length,f=>f.tema);
+ const temas=Object.keys(TEMA).filter(t=>fTema.has(t)).sort((a,b)=>TEMA_ET[a]-TEMA_ET[b]);
+ const chip=t=>`<button type="button" class="chip ${S.temas.has(t)?'on':''} ${cT.get(t)?'':'zero'}" aria-pressed="${S.temas.has(t)}" data-t="${t}" title="${ETN[TEMA_ET[t]]}"><i style="background:${ETC[TEMA_ET[t]]}"></i>${TEMA[t]}<b>${N(cT.get(t)||0)}</b></button>`;
+ const gc=GN.map((g,i)=>`<button type="button" class="chip ${S.grav.has(i)?'on':''}" aria-pressed="${S.grav.has(i)}" data-g="${i}"><i style="background:${GC[i]}"></i>${g}</button>`).join('')+`<button type="button" class="chip ${S.cond.has(0)?'on':''}" aria-pressed="${S.cond.has(0)}" data-c="0"><i style="background:#E07B00;border-radius:2px"></i>alerta</button><button type="button" class="chip ${S.cond.has(1)?'on':''}" aria-pressed="${S.cond.has(1)}" data-c="1"><i style="background:${SDC};border-radius:2px"></i>sem dado</button>`;
+ el.innerHTML=`<span class="rot">Alertas</span><details class="tp-mais"${aberta?' open':''}><summary>${S.temas.size?S.temas.size+' de ':'Todos os '}${temas.length} temas</summary><div class="caixa">${[0,1,2,3,4,5].map(e=>[e,temas.filter(t=>TEMA_ET[t]===e)]).filter(x=>x[1].length).map(([e,ts])=>`<div style="--c:${ETC[e]}"><b class="tit">${ETN[e]}</b><div class="chips">${ts.map(chip).join('')}</div></div>`).join('')}<div><b class="tit">Gravidade e condição</b><div class="chips">${gc}</div></div></div></details><div class="chips temas">${temas.map(chip).join('')}</div><span class="div"></span><div class="chips gc">${gc}</div>`+
+  (filtroAtivo()?'<button type="button" class="limpar" id="limpa">limpar filtro</button>':'');
+ const sai=temas.slice().sort((a,b)=>S.temas.has(a)-S.temas.has(b)||(cT.get(a)||0)-(cT.get(b)||0)),faixaT=el.querySelector('.temas');
+ while(sai.length&&el.scrollWidth>el.clientWidth+1){const b=faixaT.querySelector(`[data-t="${sai.shift()}"]`);if(b)b.remove()}
  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;S.temas.has(t)?S.temas.delete(t):S.temas.add(t);tudo(false)});
  el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;if(S.grav.has(g)&&S.grav.size>1)S.grav.delete(g);else S.grav.add(g);tudo(false)});
  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=+b.dataset.c;if(S.cond.has(c)&&S.cond.size>1)S.cond.delete(c);else S.cond.add(c);tudo(false)});
- const l=$('#limpa');if(l)l.onclick=()=>{S.temas.clear();S.grav=new Set([0,1,2]);S.cond=new Set([0,1]);tudo(false)}}
-function abas(){const el=$('#abas');const cnt=a=>{const fi=a.et!=null?fEt.get(a.et)||[]:a.id==='inicio'||a.id==='desconf'?F.map(f=>f.i):a.id==='cruzamento'?uniq(...D.grupos.map((g,gi)=>NO.grupo(gi).fi)):a.id==='secretarias'?F.filter(f=>f.secs.length).map(f=>f.i):F.map(f=>f.i);return fi.filter(passa).length};
- el.innerHTML=ABAS.map((a,i)=>{const sel=S.aba===a.id;const pre=a.et!=null?`<span class="num">${a.et+1}</span>`:'';const seta=a.et!=null&&a.et<5?'<span class="seta">›</span>':'';const sep=(a.id==='cruzamento')?'<span class="sep"></span>':'';
-  return`${sep}<button role="tab" aria-selected="${sel}" data-a="${a.id}">${pre}${a.id==='prestacao'?'Prestação':a.id==='origem'?'Origem':a.nome}<span class="cnt">${N(cnt(a))}</span></button>${a.id==='inicio'?'<span class="sep"></span>':seta}`}).join('')
-  +[...((D.telas||{}).emendas||[]),...((D.telas||{}).sempub||[])].map(([t,nome,q])=>`<a class="aba-pag" href="${E(t)}.html" title="${E(q)}">${E(nome)}</a>`).join('');
- el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>trocaAba(b.dataset.a))}
+ const l=$('#limpa');if(l)l.onclick=()=>{S.temas.clear();S.grav=new Set([0,1,2]);S.cond=new Set([0,1]);tudo(false)};
+ const f=foco&&el.querySelector(foco);if(f)f.focus()}
+// Os botões do topo já vêm prontos na página (pagina.trilha, em Python): aqui só a aba atual e as contagens.
+function abas(){const cnt=a=>{const fi=a.et!=null?fEt.get(a.et)||[]:a.id==='inicio'||a.id==='desconf'?F.map(f=>f.i):a.id==='cruzamento'?uniq(...D.grupos.map((g,gi)=>NO.grupo(gi).fi)):null;return fi?fi.filter(passa).length:null};
+ document.querySelectorAll('#fluxo [data-aba]').forEach(b=>{const a=ABA(b.dataset.aba);if(!a)return;S.aba===a.id?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');const n=cnt(a);b.querySelector('.cnt').innerHTML=n==null?'':N(n)+'<span class="sr"> alertas no período</span>'})}
+document.querySelectorAll('.topo a[data-aba]').forEach(b=>{if(ABA(b.dataset.aba))b.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();trocaAba(b.dataset.aba)}});
 function trocaAba(id){if(!ABA(id))return;S.aba=id;try{history.replaceState(null,'','#'+id)}catch(e){}S.sel=null;S.pilha=[];S.lista=null;S.lim=60;tr=d3.zoomIdentity;d3.select(cv).call(zoom.transform,tr);nodes=[];abas();montarConst();mosaico()}
 function tudo(reconst){S.lista=null;abas();faixa();if(reconst)montarConst(false);else desenhar();mosaico()}
 let tl,brushG,brush,xT,tocando=null;
@@ -664,7 +784,7 @@ $('#abreCons').onclick=()=>$('#gav').classList.add('on');$('#fechaCons').onclick
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||!D.meses.length)return;if(e.key==='Escape'){if(S.sel)selecionar(null);$('#gav').classList.remove('on')}const k=+e.key;if(k>=1&&k<=6)trocaAba(ABAS.find(a=>a.et===k-1).id);if(e.key==='0')trocaAba('inicio')});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-copiar]');if(b&&navigator.clipboard)navigator.clipboard.writeText(b.dataset.copiar).then(()=>{b.textContent='copiado'}).catch(()=>{})});
 addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(D.meses.length&&ABA(h)&&h!==S.aba)trocaAba(h)});
-let rz;addEventListener('resize',()=>{if(!D.meses.length)return;clearTimeout(rz);rz=setTimeout(()=>{tamanho();tempo();montarConst(false);mosaico()},150)});
+let rz;addEventListener('resize',()=>{if(!D.meses.length)return;clearTimeout(rz);rz=setTimeout(()=>{faixa();tamanho();tempo();montarConst(false);mosaico()},150)});
 
 /* início */
 // Sem nenhum mês no banco (site gerado antes da primeira coleta), a tela diz isso e não desenha (revisão de 22/12/2026).
