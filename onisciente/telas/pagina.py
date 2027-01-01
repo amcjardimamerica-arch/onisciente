@@ -65,7 +65,6 @@ ICONES = {
     "portal": ('<rect x="3.5" y="4.5" width="17" height="15" rx="1.6"/><path d="M3.5 8.8h17"/><path d="M6.2 6.7h.01M8.4 6.7h.01"/>'
                '<path d="M7 12.2h10M7 15.6h6.5"/>'),
     "menu": '<path d="M4 7h16M4 12h16M4 17h10"/>',
-    "guia": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/>',
     "consulta": '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/><path d="M8 10.5h5"/>',
     "secretarias": ('<path d="M4 21V5.5L12 3v18M12 8.5l8 2V21M3 21h18"/>'
                     '<path d="M7 8.5h2M7 12h2M7 15.5h2M15 13.5h2M15 17h2"/>'),
@@ -194,7 +193,7 @@ def aba_da_tela(pid: str) -> str:
     return next((a[0] for a in ABAS if pid in a[4]), "inicio")
 
 
-def menu_telas(paginas: list[dict], atual: str = "") -> str:
+def menu_telas(paginas: list[dict], atual: str = "", ajuda: str = "") -> str:
     """O menu Telas do topo: todas as telas de detalhe, por aba, a um clique (o que o fluxo antigo dava)."""
     tit = {p["id"]: p["titulo"] for p in paginas}
     vistas, blocos = set(), []
@@ -214,6 +213,7 @@ def menu_telas(paginas: list[dict], atual: str = "") -> str:
     if resto:
         blocos.append('<div><b>Outras</b>' + "".join(f'<a href="{p["id"]}.html" data-pagina="{p["id"]}">'
                                                     f'{escape(p["titulo"])}</a>' for p in resto) + '</div>')
+    blocos.append(ajuda)
     return (f'<details class="menu-telas" id="menu-telas"><summary>{icone("menu")}Menu</summary>'
             f'<nav aria-label="Todas as telas de detalhe">{"".join(blocos)}</nav></details>')
 
@@ -245,15 +245,15 @@ _FECHA_MENUS = ("<script>(function(){var q='.topo details[open]';function f(e){i
                 "return;var d=document.querySelector(q);if(d){d.open=false;d.querySelector('summary').focus()}})})()</script>")
 
 
-def topo(paginas: list[dict], aba: str, segunda_linha: str, *, atual: str = "", acoes: str = "") -> str:
+def topo(paginas: list[dict], aba: str, segunda_linha: str, *, atual: str = "", ajuda: str = "") -> str:
     """O topo inteiro (decisão L-03, 31/12/2026): a marca no painel branco, da altura da barra, e à direita as duas
     linhas, os botões e o que é próprio da tela. Uma função só, para a entrada e o detalhe nunca se separarem."""
     return f"""<header class="topo">
   <a class="marca" href="index.html" aria-label="Onisciente: a Constelação e Mosaico, entrada do painel">
-    <img src="escudo.webp" alt="" width="240" height="180"><span class="nm">Onisci<span>ente</span></span>
+    <img src="escudo.webp" alt="" width="240" height="180"><span class="nm">Oni<span>sciente</span></span>
   </a>
   <div class="topo-corpo">
-    <div class="topo-nav">{trilha(paginas, aba)}<div class="acoes">{menu_telas(paginas, atual)}{acoes}</div></div>
+    <div class="topo-nav">{trilha(paginas, aba)}<div class="acoes">{menu_telas(paginas, atual, ajuda)}</div></div>
     {segunda_linha}
   </div>
 </header>{_FECHA_MENUS}"""

@@ -440,7 +440,7 @@ $('#play').onclick=()=>{if(tocando){clearInterval(tocando);tocando=null;$('#play
  dv.addEventListener('pointermove',e=>{if(!ini)return;const w=Math.max(340,Math.min(innerWidth-320,ini.w-(e.clientX-ini.x)));mos.style.width=w+'px';tamanho();desenhar()});
  dv.addEventListener('pointerup',()=>{ini=null;mosaico()});
  dv.addEventListener('keydown',e=>{const w=mos.getBoundingClientRect().width;if(e.key==='ArrowLeft'){mos.style.width=(w+40)+'px'}if(e.key==='ArrowRight'){mos.style.width=Math.max(340,w-40)+'px'}tamanho();desenhar();mosaico()})})();
-$('#abreCons').onclick=()=>$('#gav').classList.add('on');$('#fechaCons').onclick=()=>$('#gav').classList.remove('on');
+$('#abreCons').onclick=e=>{e.preventDefault();$('#gav').classList.add('on')};$('#fechaCons').onclick=()=>$('#gav').classList.remove('on');
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||!D.meses.length)return;if(e.key==='Escape'){if(S.sel)selecionar(null);$('#gav').classList.remove('on')}const k=+e.key;if(k>=1&&k<=6)trocaAba(ABAS.find(a=>a.et===k-1).id);if(e.key==='0')trocaAba('inicio')});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-copiar]');if(b&&navigator.clipboard)navigator.clipboard.writeText(b.dataset.copiar).then(()=>{b.textContent='copiado'}).catch(()=>{})});
 addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(D.meses.length&&ABA(h)&&h!==S.aba)trocaAba(h)});

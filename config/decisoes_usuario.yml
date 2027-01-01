@@ -459,3 +459,17 @@ decisoes:
       pergunta. O pedido só termina com a página conferida no ar.
     cumprida_em:
       - CLAUDE.md
+
+  - id: L-05
+    data: "2027-01-01"
+    texto_do_usuario: >-
+      remova o ícone "Guia" da parte de navegação [...] O ícone da logomarca do Onisciente no canto superior esquerdo
+      quero que mude a cor das letras, mantendo azul "ONI" e em amarelo "SCIENTE". Vai apenas trocar a cor das letras
+      SCI. Use esse padrão para a logo do onisciente.
+    regra: >-
+      Na marca, "Oni" é azul e "sciente" é amarelo, em toda tela. A barra de navegação não tem o botão Guia; a ajuda e
+      os documentos abrem pelo Menu da entrada.
+    cumprida_em:
+      - onisciente/telas/pagina.py (topo) e onisciente/telas/constelacao.py
+    travas:
+      - testes/test_constelacao.py

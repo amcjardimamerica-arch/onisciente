@@ -304,3 +304,14 @@ def test_a_descricao_saiu_de_cima_do_grafico_e_a_busca_foi_para_o_pe():
     canto, leg = (css.split(f"\n{c}{{", 1)[1].split("}", 1)[0] for c in (".canto", ".leg"))
     assert "right:12px;bottom:106px" in canto and "left:12px;bottom:106px" in leg
     assert "empenhou mais do que recebeu',1]" in js          # o anel vermelho, que só a descrição explicava, está na legenda
+
+
+def test_a_marca_e_oni_azul_sciente_amarelo_e_a_barra_nao_tem_o_guia():
+    """Decisão L-05 do titular (01/01/2027)."""
+    from onisciente.telas import pagina
+    css = (ESTATICO.parent / "topo.css").read_text(encoding="utf-8")
+    barra = pagina.topo([], "inicio", "")
+    assert '<span class="nm">Oni<span>sciente</span></span>' in barra and "Guia" not in barra
+    assert ".marca .nm{" in css and "color:#0E1C52" in css and ".marca .nm span{color:#B57C05}" in css
+    inicio = C.html({}, {"paginas": []})
+    assert ">Guia<" not in inicio and inicio.index('id="menu-telas"') < inicio.index('id="abreCons"') < inicio.index("</details>", inicio.index('id="menu-telas"'))

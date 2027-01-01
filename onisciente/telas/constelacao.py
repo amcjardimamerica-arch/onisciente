@@ -242,12 +242,13 @@ def _consulta(comum: dict | None) -> str:
 
 def html(d: dict, comum: dict | None = None) -> str:
     """A página inteira: o desenho do modelo, a biblioteca D3 e os dados embutidos."""
-    from .pagina import icone, simbolos, topo
+    from .pagina import simbolos, topo
     corpo = (ESTATICO / "corpo.html").read_text(encoding="utf-8")
-    guia = f'<button type="button" class="bt-esc" id="abreCons">{icone("guia")}Guia</button>'
+    # 01/01/2027: o botão Guia saiu da barra (L-05); o texto de ajuda e os documentos abrem por dentro do Menu.
+    ajuda = '<div><b>Ajuda</b><a href="#gav" id="abreCons">Como ler o painel, consultas e documentos</a></div>'
     corpo = simbolos() + corpo.replace("<!--TOPO-->", topo(
         (comum or {}).get("paginas") or [], "inicio",
-        '<div class="alertas" id="alertas" role="group" aria-label="Filtro dos alertas"></div>', acoes=guia))
+        '<div class="alertas" id="alertas" role="group" aria-label="Filtro dos alertas"></div>', ajuda=ajuda))
     corpo = corpo.replace("<!--CONSULTA-->", _consulta(comum))
     css = ((ESTATICO / "constelacao.css").read_text(encoding="utf-8")
            + (ESTATICO.parent / "topo.css").read_text(encoding="utf-8"))
