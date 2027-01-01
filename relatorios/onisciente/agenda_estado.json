@@ -285,8 +285,8 @@
    "ultimo_sucesso": "2026-12-30T19:21:23+00:00"
   },
   "filas": {
-   "ultima_tentativa": "2026-12-31T16:43:15+00:00",
-   "inicio": "2026-12-31T16:38:18+00:00",
+   "ultima_tentativa": "2027-01-01T01:35:12+00:00",
+   "inicio": "2027-01-01T01:30:44+00:00",
    "ok": true,
    "erro": null,
    "resumo": {
@@ -300,7 +300,7 @@
      },
      "cadastro_cnpj": {
       "pendentes": 0,
-      "feitos": 2107
+      "feitos": 2110
      }
     },
     "grupos": [
@@ -309,8 +309,8 @@
        "ordens_goiania"
       ],
       "modo": "janela",
-      "janela": "2026-12 a 2026-12",
-      "rastreio": "234b83917f12eb48d5f642354d7860a95b76603ef47646b18991ca84654b7e54",
+      "janela": "2027-01 a 2027-01",
+      "rastreio": "0e01c94ff03c07c2c4f746b7ad269c4fa715d178efb03e03af3e04ca3ebcef2a",
       "quebrados": {}
      },
      {
@@ -318,13 +318,13 @@
        "cnpj"
       ],
       "modo": "janela",
-      "janela": "2026-12 a 2026-12",
-      "rastreio": "ae29829d1279fbdc9fb09c6b74703d35797bdcf65220697212fdf9ee48077ee1",
+      "janela": "2027-01 a 2027-01",
+      "rastreio": "ed3a93d47585bbae1a7181312ce81ce7a01d2ddf8ee13f879991ef67a5be9fb4",
       "quebrados": {}
      }
     ]
    },
-   "ultimo_sucesso": "2026-12-31T16:43:15+00:00"
+   "ultimo_sucesso": "2027-01-01T01:35:12+00:00"
   }
  }
 }

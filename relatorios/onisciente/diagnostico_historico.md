@@ -1,4 +1,4 @@
-# Diagnóstico da coleta histórica (2024-01 a 2026-12)
+# Diagnóstico da coleta histórica (2024-01 a 2027-01)
 
 Rodada de 2026-12-31T19:33:37+00:00. Banco: `dados/onisciente/historico.db`.
 
@@ -8,7 +8,7 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 
 | Motor | Chamadas | Certas | Falhas | 429 | Tempo (s) |
 |---|---:|---:|---:|---:|---:|
-| Cadastro das empresas na Receita Federal (CNPJ e QSA) | 38 | 38 | 0 | 0 | 0 |
+| Cadastro das empresas na Receita Federal (CNPJ e QSA) | 42 | 42 | 0 | 0 | 1.0 |
 | Normas federais (ctresb/leis) | 21 | 21 | 0 | 0 | 2.2 |
 | Cota-parte do Estado (Secretaria da Economia de Goiás) | 7 | 7 | 0 | 0 | 62.6 |
 | Execução item a item no portal de Goiânia (TransWeb) | 378 | 378 | 0 | 0 | 419.6 |
@@ -51,11 +51,13 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 ## Onde o sistema falha
 
 1. **Repasses federais (FNAS): 2 de 5 chamadas falharam.** Erro mais comum: a fonte devolveu uma página de 247 bytes, não a página do FNAS (provável bloqueio do servidor a robôs) (1 vezes). *Proposta:* Ver a tabela coletas do banco para os endereços exatos.
-2. **O Querido Diário não respondeu em 23 de 36 meses.** Meses: 2024-12 a 2026-10. Erro: não tentado: tempo do motor nesta rodada esgotado. *Proposta:* A rodada parou de chamar a fonte depois de falhas seguidas; rodar de novo só este motor.
-3. **O site do FNAS devolveu uma página curta no lugar do conteúdo.** pagina (conteúdo): a fonte devolveu uma página de 247 bytes, não a página do FNAS (provável bloqueio do servidor a robôs). *Proposta:* O servidor provavelmente barra robôs de nuvem. Pedir ao MDS a planilha por dados abertos, ou baixá-la pelo coletor diário que já guarda dados/repasses_federais.json.
-4. **Saúde: 6º bimestre de 2026 não foi lido.** sem_periodo: o SIOPS não oferece o bimestre *Proposta:* Rodar de novo só o motor siops; se repetir, conferir a página de consulta do SIOPS.
-5. **10 de 25 endereços configurados não abriram.** Painel de preenchimento de prestação de contas (HTTP 404); Tribunal de Contas dos Municípios do Estado de Goiás (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); Conselho Municipal de Assistência Social (URLError: [Errno -5] No address associated with hostname); CMASGyn — Plenárias e atas (URLError: [Errno -5] No address associated with hostname); CMASGyn — Entidades inscritas (URLError: [Errno -5] No address associated with hostname); CMASGyn — Conselheiros (URLError: [Errno -5] No address associated with hostname); CMASGyn — Legislação e regimento (URLError: [Errno -5] No address associated with hostname); TCM-GO — Diário Oficial de Contas (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); CNAS — Resoluções (Participa + Brasil) (TimeoutError: The read operation timed out); MDS — Índice de Gestão Descentralizada (HTTP 404) *Proposta:* Marcar cada um como morto em config/portais.yml com o substituto, ou corrigir o endereço.
-6. **O coletor antigo do PNCP consulta o Brasil inteiro.** cadeoqueijo/coleta_pncp.py tira os CNPJs do Município de dados/destinatarios_2026.json, que não tem nenhum; sem CNPJ, pede todos os contratos do país e filtra por “GOIANIA” só nas 20 primeiras páginas. Por isso recebeu 429 e achou zero contratos. *Proposta:* Usar os órgãos descobertos pela coleta histórica (código IBGE) e consultar por CNPJ, mês a mês.
+2. **O Querido Diário não respondeu em 24 de 37 meses.** Meses: 2024-12 a 2026-10, 2027-01. Erro: não tentado: tempo do motor nesta rodada esgotado. *Proposta:* A rodada parou de chamar a fonte depois de falhas seguidas; rodar de novo só este motor.
+3. **O índice do SILEG não respondeu em 1 de 37 meses.** Meses: 2027-01. Erro: não coletado. *Proposta:* Conferir o endereço da API e manter a outra via como reserva.
+4. **O site do FNAS devolveu uma página curta no lugar do conteúdo.** pagina (conteúdo): a fonte devolveu uma página de 247 bytes, não a página do FNAS (provável bloqueio do servidor a robôs). *Proposta:* O servidor provavelmente barra robôs de nuvem. Pedir ao MDS a planilha por dados abertos, ou baixá-la pelo coletor diário que já guarda dados/repasses_federais.json.
+5. **Saúde: 6º bimestre de 2026 não foi lido.** sem_periodo: o SIOPS não oferece o bimestre *Proposta:* Rodar de novo só o motor siops; se repetir, conferir a página de consulta do SIOPS.
+6. **Contratos do PNCP não lidos por inteiro em 1 meses.** Meses sem todos os órgãos lidos: 2027-01. Órgãos sem nenhum mês lido: 0 de 32. *Proposta:* A API do PNCP leva cerca de 20 segundos por chamada: rodar de novo só o motor pncp, que continua dos órgãos já conhecidos.
+7. **10 de 25 endereços configurados não abriram.** Painel de preenchimento de prestação de contas (HTTP 404); Tribunal de Contas dos Municípios do Estado de Goiás (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); Conselho Municipal de Assistência Social (URLError: [Errno -5] No address associated with hostname); CMASGyn — Plenárias e atas (URLError: [Errno -5] No address associated with hostname); CMASGyn — Entidades inscritas (URLError: [Errno -5] No address associated with hostname); CMASGyn — Conselheiros (URLError: [Errno -5] No address associated with hostname); CMASGyn — Legislação e regimento (URLError: [Errno -5] No address associated with hostname); TCM-GO — Diário Oficial de Contas (URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)); CNAS — Resoluções (Participa + Brasil) (TimeoutError: The read operation timed out); MDS — Índice de Gestão Descentralizada (HTTP 404) *Proposta:* Marcar cada um como morto em config/portais.yml com o substituto, ou corrigir o endereço.
+8. **O coletor antigo do PNCP consulta o Brasil inteiro.** cadeoqueijo/coleta_pncp.py tira os CNPJs do Município de dados/destinatarios_2026.json, que não tem nenhum; sem CNPJ, pede todos os contratos do país e filtra por “GOIANIA” só nas 20 primeiras páginas. Por isso recebeu 429 e achou zero contratos. *Proposta:* Usar os órgãos descobertos pela coleta histórica (código IBGE) e consultar por CNPJ, mês a mês.
 
 ## Onde a fonte respondeu sem o dado
 
@@ -67,10 +69,10 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 2. **O domínio educacao procura o anexo “RREO-Anexo 8”, que não veio do SICONFI.** Nenhum período coletado traz um anexo com esse número; a consulta volta vazia e a segunda via do piso fica sem dado. Provavelmente porque esse anexo nasce no SIOPE (educação, FNDE) e não chega à base de dados abertos do SICONFI (a conferir). *Proposta:* Ler o piso direto do SIOPE (educação, FNDE) e manter o SICONFI como conferência.
 3. **O domínio saude procura o anexo “RREO-Anexo 12”, que não veio do SICONFI.** Nenhum período coletado traz um anexo com esse número; a consulta volta vazia e a segunda via do piso fica sem dado. Provavelmente porque esse anexo nasce no SIOPS (saúde, Ministério da Saúde) e não chega à base de dados abertos do SICONFI (a conferir). *Proposta:* Ler o piso direto do SIOPS (saúde, Ministério da Saúde) e manter o SICONFI como conferência.
 4. **As duas vias do Diário Oficial contam edições diferentes em 30 meses.** Querido Diário × SILEG: 2024-03 (22 × 21); 2024-05 (22 × 21); 2024-06 (23 × 21); 2024-07 (25 × 27); 2024-10 (25 × 22); 2024-12 (0 × 20); 2025-01 (0 × 24); 2025-02 (0 × 21); 2025-03 (0 × 20); 2025-04 (0 × 19); 2025-05 (0 × 20); 2025-06 (0 × 20)… *Proposta:* Conferir edição a edição: a que falta numa via é lida pela outra, e a diferença persistente vira alerta de publicação incompleta.
-5. **Sem repasse federal registrado em 12 meses.** Meses sem nenhuma linha de repasse para o município: 2026-01 a 2026-12. *Proposta:* Para os meses do ano corrente, usar o Portal da Transparência da União (transferências) como segunda via enquanto a planilha anual não sai.
+5. **Sem repasse federal registrado em 13 meses.** Meses sem nenhuma linha de repasse para o município: 2026-01 a 2027-01. *Proposta:* Para os meses do ano corrente, usar o Portal da Transparência da União (transferências) como segunda via enquanto a planilha anual não sai.
 6. **Educação: 6º bimestre de 2026 ainda não publicado no SIOPE.** O prazo de 30 dias depois do bimestre ainda corre. *Proposta:* A próxima coleta confere de novo; passado o prazo, vira lacuna.
 7. **O Tesouro ainda não publicou 2026-11 a 2026-12.** A planilha mensal das transferências constitucionais sai depois do mês. *Proposta:* A coleta mensal confere de novo.
-8. **Não há verificação mensal em 1 dos 36 meses.** Meses sem verificação do Cadê o Queijo: 2026-12. *Proposta:* Com o banco histórico, refazer as verificações retroativas desses meses (o motor antigo só roda o exercício corrente).
+8. **Não há verificação mensal em 2 dos 37 meses.** Meses sem verificação do Cadê o Queijo: 2026-12 a 2027-01. *Proposta:* Com o banco histórico, refazer as verificações retroativas desses meses (o motor antigo só roda o exercício corrente).
 9. **O coletor antigo do FNAS só conhece as planilhas até 2025.** cadeoqueijo/coleta_federal.py tem os endereços escritos à mão e roda com anos=(2024, 2025) fixos. *Proposta:* Achar as planilhas na própria página do FNAS, como faz a coleta histórica.
 
 ## Cobertura mês a mês
@@ -115,3 +117,4 @@ Vermelho é falha do sistema (a fonte não respondeu). Roxo é lacuna na fonte (
 | 2026-10 | ✗ | ✓ | ✓ |  |  | · | ✓ |
 | 2026-11 | ✓ | ✓ |  |  |  | · | ✓ |
 | 2026-12 | ✓ | ✓ |  |  |  | · | ✓ |
+| 2027-01 |  |  |  |  |  | · | ✗ |

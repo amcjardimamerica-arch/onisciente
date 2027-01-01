@@ -1,5 +1,5 @@
 {
- "intervalo": "2024-01 a 2026-12",
+ "intervalo": "2024-01 a 2027-01",
  "rodada": "2026-12-31T19:33:37+00:00",
  "meses": [
   "2024-01",
@@ -37,18 +37,19 @@
   "2026-09",
   "2026-10",
   "2026-11",
-  "2026-12"
+  "2026-12",
+  "2027-01"
  ],
  "motores": [
   {
    "motor": "cnpj",
    "nome": "Cadastro das empresas na Receita Federal (CNPJ e QSA)",
-   "chamadas": 38,
-   "ok": 38,
+   "chamadas": 42,
+   "ok": 42,
    "falhas": 0,
-   "tentativas": 38,
+   "tentativas": 42,
    "http_429": 0,
-   "segundos": 0,
+   "segundos": 1.0,
    "erros": {}
   },
   {
@@ -766,6 +767,10 @@
    "querido_diario": "✓",
    "fnas": "·",
    "pncp": "✓"
+  },
+  "2027-01": {
+   "fnas": "·",
+   "pncp": "✗"
   }
  },
  "achados": [
@@ -800,9 +805,16 @@
   {
    "tipo": "falha",
    "motor": "querido_diario",
-   "titulo": "O Querido Diário não respondeu em 23 de 36 meses",
-   "detalhe": "Meses: 2024-12 a 2026-10. Erro: não tentado: tempo do motor nesta rodada esgotado.",
+   "titulo": "O Querido Diário não respondeu em 24 de 37 meses",
+   "detalhe": "Meses: 2024-12 a 2026-10, 2027-01. Erro: não tentado: tempo do motor nesta rodada esgotado.",
    "proposta": "A rodada parou de chamar a fonte depois de falhas seguidas; rodar de novo só este motor."
+  },
+  {
+   "tipo": "falha",
+   "motor": "sileg",
+   "titulo": "O índice do SILEG não respondeu em 1 de 37 meses",
+   "detalhe": "Meses: 2027-01. Erro: não coletado.",
+   "proposta": "Conferir o endereço da API e manter a outra via como reserva."
   },
   {
    "tipo": "melhoria",
@@ -821,8 +833,8 @@
   {
    "tipo": "melhoria",
    "motor": "fnas",
-   "titulo": "Sem repasse federal registrado em 12 meses",
-   "detalhe": "Meses sem nenhuma linha de repasse para o município: 2026-01 a 2026-12.",
+   "titulo": "Sem repasse federal registrado em 13 meses",
+   "detalhe": "Meses sem nenhuma linha de repasse para o município: 2026-01 a 2027-01.",
    "proposta": "Para os meses do ano corrente, usar o Portal da Transparência da União (transferências) como segunda via enquanto a planilha anual não sai."
   },
   {
@@ -847,6 +859,13 @@
    "proposta": "A coleta mensal confere de novo."
   },
   {
+   "tipo": "falha",
+   "motor": "pncp",
+   "titulo": "Contratos do PNCP não lidos por inteiro em 1 meses",
+   "detalhe": "Meses sem todos os órgãos lidos: 2027-01. Órgãos sem nenhum mês lido: 0 de 32.",
+   "proposta": "A API do PNCP leva cerca de 20 segundos por chamada: rodar de novo só o motor pncp, que continua dos órgãos já conhecidos."
+  },
+  {
    "tipo": "lacuna",
    "motor": "pncp",
    "titulo": "Nenhum contrato do Município no PNCP em 3 meses",
@@ -863,8 +882,8 @@
   {
    "tipo": "melhoria",
    "motor": "pareceres",
-   "titulo": "Não há verificação mensal em 1 dos 36 meses",
-   "detalhe": "Meses sem verificação do Cadê o Queijo: 2026-12.",
+   "titulo": "Não há verificação mensal em 2 dos 37 meses",
+   "detalhe": "Meses sem verificação do Cadê o Queijo: 2026-12 a 2027-01.",
    "proposta": "Com o banco histórico, refazer as verificações retroativas desses meses (o motor antigo só roda o exercício corrente)."
   },
   {
