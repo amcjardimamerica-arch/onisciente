@@ -1,25 +1,7 @@
 {
  "exercicio": 2026,
- "gerado_em": "2026-08-27",
+ "gerado_em": "2027-01-01",
  "achados": [
-  {
-   "bloco": "ADM",
-   "codigo": "PUB-01",
-   "severidade": "critica",
-   "selo": "CONFIRMADO",
-   "titulo": "Diário Oficial sem edição desde 29/07/2026",
-   "detalhe": "Última publicação: 2026-07-29 (26 dias corridos). Dos 21 dias úteis da janela, 18 sem edição. Sondagem com controle exclui falha do coletor.",
-   "norma": "Artigo 37, caput, da Constituicao Federal; Artigo 8º, § 3º, III e VI da Lei 12.527/2011; Artigo 10, § 2º, da Lei municipal 9.009/2010",
-   "dados": {
-    "ultima": "2026-07-29",
-    "dias_sem_edicao": 18
-   },
-   "documentos_complementares": [
-    "Relação numerada e datada das edições do Diário Oficial publicadas entre 30/07/2026 e a data do protocolo, ou declaração de que não houve publicação",
-    "Ato administrativo que determinou a suspensão da publicação, se houver",
-    "Relação dos atos praticados no período, com data de assinatura e data de publicação"
-   ]
-  },
   {
    "bloco": "ADM",
    "codigo": "PUB-02",
@@ -43,7 +25,7 @@
    "codigo": "CMAS-FIN-05",
    "severidade": "critica",
    "selo": "CONFIRMADO",
-   "titulo": "Piso federal do Índice cumprido em 22,6%",
+   "titulo": "Piso federal do Índice cumprido em 9,5%",
    "detalhe": "Dos R$ 256.000,00 da ação, apenas R$ 16.000,00 vêm da fonte 1660, onde trafega o Índice de Gestão Descentralizada. O devido é R$ 168.750,26. Os R$ 240.000,00 de fonte estadual contam como outra fonte de financiamento, admitida na parte final do artigo 6º, mas não substituem o piso federal.",
    "norma": "Artigo 6º da Resolução CNAS/MDS 202/2025",
    "dados": {
@@ -167,7 +149,7 @@
    "norma": "Artigo 10, caput, da Lei municipal 9.009/2010",
    "dados": {},
    "documentos_complementares": [
-    "Atas de todas as sessões ordinárias e extraordinárias de 2023 a 2026",
+    "Atas de todas as sessões ordinárias e extraordinárias de 2024 a 2026",
     "Lista de presença de cada sessão, com segmento representado",
     "Regimento Interno vigente"
    ]
@@ -591,17 +573,17 @@
    ]
   }
  ],
- "total": 32,
+ "total": 31,
  "por_severidade": {
-  "critica": 8,
+  "critica": 7,
   "alta": 19,
   "media": 5
  },
  "por_selo": {
-  "CONFIRMADO": 24,
+  "CONFIRMADO": 23,
   "INCONCLUSIVO_POR_DOCUMENTO_FALTANTE": 5,
   "INDICIARIO": 3
  },
- "documentos_requisitados": 101,
+ "documentos_requisitados": 98,
  "parecer_devido": true
 }

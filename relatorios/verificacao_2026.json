@@ -1,20 +1,7 @@
 {
  "exercicio": 2026,
- "gerado_em": "2026-12-02",
+ "gerado_em": "2027-01-01",
  "achados": [
-  {
-   "bloco": "ADM",
-   "codigo": "PUB-01",
-   "severidade": "critica",
-   "selo": "CONFIRMADO",
-   "titulo": "Diário Oficial sem edição desde 29/07/2026",
-   "detalhe": "Última publicação: 2026-11-17 (13 dias corridos). Dos 88 dias úteis da janela, 74 sem edição. Sondagem com controle exclui falha do coletor.",
-   "norma": "Artigo 37, caput, da Constituicao Federal; Artigo 8º, § 3º, III e VI da Lei 12.527/2011; Artigo 10, § 2º, da Lei municipal 9.009/2010",
-   "dados": {
-    "ultima": "2026-11-17",
-    "dias_sem_edicao": 74
-   }
-  },
   {
    "bloco": "ADM",
    "codigo": "PUB-02",
@@ -57,10 +44,10 @@
    "severidade": "alta",
    "selo": "CONFIRMADO",
    "titulo": "Prestação de contas quadrimestral ao Conselho não demonstrada",
-   "detalhe": "Critério extraído do corpus: a cada None meses. Em 2026 seriam devidas duas prestações (janeiro a abril e maio a agosto). Nenhuma localizada.",
+   "detalhe": "Critério extraído do corpus: a cada 4 meses. Em 2026 seriam devidas duas prestações (janeiro a abril e maio a agosto). Nenhuma localizada.",
    "norma": "Artigo 6º, § 5º, da Resolução CNAS/MDS 202/2025",
    "dados": {
-    "periodicidade_meses": null,
+    "periodicidade_meses": 4,
     "devidas_2026": 2,
     "apresentadas": 0
    }
@@ -238,18 +225,18 @@
   }
  ],
  "resumo": {
-  "total": 18,
+  "total": 17,
   "por_severidade": {
-   "critica": 6,
+   "critica": 5,
    "alta": 10,
    "media": 2
   },
   "por_selo": {
-   "CONFIRMADO": 15,
+   "CONFIRMADO": 14,
    "INDICIARIO": 3
   },
   "por_bloco": {
-   "ADM": 6,
+   "ADM": 5,
    "FIN": 9,
    "SYS": 3
   }

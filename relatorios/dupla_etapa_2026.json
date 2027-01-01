@@ -1,26 +1,11 @@
 {
  "gerado_em": "2026-08-27",
  "regra": "somente sobre achado com suspeita de uso indevido ou apontamento de irregularidade. Achado de mera ausência documental não aciona.",
- "acionados": 20,
- "convergiram": 20,
+ "acionados": 19,
+ "convergiram": 19,
  "divergiram": 0,
  "indisponiveis": 0,
  "resultados": [
-  {
-   "codigo": "PUB-01",
-   "titulo": "Diário Oficial sem edição desde 29/07/2026",
-   "gatilho": "severidade crítica",
-   "selo_original": "CONFIRMADO",
-   "selo_apos_dupla_via": "CONFIRMADO",
-   "segunda_via": {
-    "via": "fechamento aritmético entre fontes, ações e total do Fundo",
-    "independencia": "não relê documento; testa a coerência interna",
-    "fontes_somam_o_fundo": true,
-    "acoes_somam_o_fundo": true,
-    "resultado": "CONFIRMA"
-   },
-   "efeito": "segunda via convergiu; selo mantido"
-  },
   {
    "codigo": "PUB-02",
    "titulo": "Atos do Conselho sem publicação, confirmado por dupla via",
@@ -38,7 +23,7 @@
   },
   {
    "codigo": "CMAS-FIN-05",
-   "titulo": "Piso federal do Índice cumprido em 22,6%",
+   "titulo": "Piso federal do Índice cumprido em 9,5%",
    "gatilho": "severidade crítica",
    "selo_original": "CONFIRMADO",
    "selo_apos_dupla_via": "CONFIRMADO",
@@ -315,5 +300,5 @@
    "efeito": "segunda via convergiu; selo mantido"
   }
  ],
- "leitura": "20 achados acionaram segunda via independente. 20 convergiram e mantêm o selo. 0 divergiram e foram rebaixados. 0 não puderam ser reconferidos."
+ "leitura": "19 achados acionaram segunda via independente. 19 convergiram e mantêm o selo. 0 divergiram e foram rebaixados. 0 não puderam ser reconferidos."
 }
