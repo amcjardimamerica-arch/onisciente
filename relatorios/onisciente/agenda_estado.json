@@ -15,8 +15,8 @@
    "ultimo_sucesso": "2026-12-11T07:58:12+00:00"
   },
   "diaria": {
-   "ultima_tentativa": "2026-12-31T10:05:01+00:00",
-   "inicio": "2026-12-31T09:13:06+00:00",
+   "ultima_tentativa": "2027-01-01T10:16:28+00:00",
+   "inicio": "2027-01-01T09:36:17+00:00",
    "ok": true,
    "erro": null,
    "resumo": {
@@ -25,12 +25,12 @@
     "recorte": 0,
     "progresso": {
      "ordens_de_pagamento": {
-      "pendentes": 13,
-      "feitos": 27998
+      "pendentes": 1,
+      "feitos": 28011
      },
      "cadastro_cnpj": {
-      "pendentes": 0,
-      "feitos": 2107
+      "pendentes": 2,
+      "feitos": 2110
      }
     },
     "grupos": [
@@ -40,8 +40,8 @@
        "querido_diario"
       ],
       "modo": "janela",
-      "janela": "2026-11 a 2026-12",
-      "rastreio": "c90fe66a5de1e467d06e5b01b5224c3e9ac2e2e2f68108f8994d68006d717d49",
+      "janela": "2026-12 a 2027-01",
+      "rastreio": "e9aa4e1c9cf687552f715816ae711465cdd2f1a6d0ca4f6b0489cee0158ec9bf",
       "quebrados": {}
      },
      {
@@ -52,12 +52,12 @@
        "pncp_compras_arquivos"
       ],
       "modo": "continuar",
-      "janela": "2026-11 a 2026-12",
+      "janela": "2026-12 a 2027-01",
       "reaberto": {
-       "janelas_reabertas": 64,
-       "detalhe_reaberto": 224
+       "janelas_reabertas": 32,
+       "detalhe_reaberto": 128
       },
-      "intervalo_do_banco": "2024-01 a 2026-12",
+      "intervalo_do_banco": "2024-01 a 2027-01",
       "quebrados": {}
      },
      {
@@ -65,8 +65,8 @@
        "sancoes"
       ],
       "modo": "janela",
-      "janela": "2026-12 a 2026-12",
-      "rastreio": "c2a412883caec0d2ed048c6318398d465075ecc6be8c9836c05e5c616e6536f9",
+      "janela": "2027-01 a 2027-01",
+      "rastreio": "31693d4efeb3c99f9a6fce408ec5d6ed3d5c29c2176ffb62ca76ab8e5fb3b7b3",
       "quebrados": {}
      },
      {
@@ -74,13 +74,13 @@
        "execucao_goiania"
       ],
       "modo": "janela",
-      "janela": "2026-01 a 2026-12",
-      "rastreio": "8d25821ad7ab1281539908896361abe13f22b262b7604803d4629695c67e4cb7",
+      "janela": "2026-02 a 2027-01",
+      "rastreio": "a15c94928349851ec65a56d0297fbeb3087b278cbbc952ade284cd870fd0a8ae",
       "quebrados": {}
      }
     ]
    },
-   "ultimo_sucesso": "2026-12-31T10:05:01+00:00"
+   "ultimo_sucesso": "2027-01-01T10:16:28+00:00"
   },
   "parecer": {
    "ultima_tentativa": "2026-12-27T19:48:26+00:00",

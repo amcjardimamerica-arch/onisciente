@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2027-01",
- "rodada": "2026-12-31T19:33:37+00:00",
+ "rodada": "2027-01-01T09:40:24+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -77,12 +77,12 @@
   {
    "motor": "execucao_goiania",
    "nome": "Execução item a item no portal de Goiânia (TransWeb)",
-   "chamadas": 378,
-   "ok": 378,
+   "chamadas": 380,
+   "ok": 380,
    "falhas": 0,
-   "tentativas": 378,
+   "tentativas": 380,
    "http_429": 0,
-   "segundos": 419.6,
+   "segundos": 545.2,
    "erros": {}
   },
   {
@@ -202,12 +202,12 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 4214,
-   "ok": 4214,
+   "chamadas": 4312,
+   "ok": 4312,
    "falhas": 0,
-   "tentativas": 4413,
+   "tentativas": 4511,
    "http_429": 0,
-   "segundos": 71808.6,
+   "segundos": 72685.3,
    "erros": {}
   },
   {
@@ -235,31 +235,31 @@
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 20818,
-   "ok": 20754,
+   "chamadas": 20888,
+   "ok": 20824,
    "falhas": 64,
-   "tentativas": 20965,
+   "tentativas": 21036,
    "http_429": 0,
-   "segundos": 114157.9,
+   "segundos": 114081.1,
    "erros": {
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-31T06:47:27.322317861-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-31T06:47:27.655604923-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-31T06:47:35.586321508-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-31T06:47:36.524277968-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2026-12-31T06:47:45.983166127-03:00\",\"status\":\"40": 1
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-01T06:56:51.333954245-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-01T06:56:46.117313062-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-01T06:56:54.087947279-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-01T06:56:56.236920964-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-01T06:56:58.748964313-03:00\",\"status\":\"40": 1
    }
   },
   {
    "motor": "qd",
    "nome": "Diário Oficial pelo Querido Diário",
    "chamadas": 76,
-   "ok": 26,
-   "falhas": 50,
-   "tentativas": 31,
+   "ok": 28,
+   "falhas": 48,
+   "tentativas": 33,
    "http_429": 0,
-   "segundos": 722.3,
+   "segundos": 751.2,
    "erros": {
-    "não tentado: tempo do motor nesta rodada esgotado": 50
+    "não tentado: tempo do motor nesta rodada esgotado": 48
    }
   },
   {
@@ -270,7 +270,7 @@
    "falhas": 0,
    "tentativas": 6,
    "http_429": 0,
-   "segundos": 5.8,
+   "segundos": 3.5,
    "erros": {}
   },
   {
@@ -300,12 +300,12 @@
   {
    "motor": "sileg",
    "nome": "Diário Oficial pelo índice do SILEG",
-   "chamadas": 72,
-   "ok": 72,
+   "chamadas": 74,
+   "ok": 74,
    "falhas": 0,
-   "tentativas": 72,
+   "tentativas": 74,
    "http_429": 0,
-   "segundos": 25.6,
+   "segundos": 27.1,
    "erros": {}
   },
   {
@@ -423,7 +423,7 @@
    "entregue": 27
   },
   "edicoes_diario": {
-   "querido_diario": 289,
+   "querido_diario": 290,
    "sileg": 750
   },
   "repasses_fnas": [
@@ -769,8 +769,10 @@
    "pncp": "✓"
   },
   "2027-01": {
+   "sileg": "·",
+   "querido_diario": "·",
    "fnas": "·",
-   "pncp": "✗"
+   "pncp": "·"
   }
  },
  "achados": [
@@ -805,16 +807,23 @@
   {
    "tipo": "falha",
    "motor": "querido_diario",
-   "titulo": "O Querido Diário não respondeu em 24 de 37 meses",
-   "detalhe": "Meses: 2024-12 a 2026-10, 2027-01. Erro: não tentado: tempo do motor nesta rodada esgotado.",
+   "titulo": "O Querido Diário não respondeu em 23 de 37 meses",
+   "detalhe": "Meses: 2024-12 a 2026-10. Erro: não tentado: tempo do motor nesta rodada esgotado.",
    "proposta": "A rodada parou de chamar a fonte depois de falhas seguidas; rodar de novo só este motor."
   },
   {
-   "tipo": "falha",
+   "tipo": "melhoria",
+   "motor": "querido_diario",
+   "titulo": "O Querido Diário não tem edição em 1 meses",
+   "detalhe": "Meses sem nenhuma edição: 2027-01.",
+   "proposta": "Completar esses meses pela outra via do Diário Oficial."
+  },
+  {
+   "tipo": "melhoria",
    "motor": "sileg",
-   "titulo": "O índice do SILEG não respondeu em 1 de 37 meses",
-   "detalhe": "Meses: 2027-01. Erro: não coletado.",
-   "proposta": "Conferir o endereço da API e manter a outra via como reserva."
+   "titulo": "O índice do SILEG não tem edição em 1 meses",
+   "detalhe": "Meses sem nenhuma edição: 2027-01.",
+   "proposta": "Completar esses meses pela outra via do Diário Oficial."
   },
   {
    "tipo": "melhoria",
@@ -859,17 +868,10 @@
    "proposta": "A coleta mensal confere de novo."
   },
   {
-   "tipo": "falha",
-   "motor": "pncp",
-   "titulo": "Contratos do PNCP não lidos por inteiro em 1 meses",
-   "detalhe": "Meses sem todos os órgãos lidos: 2027-01. Órgãos sem nenhum mês lido: 0 de 32.",
-   "proposta": "A API do PNCP leva cerca de 20 segundos por chamada: rodar de novo só o motor pncp, que continua dos órgãos já conhecidos."
-  },
-  {
    "tipo": "lacuna",
    "motor": "pncp",
-   "titulo": "Nenhum contrato do Município no PNCP em 3 meses",
-   "detalhe": "Meses: 2024-01 a 2024-03. Órgãos procurados: 32.",
+   "titulo": "Nenhum contrato do Município no PNCP em 4 meses",
+   "detalhe": "Meses: 2024-01 a 2024-03, 2027-01. Órgãos procurados: 32.",
    "proposta": "A Lei 14.133/2021 (art. 94) manda divulgar o contrato no PNCP; confirmar no portal municipal antes de tratar como ausência."
   },
   {
