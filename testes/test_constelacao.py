@@ -293,3 +293,14 @@ def test_a_entrada_tem_icone_e_nao_pede_favicon_inexistente(tmp_path):
     cabeca = entrada[:entrada.index("</head>")]
     assert '<link rel="icon" href="escudo.webp" type="image/webp">' in cabeca
     assert (Path(C.__file__).parent / "estatico" / "escudo.webp").exists()
+
+
+def test_a_descricao_saiu_de_cima_do_grafico_e_a_busca_foi_para_o_pe():
+    """Pedido do titular de 01/01/2027: sem a faixa de título e descrição sobre a trilha, o gráfico começa no topo do
+    quadro; a busca por CNPJ fica embaixo, à direita, do lado oposto ao da legenda."""
+    js, css, corpo = ((ESTATICO / n).read_text(encoding="utf-8") for n in ("constelacao.js", "constelacao.css", "corpo.html"))
+    assert "cartao" not in js + css + corpo and "da trilha'" not in js
+    assert "H=r.height-TL;" in js and 'class="busca" id="busca"' in js
+    canto, leg = (css.split(f"\n{c}{{", 1)[1].split("}", 1)[0] for c in (".canto", ".leg"))
+    assert "right:12px;bottom:106px" in canto and "left:12px;bottom:106px" in leg
+    assert "empenhou mais do que recebeu',1]" in js          # o anel vermelho, que só a descrição explicava, está na legenda

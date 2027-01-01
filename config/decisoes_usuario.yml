@@ -434,3 +434,17 @@ decisoes:
     travas:
       - testes/test_telas.py
       - testes/test_constelacao.py
+
+  - id: L-04
+    data: "2027-01-01"
+    texto_do_usuario: >-
+      encima de cada trilha dos recursos existe uma descrição [...] Quero que remova esta descrição e aumente a area de
+      apresentação. a parte do CNPJ transfira para a parte inferior direita do quadro ao lado oposto da legenda
+    regra: >-
+      Nenhuma faixa de título ou descrição fica sobre o gráfico da entrada: ele começa no topo do quadro. A busca fica no
+      pé, à direita, e a legenda, à esquerda; o que só a descrição explicava (anel vermelho, contorno de grupo) está na
+      legenda.
+    cumprida_em:
+      - onisciente/telas/estatico/constelacao/constelacao.js, constelacao.css e corpo.html
+    travas:
+      - testes/test_constelacao.py
