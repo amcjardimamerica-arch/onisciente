@@ -126,7 +126,9 @@ def test_o_quadro_nao_soma_goias_na_cidade_nem_autorizado_com_pago():
     # 31/12/2026: a Prefeitura mudou o valor de três emendas no painel; a diferença pode existir, desde que pequena e dita.
     dif = abs(mun["of"] - mun["ab"])
     assert dif < 0.001 * mun["of"] and ("arredondamento" if dif < 5 else "valores de emendas foram mudados") in mun["p"]
-    assert 0 <= est["of"] - est["ab"] < 0.001 * est["of"] and fed["of"] > fed["ab"]
+    assert 0 <= est["of"] - est["ab"] < 0.001 * est["of"]
+    # 30/12/2026: a União passou a marcar em Goiás mais do que a lei autorizou com esse lugar; o texto tem de dizer qual é o caso.
+    assert ("ainda não empenhou" in fed["p"]) == (fed["ab"] <= fed["of"]) and ("passa do autorizado" in fed["p"]) == (fed["ab"] > fed["of"])
     assert not {x[3] for x in q["lista"]} <= {e.get("numero") for e in d["emendas"]}, "as de 2024 e 2025 ficam só no quadro"
     assert d["resumo"]["municipal"]["valor"] == mun["ab"]
 

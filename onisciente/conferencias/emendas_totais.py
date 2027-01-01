@@ -121,6 +121,16 @@ def _deputados(est: dict, resumo: dict, d: dict) -> dict:
                  f"de entidade com sede em outra cidade."}
 
 
+def _diferenca_da_uniao(u: dict, autorizado: float, aba: float) -> str:
+    """O empenhado com lugar Goiás no Portal contra o autorizado com lugar Goiás na lei. Os dois arquivos não marcam o lugar
+    igual: desde 30/12/2026 o Portal traz em Goiás mais do que a lei escreveu ali."""
+    if aba <= autorizado:
+        return "A diferença é o que a lei autoriza e a União ainda não empenhou."
+    na_lei = sum(x["empenhado"] for x in u["lei"]["goias"] if x["ano"] == 2026)
+    return (f"O valor passa do autorizado em {milhoes(aba - autorizado)} porque o Portal da Transparência marca com lugar Goiás mais do que a lei: "
+            f"só nas que a lei já trazia em Goiás, o empenhado é de {milhoes(na_lei)}.")
+
+
 def _da_uniao(u: dict, resumo: dict, f: dict | None) -> list[dict]:
     """As federais: o que a lei autoriza com lugar Goiás contra o que a União já empenhou, e a parte das comissões."""
     go = round(sum(x["autorizado"] for x in u["lei"]["goias"] if x["ano"] == 2026), 2)
@@ -128,8 +138,8 @@ def _da_uniao(u: dict, resumo: dict, f: dict | None) -> list[dict]:
         return [{"t": "Emendas federais com Goiás escrito na lei", "of": go, "ab": resumo["federal"]["valor"], "s": "parte",
                  "p": "A lei federal escreve quase sempre Estado de Goiás, sem a cidade."}]
     return [{"t": "Emendas federais com lugar Goiás", "of": go, "ab": f["lugar"]["v"], "s": "ok",
-             "p": f"As {f['lugar']['n']} emendas individuais e de bancada que a União publica com lugar Goiás estão na aba, com o valor empenhado. A diferença é o que a lei autoriza e "
-                  f"a União ainda não empenhou. Somam-se a elas {f['comissao']['n']} emendas de comissão, com {milhoes(f['comissao']['v'])}: a lei as traz como nacionais, e aqui entra só "
+             "p": f"As {f['lugar']['n']} emendas individuais e de bancada que a União publica com lugar Goiás estão na aba, com o valor empenhado. {_diferenca_da_uniao(u, go, f['lugar']['v'])} "
+                  f"Somam-se a elas {f['comissao']['n']} emendas de comissão, com {milhoes(f['comissao']['v'])}: a lei as traz como nacionais, e aqui entra só "
                   f"a parte que veio para prefeitura, fundo ou entidade sem fins lucrativos de Goiás. Saíram da aba {f['fora']['n']} emendas de outros estados, que só pagaram alguém com sede em Goiânia."}]
 
 
