@@ -44,11 +44,11 @@
 .trilha a[aria-current] .cnt.ok{color:#15803D}.trilha a[aria-current] .cnt.semdado{color:#7E22CE}
 .trilha a.ferr[aria-current],.trilha a.casa[aria-current]{box-shadow:inset 0 -3px 0 #F5B82E}
 
-/* Menu (todas as telas) e Guia, um sobre o outro para não tomar largura */
+/* Menu: todas as telas e, na entrada, a ajuda */
 .acoes{flex:none;display:flex;flex-direction:column;justify-content:center;gap:4px;position:relative}
-.bt-esc,.menu-telas>summary{display:flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;width:100%;min-height:24px;border:1px solid #3A4C93;background:transparent;color:#E9EDFB;border-radius:8px;padding:2px 9px;cursor:pointer;font:600 12px/1.2 inherit;font-family:inherit;font-size:12px;font-weight:600;white-space:nowrap;list-style:none;text-decoration:none}
+.menu-telas>summary{display:flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;width:100%;min-height:32px;border:1px solid #3A4C93;background:transparent;color:#E9EDFB;border-radius:8px;padding:2px 9px;cursor:pointer;font:600 12px/1.2 inherit;font-family:inherit;font-size:12px;font-weight:600;white-space:nowrap;list-style:none;text-decoration:none}
 .acoes .ic{width:14px;height:14px}
-.bt-esc:hover,.menu-telas>summary:hover,.menu-telas[open]>summary{border-color:#F5B82E;color:#F5B82E}
+.menu-telas>summary:hover,.menu-telas[open]>summary{border-color:#F5B82E;color:#F5B82E}
 .menu-telas>summary::-webkit-details-marker{display:none}
 .menu-telas nav{position:absolute;right:0;top:calc(100% + 8px);width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 130px);overflow-y:auto;background:#0A1233;border:1px solid #3A4C93;border-radius:12px;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px 18px;z-index:40;box-shadow:0 18px 40px -10px rgba(0,0,0,.7)}
 .menu-telas nav b{display:block;border-left:3px solid var(--c,#F5B82E);padding-left:8px;margin-bottom:4px;font-size:13px}
@@ -101,7 +101,7 @@
   .trilha a{font-size:10.5px}.trilha .cnt{font-size:10px}
   .trilha .ic{width:18px;height:18px}
   .topo-nav{gap:5px;padding-inline:8px}.trilha{gap:2px 1px}.trilha .sep{margin-inline:1px}
-  .bt-esc,.menu-telas>summary{padding-inline:7px}
+  .menu-telas>summary{padding-inline:7px}
 }
 /* tela média: as ferramentas ficam só com o ícone e a contagem (o nome aparece ao passar o mouse e no Menu) */
 @media (max-width:1259px){
@@ -134,7 +134,7 @@
   .trilha .tp-etapa .cima{flex-direction:column-reverse;gap:0;height:auto}
   .trilha .tp-etapa .num{background:none;height:12px;line-height:12px}
   .trilha a[aria-current].tp-etapa .num{background:none;color:#0E1C52}
-  .acoes .bt-esc,.menu-telas>summary{padding-inline:6px;font-size:11.5px}
+  .menu-telas>summary{padding-inline:6px;font-size:11.5px}
   .acoes{position:static}.menu-telas nav{position:fixed;left:8px;right:8px;top:auto;width:auto;margin-top:6px}
   .tp-mais .caixa{position:fixed;left:8px;right:8px;top:auto;width:auto;margin-top:6px}
 }
