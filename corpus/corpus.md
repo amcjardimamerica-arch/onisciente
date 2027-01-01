@@ -1,5 +1,5 @@
 # CORPUS NORMATIVO — VIGILÂNCIA DO CMASGyn
-# Consolidado em 2026-12-02
+# Consolidado em 2027-01-01
 # Este bloco é prefixo estável de prompt. Não editar manualmente.
 
 
@@ -44021,11 +44021,11 @@ Fonte: https://www.tce.go.gov.br
 
 Home | Tribunal de Contas do Estado de Goiás
 
- 
-
 Suporte Rybená (abre em nova aba)
 
 Acessibilidade
+
+Mapa do Site
 
  Acesso à Informação
  
@@ -44114,14 +44114,6 @@ Data da sessão
 
 Ver pauta
 
-Próximas sessões:
-
- 3 de dezembro 
-
- 7 de dezembro 
-
- 14 de dezembro 
-
  
 
 Protocolo Eletrônico
@@ -44153,72 +44145,65 @@ Faça denúncias, representações, reclamações ou outras comunicações de fo
  Todas as notícias
  
 
- Primeira Infância 
+ Comunicação Institucional 
 
- Cooperação Brasil-Angola conhece Pacto Paraibano pela Primeira Infância e ações do TJ-GO 
+ “Orientar antes é melhor do que corrigir depois”, afirma Tejota, novo presidente do TCE-GO 
 
-01/12/2026
-
- Ler mais
- 
-
- Controle Externo 
-
- Inspeção identifica falhas na realização de exames para emissão de CNH e dá prazo ao Detran 
-
-30/11/2026
+16/12/2026
 
  Ler mais
  
 
- Controle Externo 
+ Participação Cidadã 
 
- TCE-GO julga irregulares contas de organização social em dois contratos da Saúde 
+ Goianos podem escolher o que o TCE-GO vai fiscalizar em 2027 
 
-30/11/2026
-
- Ler mais
- 
-
- TCE-GO é protagonista na elaboração do Manifesto de Belém, durante o 10º ENTC 
-
-27/11/2026
+07/12/2026
 
  Ler mais
  
 
- Controle Externo 
+ Transparência 
 
- TCE-GO suspende concorrência para obra com indícios de sobrepreço 
+ Selos de qualidade da transparência pública são entregues pelo TCE-GO 
 
-27/11/2026
-
- Ler mais
- 
-
- Transporte 
-
- Segurança no trânsito é tema de visita do prefeito de Goiânia ao TCE-GO 
-
-01/12/2026
+10/12/2026
 
  Ler mais
  
 
- Ciência e Tecnologia 
+ Educação 
 
- Integrantes da Rede Goiana de Laboratórios de Inovação visitam TCE-GO 
+ Levantamento mostra aprovação do ensino, mas alerta sobre bullying e discriminação nas escolas 
 
-01/12/2026
+10/12/2026
 
  Ler mais
  
 
- Primeira Infância 
+ Comunicação Institucional 
 
- Começou hoje cooperação entre Brasil e Angola para a primeira infância 
+ TCE-GO reforça diálogo institucional em encontro no Palácio das Esmeraldas 
 
-30/11/2026
+17/12/2026
+
+ Ler mais
+ 
+
+ Participação Cidadã 
+
+ Economia e saúde lideram escolhas da população para fiscalizações do TCE-GO em 2027 
+
+17/12/2026
+
+ Ler mais
+ 
+
+ Comunicação Institucional 
+
+ Defensoria Pública convida conselheiros para inauguração em Águas Lindas de Goiás 
+
+15/12/2026
 
  Ler mais
  
@@ -44230,186 +44215,10 @@ Faça denúncias, representações, reclamações ou outras comunicações de fo
  Calendário completo de sessões
  
 
-quinta-feira, 3 de dezembro de 2026, às 15h
-
-3
-
-dezembro
-
-segunda-feira, 7 de dezembro de 2026, às 8h
-
-7
-
-dezembro
-
-segunda-feira, 7 de dezembro de 2026, às 9h
-
-7
-
-dezembro
-
-segunda-feira, 7 de dezembro de 2026, às 10h
-
-7
-
-dezembro
-
-segunda-feira, 7 de dezembro de 2026, às 11h
-
-7
-
-dezembro
-
-segunda-feira, 14 de dezembro de 2026, às 8h
-
-14
-
-dezembro
-
-segunda-feira, 14 de dezembro de 2026, às 9h
-
-14
-
-dezembro
-
-segunda-feira, 14 de dezembro de 2026, às 10h
-
-14
-
-dezembro
-
-segunda-feira, 14 de dezembro de 2026, às 11h
-
-14
-
-dezembro
-
 Nenhuma sessão marcada
 
  Próxima sessão
  
-
-Tribunal Pleno
-
- quinta, 15h 
-
- Videoconferência 
-
- Ver a pauta
- 
- da sessão do Tribunal Pleno, quinta-feira, 3 de dezembro de 2026, às 15h
-
-Primeira Câmara
-
- segunda, 8h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão da Primeira Câmara, segunda-feira, 7 de dezembro de 2026, às 8h
-
- Acompanhar a votação
- 
- da sessão virtual da Primeira Câmara
-
-Segunda Câmara
-
- segunda, 9h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão da Segunda Câmara, segunda-feira, 7 de dezembro de 2026, às 9h
-
- Acompanhar a votação
- 
- da sessão virtual da Segunda Câmara
-
-Tribunal Pleno
-
- segunda, 10h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão do Tribunal Pleno, segunda-feira, 7 de dezembro de 2026, às 10h
-
- Acompanhar a votação
- 
- da sessão virtual do Tribunal Pleno
-
-Tribunal Pleno
-
- segunda, 11h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão do Tribunal Pleno, segunda-feira, 7 de dezembro de 2026, às 11h
-
- Acompanhar a votação
- 
- da sessão virtual do Tribunal Pleno
-
-Primeira Câmara
-
- segunda, 8h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão da Primeira Câmara, segunda-feira, 14 de dezembro de 2026, às 8h
-
- Acompanhar a votação
- 
- da sessão virtual da Primeira Câmara
-
-Segunda Câmara
-
- segunda, 9h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão da Segunda Câmara, segunda-feira, 14 de dezembro de 2026, às 9h
-
- Acompanhar a votação
- 
- da sessão virtual da Segunda Câmara
-
-Tribunal Pleno
-
- segunda, 10h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão do Tribunal Pleno, segunda-feira, 14 de dezembro de 2026, às 10h
-
- Acompanhar a votação
- 
- da sessão virtual do Tribunal Pleno
-
-Tribunal Pleno
-
- segunda, 11h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão do Tribunal Pleno, segunda-feira, 14 de dezembro de 2026, às 11h
-
- Acompanhar a votação
- 
- da sessão virtual do Tribunal Pleno
 
 Agenda de sessões
 
@@ -44419,177 +44228,25 @@ Agenda de sessões
 
 Nenhuma outra sessão de julgamento marcada para os próximos dias.
 
-quinta-feira, 3 de dezembro de 2026, às 15h
+Nenhuma sessão de julgamento realizada nos últimos dias.
 
-3
+quarta-feira, 16 de dezembro de 2026, às 9h
+
+16
 
 dezembro
 
 Tribunal Pleno
 
-Sessão extraordinária administrativa
+Sessão extraordinária
 
- 15h 
+ 9h 
 
  Videoconferência 
 
  Ver a pauta
  
- da sessão do Tribunal Pleno, quinta-feira, 3 de dezembro de 2026, às 15h
-
-segunda-feira, 7 de dezembro de 2026, às 8h
-
-7
-
-dezembro
-
-Primeira Câmara
-
-Sessão ordinária
-
- 8h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão da Primeira Câmara, segunda-feira, 7 de dezembro de 2026, às 8h
-
- Acompanhar a votação
- 
- da sessão virtual da Primeira Câmara
-
-segunda-feira, 7 de dezembro de 2026, às 9h
-
-7
-
-dezembro
-
-Segunda Câmara
-
-Sessão ordinária
-
- 9h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão da Segunda Câmara, segunda-feira, 7 de dezembro de 2026, às 9h
-
- Acompanhar a votação
- 
- da sessão virtual da Segunda Câmara
-
-segunda-feira, 7 de dezembro de 2026, às 10h
-
-7
-
-dezembro
-
-Tribunal Pleno
-
-Sessão ordinária
-
- 10h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão do Tribunal Pleno, segunda-feira, 7 de dezembro de 2026, às 10h
-
- Acompanhar a votação
- 
- da sessão virtual do Tribunal Pleno
-
-segunda-feira, 7 de dezembro de 2026, às 11h
-
-7
-
-dezembro
-
-Tribunal Pleno
-
-Sessão extraordinária administrativa
-
- 11h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão do Tribunal Pleno, segunda-feira, 7 de dezembro de 2026, às 11h
-
- Acompanhar a votação
- 
- da sessão virtual do Tribunal Pleno
-
-segunda-feira, 14 de dezembro de 2026, às 8h
-
-14
-
-dezembro
-
-Primeira Câmara
-
-Sessão ordinária
-
- 8h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão da Primeira Câmara, segunda-feira, 14 de dezembro de 2026, às 8h
-
- Acompanhar a votação
- 
- da sessão virtual da Primeira Câmara
-
-segunda-feira, 14 de dezembro de 2026, às 9h
-
-14
-
-dezembro
-
-Segunda Câmara
-
-Sessão ordinária
-
- 9h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão da Segunda Câmara, segunda-feira, 14 de dezembro de 2026, às 9h
-
- Acompanhar a votação
- 
- da sessão virtual da Segunda Câmara
-
-segunda-feira, 14 de dezembro de 2026, às 10h
-
-14
-
-dezembro
-
-Tribunal Pleno
-
-Sessão ordinária
-
- 10h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão do Tribunal Pleno, segunda-feira, 14 de dezembro de 2026, às 10h
-
- Acompanhar a votação
- 
- da sessão virtual do Tribunal Pleno
+ da sessão do Tribunal Pleno, quarta-feira, 16 de dezembro de 2026, às 9h
 
 segunda-feira, 14 de dezembro de 2026, às 11h
 
@@ -44608,52 +44265,6 @@ Sessão extraordinária administrativa
  Ver a pauta
  
  da sessão do Tribunal Pleno, segunda-feira, 14 de dezembro de 2026, às 11h
-
- Acompanhar a votação
- 
- da sessão virtual do Tribunal Pleno
-
-Nenhuma sessão de julgamento realizada nos últimos dias.
-
-segunda-feira, 30 de novembro de 2026, às 11h
-
-30
-
-novembro
-
-Tribunal Pleno
-
-Sessão extraordinária administrativa
-
- 11h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão do Tribunal Pleno, segunda-feira, 30 de novembro de 2026, às 11h
-
- Acompanhar a votação
- 
- da sessão virtual do Tribunal Pleno
-
-segunda-feira, 30 de novembro de 2026, às 10h
-
-30
-
-novembro
-
-Tribunal Pleno
-
-Sessão ordinária
-
- 10h 
-
- Virtual 
-
- Ver a pauta
- 
- da sessão do Tribunal Pleno, segunda-feira, 30 de novembro de 2026, às 10h
 
  Acompanhar a votação
  
@@ -44797,6 +44408,36 @@ O Tribunal de Contas do Estado de Goiás fiscaliza como o Estado usa o dinheiro 
  Todas as publicações
  
 
+Boletim
+
+TCE-GO
+
+2026
+
+Boletim de Jurisprudência — nº 32 (Ano VIII)
+
+ Boletim · 2026 · PDF 
+
+Relatório
+
+TCE-GO
+
+2026
+
+Relatório Anual de Atividades da Corregedoria-Geral — 2026
+
+ Relatório · 2026 · PDF 
+
+Plano Institucional
+
+TCE-GO
+
+2026
+
+Plano de Desenvolvimento Institucional (P.D.I)
+
+ Plano Institucional · 2026 · PDF 
+
 Cartilha
 
 TCE-GO
@@ -44806,36 +44447,6 @@ TCE-GO
 Carta de Belém
 
  Cartilha · 2026 · PDF 
-
-Manual / Tutorial
-
-TCE-GO
-
-2026
-
-PO – Produzir Conteúdo de Comunicação
-
- Manual / Tutorial · 2026 · PDF 
-
-Relatório
-
-TCE-GO
-
-2026
-
-Relatório de Atividades — 3º Trimestre de 2026
-
- Relatório · 2026 · PDF 
-
-Boletim
-
-TCE-GO
-
-2026
-
-Boletim de Governança e Gestão — 29ª edição (Outubro/2026)
-
- Boletim · 2026 · PDF 
 
 Configurar Preferências de Cookies
 
@@ -45127,7 +44738,7 @@ Seu navegador não suporta java script, alguns recursos estarão limitados.
  - 
 20
  de 
-12480
+12525
  
 
  RECOMENDAÇÃO Nº 126, DE 23 DE JUNHO DE 2026. 
@@ -45135,6 +44746,45 @@ Seu navegador não suporta java script, alguns recursos estarão limitados.
 Descrição
 
  Dispõe sobre ações voltadas à aposentadoria de membros e servidores, no âmbito da Política Nacional de Gestão de Pessoas do Ministério Público. 
+
+ Proposta de Resolução 15/12/2026 
+
+Descrição
+
+ Acrescenta o § 3º ao art. 3º da Resolução CNMP nº 164, de 28 de março de 2017, para adequar a disciplina das recomendações à legislação superveniente, preservados integralmente os dispositivos existentes (Proposição... 
+
+ PORTARIA CNMP-CN/COCI n° 32, 08 de dezembro de 2026. 
+
+Descrição
+
+ Trata-se de Procedimento de Correição Ordinária Integrada no Ministério Público do Estado de Pernambuco, designada para ocorrer entre os dias 10 e 12 de março de 2027, na modalidade presencial.
+
+
+ 
+
+ PORTARIA CNMP-CN/COCI n° 31, 08 de dezembro de 2026. 
+
+Descrição
+
+ Trata-se de Procedimento de Correição Ordinária Integrada no Ministério Público do Estado da Paraíba, designada para ocorrer entre os dias 24 e 26 de fevereiro de 2027, na modalidade presencial. 
+
+ PORTARIA CNMP-CN/COCI n° 30, 08 de dezembro de 2026. 
+
+Descrição
+
+ Trata-se de Procedimento de Correição Ordinária Integrada no Ministério Público do Estado do Paraná, designada para ocorrer entre os dias 17 e 19 de fevereiro de 2027, na modalidade presencial. 
+
+ RESOLUÇÃO N° 342, DE 27 DE OUTUBRO DE 2026. 
+
+Descrição
+
+ Altera a Resolução CNMP nº 174, de 4 de julho de 2017, para estabelecer tramitação prioritária e prazo específico para a apreciação de pedidos ou requerimentos de medidas protetivas de urgência e de outras medidas de proteção que... 
+
+ RESOLUÇÃO N° 343, DE 30 DE NOVEMBRO DE 2026. 
+
+Descrição
+
+ Altera a Resolução CNMP nº 170, de 13 de junho de 2017, para adequá-la à Lei nº 15.142, de 3 de junho de 2025, e ao Decreto nº 12.536, de 27 de junho de 2025, que dispõem sobre a reserva de vagas para pessoas pretas, pardas, indígenas e quilombolas em... 
 
  RESOLUÇÃO CONJUNTA CNJ-CNMP Nº 17 DE 11 DE NOVEMBRO DE 2026 
 
@@ -45216,42 +44866,6 @@ Descrição
 
  Instaura Correição Ordinária em Unidade do Ministério Público do Estado de Santa Catarina, a ser realizada na modalidade presencial, nos dias 19 e 20 de outubro de 2026. 
 
- TERMO DE CESSÃO DE USO - ESPAÇO QUALIDADE DE VIDA NO TRABALHO 
-
-Descrição
-
- Termo de Cessão de Uso, a Título Precário e Gratuito, que entre si celebram a União, por intermédio do Conselho Nacional do Ministério Público (CNMP), e a pessoa jurídica Associação dos Servidores do Conselho Nacional do Ministério Público... 
-
- PORTARIA CNMP-CN N° 100, DE 19 DE AGOSTO DE 2026 
-
-Descrição
-
- Requisita o Promotor de Justiça do Ministério Público do Estado de Mato Grosso do Sul Ronaldo Vieira Francisco, para atuar como Membro Colaborador da Corregedoria Nacional do Ministério Público, sem prejuízo de suas funções no órgão de origem. 
-
- ACORDO DE ADESÃO Nº 01/2026/CNMP 
-
-Descrição
-
- O objeto do presente Acordo é a adesão do Conselho Nacional do Ministério Público (CNMP), gerenciado pelo Departamento de Análise e Produção de Conhecimentos (DAPC/CNMP), à Câmara Temática do Sistema de Justiça, em colaboração com o Sistema Brasileiro... 
-
- PORTARIA CNMP-CN n° 102, 31 de agosto de 2026 
-
-Descrição
-
- Art. 1° Designar o Promotor de Justiça do Estado do Tocantins Luciano Cesar Casaroti, membro auxiliar da Corregedoria Nacional do Ministério Público, para exercer, em substituição, a função de Coordenador-Geral da Corregedoria Nacional do Ministério... 
-
- PORTARIA CNMP-CN/COCI n° 22, 18 de agosto de 2026 
-
-Descrição
-
- Instaura Correição Ordinária com foco na promoção de Direitos Fundamentais no Ministério Público do Estado do Rio de Janeiro, nas 1ª, 2ª, 3ª, 4ª, 5ª, 6ª, 7ª e 8ª Promotorias de Justiça de Tutela Coletiva do Patrimônio Público e da Cidadania da Capital,... 
-
- RESOLUÇÃO Nº 338, DE 25 DE AGOSTO DE 2026. 
-
-Descrição
-
- Revoga o § 4º, do art. 7º, da Resolução CNMP nº 89, de 28 de agosto 2012, com redação acrescida pelo art. 172 da Resolução CNMP nº 281, de 12 de dezembro de 2023. 
-
 << Início
 < Anterior
 1
@@ -45325,17 +44939,18 @@ Buscar
 Abrir busca
 Portal do Ministério Público Federal
 Destaques e serviços
-MPF publica orientações sobre linguagem inclusiva e não capacitista no discurso político-eleitoral
-MPF pede Comissão da Verdade para violações na pandemia
-MPF pede carros-pipa para aldeias Tembé atingidas pela seca
-MPF defende que prescrição não atinja pessoa com deficiência
-Agrônomo é condenado por queimadas em canavial perto de aldeia
+Após ação do MPF, Justiça garante serviços em presídios do Maranhão
+MPF funciona em regime de plantão durante recesso forense
+Com alta de casos, Ministério Público e DPU cobram vacinas de mpox em Alagoas
+STJ determina que Norte Energia forneça água e alimentos a aldeias no Pará
+MPF investiga invasão e ameaças na Terra Indígena Lago Aiapuá (AM)
 Mais destaques
-MPF pede Comissão da Verdade para violações na pandemia
-MPF pede carros-pipa para aldeias Tembé atingidas pela seca
-MPF defende que prescrição não atinja pessoa com deficiência
-Agrônomo é condenado por queimadas em canavial perto de aldeia
-Engenheiro agrônomo foi responsabilizado por incêndio que atingiu comunidade indígena em Macaíba
+MPF funciona em regime de plantão durante recesso forense
+Com alta de casos, Ministério Público e DPU cobram vacinas de mpox em Alagoas
+STJ determina que Norte Energia forneça água e alimentos a aldeias no Pará
+Decisão urgente visa assegurar a sobrevivência do povo Mebengôkre-Xikrin, afetado por contaminação no Rio Bacajá, na região do Médio Xingu
+MPF investiga invasão e ameaças na Terra Indígena Lago Aiapuá (AM)
+Órgãos têm 48 horas para informar ao MPF medidas de proteção após ataque à base de vigilância do povo Mura em conflitos por pesca ilegal de pirarucu
 O que você deseja fazer hoje?
 Informar irregularidade ou fato ilícito
 Encaminhar documentos avulsos
@@ -45375,22 +44990,22 @@ Cooperação internacional no combate a crimes transnacionais
 Protege os direitos do consumidor e a livre concorrência
 Acompanhe nossas redes
 Ver publicação
-Como o Ministério Público fiscaliza as contas dos partidos e candidatos nas eleições?
+Como fortalecer a proteção dos territórios tradicionais e garantir os direitos dos povos?
 Ver publicação
-6 tipos de violência política de gênero que talvez você não reconheça
+Como o Ministério Público combate a corrupção?
 Ver publicação
-MPF participa de debate sobre estratégias para fortalecer investigações
+Endometriose Profunda - Como o MPF mudou o tratamento da doença no Brasil?
 Ver publicação
-Procuradoria Federal dos Direitos do Cidadão abre edital para debate sobre segurança pública
+Você sabe reconhecer a violência política de gênero?
 Ver publicação
-Você sabia que o direito à saúde pode ser garantido pela Justiça?
+Se alguém te parasse na rua e perguntasse: "O MPF serve pra quê?", o que você responderia?
 Ver publicação
-Como o Ministério Público fiscaliza as contas dos partidos e candidatos nas eleições?
+Como fortalecer a proteção dos territórios tradicionais e garantir os direitos dos povos?
 Ver publicação
-6 tipos de violência política de gênero que talvez você não reconheça
+Como o Ministério Público combate a corrupção?
 Ver publicação
-MPF participa de debate sobre estratégias para fortalecer investigações
+Endometriose Profunda - Como o MPF mudou o tratamento da doença no Brasil?
 Ver publicação
-Procuradoria Federal dos Direitos do Cidadão abre edital para debate sobre segurança pública
+Você sabe reconhecer a violência política de gênero?
 Ver publicação
-Você sabia que o direito à saúde pode ser garantido pela Justiça?
+Se alguém te parasse na rua e perguntasse: "O MPF serve pra quê?", o que você responderia?

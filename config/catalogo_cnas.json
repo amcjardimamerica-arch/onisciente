@@ -89,10 +89,10 @@
    "_via_recomendada": "Busca dirigida em espelho institucional, norma a norma, com conferencia de sha256. Foi assim que a 109/2009 entrou. O ciclo mensal legal deve tentar automaticamente."
   },
   "ultima_captura": {
-   "executado_em": "2026-12-02",
-   "novos": 0,
+   "executado_em": "2027-01-01",
+   "novos": 30,
    "falhas": 0,
-   "total_com_texto": 0
+   "total_com_texto": 30
   }
  },
  "com_texto_integral": {

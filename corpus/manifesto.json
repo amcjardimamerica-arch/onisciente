@@ -1,8 +1,8 @@
 {
-  "gerado_em": "2026-12-02T04:18:56.880428+00:00",
-  "sha256": "86242c010874c90ca62c39838180ffc2ce72ad9f5b71a59d08733e917ac59a0a",
-  "caracteres": 2182062,
-  "tokens_estimados": 727354,
+  "gerado_em": "2027-01-01T16:04:03.319252+00:00",
+  "sha256": "7727ac07d0e800bf7b631671ba0138ec4401a218c5dc45e159013b114ae500ed",
+  "caracteres": 2177315,
+  "tokens_estimados": 725771,
   "normas": 17,
   "indice": [
     {
@@ -136,8 +136,8 @@
       "nome": "Tribunal de Contas do Estado de Goiás",
       "bloco": "controle_externo",
       "url": "https://www.tce.go.gov.br",
-      "sha256": "0178befe28109611ecfd7c27344918b94b553b9b7137884ceb87120da8bd4f6d",
-      "caracteres": 12078,
+      "sha256": "68f37d76c88bc6bd2bfab6cc18c313dbbccdab1f527e1c4f8f0cf52a221605a4",
+      "caracteres": 7277,
       "critico": false
     },
     {
@@ -145,8 +145,8 @@
       "nome": "Atos e normas do Conselho Nacional do Ministério Público",
       "bloco": "controle_externo",
       "url": "https://www.cnmp.mp.br/portal/atos-e-normas",
-      "sha256": "07b4fb40ce7bff92b7be899e13164c2daebaa9719904d77f47837622af472597",
-      "caracteres": 9823,
+      "sha256": "f602ecdce816dd785b444ec8e3731b7b711599e6bf28e70dac69e0a80ac72ce7",
+      "caracteres": 9703,
       "critico": false
     },
     {
@@ -154,10 +154,10 @@
       "nome": "Ministério Público Federal",
       "bloco": "controle_externo",
       "url": "https://www.mpf.mp.br",
-      "sha256": "520608582bf77425448af1b3ef82c5105ccf6b29f7c08531a559ba01ade2d35b",
-      "caracteres": 3743,
+      "sha256": "4c815b18ece012c6c49bb585c0b7b1fcdee08291373c8c476c9a5ff3c20955b6",
+      "caracteres": 3917,
       "critico": false
     }
   ],
-  "pendencias": 42
+  "pendencias": 47
 }
