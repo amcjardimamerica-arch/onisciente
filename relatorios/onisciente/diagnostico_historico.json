@@ -44,12 +44,12 @@
   {
    "motor": "cnpj",
    "nome": "Cadastro das empresas na Receita Federal (CNPJ e QSA)",
-   "chamadas": 40,
-   "ok": 40,
+   "chamadas": 38,
+   "ok": 38,
    "falhas": 0,
-   "tentativas": 40,
+   "tentativas": 38,
    "http_429": 0,
-   "segundos": 0.3,
+   "segundos": 0,
    "erros": {}
   },
   {

@@ -64,10 +64,10 @@
       "sha256": null
     },
     "agenda-filas": {
-      "ultima_tentativa": "2027-01-01T13:08:44+00:00",
+      "ultima_tentativa": "2027-01-01T22:28:11+00:00",
       "url": "agenda:filas",
       "ciclo_dias": 1,
-      "ultimo_sucesso": "2027-01-01T13:08:44+00:00",
+      "ultimo_sucesso": "2027-01-01T22:28:11+00:00",
       "sha256": null
     }
   },
