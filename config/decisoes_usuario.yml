@@ -448,3 +448,14 @@ decisoes:
       - onisciente/telas/estatico/constelacao/constelacao.js, constelacao.css e corpo.html
     travas:
       - testes/test_constelacao.py
+
+  - id: A-02
+    data: "2027-01-01"
+    texto_do_usuario: >-
+      sEMPRE QUE FIZER ALGO PUBLIQUE E NÃO FIQUE ME PERGUNTANDO SE PODE OU NÃO [...] EU NÃO VI O QUE FEZ E PRECISA
+      PUBLICAR SEMPRE PARA EU VER
+    regra: >-
+      Toda alteração pedida pelo titular, depois de pronta e com os testes aprovados, é publicada no site sem nova
+      pergunta. O pedido só termina com a página conferida no ar.
+    cumprida_em:
+      - CLAUDE.md
