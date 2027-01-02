@@ -15,8 +15,8 @@
    "ultimo_sucesso": "2026-12-11T07:58:12+00:00"
   },
   "diaria": {
-   "ultima_tentativa": "2027-01-01T10:16:28+00:00",
-   "inicio": "2027-01-01T09:36:17+00:00",
+   "ultima_tentativa": "2027-01-02T09:22:55+00:00",
+   "inicio": "2027-01-02T08:58:30+00:00",
    "ok": true,
    "erro": null,
    "resumo": {
@@ -25,12 +25,12 @@
     "recorte": 0,
     "progresso": {
      "ordens_de_pagamento": {
-      "pendentes": 1,
-      "feitos": 28011
+      "pendentes": 0,
+      "feitos": 28012
      },
      "cadastro_cnpj": {
-      "pendentes": 2,
-      "feitos": 2110
+      "pendentes": 0,
+      "feitos": 2112
      }
     },
     "grupos": [
@@ -41,7 +41,7 @@
       ],
       "modo": "janela",
       "janela": "2026-12 a 2027-01",
-      "rastreio": "e9aa4e1c9cf687552f715816ae711465cdd2f1a6d0ca4f6b0489cee0158ec9bf",
+      "rastreio": "deb49273d859ba591d6c4c37029c0f4ec8e80e31d134eca7dab7a746e5f4cb15",
       "quebrados": {}
      },
      {
@@ -54,8 +54,8 @@
       "modo": "continuar",
       "janela": "2026-12 a 2027-01",
       "reaberto": {
-       "janelas_reabertas": 32,
-       "detalhe_reaberto": 128
+       "janelas_reabertas": 64,
+       "detalhe_reaberto": 256
       },
       "intervalo_do_banco": "2024-01 a 2027-01",
       "quebrados": {}
@@ -66,7 +66,7 @@
       ],
       "modo": "janela",
       "janela": "2027-01 a 2027-01",
-      "rastreio": "31693d4efeb3c99f9a6fce408ec5d6ed3d5c29c2176ffb62ca76ab8e5fb3b7b3",
+      "rastreio": "9363f9e89507886415031899d5413f32724288fe44c635c50b1eab7e5563d89e",
       "quebrados": {}
      },
      {
@@ -75,12 +75,12 @@
       ],
       "modo": "janela",
       "janela": "2026-02 a 2027-01",
-      "rastreio": "a15c94928349851ec65a56d0297fbeb3087b278cbbc952ade284cd870fd0a8ae",
+      "rastreio": "7c4c4f38ecb9d5c24cadc2350289072d687c49ee62c549b88868b97e896c8c6f",
       "quebrados": {}
      }
     ]
    },
-   "ultimo_sucesso": "2027-01-01T10:16:28+00:00"
+   "ultimo_sucesso": "2027-01-02T09:22:55+00:00"
   },
   "parecer": {
    "ultima_tentativa": "2026-12-27T19:48:26+00:00",

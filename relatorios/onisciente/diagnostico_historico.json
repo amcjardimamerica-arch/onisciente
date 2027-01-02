@@ -1,6 +1,6 @@
 {
  "intervalo": "2024-01 a 2027-01",
- "rodada": "2027-01-01T09:40:24+00:00",
+ "rodada": "2027-01-02T09:01:17+00:00",
  "meses": [
   "2024-01",
   "2024-02",
@@ -82,7 +82,7 @@
    "falhas": 0,
    "tentativas": 368,
    "http_429": 0,
-   "segundos": 540.2,
+   "segundos": 350.6,
    "erros": {}
   },
   {
@@ -202,12 +202,12 @@
   {
    "motor": "pncp",
    "nome": "Contratações (PNCP)",
-   "chamadas": 4312,
-   "ok": 4312,
+   "chamadas": 4410,
+   "ok": 4410,
    "falhas": 0,
-   "tentativas": 4511,
+   "tentativas": 4611,
    "http_429": 0,
-   "segundos": 72685.3,
+   "segundos": 73133.1,
    "erros": {}
   },
   {
@@ -235,18 +235,18 @@
   {
    "motor": "pncp_detalhe",
    "nome": "Detalhe das compras e contratos (PNCP e Compras.gov.br)",
-   "chamadas": 20888,
-   "ok": 20824,
+   "chamadas": 20957,
+   "ok": 20893,
    "falhas": 64,
-   "tentativas": 21036,
+   "tentativas": 21104,
    "http_429": 0,
-   "segundos": 114081.1,
+   "segundos": 113845.0,
    "erros": {
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-01T06:56:51.333954245-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-01T06:56:46.117313062-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-01T06:56:54.087947279-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-01T06:56:56.236920964-03:00\",\"status\":\"40": 1,
-    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-01T06:56:58.748964313-03:00\",\"status\":\"40": 1
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-02T06:10:31.118952522-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-02T06:10:32.418175364-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-02T06:10:33.631387869-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-02T06:10:35.511410428-03:00\",\"status\":\"40": 1,
+    "HTTP 404: {\"path\":\"/pncp-consulta/v1/instrumentoscobranca/inclusao\",\"message\":\"Nenhum instrumento de Cobrança encontrado.\",\"error\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-02T06:10:36.856900613-03:00\",\"status\":\"40": 1
    }
   },
   {
@@ -257,7 +257,7 @@
    "falhas": 48,
    "tentativas": 33,
    "http_429": 0,
-   "segundos": 751.2,
+   "segundos": 728.4,
    "erros": {
     "não tentado: tempo do motor nesta rodada esgotado": 48
    }
@@ -265,12 +265,12 @@
   {
    "motor": "sancoes",
    "nome": "Empresas punidas (CEIS e CNEP)",
-   "chamadas": 6,
-   "ok": 6,
+   "chamadas": 8,
+   "ok": 8,
    "falhas": 0,
-   "tentativas": 6,
+   "tentativas": 8,
    "http_429": 0,
-   "segundos": 3.5,
+   "segundos": 5.2,
    "erros": {}
   },
   {
@@ -305,7 +305,7 @@
    "falhas": 0,
    "tentativas": 74,
    "http_429": 0,
-   "segundos": 27.1,
+   "segundos": 27.4,
    "erros": {}
   },
   {
